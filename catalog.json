@@ -1,0 +1,104 @@
+{
+  "courses": [
+    {
+      "id": "communication",
+      "title": "Communication",
+      "blurb": "Speak with confidence in everyday situations",
+      "levels": [
+        {
+          "id": "elementary",
+          "title": "Elementary"
+        },
+        {
+          "id": "pre-intermediate",
+          "title": "Pre-intermediate"
+        },
+        {
+          "id": "intermediate",
+          "title": "Intermediate"
+        },
+        {
+          "id": "upper-intermediate",
+          "title": "Upper-intermediate"
+        }
+      ],
+      "folders": [
+        {
+          "id": "kb",
+          "title": "KB"
+        },
+        {
+          "id": "vocabulary-workshop",
+          "title": "Vocabulary workshop"
+        },
+        {
+          "id": "grammar-workshop",
+          "title": "Grammar workshop"
+        }
+      ]
+    },
+    {
+      "id": "ielts",
+      "title": "IELTS",
+      "blurb": "Reading, listening, speaking and writing for the exam",
+      "levels": [
+        {
+          "id": "basic",
+          "title": "Basic",
+          "note": "Band 3.0–4.0"
+        },
+        {
+          "id": "build",
+          "title": "Build",
+          "note": "Band 4.0–5.0"
+        },
+        {
+          "id": "boost",
+          "title": "Boost",
+          "note": "Band 5.0–6.0"
+        },
+        {
+          "id": "bloom",
+          "title": "Bloom",
+          "note": "Band 6.0–6.5+"
+        }
+      ],
+      "folders": [
+        {
+          "id": "reading",
+          "title": "Reading"
+        },
+        {
+          "id": "listening",
+          "title": "Listening"
+        },
+        {
+          "id": "speaking",
+          "title": "Speaking"
+        },
+        {
+          "id": "writing",
+          "title": "Writing"
+        }
+      ]
+    }
+  ],
+  "lessons": {
+    "communication/elementary/vocabulary-workshop": [
+      {
+        "folder": "lesson-08",
+        "number": "08",
+        "title": "Taking public transport",
+        "subtitle": "Buses, metro and taxis"
+      }
+    ],
+    "communication/pre-intermediate/vocabulary-workshop": [
+      {
+        "folder": "lesson-09",
+        "number": "09",
+        "title": "Special events",
+        "subtitle": "Festivals, traditions and Tet"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 09 — Special Events</title>
+<!-- SOURCE FILE. Edit this, then run: perl _build/build.pl  (inlines the images in _build/assets into ../index.html) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   ISE TOKENS
+   =========================================== */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB; --teal:#009CA6; --teal-50:#E3F5F6;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+  /* Icons: simple line drawings used as masks (no downloads, work offline) */
+  --i-timer:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l2.5 2M9 2.5h6'/></svg>");
+  --i-sound:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9v6h4l5 4V5L8 9z'/><path d='M16.5 9a4 4 0 0 1 0 6M19.5 6a8 8 0 0 1 0 12'/></svg>");
+  --i-eye:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/></svg>");
+  --i-shuffle:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3'/></svg>");
+  --i-check:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7'/></svg>");
+  --i-x:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'><path d='M6 6l12 12M18 6L6 18'/></svg>");
+  --i-mark:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 20h8M14.5 3.5l6 6-9 9H5.5v-6z'/></svg>");
+  --i-retry:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5'/></svg>");
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .deck-controls,.progress,.notes{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ===========================================
+   ISE CLASSROOM: SHARED COMPONENTS (1920×1080)
+   =========================================== */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.35)}
+.fr{position:absolute;inset:0;padding:60px 110px 64px;display:flex;flex-direction:column;gap:28px}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.t{font-size:84px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:16px}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:44px;line-height:1.35;color:var(--gray-700)}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:36px;box-shadow:var(--shadow-card)}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--ise-yellow);display:grid;place-items:center;font-size:44px;font-weight:800;flex:none}
+.disc.sm{width:60px;height:60px;font-size:30px}
+.band{background:var(--ise-yellow);border-radius:30px;font-size:44px;font-weight:600;padding:28px 44px;line-height:1.25}
+.pill{display:inline-block;font-size:36px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:12px 32px}
+.hl{background:var(--ise-yellow);padding:0 .2em;border-radius:.2em}
+.ic{display:inline-block;flex:none;width:44px;height:44px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none;right:70px;top:36px;height:170px}
+.logo-sm{position:absolute;right:70px;bottom:44px;height:70px}
+.grow{flex:1;min-height:0}
+
+/* Entrance: modest rise + stagger */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+
+.lift{transition:transform .12s var(--ease-out),box-shadow .2s var(--ease-out)}
+.lift:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(30,32,31,.16)}
+.lift:active{transform:scale(.98)}
+
+/* Buttons (teacher controls on the slide) */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:14px 32px;transition:background .2s,border-color .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn .ic{width:34px;height:34px}
+.btn.dark{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.yel,.btn.open{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.btn.sm{font-size:24px;padding:10px 22px}
+.note{font-size:24px;font-weight:600;color:var(--gray-500)}
+
+/* Flip card: front ↔ back, cross-fade */
+.flip{position:relative;border-radius:36px;box-shadow:0 14px 30px rgba(30,32,31,.12)}
+.flip .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 50px;text-align:center;transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.flip .back{opacity:0;transform:translateY(16px);pointer-events:none}
+.flip.open .front,.flip.peek .front{opacity:0;transform:translateY(-16px)}
+.flip.open .back,.flip.peek .back{opacity:1;transform:none}
+.num-hint{position:absolute;top:20px;right:26px;font-size:22px;font-weight:800;opacity:.35}
+
+/* Reveal blank: empty until tapped (answers live in KEY, in the script) */
+.gap{display:inline-block;min-width:180px;min-height:1.2em;padding:0 14px;border-bottom:6px solid var(--gray-900);text-align:center;color:var(--yellow-700);border-radius:6px 6px 0 0;line-height:1.15;vertical-align:bottom}
+.gap:hover{background:var(--yellow-100)}
+
+/* Timer pill: tap (or T) to start/pause; R resets */
+.timer{display:inline-flex;align-items:center;gap:16px;font-size:44px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:14px 36px 14px 28px;font-variant-numeric:tabular-nums;transition:background .2s}
+.timer .ic{width:44px;height:44px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+
+/* Choice chips: instant right / wrong */
+.ch{display:inline-flex;align-items:center;font-size:28px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:10px 26px;transition:background .2s,border-color .2s}
+.ch:hover{border-color:var(--gray-500)}
+.ch.ok{background:var(--green-50);border-color:var(--green);color:#1f6b3a}
+.ch.no{background:var(--red-50);border-color:var(--red);color:#9d2f25}
+.chs{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Typed answers (teacher or student types; Check compares with KEY) */
+.inp{font:inherit;font-weight:700;color:var(--gray-900);background:var(--yellow-50);border:0;border-bottom:5px solid var(--gray-900);border-radius:8px 8px 0 0;padding:2px 14px;width:260px;transition:background .2s,border-color .2s}
+.inp.ok{background:var(--green-50);border-color:var(--green)}
+.inp.no{background:var(--red-50);border-color:var(--red)}
+.inp:disabled{background:none;font-style:italic;color:var(--gray-600);border-color:var(--gray-200)}
+.fix{font-weight:700;color:var(--green)}
+
+/* Q + revealed answer card (tap, or keys 1–9) */
+.qa{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 24px;width:100%}
+.qa .q{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:700;line-height:1.25}
+.qa .a{font-size:26px;font-weight:600;color:var(--yellow-700);min-height:1.3em;padding-left:78px;line-height:1.3}
+.qa:not(.open) .a::before{content:"Tap to reveal";color:var(--gray-200);font-weight:600}
+
+/* ===========================================
+   COVER
+   =========================================== */
+.cover{background:var(--yellow-50)}
+.cover .logo{position:absolute;left:110px;top:70px;height:96px}
+.lesson-no{display:inline-block;margin-left:14px;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-700);background:#fff;border:3px solid var(--gray-100);border-radius:999px;padding:5px 24px}
+.title-block{position:absolute;left:110px;top:240px;width:980px}
+.cover .title{font-size:150px;line-height:1;font-weight:800;letter-spacing:-.02em;margin:34px 0 34px;text-transform:uppercase}
+.cover .title em{font-style:normal;color:var(--yellow-700)}
+.cover .sub{font-size:52px;font-weight:500;color:var(--gray-700);line-height:1.3}
+.photos{position:absolute;right:0;top:0;bottom:0;width:760px;background:var(--ise-yellow);display:grid;grid-template-columns:400px 220px;gap:20px;align-content:center;justify-content:center}
+.photos figure{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 14px 30px rgba(30,32,31,.18);background:#fff}
+.photos img{display:block;width:100%;height:100%;object-fit:cover;max-height:none}
+.photos figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 18px;font-size:22px;font-weight:700}
+.photos .tall{grid-row:span 2;height:760px}
+
+/* ===========================================
+   TEACHER / MISSION
+   =========================================== */
+.teacher-photo{position:absolute;left:90px;top:150px;height:760px;filter:drop-shadow(0 20px 36px rgba(30,32,31,.18))}
+.teacher-info{position:absolute;left:1060px;top:260px;width:760px;display:flex;flex-direction:column;gap:30px}
+.teacher-name{font-size:96px;font-weight:800;line-height:1.05;color:var(--ise-yellow)}
+.teacher-name span{color:var(--yellow-700)}
+.teacher-contact{height:180px;align-self:flex-start}
+.can-row{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.can{padding:44px 40px;display:flex;flex-direction:column;gap:30px;min-height:330px}
+.can p{font-size:42px;font-weight:700;line-height:1.25}
+
+/* ===========================================
+   TPR CARDS (action + act it out)
+   =========================================== */
+.tpr-grid{display:grid;grid-template-columns:1fr 560px;gap:50px;flex:1;min-height:0}
+.tpr{width:100%;height:100%;background:var(--gray-900);color:#fff}
+.tpr .front b{font-size:220px;line-height:1;color:var(--ise-yellow)}
+.tpr .front span,.tpr .back small{font-size:30px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.tpr .back{background:var(--ise-yellow);color:var(--gray-900);border-radius:36px}
+.tpr .back b{font-size:104px;line-height:1.05;font-weight:800}
+.side{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.side .btn{justify-content:flex-start}
+.all6{display:flex;flex-wrap:wrap;gap:12px}
+.all6 .pill{font-size:28px;padding:8px 22px}
+.steps{display:flex;flex-direction:column;gap:16px}
+.step{display:flex;align-items:center;gap:22px;font-size:32px;font-weight:600;line-height:1.3}
+
+/* ===========================================
+   DIALOGUE
+   =========================================== */
+.dlg-grid{display:grid;grid-template-columns:1fr 700px;gap:44px;flex:1;min-height:0}
+.dlg{display:flex;flex-direction:column;gap:16px}
+.ln{display:flex;align-items:flex-start;gap:18px}
+.who{width:84px;height:64px;border-radius:32px;display:grid;place-items:center;font-size:24px;font-weight:800;flex:none}
+.ln.a .who{background:var(--ise-yellow)}.ln.b .who{background:var(--gray-900);color:#fff}
+.bub{font-size:31px;font-weight:600;padding:12px 28px;border-radius:28px;line-height:1.35}
+.ln.a .bub{background:var(--yellow-100)}.ln.b .bub{background:var(--gray-50)}
+.kl{border-radius:.2em;padding:0 .12em;transition:background .25s var(--ease-out)}
+.s-dlg:has(.kl-btn.open) .kl{background:var(--ise-yellow)}
+.qbox{padding:26px 32px;display:flex;flex-direction:column;gap:12px}
+.qbox h3{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500)}
+.qbox .qt{font-size:28px;font-weight:700;line-height:1.25}
+.qbox .chs{gap:10px}
+.qbox .chs.wrap{flex-direction:row}
+.qbox .ch{font-size:24px;padding:7px 18px}
+
+/* ===========================================
+   READINGS A–C
+   =========================================== */
+.read-grid{display:grid;grid-template-columns:1fr 540px;gap:44px;flex:1;min-height:0}
+.read-col{display:flex;flex-direction:column;gap:18px;min-height:0}
+.passage{padding:34px 42px;font-size:32px;line-height:1.5;font-weight:500}
+.passage .w{font-weight:800;background:var(--yellow-100);border-radius:.2em;padding:0 .1em;cursor:pointer;transition:background .2s}
+.passage .w:hover,.passage .w.on{background:var(--ise-yellow)}
+.gloss{background:var(--teal-50);border-radius:24px;padding:16px 30px;font-size:28px;font-weight:600;min-height:76px;display:flex;align-items:center;gap:14px;color:var(--gray-700)}
+.gloss b{color:var(--teal);font-size:32px}
+.read-side{display:flex;flex-direction:column;gap:12px}
+.read-side .pic{border-radius:28px;overflow:hidden;height:210px;flex:none;box-shadow:var(--shadow-card)}
+.read-side .pic img{width:100%;height:100%;object-fit:cover;max-height:none;display:block}
+.helpbox{border:4px solid var(--teal);border-radius:28px;padding:18px 28px;font-size:24px;line-height:1.4;font-weight:500}
+.helpbox h4{display:inline-block;background:var(--gray-700);color:#fff;font-size:22px;letter-spacing:.06em;border-radius:10px;padding:4px 14px;margin-bottom:10px}
+.helpbox h4 span{color:var(--teal-50)}
+.helpbox i{display:block}
+.helpbox s{text-decoration-thickness:2px}
+
+.rule-row{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.rule{padding:44px;display:flex;flex-direction:column;gap:20px}
+.rule .verb{font-size:76px;font-weight:800;color:var(--teal);letter-spacing:-.01em}
+.rule .rdef{font-size:40px;font-weight:600;line-height:1.3}
+.rule .adj{font-size:34px;color:var(--gray-700)}
+.examples{background:var(--yellow-50);border-radius:30px;padding:30px 44px;display:flex;flex-direction:column;gap:12px;font-size:38px;line-height:1.35}
+.examples s{text-decoration-thickness:3px;color:var(--red)}
+
+/* ===========================================
+   NOTICE (MFU)
+   =========================================== */
+.mfu{display:flex;flex-direction:column;gap:12px}
+.mfu-row{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:24px;padding:12px 22px}
+.mfu-row .s{font-size:31px;font-weight:600}
+.mfu-row .s mark{background:var(--yellow-100);border-radius:.2em;padding:0 .12em;color:inherit;font-weight:800}
+.stress{display:flex;align-items:center;flex-wrap:wrap;gap:16px;font-size:30px;font-weight:700}
+.stress .btn b{color:var(--teal)}
+
+/* ===========================================
+   VOCABULARY DISCOVERY
+   =========================================== */
+.voc-grid{display:grid;grid-template-columns:640px 1fr;gap:44px;flex:1;min-height:0}
+.vlist{display:flex;flex-direction:column;gap:10px}
+.vlist h3{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-top:6px}
+.vbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vb{font-size:28px;font-weight:700;color:var(--teal);background:#fff;border:3px solid var(--gray-100);border-radius:20px;padding:10px 20px;transition:background .2s,color .2s,border-color .2s}
+.vb:hover{border-color:var(--teal)}
+.vb.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.vdet{padding:38px 46px;display:flex;flex-direction:column;gap:16px}
+.vtop{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.vw{font-size:80px;font-weight:800;color:var(--teal);line-height:1.05}
+.vs{font-size:32px;font-weight:700;color:var(--gray-600);letter-spacing:.04em}
+.vrow small{display:block;font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:2px}
+.vrow p{font-size:32px;font-weight:600;line-height:1.3}
+.vrow p.vi{color:var(--gray-600);font-weight:500}
+.vrow mark{background:var(--ise-yellow);border-radius:.2em;padding:0 .1em;color:inherit}
+.vccq{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:var(--yellow-50);border-radius:24px;padding:16px 24px}
+.vccq p{font-size:30px;font-weight:700;flex:1;min-width:500px}
+.vccq .ans{font-size:30px;font-weight:700;color:var(--yellow-700);width:100%}
+
+/* ===========================================
+   MOVE TO THE MEANING
+   =========================================== */
+.clue{min-height:150px;display:flex;align-items:center;gap:30px}
+.clue small{font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.65;flex:none}
+.stns{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.stn{height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;text-align:center;transition:background .3s,transform .3s var(--ease-out),opacity .3s}
+.stn b{font-size:46px;font-weight:800;line-height:1.1}
+.stn .disc{width:96px;height:96px;font-size:52px}
+.stns.shown .stn{opacity:.45}
+.stns.shown .stn.on{opacity:1;background:var(--ise-yellow);border-color:var(--ise-yellow);transform:translateY(-8px)}
+.stns.shown .stn.on .disc{background:#fff}
+.say{font-size:34px;font-weight:600;color:var(--gray-700);min-height:48px}
+.say b{color:var(--gray-900)}
+.tally{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;margin-left:auto}
+.tally .btn{padding:10px 22px}
+
+/* ===========================================
+   TEXTBOOK EXERCISES
+   =========================================== */
+.ex-rows{display:flex;flex-direction:column;gap:12px}
+.ex{display:flex;align-items:center;gap:24px;padding:12px 26px 12px 18px;min-height:84px}
+.ex .s{font-size:32px;font-weight:600;flex:1;line-height:1.35}
+.ex .why{font-size:23px;font-weight:600;color:var(--gray-500);width:430px;line-height:1.3;flex:none}
+.ex .cap{font-size:22px;font-weight:800;letter-spacing:.08em;background:var(--gray-900);color:#fff;border-radius:10px;padding:4px 12px;flex:none}
+.ex2 .s{flex:0 0 640px;font-size:30px}
+.ex2 .wide{flex:1;display:flex;flex-direction:column;gap:4px}
+.ex2 .inp{width:100%;font-size:28px}
+.ex2 .fix{font-size:24px}
+.ex-score{font-size:30px;font-weight:800;margin-left:auto}
+.fallas{display:grid;grid-template-columns:250px 1fr;gap:34px;flex:1;min-height:0}
+.fallas .pic{border-radius:28px;overflow:hidden;box-shadow:var(--shadow-card)}
+.fallas .pic img{width:100%;height:100%;object-fit:cover;max-height:none;display:block}
+.web{padding:28px 38px;font-size:27px;line-height:1.62;font-weight:500}
+.web h3{font-size:46px;font-weight:500;color:var(--red);letter-spacing:.02em;margin-bottom:6px}
+.web .inp{width:210px;font-size:25px;padding:0 10px}
+.web sup{font-size:18px;font-weight:800;margin-right:2px}
+.web .given{font-style:italic;font-weight:700;border-bottom:3px solid var(--gray-200);padding:0 10px}
+
+/* ===========================================
+   SPEAKING + EXIT
+   =========================================== */
+.spk-grid{display:grid;grid-template-columns:1fr 640px;gap:44px;flex:1;min-height:0}
+.qlist{display:flex;flex-direction:column;gap:12px}
+.qrow{display:flex;align-items:center;gap:22px;padding:14px 26px 14px 16px;font-size:32px;font-weight:600}
+.starters{display:none;background:var(--yellow-50);border-radius:28px;padding:20px 30px;font-size:28px;font-weight:600;line-height:1.55;color:var(--gray-700)}
+.s-spk:has(.st-btn.open) .starters{display:block}
+.lvl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lvl div{background:var(--gray-50);border-radius:24px;padding:16px 24px;font-size:24px;font-weight:600;line-height:1.35;color:var(--gray-700)}
+.lvl b{display:block;color:var(--gray-900);font-size:26px}
+.exit-row{display:grid;grid-template-columns:60px 470px 1fr;align-items:center;gap:22px;padding:18px 26px 18px 18px}
+.exit-row .stem{font-size:34px;font-weight:700}
+.exit-row .inp{width:100%;font-size:30px}
+.found{grid-column:3;display:flex;flex-wrap:wrap;gap:8px;font-size:22px;font-weight:700;color:var(--gray-500);min-height:0}
+.found span{background:var(--green-50);color:#1f6b3a;border-radius:999px;padding:3px 14px}
+.checklist{position:absolute;left:110px;bottom:120px;width:900px;padding:30px 36px;display:flex;flex-direction:column;gap:12px;z-index:8}
+.checklist h3{font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.checklist label{display:flex;align-items:center;gap:18px;font-size:27px;font-weight:600;cursor:pointer}
+.checklist input{width:34px;height:34px;accent-color:var(--green)}
+
+/* ===========================================
+   TAKEAWAY
+   =========================================== */
+.end{background:var(--ise-yellow)}
+.end .t{font-size:118px}
+.phrase-card{position:absolute;right:110px;top:150px;width:880px;padding:46px 54px;display:flex;flex-direction:column;gap:20px;border:0}
+.phrase-card h3{font-size:30px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.phrase{font-size:40px;font-weight:700;display:flex;gap:20px;align-items:center;line-height:1.25}
+.phrase .disc{width:56px;height:56px;font-size:28px}
+.home-link{display:inline-flex;align-items:center;gap:12px;font-size:32px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:16px 36px;text-decoration:none;align-self:flex-start}
+
+/* ===========================================
+   PRESENTER CHROME (outside the slide)
+   =========================================== */
+.deck-controls{display:flex;align-items:center;gap:10px;background:rgba(30,32,31,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:14px;letter-spacing:.06em}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.notes{position:fixed;left:20px;bottom:76px;max-width:600px;max-height:70vh;overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:17px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002}
+.notes b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+.help{font-size:13px;color:var(--gray-500);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<!-- ===================== 01 · COVER (no sticker) ===================== -->
+<section class="slide cover" data-label="Special events" data-notes="0–2 min. Point at the photos: Where is this? What is happening? Then ask the big question: What special events do you celebrate? Take quick answers (Tet, Mid-Autumn, birthdays, weddings). No correction yet.">
+  <img class="logo rv d1" src="@@assets/logo-ise-lockup.png@@" alt="ISE: I Study English">
+  <div class="title-block">
+    <div class="rv d2"><span class="tag">Vocabulary workshop</span><span class="lesson-no">Lesson 09</span></div>
+    <h1 class="title rv d3">Special <em>events</em></h1>
+    <p class="sub rv d4">Festivals, traditions and Tet</p>
+  </div>
+  <div class="band rv d5" style="position:absolute;left:110px;bottom:96px;width:980px">What special events do you celebrate?</div>
+  <div class="photos">
+    <figure class="rv d2" style="height:360px"><img src="@@assets/fireworks.jpg@@" alt="Fireworks over Sydney harbour"><figcaption>Sydney, New Year's Eve</figcaption></figure>
+    <figure class="rv d4 tall"><img src="@@assets/fallas.jpg@@" alt="Giant figures at the Fallas festival"><figcaption>The Fallas</figcaption></figure>
+    <figure class="rv d3" style="height:380px"><img src="@@assets/spring-festival.jpg@@" alt="A girl holding red envelopes"><figcaption>Spring Festival</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===================== 02 · TEACHER ===================== -->
+<section class="slide" data-label="Teacher" data-notes="Introduce yourself in under a minute: your favourite festival and one thing you always do at Tet.">
+  <img class="teacher-photo rv d1" src="@@assets/teacher-lucas.png@@" alt="Teacher Lucas Nguyen">
+  <div class="teacher-info">
+    <span class="tag rv d2" style="align-self:flex-start">Your teacher today</span>
+    <div class="teacher-name rv d3">Lucas <span>Nguyen</span></div>
+    <img class="teacher-contact rv d4" src="@@assets/teacher-contact.png@@" alt="Contact details">
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="ISE">
+  <img class="sticker rv d6" src="@@assets/khang-13-sunglasses.png@@" alt="">
+</section>
+
+<!-- ===================== 03 · MISSION ===================== -->
+<section class="slide" data-label="Mission" data-notes="Read the three goals. Thinking flow for today: Activate (TPR) → Understand (dialogue + reading) → Discover and practise (vocabulary, TPR games) → Apply (textbook) → Personalize (a festival I remember). Keep it under 30 seconds.">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">Today's mission</span><h2 class="t">By the end of today, you can…</h2></div>
+    <div class="can-row">
+      <div class="card can rv d2"><span class="disc">1</span><p>Describe a festival: when, where and what happens</p></div>
+      <div class="card can rv d3"><span class="disc">2</span><p>Explain a tradition or a custom</p></div>
+      <div class="card can rv d4"><span class="disc">3</span><p>Share a celebration you remember</p></div>
+    </div>
+    <div class="band rv d5">Real goal: tell a partner about a festival you remember, in English.</div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-04-fighting.png@@" alt="">
+</section>
+
+<!-- ===================== 04 · TPR: GUESS THE ACTION ===================== -->
+<section class="slide" id="s-action" data-label="TPR: Guess the festival action" data-notes="6 min. 1) Show all six: model three actions while saying them (Watch fireworks, Give lucky money, Visit relatives). Students copy. 2) Call actions without miming; students do them. 3) Pairs: tap Next action, ONE student looks at the card and mimes, the partner guesses; then Show answer (or press 1). Bridge: Which of these happen at Tet? Seated gestures are fine.">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">TPR · Warm-up</span><h2 class="t">Guess the festival action</h2></div>
+    <div class="tpr-grid rv d2">
+      <button class="flip tpr tap" aria-label="Show answer">
+        <span class="face front"><b>?</b><span data-count>Tap Next action</span></span>
+        <span class="face back"><small>Action</small><b data-action>—</b></span>
+      </button>
+      <div class="side">
+        <button class="btn dark" data-do="next"><i class="ic" style="--m:var(--i-shuffle)"></i>Next action</button>
+        <button class="btn" data-do="reveal"><i class="ic" style="--m:var(--i-eye)"></i>Show answer</button>
+        <button class="btn" data-do="say"><i class="ic" style="--m:var(--i-sound)"></i>Listen</button>
+        <button class="btn" data-do="all">Show all six</button>
+        <div class="all6" hidden></div>
+      </div>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-06-boba.png@@" alt="">
+</section>
+
+<!-- ===================== 05 · CONTEXT DIALOGUE ===================== -->
+<section class="slide s-dlg" id="s-dlg" data-label="Context: Talking about Tet" data-notes="7 min. Read or act out the dialogue (you are Alex). Students answer the three questions: tap an option to check it. Reveal answers shows everything. Then pairs read it aloud and swap roles. Show key language highlights the new words. Bridge: Tet is one special event. Let's see how people celebrate other festivals around the world.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Listen &amp; read</span><h2 class="t">Talking about Tet</h2></div>
+    <div class="dlg-grid">
+      <div class="dlg rv d2">
+        <div class="ln a"><span class="who">Mai</span><span class="bub">Do you <span class="kl">celebrate</span> Tet with your family?</span></div>
+        <div class="ln b"><span class="who">Alex</span><span class="bub">Yes! It's a <span class="kl">traditional festival</span> in Vietnam. When does it <span class="kl">take place</span>?</span></div>
+        <div class="ln a"><span class="who">Mai</span><span class="bub">It takes place at the beginning of the lunar new year. We usually <span class="kl">visit relatives</span> and <span class="kl">exchange well wishes</span>.</span></div>
+        <div class="ln b"><span class="who">Alex</span><span class="bub">That sounds lovely! Are there any special <span class="kl">customs</span>?</span></div>
+        <div class="ln a"><span class="who">Mai</span><span class="bub">Yes, children often receive <span class="kl">lucky money</span>, and many families have a <span class="kl">reunion</span> meal.</span></div>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn kl-btn" data-do="kl"><i class="ic" style="--m:var(--i-mark)"></i>Show key language</button>
+          <button class="btn" data-do="listen"><i class="ic" style="--m:var(--i-sound)"></i>Listen</button>
+        </div>
+      </div>
+      <div class="card qbox rv d3">
+        <h3>Check</h3>
+        <p class="qt">1. What festival are they discussing?</p>
+        <div class="chs wrap" data-q="q1"></div>
+        <p class="qt">2. When does it take place?</p>
+        <div class="chs" data-q="q2"></div>
+        <p class="qt">3. Name two activities.</p>
+        <div class="chs wrap" data-q="q3"></div>
+        <button class="btn sm" data-do="reveal" style="align-self:flex-start"><i class="ic" style="--m:var(--i-eye)"></i>Reveal answers</button>
+      </div>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-11-surprised.png@@" alt="">
+</section>
+
+<!-- ===================== 06 · READING A ===================== -->
+<section class="slide s-read" data-label="Reading A: A fireworks display" data-notes="Each pair reads one passage (A, B or C), finds the key details and shares one new fact. Tap a yellow word to see its meaning from the book. Ask: Where is the event held? What happens at midnight? Tap a question (or press 1–3) to reveal. Elicit: held, celebrate, involved, parade, spectacular, fireworks display.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Reading A</span><h2 class="t">A fireworks display</h2></div>
+    <div class="read-grid">
+      <div class="read-col rv d2">
+        <div class="card passage">The Sydney <b class="w" data-g="(see picture)">fireworks</b> <b class="w" data-g="a show for people to watch">display</b> is <b class="w" data-g="organised">held</b> every year, and more than one million people <b class="w" data-g="come together">gather</b> at Sydney <b class="w" data-g="area of water where ships are kept and are safe from the sea">harbour</b> on New Year's Eve to <b class="w" data-g="do something enjoyable on a special day">celebrate</b> the new year. All age groups are <b class="w" data-g="included (in an event or activity)">involved</b> in the event. At 9 pm there is 'Family fireworks' for families with younger children. After that a large number of boats <b class="w" data-g="move around as part of a group, often to celebrate something (parade is also a noun)">parade</b> around the harbour. Finally, at midnight, there is a <b class="w" data-g="looking extremely good or exciting">spectacular</b> fireworks display for almost fifteen minutes in which more than 4,000 kilograms of fireworks light up the night sky.</div>
+        <div class="gloss">Tap a yellow word to see its meaning.</div>
+      </div>
+      <div class="read-side rv d3">
+        <div class="pic"><img src="@@assets/fireworks.jpg@@" alt="Fireworks over Sydney harbour"></div>
+        <button class="card qa tap" data-key="readA.0"><span class="q"><span class="disc sm">1</span>Where is the event held?</span><span class="a"></span></button>
+        <button class="card qa tap" data-key="readA.1"><span class="q"><span class="disc sm">2</span>What happens at midnight?</span><span class="a"></span></button>
+        <button class="card qa tap" data-key="readA.2"><span class="q"><span class="disc sm">3</span>Who is 9 pm for?</span><span class="a"></span></button>
+      </div>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-15-camera.png@@" alt="">
+</section>
+
+<!-- ===================== 07 · READING B ===================== -->
+<section class="slide s-read" data-label="Reading B: An arts festival" data-notes="Scan for where, when and what. Notice: annual, consists of, takes place, popular, up to. Tap a question (or press 1–3) to reveal.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Reading B</span><h2 class="t">An arts festival</h2></div>
+    <div class="read-grid">
+      <div class="read-col rv d2">
+        <div class="card passage">The Edinburgh <b class="w" data-g="a number of special events often continuing for several days">Festival</b> is an <b class="w" data-g="happening once a year">annual</b> event, and is the largest arts festival in the world. It <b class="w" data-g="is made of">consists of</b> at least six different festivals which <b class="w" data-g="happen">take place</b> in the city and <b class="w" data-g="continue">last</b> for almost six weeks during August and early September. The most <b class="w" data-g="liked by many people">popular</b> festival is The Fringe, which has <b class="w" data-g="the maximum (is 500)">up to</b> 500 daily performances in dance, music, drama and comedy in 180 places across the city.</div>
+        <div class="gloss">Tap a yellow word to see its meaning.</div>
+      </div>
+      <div class="read-side rv d3">
+        <button class="card qa tap" data-key="readB.0"><span class="q"><span class="disc sm">1</span>Where does it take place?</span><span class="a"></span></button>
+        <button class="card qa tap" data-key="readB.1"><span class="q"><span class="disc sm">2</span>When? How long does it last?</span><span class="a"></span></button>
+        <button class="card qa tap" data-key="readB.2"><span class="q"><span class="disc sm">3</span>What does it consist of?</span><span class="a"></span></button>
+        <button class="card qa tap" data-key="readB.3"><span class="q"><span class="disc sm">4</span>Which festival is the most popular?</span><span class="a"></span></button>
+      </div>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-02-laptop.png@@" alt="">
+</section>
+
+<!-- ===================== 08 · READING C ===================== -->
+<section class="slide s-read" data-label="Reading C: The Chinese Spring Festival" data-notes="Compare with Tet: What is the same? What is different? Notice: traditional, dress up, bring them luck, custom. Read the Language help box together. Tap a question (or press 1–3) to reveal.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Reading C</span><h2 class="t">The Chinese Spring Festival</h2></div>
+    <div class="read-grid">
+      <div class="read-col rv d2">
+        <div class="card passage">The Spring Festival (or Chinese New Year) is the biggest <b class="w" data-g="see Language help: traditional is the adjective of tradition">traditional</b> festival in China. It has been celebrated for about 4,000 years, and takes place every year at some point between 21 January and 20 February. On the day before the festival starts, people from <b class="w" data-g="everywhere (in China)">all over</b> China return to their family homes and gather for a big meal. The next day, many people <b class="w" data-g="wear special clothes">dress up</b>, and children receive money from their parents in red envelopes to <b>bring them luck</b>. Another popular <b class="w" data-g="see Language help: something that people usually do">custom</b> is to put two-line poems on the gates outside each home.</div>
+        <div class="gloss">Tap a yellow word to see its meaning.</div>
+      </div>
+      <div class="read-side rv d3">
+        <div class="pic"><img src="@@assets/spring-festival.jpg@@" alt="A girl holding red envelopes"></div>
+        <button class="card qa tap" data-key="readC.0"><span class="q"><span class="disc sm">1</span>When does it take place?</span><span class="a"></span></button>
+        <button class="card qa tap" data-key="readC.1"><span class="q"><span class="disc sm">2</span>What do children receive?</span><span class="a"></span></button>
+        <button class="card qa tap" data-key="readC.2"><span class="q"><span class="disc sm">3</span>How is it like Tet?</span><span class="a"></span></button>
+      </div>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-03-question.png@@" alt="" style="height:150px">
+</section>
+
+<!-- ===================== 08b · LANGUAGE HELP (textbook box, verbatim) ===================== -->
+<section class="slide" data-label="Language help: custom or tradition?" data-notes="From the textbook's Language help box. Ask first: Is a custom always very old? (No.) Is a tradition very old? (Yes.) Then read the examples. Common error: a Greek traditional wedding → a traditional Greek wedding.">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">Language help</span><h2 class="t">Custom or <em>tradition</em>?</h2></div>
+    <div class="rule-row">
+      <div class="card rule rv d2"><div class="verb">custom</div><p class="rdef">A <b>custom</b> is something that people usually do.</p><p class="adj">adjective: <b>customary</b></p></div>
+      <div class="card rule rv d3"><div class="verb">tradition</div><p class="rdef">A <b>tradition</b> is a very old custom that has continued for a long time.</p><p class="adj">adjective: <b>traditional</b></p></div>
+    </div>
+    <div class="examples rv d4">
+      <p><i>It is <b>traditional</b> to give each other presents.</i></p>
+      <p><i>It is <b>customary</b> to take your shoes off before you enter a mosque.</i></p>
+      <p><i>We went to a <b>traditional</b> Greek wedding (NOT a <s>Greek traditional</s> wedding).</i></p>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-06-boba.png@@" alt="">
+</section>
+
+<!-- ===================== 09 · NOTICE (MFU) ===================== -->
+<section class="slide" id="s-mfu" data-label="Notice: date, activities or tradition?" data-notes="MFU micro-check. Pairs decide: does the highlighted language describe the DATE, the ACTIVITIES or a TRADITION? Tap a button to check. Then model word stress with the Listen buttons and drill in short phrases: CELebrate Tet, a traDItional festival, a specTACular display.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Notice</span><h2 class="t">Date, activities or tradition?</h2></div>
+    <div class="mfu rv d2"></div>
+    <div class="stress rv d3">Say it:
+      <button class="btn sm" data-say="celebrate"><i class="ic" style="--m:var(--i-sound)"></i><span><b>CEL</b>·e·brate</span></button>
+      <button class="btn sm" data-say="traditional"><i class="ic" style="--m:var(--i-sound)"></i><span>tra·<b>DI</b>·tion·al</span></button>
+      <button class="btn sm" data-say="spectacular"><i class="ic" style="--m:var(--i-sound)"></i><span>spec·<b>TAC</b>·u·lar</span></button>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-05-thinking.png@@" alt="">
+</section>
+
+<!-- ===================== 10 · VOCABULARY DISCOVERY ===================== -->
+<section class="slide" id="s-voc" data-label="Vocabulary discovery" data-notes="Tap a word. Elicit the meaning first, then show it. Model the stress (Listen), read the example, point at the pattern, and ask the check question before you reveal the answer. Teach the 10 core words actively; the 4 Tet words are for speaking when useful.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Vocabulary discovery</span><h2 class="t">Meaning, form and use</h2></div>
+    <div class="voc-grid">
+      <div class="vlist rv d2">
+        <h3>Core words</h3><div class="vbtns" data-set="core"></div>
+        <h3>Tet words</h3><div class="vbtns" data-set="tet"></div>
+      </div>
+      <div class="card vdet rv d3">
+        <div class="vtop"><span class="vw" data-v="w"></span><span class="vs" data-v="stress"></span>
+          <button class="btn sm" data-do="say"><i class="ic" style="--m:var(--i-sound)"></i>Listen</button></div>
+        <div class="vrow"><small>Meaning</small><p data-v="mean"></p><p class="vi" data-v="vi"></p></div>
+        <div class="vrow"><small>Example</small><p data-v="ex"></p></div>
+        <div class="vrow"><small>Form &amp; pattern</small><p data-v="form"></p></div>
+        <div class="vccq"><p data-v="ccq"></p><button class="btn sm" data-do="ccq"><i class="ic" style="--m:var(--i-eye)"></i>Answer</button><span class="ans" data-v="ccqA" hidden></span></div>
+      </div>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-07-confused.png@@" alt="">
+</section>
+
+<!-- ===================== 11 · TPR: MOVE TO THE MEANING ===================== -->
+<section class="slide" id="s-move" data-label="TPR game 1: Move to the meaning" data-notes="5 min. Put four cards around the room (A–D) with these words. Tap New clue and read it. Students move to, point at or raise the matching card, then say a full sentence. Reveal shows the station and a model sentence. Score the class with ✓ / ✗. Success: 3 out of 4.">
+  <div class="fr" style="gap:24px">
+    <div class="rv d1"><span class="tag">TPR · Game 1</span><h2 class="t">Move to the meaning</h2></div>
+    <div class="band clue rv d2"><small data-n>Clue</small><span data-clue>Tap New clue to start.</span></div>
+    <div class="stns rv d3"></div>
+    <p class="say rv d3" data-say></p>
+    <div class="actions rv d4">
+      <button class="btn dark" data-do="next"><i class="ic" style="--m:var(--i-shuffle)"></i>New clue</button>
+      <button class="btn" data-do="reveal"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</button>
+      <span class="tally">Class <button class="btn sm" data-do="yes">✓ <b data-yes>0</b></button><button class="btn sm" data-do="no">✗ <b data-no>0</b></button></span>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-12-you-can.png@@" alt="">
+</section>
+
+<!-- ===================== 12 · TPR: ACT IT OUT ===================== -->
+<section class="slide" id="s-act" data-label="TPR game 2: Act it out" data-notes="6 min. Draw a card. Only the actor looks: press and hold Peek (others close their eyes). Start the 30-second timer (T). The partner guesses, then the actor says a full festival sentence. Level up: a second sentence with take place or consist of.">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">TPR · Game 2</span><h2 class="t">Act it out</h2></div>
+    <div class="tpr-grid rv d2">
+      <div class="flip tpr" data-card>
+        <span class="face front"><b>?</b><span data-count>Draw a card</span></span>
+        <span class="face back"><small>Mime this</small><b data-action>—</b></span>
+      </div>
+      <div class="side">
+        <button class="btn dark" data-do="draw"><i class="ic" style="--m:var(--i-shuffle)"></i>Draw a card</button>
+        <button class="btn" data-do="peek"><i class="ic" style="--m:var(--i-eye)"></i>Peek (hold)</button>
+        <button class="btn" data-do="show">Show the class</button>
+        <button class="timer" data-sec="30"><i class="ic" style="--m:var(--i-timer)"></i><span>0:30</span></button>
+        <div class="steps" style="margin-top:6px">
+          <div class="step"><span class="disc sm">1</span>Mime it. No words!</div>
+          <div class="step"><span class="disc sm">2</span>Your partner guesses.</div>
+          <div class="step"><span class="disc sm">3</span>Say: People … during the festival.</div>
+        </div>
+        <button class="btn sm lvl-btn" data-do="level">Level up</button>
+        <p class="note" data-level hidden>Add a sentence with <b>take place</b> or <b>consist of</b>.</p>
+      </div>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-16-heart.png@@" alt="">
+</section>
+
+<!-- ===================== 13 · EXERCISE 1 ===================== -->
+<section class="slide s-ex" id="s-ex1" data-label="Textbook: Exercise 1" data-notes="3 min. Students complete the definitions in the book, alone, then check with a partner. Type the class's answers (or let a student type) and press Check answers. Show answers fills the key. Retry clears everything.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Textbook · Exercise 1</span><h2 class="t">Complete the definitions</h2></div>
+    <div class="ex-rows rv d2"></div>
+    <div class="actions rv d3">
+      <button class="btn dark" data-do="check"><i class="ic" style="--m:var(--i-check)"></i>Check answers</button>
+      <button class="btn" data-do="show"><i class="ic" style="--m:var(--i-eye)"></i>Show answers</button>
+      <button class="btn" data-do="retry"><i class="ic" style="--m:var(--i-retry)"></i>Retry</button>
+      <span class="ex-score" data-score></span>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-02-laptop.png@@" alt="">
+</section>
+
+<!-- ===================== 14 · EXERCISE 2 ===================== -->
+<section class="slide s-ex" id="s-ex2" data-label="Textbook: Exercise 2" data-notes="4 min. Rewrite the sentences using the word in capitals; keep a similar meaning. Focus on sentence-level use: takes place, dress up, all over, is held, celebrate, annual. Check answers accepts small differences in punctuation and contractions; if a student's version is different but correct, accept it.">
+  <div class="fr" style="gap:20px">
+    <div class="rv d1"><span class="tag">Textbook · Exercise 2</span><h2 class="t">Rewrite the sentences</h2></div>
+    <div class="ex-rows ex2 rv d2"></div>
+    <div class="actions rv d3">
+      <button class="btn dark" data-do="check"><i class="ic" style="--m:var(--i-check)"></i>Check answers</button>
+      <button class="btn" data-do="show"><i class="ic" style="--m:var(--i-eye)"></i>Show answers</button>
+      <button class="btn" data-do="retry"><i class="ic" style="--m:var(--i-retry)"></i>Retry</button>
+      <span class="ex-score" data-score></span>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-05-thinking.png@@" alt="">
+</section>
+
+<!-- ===================== 15 · EXERCISE 3 ===================== -->
+<section class="slide" id="s-ex3" data-label="Textbook: Exercise 3, The Fallas" data-notes="3 min. Students fill the blanks in the book, then peer-correct. Check the blanks together in context. IMPORTANT: the textbook page has no answer key. Suggested answers are based on the unit's words and are NOT the official key: check them with the teacher's book before class.">
+  <div class="fr" style="gap:20px">
+    <div class="rv d1"><span class="tag">Textbook · Exercise 3</span><h2 class="t">Complete the text</h2></div>
+    <div class="fallas rv d2">
+      <div class="pic"><img src="@@assets/fallas.jpg@@" alt="Giant figures at the Fallas festival"></div>
+      <div class="card web">
+        <h3>THE FALLAS</h3>
+        The Fallas is a <sup>1</sup><span class="given">traditional</span> <sup>2</sup><input class="inp"> in Valencia, Spain, which <sup>3</sup><input class="inp"> for five days and finishes on March 19th. The Fallas <sup>4</sup><input class="inp"> place right across the city, and it <sup>5</sup><input class="inp"> St Joseph, as well as the end of winter and the birth of spring. The festival <sup>6</sup><input class="inp"> of music, dancing, cooking (the famous paella) and parades, and each area in the city produces a falla, which is a figure made of paper, cardboard, wood, etc. that is burnt on the final day. The fallas are very important, and artists spend months making them.
+        But the festival is also famous for <sup>7</sup><input class="inp"> fireworks displays. Every day crowds <sup>8</sup><input class="inp"> in different parts of the city at 2 pm, when loud firecrackers are set off. <sup>9</sup><input class="inp"> displays continue every night, and on the final night, there is a huge display when all the fallas are burned. This is called the Crema.
+      </div>
+    </div>
+    <div class="actions rv d3">
+      <button class="btn" data-do="show"><i class="ic" style="--m:var(--i-eye)"></i>Suggested answers</button>
+      <button class="btn" data-do="retry"><i class="ic" style="--m:var(--i-retry)"></i>Retry</button>
+      <span class="note" data-warn hidden>Suggested, not the official key. Check with the teacher's book.</span>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-07-confused.png@@" alt="">
+</section>
+
+<!-- ===================== 16 · MY MEMORABLE FESTIVAL ===================== -->
+<section class="slide s-spk" id="s-spk" data-label="Over to you: A festival I remember" data-notes="13 min. 2 min preparation, then 4 min paired speaking. Partners ask follow-up questions; then each student shares one interesting detail with the class. Sentence starters are optional. Pre-intermediate 1: word bank and four complete sentences. Pre-intermediate 2: five or six sentences, at least three target expressions and one follow-up question. Assess: right words, easy to understand, describes a real experience.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Over to you</span><h2 class="t">A festival I remember</h2></div>
+    <div class="spk-grid">
+      <div class="qlist rv d2">
+        <div class="card qrow"><span class="disc sm">1</span>What festival is it?</div>
+        <div class="card qrow"><span class="disc sm">2</span>When and where does it take place?</div>
+        <div class="card qrow"><span class="disc sm">3</span>How long does it last?</div>
+        <div class="card qrow"><span class="disc sm">4</span>What does it consist of?</div>
+        <div class="card qrow"><span class="disc sm">5</span>Are there any special traditions?</div>
+        <div class="card qrow"><span class="disc sm">6</span>Why do you remember it?</div>
+      </div>
+      <div class="side rv d3" style="justify-content:flex-start">
+        <div class="actions"><button class="timer" data-sec="60" style="font-size:60px;padding:18px 46px 18px 34px"><i class="ic" style="--m:var(--i-timer);width:56px;height:56px"></i><span>1:00</span></button></div>
+        <div class="actions" data-presets><span class="note">Timer:</span><button class="btn sm" data-sec="60">1 min</button><button class="btn sm" data-sec="120">2 min</button><button class="btn sm" data-sec="240">4 min</button></div>
+        <button class="btn st-btn" data-do="starters" style="align-self:flex-start"><i class="ic" style="--m:var(--i-mark)"></i>Sentence starters</button>
+        <div class="starters">The festival I remember is …<br>It takes place / is held …<br>It lasts …<br>The celebration consists of …<br>One special tradition is …<br>I remember it because …</div>
+        <div class="lvl"><div><b>Pre-intermediate 1</b>4 complete sentences. Word bank OK.</div><div><b>Pre-intermediate 2</b>5–6 sentences, 3 target words, 1 follow-up question.</div></div>
+      </div>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-15-camera.png@@" alt="">
+</section>
+
+<!-- ===================== 17 · EXIT TICKET ===================== -->
+<section class="slide" id="s-exit" data-label="Exit ticket" data-notes="3 min. Every student completes the three prompts, orally or in writing. Type one student's answers and press Check my language: it counts the target expressions used (aim: at least two). Teacher checklist is for your own end-of-lesson observation. Revisit errors with take place / be held / consist of next session.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Exit ticket</span><h2 class="t">Before you go…</h2></div>
+    <div class="ex-rows rv d2">
+      <div class="card exit-row"><span class="disc sm">1</span><span class="stem">A festival I enjoy is …</span><input class="inp" aria-label="A festival I enjoy is"><div class="found"></div></div>
+      <div class="card exit-row"><span class="disc sm">2</span><span class="stem">It takes place …</span><input class="inp" aria-label="It takes place"><div class="found"></div></div>
+      <div class="card exit-row"><span class="disc sm">3</span><span class="stem">One special tradition or custom is …</span><input class="inp" aria-label="One special tradition or custom is"><div class="found"></div></div>
+    </div>
+    <div class="actions rv d3">
+      <button class="btn dark" data-do="check"><i class="ic" style="--m:var(--i-check)"></i>Check my language</button>
+      <button class="btn" data-do="retry"><i class="ic" style="--m:var(--i-retry)"></i>Clear</button>
+      <span class="ex-score" data-score>Aim: at least 2 target expressions</span>
+    </div>
+    <button class="btn sm" data-do="list" style="position:absolute;left:110px;bottom:40px">Teacher checklist</button>
+  </div>
+  <div class="card checklist" hidden>
+    <h3>End-of-lesson observation · <span data-tick>0/5</span></h3>
+    <label><input type="checkbox">Recognizes at least 8 of the 10 core vocabulary items</label>
+    <label><input type="checkbox">Uses take place / be held appropriately</label>
+    <label><input type="checkbox">Describes at least two festival activities</label>
+    <label><input type="checkbox">Explains one tradition or custom</label>
+    <label><input type="checkbox">Shares a personal festival memory in connected sentences</label>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-09-cat.png@@" alt="">
+</section>
+
+<!-- ===================== 18 · TAKEAWAY ===================== -->
+<section class="slide end" data-label="Takeaway" data-notes="Read the five patterns together, chorally. Homework: the Practice at home activities (flash cards, complete the sentence, speaking cards, open the box, Tet reading). Thank the class.">
+  <div class="fr">
+    <span class="tag rv d1" style="align-self:flex-start;background:#fff">Takeaway</span>
+    <h2 class="t rv d2" style="margin-top:0">Every festival<br>has a story.</h2>
+    <p class="lead rv d3" style="max-width:740px;color:var(--gray-900)">Tell yours in English!</p>
+    <a class="home-link rv d4" href="./" data-home hidden>Practice at home ›</a>
+  </div>
+  <div class="card phrase-card rv d3">
+    <h3>Your festival language</h3>
+    <div class="phrase"><span class="disc">1</span>It takes place in …</div>
+    <div class="phrase"><span class="disc">2</span>It is held every …</div>
+    <div class="phrase"><span class="disc">3</span>It consists of …</div>
+    <div class="phrase"><span class="disc">4</span>People dress up and …</div>
+    <div class="phrase"><span class="disc">5</span>One special custom is …</div>
+  </div>
+  <img class="sticker rv d5" src="@@assets/khang-10-crown.png@@" alt="" style="left:110px;right:auto;top:auto;bottom:60px;height:210px">
+  <img class="rv d5" src="@@assets/logo-ise-lockup.png@@" alt="ISE" style="position:absolute;right:110px;bottom:50px;height:112px;background:#fff;border-radius:24px;padding:14px 22px">
+</section>
+
+</div>
+</div>
+
+<!-- Presenter chrome -->
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 19</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="notesBtn" aria-label="Toggle teacher notes">NOTES</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle">Notes</b><div id="notesText"></div><div class="help">← → or Space: slides · 1–9: reveal · T: timer · R: reset slide · N: notes · F: full screen</div></div>
+
+<script>
+/* ===========================================
+   ANSWERS AND CONTENT (kept apart from the slides)
+   =========================================== */
+var KEY = {
+  actions: ['Watch fireworks', 'Give lucky money', 'Visit relatives', 'Have a reunion meal', 'Dress up', 'Watch a parade'],
+  dlg: {
+    q1: { options: ['Tet', 'Christmas', 'Mid-Autumn'], right: ['Tet'] },
+    q2: { options: ['At the beginning of the lunar new year', 'At the end of the summer', 'In December'], right: ['At the beginning of the lunar new year'] },
+    q3: { options: ['visit relatives', 'watch a parade', 'exchange well wishes', 'go to the beach', 'have a reunion meal', 'receive lucky money'],
+          right: ['visit relatives', 'exchange well wishes', 'have a reunion meal', 'receive lucky money'] }
+  },
+  readA: ['At Sydney harbour, on New Year’s Eve.', 'A spectacular fireworks display, for almost fifteen minutes.', 'Families with younger children (‘Family fireworks’).'],
+  readB: ['In the city of Edinburgh, in 180 places.', 'August and early September, for almost six weeks.', 'At least six different festivals.', 'The Fringe: up to 500 performances a day.'],
+  readC: ['Every year, between 21 January and 20 February.', 'Money from their parents in red envelopes, to bring them luck.', 'A family meal, dressing up, and money in red envelopes.'],
+  mfu: [
+    ['The Sydney fireworks display ', 'is held every year', '.', 'Date'],
+    ['It ', 'takes place every year between 21 January and 20 February', '.', 'Date'],
+    ['It ', 'consists of at least six different festivals', '.', 'Activities'],
+    ['A large number of boats ', 'parade around the harbour', '.', 'Activities'],
+    ['Children receive money in red envelopes to ', 'bring them luck', '.', 'Tradition'],
+    ['Another popular ', 'custom', ' is to put two-line poems on the gates.', 'Tradition']
+  ],
+  vocab: {
+    core: [
+      { w: 'celebrate', stress: 'CEL·e·brate', mean: 'do something enjoyable on a special day', vi: 'ăn mừng, kỷ niệm', ex: 'We celebrate Tet with our families.', form: 'verb · celebrate + an event · noun: a celebration', ccq: 'Do we celebrate sad days?', a: 'No. Happy or special days.' },
+      { w: 'festival', stress: 'FES·ti·val', mean: 'a number of special events, often continuing for several days', vi: 'lễ hội', ex: 'Tet is a traditional festival.', form: 'noun · a traditional / an arts / a music festival', ccq: 'Is a festival one short event?', a: 'Usually no. Several events, often for days.' },
+      { w: 'take place', stress: 'take PLACE', mean: 'happen', vi: 'diễn ra', ex: 'The festival takes place every year.', form: 'event + takes place + when / where · never passive', ccq: 'Can we say “The festival is taken place”?', a: 'No. The festival takes place.' },
+      { w: 'be held', stress: 'be HELD', mean: 'be organised', vi: 'được tổ chức', ex: 'The event is held in January or February.', form: 'passive: people hold an event → the event is held', ccq: 'Who holds the event: the people or the event?', a: 'The people. The event is held.' },
+      { w: 'consist of', stress: 'con·SIST of', mean: 'be made of', vi: 'bao gồm', ex: 'The celebration consists of several activities.', form: 'consist of + nouns / -ing · never passive', ccq: '“It consists of music and dancing.” Are music and dancing parts of it?', a: 'Yes.' },
+      { w: 'fireworks display', stress: 'FIRE·works dis·PLAY', mean: 'a show of fireworks for people to watch', vi: 'màn bắn pháo hoa', ex: 'We watched a spectacular fireworks display.', form: 'noun · watch / see a fireworks display', ccq: 'Is it usually in the day or at night?', a: 'At night.' },
+      { w: 'parade', stress: 'pa·RADE', mean: 'move around as part of a group, often to celebrate something', vi: 'cuộc diễu hành; diễu hành', ex: 'People watched a parade in the streets.', form: 'noun and verb · watch a parade · boats parade around the harbour', ccq: 'Do people stand still in a parade?', a: 'No. They move through the streets.' },
+      { w: 'dress up', stress: 'dress UP', mean: 'wear special clothes', vi: 'ăn mặc đẹp, diện đồ', ex: 'Many people dress up for special occasions.', form: 'phrasal verb · dress up for + an occasion · dress up in + clothes', ccq: 'Do you dress up to go to bed?', a: 'No. For special occasions.' },
+      { w: 'tradition', stress: 'tra·DI·tion', mean: 'a very old custom that has continued for a long time', vi: 'truyền thống', ex: 'Giving lucky money is a Tet tradition.', form: 'noun · adjective: traditional · It is traditional to …', ccq: 'Is a tradition new?', a: 'No. It is very old.' },
+      { w: 'custom', stress: 'CUS·tom', mean: 'something that people usually do', vi: 'phong tục', ex: 'Visiting relatives is a common custom.', form: 'noun · adjective: customary · It is customary to …', ccq: 'Is a custom something people usually do?', a: 'Yes.' }
+    ],
+    tet: [
+      { w: 'family reunion', stress: 'FAM·i·ly re·UN·ion', mean: 'a time when family members come together again', vi: 'sum họp gia đình', ex: 'Many families have a reunion meal at Tet.', form: 'noun · have a family reunion · a reunion meal', ccq: 'Is a family reunion a time to be alone?', a: 'No. The family is together.' },
+      { w: 'lucky money', stress: 'LUCK·y MON·ey', mean: 'money in a red envelope that brings good wishes', vi: 'tiền lì xì', ex: 'Children often receive lucky money.', form: 'noun · give / receive lucky money', ccq: 'What colour is the envelope?', a: 'Red.' },
+      { w: 'visit relatives', stress: 'VIS·it REL·a·tives', mean: 'go to see the people in your family', vi: 'thăm họ hàng', ex: 'We usually visit relatives at Tet.', form: 'verb + noun · relatives = family members', ccq: 'Are relatives your family or your neighbours?', a: 'Your family.' },
+      { w: 'exchange well wishes', stress: 'ex·CHANGE well WISH·es', mean: 'say kind wishes to each other', vi: 'chúc nhau những lời tốt đẹp', ex: 'We visit relatives and exchange well wishes.', form: 'exchange = give and receive · exchange gifts / wishes', ccq: 'Do we say good things or bad things?', a: 'Good things: Happy New Year! Good health!' }
+    ]
+  },
+  stations: ['parade', 'fireworks display', 'family reunion', 'traditional clothes'],
+  clues: [
+    ['A group of people walking through the streets to celebrate something.', 0, 'People watched a parade in the streets.'],
+    ['Children watch it on the street, with music and drums.', 0, 'There is a big parade on the first day.'],
+    ['A show of coloured lights and loud bangs in the night sky.', 1, 'We watched a spectacular fireworks display.'],
+    ['It lights up the sky at midnight on New Year’s Eve.', 1, 'The fireworks display takes place at midnight.'],
+    ['The whole family comes home and eats together.', 2, 'Tet is a time for family reunion.'],
+    ['Grandparents, parents and children are together again after a long time.', 2, 'We have a family reunion every year.'],
+    ['Special clothes, like an ao dai, that people wear for festivals.', 3, 'Many people dress up in traditional clothes for Tet.'],
+    ['Very old styles of clothes that people still wear today.', 3, 'My grandmother wears traditional clothes at Tet.']
+  ],
+  cards: ['Watch fireworks', 'Give lucky money', 'Visit relatives', 'Have a reunion meal', 'Dress up in traditional clothes', 'Watch a parade', 'Decorate the house with flowers', 'Make banh chung', 'Exchange well wishes', 'Clean the house before Tet'],
+  ex1: {
+    rows: ['A display is a show for people to ___ .', 'If you are involved in an activity, you are ___ in it.', 'If you can have up to 25 people, 25 people is the ___ .', 'If an event is spectacular, it looks very good or ___ .', 'A harbour is a place where ___ are kept.', 'If people parade round the streets, they ___ round the streets in a group.'],
+    answers: [['watch'], ['participating'], ['maximum'], ['exciting'], ['ships'], ['move']],
+    why: ['display: a show for people to watch', 'involved: included (in an event or activity)', 'up to: the maximum (is 500)', 'spectacular: looking extremely good or exciting', 'harbour: area of water where ships are kept', 'parade: move around as part of a group']
+  },
+  ex2: {
+    rows: [['The festival happens in the summer.', 'TAKE'], ['The children wear special clothes.', 'DRESS'], ['People come from everywhere in Japan.', 'ALL'], ['They hold the event every year.', 'HELD'], ['Do you do anything special for your birthday?', 'CELEBRATE'], ['The festival happens every year.', 'ANNUAL']],
+    answers: [['The festival takes place in the summer.'], ['The children dress up.'], ['People come from all over Japan.'], ['The event is held every year.'], ['Do you do anything special to celebrate your birthday?'], ['It is an annual festival.', 'The festival is an annual festival.']]
+  },
+  /* Exercise 3: NOT from an official key (the page has none). Check with the teacher's book. */
+  ex3suggested: ['festival', 'lasts', 'takes', 'celebrates', 'consists', 'spectacular', 'gather', 'Firework'],
+  target: [/\btak(e|es|ing)\s+place\b|\btook\s+place\b/i, /\b(is|are|was|were|be|been)\s+held\b/i, /\bconsists?\s+of\b|\bconsisted\s+of\b/i, /\bcelebrat\w*/i,
+    /\btradition\w*/i, /\bcustom\w*/i, /\bfestival\b/i, /\bfireworks?\b/i, /\bparade\b/i, /\bdress(es|ed)?\s+up\b/i, /\breunion\b/i,
+    /\blucky\s+money\b/i, /\brelatives\b/i, /\bwell\s+wishes\b/i, /\blasts?\b/i, /\bannual\b/i]
+};
+
+/* ===========================================
+   STAGE SCALING: fit 1920×1080 to the window
+   =========================================== */
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){
+    var s=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')';
+  }
+  addEventListener('resize',fit);fit();
+})();
+
+/* ===========================================
+   HELPERS
+   =========================================== */
+function $(sel,root){return (root||document).querySelector(sel)}
+function $$(sel,root){return [].slice.call((root||document).querySelectorAll(sel))}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function norm(s){return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\bit's\b/g,'it is').replace(/\bdon't\b/g,'do not').replace(/[.,!?;:"]/g,'').replace(/\s+/g,' ').trim()}
+function get(path){return path.split('.').reduce(function(o,k){return o&&o[k]},KEY)}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function onReset(s,fn){s.addEventListener('deck-reset',fn)}
+
+/* ===========================================
+   SLIDE WIDGETS
+   =========================================== */
+
+/* TPR: guess the festival action */
+(function(){
+  var s=$('#s-action'),card=$('.tpr',s),order=[],i=-1;
+  var all=$('.all6',s);KEY.actions.forEach(function(a){all.append(el('span','pill',a))});
+  function next(){
+    if(++i>=order.length){order=shuffle(KEY.actions);i=0}
+    card.classList.remove('open');
+    setTimeout(function(){$('[data-action]',card).textContent=order[i]},150);
+    $('[data-count]',card).textContent='Action '+(i+1)+' of '+order.length;
+  }
+  $('[data-do=next]',s).onclick=next;
+  $('[data-do=reveal]',s).onclick=function(){if(i<0)next();card.classList.add('open')};
+  $('[data-do=say]',s).onclick=function(){if(i>=0)speak(order[i])};
+  $('[data-do=all]',s).onclick=function(e){all.hidden=!all.hidden;e.currentTarget.classList.toggle('open',!all.hidden)};
+  onReset(s,function(){order=[];i=-1;card.classList.remove('open');$('[data-count]',card).textContent='Tap Next action';all.hidden=true;$('[data-do=all]',s).classList.remove('open')});
+})();
+
+/* Dialogue: choice questions with instant feedback */
+(function(){
+  var s=$('#s-dlg');
+  function build(){
+    $$('[data-q]',s).forEach(function(box){
+      var q=KEY.dlg[box.dataset.q];box.innerHTML='';
+      q.options.forEach(function(o){
+        var b=el('button','ch',o);
+        b.onclick=function(){b.classList.add(q.right.indexOf(o)>=0?'ok':'no')};
+        box.append(b);
+      });
+    });
+  }
+  build();
+  $('[data-do=reveal]',s).onclick=function(){$$('[data-q]',s).forEach(function(box){var q=KEY.dlg[box.dataset.q];$$('.ch',box).forEach(function(b){if(q.right.indexOf(b.textContent)>=0)b.classList.add('ok')})})};
+  $('[data-do=kl]',s).onclick=function(e){e.currentTarget.classList.toggle('open')};
+  $('[data-do=listen]',s).onclick=function(){speak($$('.bub',s).map(function(b){return b.textContent}).join(' '))};
+  onReset(s,function(){build();$('.kl-btn',s).classList.remove('open')});
+})();
+
+/* Readings: tap a word for its meaning from the book */
+$$('.s-read').forEach(function(s){
+  var gloss=$('.gloss',s);
+  $$('.w',s).forEach(function(w){
+    w.onclick=function(){
+      $$('.w.on',s).forEach(function(x){x.classList.remove('on')});w.classList.add('on');
+      gloss.innerHTML='';gloss.append(el('b',null,w.textContent),document.createTextNode(' — '+w.dataset.g));
+    };
+  });
+  onReset(s,function(){$$('.w.on',s).forEach(function(x){x.classList.remove('on')});gloss.textContent='Tap a yellow word to see its meaning.'});
+});
+
+/* Notice: date, activities or tradition? */
+(function(){
+  var s=$('#s-mfu'),box=$('.mfu',s);
+  KEY.mfu.forEach(function(r,n){
+    var row=el('div','card mfu-row'),sent=el('span','s');
+    sent.append(r[0],el('mark',null,r[1]),r[2]);
+    var chs=el('div','chs');
+    ['Date','Activities','Tradition'].forEach(function(lab){var b=el('button','ch',lab);b.onclick=function(){b.classList.add(lab===r[3]?'ok':'no')};chs.append(b)});
+    row.append(el('span','disc sm',n+1),sent,chs);box.append(row);
+  });
+  $$('[data-say]',s).forEach(function(b){b.onclick=function(){speak(b.dataset.say)}});
+  onReset(s,function(){$$('.ch',s).forEach(function(b){b.classList.remove('ok','no')})});
+})();
+
+/* Vocabulary discovery */
+(function(){
+  var s=$('#s-voc'),cur=null;
+  function show(v,btn){
+    cur=v;$$('.vb',s).forEach(function(b){b.classList.toggle('on',b===btn)});
+    ['w','stress','mean','vi','ccq'].forEach(function(k){$('[data-v='+k+']',s).textContent=v[k]});
+    $('[data-v=ex]',s).textContent=v.ex;
+    $('[data-v=form]',s).textContent=v.form;
+    var a=$('[data-v=ccqA]',s);a.textContent=v.a;a.hidden=true;
+  }
+  ['core','tet'].forEach(function(set){
+    var box=$('[data-set='+set+']',s);
+    KEY.vocab[set].forEach(function(v){var b=el('button','vb',v.w);b.onclick=function(){show(v,b)};box.append(b)});
+  });
+  $('[data-do=say]',s).onclick=function(){if(cur)speak(cur.w+'. '+cur.ex)};
+  $('[data-do=ccq]',s).onclick=function(){$('[data-v=ccqA]',s).hidden=false};
+  function first(){show(KEY.vocab.core[0],$('.vb',s))}
+  first();onReset(s,first);
+})();
+
+/* Move to the meaning */
+(function(){
+  var s=$('#s-move'),grid=$('.stns',s),order=[],i=-1,yes=0,no=0;
+  KEY.stations.forEach(function(w,n){var c=el('div','card stn');c.append(el('span','disc','ABCD'[n]),el('b',null,w));grid.append(c)});
+  function paint(){$('[data-yes]',s).textContent=yes;$('[data-no]',s).textContent=no}
+  $('[data-do=next]',s).onclick=function(){
+    if(++i>=order.length){order=shuffle(KEY.clues);i=0}
+    grid.classList.remove('shown');$$('.stn',grid).forEach(function(c){c.classList.remove('on')});
+    $('[data-n]',s).textContent='Clue '+(i+1);$('[data-clue]',s).textContent=order[i][0];$('[data-say]',s).textContent='';
+  };
+  $('[data-do=reveal]',s).onclick=function(){
+    if(i<0)return;var c=order[i];
+    grid.classList.add('shown');$$('.stn',grid).forEach(function(x,n){x.classList.toggle('on',n===c[1])});
+    var p=$('[data-say]',s);p.innerHTML='';p.append('Say a sentence: ',el('b',null,c[2]));
+  };
+  $('[data-do=yes]',s).onclick=function(){yes++;paint()};
+  $('[data-do=no]',s).onclick=function(){no++;paint()};
+  onReset(s,function(){order=[];i=-1;yes=no=0;paint();grid.classList.remove('shown');$('[data-n]',s).textContent='Clue';$('[data-clue]',s).textContent='Tap New clue to start.';$('[data-say]',s).textContent=''});
+})();
+
+/* Act it out */
+(function(){
+  var s=$('#s-act'),card=$('[data-card]',s),order=[],i=-1,peek=$('[data-do=peek]',s);
+  $('[data-do=draw]',s).onclick=function(){
+    if(++i>=order.length){order=shuffle(KEY.cards);i=0}
+    card.classList.remove('open');
+    setTimeout(function(){$('[data-action]',card).textContent=order[i]},150);
+    $('[data-count]',card).textContent='Card '+(i+1)+' · only the actor looks';
+    var t=$('.timer',s);t.reset();
+  };
+  function on(e){if(i<0)return;e.preventDefault();card.classList.add('peek')}
+  function off(){card.classList.remove('peek')}
+  peek.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(function(ev){peek.addEventListener(ev,off)});
+  $('[data-do=show]',s).onclick=function(){if(i>=0)card.classList.toggle('open')};
+  $('[data-do=level]',s).onclick=function(e){var p=$('[data-level]',s);p.hidden=!p.hidden;e.currentTarget.classList.toggle('open',!p.hidden)};
+  onReset(s,function(){order=[];i=-1;card.classList.remove('open','peek');$('[data-count]',card).textContent='Draw a card';$('[data-level]',s).hidden=true;$('.lvl-btn',s).classList.remove('open')});
+})();
+
+/* Textbook exercises 1 and 2: type, check, show, retry */
+function exercise(id,data,build){
+  var s=$('#'+id),box=$('.ex-rows',s),inputs=[];
+  data.rows.forEach(function(r,n){var row=build(r,n);box.append(row);inputs.push($('.inp',row))});
+  function clearMarks(){inputs.forEach(function(inp,n){inp.classList.remove('ok','no');var f=$('.fix',inp.closest('.ex'));if(f)f.textContent='';var w=$('.why',inp.closest('.ex'));if(w)w.hidden=true})}
+  function mark(n,showKey){
+    var inp=inputs[n];if(inp.disabled)return true;
+    var ok=data.answers[n].some(function(a){return norm(a)===norm(inp.value)});
+    inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok);
+    var f=$('.fix',inp.closest('.ex'));if(f&&!ok)f.textContent='→ '+data.answers[n][0];
+    var w=$('.why',inp.closest('.ex'));if(w)w.hidden=false;
+    return ok;
+  }
+  $('[data-do=check]',s).onclick=function(){
+    var right=0,total=0;inputs.forEach(function(inp,n){if(inp.disabled)return;total++;if(mark(n))right++});
+    $('[data-score]',s).textContent=right+' / '+total+' correct';
+  };
+  $('[data-do=show]',s).onclick=function(){inputs.forEach(function(inp,n){if(!inp.disabled){inp.value=data.answers[n][0];mark(n)}});$('[data-score]',s).textContent=''};
+  function retry(){inputs.forEach(function(inp){if(!inp.disabled)inp.value=''});clearMarks();$('[data-score]',s).textContent=''}
+  $('[data-do=retry]',s).onclick=retry;onReset(s,retry);
+}
+exercise('s-ex1',KEY.ex1,function(r,n){
+  var row=el('div','card ex'),sent=el('span','s'),parts=r.split('___'),inp=el('input','inp');
+  inp.setAttribute('aria-label','Answer '+(n+1));
+  if(n===0){inp.value='watch';inp.disabled=true}
+  sent.append(parts[0],inp,parts[1],el('span','fix'));
+  var why=el('span','why',KEY.ex1.why[n]);why.hidden=n!==0;
+  row.append(el('span','disc sm',n+1),sent,why);return row;
+});
+exercise('s-ex2',KEY.ex2,function(r,n){
+  var row=el('div','card ex'),wide=el('span','wide'),inp=el('input','inp');
+  inp.setAttribute('aria-label','Rewrite sentence '+(n+1));
+  if(n===0){inp.value='The festival takes place in the summer.';inp.disabled=true}
+  wide.append(inp,el('span','fix'));
+  row.append(el('span','disc sm',n+1),el('span','s',r[0]),el('span','cap',r[1]),wide);return row;
+});
+
+/* Exercise 3: suggested answers only (no official key) */
+(function(){
+  var s=$('#s-ex3'),inputs=$$('.inp',s);
+  inputs.forEach(function(inp,n){inp.setAttribute('aria-label','Blank '+(n+2))});
+  $('[data-do=show]',s).onclick=function(){inputs.forEach(function(inp,n){if(!inp.value)inp.value=KEY.ex3suggested[n]});$('[data-warn]',s).hidden=false};
+  function retry(){inputs.forEach(function(inp){inp.value=''});$('[data-warn]',s).hidden=true}
+  $('[data-do=retry]',s).onclick=retry;onReset(s,retry);
+})();
+
+/* Speaking: timer presets and sentence starters */
+(function(){
+  var s=$('#s-spk'),t=$('.timer',s);
+  $$('[data-presets] .btn',s).forEach(function(b){b.onclick=function(){t.dataset.sec=b.dataset.sec;t.reset()}});
+  $('[data-do=starters]',s).onclick=function(e){e.currentTarget.classList.toggle('open')};
+  onReset(s,function(){t.dataset.sec=60;t.reset();$('.st-btn',s).classList.remove('open')});
+})();
+
+/* Exit ticket: count target expressions; teacher checklist */
+(function(){
+  var s=$('#s-exit'),rows=$$('.exit-row',s),list=$('.checklist',s),boxes=$$('input[type=checkbox]',list);
+  $('[data-do=check]',s).onclick=function(){
+    var total=0;
+    rows.forEach(function(r){
+      var text=$('.stem',r).textContent+' '+$('.inp',r).value,f=$('.found',r);f.innerHTML='';
+      if(!$('.inp',r).value.trim()){f.textContent='Write or say an answer first.';return}
+      var hits=[];KEY.target.forEach(function(re){var m=$('.inp',r).value.match(re);if(m)hits.push(m[0].toLowerCase())});
+      if(!hits.length)f.textContent='Try a target expression: take place, is held, consists of, custom…';
+      hits.forEach(function(h){f.append(el('span',null,'✓ '+h))});total+=hits.length;
+    });
+    $('[data-score]',s).textContent='Target expressions: '+total+(total>=2?' ✓':' · aim for 2');
+  };
+  function tick(){$('[data-tick]',s).textContent=boxes.filter(function(b){return b.checked}).length+'/5'}
+  boxes.forEach(function(b){b.onchange=tick});
+  $('[data-do=list]',s).onclick=function(e){list.hidden=!list.hidden;e.currentTarget.classList.toggle('open',!list.hidden)};
+  function clear(){rows.forEach(function(r){$('.inp',r).value='';$('.found',r).innerHTML=''});$('[data-score]',s).textContent='Aim: at least 2 target expressions'}
+  $('[data-do=retry]',s).onclick=clear;
+  onReset(s,function(){clear();boxes.forEach(function(b){b.checked=false});tick();list.hidden=true;$('[data-do=list]',s).classList.remove('open')});
+})();
+
+/* Practice-at-home link: only inside the toolkit (lessons/lesson-09/slides.html) */
+if(/slides\.html$/.test(location.pathname))$('[data-home]').hidden=false;
+
+/* ===========================================
+   DECK ENGINE: navigation, reveals, timers, notes
+   =========================================== */
+(function(){
+  var slides=$$('.slide'),cur=0;
+  var count=$('#count'),progress=$('#progress');
+  var notes=$('#notes'),notesText=$('#notesText'),notesTitle=$('#notesTitle');
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    slides[cur].classList.remove('active','visible');
+    cur=i;
+    var s=slides[cur];
+    s.classList.add('active');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){s.classList.add('visible')})});
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    notesTitle.textContent=(cur+1)+' · '+(s.dataset.label||'');
+    notesText.textContent=s.dataset.notes||'';
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+
+  /* Reveal toggles: any .tap; .tap[data-key] fills its answer from KEY */
+  function toggle(el,force){
+    var open=typeof force==='boolean'?force:!el.classList.contains('open');
+    el.classList.toggle('open',open);
+    el.setAttribute('aria-pressed',open);
+    if(el.dataset.key){var a=$('.a',el)||el;a.textContent=open?get(el.dataset.key):''}
+  }
+  $$('.tap').forEach(function(el){
+    el.setAttribute('aria-pressed','false');
+    el.addEventListener('click',function(){toggle(el)});
+  });
+
+  /* Timers */
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  $$('.timer').forEach(function(t){
+    t.label=t.querySelector('span');
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){
+        t.left--;t.label.textContent=fmt(t.left);
+        if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done')}
+      },1000);
+    };
+    t.reset();
+    t.addEventListener('click',t.toggle);
+  });
+
+  function resetSlide(s){
+    $$('.tap',s).forEach(function(el){toggle(el,false)});
+    $$('.timer',s).forEach(function(t){t.reset()});
+    s.dispatchEvent(new Event('deck-reset'));
+  }
+
+  /* Keyboard (ignored while typing in an answer box; Esc leaves the box) */
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){if(e.key==='Escape')e.target.blur();return}
+    var k=e.key,s=slides[cur];
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=$$('.tap',s)[+k-1];if(t)toggle(t)}
+    else if(k==='r'||k==='R')resetSlide(s);
+    else if(k==='t'||k==='T'){var tm=$('.timer',s);if(tm)tm.toggle()}
+    else if(k==='n'||k==='N')notes.hidden=!notes.hidden;
+    else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  });
+
+  $('#prev').onclick=function(){show(cur-1)};
+  $('#next').onclick=function(){show(cur+1)};
+  $('#notesBtn').onclick=function(){notes.hidden=!notes.hidden};
+
+  /* Swipe (ignored when the swipe starts on a control) */
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,input,a,.passage')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+
+  var controls=$('#controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);wake();
+
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(start>0?start-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>
