@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 01 — A New Neighborhood</title>
+<!-- SOURCE FILE. Edit this, then run: perl _build/build.pl  (inlines fonts, icons and images from _build/assets into ../index.html, so it works offline) -->
+<style>
+/* ===========================================
+   FONTS: Be Vietnam Pro, embedded (works offline)
+   =========================================== */
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;src:url(@@assets/BeVietnamPro-Regular.ttf@@) format("truetype")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url(@@assets/BeVietnamPro-SemiBold.ttf@@) format("truetype")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;font-display:swap;src:url(@@assets/BeVietnamPro-Bold.ttf@@) format("truetype")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;font-display:swap;src:url(@@assets/BeVietnamPro-ExtraBold.ttf@@) format("truetype")}
+
+/* ===========================================
+   ISE TOKENS (same as the Lesson 08 and 12 decks)
+   =========================================== */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB; --blue:#2A7CD6; --blue-50:#E6F0FB;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE (viewport-base.css, in full)
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck-controls,.notes,.progress{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ===========================================
+   ICONS: offline SVG masks (take currentColor)
+   =========================================== */
+.ic{display:inline-block;flex:none;width:60px;height:60px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.i-timer{--m:url(@@assets/ic-timer.svg@@)}.i-phone{--m:url(@@assets/ic-phone.svg@@)}.i-eye{--m:url(@@assets/ic-eye.svg@@)}.i-eyeoff{--m:url(@@assets/ic-eyeoff.svg@@)}
+.i-shuffle{--m:url(@@assets/ic-shuffle.svg@@)}.i-reset{--m:url(@@assets/ic-reset.svg@@)}.i-check{--m:url(@@assets/ic-check.svg@@)}.i-x{--m:url(@@assets/ic-x.svg@@)}
+.i-left{--m:url(@@assets/ic-left.svg@@)}.i-right{--m:url(@@assets/ic-right.svg@@)}.i-highlighter{--m:url(@@assets/ic-highlighter.svg@@)}.i-book{--m:url(@@assets/ic-book.svg@@)}
+.i-bulb{--m:url(@@assets/ic-bulb.svg@@)}.i-users{--m:url(@@assets/ic-users.svg@@)}.i-zap{--m:url(@@assets/ic-zap.svg@@)}.i-hand{--m:url(@@assets/ic-hand.svg@@)}
+.i-message{--m:url(@@assets/ic-message.svg@@)}.i-thermo{--m:url(@@assets/ic-thermo.svg@@)}.i-pencil{--m:url(@@assets/ic-pencil.svg@@)}.i-clipboard{--m:url(@@assets/ic-clipboard.svg@@)}
+.i-repeat{--m:url(@@assets/ic-repeat.svg@@)}.i-home{--m:url(@@assets/ic-home.svg@@)}.i-briefcase{--m:url(@@assets/ic-briefcase.svg@@)}.i-help{--m:url(@@assets/ic-help.svg@@)}.i-flip{--m:url(@@assets/ic-flip.svg@@)}
+
+/* ===========================================
+   ISE CLASSROOM: SHARED COMPONENTS (Lesson 08)
+   =========================================== */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:disabled{cursor:default;opacity:.4}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.45)}
+.fr{position:absolute;inset:0;padding:64px 110px 70px;display:flex;flex-direction:column;gap:30px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.tag.tc{background:var(--gray-900);color:#fff;margin-left:12px}
+.tag.src{background:#fff;border:3px solid var(--gray-200);padding:5px 23px;margin-left:12px}
+.t{font-size:88px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:18px}
+.t.sm{font-size:72px;margin-top:14px}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:44px;line-height:1.35;color:var(--gray-700)}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:36px;box-shadow:var(--shadow-card)}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--ise-yellow);display:grid;place-items:center;font-size:44px;font-weight:800;flex:none}
+.disc.sm{width:64px;height:64px;font-size:32px}
+.disc.xs{width:52px;height:52px;font-size:26px}
+.band{background:var(--ise-yellow);border-radius:30px;font-size:46px;font-weight:600;padding:30px 44px;line-height:1.25}
+.pill{display:inline-block;font-size:38px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:14px 34px}
+.hl{background:var(--ise-yellow);padding:0 .2em;border-radius:.2em}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none}
+.logo-sm{position:absolute;right:70px;bottom:44px;height:70px}
+.pills{display:flex;flex-wrap:wrap;gap:18px}
+
+/* Action buttons (Lesson 08 "hl-btn" style) */
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;letter-spacing:.02em;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:14px 30px;white-space:nowrap;transition:background .2s,border-color .2s,transform .12s var(--ease-out)}
+.btn .ic{width:36px;height:36px}
+.btn:hover{border-color:var(--gray-900)}
+.btn:active{transform:scale(.97)}
+.btn.y,.btn.open,.btn[aria-pressed="true"]{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.btn.k{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.sm{font-size:24px;padding:9px 22px;gap:10px}
+.btn.sm .ic{width:28px;height:28px}
+.btn-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+
+/* --- Entrance: modest rise + stagger (ISE motion) --- */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+.lift{transition:transform .12s var(--ease-out),box-shadow .2s var(--ease-out)}
+.lift:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(30,32,31,.16)}
+.lift:active{transform:scale(.98)}
+
+/* Flip card: front face ↔ back face, cross-fade (no spin) */
+.flip{position:relative;border-radius:36px;box-shadow:0 14px 30px rgba(30,32,31,.12)}
+.flip .face{position:absolute;inset:0;display:flex;align-items:center;gap:32px;padding:0 44px;transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.flip .back{flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;opacity:0;transform:translateY(16px);pointer-events:none}
+.flip.open .front{opacity:0;transform:translateY(-16px);pointer-events:none}
+.flip.open .back{opacity:1;transform:none;pointer-events:auto}
+.flip .back small{font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.num-hint{position:absolute;top:20px;right:26px;font-size:22px;font-weight:800;opacity:.35}
+
+/* Timer pill: tap (or T) to start/pause; R resets the slide */
+.timer{display:inline-flex;align-items:center;gap:16px;font-size:44px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:14px 36px 14px 28px;font-variant-numeric:tabular-nums;transition:background .2s;align-self:flex-start}
+.timer .ic{width:44px;height:44px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+
+/* Self-check boxes (Lesson 08) */
+.check{display:flex;align-items:center;gap:30px;padding:22px 34px;background:#fff;border:2px solid var(--gray-100);border-radius:30px;box-shadow:var(--shadow-card);font-size:40px;font-weight:600;width:100%}
+.check .box{width:62px;height:62px;border:5px solid var(--gray-900);border-radius:14px;flex:none;display:grid;place-items:center;transition:background .2s}
+.check .box .ic{width:36px;height:36px;opacity:0;transition:opacity .2s}
+.check.open{border-color:var(--ise-yellow)}
+.check.open .box{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.check.open .box .ic{opacity:1}
+.check.mini{font-size:30px;padding:14px 22px;gap:18px;border-radius:22px}
+.check.mini .box{width:44px;height:44px;border-width:4px;border-radius:10px}
+.check.mini .box .ic{width:28px;height:28px}
+
+/* Teacher-only answer key: visible only in teacher mode with ANSWERS on */
+.key{display:none;background:var(--blue-50);border:3px dashed var(--blue);color:var(--gray-900);border-radius:24px;padding:16px 24px;font-size:26px;font-weight:600;line-height:1.4;z-index:20}
+.key b{color:var(--blue);letter-spacing:.08em;text-transform:uppercase;font-size:20px;display:block}
+body.teacher.answers .key{display:block}
+.t-only{display:none!important}
+body.teacher .t-only{display:inline-flex!important}
+
+/* Feedback colours */
+.fb{font-size:34px;font-weight:700;min-height:44px}
+.fb.ok{color:var(--green)}.fb.bad{color:var(--red)}.fb.info{color:var(--gray-600)}
+
+/* ===========================================
+   01 · COVER
+   =========================================== */
+.cover{background:var(--yellow-50)}
+.cover .logo{position:absolute;left:110px;top:70px;height:96px}
+.lesson-no{display:inline-block;margin-left:14px;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-700);background:#fff;border:3px solid var(--gray-100);border-radius:999px;padding:5px 24px}
+.title-block{position:absolute;left:110px;top:200px;width:1080px}
+.cover .title{font-size:136px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:28px 0 24px;text-transform:uppercase}
+.cover .title em{font-style:normal;color:var(--yellow-700)}
+.cover .sub{font-size:50px;font-weight:500;color:var(--gray-700);line-height:1.3}
+.obj{margin-top:34px;padding:30px 36px;display:flex;gap:26px;align-items:flex-start;background:#fff}
+.obj .ic{width:56px;height:56px;color:var(--yellow-700);margin-top:4px}
+.obj p{font-size:34px;font-weight:600;line-height:1.35}
+.obj small{display:block;font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+.panel{position:absolute;right:0;top:0;bottom:0;width:640px;background:var(--ise-yellow);display:flex;flex-direction:column;gap:26px;padding:70px 60px;justify-content:center}
+.scene{background:#fff;border-radius:36px;padding:26px;box-shadow:0 14px 30px rgba(30,32,31,.12)}
+.scene svg{display:block;width:100%;height:auto;max-height:none}
+.panel .mini{display:flex;gap:18px;align-items:center;background:var(--gray-900);color:#fff;border-radius:30px;padding:24px 30px;font-size:32px;font-weight:700;line-height:1.25}
+.panel .mini .ic{width:52px;height:52px;color:var(--ise-yellow)}
+
+/* ===========================================
+   02 · HOW TO PLAY
+   =========================================== */
+.howto{display:grid;grid-template-columns:1080px 1fr;gap:40px;flex:1}
+.steps{display:flex;flex-direction:column;gap:20px}
+.step{display:flex;align-items:center;gap:30px;padding:20px 34px}
+.step p{font-size:38px;font-weight:600;line-height:1.3}
+.step p b{font-weight:800}
+.side{padding:36px 40px;display:flex;flex-direction:column;gap:20px;background:var(--yellow-50);border-color:var(--yellow-100);align-self:start}
+.side h3{font-size:28px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.side .pill{font-size:34px;padding:12px 28px;align-self:flex-start}
+.respect{display:flex;gap:22px;align-items:center;background:var(--gray-50);border-radius:30px;padding:22px 30px;font-size:30px;font-weight:600;line-height:1.35;color:var(--gray-700)}
+.respect .ic{width:52px;height:52px;color:var(--gray-900)}
+
+/* ===========================================
+   03 · MIME & GUESS (mystery cards)
+   =========================================== */
+.mg{display:grid;grid-template-columns:1160px 1fr;gap:36px;flex:1;min-height:0}
+.mcard{position:relative;border-radius:40px;padding:48px 56px;display:flex;flex-direction:column;gap:22px;overflow:hidden;transition:background .3s,border-color .3s}
+.mcard[data-st="cover"],.mcard[data-st="guess"]{background:var(--gray-900);color:#fff;border-color:var(--gray-900);align-items:center;justify-content:center;text-align:center}
+.mcard[data-st="actor"]{background:var(--yellow-50);border:4px solid var(--ise-yellow)}
+.mcard[data-st="reveal"]{background:#fff;border:6px solid var(--green)}
+.mcard .q-big{width:220px;height:220px;border-radius:50%;background:var(--ise-yellow);color:var(--gray-900);display:grid;place-items:center;font-size:150px;font-weight:800;line-height:1}
+.mcard .q-big .ic{width:120px;height:120px}
+.mcard .cnum{position:absolute;top:30px;left:44px;font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.mcard h3{font-size:64px;font-weight:800;line-height:1.1}
+.mcard .say{font-size:40px;font-weight:600;line-height:1.35;opacity:.85;max-width:900px}
+.mode-chip{display:inline-flex;align-items:center;gap:14px;align-self:flex-start;font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:10px 24px;background:var(--gray-900);color:#fff}
+.mode-chip .ic{width:34px;height:34px;color:var(--ise-yellow)}
+.mode-chip.v{background:var(--blue);}
+.mode-chip.v .ic{color:#fff}
+.cond{font-size:104px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.cue{font-size:42px;font-weight:600;line-height:1.35;color:var(--gray-700)}
+.clues{list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:c}
+.clues li{font-size:33px;font-weight:600;line-height:1.3;display:flex;gap:18px;counter-increment:c}
+.clues li::before{content:counter(c);flex:none;width:46px;height:46px;border-radius:50%;background:var(--ise-yellow);display:grid;place-items:center;font-size:24px;font-weight:800;margin-top:-2px}
+.model{background:var(--ise-yellow);border-radius:30px;padding:26px 36px;font-size:44px;font-weight:700;line-height:1.3}
+.model small{display:block;font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-bottom:6px}
+.it-is{font-size:30px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.mcard .btn{margin-top:10px}
+.mcard[data-st="actor"] .btn,.mcard[data-st="reveal"] .btn{align-self:flex-start}
+.mside{display:flex;flex-direction:column;gap:22px}
+.mside .box{padding:28px 32px;display:flex;flex-direction:column;gap:14px}
+.mside h3{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.mside .pill{font-size:30px;padding:10px 24px;align-self:flex-start}
+.mside .ans-frames{font-size:30px;font-weight:600;color:var(--gray-700);line-height:1.4}
+.dots{display:flex;gap:12px;align-items:center}
+.dots i{width:22px;height:22px;border-radius:50%;background:var(--gray-200)}
+.dots i.done{background:var(--green)}
+.dots i.cur{background:var(--gray-900);transform:scale(1.25)}
+.ctl-row{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.wrapup{position:absolute;left:110px;right:110px;top:250px;bottom:150px;z-index:30;border-radius:40px;background:var(--ise-yellow);padding:60px 70px;display:flex;flex-direction:column;justify-content:center;gap:34px;box-shadow:0 30px 60px rgba(30,32,31,.25);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+.s-mime:has(.wu-btn.open) .wrapup{opacity:1;transform:none;pointer-events:auto}
+.wrapup h3{font-size:30px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.wrapup .bigq{font-size:66px;font-weight:800;line-height:1.15}
+.wrapup .bridge{font-size:38px;font-weight:600;line-height:1.4;background:#fff;border-radius:30px;padding:28px 36px}
+.mkey{position:absolute;left:1010px;top:60px;width:480px}
+
+/* ===========================================
+   04 · DIALOGUE (Mary yellow, Brad grey: Lesson 08 style)
+   =========================================== */
+.dlg{display:flex;flex-direction:column;gap:8px}
+.ln{display:flex;align-items:center;gap:20px;transition:opacity .25s}
+.who{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;flex:none}
+.ln.m .who{background:var(--ise-yellow)}.ln.b .who{background:var(--gray-900);color:#fff}
+.bub{font-size:31px;font-weight:600;padding:8px 24px;border-radius:28px;line-height:1.3}
+.ln.m .bub{background:var(--yellow-100)}
+.ln.b{padding-left:60px}
+.ln.b .bub{background:var(--gray-50);border:2px solid var(--gray-100)}
+.kl{border-radius:.2em;padding:0 .1em;transition:background .25s var(--ease-out);display:inline;font-weight:inherit;text-align:inherit;line-height:inherit;border-bottom:3px dotted rgba(30,32,31,.25)}
+.kl.on,.s-dlg.allkp .kl{background:var(--ise-yellow);border-bottom-color:transparent}
+.mask{color:var(--gray-500);letter-spacing:.06em;cursor:pointer}
+.s-dlg.reading .ln{opacity:.28}
+.s-dlg.reading .ln.now{opacity:1}
+.s-dlg.reading .ln.now .bub{box-shadow:0 0 0 5px var(--gray-900)}
+.dl-tools{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;max-width:900px;margin-top:10px}
+.readbar{display:none;align-items:center;gap:14px}
+.s-dlg.reading .readbar{display:inline-flex}
+
+/* ===========================================
+   05 · COMPREHENSION + NOTICING
+   =========================================== */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1}
+.col h3{font-size:28px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600);margin-bottom:16px}
+.qa{display:flex;gap:24px;align-items:flex-start;padding:22px 30px;width:100%;margin-bottom:16px}
+.qa .q{font-size:36px;font-weight:700;line-height:1.3}
+.qa .a{display:block;font-size:32px;font-weight:700;color:var(--yellow-700);line-height:1.3;max-height:0;overflow:hidden;opacity:0;transition:opacity .3s,max-height .3s}
+.qa .a::before{content:"→ "}
+.qa.open{border-color:var(--ise-yellow)}
+.qa.open .a{max-height:120px;opacity:1;margin-top:8px}
+.qa .hint{display:block;font-size:22px;font-weight:700;color:var(--gray-500);margin-top:6px;letter-spacing:.04em}
+.qa.open .hint{display:none}
+
+/* ===========================================
+   06 · SPOT THEM   07 · FLASHCARDS
+   =========================================== */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1}
+.tile{background:#fff;border:2px solid var(--gray-100)}
+.tile .front{flex-direction:column;justify-content:center;gap:14px;padding:24px;text-align:center}
+.tile .front b{font-size:44px;font-weight:800;line-height:1.1}
+.tile .front .stress{font-size:28px}
+.tile .back{padding:24px 32px;border-radius:34px;gap:8px}
+.tile .back span{font-size:31px;font-weight:600;line-height:1.3}
+.tile.yes .back{background:var(--ise-yellow)}
+.tile.no .back{background:var(--gray-50)}
+.stress{font-size:34px;font-weight:600;color:var(--gray-600);letter-spacing:.02em}
+.stress b{color:var(--gray-900);font-weight:800;background:var(--yellow-100);border-radius:.2em;padding:0}
+.fc-wrap{display:grid;grid-template-columns:1200px 1fr;gap:40px;flex:1;min-height:0}
+.fc{position:relative;border-radius:40px;border:2px solid var(--gray-100);box-shadow:0 18px 40px rgba(30,32,31,.12);background:#fff;overflow:hidden}
+.fc .face{position:absolute;inset:0;padding:40px 60px;display:flex;flex-direction:column;justify-content:center;gap:20px;transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.fc .bk{opacity:0;transform:translateY(16px);pointer-events:none;background:var(--yellow-50)}
+.fc.open .fr2{opacity:0;transform:translateY(-16px);pointer-events:none}
+.fc.open .bk{opacity:1;transform:none;pointer-events:auto}
+.fc .lbl{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500)}
+.fc .expr{font-size:96px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.fc .guess{display:inline-flex;align-items:center;gap:14px;font-size:32px;font-weight:700;color:var(--gray-600)}
+.fc .guess .ic{width:40px;height:40px;color:var(--yellow-700)}
+.fc .mean{font-size:54px;font-weight:800;line-height:1.15}
+.fc .exm{font-size:38px;font-weight:600;line-height:1.35;color:var(--gray-700);border-left:8px solid var(--ise-yellow);padding-left:26px}
+.fc .use{font-size:30px;font-weight:600;line-height:1.35;background:#fff;border-radius:24px;padding:16px 24px;display:flex;gap:16px;align-items:flex-start}
+.fc .use .ic{width:38px;height:38px;color:var(--yellow-700);margin-top:2px}
+.fc-side{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.fc-count{font-size:72px;font-weight:800;font-variant-numeric:tabular-nums}
+.fc-count small{font-size:36px;color:var(--gray-500)}
+
+/* ===========================================
+   08 · WORD MAGNETS
+   =========================================== */
+.sel{display:flex;gap:14px;margin-top:22px}
+.sel button{width:76px;height:76px;border-radius:50%;border:3px solid var(--gray-200);background:#fff;font-size:34px;font-weight:800;display:grid;place-items:center;text-align:center}
+.sel button.cur{background:var(--gray-900);color:#fff;border-color:var(--gray-900)}
+.sel button.solved{border-color:var(--green);background:var(--green-50)}
+.sel button.cur.solved{background:var(--green);color:#fff}
+.zone{border-radius:32px;padding:26px 30px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;align-content:center;min-height:170px;transition:background .2s,border-color .2s}
+.zone.ans{background:var(--yellow-50);border:4px dashed var(--yellow-700)}
+.zone.ans.solved{border:4px solid var(--green);background:var(--green-50)}
+.zone.bank{background:var(--gray-50);border:4px solid var(--gray-50);min-height:150px}
+.zone.hover{border-color:var(--gray-900)}
+.zone .ph{font-size:32px;font-weight:600;color:var(--gray-500)}
+.mag{font-size:46px;font-weight:800;background:#fff;border:3px solid var(--gray-200);border-radius:18px;padding:12px 28px;box-shadow:0 6px 0 var(--gray-200),0 10px 20px rgba(30,32,31,.08);touch-action:none;user-select:none;-webkit-user-select:none;transition:border-color .2s,background .2s;position:relative;text-align:center}
+.mag.drag{z-index:50;pointer-events:none;box-shadow:0 18px 36px rgba(30,32,31,.25);transition:none}
+.mag.ok{border-color:var(--green);background:var(--green-50);box-shadow:0 6px 0 var(--green)}
+.mag.bad{border-color:var(--red);background:var(--red-50);box-shadow:0 6px 0 var(--red)}
+.stop{font-size:60px;font-weight:800;margin-left:-8px}
+.zlbl{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:-16px}
+.hint-line{font-size:32px;font-weight:600;color:var(--gray-700)}
+.hint-line b{background:var(--yellow-100);border-radius:.2em;padding:0 .2em}
+.score{font-size:32px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:12px 28px;white-space:nowrap}
+
+/* ===========================================
+   09 · SOUND NATURAL
+   =========================================== */
+.sn{display:grid;grid-template-columns:1.12fr 1fr;gap:40px;flex:1}
+.pr{display:flex;flex-direction:column;gap:12px;padding:26px 32px;margin-bottom:20px}
+.pr .feat{font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.pr .sent{font-size:50px;font-weight:600;line-height:1.25}
+.pr .sent .s{font-weight:800;background:var(--yellow-100);border-radius:.2em;padding:0 .08em;text-transform:uppercase;transition:background .15s,transform .15s;display:inline-block}
+.pr .sent .lk{font-weight:800;color:var(--yellow-700);display:inline-block;transition:transform .15s}
+.pr .sent .beat{background:var(--ise-yellow);transform:scale(1.12)}
+.pr .sent .lk.beat{background:none;color:var(--gray-900)}
+.pr .row2{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.pr .row2 span{font-size:28px;font-weight:600;color:var(--gray-600)}
+.call{padding:32px 38px;display:flex;flex-direction:column;gap:14px;background:var(--yellow-50);border-color:var(--yellow-100)}
+.call h3{font-size:28px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.cl{display:flex;gap:18px;align-items:flex-start;font-size:33px;font-weight:600;line-height:1.3}
+.cl .who{width:54px;height:54px;font-size:24px}
+.cl.a .who{background:var(--ise-yellow)}.cl.b .who{background:var(--gray-900);color:#fff}
+.cl .fn{display:none;color:var(--gray-600);font-style:italic}
+.call.noframes .cl .fr3{display:none}
+.call.noframes .cl .fn{display:inline}
+
+/* ===========================================
+   10 · READING   11 · BELIEVE IT OR NOT
+   =========================================== */
+.exc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ex{position:relative;padding:20px 22px 20px 22px;display:flex;gap:16px;align-items:flex-start;min-height:176px;border:3px solid var(--gray-100);transition:border-color .25s,background .25s,opacity .25s}
+.ex p{font-size:27px;font-weight:600;line-height:1.3}
+.ex .disc{width:48px;height:48px;font-size:24px}
+.ex.src-card{background:var(--yellow-50);border:3px dashed var(--yellow-700)}
+.ex.src-card p{font-size:26px}
+.exc.focus .ex{opacity:.35}
+.exc.focus .ex.lit{opacity:1;border-color:var(--green);background:var(--green-50)}
+.intro{position:absolute;left:110px;right:110px;top:230px;bottom:70px;z-index:30;background:#fff;border:4px solid var(--ise-yellow);border-radius:40px;box-shadow:0 30px 60px rgba(30,32,31,.22);padding:44px 60px;display:flex;flex-direction:column;gap:22px;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+.slide:has(.intro-btn.open) .intro{opacity:1;transform:none;pointer-events:auto}
+.intro .tag{align-self:flex-start}
+.intro p{font-size:34px;font-weight:500;line-height:1.45}
+.intro-box{background:var(--blue-50);border-radius:28px;padding:22px 32px;display:flex;flex-direction:column;gap:10px}
+.intro-box p{font-size:30px}
+.close-hint{font-size:24px;font-weight:700;color:var(--gray-500)}
+.ex.src-card{text-align:left;width:100%}
+.qbar{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.qb{padding:18px 22px;border:3px solid var(--gray-100);border-radius:26px;background:#fff;box-shadow:var(--shadow-card);font-size:26px;font-weight:700;line-height:1.3;display:flex;flex-direction:column;gap:6px}
+.qb .ansr{font-size:26px;color:var(--green);display:none}
+.qb.open{border-color:var(--green)}
+.qb.open .ansr{display:block}
+.bel{display:grid;grid-template-columns:1020px 1fr;gap:36px;flex:1;min-height:0}
+.pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:start}
+.pk{display:flex;align-items:center;gap:14px;padding:16px 18px;border:3px solid var(--gray-100);border-radius:24px;background:#fff;font-size:27px;font-weight:700;line-height:1.2;min-height:96px;transition:border-color .2s,background .2s}
+.pk .disc{width:46px;height:46px;font-size:22px}
+.pk.on{border-color:var(--gray-900);background:var(--yellow-50)}
+.pk:disabled{opacity:.45}
+.stabs{display:flex;gap:12px;margin-top:20px}
+.stabs button{font-size:26px;font-weight:800;border:3px solid var(--gray-200);border-radius:999px;padding:10px 24px;background:#fff}
+.stabs button.cur{background:var(--gray-900);color:#fff;border-color:var(--gray-900)}
+.picks{display:flex;flex-direction:column;gap:14px}
+.picks h3{font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.pc{padding:16px 20px;display:flex;flex-direction:column;gap:10px;border-radius:26px}
+.pc p{font-size:25px;font-weight:600;line-height:1.3}
+.pc p b{font-weight:800}
+.cats{display:flex;gap:8px}
+.cats button{font-size:20px;font-weight:800;border:3px solid var(--gray-200);border-radius:999px;padding:8px 14px;background:#fff;white-space:nowrap}
+.cats button.on[data-c="b"]{background:var(--green);border-color:var(--green);color:#fff}
+.cats button.on[data-c="u"]{background:var(--red);border-color:var(--red);color:#fff}
+.cats button.on[data-c="n"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.empty-pick{font-size:26px;font-weight:600;color:var(--gray-500);padding:18px 20px;border:3px dashed var(--gray-200);border-radius:26px}
+.disc-prompt{background:var(--ise-yellow);border-radius:26px;padding:18px 24px;font-size:28px;font-weight:700;line-height:1.35;display:none}
+.disc-prompt.show{display:block}
+
+/* ===========================================
+   12–14 · ROLE-PLAY
+   =========================================== */
+.metro{position:relative;padding:22px 40px 18px;background:var(--gray-50);border-radius:36px}
+.metro .track{position:absolute;left:150px;right:150px;top:50px;height:10px;border-radius:5px;background:var(--gray-900)}
+.stations{position:relative;display:flex;justify-content:space-between}
+.st{display:flex;flex-direction:column;align-items:center;gap:10px;width:240px}
+.st i{width:44px;height:44px;border-radius:50%;background:#fff;border:8px solid var(--gray-900)}
+.st.hot i{background:var(--ise-yellow);width:52px;height:52px;margin-top:-4px}
+.st b{font-size:27px;font-weight:700;text-align:center;line-height:1.2}
+.st b small{display:block;font-size:22px;color:var(--gray-500)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:30px;flex:1}
+.role{border:2px solid var(--gray-100);background:#fff}
+.role.b{background:var(--gray-900);color:#fff;border-color:var(--gray-900)}
+.role .front{justify-content:center;flex-direction:column;text-align:center;gap:18px}
+.role .front .disc{width:110px;height:110px;font-size:58px}
+.role.b .front .disc{background:#fff;color:var(--gray-900)}
+.role .front b{font-size:48px;font-weight:800}
+.role .front small{display:block;font-size:28px;font-weight:600;opacity:.6}
+.role .back{padding:30px 42px;gap:12px}
+.role .back p{font-size:31px;font-weight:600;line-height:1.35}
+.role .back ol{list-style:none;display:flex;flex-direction:column;gap:6px;counter-reset:r}
+.role .back li{font-size:30px;font-weight:600;line-height:1.3;counter-increment:r;display:flex;gap:14px}
+.role .back li::before{content:counter(r);flex:none;width:40px;height:40px;border-radius:50%;background:var(--ise-yellow);color:var(--gray-900);display:grid;place-items:center;font-size:22px;font-weight:800}
+.round-pill{font-size:30px;font-weight:800;background:var(--ise-yellow);border-radius:999px;padding:12px 28px;white-space:nowrap}
+.ev-wrap{display:grid;grid-template-columns:1100px 1fr;gap:36px;flex:1;min-height:0}
+.ev{border-radius:40px;padding:46px 56px;display:flex;flex-direction:column;gap:22px;justify-content:center;transition:background .3s}
+.ev.hidden{background:var(--gray-900);color:#fff;align-items:center;text-align:center;border-color:var(--gray-900)}
+.ev.hidden .ic{width:110px;height:110px;color:var(--ise-yellow)}
+.ev.hidden p{font-size:40px;font-weight:600;line-height:1.35;opacity:.85}
+.ev.shown{background:var(--yellow-50);border:4px solid var(--ise-yellow)}
+.ev .evno{font-size:28px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow-700)}
+.ev h3{font-size:80px;font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.ev .evt{font-size:42px;font-weight:600;line-height:1.35}
+.ev .evf{font-size:32px;font-weight:600;line-height:1.35;color:var(--gray-700);background:#fff;border-radius:24px;padding:18px 26px;display:flex;gap:16px}
+.ev .evf .ic{width:40px;height:40px;color:var(--yellow-700)}
+.tl{display:grid;grid-template-columns:1fr;gap:8px}
+.tl .check.mini{font-size:27px;padding:9px 20px;box-shadow:none}
+.rub{display:grid;grid-template-columns:1fr auto;gap:14px 30px;align-items:center}
+.rub .crit{font-size:36px;font-weight:600;line-height:1.3}
+.pts{display:flex;gap:10px}
+.pts button{width:70px;height:70px;border-radius:50%;border:3px solid var(--gray-200);background:#fff;font-size:32px;font-weight:800;text-align:center}
+.pts button.on{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.total{font-size:120px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.total small{font-size:50px;color:var(--gray-500)}
+
+/* ===========================================
+   15 · EXIT TICKET
+   =========================================== */
+.exit{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;flex:1}
+.ex-pills{display:none;flex-wrap:wrap;gap:14px}
+.s-exit:has(.exbtn.open) .ex-pills{display:flex}
+.ex-pills .pill{font-size:30px;padding:10px 24px}
+
+/* ===========================================
+   16 · HOMEWORK
+   =========================================== */
+.hw-tabs{display:flex;gap:12px;margin-top:22px}
+.hw-tabs button{font-size:28px;font-weight:800;border:3px solid var(--gray-200);border-radius:999px;padding:12px 28px;background:#fff}
+.hw-tabs button.cur{background:var(--gray-900);color:#fff;border-color:var(--gray-900)}
+.hw-pane{display:none;flex:1;min-height:0;flex-direction:column;gap:20px}
+.hw-pane.cur{display:flex}
+.hwq{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,1fr);gap:10px 30px;flex:1;min-height:0}
+.hq{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:5px 20px;border:3px solid var(--gray-100);border-radius:24px;background:#fff;transition:border-color .2s,background .2s}
+.hq.ok{border-color:var(--green);background:var(--green-50)}
+.hq.bad{border-color:var(--red);background:var(--red-50)}
+.hq.rev{border-color:var(--blue);background:var(--blue-50)}
+.hq .s1{display:flex;align-items:center;gap:14px;font-size:28px;font-weight:600;line-height:1.3;flex-wrap:wrap}
+.hq .s1 .disc{width:42px;height:42px;font-size:20px}
+.hq input{font:inherit;font-weight:800;font-size:28px;width:200px;padding:4px 12px;border:0;border-bottom:5px solid var(--gray-900);background:transparent;border-radius:8px 8px 0 0;color:var(--gray-900)}
+.hq input:disabled{color:inherit;-webkit-text-fill-color:currentColor;opacity:1}
+.hq .s2{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;min-height:34px}
+.hq .s2 .btn{font-size:19px;padding:3px 14px;border-width:2px}
+.hq .s2 .msg{margin-left:6px;line-height:1.25}
+.hq.ok .msg{color:var(--green)}.hq.bad .msg{color:var(--red)}.hq.rev .msg{color:var(--blue)}
+.hw-bar{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.wr{display:grid;grid-template-columns:1fr 1fr;gap:36px;flex:1;min-height:0}
+.wcol{display:flex;flex-direction:column;gap:12px;min-height:0}
+.wcol h3{font-size:30px;font-weight:700;line-height:1.3}
+.wcol textarea{font:inherit;font-size:26px;line-height:1.4;width:100%;flex:1;min-height:150px;resize:none;padding:16px 20px;border:3px solid var(--gray-200);border-radius:22px;background:var(--yellow-50);color:var(--gray-900)}
+.wmeta{display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:var(--gray-600)}
+.after{display:none;flex-direction:column;gap:8px}
+.wr.sub .after{display:flex}
+.wr.sub textarea{flex:0 0 150px}
+.after .check.mini{font-size:22px;padding:8px 16px;gap:12px;border-radius:16px;box-shadow:none}
+.after .check.mini .box{width:32px;height:32px;border-width:3px;border-radius:8px}
+.after .check.mini .box .ic{width:22px;height:22px}
+.exresp{background:var(--gray-50);border-radius:20px;padding:12px 18px;font-size:22px;line-height:1.4;font-weight:500}
+.exresp b{display:block;font-size:18px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow-700)}
+
+/* ===========================================
+   PRESENTER CHROME (outside the slide)
+   =========================================== */
+.deck-controls{display:flex;align-items:center;gap:8px;background:rgba(30,32,31,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls:focus-within{opacity:1}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls button:focus-visible{box-shadow:0 0 0 3px var(--ise-yellow)}
+.deck-controls button[aria-pressed="true"]{background:var(--ise-yellow);color:var(--gray-900)}
+.deck-controls button:disabled{opacity:.35}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:13px;letter-spacing:.06em}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.notes{position:fixed;left:20px;bottom:76px;width:560px;max-height:calc(100vh - 110px);overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:16px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002}
+.notes b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:2px}
+.notes .time{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;background:var(--ise-yellow);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.notes ul{padding-left:18px}
+.notes li{margin:2px 0}
+.help{font-size:12px;color:var(--gray-500);margin-top:10px;border-top:1px solid var(--gray-100);padding-top:8px}
+
+/* ===========================================
+   LESSON 01 · EXTRA COMPONENTS
+   =========================================== */
+.ln.s .who{background:var(--ise-yellow)}.ln.j .who{background:var(--gray-900);color:#fff}
+.ln.s .bub{background:var(--yellow-100)}
+.ln.j{padding-left:60px}
+.ln.j .bub{background:var(--gray-50);border:2px solid var(--gray-100)}
+.dlg .bub{font-size:34px}
+/* TPR command card */
+.cmd{flex:1;border-radius:40px;background:var(--gray-900);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;padding:40px}
+.cmd .cnum{font-size:28px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.cmd .say{font-size:120px;font-weight:800;line-height:1.05;letter-spacing:-.02em;color:var(--ise-yellow)}
+.cmd .say.wait{color:#fff;font-size:90px}
+/* Grammar choice check */
+.mc{padding:26px 34px;display:flex;flex-direction:column;gap:18px}
+.mc .q{font-size:48px;font-weight:700}
+.mc .opts{display:flex;gap:18px;align-items:center}
+.ch{font-size:40px;font-weight:800;min-width:150px;text-align:center;background:#fff;border:4px solid var(--gray-200);border-radius:999px;padding:12px 30px}
+.ch.ok{border-color:var(--green);background:var(--green-50)}
+.ch.bad{border-color:var(--red);background:var(--red-50)}
+.forms{padding:30px 40px;display:grid;grid-template-columns:auto 1fr;gap:10px 34px;font-size:40px;font-weight:600;align-content:start}
+.forms b{font-weight:800}
+/* Two-column numbered transcript (no speaker names) */
+.tr{columns:2;column-gap:60px;list-style:none;counter-reset:t;padding:28px 40px}
+.tr li{counter-increment:t;font-size:33px;font-weight:600;line-height:1.3;padding:7px 0;break-inside:avoid;display:flex;gap:18px}
+.tr li::before{content:counter(t);flex:none;width:44px;height:44px;border-radius:50%;background:var(--gray-50);display:grid;place-items:center;font-size:22px;font-weight:800}
+.tf{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:20px;padding:16px 26px}
+.tf p{font-size:32px;font-weight:600}
+.tf .opts{display:flex;gap:12px}
+.tf .ch{font-size:28px;min-width:120px;padding:8px 20px}
+/* Role-play blanks + support fade */
+.blank{display:inline-block;min-width:170px;border-bottom:6px solid var(--gray-900);margin:0 6px;height:1em}
+.cl{font-size:44px}
+.cl .who{width:64px;height:64px;font-size:30px}
+.bank-row{display:none}
+.slide:has(.bank-btn.open) .bank-row{display:flex}
+.stem{transition:opacity .25s}
+.faded .stem{opacity:.08}
+.roles3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;height:330px}
+.roles3 .role .front b{font-size:44px}
+.roles3 .role .back{gap:10px}
+.roles3 .role .back p{font-size:34px}
+.steps5{display:flex;flex-direction:column;gap:10px}
+.steps5 div{display:flex;align-items:center;gap:18px;font-size:32px;font-weight:700}
+.steps5 .pill{font-size:28px;padding:6px 20px}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+
+<!-- ===================== 01 · COVER ===================== -->
+<section class="slide cover" data-label="Lesson introduction" data-time="1 min"
+  data-notes="Ask the question on the slide and take a quick answer from every student. Read the objectives aloud. Do not teach any language yet.">
+  <img class="logo rv d1" src="@@assets/logo-ise-lockup.png@@" alt="ISE: I Study English">
+  <div class="title-block">
+    <div class="rv d2"><span class="tag">Knowledge Basic</span><span class="lesson-no">Lesson 01</span></div>
+    <h1 class="title rv d3">A new <em>neighborhood</em></h1>
+    <p class="sub rv d4">What do you say when you meet a new neighbor?</p>
+    <div class="card obj rv d5"><i class="ic i-check"></i><p><small>Today you can</small>introduce yourself and greet new people · ask and answer questions with <b>be</b> · offer help to a new neighbor</p></div>
+  </div>
+  <div class="panel">
+    <div class="scene rv d3" role="img" aria-label="A street with two houses and an apartment building; two neighbors wave hello">
+      <svg viewBox="0 0 520 360" aria-hidden="true">
+        <rect x="0" y="318" width="520" height="42" fill="#DCDEDD"/>
+        <rect x="24" y="170" width="140" height="148" rx="10" fill="#FEF6DA" stroke="#1E201F" stroke-width="6"/>
+        <path d="M12 178L94 104l82 74z" fill="#F6CC16" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="76" y="248" width="40" height="70" rx="6" fill="#1E201F"/>
+        <rect x="40" y="200" width="30" height="30" rx="4" fill="#E6F0FB" stroke="#1E201F" stroke-width="4"/>
+        <rect x="200" y="60" width="150" height="258" rx="10" fill="#fff" stroke="#1E201F" stroke-width="6"/>
+        <g fill="#E6F0FB" stroke="#1E201F" stroke-width="4"><rect x="220" y="84" width="32" height="30" rx="4"/><rect x="298" y="84" width="32" height="30" rx="4"/><rect x="220" y="140" width="32" height="30" rx="4"/><rect x="298" y="140" width="32" height="30" rx="4"/><rect x="220" y="196" width="32" height="30" rx="4"/><rect x="298" y="196" width="32" height="30" rx="4"/></g>
+        <rect x="256" y="256" width="38" height="62" rx="6" fill="#F6CC16" stroke="#1E201F" stroke-width="5"/>
+        <rect x="380" y="190" width="120" height="128" rx="10" fill="#F4F5F5" stroke="#1E201F" stroke-width="6"/>
+        <path d="M368 198l72-62 72 62z" fill="#454847" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="424" y="256" width="34" height="62" rx="6" fill="#1E201F"/>
+        <circle cx="178" cy="262" r="16" fill="#F2C9A0" stroke="#1E201F" stroke-width="4"/><path d="M164 318v-38h28v38" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><path d="M192 286l14-22" stroke="#1E201F" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="362" cy="262" r="16" fill="#F2C9A0" stroke="#1E201F" stroke-width="4"/><path d="M348 318v-38h28v38" fill="#454847" stroke="#1E201F" stroke-width="4"/><path d="M348 286l-14-22" stroke="#1E201F" stroke-width="6" stroke-linecap="round"/>
+        <rect x="214" y="10" width="112" height="40" rx="18" fill="#1E201F"/><path d="M234 30h72" stroke="#F6CC16" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="mini rv d4"><i class="ic i-message"></i>"Hello! Are you new to the neighborhood?"</div>
+    <div class="mini rv d5" style="background:#fff;color:var(--gray-900)"><i class="ic i-home" style="color:var(--yellow-700)"></i>"Yes, I am new here."</div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-01-go-khang.png@@" alt="" style="left:40px;bottom:30px;height:150px">
+</section>
+
+<!-- ===================== 02 · TPR WARM-UP ===================== -->
+<section class="slide" data-label="TPR: Meet your new neighbor" data-time="6 min"
+  data-notes="1 min model: say each command and do the gesture; students copy. 2 min group: students walk and greet someone different each time. 2 min random: tap Shuffle and give commands WITHOUT gestures. Seated learners wave, point and turn to a new partner. 1 min bridge: ask 'What can we say when we meet someone for the first time?' Elicit Hello / I'm… / Nice to meet you / Are you new here? Transition: 'Now let's find out what happens when Sam meets his new neighbor, John.'">
+  <div class="fr" style="gap:26px">
+    <div class="hd rv d1">
+      <div><span class="tag">Warm-up</span><span class="tag tc">Teacher-created</span><h2 class="t sm">Meet your new neighbor</h2></div>
+      <div class="dots" id="tDots" aria-hidden="true" style="margin-top:30px"></div>
+    </div>
+    <div class="cmd rv d2" id="tCmd" aria-live="polite"></div>
+    <div class="ctl-row rv d3">
+      <div class="btn-row">
+        <button class="btn" id="tPrev"><i class="ic i-left"></i>Previous</button>
+        <button class="btn" id="tShuffle"><i class="ic i-shuffle"></i>Shuffle</button>
+        <button class="btn" id="tReset"><i class="ic i-reset"></i>Restart</button>
+        <button class="btn k" id="tNext">Next command<i class="ic i-right"></i></button>
+      </div>
+      <span class="hint-line">Model first · then no gestures · then pairs</span>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-04-fighting.png@@" alt="" style="right:110px;top:50px;height:150px">
+</section>
+
+<!-- ===================== 03 · DIALOGUE 1 ===================== -->
+<section class="slide s-dlg" data-label="Dialogue 1: Meeting John" data-time="Dialogue total 9 min (this slide 6 min)"
+  data-notes="1st reading: read both parts (or play the textbook audio) without stopping. Ask: Who is new? 2nd reading: pairs read and swap roles. Read aloud mode: step through the lines with the arrow buttons (or ↑ ↓). For reconstruction, tap Hide Sam or Hide John: students say the hidden lines from the first letters; tap a hidden line to peek. Tap any dotted phrase to highlight it.">
+  <div class="fr" style="gap:18px;padding-top:54px">
+    <div class="hd rv d1">
+      <div><span class="tag">Listen &amp; read</span><span class="tag src">Textbook p. 12</span><h2 class="t sm">Meeting John</h2></div>
+      <div class="dl-tools">
+        <button class="btn sm" id="dKp" aria-pressed="false"><i class="ic i-highlighter"></i>Key phrases</button>
+        <button class="btn sm" id="dRead" aria-pressed="false"><i class="ic i-book"></i>Read aloud</button>
+        <span class="readbar"><button class="btn sm" id="dUp" aria-label="Previous line"><i class="ic i-left"></i></button><button class="btn sm k" id="dDown" aria-label="Next line"><i class="ic i-right"></i></button></span>
+        <button class="btn sm" id="dHideS" aria-pressed="false"><i class="ic i-eyeoff"></i>Hide Sam</button>
+        <button class="btn sm" id="dHideJ" aria-pressed="false"><i class="ic i-eyeoff"></i>Hide John</button>
+      </div>
+    </div>
+    <div class="dlg rv d2" id="dlg"></div>
+  </div>
+</section>
+
+<!-- ===================== 04 · COMPREHENSION ===================== -->
+<section class="slide" data-label="Dialogue 1: comprehension" data-time="3 min"
+  data-notes="Pairs answer from memory, then tap each question (or press 1–3) to show the answer. Question 3 is an inference: accept any sensible place near John's new home.">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">Comprehension</span><span class="tag src">Textbook p. 12</span><h2 class="t sm">What happened?</h2></div>
+    <div class="col rv d2" style="max-width:1400px">
+      <button class="card qa tap"><span class="disc sm">1</span><span><span class="q">When did John move to his new neighborhood?</span><span class="a">Yesterday.</span><span class="hint">Tap to check</span></span></button>
+      <button class="card qa tap"><span class="disc sm">2</span><span><span class="q">What relationship do John and Sam have?</span><span class="a">They are new neighbors.</span><span class="hint">Tap to check</span></span></button>
+      <button class="card qa tap"><span class="disc sm">3</span><span><span class="q">Where do you think this conversation is happening?</span><span class="a">Outside or near John's home (your idea).</span><span class="hint">Tap to check</span></span></button>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-05-thinking.png@@" alt="" style="right:110px;bottom:60px;height:170px">
+</section>
+
+<!-- ===================== 05 · USEFUL EXPRESSIONS ===================== -->
+<section class="slide" data-label="Useful expressions" data-time="4 min"
+  data-notes="Students say what each expression is for BEFORE you tap it (or press 1–6). Model each one; students repeat. Point out: Nice to meet you = only the first time; next time we say Nice to see you again.">
+  <div class="fr" style="gap:24px">
+    <div class="rv d1"><span class="tag">Useful expressions</span><span class="tag src">From Dialogue 1</span><h2 class="t sm">What is it <em>for</em>?</h2></div>
+    <div class="tiles rv d2" id="spot"></div>
+  </div>
+</section>
+
+<!-- ===================== 06 · THE VERB BE ===================== -->
+<section class="slide" data-label="The verb be" data-time="3 min"
+  data-notes="Show the three examples from Dialogue 1. Ask: Is 'am' an action, or part of the verb be? Point to the forms and the question pattern (be comes first). Students choose an answer for each check and explain it; a wrong answer can be tried again.">
+  <div class="fr" style="gap:24px">
+    <div class="hd rv d1">
+      <div><span class="tag">Grammar</span><h2 class="t sm">The verb <em>be</em></h2></div>
+      <span class="score" id="beScore" style="margin-top:20px">Class check 0 / 2</span>
+    </div>
+    <div class="two" style="grid-template-columns:1fr 1fr;gap:34px">
+      <div style="display:flex;flex-direction:column;gap:20px" class="rv d2">
+        <div class="band" style="font-size:40px"><span class="hl" style="background:#fff">I'm</span> Sam. · <span class="hl" style="background:#fff">Are</span> you new to the neighborhood? · We <span class="hl" style="background:#fff">are</span> from Washington.</div>
+        <div class="card forms"><b>I</b><span>am · I'm</span><b>You / We / They</b><span>are · you're</span><b>He / She / It</b><span>is · she's</span></div>
+        <div class="card forms" style="grid-template-columns:auto 1fr"><b>Statement</b><span>You are new.</span><b>Question</b><span><span class="hl">Are</span> you new?</span><b>Short answer</b><span>Yes, I am. / No, I'm not.</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px" class="rv d3">
+        <div class="card mc" data-mc="be1" data-ans="Are"><span class="q">1. ___ you new here?</span><div class="opts"><button class="ch">Am</button><button class="ch">Is</button><button class="ch">Are</button></div><div class="fb"></div></div>
+        <div class="card mc" data-mc="be2" data-ans="is"><span class="q">2. My name ___ John.</span><div class="opts"><button class="ch">am</button><button class="ch">is</button><button class="ch">are</button></div><div class="fb"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 · PRONUNCIATION 1 ===================== -->
+<section class="slide" data-label="Pronunciation: contractions" data-time="5 min"
+  data-notes="You read the full form, then the natural form; students repeat. Tap Repeat: the beats light up so the class can say it together in rhythm. Then backchain Nice to meet you from the end: meet you → to meet you → Nice to meet you. Aim for clear speech, not a native accent.">
+  <div class="fr" style="gap:24px">
+    <div class="rv d1"><span class="tag">Pronunciation</span><h2 class="t sm">Say it <em>naturally</em></h2></div>
+    <div class="sn" style="grid-template-columns:1.2fr 1fr">
+      <div class="rv d2">
+        <div class="card pr"><span class="feat">I am Sam.</span><div class="row2"><span class="sent"><span class="s">I'm</span> <span class="s">Sam</span>.</span><button class="btn sm rep"><i class="ic i-repeat"></i>Repeat <b>×0</b></button></div></div>
+        <div class="card pr"><span class="feat">My name is John.</span><div class="row2"><span class="sent">My <span class="s">name's</span> <span class="s">John</span>.</span><button class="btn sm rep"><i class="ic i-repeat"></i>Repeat <b>×0</b></button></div></div>
+        <div class="card pr"><span class="feat">It is a pleasure.</span><div class="row2"><span class="sent"><span class="lk">It's‿a</span> <span class="s">plea</span>sure.</span><button class="btn sm rep"><i class="ic i-repeat"></i>Repeat <b>×0</b></button></div></div>
+        <div class="card pr"><span class="feat">I have not seen you.</span><div class="row2"><span class="sent">I <span class="s">haven't</span> <span class="s">seen</span> you.</span><button class="btn sm rep"><i class="ic i-repeat"></i>Repeat <b>×0</b></button></div></div>
+      </div>
+      <div class="card call rv d3" style="justify-content:center;gap:26px">
+        <h3>Build it from the end</h3>
+        <span class="pill">meet you</span>
+        <span class="pill">to meet you</span>
+        <span class="pill" style="background:var(--ise-yellow);border-color:var(--ise-yellow);font-size:46px">Nice to meet you.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 · GUIDED ROLE-PLAY ===================== -->
+<section class="slide" data-label="Guided role-play" data-time="6 min"
+  data-notes="Context: Story Board Situation 02 (p. 12): two people meet a new neighbor outside a house. Round 1: pairs say the conversation with the word bank. Round 2: hide the word bank and change the names and hometowns. Answers: new, am, meet, from, come.">
+  <div class="fr" style="gap:26px">
+    <div class="hd rv d1">
+      <div><span class="tag">Role-play</span><span class="tag tc">Teacher-created</span><span class="tag src">Based on Story Board p. 12</span><h2 class="t sm">Rebuild the conversation</h2></div>
+      <button class="btn y tap bank-btn" style="margin-top:20px"><i class="ic i-eye"></i>Word bank</button>
+    </div>
+    <div class="card call rv d2" style="gap:20px">
+      <div class="cl a"><span class="who">A</span><span>Hello! Are you <span class="blank"></span> here?</span></div>
+      <div class="cl b"><span class="who">B</span><span>Yes, I <span class="blank"></span>. My name's <span class="blank"></span>.</span></div>
+      <div class="cl a"><span class="who">A</span><span>Nice to <span class="blank"></span> you. I'm <span class="blank"></span>.</span></div>
+      <div class="cl b"><span class="who">B</span><span>Are you <span class="blank"></span> this neighborhood?</span></div>
+      <div class="cl a"><span class="who">A</span><span>Yes. Feel free to <span class="blank"></span> over.</span></div>
+    </div>
+    <div class="pills bank-row rv d3"><span class="pill">new</span><span class="pill">am</span><span class="pill">meet</span><span class="pill">from</span><span class="pill">come</span><span class="pill" style="border-style:dashed">+ your name</span></div>
+  </div>
+  <div class="key" style="position:absolute;right:110px;top:64px;width:600px"><b>Answer key (teacher)</b>new · am · meet · from · come</div>
+  <img class="sticker rv d6" src="@@assets/khang-12-you-can.png@@" alt="" style="right:110px;bottom:50px;height:170px">
+</section>
+
+<!-- ===================== 09 · DIALOGUE 2: LISTENING ===================== -->
+<section class="slide" data-label="Dialogue 2: listening" data-time="Listening total 11 min (this slide 3 min)"
+  data-notes="Play the original classroom audio (textbook p. 13). 1st listening, gist: Are the people meeting for the first time or meeting again? Expected: some have met before; Mary is new to John. Speaker names are not shown on purpose: the transcript does not make clear who says each line. Show the transcript only after the first listening if students need support.">
+  <div class="fr" style="gap:22px">
+    <div class="hd rv d1">
+      <div><span class="tag">Listening</span><span class="tag src">Audio transcript · textbook p. 13</span><h2 class="t sm">Meeting <em>Mary</em></h2></div>
+      <span class="mode-chip" style="margin-top:24px"><i class="ic i-users"></i>Teacher: play the classroom audio</span>
+    </div>
+    <ol class="card tr rv d2">
+      <li>Hello, Sam.</li><li>Nice to see you again.</li><li>Hi, John.</li><li>Have you met the Johnsons?</li><li>This is Mary.</li><li>Hello.</li><li>Nice to meet you.</li><li>I'm Mary Johnson.</li><li>Are you new to this area?</li><li>Yes, My family moved here from Washington.</li><li>I'm from Washington, too.</li><li>Have you lived here for a long time?</li><li>No, only a year.</li><li>But feel free to ask for any help.</li><li>Thanks, I appreciate it.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== 10 · LISTENING TASKS ===================== -->
+<section class="slide" data-label="Dialogue 2: listening tasks" data-time="8 min (4 true/false + 4 questions)"
+  data-notes="2nd listening: students choose True or False alone, then compare with a partner; tap their answer. Items 1–2 come from Dialogue 1. Then pairs answer the four questions; tap to check (1–4). The textbook's 'Mary will help John' and 'Where is James from?' are left out: the transcript doesn't support them.">
+  <div class="fr" style="gap:22px">
+    <div class="hd rv d1">
+      <div><span class="tag">Listening</span><span class="tag src">Textbook p. 13</span><h2 class="t sm">Listen again</h2></div>
+      <span class="score" id="tfScore" style="margin-top:20px">Class check 0 / 3</span>
+    </div>
+    <div class="two" style="gap:34px">
+      <div class="col rv d2">
+        <button class="card qa tap"><span class="disc sm">1</span><span><span class="q">Are some of the people meeting again?</span><span class="a">Yes.</span></span></button>
+        <button class="card qa tap"><span class="disc sm">2</span><span><span class="q">Is Mary from Washington?</span><span class="a">Yes.</span></span></button>
+        <button class="card qa tap"><span class="disc sm">3</span><span><span class="q">Where did John's family move from?</span><span class="a">Washington.</span></span></button>
+        <button class="card qa tap"><span class="disc sm">4</span><span><span class="q">What phrase offers help?</span><span class="a">"Feel free to ask for any help."</span></span></button>
+      </div>
+      <div class="col rv d3" style="display:flex;flex-direction:column;gap:16px">
+        <h3 style="margin-bottom:0">True or false?</h3>
+        <div class="card tf mc" data-mc="tf1" data-ans="False"><p>Sam is new to the neighborhood.</p><div class="opts"><button class="ch">True</button><button class="ch">False</button></div></div>
+        <div class="card tf mc" data-mc="tf2" data-ans="False"><p>Sam and John have never met before.</p><div class="opts"><button class="ch">True</button><button class="ch">False</button></div></div>
+        <div class="card tf mc" data-mc="tf3" data-ans="True"><p>Mary is from Washington.</p><div class="opts"><button class="ch">True</button><button class="ch">False</button></div></div>
+        <div class="fb" id="tfFb"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 11 · PRONUNCIATION 2 ===================== -->
+<section class="slide" data-label="Pronunciation: questions" data-time="4 min"
+  data-notes="Model each line; students echo. Yes/no questions go UP at the end; answers go DOWN. Then pairs say the two exchanges while looking at each other, not at the screen. Check the clear endings in moved /muːvd/ and lived /lɪvd/.">
+  <div class="fr" style="gap:24px">
+    <div class="rv d1"><span class="tag">Pronunciation</span><h2 class="t sm">Ask and answer</h2></div>
+    <div class="sn" style="grid-template-columns:1.3fr 1fr">
+      <div class="rv d2">
+        <div class="card pr"><span class="feat">Question · voice goes up ↗</span><div class="row2"><span class="sent">Are you <span class="s">new</span> to this <span class="s">area</span>?</span><button class="btn sm rep"><i class="ic i-repeat"></i>Repeat <b>×0</b></button></div></div>
+        <div class="card pr"><span class="feat">Answer · voice goes down ↘</span><div class="row2"><span class="sent"><span class="s">Yes</span>, I <span class="s">am</span>.</span><button class="btn sm rep"><i class="ic i-repeat"></i>Repeat <b>×0</b></button></div></div>
+        <div class="card pr"><span class="feat">Question · voice goes up ↗</span><div class="row2"><span class="sent">Have you <span class="s">lived</span> here for a <span class="s">long</span> time?</span><button class="btn sm rep"><i class="ic i-repeat"></i>Repeat <b>×0</b></button></div></div>
+        <div class="card pr"><span class="feat">Answer · voice goes down ↘</span><div class="row2"><span class="sent"><span class="s">No</span>, only a <span class="s">year</span>.</span><button class="btn sm rep"><i class="ic i-repeat"></i>Repeat <b>×0</b></button></div></div>
+      </div>
+      <div class="card call rv d3" style="justify-content:center;gap:24px">
+        <h3>Clear endings</h3>
+        <span class="pill" style="font-size:46px">move<b>d</b> /muːvd/</span>
+        <span class="pill" style="font-size:46px">live<b>d</b> /lɪvd/</span>
+        <p class="lead" style="font-size:34px">Say the <b>/d/</b>. Don't drop it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 12 · THE NEW NEIGHBORHOOD CHALLENGE ===================== -->
+<section class="slide" data-label="The New Neighborhood Challenge" data-time="10 min"
+  data-notes="Mission: a neighborhood welcome event. Students take a role card (tap to turn it over), meet two people and follow the five steps. 1–3 students: you join the rotation. Bigger classes: change partners every 3–4 minutes. Round 2: tap Hide support so only the steps remain. Feedback: one positive point and one am/is/are correction. Success: a clear introduction, two questions with be, one friendly expression.">
+  <div class="fr" style="gap:22px">
+    <div class="hd rv d1">
+      <div><span class="tag">Main task</span><span class="tag tc">Teacher-created</span><h2 class="t sm">The New Neighborhood Challenge</h2></div>
+      <div class="btn-row" style="margin-top:20px"><button class="timer" data-sec="240"><i class="ic i-timer"></i><span>4:00</span></button></div>
+    </div>
+    <div class="roles3 rv d2">
+      <button class="flip role tap"><span class="face front"><span class="disc">A</span><b>Resident A</b><small>Tap to see your card</small></span><span class="face back"><p><b>Moved here yesterday</b></p><p>From <b>Hanoi</b></p><p>Needs help</p></span></button>
+      <button class="flip role b tap"><span class="face front"><span class="disc">B</span><b>Resident B</b><small>Tap to see your card</small></span><span class="face back"><p><b>Lives next door</b></p><p>From <b>Da Nang</b></p><p>Very friendly</p></span></button>
+      <button class="flip role tap"><span class="face front"><span class="disc">C</span><b>Resident C</b><small>Tap to see your card</small></span><span class="face back"><p><b>New to the area</b></p><p>From <b>Singapore</b></p><p>Works nearby</p></span></button>
+    </div>
+    <div class="ctl-row rv d3" style="align-items:flex-start">
+      <div class="card steps5" id="chSteps" style="padding:22px 32px;flex:1">
+        <div><span class="disc xs">1</span>Introduce yourself. <span class="pill stem">Hi, I'm …</span></div>
+        <div><span class="disc xs">2</span>Ask if they are new. <span class="pill stem">Are you new here?</span></div>
+        <div><span class="disc xs">3</span>Ask where they are from. <span class="pill stem">Are you from …?</span></div>
+        <div><span class="disc xs">4</span>Offer help or reply politely. <span class="pill stem">Feel free to come over.</span></div>
+        <div><span class="disc xs">5</span>Change partners.</div>
+      </div>
+      <button class="btn" id="chHide" aria-pressed="false"><i class="ic i-eyeoff"></i>Hide support</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 13 · EXIT TICKET ===================== -->
+<section class="slide s-exit" data-label="Exit ticket" data-time="2 min"
+  data-notes="Each student meets you (or a partner) as a new neighbor, without the screen support, in 30 seconds. Start the timer (T). Tick each criterion you hear. If a student misses one, model it once and let them try again.">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">Exit ticket</span><h2 class="t">Your turn!</h2></div>
+    <div class="exit">
+      <div style="display:flex;flex-direction:column;gap:30px">
+        <div class="band rv d2" style="font-size:52px">Meet a new neighbor in <b>30 seconds</b>.</div>
+        <div class="btn-row rv d3"><button class="timer" data-sec="30" style="font-size:60px;padding:18px 46px 18px 36px"><i class="ic i-timer" style="width:56px;height:56px"></i><span>0:30</span></button></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px" class="rv d3">
+        <span class="zlbl" style="margin:0">Teacher check: did they use…</span>
+        <button class="check tap"><span class="box"><i class="ic i-check"></i></span>one introduction?</button>
+        <button class="check tap"><span class="box"><i class="ic i-check"></i></span>one question?</button>
+        <button class="check tap"><span class="box"><i class="ic i-check"></i></span>one polite closing or offer?</button>
+      </div>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-10-crown.png@@" alt="" style="right:110px;top:56px;height:180px">
+</section>
+
+<!-- ===================== 14 · AFTER CLASS ===================== -->
+<section class="slide cover" data-label="After-class practice" data-time="Homework: no class time"
+  data-notes="Homework only: show students where to find it on the ISE lesson website (Communication › Pre-intermediate › KB › Lesson 01 › Practice at home).">
+  <img class="logo rv d1" src="@@assets/logo-ise-lockup.png@@" alt="ISE: I Study English">
+  <div class="title-block">
+    <div class="rv d2"><span class="tag">After class</span></div>
+    <h1 class="title rv d3" style="font-size:120px">Practice <em>at home</em></h1>
+    <div class="card obj rv d4"><i class="ic i-book"></i><p><small>On the lesson website</small>1 · Flash cards &nbsp; 2 · Complete the sentence &nbsp; 3 · Unjumble</p></div>
+  </div>
+  <img class="sticker rv d5" src="@@assets/khang-16-heart.png@@" alt="" style="right:180px;top:300px;height:300px">
+</section>
+
+</div>
+</div>
+
+<!-- Presenter chrome -->
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 14</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="teacherBtn" aria-pressed="false" aria-label="Teacher mode: notes, timing and answer keys">TEACHER</button>
+  <button class="nb" id="notesBtn" aria-pressed="false" aria-label="Toggle teacher notes">NOTES</button>
+  <button class="nb" id="answersBtn" aria-pressed="false" aria-label="Show or hide answer keys (teacher mode)" disabled>ANSWERS</button>
+  <button class="nb" id="resetBtn" aria-label="Reset the activity on this slide">RESET</button>
+  <button id="fsBtn" aria-label="Toggle full screen">⛶</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle">Notes</b><span class="time" id="notesTime"></span><div id="notesText"></div><div class="help">← → or Space: slides · 1–9: reveal · T: timer · R: reset slide · M: teacher mode · N: notes · A: answers · F: full screen</div></div>
+
+<script>
+/* ===========================================
+   STAGE SCALING: fit 1920×1080 to the window
+   =========================================== */
+var stage=document.getElementById('stage'),SCALE=1;
+(function(){
+  function fit(){
+    SCALE=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform='translate('+(innerWidth-1920*SCALE)/2+'px,'+(innerHeight-1080*SCALE)/2+'px) scale('+SCALE+')';
+  }
+  addEventListener('resize',fit);fit();
+})();
+
+/* ===========================================
+   SESSION STATE: progress survives slide changes and reloads (sessionStorage, optional)
+   =========================================== */
+var KEY='ise-l01-new-neighborhood';
+var S={};
+try{S=JSON.parse(sessionStorage.getItem(KEY))||{}}catch(e){S={}}
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function range(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var RESET={};
+/* slides never scroll (focus can try to scroll a clipped box) */
+stage.addEventListener('scroll',function(e){var t=e.target;if(t.scrollTop||t.scrollLeft){t.scrollTop=0;t.scrollLeft=0}},true); /* slide index → reset function for that slide's activity */
+
+/* ===========================================
+   02 · TPR: one command at a time
+   =========================================== */
+var CMDS=['Say hello!','Introduce yourself!','Find a new neighbor!','Ask: “Are you new here?”','Say: “Nice to meet you!”','Say goodbye!'];
+(function(){
+  var box=$('tCmd'),dots=$('tDots');
+  function init(){S.tpr={order:range(CMDS.length),i:-1}}
+  if(!S.tpr||!S.tpr.order)init();
+  function render(){
+    var t=S.tpr;
+    box.innerHTML=t.i<0?'<span class="cnum">Teacher models first</span><span class="say wait">Ready?</span>'
+      :'<span class="cnum">Command '+(t.i+1)+' of '+CMDS.length+'</span><span class="say">'+esc(CMDS[t.order[t.i]])+'</span>';
+    dots.innerHTML=t.order.map(function(_,j){return'<i class="'+(j===t.i?'cur':j<t.i?'done':'')+'"></i>'}).join('');
+    $('tPrev').disabled=t.i<=0;$('tNext').disabled=t.i>=CMDS.length-1;
+    save();
+  }
+  $('tNext').onclick=function(){if(S.tpr.i<CMDS.length-1){S.tpr.i++;render()}};
+  $('tPrev').onclick=function(){if(S.tpr.i>0){S.tpr.i--;render()}};
+  $('tShuffle').onclick=function(){S.tpr.order=shuffle(range(CMDS.length));S.tpr.i=0;render()};
+  $('tReset').onclick=function(){init();render()};
+  RESET[1]=function(){init();render()};
+  render();
+})();
+
+/* ===========================================
+   03 · DIALOGUE 1: original textbook text (p. 12), unchanged. [ ] marks a key phrase.
+   =========================================== */
+var DLG=[
+ ['s',"Hello! [Are you new to the neighborhood]? [I haven't seen you] around before."],
+ ['j',"Yes, [I am new here]. My family moved here yesterday."],
+ ['s',"Great! [Nice to meet you]. [I'm Sam]."],
+ ['j',"[My name's John]. [This is my family]. My wife's name is Suzie, and this is my son, Zach."],
+ ['s',"[It's a pleasure to meet you]. [Are you from L.A.]?"],
+ ['j',"No, [we are from Washington]."],
+ ['s',"Really? [Have you met the Johnsons]? They are from Washington, too. Well, we live next door. If you need any help, [feel free to come over]."],
+ ['j',"Thanks very much."]
+];
+var NAME={s:'Sam',j:'John'};
+(function(){
+  var box=$('dlg'),slide=box.closest('.slide');
+  function init(){S.dlg={kp:[],all:false,read:-1,hide:''}}
+  if(!S.dlg)init();
+  var peek={};
+  function mask(t){return t.replace(/\[|\]/g,'').replace(/[A-Za-z’']+/g,function(w){return w.charAt(0)+w.slice(1).replace(/[A-Za-z]/g,'_')})}
+  function render(){
+    var d=S.dlg,k=0;
+    box.innerHTML=DLG.map(function(l,i){
+      var hidden=d.hide===l[0]&&!peek[i];
+      var body=hidden?'<span class="mask" data-peek="'+i+'" title="Tap to peek">'+esc(mask(l[1]))+'</span>'
+        :esc(l[1]).replace(/\[(.+?)\]/g,function(_,p){var id=k++;return'<button class="kl'+(d.kp.indexOf(id)>-1?' on':'')+'" data-kp="'+id+'">'+p+'</button>'});
+      if(hidden)k+=(l[1].match(/\[/g)||[]).length;
+      if(!hidden&&d.hide===l[0])body='<span data-peek="'+i+'" style="cursor:pointer">'+body+'</span>';
+      return'<div class="ln '+l[0]+(d.read===i?' now':'')+'"><span class="who">'+NAME[l[0]].charAt(0)+'</span><span class="bub"><b style="font-weight:800">'+NAME[l[0]]+':</b> '+body+'</span></div>';
+    }).join('');
+    slide.classList.toggle('allkp',d.all);
+    slide.classList.toggle('reading',d.read>-1);
+    $('dKp').setAttribute('aria-pressed',d.all);
+    $('dRead').setAttribute('aria-pressed',d.read>-1);
+    $('dHideS').setAttribute('aria-pressed',d.hide==='s');
+    $('dHideJ').setAttribute('aria-pressed',d.hide==='j');
+    save();
+  }
+  box.addEventListener('click',function(e){
+    var kp=e.target.closest('[data-kp]');
+    if(kp&&!e.target.closest('.mask')){var id=+kp.dataset.kp,a=S.dlg.kp,j=a.indexOf(id);if(j>-1)a.splice(j,1);else a.push(id);render();return}
+    var p=e.target.closest('[data-peek]');if(p){var i=+p.dataset.peek;peek[i]=!peek[i];render()}
+  });
+  $('dKp').onclick=function(){S.dlg.all=!S.dlg.all;render()};
+  $('dRead').onclick=function(){S.dlg.read=S.dlg.read>-1?-1:0;render()};
+  $('dUp').onclick=function(){if(S.dlg.read>0){S.dlg.read--;render()}};
+  $('dDown').onclick=function(){if(S.dlg.read<DLG.length-1){S.dlg.read++;render()}};
+  $('dHideS').onclick=function(){S.dlg.hide=S.dlg.hide==='s'?'':'s';peek={};render()};
+  $('dHideJ').onclick=function(){S.dlg.hide=S.dlg.hide==='j'?'':'j';peek={};render()};
+  slide.lineStep=function(dir){if(S.dlg.read<0)return false;S.dlg.read=Math.max(0,Math.min(DLG.length-1,S.dlg.read+dir));render();return true};
+  RESET[2]=function(){init();peek={};render()};
+  render();
+})();
+
+/* ===========================================
+   05 · USEFUL EXPRESSIONS: six flip tiles (generic .tap)
+   =========================================== */
+var EXP=[
+ {e:'Are you new here?',m:'Asking whether someone is new to the area.',u:"Use it with someone you haven't seen before."},
+ {e:"I'm Sam.",m:'Self-introduction.',u:'Say it right after hello.'},
+ {e:'Nice to meet you.',m:'A first meeting.',u:'Next time: "Nice to see you again."'},
+ {e:"It's a pleasure to meet you.",m:'A polite greeting.',u:'A little more formal than "Nice to meet you."'},
+ {e:'Are you from L.A.?',m:"Asking about someone's hometown.",u:'Change the place: Are you from Hanoi?'},
+ {e:'Feel free to come over.',m:'A friendly invitation.',u:'= You are welcome to visit me.'}
+];
+$('spot').innerHTML=EXP.map(function(x,i){
+  return '<button class="flip tile lift tap yes"><span class="num-hint">'+(i+1)+'</span><span class="face front"><b>'+esc(x.e)+'</b></span><span class="face back"><small>'+esc(x.m)+'</small><span>'+esc(x.u)+'</span></span></button>';
+}).join('');
+
+/* ===========================================
+   06 · 10 · CLASS CHECKS: tap an answer, instant feedback, retry allowed
+   (scored separately from the homework on the lesson website)
+   =========================================== */
+(function(){
+  if(!S.mc)S.mc={};
+  var boxes=[].slice.call(document.querySelectorAll('.mc'));
+  function render(){
+    boxes.forEach(function(b){
+      var pick=S.mc[b.dataset.mc],fb=b.querySelector('.fb');
+      b.querySelectorAll('.ch').forEach(function(c){c.className='ch'+(c.textContent===pick?(pick===b.dataset.ans?' ok':' bad'):'')});
+      if(fb){fb.className='fb'+(pick?(pick===b.dataset.ans?' ok':' bad'):'');fb.textContent=pick?(pick===b.dataset.ans?'Correct!':'Not quite. Try again.'):''}
+    });
+    function n(pre){return boxes.filter(function(b){return b.dataset.mc.indexOf(pre)===0&&S.mc[b.dataset.mc]===b.dataset.ans}).length}
+    $('beScore').textContent='Class check '+n('be')+' / 2';
+    $('tfScore').textContent='Class check '+n('tf')+' / 3';
+    save();
+  }
+  boxes.forEach(function(b){b.addEventListener('click',function(e){var c=e.target.closest('.ch');if(c){S.mc[b.dataset.mc]=c.textContent;render()}})});
+  RESET[5]=function(){delete S.mc.be1;delete S.mc.be2;render()};
+  RESET[9]=function(){delete S.mc.tf1;delete S.mc.tf2;delete S.mc.tf3;render()};
+  render();
+})();
+
+/* ===========================================
+   07 · 11 · PRONUNCIATION: teacher-led repeat (visual beat, no audio)
+   =========================================== */
+document.querySelectorAll('.rep').forEach(function(b){
+  b.n=0;
+  b.onclick=function(){
+    var sent=b.closest('.pr').querySelector('.sent'),beats=[].slice.call(sent.querySelectorAll('.s,.lk'));
+    b.n++;b.querySelector('b').textContent='×'+b.n;
+    beats.forEach(function(x,i){setTimeout(function(){x.classList.add('beat');setTimeout(function(){x.classList.remove('beat')},380)},300+i*520)});
+  };
+});
+function repReset(i){slides[i].querySelectorAll('.rep').forEach(function(b){b.n=0;b.querySelector('b').textContent='×0'})}
+RESET[6]=function(){repReset(6)};
+RESET[10]=function(){repReset(10)};
+
+/* ===========================================
+   12 · CHALLENGE: hide support (fade the sentence stems)
+   =========================================== */
+(function(){
+  function render(){$('chSteps').classList.toggle('faded',!!S.fade);$('chHide').setAttribute('aria-pressed',!!S.fade);save()}
+  $('chHide').onclick=function(){S.fade=!S.fade;render()};
+  RESET[11]=function(){S.fade=false;render()};
+  render();
+})();
+
+/* ===========================================
+   DECK ENGINE (Lesson 08): navigation, .tap reveals, timers, notes, teacher mode
+   =========================================== */
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+function toggle(el,force){
+  var open=typeof force==='boolean'?force:!el.classList.contains('open');
+  el.classList.toggle('open',open);el.setAttribute('aria-pressed',open);
+}
+function tapsAll(){return[].slice.call(document.querySelectorAll('.tap'))}
+function saveTaps(){S.taps=tapsAll().map(function(el,i){return el.classList.contains('open')?i:-1}).filter(function(i){return i>-1});save()}
+function resetTaps(scope){scope.querySelectorAll('.tap').forEach(function(el){toggle(el,false)});saveTaps();document.dispatchEvent(new Event('tapsync'))}
+(function(){
+  var cur=0;
+  var count=$('count'),progress=$('progress'),notes=$('notes');
+  tapsAll().forEach(function(el,i){
+    toggle(el,(S.taps||[]).indexOf(i)>-1);
+    el.addEventListener('click',function(){toggle(el);saveTaps()});
+  });
+  document.dispatchEvent(new Event('tapsync'));
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    slides[cur].classList.remove('active','visible');
+    cur=i;var s=slides[cur];
+    s.classList.add('active');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){s.classList.add('visible')})});
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    $('notesTitle').textContent=(cur+1)+' · '+(s.dataset.label||'');
+    $('notesTime').textContent=s.dataset.time||'';
+    $('notesText').textContent=s.dataset.notes||'';
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+
+  /* Timers */
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  document.querySelectorAll('.timer').forEach(function(t){
+    t.left=+t.dataset.sec;t.label=t.querySelector('span');
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){
+        t.left--;t.label.textContent=fmt(t.left);
+        if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done')}
+      },1000);
+    };
+    t.addEventListener('click',t.toggle);
+  });
+
+  function resetSlide(i){
+    var s=slides[i];
+    resetTaps(s);
+    s.querySelectorAll('.timer').forEach(function(t){t.reset()});
+    if(RESET[i])RESET[i]();
+  }
+
+  /* Teacher mode: notes + timing + answer keys */
+  var body=document.body;
+  function setTeacher(on){
+    body.classList.toggle('teacher',on);$('teacherBtn').setAttribute('aria-pressed',on);
+    $('answersBtn').disabled=!on;
+    if(!on){setAnswers(false);setNotes(false)}else{setNotes(true);setAnswers(true)}
+    S.teacher=on;save();
+  }
+  function setNotes(on){notes.hidden=!on;$('notesBtn').setAttribute('aria-pressed',on)}
+  function setAnswers(on){on=on&&body.classList.contains('teacher');body.classList.toggle('answers',on);$('answersBtn').setAttribute('aria-pressed',on)}
+  function fs(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+
+  /* Keyboard (ignored while typing in a field) */
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var tg=e.target,typing=tg.matches&&tg.matches('input,textarea,select');
+    if(typing)return;
+    var k=e.key,s=slides[cur],onBtn=tg.closest&&tg.closest('button');
+    if(k==='ArrowDown'&&s.lineStep&&s.lineStep(1)){e.preventDefault();return}
+    if(k==='ArrowUp'&&s.lineStep&&s.lineStep(-1)){e.preventDefault();return}
+    if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!onBtn)){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=s.querySelectorAll('.tap')[+k-1];if(t)t.click()}
+    else if(k==='r'||k==='R')resetSlide(cur);
+    else if(k==='t'||k==='T'){var tm=s.querySelector('.timer');if(tm)tm.toggle()}
+    else if(k==='m'||k==='M')setTeacher(!body.classList.contains('teacher'));
+    else if(k==='n'||k==='N')setNotes(notes.hidden);
+    else if(k==='a'||k==='A')setAnswers(!body.classList.contains('answers'));
+    else if(k==='f'||k==='F')fs();
+  });
+
+  /* Buttons */
+  $('prev').onclick=function(){show(cur-1)};
+  $('next').onclick=function(){show(cur+1)};
+  $('teacherBtn').onclick=function(){setTeacher(!body.classList.contains('teacher'))};
+  $('notesBtn').onclick=function(){setNotes(notes.hidden)};
+  $('answersBtn').onclick=function(){setAnswers(!body.classList.contains('answers'))};
+  $('resetBtn').onclick=function(){resetSlide(cur)};
+  $('fsBtn').onclick=fs;
+
+  /* Swipe (ignored when the swipe starts on an interactive element) */
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,input,textarea,.zone')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+
+  /* Controls fade when the mouse is idle */
+  var controls=$('controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);addEventListener('touchstart',wake,{passive:true});wake();
+
+  if(S.teacher)setTeacher(true);
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(start>0?start-1:0);
+  /* Deep links: #8 opens slide 8 */
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "lesson": {
+    "number": "01",
+    "title": "A new *neighborhood*",
+    "subtitle": "Introduce yourself, greet new neighbors, ask questions with be",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · swipe or use the arrows",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "complete", "unjumble"],
+  "settings": {},
+
+  "vocab": [
+    { "word": "Are you new here?", "meaning_vi": "Bạn mới chuyển đến đây à?", "definition_en": "Asking whether someone has recently arrived.", "example": "Hello! Are you new here? I haven't seen you before." },
+    { "word": "Nice to meet you.", "meaning_vi": "Rất vui được gặp bạn.", "definition_en": "A first-meeting greeting.", "example": "Great! Nice to meet you. I'm Sam." },
+    { "word": "My name's John.", "meaning_vi": "Tên tôi là John.", "definition_en": "Introducing yourself.", "example": "My name's John. This is my family." },
+    { "word": "Are you from L.A.?", "meaning_vi": "Bạn đến từ L.A. phải không?", "definition_en": "Asking about someone's hometown.", "example": "It's a pleasure to meet you. Are you from L.A.?" },
+    { "word": "Feel free to come over.", "meaning_vi": "Cứ tự nhiên ghé qua nhà tôi nhé.", "definition_en": "A friendly invitation.", "example": "If you need any help, feel free to come over." },
+    { "word": "I appreciate it.", "meaning_vi": "Tôi rất cảm kích.", "definition_en": "Polite thanks.", "example": "Thanks, I appreciate it." }
+  ],
+
+  "sentences": [
+    { "full": "Are you new to this neighborhood?", "gapWord": "Are" },
+    { "full": "Yes, I am new here.", "gapWord": "am" },
+    { "full": "My name is John.", "gapWord": "is" },
+    { "full": "My family moved here yesterday.", "gapWord": "moved" },
+    { "full": "We are from Washington.", "gapWord": "are" },
+    { "full": "Feel free to come over.", "gapWord": "come" },
+    { "full": "Have you met the Johnsons?", "gapWord": "Have" },
+    { "full": "Thanks, I appreciate it.", "gapWord": "appreciate" }
+  ]
+}
