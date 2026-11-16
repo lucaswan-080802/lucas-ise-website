@@ -8,6 +8,7 @@ no build step, no framework, nothing to install to use it.
 | [`lesson-toolkit/`](lesson-toolkit/) | The lesson hub students open: front page → course (Communication or IELTS) → level → class → lesson → activity. This folder is the website. |
 | [`Lesson 08 - Taking Public Transport/`](<Lesson 08 - Taking Public Transport/>) | Class deck for Lesson 08. `index.html` is the finished deck; edit `_build/index.src.html`. |
 | [`Lesson 09 - Special Events/`](<Lesson 09 - Special Events/>) | Class deck for Lesson 09, same layout. |
+| [`Lesson 12 - Calling in Sick/`](<Lesson 12 - Calling in Sick/>) | Class deck for Lesson 12 (Knowledge Basic), same layout. Works offline: fonts and icons are embedded. |
 | `.github/workflows/pages.yml` | Publishes `lesson-toolkit/` to GitHub Pages on every push to `main`. |
 
 How to add lessons, the `content.json` format, keyboard keys and settings are in
@@ -19,6 +20,7 @@ How to add lessons, the `content.json` format, keyboard keys and settings are in
 | --- | --- |
 | 08 · Taking public transport | Communication › Elementary › Vocabulary workshop |
 | 09 · Special events | Communication › Pre-intermediate › Vocabulary workshop |
+| 12 · Calling in sick | Communication › Intermediate › KB |
 
 ## Put it online
 
@@ -32,7 +34,11 @@ How to add lessons, the `content.json` format, keyboard keys and settings are in
 The site works in a sub-folder like that: all links are relative.
 `lesson-toolkit/_redirects` only works on Netlify, so old Netlify lesson links are not redirected on GitHub Pages.
 
-**Netlify** (what the class uses today): drag the `lesson-toolkit` folder onto the site's *Deploys* page.
+**Netlify** (what the class uses today): either drag the `lesson-toolkit` folder onto the site's *Deploys* page, or
+link the site to this repository. `netlify.toml` tells Netlify to publish only `lesson-toolkit/`.
+
+Upload with the folders kept (GitHub Desktop, or drag whole folders). If files are uploaded one by one, the folders
+are lost and the 44 files called `index.html` overwrite each other.
 
 ## Edit a class deck
 
@@ -45,7 +51,8 @@ perl _build/build.pl
 ```
 
 This rebuilds `index.html` with the pictures inside it (it works offline). Then copy it into the hub as the lesson's
-`slides.html`, for example `lesson-toolkit/communication/pre-intermediate/vocabulary-workshop/lesson-09/slides.html`.
+`slides.html`, for example `lesson-toolkit/communication/pre-intermediate/vocabulary-workshop/lesson-09/slides.html`
+(Lesson 12: `lesson-toolkit/communication/intermediate/kb/lesson-12/slides.html`).
 
 ## Note
 

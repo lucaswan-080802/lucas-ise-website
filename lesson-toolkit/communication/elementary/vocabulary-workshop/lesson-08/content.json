@@ -1,0 +1,131 @@
+{
+  "lesson": {
+    "number": "08",
+    "title": "Taking *public* transport",
+    "subtitle": "Which bus? Where do I get off? How much is a ticket?",
+    "teacher": "Lucas Nguyen"
+  },
+
+  "slides": "slides.html",
+
+  "settings": {
+    "truefalse": {
+      "instruction": "Is this sentence right or wrong?",
+      "trueLabel": "Right",
+      "falseLabel": "Wrong"
+    }
+  },
+
+  "vocab": [
+    { "word": "bus stop", "meaning_vi": "trạm xe buýt", "definition_en": "The place where a bus stops for passengers.", "example": "There's a bus stop outside the airport." },
+    { "word": "platform", "meaning_vi": "sân ga", "definition_en": "The place where you wait for a train or metro.", "example": "Line 1 to Suoi Tien leaves from platform 2." },
+    { "word": "fare", "meaning_vi": "giá vé", "definition_en": "The money you pay for one trip.", "example": "The fare is 15,000 dong." },
+    { "word": "route", "meaning_vi": "tuyến đường", "definition_en": "The way a bus goes from A to B.", "example": "This route goes past Ben Thanh Market." },
+    { "word": "get on", "meaning_vi": "lên (xe buýt, tàu)", "definition_en": "To enter a bus, train or plane.", "example": "Get on the number 109 here." },
+    { "word": "get off", "meaning_vi": "xuống (xe buýt, tàu)", "definition_en": "To leave a bus, train or plane.", "example": "Get off at the last stop." },
+    { "word": "get in", "meaning_vi": "lên (taxi, ô tô)", "definition_en": "To enter a taxi or a car.", "example": "Get in, the driver is waiting." },
+    { "word": "get out of", "meaning_vi": "xuống (taxi, ô tô)", "definition_en": "To leave a taxi or a car.", "example": "Let's get out of the taxi here." },
+    { "word": "change", "meaning_vi": "đổi tuyến, chuyển xe", "definition_en": "To move from one bus or line to another.", "example": "You don't need to change. It goes direct." },
+    { "word": "stop", "meaning_vi": "điểm dừng", "definition_en": "One place on the route where the bus stops.", "example": "It's three stops from here." },
+    { "word": "meter", "meaning_vi": "đồng hồ tính tiền", "definition_en": "The machine in a taxi that shows the price.", "example": "Could you turn on the meter, please?" }
+  ],
+
+  "questions": [
+    { "prompt": "Which bus ___ to Ben Thanh Market?", "options": ["goes", "go", "going", "is go"], "answer": "goes", "explanation": "Bus = it, so we say *goes*." },
+    { "prompt": "Where do I get ___ the bus?", "options": ["off", "out of", "down", "in"], "answer": "off", "explanation": "Bus, metro, train, plane: *get on / get off*." },
+    { "prompt": "How much ___ the fare?", "options": ["is", "does", "are", "costs"], "answer": "is", "explanation": "How much *is* the fare? / How much *does* it cost?" },
+    { "prompt": "How long does it ___?", "options": ["take", "takes", "took", "taking"], "answer": "take", "explanation": "After *does*, use the base verb: take." },
+    { "prompt": "How often do the buses ___?", "options": ["run", "runs", "running", "ran"], "answer": "run", "explanation": "After *do*, use the base verb: run." },
+    { "prompt": "How much does a ticket ___?", "options": ["cost", "costs", "costing", "is cost"], "answer": "cost", "explanation": "After *does*, use the base verb: cost." },
+    { "prompt": "“How often do the trains run?” The best answer is:", "options": ["Every 10 minutes.", "About 12 minutes.", "It's 9,000 dong.", "At platform 2."], "answer": "Every 10 minutes.", "explanation": "*How often* asks about repeats: every … minutes." },
+    { "prompt": "“How long does it take?” The best answer is:", "options": ["About 45 minutes.", "Every 15 minutes.", "Take the 109.", "It's the last stop."], "answer": "About 45 minutes.", "explanation": "*How long* asks about time: about … minutes." },
+    { "prompt": "You want to go by taxi. What do you say?", "options": ["Let's get in a taxi.", "Let's get on a taxi.", "Let's get off a taxi.", "Let's get up a taxi."], "answer": "Let's get in a taxi.", "explanation": "Taxi, Grab car, car: *get in / get out of*." },
+    { "prompt": "You are at a metro station. You want to know where to wait. You ask:", "options": ["Which platform do I need?", "How much is the fare?", "How often do the trains run?", "Do I need to change?"], "answer": "Which platform do I need?", "explanation": "You wait for a train on a *platform*." }
+  ],
+
+  "statements": [
+    { "text": "Which bus go to the airport?", "isTrue": false, "explanation": "Which bus *goes* to the airport?" },
+    { "text": "How often do the buses run?", "isTrue": true },
+    { "text": "Where do I get out of the bus?", "isTrue": false, "explanation": "Where do I *get off* the bus?" },
+    { "text": "How much costs a ticket?", "isTrue": false, "explanation": "How much *does a ticket cost*?" },
+    { "text": "Let's get in a taxi.", "isTrue": true, "explanation": "Taxi or car: *get in*." },
+    { "text": "How long does it take?", "isTrue": true },
+    { "text": "Do I need change?", "isTrue": false, "explanation": "Do I need *to change*?" },
+    { "text": "It's three stops from here.", "isTrue": true },
+    { "text": "Which platform I need?", "isTrue": false, "explanation": "Which platform *do I need*?" },
+    { "text": "Get off at the next stop.", "isTrue": true, "explanation": "Bus or metro: *get off*." }
+  ],
+
+  "sentences": [
+    { "full": "Which bus goes to Ben Thanh Market?", "gapWord": "goes" },
+    { "full": "Where do I get off?", "gapWord": "off" },
+    { "full": "How much is the fare?", "gapWord": "fare" },
+    { "full": "How long does it take?", "gapWord": "take" },
+    { "full": "How often do the buses run?", "gapWord": "run" },
+    { "full": "Take Line 1 towards Suoi Tien.", "gapWord": "towards" },
+    { "full": "It's five stops from here.", "gapWord": "stops" },
+    { "full": "You pay at the gate.", "gapWord": "gate" }
+  ],
+
+  "ranking": [
+    {
+      "prompt": "Put the bus stop dialogue in order.",
+      "itemsInCorrectOrder": [
+        "Excuse me. Which bus goes to Ben Thanh Market?",
+        "Take the number 109. It stops right here.",
+        "Great. Where do I get off?",
+        "Get off at Ben Thanh bus station. It's the last stop.",
+        "How much is the fare?",
+        "It's 15,000 dong. You can pay on the bus."
+      ]
+    },
+    {
+      "prompt": "Put the metro trip in order.",
+      "itemsInCorrectOrder": [
+        "Walk into Ben Thanh station.",
+        "Pay at the gate.",
+        "Wait on platform 2.",
+        "Get on the train towards Suoi Tien.",
+        "Get off at Thao Dien."
+      ]
+    },
+    {
+      "prompt": "Put the taxi ride in order.",
+      "itemsInCorrectOrder": [
+        "Ask the price.",
+        "Get in the taxi.",
+        "Tell the driver where to go.",
+        "Pay the driver.",
+        "Get out of the taxi."
+      ]
+    }
+  ],
+
+  "sorting": [
+    {
+      "prompt": "Get on or get in?",
+      "groups": {
+        "get on / get off": ["bus", "metro", "train", "plane", "motorbike", "ferry"],
+        "get in / get out of": ["taxi", "Grab car", "car", "my friend's car"]
+      }
+    },
+    {
+      "prompt": "Question or answer?",
+      "groups": {
+        "Question": ["Which bus goes to the airport?", "Where do I get off?", "How much is the fare?", "How often do the trains run?", "Do I need to change?"],
+        "Answer": ["Take the number 109.", "At the last stop.", "It's 15,000 dong.", "Every 10 minutes.", "No, it goes direct."]
+      }
+    }
+  ],
+
+  "speakingPrompts": [
+    "How did you get to ISE today? How long did it take?",
+    "What's the best way to get around Ho Chi Minh City? Why?",
+    "Have you taken the metro yet? What was it like?",
+    "Ask your partner how to get from ISE to Ben Thanh Market.",
+    "You are at the airport. Ask which bus goes to District 1.",
+    "Ask a taxi driver the price before you get in.",
+    "Ask how often the buses run and how long the trip takes.",
+    "Tell your partner about a bad trip you had. What happened?"
+  ]
+}

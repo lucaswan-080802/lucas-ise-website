@@ -1,0 +1,15 @@
+{
+  "lesson": { "number": "00", "title": "Lesson *title*", "subtitle": "One line about the lesson", "teacher": "Lucas Nguyen" },
+  "slidesTitle": "Classroom lesson",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "quiz", "complete", "speaking"],
+  "settings": {},
+  "vocab": [
+    { "word": "example", "meaning_vi": "ví dụ", "definition_en": "Something that shows what others are like.", "example": "Can you give me an example?" }
+  ],
+  "questions": [
+    { "prompt": "This is ___ example.", "options": ["an", "a", "the", "—"], "answer": "an", "explanation": "*an* before a vowel sound." }
+  ],
+  "sentences": [ { "full": "Can you give me an example?", "gapWord": "example" } ],
+  "speakingPrompts": [ "Talk about your week. What was the best part?" ]
+}

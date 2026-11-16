@@ -1,0 +1,123 @@
+{
+  "lesson": {
+    "number": "09",
+    "title": "Special *events*",
+    "subtitle": "Festivals, traditions and Tet",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · swipe or use the arrows",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "complete", "speaking", "openbox", "reading"],
+  "settings": {
+    "flashcards": { "mixed": true },
+    "complete": { "extraWords": ["is taken place", "consists"] },
+    "speaking": { "seconds": 60, "record": true }
+  },
+
+  "vocab": [
+    { "word": "celebrate", "meaning_vi": "ăn mừng, kỷ niệm", "definition_en": "Do something enjoyable on a special day.", "example": "We celebrate Tet with our families." },
+    { "word": "festival", "meaning_vi": "lễ hội", "definition_en": "A number of special events, often continuing for several days.", "example": "Tet is a traditional festival." },
+    { "word": "take place", "meaning_vi": "diễn ra", "definition_en": "Happen.", "example": "The festival takes place every year." },
+    { "word": "be held", "meaning_vi": "được tổ chức", "definition_en": "Be organised.", "example": "The event is held in January or February." },
+    { "word": "consist of", "meaning_vi": "bao gồm", "definition_en": "Be made of.", "example": "The celebration consists of several activities." },
+    { "word": "fireworks display", "meaning_vi": "màn bắn pháo hoa", "definition_en": "A show of fireworks for people to watch.", "example": "We watched a spectacular fireworks display." },
+    { "word": "parade", "meaning_vi": "cuộc diễu hành", "definition_en": "A group of people moving through the streets to celebrate something.", "example": "People watched a parade in the streets." },
+    { "word": "dress up", "meaning_vi": "ăn mặc đẹp, diện đồ", "definition_en": "Wear special clothes.", "example": "Many people dress up for special occasions." },
+    { "word": "tradition", "meaning_vi": "truyền thống", "definition_en": "A very old custom that has continued for a long time.", "example": "Giving lucky money is a Tet tradition." },
+    { "word": "custom", "meaning_vi": "phong tục", "definition_en": "Something that people usually do.", "example": "Visiting relatives is a common custom." },
+    { "word": "family reunion", "meaning_vi": "sum họp gia đình", "definition_en": "A time when family members come together again.", "example": "Many families have a reunion meal at Tet." },
+    { "word": "lucky money", "meaning_vi": "tiền lì xì", "definition_en": "Money in a red envelope that brings good wishes for the new year.", "example": "Children often receive lucky money." },
+    { "word": "visit relatives", "meaning_vi": "thăm họ hàng", "definition_en": "Go to see the people in your family.", "example": "We usually visit relatives on the second day of Tet." },
+    { "word": "exchange well wishes", "meaning_vi": "chúc nhau những lời tốt đẹp", "definition_en": "Say kind wishes to each other.", "example": "We visit relatives and exchange well wishes." }
+  ],
+
+  "sentences": [
+    { "full": "Tet usually takes place in January or February.", "gapWord": "takes place" },
+    { "full": "The Edinburgh Festival is held every year in August.", "gapWord": "is held" },
+    { "full": "Many families celebrate Tet with a big reunion meal.", "gapWord": "celebrate" },
+    { "full": "The festival consists of music, dancing and parades.", "gapWord": "consists of" },
+    { "full": "Children often dress up in new clothes for Tet.", "gapWord": "dress up" },
+    { "full": "Ao dai is a traditional Vietnamese dress.", "gapWord": "traditional" },
+    { "full": "Visiting relatives on the first day of Tet is a common custom.", "gapWord": "custom" },
+    { "full": "At midnight we watched a spectacular fireworks display.", "gapWord": "fireworks display" }
+  ],
+
+  "speakingPrompts": [
+    "What is your favourite festival? When does it *take place*?",
+    "How does your family *celebrate* Tet?",
+    "What is one Tet *custom* you love? Why?",
+    "Have you ever watched a *fireworks display*? Where was it *held*?",
+    "Do you *dress up* for special occasions? What do you wear?",
+    "Describe a festival you remember. What did it *consist of*?",
+    "Do young people still care about *traditions*? Why or why not?",
+    "A foreign friend visits Vietnam at Tet. What should they do?"
+  ],
+
+  "questions": [
+    { "prompt": "The festival ___ place every year in March.", "options": ["takes", "holds", "makes", "is"], "answer": "takes", "explanation": "We say *take place* = happen. No passive: not \"is taken place\"." },
+    { "prompt": "The Edinburgh Festival ___ in August.", "options": ["is held", "holds", "is taken place", "helds"], "answer": "is held", "explanation": "People *hold* an event, so the event *is held*." },
+    { "prompt": "A *parade* is …", "options": ["people moving through the streets to celebrate", "a big family meal", "a show of lights in the sky", "money in a red envelope"], "answer": 0 },
+    { "prompt": "At Tet, children receive ___ in red envelopes.", "options": ["lucky money", "fireworks", "customs", "parades"], "answer": "lucky money" },
+    { "prompt": "The celebration ___ music, dancing and food.", "options": ["consists of", "consists", "is consisted of", "consist"], "answer": "consists of", "explanation": "*consist of* + the parts. It is never passive." },
+    { "prompt": "A *tradition* is …", "options": ["a very old custom that has continued for a long time", "a new fashion", "a kind of firework", "a public holiday abroad"], "answer": 0 },
+    { "prompt": "Which sentence is correct?", "options": ["We went to a traditional Greek wedding.", "We went to a Greek traditional wedding."], "answer": 0, "explanation": "*traditional* comes before the nationality: a traditional Greek wedding." },
+    { "prompt": "It is ___ to give each other presents.", "options": ["traditional", "tradition", "traditions", "traditionally"], "answer": "traditional", "explanation": "After *it is* we need the adjective: *traditional*." },
+    { "prompt": "Many people travel home at Tet for a ___.", "options": ["family reunion", "fireworks display", "arts festival", "parade"], "answer": "family reunion" },
+    { "prompt": "\"Happy New Year! Good health!\" At Tet, people ___.", "options": ["exchange well wishes", "dress up", "hold a parade", "take place"], "answer": "exchange well wishes" }
+  ],
+
+  "reading": [
+    {
+      "title": "Tet: More Than a New Year Celebration",
+      "level": "B1–B2 · 15–20 minutes · independent reading",
+      "source": "Teacher-adapted reading based on Vietnam Tourism, Vietcetera and RMIT Vietnam. Approximately 260 words. Adapted and synthesized from the three sources; this is original instructional wording, not a verbatim extract.",
+      "passage": [
+        "Tet, or Vietnamese Lunar New Year, is the most significant traditional festival in Vietnam. It usually takes place in January or February, following the lunar calendar. Although the official holiday lasts several days, preparations often begin weeks in advance. Families clean and decorate their homes, buy new clothes and prepare traditional dishes. These activities symbolize a fresh start and the hope of attracting good fortune.",
+        "One important custom is the family reunion. People often travel long distances to return to their hometowns and spend time with relatives. During Tet, families prepare special dishes such as banh chung and banh tet, which are associated with tradition, gratitude and togetherness. Many families also honor their ancestors by preparing offerings and visiting places of worship.",
+        "Another familiar tradition is giving lucky money, usually presented in red envelopes. The money represents good wishes for the coming year rather than simply a financial gift. In addition, families exchange New Year greetings, visit relatives and decorate their homes with flowers. Peach blossoms are especially popular in northern Vietnam, while yellow apricot blossoms are commonly associated with the South.",
+        "Tet also reflects cultural beliefs about luck and new beginnings. For example, some families carefully choose their first visitor of the year because they believe this person may influence their fortune. Such customs show that Tet is not just a celebration, but also an opportunity to preserve cultural identity and strengthen family relationships."
+      ],
+      "multipleChoice": [
+        { "prompt": "Why do Vietnamese families clean and decorate their homes before Tet?",
+          "options": ["To prepare for a fresh start and welcome good fortune", "Because all houses must be renovated", "To celebrate the end of the summer", "Because their relatives require it"],
+          "answer": 0, "evidence": "These activities symbolize a fresh start and the hope of attracting good fortune." },
+        { "prompt": "What is one important purpose of family reunions during Tet?",
+          "options": ["To organize public festivals", "To strengthen family relationships", "To exchange business contracts", "To prepare for the next school year"],
+          "answer": 1, "evidence": "an opportunity to preserve cultural identity and strengthen family relationships" },
+        { "prompt": "What does lucky money mainly represent?",
+          "options": ["Payment for household work", "A reward for academic success", "Good wishes for the new year", "A compulsory financial contribution"],
+          "answer": 2, "evidence": "The money represents good wishes for the coming year rather than simply a financial gift." },
+        { "prompt": "Which statement about Tet decorations is supported by the passage?",
+          "options": ["Only northern families decorate their homes", "All families use the same flowers", "Peach blossoms are more common in the South", "Apricot blossoms are associated with southern Vietnam"],
+          "answer": 3, "evidence": "yellow apricot blossoms are commonly associated with the South" },
+        { "prompt": "What is the writer's main message?",
+          "options": ["Tet is primarily a shopping festival", "Tet preserves cultural traditions and family connections", "Tet celebrations are becoming less important", "Tet is celebrated in exactly the same way everywhere"],
+          "answer": 1, "evidence": "Such customs show that Tet is not just a celebration, but also an opportunity to preserve cultural identity and strengthen family relationships." }
+      ],
+      "vocabMatch": [
+        { "word": "significant", "meaning": "important; having a big effect", "evidence": "the most significant traditional festival in Vietnam" },
+        { "word": "in advance", "meaning": "before the time something happens", "evidence": "preparations often begin weeks in advance" },
+        { "word": "good fortune", "meaning": "good luck", "evidence": "the hope of attracting good fortune" },
+        { "word": "preserve", "meaning": "keep something so that it continues to exist", "evidence": "an opportunity to preserve cultural identity" }
+      ],
+      "shortAnswer": [
+        { "prompt": "Why is Tet described as more than simply a celebration of the new year?",
+          "model": "It brings families together and preserves cultural beliefs.",
+          "evidence": "Such customs show that Tet is not just a celebration" },
+        { "prompt": "How do different regional decorations reflect Vietnamese traditions?",
+          "model": "Different regions have characteristic flowers, such as peach blossoms in the North and apricot blossoms in the South.",
+          "evidence": "Peach blossoms are especially popular in northern Vietnam" },
+        { "prompt": "What does the custom of choosing the first visitor suggest about people's beliefs?",
+          "model": "It suggests that some people believe actions at the beginning of the year can influence future good fortune.",
+          "evidence": "some families carefully choose their first visitor of the year" }
+      ],
+      "selfCheck": [
+        "I wrote 1–2 complete sentences.",
+        "My answer uses an idea from the passage.",
+        "My main idea matches the suggested answer."
+      ]
+    }
+  ]
+}

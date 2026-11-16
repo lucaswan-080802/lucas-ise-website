@@ -1,0 +1,59 @@
+{
+  "lesson": {
+    "number": "12",
+    "title": "Calling in *sick*",
+    "subtitle": "Describe symptoms, explain an absence, reply kindly",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · swipe or use the arrows",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "typeanswer", "magnets", "complete", "quiz", "speaking"],
+  "settings": {
+    "flashcards": { "mixed": true },
+    "complete": { "extraWords": ["coming up with", "call on sick"] },
+    "speaking": { "seconds": 60, "record": true }
+  },
+
+  "vocab": [
+    { "word": "under the weather", "meaning_vi": "hơi mệt, không được khỏe", "definition_en": "Not feeling well. (I feel ___ today.)", "example": "I feel under the weather, so I'm going to stay home today." },
+    { "word": "come down with something", "meaning_vi": "bắt đầu bị ốm", "definition_en": "Start to become ill.", "example": "My throat hurts. I think I'm coming down with something." },
+    { "word": "call in sick", "meaning_vi": "gọi điện báo nghỉ ốm", "definition_en": "Tell your workplace you cannot work because you're ill.", "example": "Mary called in sick on Monday morning." },
+    { "word": "contagious", "meaning_vi": "dễ lây", "definition_en": "Able to spread an illness to others.", "example": "Stay home: the flu is very contagious." },
+    { "word": "nauseous", "meaning_vi": "buồn nôn", "definition_en": "Feeling as though you might vomit.", "example": "I feel nauseous. I think I ate something bad.", "alt": ["nauseated"] },
+    { "word": "kick back and relax", "meaning_vi": "thư giãn, nghỉ ngơi (thân mật)", "definition_en": "Relax and take it easy (informal).", "example": "This weekend I just want to kick back and relax." },
+    { "word": "take sick leave", "meaning_vi": "nghỉ phép ốm", "definition_en": "Take approved time off because of illness.", "example": "I need to take sick leave for two days." },
+    { "word": "upset stomach", "meaning_vi": "khó chịu ở bụng, rối loạn tiêu hóa", "definition_en": "Stomach discomfort.", "example": "I have an upset stomach, so I'm not eating much." },
+    { "word": "doctor's note", "meaning_vi": "giấy xác nhận của bác sĩ", "definition_en": "A document from a doctor confirming an illness or medical visit.", "example": "My manager needs a doctor's note if I'm off for more than two days.", "alt": ["doctors note", "doctor note"] }
+  ],
+
+  "sentences": [
+    { "full": "I feel under the weather today.", "gapWord": "under the weather" },
+    { "full": "I think I'm coming down with something.", "gapWord": "coming down with" },
+    { "full": "I need to call in sick today.", "gapWord": "call in sick" },
+    { "full": "I might be contagious.", "gapWord": "contagious" },
+    { "full": "I have an upset stomach.", "gapWord": "upset" },
+    { "full": "My manager needs a doctor's note.", "gapWord": "doctor's note" }
+  ],
+
+  "questions": [
+    { "prompt": "Why is Mary calling Brad?", "options": ["She is sick and can't work.", "She is late for a meeting.", "She wants a new project.", "She needs Rebecca's help."], "answer": 0, "explanation": "Mary: \"I don't think I'll be able to make it into work today.\"" },
+    { "prompt": "Why doesn't Mary want someone to check up on her?", "options": ["She might be contagious.", "She is going to the doctor.", "She is not at home.", "She feels much better."], "answer": 0, "explanation": "Mary: \"I might be *contagious*.\"" },
+    { "prompt": "Who will take care of the big project?", "options": ["Rebecca", "Brad", "Mary", "Nobody"], "answer": 0, "explanation": "Brad: \"I'll have Rebecca take care of it.\"" },
+    { "prompt": "I think I'm coming ___ with something.", "options": ["down", "up", "on", "in"], "answer": "down", "explanation": "*come down with* something = start to become ill." },
+    { "prompt": "I need to call ___ sick today.", "options": ["in", "on", "at", "off"], "answer": "in", "explanation": "The phrase is *call in sick*." },
+    { "prompt": "Stay home: the flu is very ___.", "options": ["contagious", "nauseous", "upset", "informal"], "answer": "contagious", "explanation": "*Contagious* = it can spread to other people." },
+    { "prompt": "Which expression is too informal for a message to your manager?", "options": ["kick back and relax", "call in sick", "take sick leave", "doctor's note"], "answer": 0, "explanation": "*Kick back and relax* is informal: use it with friends." },
+    { "prompt": "A colleague says, \"I'm feeling under the weather.\" What's the best reply?", "options": ["I'm sorry to hear that. Take care of yourself.", "Great! See you later.", "Is it raining outside?", "Me too. Let's go out tonight."], "answer": 0, "explanation": "Show sympathy: *I'm sorry to hear that.*" }
+  ],
+
+  "speakingPrompts": [
+    "Have you ever been so sick that you could not go to work?",
+    "Do you feel that it is acceptable to *call in sick* for minor illnesses? Explain.",
+    "Your manager answers the phone. You have a *fever* and cannot work today. What would you say?",
+    "You are the manager. Your employee calls in sick. What do you say to them?",
+    "Tell about the last time you called in sick. Who did you call? What did you say?",
+    "In your country, do most people go to the doctor for minor symptoms, or do they wait until they are very sick?"
+  ]
+}

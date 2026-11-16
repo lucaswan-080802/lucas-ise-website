@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 12 — Calling in Sick</title>
+<!-- SOURCE FILE. Edit this, then run: perl _build/build.pl  (inlines fonts, icons and images from _build/assets into ../index.html, so it works offline) -->
+<style>
+/* ===========================================
+   FONTS: Be Vietnam Pro, embedded (works offline)
+   =========================================== */
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;src:url(@@assets/BeVietnamPro-Regular.ttf@@) format("truetype")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url(@@assets/BeVietnamPro-SemiBold.ttf@@) format("truetype")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;font-display:swap;src:url(@@assets/BeVietnamPro-Bold.ttf@@) format("truetype")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;font-display:swap;src:url(@@assets/BeVietnamPro-ExtraBold.ttf@@) format("truetype")}
+
+/* ===========================================
+   ISE TOKENS (same as the Lesson 08 deck)
+   =========================================== */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB; --blue:#2A7CD6; --blue-50:#E6F0FB;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE (viewport-base.css, in full)
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck-controls,.notes,.progress{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ===========================================
+   ICONS: offline SVG masks (take currentColor)
+   =========================================== */
+.ic{display:inline-block;flex:none;width:60px;height:60px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.i-timer{--m:url(@@assets/ic-timer.svg@@)}.i-phone{--m:url(@@assets/ic-phone.svg@@)}.i-eye{--m:url(@@assets/ic-eye.svg@@)}.i-eyeoff{--m:url(@@assets/ic-eyeoff.svg@@)}
+.i-shuffle{--m:url(@@assets/ic-shuffle.svg@@)}.i-reset{--m:url(@@assets/ic-reset.svg@@)}.i-check{--m:url(@@assets/ic-check.svg@@)}.i-x{--m:url(@@assets/ic-x.svg@@)}
+.i-left{--m:url(@@assets/ic-left.svg@@)}.i-right{--m:url(@@assets/ic-right.svg@@)}.i-highlighter{--m:url(@@assets/ic-highlighter.svg@@)}.i-book{--m:url(@@assets/ic-book.svg@@)}
+.i-bulb{--m:url(@@assets/ic-bulb.svg@@)}.i-users{--m:url(@@assets/ic-users.svg@@)}.i-zap{--m:url(@@assets/ic-zap.svg@@)}.i-hand{--m:url(@@assets/ic-hand.svg@@)}
+.i-message{--m:url(@@assets/ic-message.svg@@)}.i-thermo{--m:url(@@assets/ic-thermo.svg@@)}.i-pencil{--m:url(@@assets/ic-pencil.svg@@)}.i-clipboard{--m:url(@@assets/ic-clipboard.svg@@)}
+.i-repeat{--m:url(@@assets/ic-repeat.svg@@)}.i-home{--m:url(@@assets/ic-home.svg@@)}.i-briefcase{--m:url(@@assets/ic-briefcase.svg@@)}.i-help{--m:url(@@assets/ic-help.svg@@)}.i-flip{--m:url(@@assets/ic-flip.svg@@)}
+
+/* ===========================================
+   ISE CLASSROOM: SHARED COMPONENTS (Lesson 08)
+   =========================================== */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:disabled{cursor:default;opacity:.4}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.45)}
+.fr{position:absolute;inset:0;padding:64px 110px 70px;display:flex;flex-direction:column;gap:30px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.tag.tc{background:var(--gray-900);color:#fff;margin-left:12px}
+.tag.src{background:#fff;border:3px solid var(--gray-200);padding:5px 23px;margin-left:12px}
+.t{font-size:88px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:18px}
+.t.sm{font-size:72px;margin-top:14px}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:44px;line-height:1.35;color:var(--gray-700)}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:36px;box-shadow:var(--shadow-card)}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--ise-yellow);display:grid;place-items:center;font-size:44px;font-weight:800;flex:none}
+.disc.sm{width:64px;height:64px;font-size:32px}
+.disc.xs{width:52px;height:52px;font-size:26px}
+.band{background:var(--ise-yellow);border-radius:30px;font-size:46px;font-weight:600;padding:30px 44px;line-height:1.25}
+.pill{display:inline-block;font-size:38px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:14px 34px}
+.hl{background:var(--ise-yellow);padding:0 .2em;border-radius:.2em}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none}
+.logo-sm{position:absolute;right:70px;bottom:44px;height:70px}
+.pills{display:flex;flex-wrap:wrap;gap:18px}
+
+/* Action buttons (Lesson 08 "hl-btn" style) */
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;letter-spacing:.02em;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:14px 30px;white-space:nowrap;transition:background .2s,border-color .2s,transform .12s var(--ease-out)}
+.btn .ic{width:36px;height:36px}
+.btn:hover{border-color:var(--gray-900)}
+.btn:active{transform:scale(.97)}
+.btn.y,.btn.open,.btn[aria-pressed="true"]{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.btn.k{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.sm{font-size:24px;padding:9px 22px;gap:10px}
+.btn.sm .ic{width:28px;height:28px}
+.btn-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+
+/* --- Entrance: modest rise + stagger (ISE motion) --- */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+.lift{transition:transform .12s var(--ease-out),box-shadow .2s var(--ease-out)}
+.lift:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(30,32,31,.16)}
+.lift:active{transform:scale(.98)}
+
+/* Flip card: front face ↔ back face, cross-fade (no spin) */
+.flip{position:relative;border-radius:36px;box-shadow:0 14px 30px rgba(30,32,31,.12)}
+.flip .face{position:absolute;inset:0;display:flex;align-items:center;gap:32px;padding:0 44px;transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.flip .back{flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;opacity:0;transform:translateY(16px);pointer-events:none}
+.flip.open .front{opacity:0;transform:translateY(-16px);pointer-events:none}
+.flip.open .back{opacity:1;transform:none;pointer-events:auto}
+.flip .back small{font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.num-hint{position:absolute;top:20px;right:26px;font-size:22px;font-weight:800;opacity:.35}
+
+/* Timer pill: tap (or T) to start/pause; R resets the slide */
+.timer{display:inline-flex;align-items:center;gap:16px;font-size:44px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:14px 36px 14px 28px;font-variant-numeric:tabular-nums;transition:background .2s;align-self:flex-start}
+.timer .ic{width:44px;height:44px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+
+/* Self-check boxes (Lesson 08) */
+.check{display:flex;align-items:center;gap:30px;padding:22px 34px;background:#fff;border:2px solid var(--gray-100);border-radius:30px;box-shadow:var(--shadow-card);font-size:40px;font-weight:600;width:100%}
+.check .box{width:62px;height:62px;border:5px solid var(--gray-900);border-radius:14px;flex:none;display:grid;place-items:center;transition:background .2s}
+.check .box .ic{width:36px;height:36px;opacity:0;transition:opacity .2s}
+.check.open{border-color:var(--ise-yellow)}
+.check.open .box{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.check.open .box .ic{opacity:1}
+.check.mini{font-size:30px;padding:14px 22px;gap:18px;border-radius:22px}
+.check.mini .box{width:44px;height:44px;border-width:4px;border-radius:10px}
+.check.mini .box .ic{width:28px;height:28px}
+
+/* Teacher-only answer key: visible only in teacher mode with ANSWERS on */
+.key{display:none;background:var(--blue-50);border:3px dashed var(--blue);color:var(--gray-900);border-radius:24px;padding:16px 24px;font-size:26px;font-weight:600;line-height:1.4;z-index:20}
+.key b{color:var(--blue);letter-spacing:.08em;text-transform:uppercase;font-size:20px;display:block}
+body.teacher.answers .key{display:block}
+.t-only{display:none!important}
+body.teacher .t-only{display:inline-flex!important}
+
+/* Feedback colours */
+.fb{font-size:34px;font-weight:700;min-height:44px}
+.fb.ok{color:var(--green)}.fb.bad{color:var(--red)}.fb.info{color:var(--gray-600)}
+
+/* ===========================================
+   01 · COVER
+   =========================================== */
+.cover{background:var(--yellow-50)}
+.cover .logo{position:absolute;left:110px;top:70px;height:96px}
+.lesson-no{display:inline-block;margin-left:14px;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-700);background:#fff;border:3px solid var(--gray-100);border-radius:999px;padding:5px 24px}
+.title-block{position:absolute;left:110px;top:200px;width:1080px}
+.cover .title{font-size:136px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:28px 0 24px;text-transform:uppercase}
+.cover .title em{font-style:normal;color:var(--yellow-700)}
+.cover .sub{font-size:50px;font-weight:500;color:var(--gray-700);line-height:1.3}
+.obj{margin-top:34px;padding:30px 36px;display:flex;gap:26px;align-items:flex-start;background:#fff}
+.obj .ic{width:56px;height:56px;color:var(--yellow-700);margin-top:4px}
+.obj p{font-size:34px;font-weight:600;line-height:1.35}
+.obj small{display:block;font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+.panel{position:absolute;right:0;top:0;bottom:0;width:640px;background:var(--ise-yellow);display:flex;flex-direction:column;gap:26px;padding:70px 60px;justify-content:center}
+.scene{background:#fff;border-radius:36px;padding:26px;box-shadow:0 14px 30px rgba(30,32,31,.12)}
+.scene svg{display:block;width:100%;height:auto;max-height:none}
+.panel .mini{display:flex;gap:18px;align-items:center;background:var(--gray-900);color:#fff;border-radius:30px;padding:24px 30px;font-size:32px;font-weight:700;line-height:1.25}
+.panel .mini .ic{width:52px;height:52px;color:var(--ise-yellow)}
+
+/* ===========================================
+   02 · HOW TO PLAY
+   =========================================== */
+.howto{display:grid;grid-template-columns:1080px 1fr;gap:40px;flex:1}
+.steps{display:flex;flex-direction:column;gap:20px}
+.step{display:flex;align-items:center;gap:30px;padding:20px 34px}
+.step p{font-size:38px;font-weight:600;line-height:1.3}
+.step p b{font-weight:800}
+.side{padding:36px 40px;display:flex;flex-direction:column;gap:20px;background:var(--yellow-50);border-color:var(--yellow-100);align-self:start}
+.side h3{font-size:28px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.side .pill{font-size:34px;padding:12px 28px;align-self:flex-start}
+.respect{display:flex;gap:22px;align-items:center;background:var(--gray-50);border-radius:30px;padding:22px 30px;font-size:30px;font-weight:600;line-height:1.35;color:var(--gray-700)}
+.respect .ic{width:52px;height:52px;color:var(--gray-900)}
+
+/* ===========================================
+   03 · MIME & GUESS (mystery cards)
+   =========================================== */
+.mg{display:grid;grid-template-columns:1160px 1fr;gap:36px;flex:1;min-height:0}
+.mcard{position:relative;border-radius:40px;padding:48px 56px;display:flex;flex-direction:column;gap:22px;overflow:hidden;transition:background .3s,border-color .3s}
+.mcard[data-st="cover"],.mcard[data-st="guess"]{background:var(--gray-900);color:#fff;border-color:var(--gray-900);align-items:center;justify-content:center;text-align:center}
+.mcard[data-st="actor"]{background:var(--yellow-50);border:4px solid var(--ise-yellow)}
+.mcard[data-st="reveal"]{background:#fff;border:6px solid var(--green)}
+.mcard .q-big{width:220px;height:220px;border-radius:50%;background:var(--ise-yellow);color:var(--gray-900);display:grid;place-items:center;font-size:150px;font-weight:800;line-height:1}
+.mcard .q-big .ic{width:120px;height:120px}
+.mcard .cnum{position:absolute;top:30px;left:44px;font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.mcard h3{font-size:64px;font-weight:800;line-height:1.1}
+.mcard .say{font-size:40px;font-weight:600;line-height:1.35;opacity:.85;max-width:900px}
+.mode-chip{display:inline-flex;align-items:center;gap:14px;align-self:flex-start;font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:10px 24px;background:var(--gray-900);color:#fff}
+.mode-chip .ic{width:34px;height:34px;color:var(--ise-yellow)}
+.mode-chip.v{background:var(--blue);}
+.mode-chip.v .ic{color:#fff}
+.cond{font-size:104px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.cue{font-size:42px;font-weight:600;line-height:1.35;color:var(--gray-700)}
+.clues{list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:c}
+.clues li{font-size:33px;font-weight:600;line-height:1.3;display:flex;gap:18px;counter-increment:c}
+.clues li::before{content:counter(c);flex:none;width:46px;height:46px;border-radius:50%;background:var(--ise-yellow);display:grid;place-items:center;font-size:24px;font-weight:800;margin-top:-2px}
+.model{background:var(--ise-yellow);border-radius:30px;padding:26px 36px;font-size:44px;font-weight:700;line-height:1.3}
+.model small{display:block;font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-bottom:6px}
+.it-is{font-size:30px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.mcard .btn{margin-top:10px}
+.mcard[data-st="actor"] .btn,.mcard[data-st="reveal"] .btn{align-self:flex-start}
+.mside{display:flex;flex-direction:column;gap:22px}
+.mside .box{padding:28px 32px;display:flex;flex-direction:column;gap:14px}
+.mside h3{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.mside .pill{font-size:30px;padding:10px 24px;align-self:flex-start}
+.mside .ans-frames{font-size:30px;font-weight:600;color:var(--gray-700);line-height:1.4}
+.dots{display:flex;gap:12px;align-items:center}
+.dots i{width:22px;height:22px;border-radius:50%;background:var(--gray-200)}
+.dots i.done{background:var(--green)}
+.dots i.cur{background:var(--gray-900);transform:scale(1.25)}
+.ctl-row{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.wrapup{position:absolute;left:110px;right:110px;top:250px;bottom:150px;z-index:30;border-radius:40px;background:var(--ise-yellow);padding:60px 70px;display:flex;flex-direction:column;justify-content:center;gap:34px;box-shadow:0 30px 60px rgba(30,32,31,.25);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+.s-mime:has(.wu-btn.open) .wrapup{opacity:1;transform:none;pointer-events:auto}
+.wrapup h3{font-size:30px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.wrapup .bigq{font-size:66px;font-weight:800;line-height:1.15}
+.wrapup .bridge{font-size:38px;font-weight:600;line-height:1.4;background:#fff;border-radius:30px;padding:28px 36px}
+.mkey{position:absolute;left:1010px;top:60px;width:480px}
+
+/* ===========================================
+   04 · DIALOGUE (Mary yellow, Brad grey: Lesson 08 style)
+   =========================================== */
+.dlg{display:flex;flex-direction:column;gap:8px}
+.ln{display:flex;align-items:center;gap:20px;transition:opacity .25s}
+.who{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;flex:none}
+.ln.m .who{background:var(--ise-yellow)}.ln.b .who{background:var(--gray-900);color:#fff}
+.bub{font-size:31px;font-weight:600;padding:8px 24px;border-radius:28px;line-height:1.3}
+.ln.m .bub{background:var(--yellow-100)}
+.ln.b{padding-left:60px}
+.ln.b .bub{background:var(--gray-50);border:2px solid var(--gray-100)}
+.kl{border-radius:.2em;padding:0 .1em;transition:background .25s var(--ease-out);display:inline;font-weight:inherit;text-align:inherit;line-height:inherit;border-bottom:3px dotted rgba(30,32,31,.25)}
+.kl.on,.s-dlg.allkp .kl{background:var(--ise-yellow);border-bottom-color:transparent}
+.mask{color:var(--gray-500);letter-spacing:.06em;cursor:pointer}
+.s-dlg.reading .ln{opacity:.28}
+.s-dlg.reading .ln.now{opacity:1}
+.s-dlg.reading .ln.now .bub{box-shadow:0 0 0 5px var(--gray-900)}
+.dl-tools{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;max-width:900px;margin-top:10px}
+.readbar{display:none;align-items:center;gap:14px}
+.s-dlg.reading .readbar{display:inline-flex}
+
+/* ===========================================
+   05 · COMPREHENSION + NOTICING
+   =========================================== */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1}
+.col h3{font-size:28px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600);margin-bottom:16px}
+.qa{display:flex;gap:24px;align-items:flex-start;padding:22px 30px;width:100%;margin-bottom:16px}
+.qa .q{font-size:36px;font-weight:700;line-height:1.3}
+.qa .a{display:block;font-size:32px;font-weight:700;color:var(--yellow-700);line-height:1.3;max-height:0;overflow:hidden;opacity:0;transition:opacity .3s,max-height .3s}
+.qa .a::before{content:"→ "}
+.qa.open{border-color:var(--ise-yellow)}
+.qa.open .a{max-height:120px;opacity:1;margin-top:8px}
+.qa .hint{display:block;font-size:22px;font-weight:700;color:var(--gray-500);margin-top:6px;letter-spacing:.04em}
+.qa.open .hint{display:none}
+
+/* ===========================================
+   06 · SPOT THEM   07 · FLASHCARDS
+   =========================================== */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1}
+.tile{background:#fff;border:2px solid var(--gray-100)}
+.tile .front{flex-direction:column;justify-content:center;gap:14px;padding:24px;text-align:center}
+.tile .front b{font-size:44px;font-weight:800;line-height:1.1}
+.tile .front .stress{font-size:28px}
+.tile .back{padding:24px 32px;border-radius:34px;gap:8px}
+.tile .back span{font-size:31px;font-weight:600;line-height:1.3}
+.tile.yes .back{background:var(--ise-yellow)}
+.tile.no .back{background:var(--gray-50)}
+.stress{font-size:34px;font-weight:600;color:var(--gray-600);letter-spacing:.02em}
+.stress b{color:var(--gray-900);font-weight:800;background:var(--yellow-100);border-radius:.2em;padding:0}
+.fc-wrap{display:grid;grid-template-columns:1200px 1fr;gap:40px;flex:1;min-height:0}
+.fc{position:relative;border-radius:40px;border:2px solid var(--gray-100);box-shadow:0 18px 40px rgba(30,32,31,.12);background:#fff;overflow:hidden}
+.fc .face{position:absolute;inset:0;padding:40px 60px;display:flex;flex-direction:column;justify-content:center;gap:20px;transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.fc .bk{opacity:0;transform:translateY(16px);pointer-events:none;background:var(--yellow-50)}
+.fc.open .fr2{opacity:0;transform:translateY(-16px);pointer-events:none}
+.fc.open .bk{opacity:1;transform:none;pointer-events:auto}
+.fc .lbl{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500)}
+.fc .expr{font-size:96px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.fc .guess{display:inline-flex;align-items:center;gap:14px;font-size:32px;font-weight:700;color:var(--gray-600)}
+.fc .guess .ic{width:40px;height:40px;color:var(--yellow-700)}
+.fc .mean{font-size:54px;font-weight:800;line-height:1.15}
+.fc .exm{font-size:38px;font-weight:600;line-height:1.35;color:var(--gray-700);border-left:8px solid var(--ise-yellow);padding-left:26px}
+.fc .use{font-size:30px;font-weight:600;line-height:1.35;background:#fff;border-radius:24px;padding:16px 24px;display:flex;gap:16px;align-items:flex-start}
+.fc .use .ic{width:38px;height:38px;color:var(--yellow-700);margin-top:2px}
+.fc-side{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.fc-count{font-size:72px;font-weight:800;font-variant-numeric:tabular-nums}
+.fc-count small{font-size:36px;color:var(--gray-500)}
+
+/* ===========================================
+   08 · WORD MAGNETS
+   =========================================== */
+.sel{display:flex;gap:14px;margin-top:22px}
+.sel button{width:76px;height:76px;border-radius:50%;border:3px solid var(--gray-200);background:#fff;font-size:34px;font-weight:800;display:grid;place-items:center;text-align:center}
+.sel button.cur{background:var(--gray-900);color:#fff;border-color:var(--gray-900)}
+.sel button.solved{border-color:var(--green);background:var(--green-50)}
+.sel button.cur.solved{background:var(--green);color:#fff}
+.zone{border-radius:32px;padding:26px 30px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;align-content:center;min-height:170px;transition:background .2s,border-color .2s}
+.zone.ans{background:var(--yellow-50);border:4px dashed var(--yellow-700)}
+.zone.ans.solved{border:4px solid var(--green);background:var(--green-50)}
+.zone.bank{background:var(--gray-50);border:4px solid var(--gray-50);min-height:150px}
+.zone.hover{border-color:var(--gray-900)}
+.zone .ph{font-size:32px;font-weight:600;color:var(--gray-500)}
+.mag{font-size:46px;font-weight:800;background:#fff;border:3px solid var(--gray-200);border-radius:18px;padding:12px 28px;box-shadow:0 6px 0 var(--gray-200),0 10px 20px rgba(30,32,31,.08);touch-action:none;user-select:none;-webkit-user-select:none;transition:border-color .2s,background .2s;position:relative;text-align:center}
+.mag.drag{z-index:50;pointer-events:none;box-shadow:0 18px 36px rgba(30,32,31,.25);transition:none}
+.mag.ok{border-color:var(--green);background:var(--green-50);box-shadow:0 6px 0 var(--green)}
+.mag.bad{border-color:var(--red);background:var(--red-50);box-shadow:0 6px 0 var(--red)}
+.stop{font-size:60px;font-weight:800;margin-left:-8px}
+.zlbl{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:-16px}
+.hint-line{font-size:32px;font-weight:600;color:var(--gray-700)}
+.hint-line b{background:var(--yellow-100);border-radius:.2em;padding:0 .2em}
+.score{font-size:32px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:12px 28px;white-space:nowrap}
+
+/* ===========================================
+   09 · SOUND NATURAL
+   =========================================== */
+.sn{display:grid;grid-template-columns:1.12fr 1fr;gap:40px;flex:1}
+.pr{display:flex;flex-direction:column;gap:12px;padding:26px 32px;margin-bottom:20px}
+.pr .feat{font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.pr .sent{font-size:50px;font-weight:600;line-height:1.25}
+.pr .sent .s{font-weight:800;background:var(--yellow-100);border-radius:.2em;padding:0 .08em;text-transform:uppercase;transition:background .15s,transform .15s;display:inline-block}
+.pr .sent .lk{font-weight:800;color:var(--yellow-700);display:inline-block;transition:transform .15s}
+.pr .sent .beat{background:var(--ise-yellow);transform:scale(1.12)}
+.pr .sent .lk.beat{background:none;color:var(--gray-900)}
+.pr .row2{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.pr .row2 span{font-size:28px;font-weight:600;color:var(--gray-600)}
+.call{padding:32px 38px;display:flex;flex-direction:column;gap:14px;background:var(--yellow-50);border-color:var(--yellow-100)}
+.call h3{font-size:28px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.cl{display:flex;gap:18px;align-items:flex-start;font-size:33px;font-weight:600;line-height:1.3}
+.cl .who{width:54px;height:54px;font-size:24px}
+.cl.a .who{background:var(--ise-yellow)}.cl.b .who{background:var(--gray-900);color:#fff}
+.cl .fn{display:none;color:var(--gray-600);font-style:italic}
+.call.noframes .cl .fr3{display:none}
+.call.noframes .cl .fn{display:inline}
+
+/* ===========================================
+   10 · READING   11 · BELIEVE IT OR NOT
+   =========================================== */
+.exc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ex{position:relative;padding:20px 22px 20px 22px;display:flex;gap:16px;align-items:flex-start;min-height:176px;border:3px solid var(--gray-100);transition:border-color .25s,background .25s,opacity .25s}
+.ex p{font-size:27px;font-weight:600;line-height:1.3}
+.ex .disc{width:48px;height:48px;font-size:24px}
+.ex.src-card{background:var(--yellow-50);border:3px dashed var(--yellow-700)}
+.ex.src-card p{font-size:26px}
+.exc.focus .ex{opacity:.35}
+.exc.focus .ex.lit{opacity:1;border-color:var(--green);background:var(--green-50)}
+.intro{position:absolute;left:110px;right:110px;top:230px;bottom:70px;z-index:30;background:#fff;border:4px solid var(--ise-yellow);border-radius:40px;box-shadow:0 30px 60px rgba(30,32,31,.22);padding:44px 60px;display:flex;flex-direction:column;gap:22px;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+.slide:has(.intro-btn.open) .intro{opacity:1;transform:none;pointer-events:auto}
+.intro .tag{align-self:flex-start}
+.intro p{font-size:34px;font-weight:500;line-height:1.45}
+.intro-box{background:var(--blue-50);border-radius:28px;padding:22px 32px;display:flex;flex-direction:column;gap:10px}
+.intro-box p{font-size:30px}
+.close-hint{font-size:24px;font-weight:700;color:var(--gray-500)}
+.ex.src-card{text-align:left;width:100%}
+.qbar{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.qb{padding:18px 22px;border:3px solid var(--gray-100);border-radius:26px;background:#fff;box-shadow:var(--shadow-card);font-size:26px;font-weight:700;line-height:1.3;display:flex;flex-direction:column;gap:6px}
+.qb .ansr{font-size:26px;color:var(--green);display:none}
+.qb.open{border-color:var(--green)}
+.qb.open .ansr{display:block}
+.bel{display:grid;grid-template-columns:1020px 1fr;gap:36px;flex:1;min-height:0}
+.pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:start}
+.pk{display:flex;align-items:center;gap:14px;padding:16px 18px;border:3px solid var(--gray-100);border-radius:24px;background:#fff;font-size:27px;font-weight:700;line-height:1.2;min-height:96px;transition:border-color .2s,background .2s}
+.pk .disc{width:46px;height:46px;font-size:22px}
+.pk.on{border-color:var(--gray-900);background:var(--yellow-50)}
+.pk:disabled{opacity:.45}
+.stabs{display:flex;gap:12px;margin-top:20px}
+.stabs button{font-size:26px;font-weight:800;border:3px solid var(--gray-200);border-radius:999px;padding:10px 24px;background:#fff}
+.stabs button.cur{background:var(--gray-900);color:#fff;border-color:var(--gray-900)}
+.picks{display:flex;flex-direction:column;gap:14px}
+.picks h3{font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.pc{padding:16px 20px;display:flex;flex-direction:column;gap:10px;border-radius:26px}
+.pc p{font-size:25px;font-weight:600;line-height:1.3}
+.pc p b{font-weight:800}
+.cats{display:flex;gap:8px}
+.cats button{font-size:20px;font-weight:800;border:3px solid var(--gray-200);border-radius:999px;padding:8px 14px;background:#fff;white-space:nowrap}
+.cats button.on[data-c="b"]{background:var(--green);border-color:var(--green);color:#fff}
+.cats button.on[data-c="u"]{background:var(--red);border-color:var(--red);color:#fff}
+.cats button.on[data-c="n"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.empty-pick{font-size:26px;font-weight:600;color:var(--gray-500);padding:18px 20px;border:3px dashed var(--gray-200);border-radius:26px}
+.disc-prompt{background:var(--ise-yellow);border-radius:26px;padding:18px 24px;font-size:28px;font-weight:700;line-height:1.35;display:none}
+.disc-prompt.show{display:block}
+
+/* ===========================================
+   12–14 · ROLE-PLAY
+   =========================================== */
+.metro{position:relative;padding:22px 40px 18px;background:var(--gray-50);border-radius:36px}
+.metro .track{position:absolute;left:150px;right:150px;top:50px;height:10px;border-radius:5px;background:var(--gray-900)}
+.stations{position:relative;display:flex;justify-content:space-between}
+.st{display:flex;flex-direction:column;align-items:center;gap:10px;width:240px}
+.st i{width:44px;height:44px;border-radius:50%;background:#fff;border:8px solid var(--gray-900)}
+.st.hot i{background:var(--ise-yellow);width:52px;height:52px;margin-top:-4px}
+.st b{font-size:27px;font-weight:700;text-align:center;line-height:1.2}
+.st b small{display:block;font-size:22px;color:var(--gray-500)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:30px;flex:1}
+.role{border:2px solid var(--gray-100);background:#fff}
+.role.b{background:var(--gray-900);color:#fff;border-color:var(--gray-900)}
+.role .front{justify-content:center;flex-direction:column;text-align:center;gap:18px}
+.role .front .disc{width:110px;height:110px;font-size:58px}
+.role.b .front .disc{background:#fff;color:var(--gray-900)}
+.role .front b{font-size:48px;font-weight:800}
+.role .front small{display:block;font-size:28px;font-weight:600;opacity:.6}
+.role .back{padding:30px 42px;gap:12px}
+.role .back p{font-size:31px;font-weight:600;line-height:1.35}
+.role .back ol{list-style:none;display:flex;flex-direction:column;gap:6px;counter-reset:r}
+.role .back li{font-size:30px;font-weight:600;line-height:1.3;counter-increment:r;display:flex;gap:14px}
+.role .back li::before{content:counter(r);flex:none;width:40px;height:40px;border-radius:50%;background:var(--ise-yellow);color:var(--gray-900);display:grid;place-items:center;font-size:22px;font-weight:800}
+.round-pill{font-size:30px;font-weight:800;background:var(--ise-yellow);border-radius:999px;padding:12px 28px;white-space:nowrap}
+.ev-wrap{display:grid;grid-template-columns:1100px 1fr;gap:36px;flex:1;min-height:0}
+.ev{border-radius:40px;padding:46px 56px;display:flex;flex-direction:column;gap:22px;justify-content:center;transition:background .3s}
+.ev.hidden{background:var(--gray-900);color:#fff;align-items:center;text-align:center;border-color:var(--gray-900)}
+.ev.hidden .ic{width:110px;height:110px;color:var(--ise-yellow)}
+.ev.hidden p{font-size:40px;font-weight:600;line-height:1.35;opacity:.85}
+.ev.shown{background:var(--yellow-50);border:4px solid var(--ise-yellow)}
+.ev .evno{font-size:28px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow-700)}
+.ev h3{font-size:80px;font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.ev .evt{font-size:42px;font-weight:600;line-height:1.35}
+.ev .evf{font-size:32px;font-weight:600;line-height:1.35;color:var(--gray-700);background:#fff;border-radius:24px;padding:18px 26px;display:flex;gap:16px}
+.ev .evf .ic{width:40px;height:40px;color:var(--yellow-700)}
+.tl{display:grid;grid-template-columns:1fr;gap:8px}
+.tl .check.mini{font-size:27px;padding:9px 20px;box-shadow:none}
+.rub{display:grid;grid-template-columns:1fr auto;gap:14px 30px;align-items:center}
+.rub .crit{font-size:36px;font-weight:600;line-height:1.3}
+.pts{display:flex;gap:10px}
+.pts button{width:70px;height:70px;border-radius:50%;border:3px solid var(--gray-200);background:#fff;font-size:32px;font-weight:800;text-align:center}
+.pts button.on{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.total{font-size:120px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.total small{font-size:50px;color:var(--gray-500)}
+
+/* ===========================================
+   15 · EXIT TICKET
+   =========================================== */
+.exit{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;flex:1}
+.ex-pills{display:none;flex-wrap:wrap;gap:14px}
+.s-exit:has(.exbtn.open) .ex-pills{display:flex}
+.ex-pills .pill{font-size:30px;padding:10px 24px}
+
+/* ===========================================
+   16 · HOMEWORK
+   =========================================== */
+.hw-tabs{display:flex;gap:12px;margin-top:22px}
+.hw-tabs button{font-size:28px;font-weight:800;border:3px solid var(--gray-200);border-radius:999px;padding:12px 28px;background:#fff}
+.hw-tabs button.cur{background:var(--gray-900);color:#fff;border-color:var(--gray-900)}
+.hw-pane{display:none;flex:1;min-height:0;flex-direction:column;gap:20px}
+.hw-pane.cur{display:flex}
+.hwq{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,1fr);gap:10px 30px;flex:1;min-height:0}
+.hq{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:5px 20px;border:3px solid var(--gray-100);border-radius:24px;background:#fff;transition:border-color .2s,background .2s}
+.hq.ok{border-color:var(--green);background:var(--green-50)}
+.hq.bad{border-color:var(--red);background:var(--red-50)}
+.hq.rev{border-color:var(--blue);background:var(--blue-50)}
+.hq .s1{display:flex;align-items:center;gap:14px;font-size:28px;font-weight:600;line-height:1.3;flex-wrap:wrap}
+.hq .s1 .disc{width:42px;height:42px;font-size:20px}
+.hq input{font:inherit;font-weight:800;font-size:28px;width:200px;padding:4px 12px;border:0;border-bottom:5px solid var(--gray-900);background:transparent;border-radius:8px 8px 0 0;color:var(--gray-900)}
+.hq input:disabled{color:inherit;-webkit-text-fill-color:currentColor;opacity:1}
+.hq .s2{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;min-height:34px}
+.hq .s2 .btn{font-size:19px;padding:3px 14px;border-width:2px}
+.hq .s2 .msg{margin-left:6px;line-height:1.25}
+.hq.ok .msg{color:var(--green)}.hq.bad .msg{color:var(--red)}.hq.rev .msg{color:var(--blue)}
+.hw-bar{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.wr{display:grid;grid-template-columns:1fr 1fr;gap:36px;flex:1;min-height:0}
+.wcol{display:flex;flex-direction:column;gap:12px;min-height:0}
+.wcol h3{font-size:30px;font-weight:700;line-height:1.3}
+.wcol textarea{font:inherit;font-size:26px;line-height:1.4;width:100%;flex:1;min-height:150px;resize:none;padding:16px 20px;border:3px solid var(--gray-200);border-radius:22px;background:var(--yellow-50);color:var(--gray-900)}
+.wmeta{display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;color:var(--gray-600)}
+.after{display:none;flex-direction:column;gap:8px}
+.wr.sub .after{display:flex}
+.wr.sub textarea{flex:0 0 150px}
+.after .check.mini{font-size:22px;padding:8px 16px;gap:12px;border-radius:16px;box-shadow:none}
+.after .check.mini .box{width:32px;height:32px;border-width:3px;border-radius:8px}
+.after .check.mini .box .ic{width:22px;height:22px}
+.exresp{background:var(--gray-50);border-radius:20px;padding:12px 18px;font-size:22px;line-height:1.4;font-weight:500}
+.exresp b{display:block;font-size:18px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow-700)}
+
+/* ===========================================
+   PRESENTER CHROME (outside the slide)
+   =========================================== */
+.deck-controls{display:flex;align-items:center;gap:8px;background:rgba(30,32,31,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls:focus-within{opacity:1}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls button:focus-visible{box-shadow:0 0 0 3px var(--ise-yellow)}
+.deck-controls button[aria-pressed="true"]{background:var(--ise-yellow);color:var(--gray-900)}
+.deck-controls button:disabled{opacity:.35}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:13px;letter-spacing:.06em}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.notes{position:fixed;left:20px;bottom:76px;width:560px;max-height:calc(100vh - 110px);overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:16px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002}
+.notes b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:2px}
+.notes .time{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;background:var(--ise-yellow);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.notes ul{padding-left:18px}
+.notes li{margin:2px 0}
+.help{font-size:12px;color:var(--gray-500);margin-top:10px;border-top:1px solid var(--gray-100);padding-top:8px}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<!-- ===================== 01 · COVER ===================== -->
+<section class="slide cover" data-label="Lesson introduction" data-time="1 min"
+  data-notes="Ask the question on the slide and take a quick answer from every student (short answers are fine: 'I stay in bed', 'I text my boss'). Read the learning objective aloud. Do not teach any language yet.">
+  <img class="logo rv d1" src="@@assets/logo-ise-lockup.png@@" alt="ISE: I Study English">
+  <div class="title-block">
+    <div class="rv d2"><span class="tag">Knowledge Basic</span><span class="lesson-no">Lesson 12</span></div>
+    <h1 class="title rv d3">Calling in <em>sick</em></h1>
+    <p class="sub rv d4">What do you do when you're too sick to go to work?</p>
+    <div class="card obj rv d5"><i class="ic i-check"></i><p><small>Today's objective</small>By the end of today's lesson, you can explain why you cannot work and respond professionally to a sick colleague.</p></div>
+  </div>
+  <div class="panel">
+    <div class="scene rv d3" role="img" aria-label="An adult employee resting on a sofa at home under a blanket, holding a phone to call work">
+      <svg viewBox="0 0 520 400" aria-hidden="true">
+        <!-- window -->
+        <rect x="318" y="28" width="168" height="120" rx="14" fill="#E6F0FB" stroke="#1E201F" stroke-width="6"/>
+        <path d="M402 28v120M318 88h168" stroke="#1E201F" stroke-width="6"/>
+        <!-- side table, mug, tissues, thermometer -->
+        <rect x="408" y="262" width="96" height="12" rx="6" fill="#1E201F"/>
+        <path d="M420 274v84M492 274v84" stroke="#1E201F" stroke-width="8" stroke-linecap="round"/>
+        <rect x="420" y="218" width="40" height="44" rx="8" fill="#F6CC16" stroke="#1E201F" stroke-width="5"/>
+        <path d="M460 230c14 0 14 20 0 20" fill="none" stroke="#1E201F" stroke-width="5"/>
+        <path d="M432 206c-6-10 6-14 0-24M446 206c-6-10 6-14 0-24" fill="none" stroke="#7A7C7B" stroke-width="4" stroke-linecap="round"/>
+        <rect x="466" y="236" width="34" height="26" rx="4" fill="#fff" stroke="#1E201F" stroke-width="4"/>
+        <path d="M476 236c2-10 12-10 14 0" fill="#fff" stroke="#1E201F" stroke-width="4"/>
+        <!-- sofa -->
+        <rect x="18" y="176" width="380" height="120" rx="40" fill="#DCDEDD"/>
+        <rect x="10" y="248" width="396" height="92" rx="30" fill="#5E6160"/>
+        <rect x="0" y="214" width="58" height="132" rx="29" fill="#454847"/>
+        <rect x="356" y="214" width="58" height="132" rx="29" fill="#454847"/>
+        <path d="M44 340v28M372 340v28" stroke="#1E201F" stroke-width="10" stroke-linecap="round"/>
+        <!-- pillow + head -->
+        <ellipse cx="96" cy="228" rx="54" ry="30" fill="#fff" stroke="#1E201F" stroke-width="4"/>
+        <circle cx="104" cy="196" r="40" fill="#F2C9A0" stroke="#1E201F" stroke-width="5"/>
+        <path d="M66 190c0-32 30-46 56-36 16 6 22 18 22 30-14-14-44-18-78 6z" fill="#1E201F"/>
+        <path d="M92 204q6 4 12 0M114 204q6 4 12 0" fill="none" stroke="#1E201F" stroke-width="4" stroke-linecap="round"/>
+        <path d="M104 222q8-5 16 0" fill="none" stroke="#1E201F" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="90" cy="214" r="6" fill="#EF8A7A" opacity=".6"/><circle cx="126" cy="214" r="6" fill="#EF8A7A" opacity=".6"/>
+        <!-- thermometer in mouth -->
+        <path d="M118 222l34 10" stroke="#1E201F" stroke-width="8" stroke-linecap="round"/><path d="M118 222l34 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <!-- blanket -->
+        <path d="M128 206c40-18 120-20 230 0 18 4 26 20 24 40l-4 44H130c-22-30-24-64-2-84z" fill="#F6CC16" stroke="#1E201F" stroke-width="5"/>
+        <path d="M190 200l-10 90M250 196l-6 94M310 198l-2 92" stroke="#B08C06" stroke-width="5" opacity=".7"/>
+        <!-- arm + phone -->
+        <path d="M140 236c-14-10-14-30 2-40" fill="none" stroke="#F2C9A0" stroke-width="18" stroke-linecap="round"/>
+        <rect x="132" y="160" width="26" height="46" rx="7" fill="#1E201F" transform="rotate(14 145 183)"/>
+        <!-- speech bubble -->
+        <rect x="150" y="56" width="152" height="70" rx="22" fill="#1E201F"/>
+        <path d="M176 126l-10 22 26-22z" fill="#1E201F"/>
+        <path d="M178 82h96M178 100h64" stroke="#F6CC16" stroke-width="8" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="mini rv d4"><i class="ic i-phone"></i>"Hi, I'm afraid I can't make it in today…"</div>
+    <div class="mini rv d5" style="background:#fff;color:var(--gray-900)"><i class="ic i-briefcase" style="color:var(--yellow-700)"></i>"Don't worry. Just rest."</div>
+  </div>
+</section>
+
+<!-- ===================== 02 · WARM-UP: HOW TO PLAY ===================== -->
+<section class="slide" data-label="Warm-up: How to play" data-time="Warm-up total 6–8 min (this slide ~1 min)"
+  data-notes="Explain the game in under a minute using the four steps. Prioritise student performance and guessing over teacher demonstration: give at most one 5-second example, then hand over to a student. Point at the question frames: guesses must be full English questions, not single words. Explain that two cards use spoken clues instead of acting, because we describe health conditions respectfully and never act them out.">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">Warm-up</span><span class="tag tc">Teacher-created</span><h2 class="t">What's wrong <em>with me?</em></h2></div>
+    <div class="howto">
+      <div class="steps">
+        <div class="card step rv d2"><span class="disc">1</span><p>The <b>actor</b> looks at the secret card. Everyone else: <b>look away!</b></p></div>
+        <div class="card step rv d3"><span class="disc">2</span><p><b>Act it out</b> in 20 seconds, or read the <b>spoken clues</b>.</p></div>
+        <div class="card step rv d4"><span class="disc">3</span><p>Guess with a <b>full question</b>: "Do you have a sore throat?"</p></div>
+        <div class="card step rv d5"><span class="disc">4</span><p><b>Reveal</b> the card and say the model sentence together.</p></div>
+        <div class="respect rv d6"><i class="ic i-message"></i>Two cards use spoken clues, not acting. We talk about health conditions with respect.</div>
+      </div>
+      <div class="card side rv d4">
+        <h3>Guessers ask</h3>
+        <span class="pill">Do you have a …?</span>
+        <span class="pill">Are you feeling …?</span>
+        <span class="pill">Does your … hurt?</span>
+        <span class="pill">Is it …?</span>
+        <h3 style="margin-top:8px">The actor answers</h3>
+        <span class="pill" style="background:var(--ise-yellow);border-color:var(--ise-yellow)">Yes, I do. / No, I don't.</span>
+      </div>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-03-question.png@@" alt="" style="right:110px;top:56px;height:170px">
+</section>
+
+<!-- ===================== 03 · WARM-UP: MIME & GUESS ===================== -->
+<section class="slide s-mime" data-label="Mime & Guess" data-time="5–7 min"
+  data-notes="Rotate the actor every round (aim for 2 rounds per student). The actor taps 'Show the actor' while others look away, then 'Hide card' before acting. The 20-second timer is optional (T). Guessers must ask full questions; the actor answers Yes, I do / No, I don't. Tap Reveal, then the class repeats the model sentence chorally. For depression and obesity the actor reads the clues aloud: no gestures, no jokes, keep the tone respectful. To finish, tap Wrap-up (or press 1): ask which symptoms might mean an employee should call in sick, then read the transition sentence.">
+  <div class="fr" style="gap:24px">
+    <div class="hd rv d1">
+      <div><span class="tag">Mime &amp; guess</span><span class="tag tc">Teacher-created</span><h2 class="t sm">What's wrong with me?</h2></div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:18px;margin-top:8px">
+        <button class="timer" data-sec="20" aria-label="Optional 20-second timer"><i class="ic i-timer"></i><span>0:20</span></button>
+        <div class="dots" id="mDots" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="mg rv d2">
+      <div class="card mcard" id="mCard" data-st="cover" aria-live="polite"></div>
+      <div class="mside">
+        <div class="card box">
+          <h3>Ask a full question</h3>
+          <span class="pill">Do you have a …?</span>
+          <span class="pill">Are you feeling …?</span>
+          <span class="pill">Does your … hurt?</span>
+          <span class="pill">Is it …?</span>
+        </div>
+        <div class="card box" style="background:var(--yellow-50);border-color:var(--yellow-100)">
+          <h3>Actor answers</h3>
+          <p class="ans-frames">Yes, I do. / No, I don't.<br>You're close! / Not quite.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ctl-row rv d3">
+      <div class="btn-row">
+        <button class="btn" id="mPrev"><i class="ic i-left"></i>Previous</button>
+        <button class="btn" id="mShuffle"><i class="ic i-shuffle"></i>Shuffle</button>
+        <button class="btn y" id="mReveal"><i class="ic i-eye"></i>Reveal</button>
+        <button class="btn" id="mReset"><i class="ic i-reset"></i>Reset</button>
+        <button class="btn k" id="mNext">Next<i class="ic i-right"></i></button>
+      </div>
+      <button class="btn tap wu-btn"><i class="ic i-briefcase"></i>Wrap-up</button>
+    </div>
+  </div>
+  <div class="wrapup" aria-live="polite">
+    <h3>Before we move on</h3>
+    <p class="bigq">Which of these symptoms might mean an employee should call in sick? Why?</p>
+    <p class="bridge">"Now that we know how to describe feeling unwell, let's find out how Mary explains her absence to Brad in the original textbook conversation."</p>
+  </div>
+  <div class="key mkey" id="mKey"></div>
+</section>
+
+<!-- ===================== 04 · DIALOGUE ===================== -->
+<section class="slide s-dlg" data-label="A Day to Rest" data-time="Dialogue total 10 min (this slide 6 min)"
+  data-notes="2 min gist: read both parts once (or play the textbook audio). Ask: Why is Mary calling Brad? Is Brad supportive or angry? What is Mary worried about? 4 min paired reading: pairs read and swap roles (with 3 students, rotate the third in). Read aloud mode: you step through the lines with the ‹ › buttons (or ↑ ↓). For reconstruction, tap Hide Mary or Hide Brad: students say the hidden lines from the first letters; tap a hidden line to peek. Tap any dotted phrase to highlight it.">
+  <div class="fr" style="gap:18px;padding-top:54px">
+    <div class="hd rv d1">
+      <div><span class="tag">Listen &amp; read</span><span class="tag src">Textbook p. 77</span><h2 class="t sm">A Day to Rest</h2></div>
+      <div class="dl-tools">
+        <button class="btn sm" id="dKp" aria-pressed="false"><i class="ic i-highlighter"></i>Key phrases</button>
+        <button class="btn sm" id="dRead" aria-pressed="false"><i class="ic i-book"></i>Read aloud</button>
+        <span class="readbar"><button class="btn sm" id="dUp" aria-label="Previous line"><i class="ic i-left"></i></button><button class="btn sm k" id="dDown" aria-label="Next line"><i class="ic i-right"></i></button></span>
+        <button class="btn sm" id="dHideM" aria-pressed="false"><i class="ic i-eyeoff"></i>Hide Mary</button>
+        <button class="btn sm" id="dHideB" aria-pressed="false"><i class="ic i-eyeoff"></i>Hide Brad</button>
+      </div>
+    </div>
+    <div class="dlg rv d2" id="dlg"></div>
+  </div>
+</section>
+
+<!-- ===================== 05 · COMPREHENSION + NOTICING ===================== -->
+<section class="slide" data-label="Check & notice" data-time="4 min (2 comprehension + 2 noticing)"
+  data-notes="2 min comprehension: pairs answer the four questions from memory, then tap each question (or press 1–4) to show the answer. 2 min noticing: students find the phrase in the dialogue that does each job BEFORE you tap (5–8). Bridge: 'Mary doesn't simply say I'm sick. She uses expressions that help her communicate naturally and professionally. Let's discover them.'">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">Comprehension</span><span class="tag src">Textbook p. 77</span><h2 class="t sm">What happened?</h2></div>
+    <div class="two">
+      <div class="col rv d2">
+        <h3>Answer the questions</h3>
+        <button class="card qa tap"><span class="disc sm">1</span><span><span class="q">Why is Mary calling Brad?</span><span class="a">She is sick and cannot work.</span><span class="hint">Tap to check</span></span></button>
+        <button class="card qa tap"><span class="disc sm">2</span><span><span class="q">Why doesn't Mary want someone to check on her?</span><span class="a">She might be contagious.</span><span class="hint">Tap to check</span></span></button>
+        <button class="card qa tap"><span class="disc sm">3</span><span><span class="q">Why does Mary feel guilty?</span><span class="a">The project is due tomorrow.</span><span class="hint">Tap to check</span></span></button>
+        <button class="card qa tap"><span class="disc sm">4</span><span><span class="q">How will Brad handle the project?</span><span class="a">Rebecca will take care of it.</span><span class="hint">Tap to check</span></span></button>
+      </div>
+      <div class="col rv d3">
+        <h3>Notice: find the phrase that…</h3>
+        <button class="card qa tap"><span class="disc sm" style="background:var(--gray-900);color:#fff">A</span><span><span class="q">explains an absence</span><span class="a">"I don't think I'll be able to make it into work today."</span><span class="hint">Find it first, then tap</span></span></button>
+        <button class="card qa tap"><span class="disc sm" style="background:var(--gray-900);color:#fff">B</span><span><span class="q">describes illness</span><span class="a">"I feel kind of under the weather."</span><span class="hint">Find it first, then tap</span></span></button>
+        <button class="card qa tap"><span class="disc sm" style="background:var(--gray-900);color:#fff">C</span><span><span class="q">expresses concern</span><span class="a">"We all hope you feel better soon."</span><span class="hint">Find it first, then tap</span></span></button>
+        <button class="card qa tap"><span class="disc sm" style="background:var(--gray-900);color:#fff">D</span><span><span class="q">reassures someone</span><span class="a">"Don't worry about that."</span><span class="hint">Find it first, then tap</span></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="key" style="position:absolute;right:110px;top:64px;width:760px"><b>Answer key (teacher)</b>1 She is sick and cannot work. · 2 She might be contagious. · 3 The project is due tomorrow. · 4 Rebecca will take care of it.</div>
+  <img class="sticker rv d6" src="@@assets/khang-05-thinking.png@@" alt="" style="right:24px;bottom:24px;height:130px">
+</section>
+
+<!-- ===================== 06 · USEFUL EXPRESSIONS: SPOT THEM ===================== -->
+<section class="slide" data-label="Useful expressions: spot them" data-time="Flashcards total 4 min (this slide ~1.5 min)"
+  data-notes="Ask: Which of these nine did Mary use? Students point and say. Then tap each tile (or press 1–9) to check. Model the stress cue on each front (bold = stressed); students repeat. You model the speech: no audio is needed. Mary used three: under the weather, came down with something, contagious.">
+  <div class="fr" style="gap:24px">
+    <div class="rv d1"><span class="tag">Useful expressions</span><h2 class="t sm">Which ones did <em>Mary</em> use?</h2></div>
+    <div class="tiles rv d2" id="spot"></div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-11-surprised.png@@" alt="" style="right:30px;top:30px;height:140px">
+</section>
+
+<!-- ===================== 07 · FLASHCARDS ===================== -->
+<section class="slide" data-label="Useful expressions: flashcards" data-time="~2.5 min"
+  data-notes="Show the front. Students guess the meaning in pairs BEFORE you flip (Flip button, or press Enter on it). The first four phrases are the most useful for contacting a manager: under the weather, coming down with something, call in sick, contagious. Clarify that 'kick back and relax' is informal: not for a message to your manager.">
+  <div class="fr" style="gap:24px">
+    <div class="hd rv d1"><div><span class="tag">Useful expressions</span><h2 class="t sm">Guess, then flip</h2></div></div>
+    <div class="fc-wrap rv d2">
+      <div class="fc" id="fc" aria-live="polite"></div>
+      <div class="fc-side">
+        <div class="fc-count" id="fcCount">1 <small>/ 9</small></div>
+        <button class="btn y" id="fcFlip" style="font-size:36px;padding:18px 36px"><i class="ic i-flip"></i>Flip card</button>
+        <div class="btn-row">
+          <button class="btn" id="fcPrev"><i class="ic i-left"></i>Previous</button>
+          <button class="btn k" id="fcNext">Next<i class="ic i-right"></i></button>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="fcShuffle"><i class="ic i-shuffle"></i>Shuffle</button>
+          <button class="btn" id="fcReset"><i class="ic i-reset"></i>Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-02-laptop.png@@" alt="" style="right:110px;bottom:50px;height:170px">
+</section>
+
+<!-- ===================== 08 · WORD MAGNETS ===================== -->
+<section class="slide" data-label="Scrambled sick call" data-time="6 min"
+  data-notes="Students first solve a sentence WITHOUT hints, then explain what it means. Tap a magnet to move it (bank ↔ sentence), or drag it into place. Watch out: each sentence has two extra words that don't belong. Check gives feedback only after students submit; points come only from a correct Check. Choose any sentence with the numbers 1–6. Teacher reveal (teacher mode only) is not scored. Use sentence 6 as a prompt for a short spoken example: When does your manager need a doctor's note?">
+  <div class="fr" style="gap:24px">
+    <div class="hd rv d1">
+      <div><span class="tag">Word magnets</span><span class="tag tc">Teacher-created</span><h2 class="t sm">Scrambled sick call</h2></div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+        <span class="score" id="wmScore">Solved 0 / 6</span>
+        <div class="sel" id="wmSel" role="group" aria-label="Choose a sentence"></div>
+      </div>
+    </div>
+    <div class="zlbl rv d2">Your sentence</div>
+    <div class="zone ans rv d2" id="wmAns" aria-label="Your sentence"></div>
+    <div class="zlbl rv d3">Word magnets (2 don't belong)</div>
+    <div class="zone bank rv d3" id="wmBank" aria-label="Word bank"></div>
+    <div class="fb rv d4" id="wmFb" aria-live="polite"></div>
+    <div class="ctl-row rv d4">
+      <div class="btn-row">
+        <button class="btn y" id="wmCheck"><i class="ic i-check"></i>Check</button>
+        <button class="btn" id="wmHint"><i class="ic i-bulb"></i>Hint</button>
+        <button class="btn" id="wmClear"><i class="ic i-repeat"></i>Try again</button>
+        <button class="btn" id="wmReset"><i class="ic i-reset"></i>Reset</button>
+        <button class="btn k t-only" id="wmReveal"><i class="ic i-eye"></i>Teacher reveal</button>
+      </div>
+      <span class="hint-line" id="wmHintLine"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09 · SOUND NATURAL ===================== -->
+<section class="slide" data-label="Sound natural" data-time="6 min (3 pronunciation + 3 mini-call)"
+  data-notes="3 min pronunciation: you model each line, then tap Repeat: the stressed beats light up one by one so students can repeat chorally in rhythm. Practise the full phrase, not only the word. 3 min mini-call: Student A has 30 seconds to call their manager; Student B asks about the illness and responds kindly. Swap once. Second attempt: tap Hide frames so only the functions remain.">
+  <div class="fr" style="gap:26px">
+    <div class="rv d1"><span class="tag">Pronunciation</span><span class="tag tc">Mini-call: teacher-created</span><h2 class="t sm">Sound natural</h2></div>
+    <div class="sn">
+      <div class="rv d2">
+        <div class="card pr"><span class="feat">1 · Sentence stress</span><span class="sent">I'm coming <span class="s">down</span> with <span class="s">some</span>thing.</span><div class="row2"><span>Stress: DOWN · SOMEthing</span><button class="btn sm rep"><i class="ic i-repeat"></i>Repeat <b>×0</b></button></div></div>
+        <div class="card pr"><span class="feat">2 · Word stress</span><span class="sent">I might be con<span class="s">ta</span>gious.</span><div class="row2"><span>2nd syllable: con-TA-gious</span><button class="btn sm rep"><i class="ic i-repeat"></i>Repeat <b>×0</b></button></div></div>
+        <div class="card pr"><span class="feat">3 · Linking</span><span class="sent">I need to <span class="lk">call‿in</span> <span class="s">sick</span>.</span><div class="row2"><span>call‿in → "cal-lin"</span><button class="btn sm rep"><i class="ic i-repeat"></i>Repeat <b>×0</b></button></div></div>
+      </div>
+      <div class="card call rv d3" id="call">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px"><h3>Mini-call · 30 seconds</h3><button class="timer" data-sec="30" style="font-size:36px;padding:10px 28px 10px 22px"><i class="ic i-timer"></i><span>0:30</span></button></div>
+        <div class="cl a"><span class="who">A</span><span><span class="fr3">Hi, I'm afraid I won't be able to make it into work today. I feel…</span><span class="fn">Explain you can't come in + how you feel.</span></span></div>
+        <div class="cl b"><span class="who">B</span><span><span class="fr3">Oh no. What's wrong?</span><span class="fn">Ask what's wrong.</span></span></div>
+        <div class="cl a"><span class="who">A</span><span><span class="fr3">I think I'm… and I might be…</span><span class="fn">Say what you think it is + if it can spread.</span></span></div>
+        <div class="cl b"><span class="who">B</span><span><span class="fr3">I'm sorry to hear that. You should…</span><span class="fn">Show sympathy + give advice.</span></span></div>
+        <button class="btn" id="callFrames" aria-pressed="false" style="align-self:flex-start;margin-top:6px"><i class="ic i-eyeoff"></i>Hide frames (2nd try)</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10 · READING ===================== -->
+<section class="slide" data-label="Reading: Various excuses" data-time="Reading total 10 min (this slide ~7 min)"
+  data-notes="Lead-in (1 min): Have you ever heard a really strange excuse for missing work? Reading (3 min): tap the 'Read first' card (or press 1) to open the textbook introduction (white lies, the CareerBuilder survey); read it together, then close it and read the 11 excuses. Questions (3 min): pairs answer, then tap a question (or press 2–5) to light up the matching excuse cards. Question 4 is open: take two or three opinions.">
+  <div class="fr" style="gap:22px;padding-top:54px">
+    <div class="hd rv d1"><div><span class="tag">Reading</span><span class="tag src">Textbook p. 78</span><h2 class="t sm">Various Excuses for Calling in Sick</h2></div></div>
+    <div class="exc rv d2" id="exc"></div>
+    <div class="qbar rv d3" id="qbar">
+      <button class="qb tap" data-lit="1,5"><span>1 · Which excuses involve animals?</span><span class="ansr">Numbers 1 and 5.</span></button>
+      <button class="qb tap" data-lit="4"><span>2 · Which one involves an accident at work?</span><span class="ansr">Number 4.</span></button>
+      <button class="qb tap" data-lit="8"><span>3 · Which excuse involved calling before the next day?</span><span class="ansr">Number 8.</span></button>
+      <button class="qb tap" data-lit=""><span>4 · Which excuse is the least believable to you?</span><span class="ansr">Open answer: explain why.</span></button>
+    </div>
+  </div>
+  <div class="intro" role="dialog" aria-label="Reading introduction, textbook page 78">
+    <span class="tag">Read first · Textbook p. 78</span>
+    <p>Many people call in sick because of a cold or flu. However, calling off work for "just a cold" can be seen as a sign of weakness at work. Sometimes, you might be tempted to tell a little <span class="hl">white lie</span> to make a more convincing excuse.</p>
+    <div class="intro-box"><p>White lies are minor lies which could be considered to be harmless, or even beneficial, in the long term.</p><p>For example, pretend that a friend or family member cooked for you. You do not really like the food, but you know he spent time and effort making it for you. So, when he asks how it is, you tell a white lie and say that it tastes great.</p></div>
+    <p><i>CareerBuilder</i> conducted a survey of over 5,000 workers and employers and discovered the top 11 weirdest reasons people have used when calling in sick.</p>
+    <span class="close-hint">Tap the "Read first" card again (or press 1) to see the 11 excuses.</span>
+  </div>
+  <div class="key" style="position:absolute;right:110px;top:22px;width:900px"><b>Answer key (teacher)</b>1 Numbers 1 and 5 · 2 Number 4 · 3 Number 8 · 4 Open-ended</div>
+</section>
+
+<!-- ===================== 11 · BELIEVE IT OR NOT ===================== -->
+<section class="slide" data-label="Believe it or not?" data-time="3 min"
+  data-notes="Each student chooses a tab, picks three excuses and rates each one: Believable, Unbelievable, or Need more information. When all three are rated, the discussion frames appear: each student defends one rating. This is an evaluation task, not a test of whether the excuses were genuine. An unusual excuse is not necessarily a dishonest one: encourage students to explain their reasoning rather than automatically dismissing unusual incidents.">
+  <div class="fr" style="gap:22px">
+    <div class="hd rv d1">
+      <div><span class="tag">Discuss</span><span class="tag tc">Teacher-created</span><h2 class="t sm">Believe it or not?</h2></div>
+      <div class="stabs" id="belTabs" role="group" aria-label="Choose a student"></div>
+    </div>
+    <div class="bel rv d2">
+      <div>
+        <p class="lead" style="font-size:32px;margin-bottom:18px">Pick <b>three</b> excuses (full text on the previous slide).</p>
+        <div class="pick-grid" id="belGrid"></div>
+      </div>
+      <div class="picks">
+        <h3 id="belHead">Student 1 · picks 0 / 3</h3>
+        <div id="belPicks" class="picks"></div>
+        <div class="disc-prompt" id="belPrompt">"I think this excuse is ______ because ______."<br>"I would ask ______ before making a decision."</div>
+        <button class="btn sm" id="belReset" style="align-self:flex-start"><i class="ic i-reset"></i>Reset this student</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 12 · ROLE-PLAY: ROLE CARDS ===================== -->
+<section class="slide" data-label="Sick Call Challenge: roles" data-time="Role-play total 15 min (prep 2 min)"
+  data-notes="Assign roles. Students must not read each other's cards: tap Reveal Role A while Student B looks away, then Reveal Role B. 'Hide the other card' keeps only one role visible at a time. Start the 2-minute preparation timer (T). With 3 students, use a rotating observer; with 4, two pairs. Round 2: switch roles, use a different surprise event, and remove most of the language support. The ill employee is never asked to work.">
+  <div class="fr" style="gap:22px">
+    <div class="hd rv d1">
+      <div><span class="tag">Final role-play</span><span class="tag src">Textbook situation 1</span><h2 class="t sm">The Sick Call Challenge</h2></div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:14px;margin-top:8px">
+        <button class="timer" data-sec="120" aria-label="Two-minute preparation timer"><i class="ic i-timer"></i><span>2:00</span></button>
+        <div class="btn-row"><button class="btn sm rnd" data-r="1">Round 1</button><button class="btn sm rnd" data-r="2">Round 2</button></div>
+      </div>
+    </div>
+    <div class="metro rv d2">
+      <div class="track"></div>
+      <div class="stations">
+        <div class="st hot"><i></i><b>Prepare<small>2 min</small></b></div>
+        <div class="st"><i></i><b>Round 1<small>4 min</small></b></div>
+        <div class="st hot"><i></i><b>Surprise event<small>2 min</small></b></div>
+        <div class="st"><i></i><b>Round 2 · swap<small>4 min</small></b></div>
+        <div class="st"><i></i><b>Feedback<small>3 min</small></b></div>
+      </div>
+    </div>
+    <div class="roles rv d3">
+      <div class="flip role" id="roleA">
+        <span class="face front"><span class="disc">A</span><span><b>Role A · Employee</b><small>Private card</small></span></span>
+        <span class="face back"><small>Role A · Employee</small><p>You are in bed sick with the flu. Call your supervisor to let him or her know you won't be coming in today.</p><p style="font-size:26px;opacity:.7;font-weight:800;letter-spacing:.08em;text-transform:uppercase">You must:</p><ol><li>Apologize for calling so early and explain that you are sick.</li><li>Describe your symptoms to your supervisor.</li><li>Apologize for not coming in.</li></ol></span>
+      </div>
+      <div class="flip role b" id="roleB">
+        <span class="face front"><span class="disc">B</span><span><b>Role B · Team Leader</b><small>Private card</small></span></span>
+        <span class="face back"><small>Role B · Team Leader</small><p>You are a team leader at an office. You are at home getting ready for work when your phone rings.</p><p style="font-size:26px;opacity:.7;font-weight:800;letter-spacing:.08em;text-transform:uppercase">You must:</p><ol><li>Ask about their illness.</li><li>Express regret that he or she is not feeling well.</li><li>Tell your employee not to worry and to focus on getting better.</li></ol></span>
+      </div>
+    </div>
+    <div class="ctl-row rv d4">
+      <div class="btn-row">
+        <button class="btn y" id="revA"><i class="ic i-eye"></i>Reveal Role A</button>
+        <button class="btn k" id="revB"><i class="ic i-eye"></i>Reveal Role B</button>
+        <button class="btn" id="hideOther" aria-pressed="true"><i class="ic i-eyeoff"></i>Hide the other card</button>
+        <button class="btn" id="roleReset"><i class="ic i-reset"></i>Cover both</button>
+      </div>
+      <span class="round-pill" id="roundPill">Round 1</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 13 · ROLE-PLAY: SURPRISE EVENT ===================== -->
+<section class="slide" data-label="Sick Call Challenge: surprise event" data-time="Round 1 4 min · event 2 min · Round 2 4 min"
+  data-notes="Start the 4-minute call timer. About halfway through the call, press Surprise event and read it aloud. Students react WITHOUT restarting the call. Round 2: switch roles and press New event for a different card; tap Hide support to remove the checklist. Keep dialogue professional and realistic: the team arranges cover; the ill employee is never pressured to work. Tick the checklist as you hear each expression.">
+  <div class="fr" style="gap:22px">
+    <div class="hd rv d1">
+      <div><span class="tag">Surprise event</span><span class="tag tc">Event cards: teacher-created</span><h2 class="t sm">React without restarting</h2></div>
+      <div style="display:flex;flex-direction:row-reverse;align-items:center;gap:20px;margin-top:20px">
+        <button class="timer" data-sec="240" aria-label="Four-minute call timer"><i class="ic i-timer"></i><span>4:00</span></button>
+        <span class="round-pill" id="roundPill2">Round 1</span>
+      </div>
+    </div>
+    <div class="ev-wrap rv d2">
+      <div class="card ev hidden" id="ev" aria-live="polite"></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="zlbl" style="margin:0">Target language · tick when used</span><button class="btn sm" id="supBtn" aria-pressed="false"><i class="ic i-eyeoff"></i>Hide support</button></div>
+        <div class="tl" id="tl">
+          <button class="check mini tap"><span class="box"><i class="ic i-check"></i></span>I'm afraid I won't be able to make it in.</button>
+          <button class="check mini tap"><span class="box"><i class="ic i-check"></i></span>I feel under the weather.</button>
+          <button class="check mini tap"><span class="box"><i class="ic i-check"></i></span>I think I'm coming down with something.</button>
+          <button class="check mini tap"><span class="box"><i class="ic i-check"></i></span>I might be contagious.</button>
+          <button class="check mini tap"><span class="box"><i class="ic i-check"></i></span>call in sick / take sick leave</button>
+          <button class="check mini tap"><span class="box"><i class="ic i-check"></i></span>a doctor's note</button>
+          <button class="check mini tap"><span class="box"><i class="ic i-check"></i></span>I'm sorry to hear that.</button>
+          <button class="check mini tap"><span class="box"><i class="ic i-check"></i></span>Don't worry about… / Focus on getting better.</button>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row rv d3">
+      <button class="btn y" id="evSurprise" style="font-size:34px"><i class="ic i-zap"></i>Surprise event</button>
+      <button class="btn" id="evToggle"><i class="ic i-eye"></i>Reveal / Hide</button>
+      <button class="btn" id="evNew"><i class="ic i-shuffle"></i>New event</button>
+      <button class="btn" id="evReset"><i class="ic i-reset"></i>Reset scenario</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 14 · ROLE-PLAY: RUBRIC ===================== -->
+<section class="slide" data-label="Sick Call Challenge: feedback" data-time="3 min"
+  data-notes="Score each student out of 10 (tap the points; it adds up for you). With 3 students the rotating observer gives one thing that worked and one improvement before you share scores. Focus feedback on clarity and politeness, then on one language point you noted during the calls.">
+  <div class="fr" style="gap:26px">
+    <div class="hd rv d1">
+      <div><span class="tag">Feedback</span><h2 class="t sm">How did the call go?</h2></div>
+      <div class="stabs" id="rubTabs" role="group" aria-label="Choose a student"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 380px;gap:40px;flex:1">
+      <div class="card rv d2" style="padding:36px 44px"><div class="rub" id="rub"></div></div>
+      <div style="display:flex;flex-direction:column;gap:24px" class="rv d3">
+        <div class="card" style="padding:34px;text-align:center"><div class="zlbl" style="margin:0 0 10px">Total</div><div class="total" id="rubTotal">0<small>/10</small></div></div>
+        <div class="band" style="font-size:32px;padding:26px 30px">Observer: one thing that worked + one thing to improve.</div>
+        <button class="btn" id="rubReset" style="align-self:flex-start"><i class="ic i-reset"></i>Reset scores</button>
+      </div>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-13-sunglasses.png@@" alt="" style="right:110px;bottom:40px;height:150px">
+</section>
+
+<!-- ===================== 15 · EXIT TICKET ===================== -->
+<section class="slide s-exit" data-label="Exit ticket" data-time="3 min"
+  data-notes="Each student answers alone, without the word bank: a 20–30-second call. Start the 30-second timer (T). Keep the example expressions hidden until everyone has tried. Expected elements: an explanation for the absence, a symptom, and a polite closing. If students cannot produce these independently, re-model a short call before assigning the homework.">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">Exit ticket</span><h2 class="t">Your turn!</h2></div>
+    <div class="exit">
+      <div style="display:flex;flex-direction:column;gap:30px">
+        <div class="band rv d2" style="font-size:44px">Your manager answers the phone. You have a <b>fever</b> and cannot work today. What would you say?</div>
+        <div class="btn-row rv d3">
+          <button class="timer" data-sec="30" style="font-size:60px;padding:18px 46px 18px 36px"><i class="ic i-timer" style="width:56px;height:56px"></i><span>0:30</span></button>
+          <button class="btn tap exbtn"><i class="ic i-eye"></i>Example expressions</button>
+        </div>
+        <div class="ex-pills">
+          <span class="pill">Hi, it's … . Sorry to call so early.</span>
+          <span class="pill">I'm afraid I can't make it into work today.</span>
+          <span class="pill">I've got a fever and I feel under the weather.</span>
+          <span class="pill">I might be contagious, so I'll stay home.</span>
+          <span class="pill">Thanks for understanding. I'll keep you updated.</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px" class="rv d3">
+        <span class="zlbl" style="margin:0">Self-check: did I…</span>
+        <button class="check tap"><span class="box"><i class="ic i-check"></i></span>explain why I can't work?</button>
+        <button class="check tap"><span class="box"><i class="ic i-check"></i></span>describe a symptom?</button>
+        <button class="check tap"><span class="box"><i class="ic i-check"></i></span>close the call politely?</button>
+        <div class="key"><b>Expected elements (teacher)</b>1 Explanation for absence ("I can't make it in today") · 2 Symptom ("I have a fever") · 3 Polite closing ("Thanks for understanding")</div>
+      </div>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-10-crown.png@@" alt="" style="right:110px;top:56px;height:180px">
+</section>
+
+<!-- ===================== 16 · HOMEWORK ===================== -->
+<section class="slide" data-label="After-class practice" data-time="Homework: no class time"
+  data-notes="Homework only: do not use class time. Show students where to find it. Part A: 12 gap-fills; answers ignore capitals and extra spaces; after two wrong tries the Reveal button appears (revealed answers don't score). Part B: two short writing tasks with a self-check rubric and an example response after Submit: writing is never auto-graded.">
+  <div class="fr" style="gap:20px;padding-top:54px;padding-bottom:56px">
+    <div class="hd rv d1">
+      <div><span class="tag">After class</span><span class="tag tc">Homework · teacher-created</span><h2 class="t sm">Type the answer</h2></div>
+      <div class="hw-tabs" role="group" aria-label="Homework part"><button id="hwTabA" class="cur">A · Gap-fill</button><button id="hwTabB">B · Writing</button></div>
+    </div>
+    <div class="hw-pane cur" id="hwA">
+      <div class="hwq" id="hwq"></div>
+      <div class="hw-bar">
+        <span class="score" id="hwScore">Score 0 / 12</span>
+        <div class="btn-row">
+          <button class="btn sm" id="hwRetry"><i class="ic i-repeat"></i>Retry incorrect</button>
+          <button class="btn sm" id="hwReset"><i class="ic i-reset"></i>Reset homework</button>
+        </div>
+      </div>
+    </div>
+    <div class="hw-pane" id="hwB">
+      <div class="wr" id="wr">
+        <div class="wcol">
+          <h3>1 · Write a 40–60-word message to your manager explaining why you cannot work.</h3>
+          <textarea id="w1" aria-label="Message to your manager" placeholder="Hi …,"></textarea>
+          <div class="wmeta"><span id="w1c">0 words (aim: 40–60)</span></div>
+          <div class="after">
+            <button class="check mini tap"><span class="box"><i class="ic i-check"></i></span>I say I can't come to work today.</button>
+            <button class="check mini tap"><span class="box"><i class="ic i-check"></i></span>I give a reason and at least one symptom.</button>
+            <button class="check mini tap"><span class="box"><i class="ic i-check"></i></span>I use two or more expressions from the lesson.</button>
+            <button class="check mini tap"><span class="box"><i class="ic i-check"></i></span>I apologize and close politely.</button>
+            <div class="exresp"><b>Example response</b>Hi Ms. Lee, I'm sorry, but I won't be able to make it into work today. I woke up with a fever and a sore throat, and I think I'm coming down with the flu. I might be contagious, so I'll stay home and rest. I'll send a doctor's note tomorrow. Thank you for understanding.</div>
+          </div>
+        </div>
+        <div class="wcol">
+          <h3>2 · Write a short supportive reply as the manager.</h3>
+          <textarea id="w2" aria-label="Supportive reply as the manager" placeholder="Hi …,"></textarea>
+          <div class="wmeta"><span id="w2c">0 words</span><button class="btn sm y" id="wSubmit"><i class="ic i-check"></i>Submit both</button></div>
+          <div class="after">
+            <button class="check mini tap"><span class="box"><i class="ic i-check"></i></span>I show sympathy.</button>
+            <button class="check mini tap"><span class="box"><i class="ic i-check"></i></span>I tell them not to worry about work.</button>
+            <button class="check mini tap"><span class="box"><i class="ic i-check"></i></span>I give advice (rest, see a doctor).</button>
+            <button class="check mini tap"><span class="box"><i class="ic i-check"></i></span>My tone is friendly and professional.</button>
+            <div class="exresp"><b>Example response</b>I'm sorry to hear you're under the weather. Don't worry about the project: Tom will take care of it today. Just stay home, rest, and feel better soon. Let me know tomorrow if you need to take another sick day.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<!-- Presenter chrome -->
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 16</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="teacherBtn" aria-pressed="false" aria-label="Teacher mode: notes, timing and answer keys">TEACHER</button>
+  <button class="nb" id="notesBtn" aria-pressed="false" aria-label="Toggle teacher notes">NOTES</button>
+  <button class="nb" id="answersBtn" aria-pressed="false" aria-label="Show or hide answer keys (teacher mode)" disabled>ANSWERS</button>
+  <button class="nb" id="resetBtn" aria-label="Reset the activity on this slide">RESET</button>
+  <button id="fsBtn" aria-label="Toggle full screen">⛶</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle">Notes</b><span class="time" id="notesTime"></span><div id="notesText"></div><div class="help">← → or Space: slides · 1–9: reveal · T: timer · R: reset slide · M: teacher mode · N: notes · A: answers · F: full screen</div></div>
+
+<script>
+/* ===========================================
+   STAGE SCALING: fit 1920×1080 to the window
+   =========================================== */
+var stage=document.getElementById('stage'),SCALE=1;
+(function(){
+  function fit(){
+    SCALE=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform='translate('+(innerWidth-1920*SCALE)/2+'px,'+(innerHeight-1080*SCALE)/2+'px) scale('+SCALE+')';
+  }
+  addEventListener('resize',fit);fit();
+})();
+
+/* ===========================================
+   SESSION STATE: progress survives slide changes and reloads (sessionStorage, optional)
+   =========================================== */
+var KEY='ise-l12-calling-in-sick';
+var S={};
+try{S=JSON.parse(sessionStorage.getItem(KEY))||{}}catch(e){S={}}
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function range(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var RESET={};
+/* slides never scroll (focus can try to scroll a clipped box) */
+stage.addEventListener('scroll',function(e){var t=e.target;if(t.scrollTop||t.scrollLeft){t.scrollTop=0;t.scrollLeft=0}},true); /* slide index → reset function for that slide's activity */
+
+/* ===========================================
+   03 · MIME & GUESS: nine secret cards
+   =========================================== */
+var MIME=[
+ {name:'a fever',mode:'mime',cue:'Touch your forehead: you feel very hot. Then shiver, as if you are cold.',model:"You have a fever. You feel hot, but you're shivering."},
+ {name:'a cough',mode:'mime',cue:'Cough into your elbow. Hold your chest. Try to speak, and cough again.',model:'You have a bad cough. It sounds painful.'},
+ {name:'a headache',mode:'mime',cue:'Hold your head with both hands. Close your eyes. Rub your temples slowly.',model:'You have a headache. Your head really hurts.'},
+ {name:'nausea',mode:'mime',cue:'Hold your stomach, cover your mouth, and push the food away.',model:'You feel nauseous. You think you might throw up.'},
+ {name:'a sore throat',mode:'mime',cue:'Touch your throat. Swallow slowly: it hurts. Try to talk in a very quiet voice.',model:'You have a sore throat. It hurts when you swallow.'},
+ {name:'a stuffy / runny nose',mode:'mime',cue:"Sniff, sniff! Wipe your nose with a tissue. Try to breathe through your nose: you can't.",model:"You have a runny nose, and it's stuffy, so you can't breathe well."},
+ {name:'depression',mode:'verbal',clues:['This is a health condition, but it is not an infection.','In my story, Sam has felt very sad and empty for more than two weeks.',"Sam doesn't enjoy hobbies any more and finds it hard to concentrate at work.",'A doctor or counsellor can help, and many people get better with support.'],model:"It might be depression. It's a real health condition, and a doctor or counsellor can help."},
+ {name:'allergies',mode:'mime',cue:'Sneeze three times. Rub your itchy eyes. Point at some flowers or a cat, then step back.',model:"You have allergies. Maybe you're allergic to pollen or cats."},
+ {name:'obesity',mode:'verbal',clues:["In my story, Alex's doctor explains this condition during a check-up.",'It is a long-term health condition. Doctors check it with measurements such as height, weight and BMI.','Many things can affect it: genes, sleep, stress, medication and daily routine.','It can raise the risk of other conditions, such as diabetes, so doctors offer treatment and support.'],model:'Is it obesity? Yes. Obesity is a medical condition, and doctors can offer treatment and support.'}
+];
+(function(){
+  var card=$('mCard'),dots=$('mDots'),key=$('mKey');
+  function init(){S.mime={order:range(MIME.length),i:0,st:'cover',done:[]}}
+  if(!S.mime||!S.mime.order||S.mime.order.length!==MIME.length)init();
+  function render(){
+    var m=S.mime,c=MIME[m.order[m.i]],n=m.i+1,h='';
+    card.dataset.st=m.st;
+    if(m.st==='cover'||m.st==='guess'){
+      h='<span class="cnum">Secret card '+n+' of '+MIME.length+'</span><span class="q-big">'+(m.st==='cover'?'?':'<i class="ic i-users"></i>')+'</span>';
+      h+=m.st==='cover'
+        ?'<h3>Actor: come and look.</h3><p class="say">Everyone else: look away!</p><button class="btn y" data-a="show" style="font-size:36px"><i class="ic i-eye"></i>Show the actor</button>'
+        :'<h3>Guessing time!</h3><p class="say">'+(c.mode==='verbal'?'Listen to the clues. ':'Watch the actor. ')+'Ask full questions: "Do you have…?" "Is it…?"</p><button class="btn" data-a="show" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)"><i class="ic i-eye"></i>Actor: look again</button>';
+    }else if(m.st==='actor'){
+      h='<span class="mode-chip'+(c.mode==='verbal'?' v':'')+'"><i class="ic '+(c.mode==='verbal'?'i-message':'i-hand')+'"></i>'+(c.mode==='verbal'?'Spoken clues · no acting':'Mime it · no words')+'</span>';
+      h+='<div class="cond">'+esc(c.name)+'</div>';
+      h+=c.mode==='verbal'?'<p class="cue" style="font-size:30px;margin-top:-6px">Read these clues aloud, one at a time. Do not act or use gestures.</p><ol class="clues">'+c.clues.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ol>':'<p class="cue">'+esc(c.cue)+'</p>';
+      h+='<button class="btn k" data-a="hide"><i class="ic i-eyeoff"></i>Hide card · start guessing</button>';
+    }else{
+      h='<span class="it-is">It\'s…</span><div class="cond">'+esc(c.name)+'</div><div class="model"><small>Model sentence · say it together</small>"'+esc(c.model)+'"</div>';
+      h+='<button class="btn k" data-a="next">Next card<i class="ic i-right"></i></button>';
+    }
+    card.innerHTML=h;
+    dots.innerHTML=m.order.map(function(x,j){return'<i class="'+(j===m.i?'cur':m.done.indexOf(x)>-1?'done':'')+'"></i>'}).join('');
+    key.innerHTML='<b>Teacher key</b>This card: '+esc(c.name)+(c.mode==='verbal'?' (spoken clues)':' (mime)');
+    $('mPrev').disabled=m.i===0;$('mNext').disabled=m.i===MIME.length-1;
+    save();
+  }
+  function go(d){var m=S.mime;var j=Math.max(0,Math.min(MIME.length-1,m.i+d));if(j!==m.i){m.i=j;m.st='cover';render()}}
+  card.addEventListener('click',function(e){
+    var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,m=S.mime;
+    if(a==='show')m.st='actor';else if(a==='hide')m.st='guess';else if(a==='next'){go(1);return}
+    render();
+  });
+  $('mPrev').onclick=function(){go(-1)};
+  $('mNext').onclick=function(){go(1)};
+  $('mReveal').onclick=function(){var m=S.mime;m.st='reveal';var id=m.order[m.i];if(m.done.indexOf(id)<0)m.done.push(id);render()};
+  $('mShuffle').onclick=function(){var m=S.mime;m.order=shuffle(m.order);m.i=0;m.st='cover';render()};
+  $('mReset').onclick=function(){init();render()};
+  RESET[2]=function(){init();render()};
+  render();
+})();
+
+/* ===========================================
+   04 · DIALOGUE: original textbook text (p. 77). [ ] marks a key phrase.
+   =========================================== */
+var DLG=[
+ ['m',"Hi Brad. I don't think I'll be able to [make it into work] today."],
+ ['b',"Oh? Why not?"],
+ ['m',"I feel kind of [under the weather] today. I think I [came down with something] over the weekend."],
+ ['b',"That's too bad. Should I send someone over to [check up on] you?"],
+ ['m',"No, I don't think so. I [might be contagious]."],
+ ['b',"Good point. Well, we all [hope you feel better soon]."],
+ ['m',"Yeah, I'm really sorry. I know we have that big project that is [due tomorrow]."],
+ ['b',"[Don't worry about that]. Just [stay at home and rest]. I'll have Rebecca [take care of it]."],
+ ['m',"Are you sure? I feel really bad for [letting the team down]."],
+ ['b',"Like I said, [take a day to rest]. You won't be any good to us if you're sick."]
+];
+(function(){
+  var box=$('dlg'),slide=box.closest('.slide');
+  function init(){S.dlg={kp:[],all:false,read:-1,hide:''}}
+  if(!S.dlg)init();
+  var peek={};
+  function mask(t){return t.replace(/\[|\]/g,'').replace(/[A-Za-z’']+/g,function(w){return w.charAt(0)+w.slice(1).replace(/[A-Za-z]/g,'_')})}
+  function render(){
+    var d=S.dlg,k=0;
+    box.innerHTML=DLG.map(function(l,i){
+      var hidden=d.hide===l[0]&&!peek[i];
+      var body=hidden?'<span class="mask" data-peek="'+i+'" title="Tap to peek">'+esc(mask(l[1]))+'</span>'
+        :esc(l[1]).replace(/\[(.+?)\]/g,function(_,p){var id=k++;return'<button class="kl'+(d.kp.indexOf(id)>-1?' on':'')+'" data-kp="'+id+'">'+p+'</button>'});
+      if(hidden)k+=(l[1].match(/\[/g)||[]).length;
+      if(!hidden&&d.hide===l[0])body='<span data-peek="'+i+'" style="cursor:pointer">'+body+'</span>';
+      return'<div class="ln '+l[0]+(d.read===i?' now':'')+'"><span class="who">'+(l[0]==='m'?'Mary':'Brad').slice(0,1)+'</span><span class="bub"><b style="font-weight:800">'+(l[0]==='m'?'Mary':'Brad')+':</b> '+body+'</span></div>';
+    }).join('');
+    slide.classList.toggle('allkp',d.all);
+    slide.classList.toggle('reading',d.read>-1);
+    $('dKp').setAttribute('aria-pressed',d.all);
+    $('dRead').setAttribute('aria-pressed',d.read>-1);
+    $('dHideM').setAttribute('aria-pressed',d.hide==='m');
+    $('dHideB').setAttribute('aria-pressed',d.hide==='b');
+    save();
+  }
+  box.addEventListener('click',function(e){
+    var kp=e.target.closest('[data-kp]');
+    if(kp&&!e.target.closest('.mask')){var id=+kp.dataset.kp,a=S.dlg.kp,j=a.indexOf(id);if(j>-1)a.splice(j,1);else a.push(id);render();return}
+    var p=e.target.closest('[data-peek]');if(p){var i=+p.dataset.peek;peek[i]=!peek[i];render()}
+  });
+  $('dKp').onclick=function(){S.dlg.all=!S.dlg.all;render()};
+  $('dRead').onclick=function(){S.dlg.read=S.dlg.read>-1?-1:0;render()};
+  $('dUp').onclick=function(){if(S.dlg.read>0){S.dlg.read--;render()}};
+  $('dDown').onclick=function(){if(S.dlg.read<DLG.length-1){S.dlg.read++;render()}};
+  $('dHideM').onclick=function(){S.dlg.hide=S.dlg.hide==='m'?'':'m';peek={};render()};
+  $('dHideB').onclick=function(){S.dlg.hide=S.dlg.hide==='b'?'':'b';peek={};render()};
+  slide.lineStep=function(dir){if(S.dlg.read<0)return false;S.dlg.read=Math.max(0,Math.min(DLG.length-1,S.dlg.read+dir));render();return true};
+  RESET[3]=function(){init();peek={};render()};
+  render();
+})();
+
+/* ===========================================
+   06–07 · THE NINE EXPRESSIONS
+   =========================================== */
+var EXP=[
+ {e:'I feel under the weather.',s:'I feel <b>UN</b>der the <b>WEA</b>ther.',m:"I don't feel well.",x:"I feel under the weather, so I'm going to stay home today.",u:'A friendly idiom: fine for a manager, a colleague or friends.',dlg:'Mary: "I feel kind of under the weather today."'},
+ {e:"I'm coming down with something.",s:"I'm coming <b>DOWN</b> with <b>SOME</b>thing.",m:"I'm starting to become ill.",x:"My throat hurts. I think I'm coming down with something.",u:'Use it when symptoms are just starting. Past: came down with.',dlg:'Mary: "I think I came down with something over the weekend."'},
+ {e:'call in sick',s:'<b>CALL</b>‿in <b>SICK</b>',m:"Tell your workplace you cannot work because you're ill.",x:'Mary called in sick on Monday morning.',u:'A phrasal verb: "call in sick", not "call sick".',dlg:''},
+ {e:'contagious',s:'con<b>TA</b>gious',m:'Able to spread an illness to others.',x:'Stay home: the flu is very contagious.',u:'Describes an illness or a person: "I might be contagious."',dlg:'Mary: "I might be contagious."'},
+ {e:'nauseous',s:'<b>NAU</b>seous',m:'Feeling as though you might vomit.',x:'I feel nauseous. I think I ate something bad.',u:'Similar: "I feel sick to my stomach."',dlg:''},
+ {e:'kick back and relax',s:'kick <b>BACK</b> and re<b>LAX</b>',m:'Relax and take it easy; informal.',x:'This weekend I just want to kick back and relax.',u:'Informal: use it with friends, not in a message to your manager.',dlg:''},
+ {e:'take sick leave',s:'take <b>SICK</b> leave',m:'Take approved time off because of illness.',x:'I need to take sick leave for two days.',u:'Workplace / HR language. "On sick leave" = away from work now.',dlg:''},
+ {e:'upset stomach',s:'<b>UP</b>set <b>STOM</b>ach',m:'Stomach discomfort.',x:"I have an upset stomach, so I'm not eating much.",u:'Use "an": I have an upset stomach.',dlg:''},
+ {e:"doctor's note",s:"<b>DOC</b>tor's <b>NOTE</b>",m:'A document from a doctor confirming an illness or medical visit.',x:"My manager needs a doctor's note if I'm off for more than two days.",u:'Some countries say "medical certificate".',dlg:''}
+];
+/* 06 · spot them: flip tiles (generic .tap) */
+$('spot').innerHTML=EXP.map(function(x,i){
+  return '<button class="flip tile lift tap '+(x.dlg?'yes':'no')+'"><span class="num-hint">'+(i+1)+'</span><span class="face front"><b>'+esc(x.e)+'</b><span class="stress">'+x.s+'</span></span><span class="face back"><small>'+(x.dlg?'Yes: in the dialogue':'Not in the dialogue')+'</small><span>'+esc(x.dlg||'Guess: when would you say it?')+'</span></span></button>';
+}).join('');
+
+/* 07 · flashcards */
+(function(){
+  var fc=$('fc');
+  function init(){S.fc={order:range(EXP.length),i:0,open:false}}
+  if(!S.fc||!S.fc.order)init();
+  function render(){
+    var f=S.fc,x=EXP[f.order[f.i]];
+    fc.classList.toggle('open',f.open);
+    fc.innerHTML='<div class="face fr2"><span class="lbl">Expression</span><div class="expr">'+esc(x.e)+'</div><div class="stress">'+x.s+'</div><span class="guess"><i class="ic i-help"></i>What does it mean? Guess first, then flip.</span></div>'
+      +'<div class="face bk"><span class="lbl">'+esc(x.e)+'</span><div class="mean">'+esc(x.m)+'</div><div class="exm">"'+esc(x.x)+'"</div><div class="use"><i class="ic i-bulb"></i><span>'+esc(x.u)+'</span></div></div>';
+    $('fcCount').innerHTML=(f.i+1)+' <small>/ '+EXP.length+'</small>';
+    $('fcFlip').setAttribute('aria-pressed',f.open);
+    $('fcPrev').disabled=f.i===0;$('fcNext').disabled=f.i===EXP.length-1;
+    save();
+  }
+  $('fcFlip').onclick=function(){S.fc.open=!S.fc.open;render()};
+  fc.onclick=function(){S.fc.open=!S.fc.open;render()};
+  $('fcPrev').onclick=function(){if(S.fc.i>0){S.fc.i--;S.fc.open=false;render()}};
+  $('fcNext').onclick=function(){if(S.fc.i<EXP.length-1){S.fc.i++;S.fc.open=false;render()}};
+  $('fcShuffle').onclick=function(){S.fc.order=shuffle(S.fc.order);S.fc.i=0;S.fc.open=false;render()};
+  $('fcReset').onclick=function(){init();render()};
+  RESET[6]=function(){init();render()};
+  render();
+})();
+
+/* ===========================================
+   08 · WORD MAGNETS: tap or drag; Check compares word order (case-insensitive; the full stop is fixed)
+   =========================================== */
+var WM=[
+ {s:'I feel under the weather today.',d:['in','at']},
+ {s:"I think I'm coming down with something.",d:['up','on']},
+ {s:'I need to call in sick today.',d:['at','on']},
+ {s:'I might be contagious.',d:['have','get']},
+ {s:'I have an upset stomach.',d:['stomachache','sore']},
+ {s:"My manager needs a doctor's note.",d:['paper','message']}
+];
+function wmWords(s){return s.replace(/[.!?]+$/,'').split(/\s+/)}
+function norm(w){return String(w).toLowerCase().replace(/[’]/g,"'").replace(/[.,!?;:]+$/,'').trim()}
+(function(){
+  var ansEl=$('wmAns'),bankEl=$('wmBank'),fb=$('wmFb');
+  function mk(i){var w=wmWords(WM[i].s);var toks=w.map(function(t,j){return{id:'w'+j,t:t}}).concat(WM[i].d.map(function(t,j){return{id:'d'+j,t:t,x:1}}));return{toks:toks,bank:shuffle(toks.map(function(t){return t.id})),ans:[],solved:false,revealed:false,hint:0,marks:null,msg:'',cls:''}}
+  function init(){S.wm={cur:0,items:WM.map(function(_,i){return mk(i)})}}
+  if(!S.wm||!S.wm.items||S.wm.items.length!==WM.length)init();
+  function it(){return S.wm.items[S.wm.cur]}
+  function tok(id){var a=it().toks;for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i]}
+  function render(){
+    var o=it(),target=wmWords(WM[S.wm.cur].s);
+    ansEl.innerHTML=o.ans.length?o.ans.map(function(id,j){var m=o.marks?o.marks[j]:'';return'<button class="mag'+(m?' '+m:'')+'" data-id="'+id+'">'+esc(tok(id).t)+'</button>'}).join('')+'<span class="stop">.</span>':'<span class="ph">Tap or drag the magnets here, in order.</span>';
+    bankEl.innerHTML=o.bank.map(function(id){return'<button class="mag" data-id="'+id+'">'+esc(tok(id).t)+'</button>'}).join('')||'<span class="ph">All magnets used.</span>';
+    ansEl.classList.toggle('solved',o.solved);
+    fb.className='fb '+o.cls;fb.textContent=o.msg;
+    $('wmHintLine').innerHTML=o.hint?'Starts: <b>'+esc(target.slice(0,o.hint).join(' '))+' …</b>':'';
+    $('wmSel').innerHTML=WM.map(function(_,i){var x=S.wm.items[i];return'<button data-i="'+i+'" class="'+(i===S.wm.cur?'cur ':'')+(x.solved?'solved':'')+'" aria-label="Sentence '+(i+1)+(x.solved?', solved':'')+'">'+(i+1)+'</button>'}).join('');
+    var n=S.wm.items.filter(function(x){return x.solved}).length;
+    $('wmScore').textContent='Solved '+n+' / '+WM.length;
+    save();
+  }
+  function changed(o){o.marks=null;o.msg='';o.cls=''}
+  function move(id,toAns,beforeId){
+    var o=it();if(o.solved||o.revealed)return;
+    [o.ans,o.bank].forEach(function(a){var j=a.indexOf(id);if(j>-1)a.splice(j,1)});
+    var dest=toAns?o.ans:o.bank;
+    var k=beforeId?dest.indexOf(beforeId):-1;
+    if(k>-1)dest.splice(k,0,id);else dest.push(id);
+    changed(o);render();
+  }
+  /* pointer: tap = move to the other zone; drag = drop in place */
+  var drag=null;
+  function down(e){
+    var t=e.target.closest('.mag');if(!t||e.button>0)return;
+    drag={el:t,id:t.dataset.id,x:e.clientX,y:e.clientY,moved:false,from:t.parentNode===ansEl?'ans':'bank'};
+    addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",cancel);
+  }
+  function mv(e){
+    if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.moved&&Math.abs(dx)+Math.abs(dy)>10){drag.moved=true;drag.el.classList.add('drag')}
+    if(drag.moved){
+      drag.el.style.transform='translate('+dx/SCALE+'px,'+dy/SCALE+'px)';
+      var z=document.elementFromPoint(e.clientX,e.clientY);z=z&&z.closest('.zone');
+      ansEl.classList.toggle('hover',z===ansEl);bankEl.classList.toggle('hover',z===bankEl);
+    }
+  }
+  function cancel(){removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",cancel);if(drag){drag.el.classList.remove("drag");drag.el.style.transform="";drag=null;render()}}
+  function up(e){
+    removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",cancel);
+    if(!drag)return;var d=drag;drag=null;
+    ansEl.classList.remove('hover');bankEl.classList.remove('hover');
+    if(!d.moved){move(d.id,d.from==='bank');return}
+    var el=document.elementFromPoint(e.clientX,e.clientY);
+    d.el.classList.remove('drag');d.el.style.transform='';
+    var zone=el&&el.closest('.zone');
+    if(!zone){render();return}
+    var over=el.closest('.mag'),before=null;
+    if(over&&over!==d.el){var r=over.getBoundingClientRect();before=e.clientX<r.left+r.width/2?over.dataset.id:nextId(over)}
+    move(d.id,zone===ansEl,before);
+  }
+  function nextId(el){var n=el.nextElementSibling;while(n&&!n.classList.contains('mag'))n=n.nextElementSibling;return n?n.dataset.id:null}
+  [ansEl,bankEl].forEach(function(z){z.addEventListener('pointerdown',down);
+    /* keyboard: Enter/Space on a magnet moves it (click without pointer) */
+    z.addEventListener('click',function(e){if(e.detail===0){var t=e.target.closest('.mag');if(t)move(t.dataset.id,t.parentNode===bankEl)}});
+  });
+  $('wmSel').onclick=function(e){var b=e.target.closest('[data-i]');if(b){S.wm.cur=+b.dataset.i;render()}};
+  $('wmCheck').onclick=function(){
+    var o=it();if(o.revealed||o.solved)return;
+    var target=wmWords(WM[S.wm.cur].s).map(norm),got=o.ans.map(function(id){return norm(tok(id).t)});
+    if(!got.length){o.msg='Build the sentence first, then check.';o.cls='info';render();return}
+    o.marks=got.map(function(w,j){return w===target[j]&&!tok(o.ans[j]).x?'ok':'bad'});
+    if(got.join(' ')===target.join(' ')){o.solved=true;o.msg='Correct! Now say what it means.';o.cls='ok'}
+    else{
+      var extra=o.ans.some(function(id){return tok(id).x});
+      o.msg=(extra?'An extra word doesn\'t belong. ':'')+(got.length<target.length?'Some words are missing. ':'')+(got.length>=target.length&&!extra?'Check the word order. ':'')+'Green = right place.';
+      o.cls='bad';
+    }
+    render();
+  };
+  $('wmHint').onclick=function(){var o=it(),n=wmWords(WM[S.wm.cur].s).length;if(!o.solved&&o.hint<n-1){o.hint++;render()}};
+  $('wmClear').onclick=function(){var o=it();if(o.solved||o.revealed)return;o.bank=o.bank.concat(o.ans);o.ans=[];changed(o);render()};
+  $('wmReset').onclick=function(){S.wm.items[S.wm.cur]=mk(S.wm.cur);render()};
+  $('wmReveal').onclick=function(){var o=it();if(o.solved)return;var w=o.toks.filter(function(t){return!t.x}).map(function(t){return t.id});o.ans=w;o.bank=o.toks.filter(function(t){return t.x}).map(function(t){return t.id});o.revealed=true;o.marks=null;o.msg='Teacher reveal: not scored.';o.cls='info';render()};
+  RESET[7]=function(){init();render()};
+  render();
+})();
+
+/* ===========================================
+   09 · SOUND NATURAL: teacher-led repeat (visual beat, no audio)
+   =========================================== */
+document.querySelectorAll('.rep').forEach(function(b){
+  b.n=0;
+  b.onclick=function(){
+    var sent=b.closest('.pr').querySelector('.sent'),beats=[].slice.call(sent.querySelectorAll('.s,.lk'));
+    b.n++;b.querySelector('b').textContent='×'+b.n;
+    beats.forEach(function(x,i){setTimeout(function(){x.classList.add('beat');setTimeout(function(){x.classList.remove('beat')},380)},300+i*520)});
+  };
+});
+(function(){
+  function init(){S.frames=false}
+  function render(){$('call').classList.toggle('noframes',!!S.frames);$('callFrames').setAttribute('aria-pressed',!!S.frames);save()}
+  $('callFrames').onclick=function(){S.frames=!S.frames;render()};
+  RESET[8]=function(){init();render();document.querySelectorAll('.rep').forEach(function(b){b.n=0;b.querySelector('b').textContent='×0'})};
+  render();
+})();
+
+/* ===========================================
+   10–11 · READING: the 11 textbook excuses (p. 78), unchanged
+   =========================================== */
+var EXC=[
+ 'Employee said a chicken attacked his mom.',
+ "Employee's finger was stuck in a bowling ball.",
+ 'Employee got a hair transplant gone bad.',
+ 'Employee fell asleep at his desk while working and hit his head.',
+ 'Employee said a cow broke into her house.',
+ "Employee's girlfriend threw a Sit 'n Spin through his living room window.",
+ "Employee's foot was caught in the garbage disposal.",
+ 'Employee called in sick from a bar at 5:00 p.m. the night before.',
+ 'Employee said he was not feeling too clever that day.',
+ 'Employee had to mow the lawn to avoid a lawsuit.',
+ 'Employee called in the day after Thanksgiving because she burned her mouth on pumpkin pie.'
+];
+var EXC_SHORT=['A chicken attack','Bowling-ball finger','Bad hair transplant','Asleep at the desk','A cow in the house',"Sit 'n Spin window",'Garbage-disposal foot','Called from a bar','"Not too clever"','Mowing the lawn','Pumpkin-pie burn'];
+$('exc').innerHTML=EXC.map(function(t,i){return'<div class="card ex" data-n="'+(i+1)+'"><span class="disc">'+(i+1)+'</span><p>'+esc(t)+'</p></div>'}).join('')
+  +'<button class="card ex src-card tap intro-btn"><span class="disc" style="background:#fff"><i class="ic i-book" style="width:28px;height:28px"></i></span><p><b>Read first:</b> the introduction. Tap to open.</p></button>';
+/* tapping a question lights up its excuse cards (only one question at a time) */
+(function(){
+  var qs=[].slice.call(document.querySelectorAll('#qbar .qb')),exc=$('exc');
+  function sync(){
+    var open=qs.filter(function(q){return q.classList.contains('open')}).pop(),lit=open?open.dataset.lit.split(',').filter(Boolean):[];
+    exc.classList.toggle('focus',lit.length>0);
+    exc.querySelectorAll('.ex').forEach(function(c){c.classList.toggle('lit',lit.indexOf(c.dataset.n)>-1)});
+  }
+  qs.forEach(function(q){q.addEventListener('click',function(){if(!q.classList.contains('open'))qs.forEach(function(o){if(o!==q){o.classList.remove('open');o.setAttribute('aria-pressed','false')}});setTimeout(sync)})});
+  document.addEventListener('tapsync',sync);
+})();
+
+/* 11 · Believe it or not: per student, three picks, each rated */
+(function(){
+  var N=4,CATS={b:'Believable',u:'Unbelievable',n:'Need more info'};
+  function init(){S.bel={stu:0,picks:range(N).map(function(){return[]})}}
+  if(!S.bel||!S.bel.picks)init();
+  function render(){
+    var b=S.bel,p=b.picks[b.stu];
+    $('belTabs').innerHTML=range(N).map(function(i){return'<button data-s="'+i+'" class="'+(i===b.stu?'cur':'')+'">Student '+(i+1)+'</button>'}).join('');
+    $('belGrid').innerHTML=EXC_SHORT.map(function(t,i){var on=p.some(function(x){return x.n===i});return'<button class="pk'+(on?' on':'')+'" data-n="'+i+'" aria-pressed="'+on+'"'+(!on&&p.length>=3?' disabled':'')+'><span class="disc">'+(i+1)+'</span>'+esc(t)+'</button>'}).join('');
+    $('belHead').textContent='Student '+(b.stu+1)+' · picks '+p.length+' / 3';
+    var h=p.map(function(x,j){return'<div class="card pc"><p><b>'+(x.n+1)+'.</b> '+esc(EXC[x.n])+'</p><div class="cats">'+Object.keys(CATS).map(function(c){return'<button data-j="'+j+'" data-c="'+c+'" class="'+(x.c===c?'on':'')+'" aria-pressed="'+(x.c===c)+'">'+CATS[c]+'</button>'}).join('')+'</div></div>'}).join('');
+    for(var k=p.length;k<3;k++)h+='<div class="empty-pick">Pick an excuse ('+(k+1)+' of 3)</div>';
+    $('belPicks').innerHTML=h;
+    $('belPrompt').classList.toggle('show',p.length===3&&p.every(function(x){return x.c}));
+    save();
+  }
+  $('belTabs').onclick=function(e){var t=e.target.closest('[data-s]');if(t){S.bel.stu=+t.dataset.s;render()}};
+  $('belGrid').onclick=function(e){var t=e.target.closest('[data-n]');if(!t||t.disabled)return;var p=S.bel.picks[S.bel.stu],n=+t.dataset.n,j=-1;p.forEach(function(x,k){if(x.n===n)j=k});if(j>-1)p.splice(j,1);else if(p.length<3)p.push({n:n,c:''});render()};
+  $('belPicks').onclick=function(e){var t=e.target.closest('[data-c]');if(!t)return;var x=S.bel.picks[S.bel.stu][+t.dataset.j];x.c=x.c===t.dataset.c?'':t.dataset.c;render()};
+  $('belReset').onclick=function(){S.bel.picks[S.bel.stu]=[];render()};
+  RESET[10]=function(){init();render()};
+  render();
+})();
+
+/* ===========================================
+   12–14 · ROLE-PLAY: roles, rounds, surprise events, rubric
+   =========================================== */
+(function(){
+  function init(){S.role={a:false,b:false,hide:true,round:1}}
+  if(!S.role)init();
+  function render(){
+    var r=S.role;
+    $('roleA').classList.toggle('open',r.a);$('roleB').classList.toggle('open',r.b);
+    $('hideOther').setAttribute('aria-pressed',r.hide);
+    document.querySelectorAll('.rnd').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.r===r.round)});
+    var txt=r.round===1?'Round 1':'Round 2 · swap roles · less support';
+    $('roundPill').textContent=txt;$('roundPill2').textContent=txt;
+    save();
+  }
+  $('revA').onclick=function(){var r=S.role;r.a=!r.a;if(r.a&&r.hide)r.b=false;render()};
+  $('revB').onclick=function(){var r=S.role;r.b=!r.b;if(r.b&&r.hide)r.a=false;render()};
+  $('hideOther').onclick=function(){var r=S.role;r.hide=!r.hide;if(r.hide&&r.a&&r.b)r.b=false;render()};
+  $('roleReset').onclick=function(){S.role.a=false;S.role.b=false;render()};
+  document.querySelectorAll('.rnd').forEach(function(b){b.onclick=function(){S.role.round=+b.dataset.r;render()}});
+  RESET[11]=function(){var rd=S.role.round;init();S.role.round=rd;render()};
+  render();
+})();
+var EVENTS=[
+ {t:'The deadline problem',x:'A project must be finished today. The employee is responsible for an important part. What can the team do?',f:'How can you arrange cover without pressuring the employee to work while ill?'},
+ {t:'The contagious colleague',x:'The employee may have an illness that could spread to coworkers. How should the team leader respond?',f:'Team leader: protect the team and reassure the employee. Employee: say what you will do.'},
+ {t:"The doctor's note",x:"The manager explains that the workplace may require a doctor's note under its sick-leave policy.",f:'Employee: ask politely when and how to send it. Team leader: explain the policy kindly.'},
+ {t:'An unexpected request',x:'The employee asks whether they can take another sick day tomorrow if they still feel unwell.',f:'Team leader: respond kindly and explain how to let you know tomorrow.'}
+];
+(function(){
+  var ev=$('ev');
+  function init(){S.ev={i:-1,shown:false,used:[],sup:false}}
+  if(!S.ev)init();
+  function pick(){
+    var e=S.ev,pool=range(EVENTS.length).filter(function(i){return e.used.indexOf(i)<0&&i!==e.i});
+    if(!pool.length){e.used=e.i>-1?[e.i]:[];pool=range(EVENTS.length).filter(function(i){return i!==e.i})}
+    e.i=pool[Math.floor(Math.random()*pool.length)];e.used.push(e.i);e.shown=true;
+  }
+  function render(){
+    var e=S.ev,c=EVENTS[e.i];
+    if(e.shown&&c){ev.className='card ev shown';ev.innerHTML='<span class="evno">Event '+(e.i+1)+' of 4 · teacher-created</span><h3>'+esc(c.t)+'</h3><p class="evt">'+esc(c.x)+'</p><p class="evf"><i class="ic i-bulb"></i><span>'+esc(c.f)+'</span></p>'}
+    else{ev.className='card ev hidden';ev.innerHTML='<i class="ic i-zap"></i><h3 style="font-size:64px">Surprise event</h3><p>'+(c?'Event hidden. Tap Reveal / Hide to show it again.':'Teacher: press Surprise event in the middle of the call.')+'</p>'}
+    $('tl').style.visibility=e.sup?'hidden':'visible';$('supBtn').setAttribute('aria-pressed',e.sup);
+    $('evToggle').disabled=e.i<0;
+    save();
+  }
+  $('evSurprise').onclick=function(){pick();render()};
+  $('evNew').onclick=function(){pick();render()};
+  $('evToggle').onclick=function(){if(S.ev.i>-1){S.ev.shown=!S.ev.shown;render()}};
+  $('supBtn').onclick=function(){S.ev.sup=!S.ev.sup;render()};
+  $('evReset').onclick=function(){init();render();resetTaps($('tl'));var tm=ev.closest('.slide').querySelector('.timer');if(tm)tm.reset()};
+  RESET[12]=function(){init();render()};
+  render();
+})();
+var RUB=[['Explain absence and symptoms clearly',2],['Use three target expressions appropriately',3],['Polite and natural responses',2],['Handle the unexpected problem',2],['Understandable delivery',1]];
+(function(){
+  var N=4;
+  function init(){S.rub={stu:0,sc:range(N).map(function(){return RUB.map(function(){return 0})})}}
+  if(!S.rub||!S.rub.sc)init();
+  function render(){
+    var r=S.rub,sc=r.sc[r.stu];
+    $('rubTabs').innerHTML=range(N).map(function(i){return'<button data-s="'+i+'" class="'+(i===r.stu?'cur':'')+'">Student '+(i+1)+'</button>'}).join('');
+    $('rub').innerHTML=RUB.map(function(c,j){var h='<span class="crit">'+esc(c[0])+' <span style="color:var(--gray-500);font-weight:700">/'+c[1]+'</span></span><span class="pts">';for(var p=0;p<=c[1];p++)h+='<button data-j="'+j+'" data-p="'+p+'" class="'+(sc[j]===p?'on':'')+'" aria-label="'+p+' points" aria-pressed="'+(sc[j]===p)+'">'+p+'</button>';return h+'</span>'}).join('');
+    $('rubTotal').innerHTML=sc.reduce(function(a,b){return a+b},0)+'<small>/10</small>';
+    save();
+  }
+  $('rubTabs').onclick=function(e){var t=e.target.closest('[data-s]');if(t){S.rub.stu=+t.dataset.s;render()}};
+  $('rub').onclick=function(e){var t=e.target.closest('[data-p]');if(t){S.rub.sc[S.rub.stu][+t.dataset.j]=+t.dataset.p;render()}};
+  $('rubReset').onclick=function(){S.rub.sc[S.rub.stu]=RUB.map(function(){return 0});render()};
+  RESET[13]=function(){init();render()};
+  render();
+})();
+
+/* ===========================================
+   16 · HOMEWORK: type the answer
+   =========================================== */
+var HW=[
+ {q:'I feel ___ the weather today.',a:['under'],h:'A preposition: the opposite of "over".'},
+ {q:"I think I'm coming ___ with something.",a:['down'],h:'The opposite of "up".'},
+ {q:'I need to call ___ sick.',a:['in'],h:'call ___ sick: two letters.'},
+ {q:"I might be ___, so I'll stay home.",a:['contagious'],h:'Able to spread an illness: con…'},
+ {q:"I feel ___. I think I'm going to throw up.",a:['nauseous','nauseated'],h:'Starts with "n": you might vomit.'},
+ {q:'You should kick ___ and relax.',a:['back'],h:'The opposite of "front".'},
+ {q:'I need to take sick ___.',a:['leave'],h:'Approved time off: l…'},
+ {q:'I have an ___ stomach.',a:['upset'],h:'Starts with "u": stomach discomfort.'},
+ {q:"My manager asked for a doctor's ___.",a:['note'],h:'A short document: n…'},
+ {q:'Please ___ in sick before 8 a.m.',a:['call'],h:'What you do with a phone.'},
+ {q:"I've got an upset ___ today.",a:['stomach'],h:'Where your food goes: s…'},
+ {q:"It's Saturday! Kick back and ___.",a:['relax'],h:'Take it easy: re…'}
+];
+function hwNorm(s){return String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').replace(/^[\s"'.,!?]+|[\s"'.,!?]+$/g,'').trim()}
+(function(){
+  var box=$('hwq');
+  function blank(){return{v:'',st:'',tries:0,hint:false}}
+  function init(){S.hw={order:shuffle(range(HW.length)),r:HW.map(blank),tab:'a',w1:'',w2:'',sub:false}}
+  if(!S.hw||!S.hw.r||S.hw.r.length!==HW.length)init();
+  function rowHTML(k,pos){
+    var i=S.hw.order[pos],x=HW[i],r=S.hw.r[i],locked=r.st==='ok'||r.st==='rev';
+    var inp='<input data-i="'+i+'" value="'+esc(r.v)+'" aria-label="Answer for question '+(pos+1)+'" autocomplete="off" autocapitalize="off" spellcheck="false"'+(locked?' disabled':'')+'>';
+    var msg=r.st==='ok'?'Correct!':r.st==='rev'?'Answer: '+x.a[0]+' (not scored)':r.st==='bad'?(r.tries>=2?'Not yet. You can reveal the answer.':'Not quite. Try again.'):'';
+    if(r.hint&&!locked)msg=(msg?msg+' ':'')+'Hint: '+x.h;
+    return'<div class="hq '+r.st+'"><div class="s1"><span class="disc">'+(pos+1)+'</span>'+esc(x.q).replace('___',inp)+'</div><div class="s2">'
+      +(locked?'':'<button class="btn sm y" data-act="check" data-i="'+i+'">Check</button><button class="btn sm" data-act="hint" data-i="'+i+'">Hint</button>')
+      +(r.st==='bad'&&r.tries>=2?'<button class="btn sm k" data-act="rev" data-i="'+i+'">Reveal</button>':'')
+      +'<span class="msg">'+esc(msg)+'</span></div></div>';
+  }
+  function render(){
+    var h=S.hw;
+    box.innerHTML=h.order.map(rowHTML).join('');
+    var ok=h.r.filter(function(r){return r.st==='ok'}).length,done=h.r.filter(function(r){return r.st==='ok'||r.st==='rev'}).length;
+    $('hwScore').textContent='Score '+ok+' / '+HW.length+(done===HW.length?' · finished!':'');
+    $('hwA').classList.toggle('cur',h.tab==='a');$('hwB').classList.toggle('cur',h.tab==='b');
+    $('hwTabA').classList.toggle('cur',h.tab==='a');$('hwTabB').classList.toggle('cur',h.tab==='b');
+    $('w1').value=h.w1;$('w2').value=h.w2;counts();
+    $('wr').classList.toggle('sub',h.sub);
+    save();
+  }
+  function check(i){
+    var r=S.hw.r[i],v=hwNorm(r.v);
+    if(!v){r.st='';r.hint=false;render();focusIn(i);return}
+    if(HW[i].a.some(function(a){return hwNorm(a)===v})){r.st='ok';r.hint=false}else{r.st='bad';r.tries++}
+    render();if(r.st==='bad')focusIn(i);
+  }
+  function focusIn(i){var el=box.querySelector('input[data-i="'+i+'"]');if(el){el.focus({preventScroll:true});el.select()}}
+  box.addEventListener('input',function(e){if(e.target.matches('input')){var r=S.hw.r[+e.target.dataset.i];r.v=e.target.value;save()}});
+  box.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();check(+e.target.dataset.i)}});
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]');if(!b)return;var i=+b.dataset.i,r=S.hw.r[i];
+    var inp=box.querySelector('input[data-i="'+i+'"]');if(inp)r.v=inp.value;
+    if(b.dataset.act==='check')check(i);
+    else if(b.dataset.act==='hint'){r.hint=true;render()}
+    else if(b.dataset.act==='rev'){r.st='rev';r.v=HW[i].a[0];r.hint=false;render()}
+  });
+  $('hwRetry').onclick=function(){S.hw.r.forEach(function(r){if(r.st==='bad'||r.st==='rev'){r.v='';r.st='';r.tries=0;r.hint=false}});render()};
+  $('hwReset').onclick=function(){var t=S.hw.tab;init();S.hw.tab=t;render();resetTaps($('wr'))};
+  $('hwTabA').onclick=function(){S.hw.tab='a';render()};
+  $('hwTabB').onclick=function(){S.hw.tab='b';render()};
+  function wc(s){var m=s.trim().match(/\S+/g);return m?m.length:0}
+  function counts(){var a=wc($('w1').value),b=wc($('w2').value);$('w1c').textContent=a+' words (aim: 40–60)'+(a&&(a<40||a>60)?' · adjust the length':'');$('w2c').textContent=b+' words'}
+  $('w1').addEventListener('input',function(){S.hw.w1=this.value;counts();save()});
+  $('w2').addEventListener('input',function(){S.hw.w2=this.value;counts();save()});
+  $('wSubmit').onclick=function(){S.hw.sub=true;render()};
+  RESET[15]=function(){$('hwReset').onclick()};
+  render();
+})();
+
+/* ===========================================
+   DECK ENGINE (Lesson 08): navigation, .tap reveals, timers, notes, teacher mode
+   =========================================== */
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+function toggle(el,force){
+  var open=typeof force==='boolean'?force:!el.classList.contains('open');
+  el.classList.toggle('open',open);el.setAttribute('aria-pressed',open);
+}
+function tapsAll(){return[].slice.call(document.querySelectorAll('.tap'))}
+function saveTaps(){S.taps=tapsAll().map(function(el,i){return el.classList.contains('open')?i:-1}).filter(function(i){return i>-1});save()}
+function resetTaps(scope){scope.querySelectorAll('.tap').forEach(function(el){toggle(el,false)});saveTaps();document.dispatchEvent(new Event('tapsync'))}
+(function(){
+  var cur=0;
+  var count=$('count'),progress=$('progress'),notes=$('notes');
+  tapsAll().forEach(function(el,i){
+    toggle(el,(S.taps||[]).indexOf(i)>-1);
+    el.addEventListener('click',function(){toggle(el);saveTaps()});
+  });
+  document.dispatchEvent(new Event('tapsync'));
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    slides[cur].classList.remove('active','visible');
+    cur=i;var s=slides[cur];
+    s.classList.add('active');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){s.classList.add('visible')})});
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    $('notesTitle').textContent=(cur+1)+' · '+(s.dataset.label||'');
+    $('notesTime').textContent=s.dataset.time||'';
+    $('notesText').textContent=s.dataset.notes||'';
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+
+  /* Timers */
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  document.querySelectorAll('.timer').forEach(function(t){
+    t.left=+t.dataset.sec;t.label=t.querySelector('span');
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){
+        t.left--;t.label.textContent=fmt(t.left);
+        if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done')}
+      },1000);
+    };
+    t.addEventListener('click',t.toggle);
+  });
+
+  function resetSlide(i){
+    var s=slides[i];
+    resetTaps(s);
+    s.querySelectorAll('.timer').forEach(function(t){t.reset()});
+    if(RESET[i])RESET[i]();
+  }
+
+  /* Teacher mode: notes + timing + answer keys */
+  var body=document.body;
+  function setTeacher(on){
+    body.classList.toggle('teacher',on);$('teacherBtn').setAttribute('aria-pressed',on);
+    $('answersBtn').disabled=!on;
+    if(!on){setAnswers(false);setNotes(false)}else{setNotes(true);setAnswers(true)}
+    S.teacher=on;save();
+  }
+  function setNotes(on){notes.hidden=!on;$('notesBtn').setAttribute('aria-pressed',on)}
+  function setAnswers(on){on=on&&body.classList.contains('teacher');body.classList.toggle('answers',on);$('answersBtn').setAttribute('aria-pressed',on)}
+  function fs(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+
+  /* Keyboard (ignored while typing in a field) */
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var tg=e.target,typing=tg.matches&&tg.matches('input,textarea,select');
+    if(typing)return;
+    var k=e.key,s=slides[cur],onBtn=tg.closest&&tg.closest('button');
+    if(k==='ArrowDown'&&s.lineStep&&s.lineStep(1)){e.preventDefault();return}
+    if(k==='ArrowUp'&&s.lineStep&&s.lineStep(-1)){e.preventDefault();return}
+    if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!onBtn)){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=s.querySelectorAll('.tap')[+k-1];if(t)t.click()}
+    else if(k==='r'||k==='R')resetSlide(cur);
+    else if(k==='t'||k==='T'){var tm=s.querySelector('.timer');if(tm)tm.toggle()}
+    else if(k==='m'||k==='M')setTeacher(!body.classList.contains('teacher'));
+    else if(k==='n'||k==='N')setNotes(notes.hidden);
+    else if(k==='a'||k==='A')setAnswers(!body.classList.contains('answers'));
+    else if(k==='f'||k==='F')fs();
+  });
+
+  /* Buttons */
+  $('prev').onclick=function(){show(cur-1)};
+  $('next').onclick=function(){show(cur+1)};
+  $('teacherBtn').onclick=function(){setTeacher(!body.classList.contains('teacher'))};
+  $('notesBtn').onclick=function(){setNotes(notes.hidden)};
+  $('answersBtn').onclick=function(){setAnswers(!body.classList.contains('answers'))};
+  $('resetBtn').onclick=function(){resetSlide(cur)};
+  $('fsBtn').onclick=fs;
+
+  /* Swipe (ignored when the swipe starts on an interactive element) */
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,input,textarea,.zone')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+
+  /* Controls fade when the mouse is idle */
+  var controls=$('controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);addEventListener('touchstart',wake,{passive:true});wake();
+
+  if(S.teacher)setTeacher(true);
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(start>0?start-1:0);
+  /* Deep links: #8 opens slide 8 */
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>
