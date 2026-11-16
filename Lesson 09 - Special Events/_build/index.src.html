@@ -161,6 +161,27 @@ button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(
 /* ===========================================
    TPR CARDS (action + act it out)
    =========================================== */
+.pg-grid{display:grid;grid-template-columns:1fr 600px;gap:44px;flex:1;min-height:0}
+.pg-frame{position:relative;border-radius:36px;overflow:hidden;background:var(--gray-900);box-shadow:0 14px 30px rgba(30,32,31,.18)}
+.pg-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.pg-frame img.on{opacity:1}
+.pg-tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+.pg-tiles button{display:grid;place-items:center;background:var(--ise-yellow);border:3px solid var(--gray-900);font-size:64px;font-weight:800;color:var(--gray-900);transition:opacity .35s,transform .35s}
+.pg-tiles button:nth-child(odd){background:#fbe27a}
+.pg-tiles button.gone{opacity:0;transform:scale(.85);pointer-events:none}
+.pg-side{justify-content:flex-start;gap:18px}
+.pg-q{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pg-q .pill{font-size:28px;padding:8px 22px}
+.pg-q .note{font-size:26px}
+.pg-ans{height:270px;flex:none;background:var(--gray-900);color:#fff}
+.pg-ans .front b{font-size:150px;line-height:1;color:var(--ise-yellow)}
+.pg-ans .front span{font-size:28px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.pg-ans .back{background:var(--ise-yellow);color:var(--gray-900);border-radius:36px;gap:8px;padding:0 30px}
+.pg-ans .back b{font-size:52px;line-height:1.05;font-weight:800}
+.pg-ans .back span{font-size:32px;font-weight:700}
+.pg-ans .back small{font-size:26px;font-weight:600;opacity:.8}
+.pg-btns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pg-btns .btn{justify-content:center;font-size:27px;padding:12px 18px}
 .tpr-grid{display:grid;grid-template-columns:1fr 560px;gap:50px;flex:1;min-height:0}
 .tpr{width:100%;height:100%;background:var(--gray-900);color:#fff}
 .tpr .front b{font-size:220px;line-height:1;color:var(--ise-yellow)}
@@ -170,6 +191,7 @@ button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(
 .side{display:flex;flex-direction:column;gap:20px;justify-content:center}
 .side .btn{justify-content:flex-start}
 .all6{display:flex;flex-wrap:wrap;gap:12px}
+.all6[hidden]{display:none}
 .all6 .pill{font-size:28px;padding:8px 22px}
 .steps{display:flex;flex-direction:column;gap:16px}
 .step{display:flex;align-items:center;gap:22px;font-size:32px;font-weight:600;line-height:1.3}
@@ -384,25 +406,39 @@ button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(
   <img class="sticker rv d6" src="@@assets/khang-04-fighting.png@@" alt="">
 </section>
 
-<!-- ===================== 04 · TPR: GUESS THE ACTION ===================== -->
-<section class="slide" id="s-action" data-label="TPR: Guess the festival action" data-notes="6 min. 1) Show all six: model three actions while saying them (Watch fireworks, Give lucky money, Visit relatives). Students copy. 2) Call actions without miming; students do them. 3) Pairs: tap Next action, ONE student looks at the card and mimes, the partner guesses; then Show answer (or press 1). Bridge: Which of these happen at Tet? Seated gestures are fine.">
+<!-- ===================== 04 · WARM-UP: PICTURE GUESSING ===================== -->
+<section class="slide" id="s-action" data-label="Warm-up: Guess the special event" data-notes="6 min. Seven Vietnamese special events. 1) Remove a tile (tap it, or Reveal a tile) and ask: What can you see? What special event is it? Students answer: I think it's … 2) Keep removing tiles until someone guesses, then Show picture. 3) Show answer (or press 1): model the name and the date; students repeat. Listen plays the English name. 4) Ask: When is it? What do people do? Then Next picture. Bridge: Which one is your favourite? Today we learn words to describe special events.">
   <div class="fr">
-    <div class="rv d1"><span class="tag">TPR · Warm-up</span><h2 class="t">Guess the festival action</h2></div>
-    <div class="tpr-grid rv d2">
-      <button class="flip tpr tap" aria-label="Show answer">
-        <span class="face front"><b>?</b><span data-count>Tap Next action</span></span>
-        <span class="face back"><small>Action</small><b data-action>—</b></span>
-      </button>
-      <div class="side">
-        <button class="btn dark" data-do="next"><i class="ic" style="--m:var(--i-shuffle)"></i>Next action</button>
-        <button class="btn" data-do="reveal"><i class="ic" style="--m:var(--i-eye)"></i>Show answer</button>
-        <button class="btn" data-do="say"><i class="ic" style="--m:var(--i-sound)"></i>Listen</button>
-        <button class="btn" data-do="all">Show all six</button>
+    <div class="rv d1"><span class="tag">Warm-up · Picture guessing</span><h2 class="t">Guess the special event</h2></div>
+    <div class="pg-grid rv d2">
+      <div class="pg-frame">
+        <img src="@@assets/event-tet.jpg@@" alt="" data-ev="tet">
+        <img src="@@assets/event-mid-autumn.jpg@@" alt="" data-ev="mid-autumn">
+        <img src="@@assets/event-national-day.jpg@@" alt="" data-ev="national-day">
+        <img src="@@assets/event-buddha.jpg@@" alt="" data-ev="buddha">
+        <img src="@@assets/event-womens-day.jpg@@" alt="" data-ev="womens-day">
+        <img src="@@assets/event-hung-kings.jpg@@" alt="" data-ev="hung-kings">
+        <img src="@@assets/event-vu-lan.jpg@@" alt="" data-ev="vu-lan">
+        <div class="pg-tiles"></div>
+      </div>
+      <div class="side pg-side">
+        <div class="pg-q"><span class="pill" data-count>Picture 1 of 7</span><span class="note">I think it’s … · It’s in …</span></div>
+        <button class="flip pg-ans tap" aria-label="Show answer">
+          <span class="face front"><b>?</b><span>Show answer</span></span>
+          <span class="face back"><b data-name>—</b><span data-vi></span><small data-when></small></span>
+        </button>
+        <div class="pg-btns">
+          <button class="btn" data-do="prev">Previous</button>
+          <button class="btn dark" data-do="next">Next picture</button>
+          <button class="btn" data-do="tile">Reveal a tile</button>
+          <button class="btn" data-do="pic"><i class="ic" style="--m:var(--i-eye)"></i>Show picture</button>
+          <button class="btn" data-do="say"><i class="ic" style="--m:var(--i-sound)"></i>Listen</button>
+          <button class="btn" data-do="all">Show all seven</button>
+        </div>
         <div class="all6" hidden></div>
       </div>
     </div>
   </div>
-  <img class="sticker rv d6" src="@@assets/khang-06-boba.png@@" alt="">
 </section>
 
 <!-- ===================== 05 · CONTEXT DIALOGUE ===================== -->
@@ -733,7 +769,15 @@ button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(
    ANSWERS AND CONTENT (kept apart from the slides)
    =========================================== */
 var KEY = {
-  actions: ['Watch fireworks', 'Give lucky money', 'Visit relatives', 'Have a reunion meal', 'Dress up', 'Watch a parade'],
+  events: [
+    {k:'tet', name:'Lunar New Year', vi:'Tết Nguyên Đán', when:'1st day of the 1st lunar month (Jan or Feb)'},
+    {k:'mid-autumn', name:'Mid-Autumn Festival', vi:'Tết Trung Thu', when:'15th day of the 8th lunar month'},
+    {k:'national-day', name:'National Day (Independence Day)', vi:'Quốc khánh', when:'2 September'},
+    {k:'buddha', name:'Buddha’s Birthday', vi:'Lễ Phật Đản', when:'15th day of the 4th lunar month'},
+    {k:'womens-day', name:'Vietnamese Women’s Day', vi:'Ngày Phụ nữ Việt Nam', when:'20 October'},
+    {k:'hung-kings', name:'Hung Kings’ Festival', vi:'Giỗ Tổ Hùng Vương', when:'10th day of the 3rd lunar month'},
+    {k:'vu-lan', name:'Vu Lan (Mother’s Day)', vi:'Lễ Vu Lan', when:'15th day of the 7th lunar month'}
+  ],
   dlg: {
     q1: { options: ['Tet', 'Christmas', 'Mid-Autumn'], right: ['Tet'] },
     q2: { options: ['At the beginning of the lunar new year', 'At the end of the summer', 'In December'], right: ['At the beginning of the lunar new year'] },
@@ -827,21 +871,31 @@ function onReset(s,fn){s.addEventListener('deck-reset',fn)}
    SLIDE WIDGETS
    =========================================== */
 
-/* TPR: guess the festival action */
+/* Warm-up: picture guessing (remove tiles, then name the event) */
 (function(){
-  var s=$('#s-action'),card=$('.tpr',s),order=[],i=-1;
-  var all=$('.all6',s);KEY.actions.forEach(function(a){all.append(el('span','pill',a))});
-  function next(){
-    if(++i>=order.length){order=shuffle(KEY.actions);i=0}
-    card.classList.remove('open');
-    setTimeout(function(){$('[data-action]',card).textContent=order[i]},150);
-    $('[data-count]',card).textContent='Action '+(i+1)+' of '+order.length;
+  var s=$('#s-action'),E=KEY.events,i=0,card=$('.pg-ans',s),tiles=$('.pg-tiles',s),all=$('.all6',s);
+  E.forEach(function(e){all.append(el('span','pill',e.name))});
+  function tileBtns(){return $$('button',tiles)}
+  function cover(){
+    tiles.innerHTML='';
+    for(var n=1;n<=12;n++){var b=el('button',null,String(n));b.onclick=function(){this.classList.add('gone')};tiles.append(b)}
   }
-  $('[data-do=next]',s).onclick=next;
-  $('[data-do=reveal]',s).onclick=function(){if(i<0)next();card.classList.add('open')};
-  $('[data-do=say]',s).onclick=function(){if(i>=0)speak(order[i])};
+  function show(n){
+    i=(n+E.length)%E.length;var e=E[i];
+    card.classList.remove('open');
+    $$('[data-ev]',s).forEach(function(im){im.classList.toggle('on',im.dataset.ev===e.k)});
+    setTimeout(function(){$('[data-name]',card).textContent=e.name;$('[data-vi]',card).textContent=e.vi;$('[data-when]',card).textContent=e.when},150);
+    $('[data-count]',s).textContent='Picture '+(i+1)+' of '+E.length;
+    cover();
+  }
+  $('[data-do=next]',s).onclick=function(){show(i+1)};
+  $('[data-do=prev]',s).onclick=function(){show(i-1)};
+  $('[data-do=tile]',s).onclick=function(){var left=tileBtns().filter(function(b){return!b.classList.contains('gone')});if(left.length)left[Math.floor(Math.random()*left.length)].classList.add('gone')};
+  $('[data-do=pic]',s).onclick=function(){tileBtns().forEach(function(b){b.classList.add('gone')})};
+  $('[data-do=say]',s).onclick=function(){speak(E[i].name)};
   $('[data-do=all]',s).onclick=function(e){all.hidden=!all.hidden;e.currentTarget.classList.toggle('open',!all.hidden)};
-  onReset(s,function(){order=[];i=-1;card.classList.remove('open');$('[data-count]',card).textContent='Tap Next action';all.hidden=true;$('[data-do=all]',s).classList.remove('open')});
+  onReset(s,function(){show(0);all.hidden=true;$('[data-do=all]',s).classList.remove('open')});
+  show(0);
 })();
 
 /* Dialogue: choice questions with instant feedback */
