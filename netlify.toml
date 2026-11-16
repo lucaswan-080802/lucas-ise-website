@@ -1,0 +1,5 @@
+# When Netlify builds this site from GitHub, publish only the lesson hub folder.
+# (No build step: the files are served as they are.)
+[build]
+  publish = "lesson-toolkit"
+  command = ""
