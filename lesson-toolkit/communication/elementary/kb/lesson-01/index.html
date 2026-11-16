@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 01 · A New Neighborhood</title>
+<style>
+:root{--bg:#fdfbf6;--card:#fff;--ink:#1d2433;--muted:#5b6475;--navy:#1f3a68;--teal:#2f7f7a;--teal-l:#e3f1ef;--line:#e4dfd3;--ok:#1d7a3e;--ok-l:#e3f4e8;--bad:#b3261e;--bad-l:#fbe7e5;--tb:#8a5a12;--tb-l:#fbf0dc;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:.55em 1em;min-height:44px;transition:background .15s}
+button:hover{background:var(--teal-l)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+button.pri:hover{background:#2a4c86}
+button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+header{background:var(--navy);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header b{font-size:1.05em}
+header .modes{display:flex;gap:6px}
+header .modes button{background:transparent;color:#fff;border-color:#ffffff66}
+header .modes button[aria-pressed=true]{background:#fff;color:var(--navy)}
+main{max-width:960px;margin:0 auto;padding:18px 16px 110px}
+h2{color:var(--navy);margin:.2em 0 .1em;font-size:1.6em;line-height:1.2}
+h3{color:var(--navy);margin:1.1em 0 .4em;font-size:1.1em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag{font-size:.8em;padding:2px 10px;border-radius:99px;background:var(--teal-l);color:var(--teal);font-weight:600}
+.tag.tb{background:var(--tb-l);color:var(--tb)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:10px 0}
+.note{background:#f4f1ea;border-left:4px solid var(--navy);border-radius:8px;padding:10px 14px;font-size:.92em;color:var(--muted);margin-top:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.big{font-size:2em;font-weight:700;color:var(--navy);text-align:center;padding:30px 10px;min-height:2.6em}
+.line{display:flex;gap:10px;margin:8px 0}
+.line .who{flex:0 0 52px;font-weight:700;color:var(--teal)}
+.line.j .who{color:var(--tb)}
+.line .say{background:var(--teal-l);border-radius:12px;padding:8px 12px;flex:1}
+.line.j .say{background:var(--tb-l)}
+.ans{margin-top:6px;color:var(--ok);font-weight:600}
+.fb{font-weight:600;margin-left:6px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+button.ok{background:var(--ok-l);border-color:var(--ok)}
+button.bad{background:var(--bad-l);border-color:var(--bad)}
+.blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--teal);text-align:center;color:var(--teal);font-weight:600}
+.faded .stem{opacity:.12}
+.hidden{display:none!important}
+.pron{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.pron .to{color:var(--teal);font-weight:700}
+.stress{color:var(--teal);font-weight:800}
+footer{position:fixed;left:0;right:0;bottom:0;background:#fffdf8ee;border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+footer .count{min-width:70px;text-align:center;color:var(--muted)}
+.flash{min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:1.4em;font-weight:600;width:100%}
+.flash small{font-size:.6em;color:var(--muted);font-weight:400}
+.flash.back{background:var(--teal-l)}
+input[type=text]{border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:130px;min-height:40px}
+input.ok{border-color:var(--ok);background:var(--ok-l)}input.bad{border-color:var(--bad);background:var(--bad-l)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
+.built{border:2px dashed var(--line);border-radius:12px;padding:8px;min-height:60px;margin:10px 0}
+.progress{color:var(--muted);font-size:.9em}
+.check{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:1.05em}
+.check input{width:24px;height:24px}
+svg{max-width:100%;height:auto}
+@media (max-width:600px){h2{font-size:1.3em}.big{font-size:1.5em}.pron{grid-template-columns:1fr}.pron .to{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <b>ISE English · Lesson 01 · A New Neighborhood</b>
+  <div class="modes" role="group" aria-label="Mode">
+    <button id="mClass" aria-pressed="true">Classroom</button>
+    <button id="mHome" aria-pressed="false">Homework</button>
+  </div>
+</header>
+<main id="app"></main>
+<footer id="foot"></footer>
+<script>
+"use strict";
+// ---------- helpers (text is always inserted as text, never as HTML) ----------
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const k in attrs || {}) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "class") el.className = v;
+    else el.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null) el.append(c.nodeType ? c : document.createTextNode(c));
+  return el;
+}
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => s.trim().toLowerCase();
+// Show/hide answer
+function reveal(q, a) {
+  const ans = h("div", { class: "ans hidden" }, a);
+  const b = h("button", { onclick: () => { ans.classList.toggle("hidden"); b.textContent = ans.classList.contains("hidden") ? "Show answer" : "Hide answer"; } }, "Show answer");
+  return h("div", { class: "card" }, h("div", { class: "row" }, h("span", { style: "flex:1;min-width:200px" }, q), b), ans);
+}
+// Classroom score (separate from homework)
+const classScore = {};
+function scoreLine() { const v = Object.values(classScore); return "Class checks: " + v.filter(Boolean).length + " / " + v.length; }
+// Multiple-choice check with retry
+function mcq(id, stem, opts, correct) {
+  classScore[id] = classScore[id] || false;
+  const fb = h("span", { class: "fb", "aria-live": "polite" });
+  const btns = opts.map(o => h("button", { onclick: () => {
+    btns.forEach(b => b.className = "");
+    const ok = o === correct;
+    btns[opts.indexOf(o)].className = ok ? "ok" : "bad";
+    fb.className = "fb " + (ok ? "ok" : "bad");
+    fb.textContent = ok ? "✓ Correct!" : "✗ Try again.";
+    classScore[id] = ok;
+    document.getElementById("score").textContent = scoreLine();
+  } }, o));
+  return h("div", { class: "card" }, h("div", {}, stem), h("div", { class: "row", style: "margin-top:8px" }, btns, fb));
+}
+const tags = (time, src, tb) => h("div", { class: "meta" }, time && h("span", { class: "tag" }, "⏱ " + time), h("span", { class: "tag" + (tb ? " tb" : "") }, src));
+const note = t => h("div", { class: "note" }, "Teacher notes: " + t);
+
+// ---------- classroom slides ----------
+const D1 = [
+  ["Sam", "Hello! Are you new to the neighborhood? I haven't seen you around before."],
+  ["John", "Yes, I am new here. My family moved here yesterday."],
+  ["Sam", "Great! Nice to meet you. I'm Sam."],
+  ["John", "My name's John. This is my family. My wife's name is Suzie, and this is my son, Zach."],
+  ["Sam", "It's a pleasure to meet you. Are you from L.A.?"],
+  ["John", "No, we are from Washington."],
+  ["Sam", "Really? Have you met the Johnsons? They are from Washington, too. Well, we live next door. If you need any help, feel free to come over."],
+  ["John", "Thanks very much."]
+];
+const D2 = ["Hello, Sam.", "Nice to see you again.", "Hi, John.", "Have you met the Johnsons?", "This is Mary.", "Hello.", "Nice to meet you.", "I'm Mary Johnson.", "Are you new to this area?", "Yes, My family moved here from Washington.", "I'm from Washington, too.", "Have you lived here for a long time?", "No, only a year.", "But feel free to ask for any help.", "Thanks, I appreciate it."];
+
+function houses() {
+  const s = '<svg viewBox="0 0 420 150" role="img" aria-label="A row of houses and an apartment building"><rect x="0" y="130" width="420" height="20" fill="#cfe5e2"/>' +
+    '<rect x="20" y="70" width="80" height="60" fill="#e9d8b8"/><polygon points="15,72 60,35 105,72" fill="#1f3a68"/><rect x="50" y="98" width="20" height="32" fill="#2f7f7a"/>' +
+    '<rect x="130" y="20" width="110" height="110" fill="#dfe6f1"/>' + [0,1,2].map(r => [0,1,2].map(c => `<rect x="${143+c*32}" y="${32+r*28}" width="20" height="16" fill="#fff"/>`).join("")).join("") +
+    '<rect x="175" y="110" width="22" height="20" fill="#1f3a68"/><rect x="270" y="75" width="80" height="55" fill="#f1d9cf"/><polygon points="265,77 310,42 355,77" fill="#2f7f7a"/><rect x="300" y="100" width="20" height="30" fill="#1f3a68"/>' +
+    '<circle cx="385" cy="110" r="18" fill="#9cc7a4"/><rect x="382" y="118" width="6" height="14" fill="#8a5a12"/></svg>';
+  const d = h("div", { class: "card", style: "text-align:center" }); d.innerHTML = s; return d; // static, no user input
+}
+
+const slides = [
+  { t: "A New Neighborhood", b: () => [tags("60 min · Knowledge Basic · Elementary / Pre-intermediate 1", "Lesson 01"), houses(),
+    h("h3", {}, "By the end of this lesson, you can:"),
+    h("ol", {}, h("li", {}, "Introduce yourself and greet new acquaintances."), h("li", {}, "Ask and answer basic questions with ", h("i", {}, "be"), "."), h("li", {}, "Offer help to a new neighbor."))] },
+
+  { t: "TPR: Meet Your New Neighbor", b: () => {
+    const cmds = ["Say hello!", "Introduce yourself!", "Find a new neighbor!", "Ask: “Are you new here?”", "Say: “Nice to meet you!”", "Say goodbye!"];
+    let order = cmds.slice(), i = -1;
+    const big = h("div", { class: "big card", "aria-live": "polite" }, "Ready?");
+    const n = h("span", { class: "progress" }, "0 / 6");
+    const show = () => { big.textContent = i < 0 ? "Ready?" : order[i]; n.textContent = (i + 1) + " / 6"; };
+    return [tags("6 min", "Teacher-created"), big, h("div", { class: "row" },
+      h("button", { class: "pri", onclick: () => { i = (i + 1) % order.length; show(); } }, "Next command ▶"),
+      h("button", { onclick: () => { order = shuffle(cmds); i = 0; show(); } }, "🔀 Random order"),
+      h("button", { onclick: () => { order = cmds.slice(); i = -1; show(); } }, "Restart"), n),
+      note("Model gestures first and have students respond together. Then fade the gestures and let pairs practise. Seated learners can wave and point.")];
+  } },
+
+  { t: "Dialogue 1 · Meeting John", b: () => [tags("9 min", "Textbook · page 12", true),
+    h("div", { class: "card" }, D1.map(([w, s]) => h("div", { class: "line" + (w === "John" ? " j" : "") }, h("span", { class: "who" }, w), h("span", { class: "say" }, s)))),
+    h("h3", {}, "Comprehension questions"),
+    reveal("1. When did John move to his new neighborhood?", "Yesterday."),
+    reveal("2. What relationship do John and Sam have?", "They are new neighbors."),
+    reveal("3. Where do you think this conversation is happening?", "Outside or near John's home (inference)."),
+    note("1st reading: listen without stopping. Who is new? 2nd reading: pairs answer the questions.")] },
+
+  { t: "Useful Expressions", b: () => {
+    const ex = [["Are you new here?", "Asking whether someone is new to the area.", "Use it with someone you haven't seen before."],
+      ["I'm Sam.", "Self-introduction.", "Say it after hello. Short and friendly."],
+      ["Nice to meet you.", "First meeting.", "Only the first time. Next time: “Nice to see you again.”"],
+      ["It's a pleasure to meet you.", "Polite greeting.", "A little more formal than “Nice to meet you.”"],
+      ["Are you from L.A.?", "Asking about someone's hometown.", "Change the place: Are you from Hanoi?"],
+      ["Feel free to come over.", "Friendly invitation.", "Means: you are welcome to visit any time."]];
+    return [tags("4 min", "From Dialogue 1"), h("p", {}, "Tap a card to see its meaning."), h("div", { class: "grid" }, ex.map(([e, m, u]) => {
+      const back = h("div", { class: "hidden", style: "font-size:.9em;margin-top:6px" }, h("div", { class: "ans" }, m), h("div", { style: "color:var(--muted)" }, u));
+      const b = h("button", { class: "card", style: "text-align:left;width:100%;margin:0", "aria-expanded": "false", onclick: () => { back.classList.toggle("hidden"); b.setAttribute("aria-expanded", !back.classList.contains("hidden")); } }, h("b", {}, e), back);
+      return b;
+    }))];
+  } },
+
+  { t: "The Verb BE", b: () => [tags("3 min", "Grammar"),
+    h("div", { class: "card" }, h("b", {}, "From Dialogue 1:"), h("ul", {}, h("li", {}, h("span", { class: "stress" }, "I'm"), " Sam."), h("li", {}, h("span", { class: "stress" }, "Are"), " you new to the neighborhood?"), h("li", {}, "We ", h("span", { class: "stress" }, "are"), " from Washington."))),
+    h("div", { class: "grid" },
+      h("div", { class: "card" }, h("b", {}, "Forms"), h("div", {}, "I am · You are"), h("div", {}, "He is · She is"), h("div", {}, "We are · They are")),
+      h("div", { class: "card" }, h("div", {}, h("b", {}, "Statement: "), "You are new."), h("div", {}, h("b", {}, "Question: "), "Are you new?"), h("div", {}, h("b", {}, "Short answer: "), "Yes, I am. / No, I'm not."))),
+    h("h3", {}, "Quick check"),
+    mcq("be1", "1. ___ you new here?", ["Am", "Is", "Are"], "Are"),
+    mcq("be2", "2. My name ___ John.", ["am", "is", "are"], "is")] },
+
+  { t: "Pronunciation Station 1", b: () => [tags("5 min", "Contractions"),
+    h("div", { class: "card" }, [["I am Sam.", "I'm Sam."], ["My name is John.", "My name's John."], ["It is a pleasure.", "It's a pleasure."], ["I have not seen you.", "I haven't seen you."]].map(([a, b]) =>
+      h("div", { class: "pron", style: "margin:6px 0" }, h("span", { style: "color:var(--muted)" }, a), h("span", { class: "to" }, "→"), h("b", {}, b)))),
+    h("h3", {}, "Backchaining"),
+    h("div", { class: "card", style: "font-size:1.3em;text-align:center" }, "“meet you” → “to meet you” → ", h("b", {}, "“Nice to meet you.”")),
+    note("Teacher reads, learners repeat. Aim for clear speech, not a native accent.")] },
+
+  { t: "Guided Role-play", b: () => {
+    const B = () => h("span", { class: "blank" }, "_____");
+    const bank = h("div", { class: "card row" }, h("b", {}, "Word bank: "), ["new", "am", "meet", "from", "come"].map(w => h("span", { class: "tag" }, w)));
+    return [tags("6 min", "Teacher-created scaffold · based on Story Board, Situation 02, p.12"),
+      h("div", { class: "card" },
+        h("div", { class: "line" }, h("span", { class: "who" }, "A"), h("span", { class: "say" }, "Hello! Are you ", B(), " here?")),
+        h("div", { class: "line j" }, h("span", { class: "who" }, "B"), h("span", { class: "say" }, "Yes, I ", B(), ". My name's ", B(), ".")),
+        h("div", { class: "line" }, h("span", { class: "who" }, "A"), h("span", { class: "say" }, "Nice to ", B(), " you. I'm ", B(), ".")),
+        h("div", { class: "line j" }, h("span", { class: "who" }, "B"), h("span", { class: "say" }, "Are you ", B(), " this neighborhood?")),
+        h("div", { class: "line" }, h("span", { class: "who" }, "A"), h("span", { class: "say" }, "Yes. Feel free to ", B(), " over."))),
+      bank, h("button", { onclick: e => { bank.classList.toggle("hidden"); e.target.textContent = bank.classList.contains("hidden") ? "Show word bank" : "Hide word bank"; } }, "Hide word bank"),
+      reveal("Answers", "new · am · meet · from · come"),
+      note("Round 1: with the prompts. Round 2: change the names and hometowns.")];
+  } },
+
+  { t: "Dialogue 2 · Listening", b: () => [tags("11 min", "Listening transcript · textbook p.13", true),
+    h("div", { class: "note", style: "margin-top:0" }, "▶ Teacher: play the original classroom audio. Speaker names are not shown because the transcript doesn't say clearly who says each line."),
+    h("div", { class: "card" }, h("ol", {}, D2.map(l => h("li", {}, l)))),
+    h("h3", {}, "Listening tasks"),
+    reveal("1. Are some of the people meeting again?", "Yes."),
+    reveal("2. Is Mary from Washington?", "Yes."),
+    reveal("3. Where did John's family move from?", "Washington."),
+    reveal("4. What phrase is used to offer help?", "“Feel free to ask for any help.”"),
+    h("h3", {}, "True or False?"),
+    mcq("tf1", "Sam is new to the neighborhood.", ["True", "False"], "False"),
+    mcq("tf2", "Sam and John have never met before.", ["True", "False"], "False"),
+    mcq("tf3", "Mary is from Washington.", ["True", "False"], "True"),
+    note("The first two answers come from Dialogue 1. The textbook's “Mary will help John” and “Where is James from?” are left out: the transcript doesn't support them.")] },
+
+  { t: "Pronunciation Station 2", b: () => {
+    const S = (...p) => h("div", { class: "card", style: "font-size:1.25em" }, p.map((x, i) => i % 2 ? h("span", { class: "stress" }, x) : x));
+    return [tags("4 min", "Intonation"),
+      S("Are you ", "NEW", " to this ", "AREA", "? ↗"), S("", "YES", ", I ", "AM", ". ↘"),
+      S("Have you ", "LIVED", " here for a ", "LONG", " time? ↗"), S("", "NO", ", only a ", "YEAR", ". ↘"),
+      h("div", { class: "card" }, h("b", {}, "Clear endings: "), "moved /muːvd/ · lived /lɪvd/"),
+      note("Model, students echo, then pairs repeat while looking at each other, not at the screen.")];
+  } },
+
+  { t: "The New Neighborhood Challenge", b: () => {
+    const roles = [["Resident A", "Moved here yesterday", "From Hanoi", "Needs help"], ["Resident B", "Lives next door", "From Da Nang", "Friendly"], ["Resident C", "New to the area", "From Singapore", "Works nearby"]];
+    const shown = h("div", { class: "card big", style: "font-size:1.3em", "aria-live": "polite" }, "Pick a role card");
+    const showRole = r => { shown.replaceChildren(h("div", {}, r[0]), h("div", { style: "font-weight:400;color:var(--ink)" }, r.slice(1).join(" · "))); };
+    const list = h("div", { class: "card" }, [["Introduce yourself.", "Hi, I'm …"], ["Ask whether the person is new.", "Are you new here?"], ["Ask where they are from.", "Are you from …?"], ["Offer help or respond politely.", "Feel free to come over. / Nice to meet you."], ["Change partners.", ""]]
+      .map(([a, s], i) => h("div", { style: "margin:6px 0" }, h("b", {}, (i + 1) + ". " + a + " "), s && h("span", { class: "stem tag" }, s))));
+    return [tags("10 min", "Teacher-created role cards"),
+      h("div", { class: "row" }, roles.map(r => h("button", { onclick: () => showRole(r) }, r[0])), h("button", { class: "pri", onclick: () => showRole(roles[Math.floor(Math.random() * 3)]) }, "🔀 Random")),
+      shown, list,
+      h("button", { "aria-pressed": "false", onclick: e => { const on = list.classList.toggle("faded"); e.target.setAttribute("aria-pressed", on); } }, "Hide support"),
+      h("h3", {}, "Success criteria"), h("ul", {}, h("li", {}, "A clear introduction."), h("li", {}, "Two appropriate questions with ", h("i", {}, "be"), "."), h("li", {}, "One friendly expression.")),
+      note("1–3 students: the teacher joins the rotation. Bigger classes: change partners every 3–4 minutes. Feedback: one positive point and one am/is/are correction.")];
+  } },
+
+  { t: "Exit Ticket", b: () => [tags("2 min", "Speaking check"),
+    h("div", { class: "big card" }, "Meet a new neighbor in 30 seconds."),
+    h("h3", {}, "Teacher checklist"),
+    ["One introduction", "One question", "One polite closing or offer"].map(c => h("label", { class: "check" }, h("input", { type: "checkbox" }), c))] }
+];
+
+// ---------- homework ----------
+const FLASH = [["Are you new here?", "Asking whether someone has recently arrived."], ["Nice to meet you.", "A first-meeting greeting."], ["My name's John.", "Introducing yourself."], ["Are you from L.A.?", "Asking about hometown."], ["Feel free to come over.", "Friendly invitation."], ["I appreciate it.", "Polite thanks."]];
+const GAPS = [["", " you new to this neighborhood?", "Are"], ["Yes, I ", " new here.", "am"], ["My name ", " John.", "is"], ["My family ", " here yesterday.", "moved"], ["We ", " from Washington.", "are"], ["Feel free to ", " over.", "come"], ["", " you met the Johnsons?", "Have"], ["Thanks, I ", " it.", "appreciate"]];
+const UNJ = ["Are you new here?", "Nice to meet you.", "Are you from Washington?", "My name is John.", "Feel free to come over."];
+const PROPER = ["John", "Washington"];
+
+function flashcards() {
+  let i = 0, back = false;
+  const card = h("button", { class: "card flash", "aria-label": "Flashcard, tap to flip" });
+  const prog = h("div", { class: "progress" });
+  const draw = () => {
+    card.className = "card flash" + (back ? " back" : "");
+    card.replaceChildren(back ? FLASH[i][1] : FLASH[i][0], h("small", {}, back ? "Meaning" : "Expression · tap to flip"));
+    prog.textContent = "Card " + (i + 1) + " / " + FLASH.length;
+  };
+  card.onclick = () => { back = !back; draw(); };
+  draw();
+  return [prog, card, h("div", { class: "row" },
+    h("button", { onclick: () => { i = (i + FLASH.length - 1) % FLASH.length; back = false; draw(); } }, "◀ Previous"),
+    h("button", { class: "pri", onclick: () => { i = (i + 1) % FLASH.length; back = false; draw(); } }, "Next ▶"),
+    h("button", { onclick: () => { i = 0; back = false; draw(); } }, "Reset"))];
+}
+
+function complete() {
+  const prog = h("div", { class: "progress", "aria-live": "polite" }, "Fill in the gaps, then check.");
+  const rows = GAPS.map(([a, b, ans], k) => {
+    const inp = h("input", { type: "text", "aria-label": "Answer " + (k + 1), autocomplete: "off", autocapitalize: "off" });
+    const fb = h("span", { class: "fb" });
+    return { inp, fb, ans, el: h("div", { class: "card" }, (k + 1) + ". " + a, inp, b, fb) };
+  });
+  return [h("p", {}, "Type the missing word."), prog, rows.map(r => r.el), h("div", { class: "row" },
+    h("button", { class: "pri", onclick: () => {
+      let n = 0;
+      rows.forEach(r => { const ok = norm(r.inp.value) === norm(r.ans); n += ok; r.inp.className = ok ? "ok" : "bad"; r.fb.className = "fb " + (ok ? "ok" : "bad"); r.fb.textContent = ok ? "✓" : "✗ Answer: " + r.ans; });
+      prog.textContent = "Score: " + n + " / " + rows.length + (n === rows.length ? " · Excellent!" : " · Fix the red ones and check again.");
+    } }, "Check answers"),
+    h("button", { onclick: () => { rows.forEach(r => { r.inp.value = ""; r.inp.className = ""; r.fb.textContent = ""; }); prog.textContent = "Fill in the gaps, then check."; } }, "Reset"))];
+}
+
+function unjumble() {
+  let s = 0, done = new Set();
+  const wrap = h("div");
+  function draw() {
+    const sent = UNJ[s], punct = sent.slice(-1);
+    const words = sent.slice(0, -1).split(" ").map((w, i) => ({ id: s + "-" + i, w: PROPER.includes(w) ? w : w.toLowerCase() }));
+    let pool = shuffle(words), built = [];
+    if (pool.every((x, i) => x === words[i])) pool.reverse();
+    const prog = h("div", { class: "progress" }, "Sentence " + (s + 1) + " / " + UNJ.length + " · solved " + done.size + " / " + UNJ.length);
+    const area = h("div", { class: "built chips", "aria-label": "Your sentence" });
+    const bank = h("div", { class: "chips", "aria-label": "Word chips" });
+    const fb = h("div", { class: "fb", "aria-live": "polite" });
+    const paint = () => {
+      area.replaceChildren(...(built.length ? built.map(c => h("button", { "aria-label": "Remove " + c.w, onclick: () => { built = built.filter(x => x !== c); pool.push(c); paint(); } }, c.w)) : [h("span", { class: "progress" }, "Tap the words in order…")]), built.length ? h("b", { style: "align-self:center" }, punct) : null);
+      bank.replaceChildren(...pool.map(c => h("button", { "aria-label": "Add " + c.w, onclick: () => { pool = pool.filter(x => x !== c); built.push(c); paint(); } }, c.w)));
+    };
+    paint();
+    wrap.replaceChildren(prog, area, bank, fb, h("div", { class: "row", style: "margin-top:10px" },
+      h("button", { onclick: () => { pool = pool.concat(built); built = []; fb.textContent = ""; paint(); } }, "Clear"),
+      h("button", { class: "pri", onclick: () => {
+        const ok = built.length === words.length && built.every((c, i) => c.w === words[i].w);
+        if (ok) done.add(s);
+        fb.className = "fb " + (ok ? "ok" : "bad");
+        fb.textContent = ok ? "✓ Correct: " + sent : built.length < words.length ? "✗ Use all the words." : "✗ Not quite. Try again.";
+        prog.textContent = "Sentence " + (s + 1) + " / " + UNJ.length + " · solved " + done.size + " / " + UNJ.length;
+      } }, "Check"),
+      h("button", { onclick: () => { s = (s + 1) % UNJ.length; draw(); } }, "Next ▶"),
+      h("button", { onclick: () => { s = 0; done = new Set(); draw(); } }, "Reset all")));
+  }
+  draw();
+  return [h("p", {}, "Tap the words in the correct order. Tap a placed word to remove it."), wrap];
+}
+
+// ---------- app ----------
+const app = document.getElementById("app"), foot = document.getElementById("foot");
+let mode = "class", cur = 0, tab = 0;
+const TABS = [["Flashcards", flashcards], ["Complete the sentence", complete], ["Unjumble", unjumble]];
+
+function render() {
+  if (mode === "class") {
+    const sl = slides[cur];
+    app.replaceChildren(h("h2", {}, sl.t), ...sl.b().flat(Infinity));
+    foot.replaceChildren(
+      h("button", { onclick: () => go(-1), disabled: cur === 0 ? "" : null, "aria-label": "Previous slide" }, "◀ Prev"),
+      h("span", { class: "count" }, (cur + 1) + " / " + slides.length),
+      h("button", { class: "pri", onclick: () => go(1), "aria-label": "Next slide" }, "Next ▶"),
+      h("span", { id: "score", class: "progress" }, scoreLine()),
+      h("button", { onclick: () => { for (const k in classScore) delete classScore[k]; cur = 0; render(); }, title: "Clear all classroom answers and go to slide 1" }, "↺ Teacher reset"));
+  } else {
+    app.replaceChildren(h("h2", {}, "Practice at home"), h("div", { class: "row", role: "tablist", style: "margin:10px 0" },
+      TABS.map(([n], i) => h("button", { role: "tab", "aria-selected": i === tab, "aria-pressed": i === tab, onclick: () => { tab = i; render(); } }, (i + 1) + ". " + n))),
+      h("h3", {}, TABS[tab][0]), ...TABS[tab][1]().flat(Infinity));
+    foot.replaceChildren(h("span", { class: "progress" }, "Homework · scores here are separate from class"));
+  }
+  window.scrollTo(0, 0);
+}
+function go(d) { cur = Math.min(slides.length - 1, Math.max(0, cur + d)); render(); }
+function setMode(m) { mode = m; document.getElementById("mClass").setAttribute("aria-pressed", m === "class"); document.getElementById("mHome").setAttribute("aria-pressed", m === "home"); render(); }
+document.getElementById("mClass").onclick = () => setMode("class");
+document.getElementById("mHome").onclick = () => setMode("home");
+document.addEventListener("keydown", e => {
+  if (mode !== "class" || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") go(1);
+  if (e.key === "ArrowLeft" || e.key === "PageUp") go(-1);
+});
+render();
+</script>
+</body>
+</html>

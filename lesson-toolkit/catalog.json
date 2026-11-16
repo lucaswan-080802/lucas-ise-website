@@ -107,6 +107,14 @@
         "title": "Calling in sick",
         "subtitle": "Symptoms, sick calls and kind replies"
       }
+    ],
+    "communication/elementary/kb": [
+      {
+        "folder": "lesson-01",
+        "number": "01",
+        "title": "A new neighborhood",
+        "subtitle": "Introductions, greetings and the verb be"
+      }
     ]
   }
 }
