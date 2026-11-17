@@ -1,0 +1,10 @@
+// Cloudflare Workers config: publish only the lesson hub folder (same as netlify.toml).
+// No build step and no Worker script: the files in lesson-toolkit are served as they are.
+// lesson-toolkit/_redirects (old lesson links) is applied automatically.
+{
+  "name": "lucas-ise",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./lesson-toolkit"
+  }
+}
