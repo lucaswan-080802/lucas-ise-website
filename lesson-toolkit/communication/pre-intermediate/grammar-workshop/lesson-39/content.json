@@ -1,0 +1,38 @@
+{
+  "lesson": {
+    "number": "39",
+    "title": "Relative clauses 3: *whose, whom, where*",
+    "subtitle": "Describe people, possessions, places and memorable experiences",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "complete", "unjumble", "quiz"],
+  "settings": { "flashcards": { "mixed": true }, "complete": { "extraWords": ["which", "whom"] } },
+  "vocab": [
+    { "word": "who", "meaning_vi": "người mà (chủ ngữ)", "definition_en": "A person as the subject: a person + who + verb.", "example": "The teacher who helped me was very patient." },
+    { "word": "whom", "meaning_vi": "người mà (tân ngữ, trang trọng)", "definition_en": "A person as the object (formal): a person + whom + subject + verb.", "example": "George is a person whom I admire very much." },
+    { "word": "whose", "meaning_vi": "của người mà (sở hữu)", "definition_en": "Possession: whose + noun.", "example": "I have a friend whose sister works in Japan." },
+    { "word": "where", "meaning_vi": "nơi mà", "definition_en": "A place: a place + where + subject + verb.", "example": "This is the café where we met." },
+    { "word": "when", "meaning_vi": "khi mà (thời gian)", "definition_en": "A time, often optional: the day (when) …", "example": "I remember the day when we first met." },
+    { "word": "why", "meaning_vi": "lý do mà", "definition_en": "A reason, often optional: the reason (why) …", "example": "That's the reason why I didn't attend." }
+  ],
+  "sentences": [
+    { "full": "She is a woman whose daughter is a doctor.", "gapWord": "whose" },
+    { "full": "This is the house where I grew up.", "gapWord": "where" },
+    { "full": "I remember the day when we first met.", "gapWord": "when" },
+    { "full": "The teacher who helped me was very patient.", "gapWord": "who" },
+    { "full": "That's the reason why I didn't attend.", "gapWord": "why" },
+    { "full": "This is the café where we met.", "gapWord": "where" },
+    { "full": "I know a girl whose father is a chef.", "gapWord": "whose" },
+    { "full": "The man whom I invited arrived late.", "gapWord": "whom" }
+  ],
+  "questions": [
+    { "prompt": "I have a friend ___ sister works in Japan.", "options": ["who", "whose", "whom", "where"], "answer": "whose", "explanation": "Whose + noun (sister) shows possession." },
+    { "prompt": "This is the school ___ I studied English.", "options": ["whom", "whose", "where", "who"], "answer": "where", "explanation": "A place + where." },
+    { "prompt": "The man ___ I spoke to yesterday was friendly.", "options": ["whose", "where", "whom", "when"], "answer": "whom", "explanation": "The man is the object. Whom is formal; who, that or no word are also natural." },
+    { "prompt": "I have a friend ___ learning Arabic.", "options": ["whose", "who's", "whom", "where"], "answer": "who's", "explanation": "who's = who is. Whose must be followed by a noun." }
+  ]
+}

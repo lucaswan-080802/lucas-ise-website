@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relative Clauses 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E201F;--ink2:#3a3c3b;--muted:#5f6260;--bg:#FFFDF6;--cream:#FFFBEA;--y50:#FEF6DA;--y:#F6CC16;--gold:#B08C06;--gold-d:#7a5f00;--line:#EAE3C8;
+ --ok:#2e7d4f;--ok50:#E4F3E8;--bad:#D2483B;--bad50:#FBEDEB;--r:18px;--font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:clamp(16px,1.35vw,24px);line-height:1.45;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold-d);outline-offset:3px}
+.deck{position:fixed;inset:0 0 64px 0}
+.slide{position:absolute;inset:0;padding:clamp(16px,3vw,48px) clamp(16px,4vw,72px);overflow-y:auto;display:none;flex-direction:column;gap:clamp(10px,1.3vw,20px)}
+.slide.on{display:flex}
+.slide>*{flex-shrink:0}
+.kicker{font-size:.7em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(32px,4.6vw,84px);line-height:1.06;margin:0;font-weight:800}
+h2{font-size:clamp(24px,2.6vw,48px);margin:0;line-height:1.15;font-weight:800}
+h3{margin:0 0 .3em;font-size:1.05em}
+p{margin:0 0 .5em}
+.hl{background:linear-gradient(transparent 58%,var(--y) 58%);padding:0 .1em}
+b.rel{background:var(--y);border-radius:.25em;padding:0 .2em}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(12px,1.4vw,24px)}
+.row{display:flex;gap:clamp(10px,1.3vw,20px);flex-wrap:wrap}
+.grid{display:grid;gap:clamp(10px,1.2vw,20px)}
+.btn{border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:.35em 1em;font-weight:600;font-size:.85em;min-height:44px}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.y{background:var(--y);border-color:var(--y);color:var(--ink)}
+.btn[aria-pressed="true"]{background:var(--y);border-color:var(--y);color:var(--ink)}
+.src{font-size:.62em;color:var(--muted)}
+.tag{display:inline-block;font-size:.58em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:.2em .6em;vertical-align:middle}
+.tag.book{background:var(--y);color:var(--ink)}
+.tag.tc{background:#fff;border:1.5px solid var(--muted);color:var(--muted)}
+/* teacher-only */
+.t{display:none!important}
+body.teacher .t{display:revert!important}
+.ans{display:none;margin-top:.4em;padding:.45em .8em;border-left:5px solid var(--y);background:var(--y50);border-radius:8px;font-weight:600}
+.ans.show{display:block}
+.tbox{border:2px dashed var(--gold);border-radius:12px;padding:.5em .9em;background:var(--y50);font-size:.85em}
+/* title */
+.title{margin:auto 0;display:flex;flex-direction:column;gap:1em}
+.chips{display:flex;gap:.6em;flex-wrap:wrap}
+.chip{font-weight:800;font-size:1.2em;padding:.3em 1em;border-radius:999px;background:var(--y)}
+.chip.o{background:#fff;border:2px solid var(--line)}
+/* corners */
+.corners{grid-template-columns:repeat(3,1fr)}
+.corner{text-align:center;padding:.6em;border-radius:var(--r);border:3px solid var(--ink);background:#fff}
+.corner b{font-size:clamp(30px,3.4vw,62px);display:block;line-height:1.1}
+.corner span{color:var(--muted);font-size:.8em}
+.prompt{font-size:clamp(24px,2.8vw,50px);font-weight:800;text-align:center;padding:1em .5em;min-height:3.5em;display:flex;align-items:center;justify-content:center}
+.gap{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--ink);text-align:center;color:var(--gold-d)}
+/* scenario */
+.scen{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(14px,2vw,36px);align-items:center;flex:1}
+.pic{border-radius:var(--r);overflow:hidden;background:var(--y50);display:grid;place-items:center;min-height:40vh;border:1px solid var(--line)}
+.pic img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.pic .emo{font-size:clamp(90px,13vw,200px)}
+.quote{font-size:clamp(24px,2.5vw,46px);font-weight:800;line-height:1.25}
+.ask{background:var(--y50);border-radius:14px;padding:.6em .9em;font-weight:700}
+/* MFU */
+.disc{grid-template-columns:1fr 1fr}
+.disc .card{font-size:1.1em;font-weight:600}
+table.mfu{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;font-size:.9em}
+.mfu th,.mfu td{padding:.45em .8em;border-bottom:1px solid var(--line);text-align:left}
+.mfu th{background:var(--ink);color:#fff;font-size:.8em;letter-spacing:.06em;text-transform:uppercase}
+.mfu td:first-child{font-weight:800;font-size:1.1em}
+.mfu tr.ext td{background:var(--y50)}
+/* exercises */
+.tabs{display:flex;gap:.5em;flex-wrap:wrap}
+.expanel{display:none;grid-template-columns:2.3fr 1fr;gap:clamp(12px,1.6vw,26px);align-items:start}
+.expanel.show{display:grid}
+.expanel img{width:100%;border-radius:12px;border:1px solid var(--line);background:#fff}
+.keylist{margin:0;padding-left:1.4em}
+.keylist li{margin:.15em 0}
+/* puzzle */
+.model{display:flex;gap:.5em;flex-wrap:wrap;align-items:center;font-size:1.1em;font-weight:700}
+.pc{display:inline-block;border-radius:10px;padding:.35em .8em;border:2px solid;font-weight:700;user-select:none}
+.pc.m{background:var(--bad50);border-color:var(--bad)}
+.pc.w{background:var(--y);border-color:var(--gold)}
+.pc.c{background:var(--ok50);border-color:var(--ok)}
+.bank{display:flex;flex-wrap:wrap;gap:.45em;padding:.6em;background:#fff;border:1px dashed var(--line);border-radius:14px;min-height:3em;font-size:.82em}
+.bank .pc{cursor:grab}
+.bank .pc.sel{outline:3px solid var(--ink);outline-offset:2px}
+.build{display:grid;grid-template-columns:1fr auto 1.4fr auto;gap:.5em;align-items:center}
+.slot{min-height:2.6em;border:2px dashed var(--muted);border-radius:10px;display:flex;align-items:center;padding:.2em;font-size:.82em;background:#fff}
+.slot.over{background:var(--y50)}
+.done{display:flex;flex-direction:column;gap:.3em;font-size:.85em}
+.done div{padding:.3em .7em;border-radius:10px;background:var(--ok50);border-left:5px solid var(--ok)}
+.fb{font-weight:700;font-size:.85em;min-height:1.4em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+/* story */
+.exps{grid-template-columns:repeat(4,1fr)}
+.exp{text-align:center;padding:.5em}
+.exp .emo{font-size:clamp(46px,5vw,90px);display:block}
+.prom{grid-template-columns:repeat(3,1fr);font-size:.88em}
+.prom div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.45em .7em}
+.prom b{color:var(--gold-d)}
+.bigtime{font-size:clamp(40px,5vw,90px);font-weight:800;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:center}
+.bigtime.over{color:var(--bad)}
+/* quiz */
+.q{margin-bottom:.6em}
+.opts{display:flex;gap:.5em;flex-wrap:wrap;margin-top:.3em}
+.opts button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.3em 1.1em;font-weight:700;min-height:44px}
+.opts button[aria-pressed="true"]{border-color:var(--ink);background:var(--y50)}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.qfb{font-size:.85em;margin-top:.3em;display:none}
+.qfb.show{display:block}
+.score{font-size:1.3em;font-weight:800}
+/* homework */
+.hw{display:none}.hw.show{display:block}
+.fc{width:min(640px,100%);min-height:clamp(200px,24vw,320px);border-radius:var(--r);border:2px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1em;margin:0 auto}
+.fc.back{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fc .w{font-size:clamp(46px,6vw,110px);font-weight:800;line-height:1}
+.fc .ex{color:var(--y)}
+.gapin{font:inherit;font-weight:700;width:6em;border:none;border-bottom:3px solid var(--ink);background:var(--y50);text-align:center;padding:0 .2em}
+.gapin.ok{border-color:var(--ok);background:var(--ok50)}.gapin.no{border-color:var(--bad);background:var(--bad50)}
+.uj{margin-bottom:.8em}
+.uj .words,.uj .line{display:flex;flex-wrap:wrap;gap:.35em;min-height:2.4em;padding:.3em;border-radius:10px}
+.uj .line{border:2px dashed var(--muted);background:#fff}
+.uj button.wd{border:2px solid var(--line);background:#fff;border-radius:8px;padding:.15em .6em;font-weight:600;min-height:40px}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;height:64px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:.5em;padding:0 1em;font-size:15px;z-index:5}
+nav button{background:transparent;border:1.5px solid #555756;color:#fff;border-radius:999px;padding:.35em .9em;min-height:40px}
+nav button[aria-pressed="true"]{background:var(--y);color:var(--ink);border-color:var(--y)}
+.dots{display:flex;gap:6px;flex:1;justify-content:center}
+.dots button{width:28px;height:8px;min-height:8px;border-radius:4px;padding:0;border:0;background:#555756}
+.dots button.on{background:var(--y)}.dots button.done{background:#a8aaa9}
+#count{min-width:4.5em;text-align:center}
+#timer{font-variant-numeric:tabular-nums;min-width:5.4em}
+#timer.over{background:var(--bad);border-color:var(--bad)}
+#notes{position:fixed;top:0;right:0;bottom:64px;width:min(520px,92vw);background:#fff;border-left:4px solid var(--y);box-shadow:-8px 0 30px rgba(0,0,0,.15);padding:20px 24px;overflow-y:auto;font-size:15px;z-index:6;display:none}
+#notes.open{display:block}
+#notes h2{font-size:20px}
+#notes h4{margin:.9em 0 .2em;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d)}
+#notes ul{margin:.2em 0;padding-left:1.2em}
+#print{display:none}
+@media (max-width:900px){body{overflow:auto}.scen,.disc,.expanel.show,.corners,.exps,.prom,.build{grid-template-columns:1fr!important}.dots{display:none}nav{font-size:13px;gap:.3em;padding:0 .5em}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* print pack */
+@media print{
+ body{overflow:visible;background:#fff;font-size:13pt}
+ .deck,nav,#notes{display:none!important}
+ #print{display:block}
+ .strips{width:100%;border-collapse:collapse;margin-bottom:12pt}
+ .strips td{border:1.5pt dashed #777;padding:9pt 10pt;font-size:17pt;font-weight:700}
+ .strips td.m{background:#FBEDEB}.strips td.w{background:#F6CC16;text-align:center;width:16%}.strips td.c{background:#E4F3E8}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .pb{page-break-before:always}
+ #print h2{font-size:18pt;margin:0 0 6pt}
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<!-- 1 TITLE -->
+<section class="slide" data-min="1" data-n="0" aria-label="Title">
+ <div class="title">
+  <div class="kicker">ISE Grammar Workshop · Pre-intermediate 2 · Lesson 39</div>
+  <h1>Relative Clauses 3:<br><span class="hl">Who, Whom, Whose, Where</span></h1>
+  <h2 style="font-weight:400">Describe people, possessions, places and memorable experiences.</h2>
+  <div class="chips"><span class="chip">who</span><span class="chip">whom</span><span class="chip">whose</span><span class="chip">where</span><span class="chip o">when</span><span class="chip o">why</span></div>
+ </div>
+</section>
+
+<!-- 2 TPR -->
+<section class="slide" data-min="5" data-n="1" aria-label="TPR: Find your corner">
+ <div class="kicker">Warm-up · TPR · Find your corner <span class="tag tc">Teacher-created</span></div>
+ <h2>Who, which or that? <span style="font-weight:400">Move to a correct corner!</span></h2>
+ <div class="grid corners">
+  <div class="corner"><b>WHO</b><span>people</span></div>
+  <div class="corner"><b>WHICH</b><span>things</span></div>
+  <div class="corner"><b>THAT</b><span>people / things</span></div>
+ </div>
+ <div class="card"><div class="prompt" id="tprText"></div></div>
+ <div class="row" style="justify-content:center;align-items:center">
+  <button class="btn ghost" id="tprPrev">← Previous</button>
+  <span id="tprNum" style="font-weight:700"></span>
+  <button class="btn ghost t" id="tprRev">Reveal answer</button>
+  <button class="btn" id="tprNext">Next sentence →</button>
+ </div>
+ <p class="src" style="text-align:center">Sometimes more than one answer is possible.</p>
+</section>
+
+<!-- 3-6 SCENARIOS -->
+<section class="slide" data-min="2" data-n="2" aria-label="Scenario 1: whose">
+ <div class="kicker">Meaning through context · Scenario 1 of 4 <span class="tag book">ISE worksheet p.1</span></div>
+ <div class="scen">
+  <div class="pic"><img src="car.jpg" alt="Textbook picture: people standing next to a car that has broken down by the road"></div>
+  <div>
+   <p class="quote">“We helped some people <b class="rel">whose</b> car had broken down.”</p>
+   <div class="ask">Who owns the car? Why do we use <i>whose</i>, not <i>who</i>?</div>
+   <button class="btn ghost" data-rev="s1" style="margin-top:.6em">Reveal meaning</button>
+   <div class="ans" id="s1">The people own the car. <b>Whose</b> expresses <b>possession</b> (= <i>their</i> car).</div>
+  </div>
+ </div>
+</section>
+<section class="slide" data-min="2" data-n="2" aria-label="Scenario 2: whom">
+ <div class="kicker">Meaning through context · Scenario 2 of 4 <span class="tag book">ISE worksheet p.1</span></div>
+ <div class="scen">
+  <div class="pic"><span class="emo" aria-hidden="true">🙋‍♂️⭐</span></div>
+  <div>
+   <p class="quote">“George is a person <b class="rel">whom</b> I admire very much.”</p>
+   <div class="ask">Who admires George? Is George doing the action or receiving it?</div>
+   <button class="btn ghost" data-rev="s2" style="margin-top:.6em">Reveal meaning</button>
+   <div class="ans" id="s2"><i>I</i> admire George, so George receives the action. <b>Whom</b> refers to a person as the <b>object</b>, and it is <b>formal</b> (= I admire <i>him</i>).</div>
+  </div>
+ </div>
+</section>
+<section class="slide" data-min="2" data-n="2" aria-label="Scenario 3: where">
+ <div class="kicker">Meaning through context · Scenario 3 of 4 <span class="tag book">ISE worksheet p.1</span></div>
+ <div class="scen">
+  <div class="pic"><span class="emo" aria-hidden="true">🍽️✈️</span></div>
+  <div>
+   <p class="quote">“The restaurant <b class="rel">where</b> we had lunch was near the airport.”</p>
+   <div class="ask">What place are we describing? A person or a place?</div>
+   <button class="btn ghost" data-rev="s3" style="margin-top:.6em">Reveal meaning</button>
+   <div class="ans" id="s3">The restaurant. <b>Where</b> describes a <b>location</b> (= we had lunch <i>there</i>).</div>
+  </div>
+ </div>
+</section>
+<section class="slide" data-min="2" data-n="2" aria-label="Scenario 4: the day, the reason">
+ <div class="kicker">Meaning through context · Scenario 4 of 4 <span class="tag book">ISE worksheet p.1</span></div>
+ <div class="scen">
+  <div class="pic"><span class="emo" aria-hidden="true">📅💬</span></div>
+  <div>
+   <p class="quote">“That's <u>the day</u> I'm going away.”</p>
+   <p class="quote">“<u>The reason</u> I'm calling you is to ask your advice.”</p>
+   <div class="ask">Which words show a <b>time</b>? Which show a <b>reason</b>? Is there a relative word?</div>
+   <button class="btn ghost" data-rev="s4" style="margin-top:.6em">Reveal meaning</button>
+   <div class="ans" id="s4"><b>the day</b> = time · <b>the reason</b> = reason. The relative word is <b>omitted</b>. Possible: the day <b>(when/that)</b> I'm going away · the reason <b>(why/that)</b> I'm calling you.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 DISCOVERY -->
+<section class="slide" data-min="9" data-n="3" aria-label="Grammar discovery">
+ <div class="kicker">Guided discovery · Meaning → Form → Use</div>
+ <h2>What comes <span class="hl">after</span> the relative word?</h2>
+ <div class="grid disc">
+  <div class="card">1. I met a man <b class="rel">who</b> knows you. <span class="tag book">ISE</span></div>
+  <div class="card">2. I met a man <b class="rel">whose</b> sister knows you. <span class="tag book">ISE</span></div>
+  <div class="card">3. I met a man <b class="rel">whom</b> I admire. <span class="tag tc">Teacher</span></div>
+  <div class="card">4. This is the café <b class="rel">where</b> we first met. <span class="tag tc">Teacher</span></div>
+ </div>
+ <div><button class="btn y" data-rev="mfu">Reveal the Meaning–Form–Use table</button></div>
+ <div class="ans" id="mfu" style="background:none;border:0;padding:0">
+  <table class="mfu">
+   <tr><th>Word</th><th>Meaning / Use</th><th>Form</th></tr>
+   <tr><td>who</td><td>person as <b>subject</b></td><td>a person + who + <b>verb</b></td></tr>
+   <tr><td>whom</td><td>person as <b>object</b> · formal</td><td>a person + whom + <b>subject + verb</b></td></tr>
+   <tr><td>whose</td><td><b>possession</b></td><td>a person + whose + <b>noun</b> + verb</td></tr>
+   <tr><td>where</td><td><b>place</b></td><td>a place + where + subject + verb</td></tr>
+   <tr class="ext"><td>when</td><td><b>time</b> · often optional</td><td>the day / the time + (when) + clause</td></tr>
+   <tr class="ext"><td>why</td><td><b>reason</b> · often optional</td><td>the reason + (why) + clause</td></tr>
+  </table>
+ </div>
+ <div class="card" style="background:var(--y50)">⚠️ <b>whose</b> ≠ <b>who's</b>. Same sound! <i>who's</i> = who <b>is</b> / who <b>has</b>: “I have a friend <b>who's</b> learning Arabic.” · “I have a friend <b>whose</b> sister is learning Arabic.” <span class="tag book">ISE</span></div>
+</section>
+
+<!-- 8 TEXTBOOK -->
+<section class="slide" data-min="10" data-n="4" aria-label="Textbook exercises">
+ <div class="kicker">Controlled practice <span class="tag book">ISE worksheet p.2 · original page</span></div>
+ <div class="tabs" role="group" aria-label="Choose exercise">
+  <button class="btn" data-ex="1" aria-pressed="true">Exercise 1 · items 1–6 (4')</button>
+  <button class="btn ghost" data-ex="3" aria-pressed="false">Exercise 3 · items 1–8 (4')</button>
+  <button class="btn ghost" data-ex="2" aria-pressed="false">Exercise 2 · items 1–2 (2')</button>
+ </div>
+ <div class="expanel show" data-p="1">
+  <img src="ex1.jpg" alt="ISE worksheet page 2, Exercise 1: six people at a party; complete the sentences using who or whose">
+  <div class="card"><h3>Answers</h3><button class="btn ghost t" data-rev="k1">Reveal answers</button>
+   <ol class="keylist ans" id="k1"><li>whose mother writes detective stories</li><li>whose wife is an English teacher</li><li>who owns a restaurant</li><li>whose ambition is to climb Everest</li><li>who have just got married</li><li>whose parents used to work in a circus</li></ol></div>
+ </div>
+ <div class="expanel" data-p="3">
+  <img src="ex3.jpg" alt="ISE worksheet page 2, Exercise 3: complete the sentences using who, whom, whose or where">
+  <div class="card"><h3>Answers</h3><p style="font-size:.8em">Explain at least two answers: what comes after the gap?</p><button class="btn ghost t" data-rev="k3">Reveal answers</button>
+   <ol class="keylist ans" id="k3"><li>whose</li><li>where</li><li>who / that</li><li>whose</li><li>where</li><li>whose</li><li>whom <span style="font-weight:400">(from whom). Informal: who/that … from, or omit: <i>the person I bought my car from</i></span></li><li>where</li></ol></div>
+ </div>
+ <div class="expanel" data-p="2">
+  <img src="ex2.jpg" alt="ISE worksheet page 2, Exercise 2: write sentences with whom (more formal) and without whom (less formal)">
+  <div class="card"><h3>Formal vs informal</h3><button class="btn ghost t" data-rev="k2">Reveal answers</button>
+   <div class="ans" id="k2"><p><b>1</b> more formal: I met a friend <b>whom</b> I hadn't seen for years.<br>less formal: I met a friend I hadn't seen for years.</p><p style="margin:0"><b>2</b> more formal: I went to see a lawyer <b>whom</b> a friend of mine had recommended.<br>less formal: I went to see a lawyer a friend of mine had recommended.</p></div></div>
+ </div>
+ <p class="src">Homework: Exercise 2 items 3–4 and Exercise 4 items 1–7.</p>
+</section>
+
+<!-- 9 PUZZLE -->
+<section class="slide" data-min="12" data-n="5" aria-label="Relative clause puzzle race">
+ <div class="kicker">Tactile matching · pairs <span class="tag tc">Teacher-created sentences</span></div>
+ <div class="row" style="justify-content:space-between;align-items:center">
+  <h2>Relative Clause Puzzle Race</h2>
+  <button class="btn y" id="printBtn">🖨 Print strips + answer key</button>
+ </div>
+ <div class="model"><span class="pc m">I met a girl</span>+<span class="pc w">whose</span>+<span class="pc c">father is a famous actor.</span></div>
+ <p style="font-size:.8em;margin:0"><b>Paper game:</b> find a <span class="pc m" style="padding:0 .4em">pink</span> beginning, a <span class="pc w" style="padding:0 .4em">yellow</span> relative word and a <span class="pc c" style="padding:0 .4em">green</span> ending. Join them and read the sentence aloud. <b>Digital version (optional):</b> drag the pieces — or tap a piece, then tap a box.</p>
+ <div class="bank" id="bankM" aria-label="Main clauses"></div>
+ <div class="bank" id="bankW" aria-label="Relative words"></div>
+ <div class="bank" id="bankC" aria-label="Relative clauses"></div>
+ <div class="build">
+  <div class="slot" data-slot="m"></div><div class="slot" data-slot="w" style="min-width:5em"></div><div class="slot" data-slot="c"></div>
+  <div class="row" style="gap:.4em"><button class="btn" id="pzCheck">Check</button><button class="btn ghost" id="pzClear">Clear</button></div>
+ </div>
+ <div class="fb" id="pzFb" role="status" aria-live="polite"></div>
+ <div class="done" id="pzDone"></div>
+ <div><button class="btn ghost" id="pzReset">Reset &amp; shuffle</button></div>
+</section>
+
+<!-- 10 STORY -->
+<section class="slide" data-min="12" data-n="6" aria-label="A day I'll never forget">
+ <div class="kicker">Speaking · Plan → Tell → Ask follow-ups → Retell</div>
+ <h2>A Day I'll <span class="hl">Never Forget</span></h2>
+ <div class="grid exps">
+  <div class="card exp"><span class="emo" aria-hidden="true">🎓</span>Graduation</div>
+  <div class="card exp"><span class="emo" aria-hidden="true">🧳</span>A memorable trip</div>
+  <div class="card exp"><span class="emo" aria-hidden="true">🎂</span>A birthday celebration</div>
+  <div class="card exp"><span class="emo" aria-hidden="true">🤝</span>Meeting someone special</div>
+ </div>
+ <div class="grid prom">
+  <div><b>WHO</b> · someone who helped you</div>
+  <div><b>WHOSE</b> · someone whose actions or belongings you remember</div>
+  <div><b>WHOM</b> · someone whom you met or admired</div>
+  <div><b>WHERE</b> · the place where it happened</div>
+  <div><b>WHEN</b> · the day or time when it happened</div>
+  <div><b>WHY</b> · the reason why it was memorable</div>
+ </div>
+ <div class="row" style="align-items:center">
+  <span class="bigtime" id="stTime">1:30</span>
+  <button class="btn ghost" data-st="60">60 s</button><button class="btn ghost" data-st="90">90 s</button>
+  <button class="btn" id="stGo">Start</button><button class="btn ghost" id="stReset">Reset</button>
+  <button class="btn ghost" data-rev="model" style="margin-left:auto">Teacher's story</button>
+ </div>
+ <div class="ans" id="model">“I'll never forget the day <b>when</b> I graduated from university. I celebrated with my friends at a restaurant <b>where</b> we used to hang out. One of my friends, <b>whose</b> father is a photographer, took lots of pictures. I also met a teacher <b>whom</b> I admired very much. The reason I'll always remember that day is that I felt proud of myself.” <span class="tag tc">Teacher model</span></div>
+</section>
+
+<!-- 11 EXIT -->
+<section class="slide" data-min="3" data-n="7" aria-label="Exit ticket">
+ <div class="kicker">Exit ticket · work alone · 3 minutes</div>
+ <h2>Quick grammar check</h2>
+ <div id="exit"></div>
+ <div class="row" style="align-items:center"><button class="btn y" id="exSubmit">Submit</button><button class="btn ghost" id="exReset">Try again</button><span class="score" id="exScore"></span></div>
+</section>
+
+<!-- 12 HOMEWORK -->
+<section class="slide" data-min="0" data-n="8" aria-label="Practice at home">
+ <div class="kicker">After class · homework only · 10–15 minutes</div>
+ <h2>Practice at home</h2>
+ <div class="tabs" role="group" aria-label="Choose practice">
+  <button class="btn" data-hw="fc" aria-pressed="true">Flashcards</button>
+  <button class="btn ghost" data-hw="gf" aria-pressed="false">Complete the sentence</button>
+  <button class="btn ghost" data-hw="uj" aria-pressed="false">Unjumble</button>
+ </div>
+ <div class="hw show" data-h="fc">
+  <button class="fc" id="fcCard" aria-live="polite"></button>
+  <div class="row" style="justify-content:center;margin-top:.6em;align-items:center"><button class="btn ghost" id="fcPrev">← Previous</button><span id="fcNum" style="font-weight:700"></span><button class="btn ghost" id="fcSay">🔊 Listen</button><button class="btn" id="fcNext">Next →</button></div>
+ </div>
+ <div class="hw" data-h="gf"><div id="gf"></div><div class="row"><button class="btn y" id="gfCheck">Check</button><button class="btn ghost" id="gfReset">Reset</button><span class="score" id="gfScore"></span></div></div>
+ <div class="hw" data-h="uj"><div id="uj"></div><div class="row"><button class="btn y" id="ujCheck">Check</button><button class="btn ghost" id="ujReset">Reset</button><span class="score" id="ujScore"></span></div></div>
+ <p class="src">Also: worksheet Exercise 2 (items 3–4) and Exercise 4 (items 1–7). Write 80–100 words about an experience using at least four relative clauses.</p>
+</section>
+
+</main>
+
+<!-- PRINT PACK -->
+<div id="print">
+ <h2>Relative Clause Puzzle Race — paper strips (cut along the dashed lines)</h2>
+ <p style="font-size:11pt;margin:0 0 8pt">Pink = main clauses · Yellow = relative words · Green = relative clauses. Teacher-created sentences. Shuffle before handing out.</p>
+ <table class="strips" id="printStrips"></table>
+ <div class="pb"></div>
+ <h2>Answer key</h2>
+ <div id="printKey"></div>
+</div>
+
+<aside id="notes" aria-label="Teacher notes"></aside>
+<nav aria-label="Slide navigation">
+ <button id="prev" aria-label="Previous slide">←</button><span id="count"></span><button id="next" aria-label="Next slide">→</button>
+ <div class="dots" id="dots"></div>
+ <button id="timer" title="Start/pause stage timer">⏱</button>
+ <button id="tBtn" aria-pressed="false" title="Teacher mode (T)">Teacher</button>
+ <button id="nBtn" aria-pressed="false" title="Teacher notes (N)">Notes</button>
+</nav>
+
+<script>
+const TPR=[["The woman","teaches me English is friendly.","who / that"],["The phone","I bought yesterday is expensive.","which / that (or no word)"],["The boy","lives next door is my friend.","who / that"],["The movie","we watched last night was amazing.","which / that (or no word)"]];
+/* puzzle: [main, word, clause, accepted words] */
+const PZ=[["I have a friend","whose","brother is a pilot.",["whose"]],["This is the teacher","who","helped me pass the exam.",["who"]],["The woman","whom","I met yesterday is a famous singer.",["whom","who"]],["This is the restaurant","where","we celebrated my birthday.",["where"]],["I'll never forget the day","when","I graduated.",["when"]],["That's the reason","why","I decided to move.",["why"]],["He met a man","whose","daughter studies abroad.",["whose"]],["She's the person","whom","I admire most.",["whom","who"]]];
+const EXIT=[["I have a friend ___ sister works in Japan.",["who","whose","whom","where"],"whose","Whose + noun (sister) shows possession: her sister."],["This is the school ___ I studied English.",["whom","whose","where","who"],"where","A place + where: I studied English there."],["The man ___ I spoke to yesterday was friendly.",["whose","where","whom","when"],"whom","The man is the object (I spoke to him). Whom is formal; who, that or no word are also natural in speaking."]];
+const FC=[["who","WHO","a person as the subject (does the action)","The teacher who helped me was patient."],["whom","WHOM","a person as the object · formal","George is a person whom I admire."],["whose","WHOOZ","possession · followed by a noun","I have a friend whose sister is a doctor."],["where","WAIR","a place","This is the café where we met."],["when","WEN","a time · often optional","I remember the day when we met."],["why","WHY","a reason · often optional","That's the reason why I called."]];
+const GF=[["She is a woman","daughter is a doctor.","whose"],["This is the house","I grew up.","where"],["I remember the day","we first met.","when"],["The teacher","helped me was very patient.","who"],["That's the reason","I didn't attend.","why"]];
+const UJ=["This is the café where we met.","I know a girl whose father is a chef.","The man whom I invited arrived late."];
+const NOTES=[
+ {t:"0–1'",do:["Read the title. Point at the six chips: four main words and two extension words.","Ask: “Do you remember who, which and that from last lesson?”"],ans:"",ccq:[],tr:"“Let's see how much you remember — stand up!”"},
+ {t:"1–6'",do:["Put three signs in the room: WHO, WHICH, THAT.","Model one person sentence and one thing sentence first.","Show each sentence. Students move to (or point at) a correct corner and say why.","Accept more than one correct corner. Reveal with Teacher mode on."],ans:"1 who/that · 2 which/that · 3 who/that · 4 which/that (2 and 4: no word is also possible — object).",ccq:["Is ‘the woman’ a person or a thing? (person)","Can THAT be used for people and things? (yes)"],tr:"“We know WHO for people and WHICH for things. But what about someone's possessions, a place, or a person who receives the action? We need new words.”"},
+ {t:"6–14' (2 min each)",do:["One scenario at a time. Read the sentence; students read it back.","Ask the question on the slide BEFORE you reveal.","Let students guess the meaning; only then click Reveal."],ans:"1 whose = possession · 2 whom = person as object, formal · 3 where = place · 4 the day / the reason + clause (relative word often left out).",ccq:["Whose car? (the people's car)","Who does the admiring? (I) Who receives it? (George)","Is the restaurant a person or a place? (place)","Is ‘the day’ time or reason? (time)"],tr:"“Now let's look at the patterns — what comes after each word?”"},
+ {t:"14–23'",do:["Students underline the noun before the relative word and circle what comes after it.","Elicit: who + verb · whose + noun · whom + subject + verb · where + subject + verb.","Reveal the table. Drill the four example sentences chorally.","Point at the whose / who's box."],ans:"1 who + verb (knows) · 2 whose + noun (sister) · 3 whom + subject + verb (I admire) · 4 where + subject + verb (we first met).",ccq:["Who vs whose: does the man know you, or does his sister? (his sister in 2)","Whom: who admires? (I) who is admired? (the man)","Where: a location or a person? (location)"],tr:"Usage notes: in everyday speaking, <b>who</b> or <b>no word</b> is more common than whom (the person I met). Whose must be followed by a noun. Don't double the preposition: not ‘the café where we met at’. Who's = who is / who has. “Let's test this with the worksheet.”"},
+ {t:"23–33'",do:["Ex 1 (4'): alone, then compare with a partner.","Ex 3 (4'): students explain at least two answers by function.","Ex 2 (2'): model item 1, then item 2 — formal (whom) vs natural (no word).","Teacher mode → reveal each key."],ans:"Ex 1: whose, whose, who, whose, who, whose. Ex 3: whose, where, who/that, whose, where, whose, whom/who/that/omission, where. Ex 2: 1 whom I hadn't seen for years / I hadn't seen for years · 2 whom a friend of mine had recommended / a friend of mine had recommended.",ccq:["Confusing whose and who? Ask: is there a noun right after the gap?","Struggling with whom? Ask: who does the action, who receives it?"],tr:"Homework: Ex 2 items 3–4, Ex 4 items 1–7. “You know the rules — now build sentences with your hands.”"},
+ {t:"33–45'",do:["Print the strips before class (button on the slide). Shuffle each colour set.","Pairs collect one pink beginning, find a green ending that makes sense, then choose the yellow word.","Join the three pieces and read the sentence aloud.","After four sentences: swap with the other pair for peer correction.","Final round: remove the yellow cards — students say the word and explain.","Optional: use the digital version on screen to check."],ans:"1 whose · 2 who · 3 whom (who/that/no word) · 4 where · 5 when (that/no word) · 6 why (that/no word) · 7 whose · 8 whom (who/that/no word).",ccq:["Is the yellow word followed by a noun? Then it's probably whose.","Is the ending missing its subject? Then who."],tr:"Scoring: 1 point match, 1 point word, 1 point explanation — not speed. “You can build sentences on paper. Can you use them to tell a real story?”"},
+ {t:"45–57'",do:["2' Plan: choose an experience; write keywords for the six prompts.","Model with the teacher's story (button).","6' Tell & ask: A tells a 60–90 s story (use the timer), B asks two follow-up questions; switch.","4' Retell: new partner, or report your partner's story — at least three relative clauses, no notes."],ans:"Listen for: correct relative word, clause placement, connected story.",ccq:[],tr:"Note two common errors for delayed correction. Support: sentence starters on the slide. Challenge: omit optional words and explain formal vs informal. “Last step — check yourself.”"},
+ {t:"57–60'",do:["Students answer alone on screen or on paper.","Click Submit for automatic score and feedback.","Ask: “Which question was hardest? Why?”"],ans:"1 whose · 2 where · 3 whom (formal; who or no word also possible).",ccq:[],tr:"Set homework (next slide)."},
+ {t:"Homework",do:["Share the lesson link. Students do Flashcards → Complete the sentence → Unjumble.","Plus worksheet Ex 2 (3–4), Ex 4 (1–7) and an 80–100-word paragraph."],ans:"Gap-fill: whose, where, when, who, why.",ccq:[],tr:""}];
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ").trim();
+
+/* reveal + toggles */
+document.addEventListener("click",e=>{
+ const r=e.target.closest("[data-rev]");if(r){const a=document.getElementById(r.dataset.rev);r.dataset.lbl=r.dataset.lbl||r.textContent;const on=a.classList.toggle("show");r.textContent=on?"Hide":r.dataset.lbl;return}
+ const x=e.target.closest("[data-ex]");if(x){$$("[data-ex]").forEach(b=>{const on=b===x;b.setAttribute("aria-pressed",on);b.classList.toggle("ghost",!on)});$$(".expanel").forEach(p=>p.classList.toggle("show",p.dataset.p===x.dataset.ex));return}
+ const h=e.target.closest("[data-hw]");if(h){$$("[data-hw]").forEach(b=>{const on=b===h;b.setAttribute("aria-pressed",on);b.classList.toggle("ghost",!on)});$$(".hw").forEach(p=>p.classList.toggle("show",p.dataset.h===h.dataset.hw));return}
+});
+
+/* TPR */
+let tp=0;function tpr(){const[a,b,k]=TPR[tp];$("#tprText").innerHTML=`${a} <span class="gap">&nbsp;</span> ${b}`;$("#tprNum").textContent=`${tp+1} / ${TPR.length}`;$("#tprRev").dataset.k=k;$("#tprRev").textContent="Reveal answer"}
+$("#tprNext").onclick=()=>{tp=(tp+1)%TPR.length;tpr()};$("#tprPrev").onclick=()=>{tp=(tp+TPR.length-1)%TPR.length;tpr()};
+$("#tprRev").onclick=()=>{const g=$("#tprText .gap");const on=g.textContent.trim()==="";g.textContent=on?TPR[tp][2]:" ";$("#tprRev").textContent=on?"Hide":"Reveal answer"};tpr();
+
+/* puzzle */
+let sel=null;
+function pzReset(){
+ const mk=(t,cls,id)=>`<span class="pc ${cls}" draggable="true" tabindex="0" role="button" data-k="${cls}" data-id="${id}">${t}</span>`;
+ $("#bankM").innerHTML=shuffle(PZ.map((p,i)=>mk(p[0],"m",i))).join("");
+ $("#bankW").innerHTML=shuffle(PZ.map((p,i)=>mk(p[1],"w",i))).join("");
+ $("#bankC").innerHTML=shuffle(PZ.map((p,i)=>mk(p[2],"c",i))).join("");
+ $$(".slot").forEach(s=>s.innerHTML="");$("#pzDone").innerHTML="";$("#pzFb").textContent="";$("#pzFb").className="fb";sel=null}
+function bankOf(k){return {m:"#bankM",w:"#bankW",c:"#bankC"}[k]}
+function place(pc,slot){if(!slot||slot.dataset.slot!==pc.dataset.k){$("#pzFb").textContent="That piece goes in the "+({m:"first (pink)",w:"middle (yellow)",c:"last (green)"}[pc.dataset.k])+" box.";$("#pzFb").className="fb no";return}
+ const old=slot.firstElementChild;if(old)$(bankOf(old.dataset.k)).appendChild(old);slot.appendChild(pc);pc.classList.remove("sel");sel=null;$("#pzFb").textContent=""}
+$(".slide[aria-label='Relative clause puzzle race']").addEventListener("click",e=>{
+ const pc=e.target.closest(".pc[data-k]");const slot=e.target.closest(".slot");
+ if(pc&&pc.parentElement.classList.contains("slot")){$(bankOf(pc.dataset.k)).appendChild(pc);return}
+ if(pc&&pc.closest(".bank")){$$(".bank .pc.sel").forEach(x=>x.classList.remove("sel"));sel=pc;pc.classList.add("sel");const s=$(`.slot[data-slot="${pc.dataset.k}"]`);if(!s.firstElementChild)place(pc,s);return}
+ if(slot&&sel)place(sel,slot);
+});
+document.addEventListener("dragstart",e=>{const pc=e.target.closest&&e.target.closest(".pc[data-k]");if(pc){e.dataTransfer.setData("text/plain",pc.dataset.k+":"+pc.dataset.id)}});
+$$(".slot").forEach(s=>{s.addEventListener("dragover",e=>{e.preventDefault();s.classList.add("over")});s.addEventListener("dragleave",()=>s.classList.remove("over"));s.addEventListener("drop",e=>{e.preventDefault();s.classList.remove("over");const[k,id]=e.dataTransfer.getData("text/plain").split(":");const pc=$(`.pc[data-k="${k}"][data-id="${id}"]`);if(pc)place(pc,s)})});
+$("#pzClear").onclick=()=>$$(".slot .pc").forEach(pc=>$(bankOf(pc.dataset.k)).appendChild(pc));
+$("#pzCheck").onclick=()=>{const[m,w,c]=["m","w","c"].map(k=>$(`.slot[data-slot="${k}"] .pc`));const fb=$("#pzFb");
+ if(!m||!w||!c){fb.textContent="Put one piece in each box first.";fb.className="fb no";return}
+ const i=+m.dataset.id,ok=+c.dataset.id===i&&PZ[i][3].includes(w.textContent);
+ if(ok){$("#pzDone").insertAdjacentHTML("beforeend",`<div>✓ ${m.textContent} <b>${w.textContent}</b> ${c.textContent}</div>`);[m,w,c].forEach(x=>x.remove());fb.textContent=$$("#pzDone div").length===PZ.length?"🎉 All 8 sentences done! Read them aloud.":"Correct! Read it aloud.";fb.className="fb ok"}
+ else{fb.textContent=+c.dataset.id!==i?"The beginning and ending don't match in meaning. Try another ending.":"Good match — but check the relative word. What comes right after it?";fb.className="fb no"}};
+$("#pzReset").onclick=pzReset;pzReset();
+
+/* print pack */
+$("#printStrips").innerHTML=shuffle(PZ).map(p=>`<tr><td class="m">${p[0]}</td><td class="w">${p[1]}</td><td class="c">${p[2]}</td></tr>`).join("");
+$("#printKey").innerHTML=`<h3>Puzzle Race</h3><ol>${PZ.map(p=>`<li>${p[0]} <b>${p[1]}</b> ${p[2]}${p[3].length>1?" (also: who/that/no word)":""}</li>`).join("")}</ol>
+<h3>TPR</h3><ol>${TPR.map(t=>`<li>${t[0]} <b>${t[2]}</b> ${t[1]}</li>`).join("")}</ol>
+<h3>Worksheet p.2</h3><p><b>Ex 1:</b> whose, whose, who, whose, who, whose.<br><b>Ex 3:</b> whose, where, who/that, whose, where, whose, whom/who/that/omission, where.<br><b>Ex 2:</b> 1 whom I hadn't seen for years / I hadn't seen for years · 2 whom a friend of mine had recommended / a friend of mine had recommended.</p>
+<h3>Exit ticket</h3><ol>${EXIT.map(q=>`<li>${q[0].replace("___","<b>"+q[2]+"</b>")}</li>`).join("")}</ol>`;
+$("#printBtn").onclick=()=>window.print();
+
+/* story timer */
+let stLen=90,stLeft=90,stInt=null;const stShow=()=>{$("#stTime").textContent=Math.floor(Math.abs(stLeft)/60)+":"+String(Math.abs(stLeft)%60).padStart(2,"0");$("#stTime").classList.toggle("over",stLeft<=0)};
+$$("[data-st]").forEach(b=>b.onclick=()=>{stLen=+b.dataset.st;clearInterval(stInt);stInt=null;stLeft=stLen;$("#stGo").textContent="Start";stShow()});
+$("#stGo").onclick=()=>{if(stInt){clearInterval(stInt);stInt=null;$("#stGo").textContent="Start";return}$("#stGo").textContent="Pause";stInt=setInterval(()=>{if(stLeft>0)stLeft--;stShow();if(stLeft<=0){clearInterval(stInt);stInt=null;$("#stGo").textContent="Start"}},1000)};
+$("#stReset").onclick=()=>{clearInterval(stInt);stInt=null;stLeft=stLen;$("#stGo").textContent="Start";stShow()};stShow();
+
+/* exit ticket */
+function exBuild(){$("#exit").innerHTML=EXIT.map((q,i)=>`<div class="card q"><b>${i+1}.</b> ${q[0].replace("___",'<span class="gap">&nbsp;</span>')}<div class="opts" data-q="${i}">${q[1].map(o=>`<button aria-pressed="false">${o}</button>`).join("")}</div><div class="qfb"></div></div>`).join("");$("#exScore").textContent=""}
+$("#exit").addEventListener("click",e=>{const b=e.target.closest(".opts button");if(!b||b.closest(".opts").dataset.locked)return;$$("button",b.parentElement).forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("#exSubmit").onclick=()=>{let sc=0,miss=0;$$("#exit .opts").forEach(o=>{const q=EXIT[+o.dataset.q],ch=$('[aria-pressed="true"]',o);if(!ch){miss++;return}});
+ if(miss){$("#exScore").textContent=`Answer all 3 questions first (${miss} left).`;return}
+ $$("#exit .opts").forEach(o=>{const q=EXIT[+o.dataset.q],ch=$('[aria-pressed="true"]',o),ok=ch.textContent===q[2];o.dataset.locked=1;ch.classList.add(ok?"right":"wrong");if(ok)sc++;const f=o.nextElementSibling;f.innerHTML=(ok?"✅ Correct. ":"❌ The answer is <b>"+q[2]+"</b>. ")+q[3];f.classList.add("show")});
+ $("#exScore").textContent=`Score: ${sc} / 3`};
+$("#exReset").onclick=exBuild;exBuild();
+
+/* flashcards */
+let fi=0,fb=false;function fcShow(){const[w,pr,m,ex]=FC[fi];const c=$("#fcCard");c.classList.toggle("back",fb);c.innerHTML=fb?`<span style="font-size:1.4em;font-weight:800">${w}</span><span>/${pr}/</span><p style="margin:.4em 0 .2em;font-size:1.2em">${m}</p><p class="ex">“${ex}”</p>`:`<span class="w">${w}</span><span style="color:var(--muted);font-size:.8em">Tap to reveal the meaning and example</span>`;$("#fcNum").textContent=`Card ${fi+1} of ${FC.length}`}
+$("#fcCard").onclick=()=>{fb=!fb;fcShow()};$("#fcNext").onclick=()=>{fi=(fi+1)%FC.length;fb=false;fcShow()};$("#fcPrev").onclick=()=>{fi=(fi+FC.length-1)%FC.length;fb=false;fcShow()};$("#fcSay").onclick=()=>say(FC[fi][3]);fcShow();
+
+/* gap fill */
+function gfBuild(){$("#gf").innerHTML=GF.map((g,i)=>`<div class="card q">${i+1}. ${g[0]} <input class="gapin" data-i="${i}" aria-label="Gap ${i+1}" autocomplete="off" autocapitalize="off"> ${g[1]} <span class="qfb" style="display:inline"></span></div>`).join("");$("#gfScore").textContent=""}
+$("#gfCheck").onclick=()=>{let sc=0;$$("#gf .gapin").forEach(inp=>{const a=GF[+inp.dataset.i][2],ok=norm(inp.value)===a;inp.classList.toggle("ok",ok);inp.classList.toggle("no",!ok);inp.nextSibling.nextSibling.textContent=ok?" ✅":" ❌ try again";if(ok)sc++});$("#gfScore").textContent=`${sc} / ${GF.length}`+(sc===GF.length?" 🎉":"")};
+$("#gfReset").onclick=gfBuild;gfBuild();
+
+/* unjumble */
+function ujBuild(){$("#uj").innerHTML=UJ.map((s,i)=>`<div class="uj card" data-i="${i}"><div class="line" aria-label="Your sentence"></div><div class="words">${shuffle(s.replace(/\.$/,"").split(" ")).map(w=>`<button class="wd">${w}</button>`).join("")}</div><div class="qfb"></div></div>`).join("");$("#ujScore").textContent=""}
+$("#uj").addEventListener("click",e=>{const b=e.target.closest("button.wd");if(!b)return;const box=b.closest(".uj");(b.parentElement.classList.contains("line")?$(".words",box):$(".line",box)).appendChild(b)});
+$("#ujCheck").onclick=()=>{let sc=0;$$("#uj .uj").forEach(box=>{const got=$$(".line .wd",box).map(b=>b.textContent).join(" ")+".",ok=norm(got)===norm(UJ[+box.dataset.i]);const f=$(".qfb",box);f.classList.add("show");f.textContent=ok?"✅ Correct!":$(".words",box).children.length?"Use all the words.":"❌ Not quite — tap words to move them back and try again.";if(ok)sc++});$("#ujScore").textContent=`${sc} / ${UJ.length}`};
+$("#ujReset").onclick=ujBuild;ujBuild();
+
+/* navigation, timer, notes */
+const slides=$$(".slide");let cur=0;try{cur=Math.min(+(localStorage.getItem("l39:slide")||0),slides.length-1)}catch(e){}
+$("#dots").innerHTML=slides.map((s,i)=>`<button aria-label="Go to slide ${i+1}: ${s.getAttribute("aria-label")}"></button>`).join("");
+$$("#dots button").forEach((b,i)=>b.onclick=()=>go(i));
+let left=0,tick=null;const fmt=s=>(s<0?"+":"")+Math.floor(Math.abs(s)/60)+":"+String(Math.abs(s)%60).padStart(2,"0");
+function resetTimer(){clearInterval(tick);tick=null;left=Math.round(+slides[cur].dataset.min*60);$("#timer").textContent="⏱ "+fmt(left);$("#timer").classList.remove("over")}
+$("#timer").onclick=()=>{if(tick){clearInterval(tick);tick=null;return}tick=setInterval(()=>{left--;$("#timer").textContent="⏱ "+fmt(left);$("#timer").classList.toggle("over",left<0)},1000)};
+function renderNotes(){const n=NOTES[+slides[cur].dataset.n];$("#notes").innerHTML=`<h2>Slide ${cur+1} · ${slides[cur].getAttribute("aria-label")}</h2><b>${n.t}</b><h4>Instructions</h4><ul>${n.do.map(x=>`<li>${x}</li>`).join("")}</ul>${n.ans?`<h4>Answer key</h4><p>${n.ans}</p>`:""}${n.ccq.length?`<h4>CCQs</h4><ul>${n.ccq.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${n.tr?`<h4>Transition / notes</h4><p>${n.tr}</p>`:""}<p class="src">Keys: ←/→ or Space · T teacher mode · N notes · F fullscreen · P print strips</p>`}
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle("on",j===cur));$$("#dots button").forEach((b,j)=>{b.classList.toggle("on",j===cur);b.classList.toggle("done",j<cur)});$("#count").textContent=`${cur+1} / ${slides.length}`;slides[cur].scrollTop=0;try{localStorage.setItem("l39:slide",cur)}catch(e){}renderNotes();resetTimer()}
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+$("#tBtn").onclick=()=>{const on=document.body.classList.toggle("teacher");$("#tBtn").setAttribute("aria-pressed",on)};
+$("#nBtn").onclick=()=>{const o=$("#notes").classList.toggle("open");$("#nBtn").setAttribute("aria-pressed",o)};
+document.addEventListener("keydown",e=>{
+ if(e.target.matches("input,textarea")){if(e.key==="Escape")e.target.blur();if(e.key==="Enter"&&e.target.classList.contains("gapin"))$("#gfCheck").click();return}
+ if((e.key===" "||e.key==="Enter")&&e.target.closest("button,[role=button]")){if(e.target.matches(".pc")){e.preventDefault();e.target.click()}return}
+ const k=e.key;
+ if(k==="ArrowRight"||k==="PageDown"||k===" "){e.preventDefault();go(cur+1)}
+ else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();go(cur-1)}
+ else if(k==="Home")go(0);else if(k==="End")go(slides.length-1);
+ else if(k==="t"||k==="T")$("#tBtn").click();else if(k==="n"||k==="N")$("#nBtn").click();
+ else if(k==="p"||k==="P")window.print();
+ else if(k==="f"||k==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
+});
+go(cur);
+</script>
+</body>
+</html>

@@ -29,8 +29,9 @@ lesson-toolkit/                  the front page (index.html) is the site address
 Lessons today:
 `communication/elementary/vocabulary-workshop/lesson-08` (Taking public transport),
 `communication/pre-intermediate/vocabulary-workshop/lesson-09` (Special events),
-`communication/intermediate/kb/lesson-12` (Calling in sick) and
-`communication/intermediate/vocabulary-workshop/lesson-17` (The impact of social media).
+`communication/intermediate/kb/lesson-12` (Calling in sick),
+`communication/intermediate/vocabulary-workshop/lesson-17` (The impact of social media) and
+`communication/pre-intermediate/grammar-workshop/lesson-39` (Relative clauses 3).
 
 ## Make a new lesson
 
