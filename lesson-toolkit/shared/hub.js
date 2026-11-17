@@ -5,6 +5,7 @@
   'use strict';
 
   var BASE = document.currentScript.src.replace(/[^/]*$/, ''); // …/shared/
+  document.head.appendChild(Object.assign(document.createElement('script'), { src: BASE + 'search.js' })); // search bar
   var ROOT = new URL('../', BASE).pathname;                      // the site root, e.g. /
   var app = document.getElementById('app');
   var path = decodeURIComponent(location.pathname).replace(/index\.html$/, '');

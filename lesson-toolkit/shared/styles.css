@@ -549,3 +549,23 @@ body.r-locked { overflow: hidden; }
 .crumbs span { color: var(--muted); }
 .act.is-empty { opacity: .6; }
 .empty-note { display: grid; gap: .3rem; }
+
+/* ---------- site search (shared/search.js) ---------- */
+.site-search { padding-bottom: 0; }
+.ss-form input {
+  width: 100%; box-sizing: border-box; min-height: 3.2rem; padding: .7rem 1.1rem .7rem 2.9rem;
+  border: 2px solid var(--line2); border-radius: 999px; background: #fff; font-size: 1.05rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A7C7B' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 1rem center; background-size: 1.25rem;
+  -webkit-appearance: none; appearance: none;
+}
+.ss-form input:focus { outline: none; border-color: var(--yellow); box-shadow: 0 0 0 .2rem var(--yellow-soft); }
+.ss-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
+.ss-chip { padding: .45rem 1rem; border-radius: 999px; border: 2px solid var(--line2); background: #fff; font-size: .9rem; font-weight: 600; }
+.ss-chip.on { background: var(--yellow); border-color: var(--yellow); }
+.ss-results { display: grid; gap: .6rem; margin-top: .7rem; }
+.ss-item { display: grid; gap: .15rem; padding: .85rem 1.1rem; }
+.ss-item strong { font-size: 1.05rem; }
+.ss-item small { color: var(--deep); font-weight: 600; font-size: .85rem; }
+.ss-snip { color: var(--grey); font-size: .92rem; overflow-wrap: anywhere; }
+.ss-note { color: var(--grey); padding: .4rem .2rem; }

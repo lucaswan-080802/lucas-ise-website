@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 17 — Social Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f1c3f;--navy2:#18295a;--cream:#fbf6ea;--cream2:#f1e8d2;--ink:#14182b;--muted:#5a6078;
+  --yellow:#ffd23f;--yellow-soft:#fff1b8;--line:#e2d7bb;--ok:#1f7a4d;--bad:#b3261e;--blue:#2f5fd0;
+  --r:18px;--font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);background:var(--cream);color:var(--ink);font-size:clamp(16px,1.35vw,24px);line-height:1.45;overflow:hidden}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+a{color:var(--blue)}
+.deck{position:fixed;inset:0 0 64px 0}
+.slide{position:absolute;inset:0;padding:clamp(16px,3vw,48px) clamp(16px,4vw,72px);overflow-y:auto;display:none;flex-direction:column;gap:clamp(10px,1.4vw,22px)}
+.slide.on{display:flex}
+.slide>*{flex-shrink:0}
+.slide.dark{background:var(--navy);color:var(--cream)}
+.kicker{font-size:.72em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dark .kicker{color:var(--yellow)}
+h1{font-size:clamp(30px,4.2vw,76px);line-height:1.08;margin:0;font-weight:800}
+h2{font-size:clamp(24px,2.6vw,48px);margin:0;line-height:1.15;font-weight:800}
+h3{margin:0 0 .3em;font-size:1.05em}
+p{margin:0 0 .6em}
+.hl{background:linear-gradient(transparent 58%,var(--yellow) 58%);padding:0 .1em}
+.dark .hl{background:none;color:var(--yellow)}
+.src{font-size:.62em;color:var(--muted)}
+.dark .src{color:#b9c0d8}
+.row{display:flex;gap:clamp(10px,1.4vw,22px);flex-wrap:wrap}
+.grid{display:grid;gap:clamp(10px,1.2vw,20px)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(12px,1.4vw,24px)}
+.dark .card{background:var(--navy2);border-color:#2d3f75}
+.pill{display:inline-block;border-radius:999px;padding:.15em .8em;font-size:.75em;font-weight:600;background:var(--cream2);border:1px solid var(--line)}
+.dark .pill{background:#24356b;border-color:#3a4c85;color:var(--cream)}
+.btn{border:2px solid var(--navy);background:var(--navy);color:var(--cream);border-radius:999px;padding:.35em 1em;font-weight:600;font-size:.85em}
+.btn.ghost{background:transparent;color:var(--navy)}
+.dark .btn{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+.btn[aria-pressed="true"]{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+textarea{width:100%;min-height:4.2em;border:2px solid var(--line);border-radius:12px;padding:.5em .7em;background:#fffdf7;resize:vertical;font-size:.9em}
+.hyp{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:800;font-size:.62em;letter-spacing:.08em;border-radius:6px;padding:.2em .6em;text-transform:uppercase}
+
+/* teacher-only */
+.t{display:none!important}
+body.teacher .t{display:revert!important}
+body.teacher .t.flexy{display:flex!important}
+.tbox{border:2px dashed var(--blue);border-radius:12px;padding:.6em .9em;background:#eef3ff;color:var(--ink);font-size:.85em}
+.reveal-ans{display:none;margin-top:.4em;padding:.5em .8em;border-left:5px solid var(--yellow);background:var(--yellow-soft);border-radius:8px;color:var(--ink);font-size:.9em}
+.reveal-ans.show{display:block}
+
+/* title */
+.title-wrap{margin:auto 0;display:flex;flex-direction:column;gap:1.2em;max-width:1300px}
+.themes{display:flex;gap:1em;flex-wrap:wrap}
+.theme{font-size:1.1em;font-weight:800;padding:.5em 1.1em;border-radius:999px;border:2px solid var(--yellow);color:var(--yellow)}
+.theme span{color:var(--cream);font-weight:400}
+
+/* flip cards */
+.flip{perspective:1200px;background:none;border:0;padding:0;text-align:left;width:100%;min-height:clamp(120px,12vw,210px)}
+.flip .in{position:relative;width:100%;height:100%;min-height:inherit;transition:transform .45s;transform-style:preserve-3d}
+.flip.flipped .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);padding:clamp(10px,1.2vw,20px);display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);background:#fff}
+.face.back{transform:rotateY(180deg);background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.code .front b{font-size:clamp(34px,4vw,72px);letter-spacing:.04em}
+.code .back b{font-size:1.2em;color:var(--yellow)}
+.hint{font-size:.65em;color:var(--muted)}
+.back .hint{color:#b9c0d8}
+.vote{display:flex;gap:.35em;margin-top:.45em;flex-wrap:wrap}
+.vote button{border:1.5px solid var(--line);background:#fff;border-radius:999px;font-size:.66em;padding:.2em .7em}
+.vote button span{font-weight:800;margin-left:.3em}
+.vocab .front b{font-size:clamp(20px,1.9vw,34px)}
+.vocab .front .ipa{color:var(--muted);font-size:.85em}
+.vocab .back{font-size:.78em;justify-content:flex-start;overflow:auto}
+.vocab .back .ex{color:var(--yellow-soft);font-style:italic}
+.vocab .back .ccq{margin-top:auto;color:var(--yellow)}
+.tag{position:absolute;top:.6em;right:.7em;font-size:.55em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.collos{display:flex;flex-wrap:wrap;gap:.5em}
+.collos span{background:var(--yellow);color:var(--navy);font-weight:600;padding:.25em .8em;border-radius:999px;font-size:.85em}
+
+/* reading */
+.read{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(12px,2vw,32px);align-items:start}
+.article{font-size:.92em}
+.article p{margin-bottom:.7em}
+.q{margin-bottom:.9em}
+
+/* post / feed UI */
+.post{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.post-h{display:flex;align-items:center;gap:.6em;padding:.6em .9em;border-bottom:1px solid var(--line);font-weight:600;font-size:.8em}
+.av{width:2em;height:2em;border-radius:50%;background:linear-gradient(135deg,var(--yellow),#ff8a5b);flex:none}
+.post-b{padding:.9em 1.1em}
+.post-f{display:flex;gap:1.4em;padding:.5em 1.1em;border-top:1px solid var(--line);font-size:.75em;color:var(--muted)}
+
+/* portraits */
+.people{grid-template-columns:repeat(3,1fr)}
+.person img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--cream2);display:block}
+.person h3{margin:.5em 0 .1em}
+.cap{font-size:.6em;color:var(--muted)}
+
+/* TPS stepper */
+.steps{display:flex;gap:.5em;flex-wrap:wrap}
+.stage{display:none}
+.stage.show{display:block}
+
+/* FOE */
+.foe{grid-template-columns:repeat(3,1fr)}
+.foe .card{border-top:8px solid var(--navy)}
+.foe .card:nth-child(2){border-top-color:var(--yellow)}
+.foe .card:nth-child(3){border-top-color:var(--blue)}
+.foe b.big{font-size:1.5em;display:block}
+.sort-item{display:grid;grid-template-columns:2.2em 1fr auto;gap:.7em;align-items:center;padding:.55em 0;border-bottom:1px solid var(--line)}
+.sort-item .opts{display:flex;gap:.35em;flex-wrap:wrap}
+.sort-item .opts button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.2em .8em;font-size:.8em;font-weight:600}
+.sort-item .opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.sort-item .opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{grid-column:2/4;font-size:.8em;display:none}
+.fb.show{display:block}
+
+/* investigation */
+.inv{display:grid;grid-template-columns:minmax(220px,.8fr) 2fr;gap:clamp(12px,2vw,30px);align-items:start}
+.inv img{width:100%;max-height:30vh;object-fit:cover;object-position:top;border-radius:12px;display:block}
+.boxes{grid-template-columns:1fr 1fr}
+.boxes label{font-weight:800;font-size:.8em;display:block;margin-bottom:.2em}
+.boxes label small{font-weight:400;color:var(--muted)}
+
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;height:64px;background:var(--navy);color:var(--cream);display:flex;align-items:center;gap:.6em;padding:0 1em;font-size:15px;z-index:5}
+nav button{background:transparent;border:1.5px solid #3a4c85;color:var(--cream);border-radius:999px;padding:.35em .9em}
+nav button[aria-pressed="true"]{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+.dots{display:flex;gap:6px;flex:1;justify-content:center}
+.dots button{width:30px;height:8px;border-radius:4px;padding:0;border:0;background:#3a4c85}
+.dots button.on{background:var(--yellow)}
+.dots button.done{background:#8b97c2}
+#count{min-width:5.5em;text-align:center;font-variant-numeric:tabular-nums}
+#timer{font-variant-numeric:tabular-nums;min-width:5.6em}
+#timer.over{background:var(--bad);border-color:var(--bad)}
+
+/* notes drawer */
+#notes{position:fixed;top:0;right:0;bottom:64px;width:min(520px,92vw);background:#fff;border-left:4px solid var(--yellow);box-shadow:-8px 0 30px rgba(0,0,0,.15);padding:20px 24px;overflow-y:auto;font-size:15px;z-index:6;display:none}
+#notes.open{display:block}
+#notes h2{font-size:20px;margin-bottom:.4em}
+#notes h4{margin:.9em 0 .2em;color:var(--navy);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+#notes ul{margin:.2em 0;padding-left:1.2em}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.5em 1em;border-radius:999px;font-size:15px;display:none;z-index:7}
+
+@media (max-width:900px){
+  body{overflow:auto}
+  .read,.inv,.people,.foe,.boxes,#codes,#vocab{grid-template-columns:1fr!important}
+  .dots{display:none}
+  nav{font-size:13px;gap:.3em;padding:0 .5em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{nav,#notes{display:none}.slide{position:static;display:flex;page-break-after:always}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- 1 TITLE -->
+<section class="slide dark" data-min="1" aria-label="Title">
+  <div class="title-wrap">
+    <div class="kicker">ISE Critical Thinking · Lesson 17 · Intermediate</div>
+    <h1>The Impact of Social Media on Society</h1>
+    <h2 style="font-weight:400">Can we <span class="hl">trust</span> what influencers tell us online?</h2>
+    <div class="themes">
+      <div class="theme">Influence <span>· who affects us?</span></div>
+      <div class="theme">Misinformation <span>· what is false?</span></div>
+      <div class="theme">Evidence <span>· what proves it?</span></div>
+    </div>
+    <div class="card" style="max-width:760px"><b style="color:var(--yellow)">Quick question:</b> Which social media platform do you use most often? What do you usually watch there?</div>
+  </div>
+</section>
+
+<!-- 2 TEEN CODES -->
+<section class="slide" data-min="5" aria-label="Teen codes">
+  <div class="kicker">Warm-up · Decode the teen codes</div>
+  <h2>Can you speak <span class="hl">internet</span>?</h2>
+  <p style="font-size:.85em">Vote first: <b>I know it</b> · <b>I can guess</b> · <b>No idea</b>. Then flip the card.</p>
+  <div class="grid" id="codes" style="grid-template-columns:repeat(6,1fr)"></div>
+  <div class="card" style="background:var(--navy);color:var(--cream)"><b style="color:var(--yellow)">Think:</b> We understand these codes because we see them online. But does understanding a message mean we should believe it?</div>
+  <div class="src">Source: <a href="https://www.parents.com/teen-texting-codes-and-acronyms-to-know-11935988" target="_blank" rel="noopener">Parents — Teen texting codes and acronyms to know</a></div>
+</section>
+
+<!-- 3 VOCAB -->
+<section class="slide" data-min="9" aria-label="Vocabulary">
+  <div class="kicker">Vocabulary · Meaning → Form → Use</div>
+  <h2>Ten words for talking about <span class="hl">online information</span></h2>
+  <div class="grid" id="vocab" style="grid-template-columns:repeat(5,1fr)"></div>
+  <div class="card"><b>Reuse these collocations today:</b>
+    <div class="collos" style="margin-top:.4em"><span>spread misinformation</span><span>make misleading claims</span><span>check source credibility</span><span>fact-check information</span><span>consider different perspectives</span></div>
+  </div>
+  <div class="src">Words 1–6: ISE Lesson 17, page 1. Words 7–10: supplementary teaching vocabulary. Click a card to flip it.</div>
+</section>
+
+<!-- 4 READING -->
+<section class="slide" data-min="9" aria-label="Reading">
+  <div class="kicker">Reading · 2' alone → 3' pairs → 2' feedback</div>
+  <div class="read">
+    <article class="post">
+      <div class="post-h"><div class="av"></div>Reading · When Influencers Spread False Information</div>
+      <div class="post-b article">
+        <p>Social media influencers can affect what people buy, believe and share. Many use their platforms to entertain or educate audiences. However, some share false or misleading claims. People who spread misinformation through their online influence are sometimes called <b class="hl">misfluencers</b>.</p>
+        <p>Misfluencers may discuss health, science or politics without enough knowledge. For example, an influencer might say that a special drink can cure an illness, even without reliable scientific evidence.</p>
+        <p>Why do people believe these claims? Influencers often appear friendly, confident and relatable. Their videos may receive thousands of likes and shares. However, popularity does not always mean credibility.</p>
+        <p>Another problem is that social media algorithms may repeatedly recommend popular or engaging content. Complex ideas can then be reduced to short messages that leave out important details.</p>
+        <p>Before sharing a surprising claim, users should fact-check it. They can identify the original source, compare information with credible experts and look for supporting evidence.</p>
+        <p>Social media can be useful, but responsible users should learn to question information rather than believe everything they see.</p>
+      </div>
+      <div class="post-f"><span>Teacher-created simplified reading, inspired by the topic of <a href="https://theconversation.com/what-are-misfluencers-and-what-can-be-done-about-false-information-online-282072" target="_blank" rel="noopener">The Conversation</a> — not a direct adaptation.</span></div>
+    </article>
+    <div>
+      <h3>Questions</h3>
+      <div class="q card"><b>1.</b> What is a misfluencer?<button class="btn ghost t" data-rev="r1" style="margin-left:.4em">Reveal</button><div class="reveal-ans" id="r1">Someone who spreads misinformation through online influence.</div></div>
+      <div class="q card"><b>2.</b> Why do people believe misleading claims?<button class="btn ghost t" data-rev="r2" style="margin-left:.4em">Reveal</button><div class="reveal-ans" id="r2">Influencers may appear confident, friendly and popular.</div></div>
+      <div class="q card"><b>3.</b> What should people do before sharing a health claim?<button class="btn ghost t" data-rev="r3" style="margin-left:.4em">Reveal</button><div class="reveal-ans" id="r3">Check the original source and credible evidence.</div></div>
+      <div class="card" style="background:var(--yellow-soft)"><b>Speak:</b> Why isn't a million likes enough to prove that something is true?</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 VIETNAMESE INFLUENCERS -->
+<section class="slide" data-min="6" aria-label="Vietnamese influencers">
+  <div class="kicker">Credibility check · Vietnamese public figures</div>
+  <h2>Who looks <span class="hl">credible</span> — and why?</h2>
+  <div class="grid people">
+    <figure class="card person" style="margin:0"><img src="nhat-kim-anh-laura.jpg" alt="Nhật Kim Anh, singer and businesswoman" loading="lazy"><h3>Nhật Kim Anh</h3><span class="pill">Singer · Laura Coffee brand</span><figcaption class="cap">Teacher-supplied image, for identification only — not evidence of any claim.</figcaption></figure>
+    <figure class="card person" style="margin:0"><img src="phuong-hang.jpg" alt="Nguyễn Phương Hằng, businesswoman" loading="lazy"><h3>Nguyễn Phương Hằng</h3><span class="pill">Businesswoman · livestreams</span><figcaption class="cap">Teacher-supplied image, for identification only — not evidence of any claim.</figcaption></figure>
+    <figure class="card person" style="margin:0"><img src="huan-hoa-hong.jpg" alt="Huấn Hoa Hồng, social media personality" loading="lazy"><h3>Huấn Hoa Hồng</h3><span class="pill">Social media personality</span><figcaption class="cap">Teacher-supplied image, for identification only — not evidence of any claim.</figcaption></figure>
+  </div>
+  <div class="row" style="font-size:.9em">
+    <div class="card" style="flex:1"><b>1.</b> Do you know this person?<br><b>2.</b> What makes this person appear credible?</div>
+    <div class="card" style="flex:1"><b>3.</b> Would you trust their advice about health, money or public issues?<br><b>4.</b> What evidence would you need?</div>
+  </div>
+  <div class="tbox t">Do not label anyone a “misfluencer”. Separate: documented conduct · allegations · promotional activity · accuracy of one specific claim.</div>
+</section>
+
+<!-- 6 CASE STUDY -->
+<section class="slide" data-min="7" aria-label="Case study">
+  <div class="kicker">Case study · ISE Lesson 17, page 2, Section 4</div>
+  <h2>A Viral Post</h2>
+  <div class="post">
+    <div class="post-h"><div class="av"></div>ISE Lesson 17 · Case study (original textbook text)</div>
+    <div class="post-b" id="caseText"></div>
+    <div class="post-f"><span>♥ millions</span><span>↻ shares</span><span>💬 comments</span></div>
+  </div>
+  <div class="steps" role="group" aria-label="Think Pair Share stages">
+    <button class="btn" data-stage="1" aria-pressed="true">1 · Think (1')</button>
+    <button class="btn ghost" data-stage="2" aria-pressed="false">2 · Pair (2')</button>
+    <button class="btn ghost" data-stage="3" aria-pressed="false">3 · Share (4')</button>
+  </div>
+  <div class="stage show" data-s="1"><div class="card"><b>Think alone.</b> Why might people believe the claim? Write one or two ideas.<textarea data-save="case-think" aria-label="Your individual ideas" placeholder="I think people believe it because…"></textarea></div></div>
+  <div class="stage" data-s="2"><div class="card"><b>Talk with your partner.</b> Who is responsible for checking the information — the influencer, the platform or the users? Agree or disagree with your partner's reasons.</div></div>
+  <div class="stage" data-s="3"><div class="card"><b>Group recommendation.</b> Each pair proposes one action for a platform, an influencer or a user.<textarea data-save="case-rec" aria-label="Group recommendation" placeholder="We recommend that…"></textarea></div></div>
+</section>
+
+<!-- 7 FACT OPINION EVIDENCE -->
+<section class="slide" data-min="7" aria-label="Fact opinion evidence">
+  <div class="kicker">Thinking framework · ISE Lesson 17, page 1, Section 3</div>
+  <h2>Fact <span style="color:var(--muted)">vs</span> Opinion <span style="color:var(--muted)">vs</span> Evidence</h2>
+  <div class="grid foe">
+    <div class="card"><b class="big">FACT</b>What information can be verified?</div>
+    <div class="card"><b class="big">OPINION</b>Which parts are personal beliefs?</div>
+    <div class="card"><b class="big">EVIDENCE</b>What reliable sources support the claim?</div>
+  </div>
+  <p style="font-size:.85em">⚠️ A <b>verifiable</b> claim can still be <b>false</b>. Evidence must be checked: is it <b>reliable</b>? Is it <b>relevant</b> to this claim?</p>
+  <div class="card" id="sort">
+    <h3>Sort it: Fact, Opinion or Evidence?</h3>
+  </div>
+  <div>
+    <button class="btn ghost t" data-rev="think">Teacher think-aloud</button>
+    <div class="reveal-ans" id="think">“An influencer says their video has one million views. That's a factual claim — I could check the platform data. They also say it's the best health advice online. That's an opinion. A million views tells me it is <i>popular</i>, not that it is <i>true</i>. To know if the advice works, I'd look for credible research — ideally studies in people, from independent experts.”</div>
+  </div>
+</section>
+
+<!-- 8 LAURA COFFEE -->
+<section class="slide" data-min="13" aria-label="Laura Coffee investigation">
+  <div class="kicker">Final investigation · Two fact-checking teams</div>
+  <h2>The Laura Coffee Case</h2>
+  <div class="inv">
+    <div>
+      <img src="nhat-kim-anh-laura.jpg" alt="Nhật Kim Anh with Laura Coffee branding" loading="lazy">
+      <div class="cap" style="margin-top:.3em">Teacher-supplied image of Nhật Kim Anh / Laura Coffee, for identification only.</div>
+      <div class="post" style="margin-top:.8em">
+        <div class="post-h"><div class="av"></div>Sponsored · <span class="hyp">Hypothetical</span></div>
+        <div class="post-b">
+          <p style="font-size:1.15em;font-weight:800">“Drink this special coffee every day to live longer and help cure serious illnesses!”</p>
+          <p style="font-size:.85em">“Our coffee contains cordyceps and reishi mushrooms. These ingredients are known for their health benefits, so our drink can help prevent diseases and improve longevity.”</p>
+          <p class="cap" style="font-size:.7em"><b>Both claims were created by the teacher for classroom analysis.</b> They are not verified quotations from Laura Coffee or Nhật Kim Anh.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="steps" role="group" aria-label="Choose team">
+        <button class="btn" data-team="A" aria-pressed="true">Pair A</button>
+        <button class="btn ghost" data-team="B" aria-pressed="false">Pair B</button>
+        <button class="btn ghost" id="copyInv">Copy investigation notes</button>
+      </div>
+      <div class="grid boxes" id="invBoxes" style="margin-top:.7em"></div>
+      <div style="margin-top:.7em">
+        <button class="btn ghost t" data-rev="guide">Reveal teacher answer guide</button>
+        <div class="reveal-ans" id="guide">
+          <ul style="margin:.2em 0;padding-left:1.2em">
+            <li>Ingredient lists can establish <b>declared ingredients</b>, but not medical effectiveness.</li>
+            <li>Evidence about <b>isolated ingredients</b> does not automatically establish the benefits of the <b>finished drink</b>.</li>
+            <li>Longevity or disease-treatment claims require appropriate, reliable <b>human clinical evidence</b>.</li>
+            <li>If sufficient evidence is unavailable, the responsible conclusion is that the claim <b>remains unverified</b>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="src t" style="margin-top:.5em">Teacher reference: <a href="https://www.lauracoffee.com.vn/" target="_blank" rel="noopener">lauracoffee.com.vn</a> · <a href="https://laurasunshinevn.com/san-pham/ca-phe-dong-trung-ha-thao-laura-sunshine-nhat-kim-anh/" target="_blank" rel="noopener">laurasunshinevn.com product page</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 EXIT TICKET -->
+<section class="slide dark" data-min="3" aria-label="Exit ticket">
+  <div class="kicker">Exit ticket · Work alone · 3 minutes</div>
+  <h2>Think before you share</h2>
+  <div class="post" style="color:var(--ink);max-width:900px">
+    <div class="post-h"><div class="av"></div>@a_tiktoker · <span class="hyp">New claim</span></div>
+    <div class="post-b" style="font-size:1.15em;font-weight:800">“This supplement can improve your memory in just three days!”</div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;max-width:1300px">
+    <label style="grid-column:1/-1">Name <input data-save="ex-name" style="width:100%;border-radius:12px;border:2px solid #3a4c85;padding:.35em .7em;background:#fffdf7;color:var(--ink)"></label>
+    <label>1. What is the claim?<textarea data-save="ex1" style="color:var(--ink)"></textarea></label>
+    <label>2. What evidence would you need?<textarea data-save="ex2" style="color:var(--ink)"></textarea></label>
+    <label style="grid-column:1/-1">3. Would you share it? Explain why.<textarea data-save="ex3" style="color:var(--ink)"></textarea></label>
+  </div>
+  <div class="row"><button class="btn" id="copyExit">Copy my answers</button><button class="btn ghost" id="clearExit" style="color:var(--cream);border-color:var(--cream)">Clear for next student</button></div>
+  <div class="tbox t" style="max-width:1300px"><b>Assess:</b> ☐ identifies the claim accurately · ☐ suggests relevant credible evidence · ☐ explains a justified decision · ☐ uses appropriate English (misleading claim, credible source, fact-check)</div>
+</section>
+
+</main>
+
+<aside id="notes" aria-label="Teacher notes"></aside>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<nav aria-label="Slide navigation">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <span id="count"></span>
+  <button id="next" aria-label="Next slide">→</button>
+  <div class="dots" id="dots"></div>
+  <button id="timer" title="Start/pause stage timer">⏱</button>
+  <button id="tBtn" aria-pressed="false" title="Teacher mode (T)">Teacher</button>
+  <button id="nBtn" aria-pressed="false" title="Teacher notes (N)">Notes</button>
+</nav>
+
+<script>
+/* ===== ISE case study — Lesson 17, page 2, Section 4 (verbatim from the ISE PDF) ===== */
+const CASE_STUDY = {
+  intro: "<b>A Viral Post:</b> A popular influencer shares a post claiming that a certain drink can dramatically improve memory.",
+  lead: "Within two days:",
+  points: ["Millions of people share the post.","Many users believe the information without checking it.","Doctors later explain that there is no scientific evidence supporting the claim."],
+  prompt: "As a social media advisory team, discuss:",
+  questions: ["Why did so many people believe the post?","Who is responsible for checking information?","Should social media platforms remove misleading content?","How can people become more responsible users?"]
+};
+
+const CODES=[["FOMO","Fear of missing out"],["IYKYK","If you know, you know"],["TBH","To be honest"],["GOAT","Greatest of all time"],["SMH","Shaking my head"],["IMO","In my opinion"]];
+const VOCAB=[
+ ["Algorithm","/ˈælɡərɪðəm/","Rules used to select or recommend content.","The algorithm keeps showing me similar videos.","Is an algorithm a person or a set of rules?",1],
+ ["Misinformation","/ˌmɪsɪnfərˈmeɪʃn/","False or incorrect information.","Misinformation can spread quickly online.","Is misinformation true or false?",1],
+ ["Credibility","/ˌkredəˈbɪləti/","The quality of being believable or trustworthy.","A large following does not guarantee credibility.","Do more followers always mean more credibility?",1],
+ ["Influence","/ˈɪnfluəns/","The ability to affect people's opinions or actions.","Celebrities can influence buying decisions.","If a video changes what you buy, did it influence you?",1],
+ ["Engagement","/ɪnˈɡeɪdʒmənt/","Interactions such as likes, comments and shares.","Controversial content can attract engagement.","Is a ‘like’ a type of engagement?",1],
+ ["Perspective","/pərˈspektɪv/","A way of seeing or thinking about something.","We should consider another perspective.","Can two people have different perspectives on one post?",1],
+ ["Misleading claims","/ˌmɪsˈliːdɪŋ kleɪmz/","Statements that create a false or inaccurate impression.","Some advertisements make misleading claims.","Can a misleading claim be partly true?",0],
+ ["Credible","/ˈkredəbl/","Believable and trustworthy.","We should consult credible scientific sources.","Is an anonymous comment usually a credible source?",0],
+ ["Fact-check","/ˈfækt tʃek/","To verify whether information is accurate.","Fact-check the claim before sharing it.","Do we fact-check before or after sharing?",0],
+ ["Complex ideas","/ˌkɑːmpleks aɪˈdiːəz/","Ideas involving several connected parts.","Medical research often involves complex ideas.","Can a complex idea be fully explained in 10 seconds?",0]];
+const SORT=[
+ ["A","“This video has 500,000 views.”","Fact","Fact — a verifiable claim. We can check the view count on the platform. But views show popularity, not truth."],
+ ["B","“This is the best coffee in Vietnam.”","Opinion","Opinion — “best” is a personal judgement. It cannot be proved true or false."],
+ ["C","“A controlled clinical study compared the drink with a placebo.”","Evidence","Evidence — possible research evidence. We still need to check: who did the study, how many people, and was it published?"]];
+const INV=[["FACT","What information could you verify?"],["OPINION / CLAIM","Which statements are promotional or unproven?"],["EVIDENCE","What reliable information would support the claim?"],["VERDICT","Should consumers believe or share the claim?"]];
+
+const NOTES=[
+ {t:"0–1'",do:["Students arrive; title on screen.","Ask: “Which social media platform do you use most often? What do you watch there?”","Each of the 4 students answers in one sentence."],ans:"Any platform (TikTok, Facebook, Instagram, YouTube, Zalo).",ccq:[],tr:"“Let's see if you can speak the language of social media.”"},
+ {t:"1–6'",do:["Show each code. Students vote first: I know it / I can guess / No idea (click the buttons or point).","Students guess alone, compare with a partner, then flip.","Ask one student to use the code in a sentence."],ans:"FOMO = fear of missing out · IYKYK = if you know, you know · TBH = to be honest · GOAT = greatest of all time · SMH = shaking my head · IMO = in my opinion.",ccq:["Is IMO a fact or an opinion? (opinion)","If you feel FOMO, are you happy or worried? (worried)"],tr:"Read the bridge: “Does understanding a message mean we should believe it?” Ask: “Have you ever believed something online that later turned out to be false?”"},
+ {t:"6–15'",do:["Meaning → Form → Use: ~40 seconds per card.","Students guess the meaning from the word, then flip. Model pronunciation (choral, then individual).","Ask the CCQ on the back of each card.","Pick 3 cards: students make their own sentence.","Drill the 5 collocations at the bottom."],ans:"Definitions and examples are on the card backs.",ccq:["Algorithm: rules or a person? (rules)","Credibility: more followers = more credibility? (no)","Fact-check: before or after sharing? (before)"],tr:"“Now let's read about people who use their influence to spread false information.”"},
+ {t:"15–24'",do:["Pre-teach: misfluencer = misinformation + influencer.","2' students read alone and answer the three questions.","3' compare with a partner.","2' feedback: switch on Teacher mode and reveal answers one by one.","2' speaking follow-up question."],ans:"1 Someone who spreads misinformation through online influence. 2 They appear confident, friendly and popular. 3 Check the original source and credible evidence.",ccq:["Does popularity always mean credibility? (no)","Do algorithms show us everything, or popular content? (popular/engaging)"],tr:"“Let's think about famous people in Vietnam. Do we trust them — and why?”"},
+ {t:"24–30'",do:["For each card ask: “Do you know this person?” and “What makes them appear credible?”","Ask: “Would you trust their advice about health, money or public issues?” and “What evidence would you need to trust one specific claim?”","Keep it short — max 2 minutes per person."],ans:"Context only: Laura Coffee has been widely promoted on TikTok; promotion alone ≠ misinformation. Nguyễn Phương Hằng was prosecuted over online statements affecting others' rights (government report). Huấn Hoa Hồng was fined in 2020 for manipulated content using VTV branding; later criminal proceedings are reported — distinguish allegations from proven findings.",ccq:["Is being famous the same as being an expert? (no)","Are we judging the person or a specific claim? (a specific claim)"],tr:"Learning point: reputation is context; a claim needs evidence. “Let's look at a viral post from our textbook.”"},
+ {t:"30–37'",do:["Read the original ISE case study aloud (verbatim from page 2, Section 4).","1' Think: students write alone — why might people believe it?","2' Pair: who is responsible for checking the information?","4' Share: each pair proposes one action; use the worksheet questions to probe.","Do NOT teach the framework yet — let them feel the difficulty of deciding without a method."],ans:"Possible: the influencer seemed trustworthy; millions of shares looked like proof; people wanted it to be true. Actions: platforms add labels / remove harmful health claims; influencers check before posting; users fact-check before sharing.",ccq:["Did the doctors find evidence? (no)","Do millions of shares prove a claim? (no)"],tr:"“That was difficult without a method. Here is a simple tool to help.”"},
+ {t:"37–44'",do:["Present the three cards. Stress: a verifiable claim can still be false; evidence must be reliable and relevant.","Model with the think-aloud (Teacher mode → reveal).","Students sort A, B, C alone, then click to check. Discuss the feedback."],ans:"A Fact (verifiable claim) · B Opinion · C Evidence (possible research evidence — still check the study).",ccq:["Can we check 500,000 views? (yes)","Can we prove ‘best’? (no)","Is one study always enough? (no — check reliability)"],tr:"“Now we have a method. Let's investigate a real product advertisement — not decide based on whether we like the celebrity.”"},
+ {t:"44–57'",do:["Make it clear both claims are hypothetical, created for class.","Split into Pair A and Pair B — each pair types in its own tab.","2' read and highlight claims · 4' pair investigation using the four boxes.","4' each pair presents its verdict; the other pair challenges.","3' reveal the teacher answer guide and give feedback."],ans:"Expected verdict: “We cannot confirm the health claim based on the advertisement. The product may contain the advertised ingredients, but this does not prove that it can cure illnesses or extend life. We would need reliable clinical evidence before believing or sharing the claim.” Detail: one product listing shows cordyceps powder at 0.5% — does research on a mushroom extract at another dose apply to the drink?",ccq:["Does a healthy ingredient prove the whole product works? (no)","Is a celebrity endorsement scientific evidence? (no)","If a doctor said it, what evidence would you still need? (clinical studies)"],tr:"Priority: protect the full 13 minutes. If short of time, cut slide 5, never the verdict. “One last claim — this time, on your own.”"},
+ {t:"57–60'",do:["Students work alone and type their answers.","Each student clicks Copy and sends to the teacher (Zalo/chat), then Clear for the next student.","Homework: ISE worksheet page 2, Section 7 — Vocabulary in Context."],ans:"Claim: the supplement improves memory in 3 days. Evidence: independent human clinical trials, expert/health authority sources, ingredient doses. Share? Not until verified. Homework key: algorithm, engagement, credibility, misinformation, perspective (influence unused).",ccq:[],tr:"Close: “Before you share, ask: Is it a fact, an opinion, or is there evidence?”"}
+];
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem("l17:"+k)}catch(e){return null}},set(k,v){try{localStorage.setItem("l17:"+k,v)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",1800)}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast("Copied ✓")}catch(e){const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Copied ✓")}catch(_){toast("Copy failed — select and copy manually")}a.remove()}}
+
+/* build content */
+$("#caseText").innerHTML=`<p>${CASE_STUDY.intro}</p><p style="margin:0">${CASE_STUDY.lead}</p><ul style="margin:.2em 0 .6em">${CASE_STUDY.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p style="margin:0"><b>${CASE_STUDY.prompt}</b></p><ol style="margin:.2em 0 0">${CASE_STUDY.questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ol>`;
+$("#codes").innerHTML=CODES.map(([c,m],i)=>`<div><button class="flip code" aria-label="Flip card ${c}"><div class="in"><div class="face front"><b>${c}</b><span class="hint">What does it mean? Click to flip</span></div><div class="face back"><span class="hint">${c}</span><b>${m}</b></div></div></button>
+<div class="vote" aria-label="Class vote for ${c}">${["I know it","I can guess","No idea"].map((v,j)=>`<button data-vote="${i}-${j}">${v}<span>0</span></button>`).join("")}</div></div>`).join("");
+$("#vocab").innerHTML=VOCAB.map(([w,ipa,d,ex,ccq,ise],i)=>`<button class="flip vocab" aria-label="Flip card ${w}"><div class="in"><div class="face front"><span class="tag">${ise?"ISE":"Extra"}</span><span class="hint">${i+1}</span><b>${w}</b><span class="ipa">${ipa}</span></div><div class="face back"><b style="color:var(--yellow)">${w}</b><span>${d}</span><span class="ex">“${ex}”</span><span class="ccq">✓ ${ccq}</span></div></div></button>`).join("");
+$("#sort").insertAdjacentHTML("beforeend",SORT.map(([l,s,a,fb])=>`<div class="sort-item" data-a="${a}"><b>${l}</b><span>${s}</span><div class="opts">${["Fact","Opinion","Evidence"].map(o=>`<button>${o}</button>`).join("")}</div><div class="fb">${fb}</div></div>`).join(""));
+
+let team="A";
+function renderInv(){$("#invBoxes").innerHTML=INV.map(([h,q],i)=>`<div><label for="inv${i}">${i+1}. ${h} <small>${q}</small></label><textarea id="inv${i}" data-save="inv-${team}-${i}"></textarea></div>`).join("");bindSave()}
+renderInv();
+
+/* saving */
+function bindSave(){$$("[data-save]").forEach(el=>{if(el._b)return;el._b=1;const v=store.get(el.dataset.save);if(v!==null)el.value=v;el.addEventListener("input",()=>store.set(el.dataset.save,el.value))})}
+bindSave();
+
+/* interactions */
+document.addEventListener("click",e=>{
+  const f=e.target.closest(".flip");if(f){f.classList.toggle("flipped");return}
+  const v=e.target.closest("[data-vote]");if(v){const s=v.querySelector("span");s.textContent=+s.textContent+1;return}
+  const r=e.target.closest("[data-rev]");if(r){const a=document.getElementById(r.dataset.rev);r.dataset.lbl=r.dataset.lbl||r.textContent;const on=a.classList.toggle("show");r.textContent=on?"Hide":r.dataset.lbl;return}
+  const st=e.target.closest("[data-stage]");if(st){const n=+st.dataset.stage;$$("[data-stage]").forEach(b=>{const on=+b.dataset.stage===n;b.setAttribute("aria-pressed",on);b.classList.toggle("ghost",!on)});$$(".stage").forEach(s=>s.classList.toggle("show",+s.dataset.s<=n));return}
+  const tm=e.target.closest("[data-team]");if(tm){team=tm.dataset.team;$$("[data-team]").forEach(b=>{const on=b===tm;b.setAttribute("aria-pressed",on);b.classList.toggle("ghost",!on)});renderInv();return}
+  const o=e.target.closest(".sort-item .opts button");if(o){const it=o.closest(".sort-item"),ok=o.textContent===it.dataset.a;$$("button",it).forEach(b=>b.classList.remove("right","wrong"));o.classList.add(ok?"right":"wrong");const fb=$(".fb",it);fb.innerHTML=(ok?"✅ Correct. ":"❌ Not quite — try again. ")+(ok?SORT.find(x=>x[2]===it.dataset.a)[3]:"");fb.classList.add("show");return}
+});
+$("#copyInv").onclick=()=>{let out="Lesson 17 — Laura Coffee investigation\n";["A","B"].forEach(t=>{out+=`\nPair ${t}\n`;INV.forEach(([h],i)=>out+=`${h}: ${store.get(`inv-${t}-${i}`)||""}\n`)});copy(out)};
+const exQ=["What is the claim?","What evidence would you need?","Would you share it? Explain why."];
+$("#copyExit").onclick=()=>copy(`Lesson 17 — Exit ticket\nName: ${$("[data-save=ex-name]").value}\n`+exQ.map((q,i)=>`${i+1}. ${q}\n${$(`[data-save=ex${i+1}]`).value}`).join("\n"));
+$("#clearExit").onclick=()=>{if(!confirm("Clear this exit ticket?"))return;["ex-name","ex1","ex2","ex3"].forEach(k=>{$(`[data-save=${k}]`).value="";store.set(k,"")})};
+
+/* navigation */
+const slides=$$(".slide");let cur=Math.min(+(store.get("slide")||0),slides.length-1);
+$("#dots").innerHTML=slides.map((s,i)=>`<button aria-label="Go to slide ${i+1}: ${s.getAttribute("aria-label")}"></button>`).join("");
+$$("#dots button").forEach((b,i)=>b.onclick=()=>go(i));
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle("on",j===cur));$$("#dots button").forEach((b,j)=>{b.classList.toggle("on",j===cur);b.classList.toggle("done",j<cur)});$("#count").textContent=`${cur+1} / ${slides.length}`;slides[cur].scrollTop=0;store.set("slide",cur);renderNotes();resetTimer()}
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+
+/* timer */
+let left=0,tick=null;
+function fmt(s){const a=Math.abs(s);return(s<0?"+":"")+Math.floor(a/60)+":"+String(a%60).padStart(2,"0")}
+function resetTimer(){clearInterval(tick);tick=null;left=+slides[cur].dataset.min*60;$("#timer").textContent="⏱ "+fmt(left);$("#timer").classList.remove("over")}
+$("#timer").onclick=()=>{if(tick){clearInterval(tick);tick=null;return}tick=setInterval(()=>{left--;$("#timer").textContent="⏱ "+fmt(left);$("#timer").classList.toggle("over",left<0)},1000)};
+
+/* teacher mode + notes */
+function setTeacher(on){document.body.classList.toggle("teacher",on);$("#tBtn").setAttribute("aria-pressed",on)}
+function renderNotes(){const n=NOTES[cur];$("#notes").innerHTML=`<h2>Slide ${cur+1} · ${slides[cur].getAttribute("aria-label")}</h2><b>${n.t}</b> · ${slides[cur].dataset.min} min
+<h4>Instructions</h4><ul>${n.do.map(x=>`<li>${x}</li>`).join("")}</ul><h4>Expected answers</h4><p>${n.ans}</p>${n.ccq.length?`<h4>CCQs</h4><ul>${n.ccq.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}<h4>Transition</h4><p>${n.tr}</p><p class="src">Keys: ←/→ or Space · T teacher mode · N notes · F fullscreen · Home/End</p>`}
+$("#tBtn").onclick=()=>setTeacher(!document.body.classList.contains("teacher"));
+$("#nBtn").onclick=()=>{const o=$("#notes").classList.toggle("open");$("#nBtn").setAttribute("aria-pressed",o)};
+document.addEventListener("keydown",e=>{
+  if(e.target.matches("textarea,input")){if(e.key==="Escape")e.target.blur();return}
+  if(e.target.closest(".flip")&&(e.key===" "||e.key==="Enter"))return;
+  const k=e.key;
+  if(k==="ArrowRight"||k==="PageDown"||k===" "){e.preventDefault();go(cur+1)}
+  else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();go(cur-1)}
+  else if(k==="Home")go(0);else if(k==="End")go(slides.length-1);
+  else if(k==="t"||k==="T")$("#tBtn").click();
+  else if(k==="n"||k==="N")$("#nBtn").click();
+  else if(k==="f"||k==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
+});
+go(cur);
+</script>
+</body>
+</html>

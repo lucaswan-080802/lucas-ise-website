@@ -7,6 +7,7 @@
   'use strict';
 
   var BASE = document.currentScript.src.replace(/[^/]*$/, ''); // …/shared/
+  document.head.appendChild(Object.assign(document.createElement('script'), { src: BASE + 'search.js' })); // search bar
 
   // Every activity the toolkit knows. `uses` is the content.json key it reads.
   var CATALOGUE = [
