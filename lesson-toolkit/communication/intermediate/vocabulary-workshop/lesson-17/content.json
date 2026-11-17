@@ -1,0 +1,58 @@
+{
+  "lesson": {
+    "number": "17",
+    "title": "The impact of *social media*",
+    "subtitle": "Influencers, misinformation and evidence",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "typeanswer", "complete", "sorting", "quiz", "speaking"],
+  "settings": {
+    "flashcards": { "mixed": true },
+    "speaking": { "seconds": 60, "record": true }
+  },
+  "vocab": [
+    { "word": "algorithm", "meaning_vi": "thuật toán", "definition_en": "Rules used to select or recommend content.", "example": "The algorithm keeps showing me similar videos." },
+    { "word": "misinformation", "meaning_vi": "thông tin sai lệch", "definition_en": "False or incorrect information.", "example": "Misinformation can spread quickly online." },
+    { "word": "credibility", "meaning_vi": "độ tin cậy", "definition_en": "The quality of being believable or trustworthy.", "example": "A large following does not guarantee credibility." },
+    { "word": "influence", "meaning_vi": "sức ảnh hưởng; ảnh hưởng đến", "definition_en": "The ability to affect people's opinions or actions.", "example": "Celebrities can influence buying decisions." },
+    { "word": "engagement", "meaning_vi": "lượt tương tác", "definition_en": "Interactions such as likes, comments and shares.", "example": "Controversial content can attract engagement." },
+    { "word": "perspective", "meaning_vi": "góc nhìn", "definition_en": "A way of seeing or thinking about something.", "example": "We should consider another perspective." },
+    { "word": "misleading claims", "meaning_vi": "tuyên bố gây hiểu lầm", "definition_en": "Statements that create a false or inaccurate impression.", "example": "Some advertisements make misleading claims.", "alt": ["misleading claim"] },
+    { "word": "credible", "meaning_vi": "đáng tin cậy", "definition_en": "Believable and trustworthy.", "example": "We should consult credible scientific sources." },
+    { "word": "fact-check", "meaning_vi": "kiểm chứng thông tin", "definition_en": "To verify whether information is accurate.", "example": "Fact-check the claim before sharing it.", "alt": ["fact check"] },
+    { "word": "complex ideas", "meaning_vi": "những ý tưởng phức tạp", "definition_en": "Ideas involving several connected parts.", "example": "Medical research often involves complex ideas.", "alt": ["complex idea"] }
+  ],
+  "sentences": [
+    { "full": "Influencers can spread misinformation very quickly.", "gapWord": "misinformation" },
+    { "full": "Some advertisements make misleading claims about health.", "gapWord": "misleading" },
+    { "full": "Always check source credibility before you believe a post.", "gapWord": "credibility" },
+    { "full": "We should fact-check information before sharing it.", "gapWord": "fact-check" },
+    { "full": "Good thinkers consider different perspectives.", "gapWord": "perspectives" },
+    { "full": "The algorithm keeps showing me similar videos.", "gapWord": "algorithm" }
+  ],
+  "sorting": [
+    { "prompt": "Fact, opinion or evidence?", "groups": {
+      "Fact (can be verified)": ["This video has 500,000 views.", "The coffee contains cordyceps powder.", "The post was shared one million times."],
+      "Opinion": ["This is the best coffee in Vietnam.", "This influencer is so inspiring.", "Her advice is amazing."],
+      "Evidence": ["A controlled clinical study compared the drink with a placebo.", "Doctors reviewed several published studies.", "An independent lab tested the product."]
+    } }
+  ],
+  "questions": [
+    { "prompt": "What is a misfluencer?", "options": ["An influencer who never advertises", "Someone who spreads misinformation through online influence", "An influencer with very few followers"], "answer": 1 },
+    { "prompt": "Why might people believe misleading claims?", "options": ["Confidence and popularity can create trust", "Every influencer is a trained expert", "Popular posts are always scientifically tested"], "answer": 0 },
+    { "prompt": "What is the best response to a surprising health claim?", "options": ["Share it immediately", "Trust the number of likes", "Check the original source and scientific evidence"], "answer": 2 },
+    { "prompt": "A coffee contains a healthy ingredient. What does this prove?", "options": ["The coffee can cure illnesses", "Only that the ingredient is in the coffee", "The coffee helps you live longer"], "answer": 1, "explanation": "An ingredient list shows what is in a product, not that the product has medical benefits." },
+    { "prompt": "Does a celebrity endorsement count as scientific evidence?", "options": ["Yes, if the celebrity is famous", "Yes, if the video has many likes", "No, we need reliable research"], "answer": 2 }
+  ],
+  "speakingPrompts": [
+    "Have you ever believed something online that later turned out to be false?",
+    "Why isn't a million likes enough to prove that something is *true*?",
+    "Who is responsible for checking information: users, influencers or platforms?",
+    "Should social media platforms remove *misleading content*? Why or why not?",
+    "A TikToker says a supplement can improve your memory in three days. Would you share it? Explain."
+  ]
+}
