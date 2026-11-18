@@ -1,0 +1,39 @@
+{
+  "lesson": {
+    "number": "U7",
+    "title": "How was your trip to *Florida*?",
+    "subtitle": "Talk about your childhood and a past trip with was, were and could",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "complete", "unjumble", "quiz"],
+  "settings": { "flashcards": { "mixed": true }, "complete": { "extraWords": ["am", "is", "can"] } },
+  "vocab": [
+    { "word": "was", "meaning_vi": "đã là / đã ở (I, he, she, it)", "definition_en": "The past of am and is. Use it with I, he, she and it.", "example": "I was tired yesterday." },
+    { "word": "were", "meaning_vi": "đã là / đã ở (you, we, they)", "definition_en": "The past of are. Use it with you, we and they.", "example": "We were at school last Monday." },
+    { "word": "wasn't", "meaning_vi": "đã không (I, he, she, it)", "definition_en": "was not", "example": "She wasn't tired." },
+    { "word": "weren't", "meaning_vi": "đã không (you, we, they)", "definition_en": "were not", "example": "Weren't you born in America?" },
+    { "word": "could", "meaning_vi": "đã có thể", "definition_en": "Past ability: could + base verb.", "example": "I could swim when I was six." },
+    { "word": "couldn't", "meaning_vi": "đã không thể", "definition_en": "could not: no ability in the past.", "example": "I couldn't ride a bike." }
+  ],
+  "sentences": [
+    { "full": "I was born in Hanoi.", "gapWord": "was" },
+    { "full": "Where were you born?", "gapWord": "were" },
+    { "full": "I could swim at eight.", "gapWord": "could" },
+    { "full": "How was your trip?", "gapWord": "was" },
+    { "full": "They were happy yesterday.", "gapWord": "were" },
+    { "full": "She wasn't tired.", "gapWord": "wasn't" },
+    { "full": "What was the hotel like?", "gapWord": "was" },
+    { "full": "I couldn't ride a bike.", "gapWord": "couldn't" }
+  ],
+  "questions": [
+    { "prompt": "I ___ born in 2005.", "options": ["am", "was", "were", "is"], "answer": "was", "explanation": "Born is about the past. With I, use was." },
+    { "prompt": "They ___ happy yesterday.", "options": ["was", "are", "were", "is"], "answer": "were", "explanation": "Yesterday = past. With they, use were." },
+    { "prompt": "___ you at home last night?", "options": ["Was", "Were", "Are", "Did"], "answer": "Were", "explanation": "Past question with you: Were you …?" },
+    { "prompt": "I could ___ when I was six.", "options": ["swam", "swimming", "swim", "swims"], "answer": "swim", "explanation": "could + base verb: could swim." },
+    { "prompt": "What was the hotel ___?", "options": ["like", "liked", "likes", "to like"], "answer": "like", "explanation": "What was … like? asks for a description." }
+  ]
+}
