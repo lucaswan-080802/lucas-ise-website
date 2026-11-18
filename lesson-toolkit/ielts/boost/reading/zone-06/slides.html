@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zone 06 · Writer's Opinion, Inference &amp; Paraphrasing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF7; --card:#FFFFFF; --ink:#1E201F; --mute:#5E6160; --line:#DCDEDD; --soft:#F4F5F5;
+  --y:#F6CC16; --y1:#FEF6DA; --y0:#FFFBEA; --gold:#7A5F00; --gold2:#B08C06;
+  --ok:#2E7D4F; --ok-l:#E4F3E8; --bad:#D2483B; --bad-l:#FBEDEB;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;font-size:clamp(15px,1.22vw,20px);line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+.slide{display:none;position:absolute;inset:0 0 62px 0;padding:clamp(16px,2.8vh,34px) clamp(16px,4.5vw,72px);overflow:auto;flex-direction:column;gap:clamp(10px,1.6vh,16px)}
+.slide.on{display:flex;animation:in .2s ease}
+.slide>*{flex-shrink:0}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+h1{font-size:clamp(34px,4.2vw,64px);line-height:1.08;font-weight:800}
+h2{font-size:clamp(24px,2.4vw,38px);line-height:1.15;font-weight:800}
+h3{font-size:clamp(17px,1.4vw,22px);font-weight:700}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head .time{margin-left:auto;color:var(--mute);font-weight:600;font-size:.82em;white-space:nowrap}
+.stage{font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.src{display:inline-block;font-size:.62em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;vertical-align:middle}
+.src.ws{background:var(--ink);color:var(--y)}
+.src.tc{background:var(--y1);color:var(--gold);border:1.5px solid var(--gold2)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:clamp(12px,1.5vw,20px)}
+.row{display:flex;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;align-items:flex-start}
+.grow{flex:1 1 320px;min-width:0}
+.btn{background:var(--ink);color:#fff;font-weight:700;padding:8px 15px;border-radius:12px;font-size:.86em}
+.btn:hover{background:#454847}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--y0)}
+.btn.on,.btn.ghost.on{background:var(--y);color:var(--ink);border-color:var(--y)}
+.btn.sm{padding:5px 11px;font-size:.76em;border-radius:10px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mute)}
+.hl{background:linear-gradient(transparent 55%,var(--y) 55%);padding:0 .1em}
+.t{display:none!important}
+body.teacher .t{display:revert!important}
+body.teacher .t.flex{display:flex!important}
+.ans{display:none;color:var(--ok);font-weight:600;font-size:.92em;margin-top:4px}
+.ans.show{display:block}
+.fb{min-height:1.4em;font-weight:600;font-size:.9em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.pill{display:inline-flex;gap:6px;flex-wrap:wrap}
+.ch{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 13px;font-weight:700;font-size:.82em}
+.ch.sel{border-color:var(--ink);background:var(--y1)}
+.ch.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.ch.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+table.tb{width:100%;border-collapse:collapse;font-size:.92em}
+.tb th,.tb td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb th{font-size:.78em;text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+textarea.box,input.box{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;resize:vertical}
+textarea.box:focus,input.box:focus{border-color:var(--gold2);outline:none}
+
+/* title */
+.title{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,3vw,48px);align-items:center;flex:1}
+.title img{width:100%;border-radius:20px;object-fit:cover;aspect-ratio:6/5;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.zone{display:inline-block;background:var(--y);font-weight:800;padding:4px 14px;border-radius:999px;font-size:.8em;letter-spacing:.08em}
+.goals{list-style:none;display:grid;gap:10px;margin-top:18px}
+.goals li{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:1.05em}
+.goals b{flex:none;width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--y);display:grid;place-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.78em;font-weight:600;color:var(--mute)}
+
+/* TPR */
+.abc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.abc button{border-radius:18px;padding:14px;border:3px solid var(--line);background:#fff;text-align:left;transition:transform .12s}
+.abc button b{display:block;font-size:2.2em;line-height:1}
+.abc button span{font-weight:600;font-size:.9em}
+.abc button[data-v="A"] b{color:var(--ink)}.abc button[data-v="B"] b{color:var(--gold2)}.abc button[data-v="C"] b{color:var(--bad)}
+.abc button.sel{border-color:var(--ink);background:var(--y1)}
+.abc button.right{border-color:var(--ok);box-shadow:0 0 0 4px var(--ok-l);transform:scale(1.02)}
+.quote{font-size:clamp(24px,2.6vw,42px);font-weight:600;line-height:1.3;text-align:center;padding:clamp(16px,3vh,34px) 20px}
+.quote mark{background:transparent;transition:background .2s}
+.quote.reveal mark{background:var(--y);border-radius:6px;padding:0 .12em}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.cur{background:var(--ink)}.dots i.done{background:var(--gold2)}
+
+/* YNNG guide */
+.ynng{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ynng>div{border-radius:16px;padding:14px;border:1.5px solid var(--line);background:#fff}
+.ynng h3{font-size:1.5em}
+.ynng .y h3{color:var(--ok)}.ynng .n h3{color:var(--bad)}.ynng .g h3{color:var(--gold)}
+.ynng p{font-size:.88em}
+.ynng em{display:block;margin-top:6px;font-weight:700;font-style:normal}
+.extract{background:var(--y0);border-left:6px solid var(--y);border-radius:12px;padding:12px 16px;font-size:1.02em}
+.extract.big{font-size:1.06em}
+.sent{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.sent:last-child{border-bottom:0}
+.sent p{font-weight:600}
+.sent .ans,.sent .fb{grid-column:1/-1;margin:0}
+
+/* vocab match */
+.match{display:grid;grid-template-columns:1fr 1.6fr;gap:14px}
+.mcol{display:grid;gap:10px}
+.mi{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;text-align:left;font-weight:600}
+.mi.w{font-size:1.15em;font-weight:800}
+.mi.sel{border-color:var(--ink);background:var(--y1)}
+.mi.done{border-color:var(--ok);background:var(--ok-l);color:var(--ok);cursor:default}
+.mi.no{border-color:var(--bad);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.mi small{display:block;font-weight:500;color:var(--mute);font-size:.78em}
+
+/* reading */
+.read{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(12px,1.6vw,22px);align-items:start}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.ptab{width:40px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:800}
+.ptab.all{width:auto;padding:0 12px}
+.ptab.on{background:var(--ink);color:var(--y);border-color:var(--ink)}
+.passage{font-size:clamp(15px,1.25vw,20px);line-height:1.62;max-height:calc(100vh - 62px - 250px);min-height:200px;overflow:auto;padding-right:6px}
+.qlist{max-height:calc(100vh - 62px - 250px);overflow:auto}
+.passage .para{display:none}
+.passage.all .para,.passage .para.on{display:block}
+.passage.all .para{margin-bottom:10px}
+.passage .pl{font-weight:800;color:var(--gold);margin-right:6px}
+.passage .s{cursor:pointer;border-radius:4px;transition:background .15s}
+.passage .s:hover{background:var(--soft)}
+.passage .s.mk{background:var(--y)}
+.passage .s.ev{box-shadow:inset 0 -3px 0 var(--ok);background:var(--ok-l)}
+.qlist{display:grid;gap:8px}
+.qi{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
+.qi p{font-size:.86em;font-weight:600;margin-bottom:5px}
+.clock{font-size:clamp(26px,2.6vw,40px);font-weight:800;font-variant-numeric:tabular-nums}
+.clock.end{color:var(--bad)}
+.timerbox{display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:6px 14px}
+.timerbox .btn{background:var(--y);color:var(--ink)}
+.timerbox .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+
+/* debrief */
+.db{display:grid;grid-template-columns:2.2em 1fr auto auto;gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.db .n{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--y);display:grid;place-items:center;font-weight:800;font-size:.8em}
+.db p{font-size:.85em;font-weight:600}
+.db .mine{font-size:.78em;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.db .mine.ok{background:var(--ok-l);color:var(--ok)}.db .mine.no{background:var(--bad-l);color:var(--bad)}
+.db .ans{grid-column:2/-1;margin:0}
+.note{background:var(--y0);border:1.5px solid var(--y);border-radius:14px;padding:10px 14px;font-size:.86em}
+
+/* paraphrase */
+.tech{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tech .card h3{margin-bottom:6px}
+.tech p{font-size:.86em}
+.tech .o{color:var(--mute)}
+.tech .p b{background:var(--y);padding:0 .15em;border-radius:3px}
+.pp{display:grid;grid-template-columns:1fr 1.15fr;gap:4px 14px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.pp .inrow{display:flex;gap:8px;align-items:center}
+.pp .inrow input{padding:5px 10px}
+.tech .card{padding:10px 14px}
+.pp .orig{font-weight:700}
+.pp .ans{grid-column:1/-1}
+
+/* writing */
+.prompt{background:var(--ink);color:#fff;border-radius:20px;padding:clamp(18px,2.5vw,34px);font-size:clamp(20px,2vw,32px);line-height:1.4;font-weight:600}
+.prompt .k{transition:background .2s,color .2s;border-radius:6px;padding:0 .1em}
+.prompt.an .k{background:var(--y);color:var(--ink)}
+.prompt .task{display:block;margin-top:12px;color:var(--y);font-weight:800}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.colz{border:2.5px dashed var(--line);border-radius:16px;padding:12px;min-height:170px;background:#fff;cursor:pointer}
+.colz.over{background:var(--y0)}
+.colz h3{margin-bottom:8px}
+.colz .in{display:flex;flex-wrap:wrap;gap:8px}
+.idea{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:12px;background:#fff;border:2px solid var(--ink);font-weight:600;font-size:.88em;cursor:grab;user-select:none}
+.idea.sel{background:var(--y);border-color:var(--y)}
+.idea.ok{border-color:var(--ok);background:var(--ok-l)}
+.idea.no{border-color:var(--bad);background:var(--bad-l)}
+.idea.own{border-style:dashed}
+.ibank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:14px;background:var(--soft);min-height:52px}
+.ml{display:grid;gap:10px}
+.ml .s{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.ml .s p{font-size:.98em}
+.ml .s.ok{border-color:var(--ok);background:var(--ok-l)}
+.ml .s.no{border-color:var(--bad)}
+.lab{display:flex;gap:5px;flex-wrap:wrap}
+.editor{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;align-items:start}
+.editor textarea{min-height:min(40vh,330px);font-size:1.05em;line-height:1.6}
+.wc{font-weight:800;font-size:1.1em}
+.wc.low{color:var(--gold2)}.wc.good{color:var(--ok)}.wc.high{color:var(--bad)}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:.92em;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--ink);flex:none;margin-top:3px}
+.scaf{background:var(--y0);border-radius:12px;padding:10px 14px;font-size:.9em}
+.hw{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.hw .card h3{margin-bottom:4px}
+.hw .card p,.hw .card li{font-size:.86em}
+.hw ul{padding-left:18px}
+
+/* bar & notes */
+.bar{position:fixed;left:0;right:0;bottom:0;height:62px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;padding:0 14px;z-index:20}
+.bar button{color:#fff;padding:7px 11px;border-radius:9px;font-weight:700;font-size:.82em}
+.bar button:hover{background:rgba(255,255,255,.12)}
+.bar .on{background:var(--y)!important;color:var(--ink)!important}
+.bar .count{font-variant-numeric:tabular-nums;font-weight:700;min-width:4.4em;text-align:center;font-size:.85em}
+.bar .sp{flex:1}
+.bar .st{font-size:.78em;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tm{font-variant-numeric:tabular-nums;min-width:5.8em}
+#tm.end{background:var(--bad)!important;color:#fff!important}
+.prog{position:fixed;left:0;bottom:62px;height:5px;background:var(--y);z-index:21;transition:width .25s}
+#notes{position:fixed;right:0;top:0;bottom:62px;width:min(460px,92vw);background:#fff;border-left:4px solid var(--y);box-shadow:-10px 0 30px rgba(0,0,0,.12);padding:22px;overflow:auto;transform:translateX(105%);transition:transform .25s;z-index:30;font-size:.84em}
+#notes.open{transform:none}
+#notes h3{margin:12px 0 6px}
+#notes h3:first-child{margin-top:0}
+#notes p,#notes li{margin-bottom:6px}
+#notes ul,#notes ol{padding-left:18px}
+.tmode{position:fixed;top:10px;right:14px;background:var(--y);color:var(--ink);font-weight:800;font-size:.68em;padding:4px 10px;border-radius:999px;z-index:25;letter-spacing:.08em;display:none}
+body.teacher .tmode{display:block}
+
+@media (max-width:900px){
+  .title,.read,.match,.editor,.cols,.tech,.ynng,.abc,.hw,.pp{grid-template-columns:1fr}
+  .bar .st{display:none}
+}
+</style>
+</head>
+<body>
+<div class="tmode">TEACHER MODE</div>
+
+<!-- 1 TITLE -->
+<section class="slide" data-min="1" data-n="0" data-stage="Stage 1 · Warm-up (10')">
+  <div class="title">
+    <div>
+      <span class="zone">ZONE 06 · IELTS 5.0–6.0</span>
+      <h1 style="margin-top:12px">Writer's Opinion, Inference &amp; Paraphrasing</h1>
+      <p class="muted" style="margin-top:6px;font-size:1.05em">IELTS Reading + Writing Task 2 · 120 minutes</p>
+      <ul class="goals">
+        <li><b>1</b>Tell the writer's opinion apart from other people's opinions.</li>
+        <li><b>2</b>Answer YES / NO / NOT GIVEN with evidence from the text.</li>
+        <li><b>3</b>Paraphrase ideas and write one Task 2 body paragraph.</li>
+      </ul>
+      <div class="chips"><span class="chip">Notice</span><span class="chip">Understand</span><span class="chip">Apply</span><span class="chip">Explain</span><span class="chip">Rewrite</span><span class="chip">Produce</span></div>
+    </div>
+    <img src="bridge.jpg" alt="A wooden bridge — building the bridge from what the writer says to what the writer means">
+  </div>
+</section>
+
+<!-- 2 TPR WHOSE VOICE -->
+<section class="slide" data-min="9" data-n="1" data-stage="Stage 1 · Warm-up (10')">
+  <div class="head"><div><div class="stage">Stage 1 · TPR warm-up</div><h2>Whose voice is this?</h2></div><span class="src ws">Worksheet · Task 1</span><span class="time">0–10'</span></div>
+  <div class="abc" id="abc">
+    <button data-v="A"><b>A</b><span>The writer's own view</span></button>
+    <button data-v="B"><b>B</b><span>Someone else's view (reported)</span></button>
+    <button data-v="C"><b>C</b><span>Partly agreed, then challenged</span></button>
+  </div>
+  <div class="card">
+    <div class="tools" style="justify-content:space-between"><span class="muted" id="vNum" style="font-weight:700"></span><span class="dots" id="vDots"></span></div>
+    <div class="quote" id="vQuote"></div>
+    <div class="fb" id="vFb" style="text-align:center;font-size:1.05em"></div>
+    <div class="tools" style="justify-content:center;margin-top:8px">
+      <button class="btn ghost sm" id="vPrev">◀ Back</button>
+      <button class="btn sm t" id="vRev">Reveal answer + signal</button>
+      <button class="btn ghost sm" id="vNext">Next ▶</button>
+      <button class="btn ghost sm t" id="vReset">↺ Reset</button>
+    </div>
+  </div>
+  <p class="muted" style="font-size:.8em">Move to the A, B or C sign. Then ask: <b>"Which words helped you decide?"</b></p>
+</section>
+
+<!-- 3 YNNG GUIDE -->
+<section class="slide" data-min="12" data-n="2" data-stage="Stage 2 · YES / NO / NOT GIVEN (12')">
+  <div class="head"><div><div class="stage">Stage 2 · Understand</div><h2>YES / NO / NOT GIVEN</h2></div><span class="src tc">Teacher-created</span><span class="time">10–22'</span></div>
+  <div class="ynng">
+    <div class="y"><h3>YES</h3><p>The statement <b>agrees</b> with the writer's position.</p><em>Does the writer support this idea?</em></div>
+    <div class="n"><h3>NO</h3><p>The statement <b>contradicts</b> the writer's position.</p><em>Does the writer say the opposite?</em></div>
+    <div class="g"><h3>NOT GIVEN</h3><p>We <b>cannot know</b> the writer's position.</p><em>Is there enough evidence?</em></div>
+  </div>
+  <div class="extract big"><b>Source:</b> "<span class="s1">Critics argue</span> that online learning reduces social interaction. <span class="s1">However</span>, online platforms can offer meaningful opportunities for collaboration."</div>
+  <div class="card" id="ynEx"></div>
+  <p class="muted" style="font-size:.82em">⚠️ The writer's view is not always the view of everyone mentioned in the passage.</p>
+</section>
+
+<!-- 4 OFFSHORE WIND -->
+<section class="slide" data-min="15" data-n="3" data-stage="Stage 3 · Guided practice (15')">
+  <div class="head"><div><div class="stage">Stage 3 · Apply</div><h2>Safe inference or overreach?</h2></div><span class="src ws">Worksheet · Task 2</span><span class="time">22–37'</span></div>
+  <div class="extract" id="wind"><b>Extract:</b> <span class="s" data-k="1">"The cost of offshore wind generation has fallen by more than 70 per cent over the past decade, making it competitive with conventional gas generation in most markets.</span> <span class="s" data-k="2">Despite this, permitting processes for new offshore wind installations in several major economies average between five and ten years, a timeline that engineers consider incompatible with the pace of transition that climate targets require.</span> <span class="s" data-k="3">The industry has consistently identified regulatory delay as the primary barrier to faster deployment."</span></div>
+  <div class="row" style="font-size:.82em"><span><b style="background:var(--y);padding:0 .3em;border-radius:4px">SAFE</b> = the text logically supports it (connect two sentences).</span><span><b style="background:var(--bad-l);color:var(--bad);padding:0 .3em;border-radius:4px">OVERREACH</b> = it sounds possible, but the text does not support it.</span></div>
+  <div class="card" id="windQs"></div>
+  <p class="muted" style="font-size:.8em">Explain: <b>"The text says ___, so we can infer ___. However, it does not say ___."</b></p>
+</section>
+
+<!-- 5 VOCAB -->
+<section class="slide" data-min="2" data-n="4" data-stage="Stage 4 · Reading (23')">
+  <div class="head"><div><div class="stage">Stage 4 · Vocabulary bridge</div><h2>Match the words</h2></div><span class="src tc">Teacher-created</span><span class="time">37–39'</span></div>
+  <p class="muted" style="font-size:.85em">Tap a word, then tap its meaning. All five words are in the GDP passage.</p>
+  <div class="match"><div class="mcol" id="mW"></div><div class="mcol" id="mD"></div></div>
+  <div class="tools"><span class="fb" id="mFb"></span><button class="btn ghost sm" id="mReset">↺ Reset</button></div>
+</section>
+
+<!-- 6 GDP READING -->
+<section class="slide" data-min="10" data-n="5" data-stage="Stage 4 · Reading (23')">
+  <div class="head"><div><div class="stage">Stage 4 · Timed reading</div><h2>The Limits of GDP as a Measure of Progress</h2></div><span class="src ws">Worksheet · Task 3</span><span class="time">39–49'</span></div>
+  <div class="read">
+    <div class="card">
+      <div class="tools" style="justify-content:space-between">
+        <div class="ptabs" id="ptabs"></div>
+        <button class="btn ghost sm" id="hlClear">Clear highlights</button>
+      </div>
+      <div class="passage" id="passage"></div>
+      <p class="muted" style="font-size:.74em;margin-top:6px">Tap a sentence to highlight your evidence.</p>
+    </div>
+    <div>
+      <div class="timerbox" style="margin-bottom:10px"><span>⏱</span><span class="clock" id="rClock">7:00</span><span style="flex:1;font-size:.8em">Skim 3' → answer 7'</span><button class="btn sm" id="rStart">▶ Start 7'</button><button class="btn ghost sm" id="rReset">↺</button></div>
+      <p style="font-size:.8em;font-weight:700;margin-bottom:6px">Do the statements agree with the claims of the writer?</p>
+      <div class="qlist" id="qlist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 DEBRIEF -->
+<section class="slide" data-min="11" data-n="6" data-stage="Stage 4 · Reading (23')">
+  <div class="head"><div><div class="stage">Stage 4 · Explain</div><h2>Debrief: find the evidence</h2></div><span class="src ws">Task 3 answers</span><span class="time">49–60'</span></div>
+  <p class="muted" style="font-size:.82em">Pairs: which paragraph proves each answer? Tap the letter. Then the teacher reveals the answer.</p>
+  <div class="card" id="dbList" style="padding-top:4px;padding-bottom:4px"></div>
+  <div class="row">
+    <div class="note grow"><b>Q3 — reported, then adopted.</b> The criticism starts with <i>environmental economists</i>, but the writer continues it in their own words: "This <b>asymmetry</b> between what GDP measures and what it <b>misses</b>…" → YES.</div>
+    <div class="note grow"><b>Q4 NO vs Q6 NOT GIVEN.</b> Q4: "not to <b>abandon</b> it" directly contradicts "immediately <b>replaced</b>" → NO. Q6: the OECD index is only mentioned; its accuracy is never judged → NOT GIVEN.</div>
+  </div>
+</section>
+
+<!-- 8 PARAPHRASE -->
+<section class="slide" data-min="20" data-n="7" data-stage="Stage 5 · Paraphrasing (20')">
+  <div class="head"><div><div class="stage">Stage 5 · Rewrite</div><h2>Paraphrasing toolkit</h2></div><span class="src tc">Teacher-created</span><span class="time">60–80'</span></div>
+  <div class="tech">
+    <div class="card"><h3>1 · Synonyms</h3><p class="o">Economic growth improves living standards.</p><p class="p">→ Economic <b>development</b> <b>enhances</b> <b>people's quality of life</b>.</p></div>
+    <div class="card"><h3>2 · Restructure</h3><p class="o">Governments invest in public transport to reduce car dependency.</p><p class="p">→ <b>Car dependency can be reduced through</b> government investment in public transport.</p></div>
+    <div class="card"><h3>3 · Change word form</h3><p class="o">The government should <u>regulate</u> companies.</p><p class="p">→ <b>Government regulation</b> of companies <b>is necessary</b>.</p></div>
+  </div>
+  <div class="card" style="padding-top:4px;padding-bottom:4px">
+    <div class="tools" style="justify-content:space-between;padding-top:8px"><h3>Your turn: rewrite each sentence</h3><span class="tools"><button class="btn ghost sm" id="ppCopy">Copy my answers</button><button class="btn sm t" id="ppAll">Show all models</button></span></div>
+    <div id="ppList"></div>
+  </div>
+  <p class="muted" style="font-size:.8em">Same meaning ✓ · correct grammar ✓ · natural word partners ✓ — a new word that changes the meaning ✗</p>
+</section>
+
+<!-- 9 PROMPT -->
+<section class="slide" data-min="1" data-n="8" data-stage="Stage 6 · Writing Task 2 (30')">
+  <div class="head"><div><div class="stage">Stage 6 · Reading → Writing</div><h2>IELTS Writing Task 2</h2></div><span class="src tc">Discussion essay</span><span class="time">80–81'</span></div>
+  <div class="prompt" id="prompt">Some people believe that a country's success should be measured mainly by <span class="k">economic growth</span>, while others argue that <span class="k">citizens' wellbeing</span> is a more important measure.<span class="task">Discuss both views and give your own opinion.</span></div>
+  <div class="tools"><button class="btn ghost" id="promptBtn">🔍 Show the key parts</button></div>
+  <div class="card"><b>Today:</b> write <b>one body paragraph</b> (90–110 words) that supports <span class="hl">citizens' wellbeing</span>. Use ideas and words from the GDP passage.</div>
+</section>
+
+<!-- 10 BRAINSTORM -->
+<section class="slide" data-min="4" data-n="9" data-stage="Stage 6 · Writing Task 2 (30')">
+  <div class="head"><div><div class="stage">Stage 6 · Brainstorm</div><h2>GDP or citizens' wellbeing?</h2></div><span class="src tc">Teacher-created</span><span class="time">81–85'</span></div>
+  <p class="muted" style="font-size:.84em">Why might GDP miss wellbeing? · What makes a country a good place to live? · Can a rich country have serious social problems?</p>
+  <div class="ibank" id="iBank"></div>
+  <div class="cols">
+    <div class="colz" data-col="g"><h3>📈 Economic growth (GDP)</h3><div class="in"></div></div>
+    <div class="colz" data-col="w"><h3>💚 Citizens' wellbeing</h3><div class="in"></div></div>
+  </div>
+  <div class="tools"><input class="box" id="iNew" placeholder="Add your own idea…" style="max-width:340px"><button class="btn ghost sm" id="iAdd">+ Add</button><button class="btn sm" id="iCheck">Check</button><button class="btn ghost sm" id="iReset">↺ Reset</button><span class="fb" id="iFb"></span></div>
+</section>
+
+<!-- 11 STRUCTURE -->
+<section class="slide" data-min="5" data-n="10" data-stage="Stage 6 · Writing Task 2 (30')">
+  <div class="head"><div><div class="stage">Stage 6 · Model paragraph</div><h2>Label the four parts</h2></div><span class="src tc">Teacher-created model · about band 6</span><span class="time">85–90'</span></div>
+  <p class="muted" style="font-size:.84em">Topic sentence → Explanation → Example → Link. Tap a label for each sentence.</p>
+  <div class="ml" id="ml"></div>
+  <div class="tools"><button class="btn" id="mlCheck">Check</button><button class="btn ghost" id="mlReset">↺ Reset</button><span class="fb" id="mlFb"></span></div>
+</section>
+
+<!-- 12 WRITING -->
+<section class="slide" data-min="12" data-n="11" data-stage="Stage 6 · Writing Task 2 (30')">
+  <div class="head"><div><div class="stage">Stage 6 · Produce</div><h2>Write your body paragraph</h2></div><span class="time">90–102'</span></div>
+  <div class="editor">
+    <div>
+      <textarea class="box" id="wr" placeholder="One reason why citizens' wellbeing is more important is that…"></textarea>
+      <div class="tools" style="margin-top:8px;justify-content:space-between">
+        <span><span class="wc" id="wc">0</span> <span class="muted">words · target 90–110</span></span>
+        <span class="tools"><button class="btn ghost sm" id="scBtn">Show scaffold</button><button class="btn ghost sm" id="wrCopy">Copy</button><button class="btn ghost sm" id="wrClear">↺ Clear</button></span>
+      </div>
+      <div class="scaf" id="scaf" style="display:none;margin-top:8px">"One reason why <b>…</b> is more important is that <b>…</b>. This is because <b>…</b>. For example, <b>…</b>. Therefore, <b>…</b>."</div>
+    </div>
+    <div>
+      <div class="timerbox" style="margin-bottom:10px"><span>⏱</span><span class="clock" id="wClock">12:00</span><span style="flex:1"></span><button class="btn sm" id="wStart">▶ Start</button><button class="btn ghost sm" id="wReset">↺</button></div>
+      <div class="card" style="padding:8px 14px">
+        <h3 style="margin-bottom:4px">Before you finish</h3>
+        <label class="ck"><input type="checkbox">My topic sentence gives one main idea.</label>
+        <label class="ck"><input type="checkbox">I explain <b>why</b> (This is because…).</label>
+        <label class="ck"><input type="checkbox">I give a specific example (For example…).</label>
+        <label class="ck"><input type="checkbox">My last sentence links back (Therefore…).</label>
+        <label class="ck"><input type="checkbox">I used one paraphrase from today.</label>
+      </div>
+      <p class="muted" style="font-size:.74em;margin-top:6px">No automatic band score — your teacher and partner give feedback.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 PEER FEEDBACK -->
+<section class="slide" data-min="8" data-n="12" data-stage="Stage 6 · Writing Task 2 (30')">
+  <div class="head"><div><div class="stage">Stage 6 · Peer feedback</div><h2>Check your partner's paragraph</h2></div><span class="src tc">Teacher-created</span><span class="time">102–110'</span></div>
+  <div class="row">
+    <div class="card grow" id="peer"></div>
+    <div class="card grow">
+      <label style="font-weight:700">⭐ One strength<textarea class="box" data-keep="pStr" rows="3" style="margin-top:4px"></textarea></label>
+      <label style="font-weight:700;display:block;margin-top:10px">🔧 One suggestion<textarea class="box" data-keep="pSug" rows="3" style="margin-top:4px"></textarea></label>
+      <div class="tools" style="margin-top:10px"><span class="fb" id="peerScore"></span><button class="btn ghost sm" id="peerReset">↺ Next partner</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 EXIT -->
+<section class="slide" data-min="10" data-n="13" data-stage="Stage 7 · Feedback + exit ticket (10')">
+  <div class="head"><div><div class="stage">Stage 7 · Exit ticket</div><h2>Three quick checks</h2></div><span class="src tc">Teacher-created</span><span class="time">110–120'</span></div>
+  <div class="card">
+    <p style="font-weight:700">1. "Some researchers believe online learning is ineffective. However, it can provide valuable learning opportunities."</p>
+    <p class="muted" style="font-size:.9em">Does the writer believe online learning can be valuable?</p>
+    <div class="pill" id="ex1" style="margin-top:6px"><button class="ch">YES</button><button class="ch">NO</button><button class="ch">NOT GIVEN</button></div>
+    <div class="fb" id="ex1fb"></div>
+  </div>
+  <div class="card">
+    <p style="font-weight:700">2. Paraphrase: "Economic growth does not always improve people's lives."</p>
+    <input class="box" data-keep="ex2" style="margin-top:6px" placeholder="Write your paraphrase…">
+    <div class="ans" id="ex2a">Model: A rise in national income does not necessarily make people's lives better.</div>
+    <button class="btn sm t" data-rev="ex2a" style="margin-top:6px">Reveal model</button>
+  </div>
+  <div class="card">
+    <p style="font-weight:700">3. Complete: "One reason why governments should invest in education is that …"</p>
+    <input class="box" data-keep="ex3" style="margin-top:6px" placeholder="…">
+  </div>
+  <div class="tools"><button class="btn" id="exCopy">Copy my answers</button><button class="btn ghost" id="exClear">↺ Clear for next student</button></div>
+</section>
+
+<!-- 15 HOMEWORK -->
+<section class="slide" data-min="0" data-n="14" data-stage="Homework">
+  <div class="head"><div><div class="stage">After class</div><h2>Homework</h2></div><span class="src ws">Worksheet · Zone 06</span></div>
+  <div class="hw">
+    <div class="card"><h3>Task 4 · Locate the Bridge</h3><p>GDP passage — both statements. For each, write the <b>two sentences</b> (paragraph + key words) that give the answer.</p><ul><li>Natural capital depletion counted as income is a flaw in GDP.</li><li>New Zealand's budget framework creates different policy incentives.</li></ul></div>
+    <div class="card"><h3>Task 5 · Complete the Inference Chain</h3><p>Write the implied bridge for all <b>three rows</b>:</p><ul><li>Car-dependent urban form ↔ concentrated costs of policy changes</li><li>1951 Refugee Convention ↔ climate displacement</li><li>GDP incentives ↔ New Zealand's Wellbeing Budget</li></ul></div>
+    <div class="card"><h3>Practice · Passage 1: The Planetary Boundaries Framework</h3><p>Read paragraphs A–E. Answer <b>Yes / No / Not Given Q1–6</b>.</p><p class="muted">⭐ Optional (stronger students): Multiple Choice Q7–8.</p></div>
+    <div class="card"><h3>Writing Task 2 · Second body paragraph</h3><p>90–110 words explaining <b>why GDP is useful</b>. Use topic sentence → explanation → example → link.</p></div>
+  </div>
+  <p class="muted" style="font-size:.8em">Not this week: Task 6, the AI governance passage, Car Dependency and Refugee Framework passages.</p>
+</section>
+
+<div class="prog" id="prog"></div>
+<nav class="bar">
+  <button id="prev" aria-label="Previous slide">◀</button>
+  <span class="count" id="count"></span>
+  <button id="next" aria-label="Next slide">▶</button>
+  <span class="st" id="stageLbl"></span>
+  <span class="sp"></span>
+  <button id="tm" title="Start or pause the slide timer">⏱ 0:00</button>
+  <button id="tmReset" title="Reset timer">↺</button>
+  <button id="tBtn" title="Teacher mode (T)">T</button>
+  <button id="nBtn" title="Teacher notes (N)">Notes</button>
+  <button id="fBtn" title="Fullscreen (F)">⛶</button>
+</nav>
+<aside id="notes" aria-label="Teacher notes"></aside>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ss={get(k){try{return sessionStorage.getItem('z6:'+k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem('z6:'+k,v)}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function copy(t,btn){try{await navigator.clipboard.writeText(t);if(btn){const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1400)}}catch(e){prompt('Copy:',t)}}
+
+/* ============ NOTES ============ */
+const NOTES=[
+`<h3>1 · Title (1')</h3><p>Read the three outcomes. Ask: "In a reading text, is every opinion the writer's opinion?" Take 2–3 quick answers.</p><p><b>Bridge image:</b> today we build a bridge from what the writer <i>says</i> to what the writer <i>means</i>.</p>`,
+`<h3>2 · TPR: Whose voice? (9')</h3><p>Put three signs on the walls: A Writer's view · B Someone else's view · C Partly agreed, then challenged.</p><ol><li>Read one Task 1 sentence (or show it).</li><li>Students move to A, B or C. Click the zone most students chose.</li><li>Ask one student: "Which words helped you decide?"</li><li>Click <b>Reveal</b> — the signal phrase lights up.</li></ol><h3>Key</h3><p>1 B <i>Proponents argue</i> · 2 C <i>While … has some merit, … neglects</i> · 3 A <i>The evidence suggests</i> · 4 B <i>Critics have raised questions</i> · 5 A <i>What this analysis fails to account for</i>.</p><p>Sentence 3: A assumes the writer accepts this reading of the evidence.</p><h3>Differentiation</h3><p>5.0: point to the first two words of each sentence. 6.0: ask them to name another signal with the same job (e.g. <i>Supporters claim</i>).</p><p><b>Transition:</b> "Sometimes the writer tells us their opinion directly. Sometimes we need to connect ideas to understand it."</p>`,
+`<h3>3 · YES / NO / NOT GIVEN (12')</h3><p>Teach only three distinctions — not the full Writer's Toolkit table.</p><ol><li>Explain the three boxes (3').</li><li>Read the source. Students underline <b>Critics argue</b> and <b>However</b>. CCQ: "Is the first sentence the writer's view?" (No — critics.) "Where is the writer's view?" (After <i>However</i>.)</li><li>Students choose an answer for each statement, then reveal (6').</li><li>Pairs make one more statement for each answer type (3').</li></ol><h3>Key</h3><p>1 YES · 2 NO · 3 NOT GIVEN (cost is never mentioned).</p><p>Common error: choosing NO for 3 because "it isn't in the text". NO needs the writer to say the <i>opposite</i>.</p>`,
+`<h3>4 · Safe inference or overreach? (15')</h3><p>Pairs. Students tap a sentence of the extract to show their evidence, then choose SAFE / OVERREACH. They must explain with: "The text says ___, so we can infer ___. However, it does not say ___."</p><h3>Key</h3><ol><li><b>SAFE</b> — costs fell 70% and are competitive; the industry says regulatory delay is the <i>primary</i> barrier.</li><li><b>OVERREACH</b> — engineers say permitting is too slow for the targets; nobody says the targets are unachievable.</li><li><b>SAFE</b> — if delay is the main barrier, reducing it should speed deployment.</li><li><b>OVERREACH</b> — gas is only compared on cost; its environmental effects are not discussed.</li></ol><h3>Differentiation</h3><p>5.0: give the sentence starter and let them point to sentence numbers. 6.0: justify without the starter.</p>`,
+`<h3>5 · Vocabulary bridge (2')</h3><p>Quick matching before reading. Model pronunciation: <b>WEL</b>fare · de<b>PLE</b>tion · in<b>CEN</b>tive · <b>SUP</b>plement (verb: sup·ple·<b>MENT</b>).</p><p>Point out: <i>supplement</i> in paragraph D = add something to improve it, not replace it.</p>`,
+`<h3>6 · Timed reading (10')</h3><ol><li><b>Skim 3'</b>: tap <b>All</b>, read the title and the first sentence of each paragraph. Ask: "Does the writer think GDP is a perfect measure of progress?" (No.)</li><li><b>Timed 7'</b>: click <b>Start 7'</b>. Students answer Q1–6 alone and tap sentences to mark evidence.</li></ol><p>Paragraph tabs make the text big on the projector; students follow on their own copy.</p><h3>Differentiation</h3><p>5.0: tell them which paragraph each question is about (Q1 A, Q2 B, Q3 C, Q4 D, Q5 E, Q6 D). 6.0: no help.</p>`,
+`<h3>7 · Debrief (11')</h3><p><b>Peer check 5'</b>: pairs compare and tap the paragraph for each question. <b>Teacher feedback 6'</b>: reveal one by one; ask "Is this the writer's view or someone else's?"</p><h3>Key</h3><ol><li>YES — A: contested in academic economics <i>more than mainstream policy discourse might suggest</i>.</li><li>NO — B: the paradox <i>remains contested</i>.</li><li>YES — C: depletion treated "as if it were income rather than the drawdown of an asset" + "asymmetry between what GDP measures and what it misses" (writer's own evaluation).</li><li>NO — D: "not to abandon it … but to supplement it". The writer presents this without dismissing it, and "not to abandon" contradicts "immediately replaced". (The lesson plan said NOT GIVEN; the ISE key says NO.)</li><li>YES — E: wellbeing frameworks created "different incentive structures" for a wider range of outcomes.</li><li>NOT GIVEN — D: the OECD index is mentioned, but nothing says it is more accurate.</li></ol><p><b>Formative check:</b> each student names one YES found by inference, one NO found by contradiction and one NOT GIVEN with no evidence. Success = 4/6 or more.</p>`,
+`<h3>8 · Paraphrasing workshop (20')</h3><ol><li>Teach the three techniques (6').</li><li>Students rewrite four sentences alone (8'). Copy answers to the teacher if needed.</li><li>Feedback (6'): reveal models one at a time; compare 2 student versions.</li></ol><p>Check: meaning kept · grammar · natural collocations. Don't reward a synonym that changes the meaning (e.g. <i>economic growth</i> → <i>money</i>).</p><h3>Differentiation</h3><p>5.0: use only technique 1 + one word-form change. 6.0: use two techniques in each sentence.</p>`,
+`<h3>9 · Task 2 prompt (1')</h3><p>Click <b>Show the key parts</b>: two views + your opinion. Today we only write one body paragraph for <b>wellbeing</b>.</p><p>Link: "The GDP passage gives you ideas: capabilities, natural capital depletion, wellbeing budgets."</p>`,
+`<h3>10 · Brainstorm (4')</h3><p>Pairs sort the ideas, then add one or two of their own (healthcare, education, pollution, housing). Ideas students add are not checked — discuss them.</p><p>Expected: GDP = jobs, public money, easy to compare, investment. Wellbeing = healthcare, clean air, education, housing, work-life balance, mental health.</p>`,
+`<h3>11 · Paragraph structure (5')</h3><p>Students label the model. Key: 1 Topic sentence · 2 Explanation · 3 Example · 4 Link.</p><p>Point out linkers: <i>Although</i> (explanation), <i>For example</i>, <i>Therefore</i>. Note the paraphrases of the GDP text: "economic growth does not always improve people's quality of life".</p>`,
+`<h3>12 · Independent writing (12')</h3><p>Start the 12-minute timer. Students type here or write on paper. Target 90–110 words; the counter turns green in range.</p><p>5.0: show the scaffold. 6.0: no scaffold; add one concession ("Although…").</p><p>Walk around. Do not give a band score on screen.</p>`,
+`<h3>13 · Peer feedback (8')</h3><p>Swap paragraphs. Partner ticks the five criteria and writes one strength and one suggestion (5'). Then 3' whole-class: show one good topic sentence and one fixed error.</p>`,
+`<h3>14 · Exit ticket (10')</h3><p>2' teacher feedback on writing, then 8' exit ticket alone.</p><p><b>Key:</b> 1 YES (writer's view comes after <i>However</i>). 2 Check meaning is kept (e.g. "Economic development does not necessarily make people's lives better"). 3 Check a clear cause → effect ("…an educated workforce can find better jobs, which raises living standards").</p>`,
+`<h3>15 · Homework</h3><p>Task 4 key: (1) C "treats the depletion of natural capital … as if it were income" + C "An economy that liquidates its natural resource base … appears … to be growing" → YES. (2) E "Countries … evaluated primarily on GDP … incentives to prioritise policies that inflate output" + E "jurisdictions that have incorporated broader wellbeing frameworks … created different incentive structures" → YES.</p><p><b>Planetary Boundaries key (ISE):</b> 1 NO (A/E: "a science-based contribution to policy discourse rather than a precise operational tool") · 2 NOT GIVEN (B: criticism reported, not judged) · 3 YES (C: "nonetheless proven influential … accessible to non-specialist audiences") · 4 YES (D: "under the cover of scientific objectivity") · 5 NO (E: arrangements "that do not currently exist") · 6 NOT GIVEN (E: supporters vs critics, writer takes no side) · 7 B · 8 B.</p><p>Task 5 has no key in the ISE answer file — check students' bridges for a logical cause → consequence link.</p><p>Defer Task 6 and the AI, Car Dependency and Refugee passages to a later, more advanced lesson.</p>`
+];
+
+/* ============ DECK ============ */
+const slides=$$('.slide');let cur=0;
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('on');cur=i;slides[cur].classList.add('on');slides[cur].scrollTop=0;
+  $('#count').textContent=`${cur+1} / ${slides.length}`;$('#prog').style.width=((cur+1)/slides.length*100)+'%';
+  $('#stageLbl').textContent=slides[cur].dataset.stage||'';$('#notes').innerHTML=NOTES[slides[cur].dataset.n]||'';ss.set('slide',cur);tmLoad()}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#tBtn').onclick=()=>{document.body.classList.toggle('teacher');$('#tBtn').classList.toggle('on')};
+$('#nBtn').onclick=()=>{$('#notes').classList.toggle('open');$('#nBtn').classList.toggle('on')};
+$('#fBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea')){if(e.key==='Escape')e.target.blur();return}
+  const k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);else if(k==='t'||k==='T')$('#tBtn').click();else if(k==='n'||k==='N')$('#nBtn').click();else if(k==='f'||k==='F')$('#fBtn').click()});
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function countdown(clockEl,btn,secs,label){let left=secs,run=null;
+  const show=()=>{clockEl.textContent=(label?'⏱ ':'')+fmt(left);clockEl.classList.toggle('end',left===0&&secs>0);if(btn&&btn!==clockEl)btn.textContent=run?'❚❚ Pause':(btn.dataset.l||'▶ Start')};
+  const stop=()=>{clearInterval(run);run=null;if(btn)btn.classList.remove('on');show()};
+  return{toggle(){if(run){stop();return}if(left<=0)return;run=setInterval(()=>{left--;if(left<=0)stop();show()},1000);if(btn)btn.classList.add('on');show()},
+    reset(s){stop();if(s!==undefined)secs=s;left=secs;show()}}}
+const stageT=countdown($('#tm'),$('#tm'),0,true);
+function tmLoad(){stageT.reset(Math.round((+slides[cur].dataset.min||0)*60))}
+$('#tm').onclick=()=>stageT.toggle();$('#tmReset').onclick=tmLoad;
+document.addEventListener('click',e=>{const r=e.target.closest('[data-rev]');if(!r)return;const a=document.getElementById(r.dataset.rev);r.dataset.l0=r.dataset.l0||r.textContent;const on=a.classList.toggle('show');r.textContent=on?'Hide':r.dataset.l0});
+/* keep text inputs for the session */
+$$('[data-keep]').forEach(el=>{const v=ss.get(el.dataset.keep);if(v!==null)el.value=v;el.addEventListener('input',()=>ss.set(el.dataset.keep,el.value))});
+function choice(container,key,onPick){const bs=[...container.querySelectorAll('.ch')];
+  const paint=v=>bs.forEach(b=>b.classList.toggle('sel',b.textContent===v));
+  bs.forEach(b=>b.onclick=()=>{ss.set(key,b.textContent);paint(b.textContent);onPick&&onPick(b.textContent,b)});
+  const v=ss.get(key);if(v){paint(v);onPick&&onPick(v,bs.find(b=>b.textContent===v),true)}}
+
+/* ============ 2 TPR ============ */
+const T1=[["“<mark>Proponents argue</mark> that the scheme reduces administrative costs.”","B","Someone else's view — proponents (supporters) argue it."],
+ ["“<mark>While this position has some merit</mark>, it <mark>neglects</mark> the distributional consequences.”","C","Concession — the writer agrees a little, then challenges it."],
+ ["“<mark>The evidence suggests</mark> that earlier assumptions were significantly overstated.”","A","The writer's view — the writer presents what the evidence shows."],
+ ["“<mark>Critics have raised questions</mark> about whether the methodology was adequately robust.”","B","Someone else's view — critics raised the questions."],
+ ["“<mark>What this analysis fails to account for</mark> is the long-term trajectory of adoption rates.”","A","The writer's view — the writer criticises the analysis directly."]];
+let vi=0,vPick=null,vShow=false;const vDone=new Set();
+function vDraw(){const t=T1[vi];$('#vNum').textContent=`Sentence ${vi+1} of 5`;$('#vQuote').innerHTML=t[0];$('#vQuote').classList.toggle('reveal',vShow);
+  $$('#abc button').forEach(b=>{b.classList.toggle('sel',b.dataset.v===vPick);b.classList.toggle('right',vShow&&b.dataset.v===t[1])});
+  $('#vFb').className='fb'+(vShow?(vPick&&vPick!==t[1]?' no':' ok'):'');$('#vFb').textContent=vShow?`${t[1]} — ${t[2]}`:'';
+  $('#vRev').textContent=vShow?'Hide answer':'Reveal answer + signal';
+  $('#vDots').innerHTML=T1.map((_,k)=>`<i class="${k===vi?'cur':vDone.has(k)?'done':''}"></i>`).join('')}
+$$('#abc button').forEach(b=>b.onclick=()=>{vPick=vPick===b.dataset.v?null:b.dataset.v;vDraw()});
+$('#vRev').onclick=()=>{vShow=!vShow;if(vShow)vDone.add(vi);vDraw()};
+$('#vNext').onclick=()=>{vi=(vi+1)%5;vPick=null;vShow=false;vDraw()};$('#vPrev').onclick=()=>{vi=(vi+4)%5;vPick=null;vShow=false;vDraw()};
+$('#vReset').onclick=()=>{vi=0;vPick=null;vShow=false;vDone.clear();vDraw()};vDraw();
+
+/* generic statement list with choices */
+function statements(el,items,opts,keyPrefix){
+  el.innerHTML=items.map((it,i)=>`<div class="sent"><p>${i+1}. ${it[0]}</p><div class="pill" id="${keyPrefix}${i}">${opts.map(o=>`<button class="ch">${o}</button>`).join('')}</div><div class="fb" id="${keyPrefix}f${i}"></div><div class="ans" id="${keyPrefix}a${i}"><b>${it[1]}</b> — ${it[2]}</div></div>`).join('')+
+  `<div class="tools t flex" style="margin-top:8px"><button class="btn sm" data-all="${keyPrefix}">Reveal all answers</button><button class="btn ghost sm" data-clr="${keyPrefix}">↺ Reset</button></div>`;
+  items.forEach((it,i)=>choice($('#'+keyPrefix+i),keyPrefix+i,(v,b)=>{const ok=v===it[1];const f=$('#'+keyPrefix+'f'+i);
+    $$('#'+keyPrefix+i+' .ch').forEach(x=>x.classList.remove('right','wrong'));if(b)b.classList.add(ok?'right':'wrong');
+    f.className='fb '+(ok?'ok':'no');f.innerHTML=ok?'✓ '+it[2]:'✗ Not quite. '+(it[3]||'Look again at the evidence.')}));
+  el.querySelector('[data-all]').onclick=()=>items.forEach((_,i)=>$('#'+keyPrefix+'a'+i).classList.add('show'));
+  el.querySelector('[data-clr]').onclick=()=>items.forEach((_,i)=>{ss.set(keyPrefix+i,'');$$('#'+keyPrefix+i+' .ch').forEach(x=>x.classList.remove('sel','right','wrong'));$('#'+keyPrefix+'f'+i).textContent='';$('#'+keyPrefix+'a'+i).classList.remove('show')});
+}
+/* 3 YNNG examples */
+statements($('#ynEx'),[
+ ["The writer believes online learning can support collaboration.","YES","the writer's view comes after <i>However</i>: platforms offer opportunities for collaboration.","What does the writer say after However?"],
+ ["The writer believes online learning prevents meaningful interaction.","NO","the writer says the opposite — online platforms can offer meaningful collaboration.","Is this the critics' view or the writer's?"],
+ ["The writer believes online learning is cheaper than classroom learning.","NOT GIVEN","cost is never mentioned, so we cannot know the writer's view.","Does the text say anything about cost?"]],["YES","NO","NOT GIVEN"],'yn');
+
+/* 4 offshore wind */
+statements($('#windQs'),[
+ ["The writer implies that cost is no longer the main obstacle to offshore wind expansion.","SAFE","costs fell 70% and are competitive with gas (S1), and regulatory delay is the <i>primary</i> barrier (S3).","Connect sentence 1 and sentence 3."],
+ ["The writer believes that climate targets are currently unachievable in these economies.","OVERREACH","permitting is “incompatible with the pace” targets require (S2). That means difficult, not impossible — incompatible ≠ unachievable.","Does 'incompatible' mean 'impossible'?"],
+ ["The writer implies that regulatory reform would accelerate wind deployment.","SAFE","if regulatory delay is the main barrier to faster deployment (S3), reducing it should speed things up.","What is the primary barrier in S3?"],
+ ["The writer considers gas generation to be environmentally harmful.","OVERREACH","gas is only a cost benchmark (S1). Saying it is harmful uses outside knowledge — IELTS does not allow that.","Is gas discussed for cost or for the environment?"]],["SAFE","OVERREACH"],'wd');
+$$('#wind .s').forEach(s=>s.onclick=()=>s.classList.toggle('mk'));
+$('#wind').insertAdjacentHTML('beforeend','');
+const windCss=document.createElement('style');windCss.textContent='#wind .s{cursor:pointer;border-radius:4px}#wind .s.mk{background:var(--y)}#wind .s::before{content:attr(data-k);font-size:.62em;font-weight:800;background:var(--ink);color:var(--y);border-radius:4px;padding:0 .35em;margin-right:.3em;vertical-align:.2em}';document.head.appendChild(windCss);
+
+/* ============ 5 VOCAB MATCH ============ */
+const VOC=[["welfare","WEL·fare","people's general wellbeing"],["economic growth","e·co·NO·mic GROWTH","an increase in economic activity"],["depletion","de·PLE·tion","using up a resource"],["incentive","in·CEN·tive","something that encourages an action"],["supplement","SUP·ple·ment","add something to improve it"]];
+let mSel=null,mDone=new Set();
+function mDraw(){mSel=null;
+  $('#mW').innerHTML=VOC.map((v,i)=>`<button class="mi w ${mDone.has(i)?'done':''}" data-i="${i}">${v[0]}<small>${v[1]}</small></button>`).join('');
+  $('#mD').innerHTML=shuffle(VOC.map((v,i)=>[v[2],i])).map(([d,i])=>`<button class="mi ${mDone.has(i)?'done':''}" data-d="${i}">${d}</button>`).join('');
+  $$('#mW .mi').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;$$('#mW .mi').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');mSel=+b.dataset.i});
+  $$('#mD .mi').forEach(b=>b.onclick=()=>{if(b.classList.contains('done')||mSel===null)return;
+    if(+b.dataset.d===mSel){mDone.add(mSel);b.classList.add('done');$(`#mW .mi[data-i="${mSel}"]`).classList.replace('sel','done');mSel=null}
+    else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400)}
+    $('#mFb').className='fb ok';$('#mFb').textContent=mDone.size===VOC.length?'🎉 All five matched!':`${mDone.size} / 5 matched`})}
+$('#mReset').onclick=()=>{mDone.clear();$('#mFb').textContent='';mDraw()};mDraw();
+
+/* ============ 6 GDP PASSAGE (verbatim from worksheet) ============ */
+const GDP={
+A:["The assumption that economic growth is an unambiguous social good - one that automatically translates into improvements in human welfare - has become significantly more contested in academic economics over the past three decades than mainstream policy discourse might suggest.","While GDP remains the dominant metric for assessing national economic performance in both governmental and international institutional contexts, a substantial body of research has documented persistent divergences between aggregate output growth and measures of welfare more directly connected to what Amartya Sen and others have described as capabilities: the actual freedoms individuals have to live lives they have reason to value."],
+B:["The relationship between income growth and reported subjective wellbeing provides one illustration of this divergence.","The Easterlin paradox, identified by economist Richard Easterlin in the 1970s, describes the observation that while wealthier individuals report higher life satisfaction than poorer ones within a given country at a given time, average life satisfaction in high-income countries does not appear to increase systematically as those countries grow wealthier over time.","Subsequent research has challenged aspects of Easterlin's original methodology, and the paradox remains contested, but the very existence of the debate underscores the inadequacy of treating income growth as a straightforward proxy for improving quality of life."],
+C:["Environmental economists have added a further dimension to this critique, arguing that conventional GDP accounting treats the depletion of natural capital - including soil fertility, aquifer levels, biodiversity, and atmospheric carbon absorption capacity - as if it were income rather than the drawdown of an asset.","An economy that liquidates its natural resource base to fund current consumption appears, in GDP terms, to be growing, even if the underlying stock of wealth available to future generations is declining.","This asymmetry between what GDP measures and what it misses has prompted work on alternative accounting frameworks, including the World Bank's Adjusted Net Savings measure, which attempts to incorporate natural resource depletion and pollution damage alongside conventional investment flows."],
+D:["Defenders of GDP as a policy metric do not typically argue that it measures wellbeing comprehensively; rather, they contend that it measures something genuinely important - the productive capacity of an economy - and that the correlation between this productive capacity and outcomes that do matter for wellbeing, while imperfect, is sufficiently strong to make GDP a useful practical instrument.","From this perspective, the appropriate response to GDP's acknowledged limitations is not to abandon it as a measure but to supplement it with additional indicators that capture dimensions it omits, an approach reflected in initiatives such as the OECD Better Life Index."],
+E:["The policy implications of how economic success is defined are not merely academic.","Countries whose governments are evaluated primarily on GDP growth have structural incentives to prioritise policies that inflate output measures, even where these diverge from broader welfare objectives.","Conversely, jurisdictions that have incorporated broader wellbeing frameworks into their governmental mandates - including New Zealand's Wellbeing Budget, introduced in 2019, and Scotland's membership of the Wellbeing Economy Governments partnership - have, at least in principle, created different incentive structures that make a wider range of social and environmental outcomes relevant to policy evaluation."]};
+const Q3=[["The writer suggests that the gap between GDP growth and genuine improvements in human welfare is more widely acknowledged in academic research than in mainstream policy.","YES","A","Paragraph A: the idea is “more contested in academic economics … than mainstream policy discourse might suggest”.","A0"],
+["The writer considers the Easterlin paradox to be definitively proven by subsequent research.","NO","B","Paragraph B: “the paradox remains contested” — so it is not definitively proven.","B2"],
+["The writer implies that accounting for natural resource depletion as income rather than asset drawdown is a fundamental flaw in conventional GDP measurement.","YES","C","Paragraph C: GDP treats depletion “as if it were income rather than the drawdown of an asset”, and the writer calls it an “asymmetry between what GDP measures and what it misses” — the writer's own evaluation.","C0"],
+["The writer believes that GDP should be immediately replaced by alternative welfare measures in all policy contexts.","NO","D","Paragraph D: “the appropriate response … is NOT TO ABANDON IT as a measure but to supplement it”. The writer presents this view without dismissing it, and “not to abandon” contradicts “immediately replaced”.","D1"],
+["The writer implies that New Zealand's Wellbeing Budget creates structural incentives for a broader range of outcomes than GDP-focused policy frameworks.","YES","E","Paragraph E: wellbeing frameworks “created different incentive structures that make a wider range of social and environmental outcomes relevant”.","E2"],
+["The writer suggests that the OECD Better Life Index is more accurate than GDP as a measure of economic performance.","NOT GIVEN","D","Paragraph D: the OECD Better Life Index is only mentioned as an example; nothing says it is more accurate.","D1"]];
+let para=ss.get('para')||'all';
+$('#ptabs').innerHTML=`<button class="ptab all" data-p="all">All</button>`+Object.keys(GDP).map(p=>`<button class="ptab" data-p="${p}">${p}</button>`).join('');
+$('#passage').innerHTML=Object.entries(GDP).map(([p,ss_])=>`<div class="para" data-p="${p}"><span class="pl">${p}</span>${ss_.map((s,i)=>`<span class="s" data-id="${p}${i}">${esc(s)}</span>`).join(' ')}</div>`).join('');
+function pDraw(){$('#passage').classList.toggle('all',para==='all');$$('#passage .para').forEach(d=>d.classList.toggle('on',d.dataset.p===para));$$('#ptabs .ptab').forEach(b=>b.classList.toggle('on',b.dataset.p===para));ss.set('para',para)}
+$$('#ptabs .ptab').forEach(b=>b.onclick=()=>{para=b.dataset.p;pDraw()});pDraw();
+let marks=new Set((ss.get('marks')||'').split(',').filter(Boolean));
+function mkDraw(){$$('#passage .s').forEach(s=>s.classList.toggle('mk',marks.has(s.dataset.id)))}
+$$('#passage .s').forEach(s=>s.onclick=()=>{const id=s.dataset.id;marks.has(id)?marks.delete(id):marks.add(id);ss.set('marks',[...marks].join(','));mkDraw()});
+$('#hlClear').onclick=()=>{marks.clear();ss.set('marks','');mkDraw();$$('#passage .s').forEach(s=>s.classList.remove('ev'))};mkDraw();
+$('#qlist').innerHTML=Q3.map((q,i)=>`<div class="qi"><p>${i+1}. ${q[0]}</p><div class="pill" id="rq${i}"><button class="ch">YES</button><button class="ch">NO</button><button class="ch">NOT GIVEN</button></div></div>`).join('');
+const rT=countdown($('#rClock'),$('#rStart'),420);$('#rStart').dataset.l='▶ Start 7\'';$('#rStart').textContent='▶ Start 7\'';
+$('#rStart').onclick=()=>rT.toggle();$('#rReset').onclick=()=>rT.reset();
+
+/* ============ 7 DEBRIEF ============ */
+$('#dbList').innerHTML=Q3.map((q,i)=>`<div class="db"><span class="n">${i+1}</span><p>${q[0]}</p><span class="pill" id="dp${i}">${'ABCDE'.split('').map(l=>`<button class="ch">${l}</button>`).join('')}</span><span class="tools"><span class="mine" id="dm${i}">—</span><button class="btn sm t" id="dr${i}">Reveal</button></span><div class="ans" id="da${i}"><b>${q[1]}</b> · ${q[3]} <button class="btn ghost sm" data-show="${i}" style="margin-left:6px">Show in text</button></div></div>`).join('');
+Q3.forEach((q,i)=>{
+  choice($('#rq'+i),'rq'+i,()=>dbMine(i));
+  choice($('#dp'+i),'dp'+i,(v,b)=>{$$('#dp'+i+' .ch').forEach(x=>x.classList.remove('right','wrong'));if(b&&$('#da'+i).classList.contains('show'))b.classList.add(v===q[2]?'right':'wrong')});
+  $('#dr'+i).onclick=()=>{const a=$('#da'+i);const on=a.classList.toggle('show');$('#dr'+i).textContent=on?'Hide':'Reveal';dbMine(i);
+    const v=ss.get('dp'+i);$$('#dp'+i+' .ch').forEach(x=>{x.classList.remove('right','wrong');if(on&&x.textContent===v)x.classList.add(v===q[2]?'right':'wrong')})};
+});
+function dbMine(i){const v=ss.get('rq'+i),m=$('#dm'+i),shown=$('#da'+i).classList.contains('show');
+  m.textContent=v?'Me: '+v:'Me: —';m.className='mine'+(v&&shown?(v===Q3[i][1]?' ok':' no'):'')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-show]');if(!b)return;const q=Q3[+b.dataset.show];
+  $$('#passage .s').forEach(s=>s.classList.toggle('ev',s.dataset.id===q[4]));para=q[2];pDraw();go(5)});
+
+/* ============ 8 PARAPHRASE ============ */
+const PP=[["GDP does not always reflect people's quality of life.","GDP figures do not necessarily indicate how well people are living."],
+["Environmental problems can negatively affect economic development.","Environmental challenges may have harmful effects on economic development."],
+["Governments should consider social wellbeing when making policies.","Policymakers should take social wellbeing into account when developing policies."],
+["Public transport investment can reduce dependence on private cars.","Investing in public transportation can help decrease reliance on private vehicles."]];
+$('#ppList').innerHTML=PP.map((p,i)=>`<div class="pp"><div class="orig">${i+1}. ${p[0]}</div><div class="inrow"><input class="box" data-keep="pp${i}" placeholder="Your paraphrase…"><button class="btn ghost sm t" data-rev="ppa${i}">Model</button></div><div class="ans" id="ppa${i}">Model: ${p[1]}</div></div>`).join('');
+$$('#ppList [data-keep]').forEach(el=>{const v=ss.get(el.dataset.keep);if(v!==null)el.value=v;el.addEventListener('input',()=>ss.set(el.dataset.keep,el.value))});
+$('#ppAll').onclick=()=>PP.forEach((_,i)=>$('#ppa'+i).classList.add('show'));
+$('#ppCopy').onclick=()=>copy('Paraphrasing\n'+PP.map((p,i)=>`${i+1}. ${p[0]}\n→ ${ss.get('pp'+i)||''}`).join('\n'),$('#ppCopy'));
+
+/* ============ 9 PROMPT ============ */
+$('#promptBtn').onclick=()=>{const on=$('#prompt').classList.toggle('an');$('#promptBtn').classList.toggle('on',on)};
+
+/* ============ 10 BRAINSTORM ============ */
+const IDEAS=[["creates jobs","g"],["funds public services","g"],["easy to measure and compare","g"],["attracts investment","g"],["quality healthcare","w"],["clean air, low pollution","w"],["access to education","w"],["affordable housing","w"],["work-life balance","w"],["mental health","w"]];
+let iSel=null,iDrag=null;
+function ideaEl(t,c,own){const s=document.createElement('span');s.className='idea'+(own?' own':'');s.textContent=t;s.dataset.c=c||'';s.draggable=true;
+  s.addEventListener('dragstart',()=>iDrag=s);s.onclick=e=>{e.stopPropagation();s.classList.remove('ok','no');if(iSel)iSel.classList.remove('sel');iSel=iSel===s?null:s;if(iSel)s.classList.add('sel')};return s}
+function iReset(){$('#iBank').innerHTML='';$$('.colz .in').forEach(c=>c.innerHTML='');shuffle(IDEAS).forEach(([t,c])=>$('#iBank').appendChild(ideaEl(t,c)));$('#iFb').textContent='';iSel=null}
+$$('.colz').forEach(z=>{const put=m=>{if(!m)return;m.classList.remove('sel','ok','no');z.querySelector('.in').appendChild(m);iSel=null};
+  z.onclick=()=>put(iSel);z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over')});z.addEventListener('dragleave',()=>z.classList.remove('over'));
+  z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');put(iDrag)})});
+$('#iBank').onclick=()=>{if(iSel){iSel.classList.remove('sel');$('#iBank').appendChild(iSel);iSel=null}};
+$('#iBank').addEventListener('dragover',e=>e.preventDefault());$('#iBank').addEventListener('drop',e=>{e.preventDefault();if(iDrag)$('#iBank').appendChild(iDrag)});
+$('#iAdd').onclick=()=>{const v=$('#iNew').value.trim();if(!v)return;$('#iBank').appendChild(ideaEl(v,'',true));$('#iNew').value=''};
+$('#iNew').addEventListener('keydown',e=>{if(e.key==='Enter')$('#iAdd').click()});
+$('#iCheck').onclick=()=>{let ok=0,n=0,left=$$('#iBank .idea:not(.own)').length;
+  $$('.colz').forEach(z=>z.querySelectorAll('.idea').forEach(m=>{if(!m.dataset.c)return;n++;const r=m.dataset.c===z.dataset.col;m.classList.toggle('ok',r);m.classList.toggle('no',!r);if(r)ok++}));
+  $('#iFb').className='fb '+(ok===IDEAS.length?'ok':'no');$('#iFb').textContent=ok===IDEAS.length?'✓ Great sorting! Now discuss your own ideas.':`${ok} / ${IDEAS.length} correct`+(left?` · ${left} still in the bank`:'')};
+$('#iReset').onclick=iReset;iReset();
+
+/* ============ 11 MODEL PARAGRAPH ============ */
+const ML=[["One reason why citizens' wellbeing should be considered an important measure of national success is that economic growth does not always improve people's quality of life.","Topic sentence"],
+["Although a country may experience rapid economic development, some citizens may still struggle with poor healthcare, pollution and limited access to education.","Explanation"],
+["For example, a government could increase its national income through industrial development, but this growth might also lead to serious environmental problems that affect public health.","Example"],
+["Therefore, governments should consider social and environmental indicators alongside economic performance when evaluating a country's overall progress.","Link"]];
+const LABS=["Topic sentence","Explanation","Example","Link"];
+function mlDraw(){$('#ml').innerHTML=ML.map((m,i)=>`<div class="s" id="ms${i}"><p>${m[0]}</p><div class="lab" id="ml${i}">${LABS.map(l=>`<button class="ch">${l}</button>`).join('')}</div></div>`).join('');
+  ML.forEach((_,i)=>choice($('#ml'+i),'ml'+i));$('#mlFb').textContent=''}
+$('#mlCheck').onclick=()=>{let ok=0;ML.forEach((m,i)=>{const v=ss.get('ml'+i),r=v===m[1];$('#ms'+i).className='s '+(v?(r?'ok':'no'):'');if(r)ok++});
+  $('#mlFb').className='fb '+(ok===4?'ok':'no');$('#mlFb').textContent=ok===4?'✓ Perfect: topic → explanation → example → link.':`${ok} / 4 correct — try again.`};
+$('#mlReset').onclick=()=>{ML.forEach((_,i)=>ss.set('ml'+i,''));mlDraw()};mlDraw();
+
+/* ============ 12 WRITING ============ */
+const wr=$('#wr');wr.value=ss.get('wr')||'';
+function wcDraw(){const n=(wr.value.match(/[A-Za-z0-9’'-]+/g)||[]).length;const w=$('#wc');w.textContent=n;w.className='wc '+(n===0?'':n<90?'low':n<=110?'good':'high')}
+wr.addEventListener('input',()=>{ss.set('wr',wr.value);wcDraw()});wcDraw();
+const wT=countdown($('#wClock'),$('#wStart'),720);$('#wStart').onclick=()=>wT.toggle();$('#wReset').onclick=()=>wT.reset();
+$('#scBtn').onclick=()=>{const s=$('#scaf'),on=s.style.display==='none';s.style.display=on?'block':'none';$('#scBtn').classList.toggle('on',on);$('#scBtn').textContent=on?'Hide scaffold':'Show scaffold'};
+$('#wrCopy').onclick=()=>copy(wr.value,$('#wrCopy'));
+$('#wrClear').onclick=()=>{if(wr.value&&!confirm('Clear your paragraph?'))return;wr.value='';ss.set('wr','');wcDraw();$$('#s12 .ck input, .editor .ck input').forEach(c=>c.checked=false)};
+
+/* ============ 13 PEER ============ */
+const PEER=["The paragraph has one clear main idea.","The writer explains why the idea matters.","There is a relevant, specific example.","Ideas are logically connected.","Vocabulary is appropriate and grammar is understandable."];
+$('#peer').innerHTML='<h3 style="margin-bottom:4px">Peer checklist</h3>'+PEER.map((p,i)=>`<label class="ck"><input type="checkbox" data-pc="${i}">${i+1}. ${p}</label>`).join('');
+function peerScore(){const n=$$('[data-pc]').filter(c=>c.checked).length;$('#peerScore').className='fb ok';$('#peerScore').textContent=`${n} / 5 criteria met`;ss.set('peer',$$('[data-pc]').map(c=>c.checked?1:0).join(''))}
+(ss.get('peer')||'').split('').forEach((v,i)=>{const c=$(`[data-pc="${i}"]`);if(c)c.checked=v==='1'});
+$$('[data-pc]').forEach(c=>c.onchange=peerScore);peerScore();
+$('#peerReset').onclick=()=>{$$('[data-pc]').forEach(c=>c.checked=false);$$('[data-keep="pStr"],[data-keep="pSug"]').forEach(t=>{t.value='';ss.set(t.dataset.keep,'')});peerScore()};
+
+/* ============ 14 EXIT ============ */
+choice($('#ex1'),'ex1',(v,b)=>{$$('#ex1 .ch').forEach(x=>x.classList.remove('right','wrong'));if(b)b.classList.add(v==='YES'?'right':'wrong');
+  const f=$('#ex1fb');f.className='fb '+(v==='YES'?'ok':'no');f.textContent=v==='YES'?'✓ YES — the writer\'s view comes after "However".':'✗ Look at the word "However". Whose view comes after it?'});
+$('#exCopy').onclick=()=>copy(`Zone 06 — Exit ticket\n1. ${ss.get('ex1')||''}\n2. ${$('[data-keep="ex2"]').value}\n3. One reason why governments should invest in education is that ${$('[data-keep="ex3"]').value}`,$('#exCopy'));
+$('#exClear').onclick=()=>{ss.set('ex1','');$$('#ex1 .ch').forEach(x=>x.classList.remove('sel','right','wrong'));$('#ex1fb').textContent='';$$('[data-keep="ex2"],[data-keep="ex3"]').forEach(t=>{t.value='';ss.set(t.dataset.keep,'')});$('#ex2a').classList.remove('show')};
+
+go(+(ss.get('slide')||0)||0);
+</script>
+</body>
+</html>

@@ -31,8 +31,9 @@ Lessons today:
 `communication/pre-intermediate/vocabulary-workshop/lesson-09` (Special events),
 `communication/intermediate/kb/lesson-12` (Calling in sick),
 `communication/intermediate/vocabulary-workshop/lesson-17` (The impact of social media),
-`communication/pre-intermediate/grammar-workshop/lesson-39` (Relative clauses 3) and
-`communication/elementary/kb/unit-07` (How was your trip to Florida?).
+`communication/pre-intermediate/grammar-workshop/lesson-39` (Relative clauses 3),
+`communication/elementary/kb/unit-07` (How was your trip to Florida?) and
+`ielts/boost/reading/zone-06` (Writer's opinion & inference).
 
 ## Make a new lesson
 

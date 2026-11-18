@@ -139,6 +139,14 @@
         "title": "Relative clauses 3",
         "subtitle": "Who, whom, whose, where"
       }
+    ],
+    "ielts/boost/reading": [
+      {
+        "folder": "zone-06",
+        "number": "Z6",
+        "title": "Writer's opinion & inference",
+        "subtitle": "Yes/No/Not Given, inference and paraphrasing for Task 2"
+      }
     ]
   }
 }

@@ -1,0 +1,40 @@
+{
+  "lesson": {
+    "number": "Z6",
+    "title": "Writer's opinion & *inference*",
+    "subtitle": "Find the writer's view, answer Yes/No/Not Given and paraphrase ideas for Writing Task 2",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "complete", "quiz"],
+  "settings": { "flashcards": { "mixed": true }, "complete": { "extraWords": ["growth", "argue"] } },
+  "vocab": [
+    { "word": "welfare", "meaning_vi": "phúc lợi, đời sống tốt", "definition_en": "People's general wellbeing.", "example": "Economic growth does not always improve human welfare." },
+    { "word": "economic growth", "meaning_vi": "tăng trưởng kinh tế", "definition_en": "An increase in economic activity.", "example": "Some people measure success mainly by economic growth." },
+    { "word": "depletion", "meaning_vi": "sự cạn kiệt", "definition_en": "Using up a resource.", "example": "GDP treats the depletion of natural capital as income." },
+    { "word": "incentive", "meaning_vi": "động lực, sự khuyến khích", "definition_en": "Something that encourages an action.", "example": "Wellbeing budgets create different incentives for governments." },
+    { "word": "supplement", "meaning_vi": "bổ sung", "definition_en": "Add something to improve it.", "example": "We should supplement GDP with other indicators." },
+    { "word": "proponents", "meaning_vi": "những người ủng hộ", "definition_en": "People who support an idea — a reported view, not the writer's.", "example": "Proponents argue that the scheme reduces costs." },
+    { "word": "critics", "meaning_vi": "những người phê bình", "definition_en": "People who criticise an idea — a reported view.", "example": "Critics have raised questions about the method." },
+    { "word": "overreach", "meaning_vi": "suy luận quá mức", "definition_en": "An idea that sounds possible but the text does not support.", "example": "Saying gas is harmful is an overreach — the text only compares cost." }
+  ],
+  "sentences": [
+    { "full": "Proponents argue that the scheme reduces administrative costs.", "gapWord": "argue" },
+    { "full": "The paradox remains contested.", "gapWord": "contested" },
+    { "full": "GDP should be supplemented, not abandoned.", "gapWord": "supplemented" },
+    { "full": "Economic growth does not always improve people's lives.", "gapWord": "growth" },
+    { "full": "Wellbeing budgets create different incentives.", "gapWord": "incentives" },
+    { "full": "The depletion of natural resources is a serious problem.", "gapWord": "depletion" }
+  ],
+  "questions": [
+    { "prompt": "“Critics argue that online learning reduces social interaction. However, online platforms can offer meaningful opportunities for collaboration.” The writer believes online learning can support collaboration.", "options": ["YES", "NO", "NOT GIVEN"], "answer": "YES", "explanation": "The writer's view comes after However." },
+    { "prompt": "Same text. The writer believes online learning is cheaper than classroom learning.", "options": ["YES", "NO", "NOT GIVEN"], "answer": "NOT GIVEN", "explanation": "Cost is never mentioned." },
+    { "prompt": "“Proponents argue that the scheme reduces administrative costs.” Whose view is this?", "options": ["The writer's view", "A reported view", "A concession"], "answer": "A reported view", "explanation": "Proponents argue = other people's view." },
+    { "prompt": "“While this position has some merit, it neglects the distributional consequences.” Whose view is this?", "options": ["A reported view", "A concession, then the writer's view", "Not given"], "answer": "A concession, then the writer's view", "explanation": "While … has some merit = concession; neglects = the writer's judgement." },
+    { "prompt": "The GDP passage says the Easterlin paradox “remains contested”. The writer considers it definitively proven.", "options": ["YES", "NO", "NOT GIVEN"], "answer": "NO", "explanation": "Contested = not proven." },
+    { "prompt": "Which is the best paraphrase of “Governments should consider social wellbeing when making policies”?", "options": ["Policymakers should take social wellbeing into account when developing policies.", "Governments make policies about money.", "Social wellbeing makes policies."], "answer": "Policymakers should take social wellbeing into account when developing policies.", "explanation": "Same meaning, new words and structure." }
+  ]
+}
