@@ -32,7 +32,7 @@ Lessons today:
 `communication/intermediate/kb/lesson-12` (Calling in sick),
 `communication/intermediate/vocabulary-workshop/lesson-17` (The impact of social media),
 `communication/pre-intermediate/grammar-workshop/lesson-39` (Relative clauses 3) and
-`communication/pre-intermediate/kb/unit-07` (How was your trip to Florida?).
+`communication/elementary/kb/unit-07` (How was your trip to Florida?).
 
 ## Make a new lesson
 

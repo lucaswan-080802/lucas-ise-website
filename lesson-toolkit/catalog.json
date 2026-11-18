@@ -114,7 +114,9 @@
         "number": "01",
         "title": "A new neighborhood",
         "subtitle": "Introductions, greetings and the verb be"
-      },
+      }
+    ],
+    "communication/elementary/kb": [
       {
         "folder": "unit-07",
         "number": "U7",
