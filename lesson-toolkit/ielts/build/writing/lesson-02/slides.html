@@ -223,7 +223,20 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:1em}
 .showcls .w.v{background:var(--y)}
 .showcls .w.a{background:var(--y1);box-shadow:inset 0 -2px 0 var(--gold2)}
 .showcls .w.d{background:var(--bad-l);color:var(--bad)}
-.yours{font-size:.86em;color:var(--mute);border-left:3px solid var(--line);padding-left:10px}
+.ckrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.cks{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto;font-size:.78em}
+.ck{border-radius:999px;padding:1px 9px;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--mute)}
+.ck.ok{border-color:var(--ok);background:var(--ok-l);color:var(--ok)}
+.ck.no{border-color:var(--bad);background:var(--bad-l);color:var(--bad)}
+.ck.sc{border-color:var(--ink);background:var(--ink);color:#fff}
+.role{display:inline-block;font-size:.66em;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--y1);color:var(--gold);border:1.5px solid var(--y);border-radius:999px;padding:0 9px;margin-right:8px;vertical-align:.12em}
+.pgrid{align-items:start}
+.pframe{display:grid;gap:5px;font-size:.84em}
+.pf{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:4px}
+.pf .lk{background:var(--y);border-radius:5px;padding:0 5px;font-weight:700}
+.pf .empty{color:var(--bad);font-style:italic}
+.pcol{display:grid;gap:8px}
+.pcol textarea{font-size:.9em;line-height:1.45}
 .hw{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .hw .card h3{margin-bottom:4px}
 .hw .card p,.hw .card li{font-size:.88em}
@@ -537,42 +550,58 @@ body.teacher .tmode{display:block}
 
 <!-- 24 TRANSLATION COMPARE -->
 <section class="slide" data-min="4" data-n="23" data-stage="Stage 8 · Translation challenge (10')">
-  <div class="head"><div><div class="stage">Stage 8 · Compare</div><h2>Suggested translations</h2></div><span class="time">101–105'</span></div>
-  <div class="tl" id="trCmp">
-    <div class="card"><p class="vi small">7. Má»t sá» ngÆ°á»i Äi du lá»ch Äá» tÃ¬m hiá»u vá» cÃ¡c ná»n vÄn hÃ³a khÃ¡c.</p><p class="yours" data-yours="tr7"></p><button class="btn ghost sm" data-rev="tm7" data-gate="tr7" style="justify-self:start">Show suggested answer</button>
-      <div class="ans tag-s" id="tm7" style="color:var(--ink)"><span class="w n">Some people</span> <span class="w v">travel</span> to <span class="w v">learn</span> about <span class="w a">different</span> <span class="w n">cultures</span>.<br><span class="muted small">different (adj) + cultures (plural noun) · to + verb shows purpose</span></div></div>
-    <div class="card"><p class="vi small">10. CÃ¡c nhÃ  lÃ£nh Äáº¡o Äang tÃ¬m nhá»¯ng phÆ°Æ¡ng phÃ¡p thÃºc Äáº©y nhÃ¢n viÃªn.</p><p class="yours" data-yours="tr10"></p><button class="btn ghost sm" data-rev="tm10" data-gate="tr10" style="justify-self:start">Show suggested answer</button>
-      <div class="ans tag-s" id="tm10" style="color:var(--ink)"><span class="w n">Leaders</span> <span class="w v">are looking</span> for <span class="w n">ways</span> to <span class="w v">motivate</span> <span class="w n">employees</span>.<br><span class="muted small">lead (v) → leader (n) · motivate (v) → motivation (n) → motivated (adj) · employ (v) → employee (n)</span></div></div>
-    <div class="card"><p class="vi small">14. Nhiá»u cÃ´ng ty ÄÃ£ lÃªn káº¿ hoáº¡ch khiáº¿n cÃ¡c sáº£n pháº©m cá»§a cÃ´ng ty há» thÃ¢n thiá»n vá»i mÃ´i trÆ°á»ng.</p><p class="yours" data-yours="tr14"></p><button class="btn ghost sm" data-rev="tm14" data-gate="tr14" style="justify-self:start">Show suggested answer</button>
-      <div class="ans tag-s" id="tm14" style="color:var(--ink)"><span class="w n">Many companies</span> <span class="w v">have made</span> <span class="w n">plans</span> to <span class="w v">make</span> their <span class="w n">products</span> <span class="w d">environmentally</span> <span class="w a">friendly</span>.<br><span class="muted small">adverb + adjective: environmentally friendly · <i>friendly</i> is an adjective, even though it ends in -ly!</span></div></div>
+  <div class="head"><div><div class="stage">Stage 8 · Compare</div><h2>Check your translations</h2></div><span class="time">101–105'</span></div>
+  <div class="tl tight" id="trCmp">
+    <div class="card"><p class="vi small">7. Một số người đi du lịch để tìm hiểu về các nền văn hóa khác.</p><input class="box mirror" data-mirror="tr7" placeholder="Your translation (you can fix it here)…"><div class="ckrow"><div class="cks" data-ck="tr7"></div><button class="btn ghost sm" data-rev="tm7" data-gate="tr7">Show suggested answer</button></div>
+      <div class="ans tag-s" id="tm7" style="color:var(--ink)"><span class="w n">Some people</span> <span class="w v">travel</span> to <span class="w v">learn</span> about <span class="w a">different</span> <span class="w n">cultures</span>. <span class="muted small">different (adj) + cultures (plural noun) · to + verb shows purpose</span></div></div>
+    <div class="card"><p class="vi small">10. Các nhà lãnh đạo đang tìm những phương pháp thúc đẩy nhân viên.</p><input class="box mirror" data-mirror="tr10" placeholder="Your translation (you can fix it here)…"><div class="ckrow"><div class="cks" data-ck="tr10"></div><button class="btn ghost sm" data-rev="tm10" data-gate="tr10">Show suggested answer</button></div>
+      <div class="ans tag-s" id="tm10" style="color:var(--ink)"><span class="w n">Leaders</span> <span class="w v">are looking</span> for <span class="w n">ways</span> to <span class="w v">motivate</span> <span class="w n">employees</span>. <span class="muted small">lead (v) → leader (n) · motivate (v) → motivation (n) · employ (v) → employee (n)</span></div></div>
+    <div class="card"><p class="vi small">14. Nhiều công ty đã lên kế hoạch khiến các sản phẩm của công ty họ thân thiện với môi trường.</p><input class="box mirror" data-mirror="tr14" placeholder="Your translation (you can fix it here)…"><div class="ckrow"><div class="cks" data-ck="tr14"></div><button class="btn ghost sm" data-rev="tm14" data-gate="tr14">Show suggested answer</button></div>
+      <div class="ans tag-s" id="tm14" style="color:var(--ink)"><span class="w n">Many companies</span> <span class="w v">have made</span> <span class="w n">plans</span> to <span class="w v">make</span> their <span class="w n">products</span> <span class="w d">environmentally</span> <span class="w a">friendly</span>. <span class="muted small">adverb + adjective · <i>friendly</i> is an adjective, even though it ends in -ly!</span></div></div>
   </div>
-  <div class="tools"><button class="btn ghost" id="clsBtn">Colour the word classes</button><span class="small"><span class="wt n">N</span> <span class="wt v">V</span> <span class="wt a">Adj</span> <span class="wt d">Adv</span></span><span class="muted small">These are model answers, not the only correct translations.</span></div>
+  <div class="tools"><button class="btn ghost" id="clsBtn">Colour the word classes</button><span class="small"><span class="wt n">N</span> <span class="wt v">V</span> <span class="wt a">Adj</span> <span class="wt d">Adv</span></span><span class="muted small">✓ / ✗ checks the key word forms only. Other correct translations are fine.</span></div>
 </section>
 
 <!-- 25 SENTENCE FORMATION -->
-<section class="slide" data-min="5" data-n="24" data-stage="Stage 9 · Sentence formation (10')">
-  <div class="head"><div><div class="stage">Stage 9 · Activity 1</div><h2>Make a complete sentence</h2></div><span class="src tc">Lesson plan</span><span class="time">105–110'</span></div>
-  <p class="muted">Which words need to change form? Write a complete sentence.</p>
+<section class="slide" data-min="3" data-n="24" data-stage="Stage 9 · Sentences → paragraph (10')">
+  <div class="head"><div><div class="stage">Stage 9 · Step 1 of 3</div><h2>Build the sentences</h2></div><span class="src tc">Lesson plan, adapted</span><span class="time">105–108'</span></div>
+  <p class="muted">Task 2: <b>Technology has improved education. Do you agree?</b> Change the word forms you need, then write one complete sentence for each prompt.</p>
   <div class="tl tight">
-    <div class="card"><p class="vi">1. Technology / significant / improve / education</p><input class="box" id="sf1" data-keep="sf1" placeholder="Your sentence…"><button class="btn ghost sm" data-rev="sfa1" data-gate="sf1" style="justify-self:start">Suggested answer</button><div class="ans" id="sfa1">Technology has significantly improved education. <span class="muted">(significant → significantly: describes the verb)</span></div></div>
-    <div class="card"><p class="vi">2. Regular / exercise / positive / affect / health</p><input class="box" id="sf2" data-keep="sf2" placeholder="Your sentence…"><button class="btn ghost sm" data-rev="sfa2" data-gate="sf2" style="justify-self:start">Suggested answer</button><div class="ans" id="sfa2">Regular exercise positively affects our health. <span class="muted">(positive → positively; exercise = singular → affects)</span></div></div>
-    <div class="card"><p class="vi">3. Online learning / convenient / students</p><input class="box" id="sf3" data-keep="sf3" placeholder="Your sentence…"><button class="btn ghost sm" data-rev="sfa3" data-gate="sf3" style="justify-self:start">Suggested answer</button><div class="ans" id="sfa3">Online learning is convenient for students. <span class="muted">(be + adjective)</span></div></div>
+    <div class="card"><p class="vi"><span class="role">① Topic sentence</span>I / strong / agree / that / technology / significant / improve / education</p><input class="box" id="sf1" data-keep="sf1" placeholder="Your sentence…"><button class="btn ghost sm" data-rev="sfa1" data-gate="sf1" style="justify-self:start">Suggested answer</button><div class="ans" id="sfa1">I strongly agree that technology has significantly improved education. <span class="muted">(strong → strongly describes <i>agree</i>; significant → significantly describes <i>improved</i>)</span></div></div>
+    <div class="card"><p class="vi"><span class="role">② Main idea</span>Online learning / convenient / students</p><input class="box" id="sf2" data-keep="sf2" placeholder="Your sentence…"><button class="btn ghost sm" data-rev="sfa2" data-gate="sf2" style="justify-self:start">Suggested answer</button><div class="ans" id="sfa2">Online learning is very convenient for students. <span class="muted">(be + adjective)</span></div></div>
+    <div class="card"><p class="vi"><span class="role">③ Explanation</span>They / can / easy / access / lessons / anywhere</p><input class="box" id="sf3" data-keep="sf3" placeholder="Your sentence…"><button class="btn ghost sm" data-rev="sfa3" data-gate="sf3" style="justify-self:start">Suggested answer</button><div class="ans" id="sfa3">They can easily access lessons anywhere and at any time. <span class="muted">(easy → easily describes the verb <i>access</i>)</span></div></div>
   </div>
 </section>
 
 <!-- 26 SENTENCE TRANSLATION -->
-<section class="slide" data-min="5" data-n="25" data-stage="Stage 9 · Sentence formation (10')">
-  <div class="head"><div><div class="stage">Stage 9 · Activity 2</div><h2>Translate: focus on adjectives and adverbs</h2></div><span class="src tc">Lesson plan</span><span class="time">110–115'</span></div>
+<section class="slide" data-min="3" data-n="25" data-stage="Stage 9 · Sentences → paragraph (10')">
+  <div class="head"><div><div class="stage">Stage 9 · Step 2 of 3</div><h2>Translate the support</h2></div><span class="src tc">Lesson plan, adapted</span><span class="time">108–111'</span></div>
+  <p class="muted">These three sentences finish the same paragraph. Focus on adjectives and adverbs.</p>
   <div class="tl tight">
-    <div class="card"><p class="vi">1. Công nghệ đã thay đổi đáng kể cách học sinh học tập.</p><input class="box" id="st1" data-keep="st1" placeholder="Your English sentence…"><button class="btn ghost sm" data-rev="sta1" data-gate="st1" style="justify-self:start">Suggested answer</button><div class="ans" id="sta1">Technology has significantly changed the way students learn.</div></div>
-    <div class="card"><p class="vi">2. Tập thể dục thường xuyên rất có lợi cho sức khỏe.</p><input class="box" id="st2" data-keep="st2" placeholder="Your English sentence…"><button class="btn ghost sm" data-rev="sta2" data-gate="st2" style="justify-self:start">Suggested answer</button><div class="ans" id="sta2">Regular exercise is very beneficial for health. / Exercising regularly is very good for your health.</div></div>
-    <div class="card"><p class="vi">3. Ô nhiễm không khí ảnh hưởng tiêu cực đến sức khỏe con người.</p><input class="box" id="st3" data-keep="st3" placeholder="Your English sentence…"><button class="btn ghost sm" data-rev="sta3" data-gate="st3" style="justify-self:start">Suggested answer</button><div class="ans" id="sta3">Air pollution negatively affects human health. / Air pollution has a negative effect on human health.</div></div>
+    <div class="card"><p class="vi"><span class="role">④ Example</span>Ví dụ, nhiều học sinh học tiếng Anh hiệu quả với các ứng dụng miễn phí.</p><input class="box" id="st1" data-keep="st1" placeholder="Your English sentence…"><button class="btn ghost sm" data-rev="sta1" data-gate="st1" style="justify-self:start">Suggested answer</button><div class="ans" id="sta1">For example, many students learn English effectively with free apps. <span class="muted">(hiệu quả here describes <i>learn</i> → adverb)</span></div></div>
+    <div class="card"><p class="vi"><span class="role">⑤ Result</span>Điều này giúp các em tự tin hơn và độc lập hơn.</p><input class="box" id="st2" data-keep="st2" placeholder="Your English sentence…"><button class="btn ghost sm" data-rev="sta2" data-gate="st2" style="justify-self:start">Suggested answer</button><div class="ans" id="sta2">This helps them become more confident and more independent. <span class="muted">(become + adjective)</span></div></div>
+    <div class="card"><p class="vi"><span class="role">⑥ Concluding sentence</span>Vì vậy, công nghệ có ảnh hưởng tích cực đến giáo dục.</p><input class="box" id="st3" data-keep="st3" placeholder="Your English sentence…"><button class="btn ghost sm" data-rev="sta3" data-gate="st3" style="justify-self:start">Suggested answer</button><div class="ans" id="sta3">Therefore, technology has a positive effect on education. / Therefore, technology positively affects education.</div></div>
   </div>
   <p class="muted small"><b>Success:</b> at least 4 of your 6 sentences have accurate word forms.</p>
 </section>
 
-<!-- 27 EXIT TICKET -->
-<section class="slide" data-min="5" data-n="26" data-stage="Stage 10 · Exit ticket (5')">
+<!-- 27 SENTENCES TO PARAGRAPH -->
+<section class="slide" data-min="4" data-n="26" data-stage="Stage 9 · Sentences → paragraph (10')">
+  <div class="head"><div><div class="stage">Stage 9 · Step 3 of 3</div><h2>From six sentences to one paragraph</h2></div><span class="time">111–115'</span></div>
+  <div class="grid2 pgrid">
+    <div class="card"><h3>Your six sentences</h3><div id="pFrame" class="pframe"></div><p class="muted small">The linkers in yellow join the ideas. Empty? Go back to slides 25–26.</p></div>
+    <div class="card pcol">
+      <div class="tools" style="margin:0"><button class="btn" id="pJoin">Join into a paragraph</button><button class="btn ghost" id="pCopy">Copy for homework</button><span class="small" id="pWc"></span></div>
+      <textarea class="box" id="para" data-keep="para" rows="6" placeholder="Press “Join”, then read it aloud and fix anything that sounds wrong…"></textarea>
+      <button class="btn ghost sm" data-rev="pModel" data-gate="para" style="justify-self:start">Model paragraph</button>
+      <div class="ans small" id="pModel" style="color:var(--ink)">I <b>strongly</b> agree that technology has <b>significantly</b> improved education. Firstly, online learning is very <b>convenient</b> for students. They can <b>easily</b> access lessons anywhere and at any time. For example, many students learn English <b>effectively</b> with <b>free</b> apps. This helps them become more <b>confident</b> and more <b>independent</b>. Therefore, technology has a <b>positive</b> effect on education. <span class="muted">(54 words · bold = adjectives and adverbs)</span></div>
+    </div>
+  </div>
+  <p class="muted small"><b>At home:</b> grow this paragraph to 80–120 words. Add <i>Secondly, …</i> with one more explanation and one more example.</p>
+</section>
+
+<!-- 28 EXIT TICKET -->
+<section class="slide" data-min="5" data-n="27" data-stage="Stage 10 · Exit ticket (5')">
   <div class="head"><div><div class="stage">Stage 10 · Exit ticket</div><h2>Four quick checks</h2></div><span class="time">115–120'</span></div>
   <div class="grid2">
     <div class="card"><p><b>1.</b> Online learning is extremely <input class="gap" id="xt1" data-keep="xt1" aria-label="Answer 1"> (benefit).</p><div class="fb" id="xt1f"></div></div>
@@ -583,11 +612,11 @@ body.teacher .tmode{display:block}
   <div class="tools"><button class="btn" id="xtCheck">Check my answers</button><button class="btn ghost" id="xtCopy">Copy my answers</button><button class="btn ghost" id="xtClear">↺ Clear for next student</button><span class="fb" id="xtScore"></span></div>
 </section>
 
-<!-- 28 HOMEWORK -->
-<section class="slide" data-min="0" data-n="27" data-stage="Homework">
+<!-- 29 HOMEWORK -->
+<section class="slide" data-min="0" data-n="28" data-stage="Homework">
   <div class="head"><div><div class="stage">After class</div><h2>Homework</h2></div></div>
   <div class="hw">
-    <div class="card"><h3>✍️ Writing Task 2 · one body paragraph</h3><p><b>Some people believe that technology has improved education. To what extent do you agree or disagree?</b></p><p>80–120 words: topic sentence → explanation → example. Underline at least <b>three adjectives</b> and <b>three adverbs</b>, check their jobs and correct any errors before you hand it in.</p></div>
+    <div class="card"><h3>✍️ Writing Task 2 · one body paragraph</h3><p><b>Some people believe that technology has improved education. To what extent do you agree or disagree?</b></p><p>Start from your 6-sentence paragraph from class (slide 27). Grow it to <b>80–120 words</b>: add <i>Secondly, …</i> with one more explanation and one more example. Underline at least <b>three adjectives</b> and <b>three adverbs</b>, check their jobs and correct any errors before you hand it in.</p></div>
     <div class="card"><h3>📄 ISE Word Form, pp. 7–8</h3><ul><li>Exercise 1: urban, proficiently, generous</li><li>Exercise 2: Q2, 3, 4, 6, 8, 10</li><li>Exercise 3: Q3, 6</li><li>Exercise 4: Q8, 9, 11, 13</li></ul></div>
     <div class="card"><h3>📘 IELTS Tactics</h3><ul><li>Unit 1: Writing Ex. 1 Q2, 3, 4, 8 · Writing Ex. 3 Q1, 2, 4</li><li>Unit 2: Writing Ex. 3 Q4, 5, 7, 9</li></ul></div>
     <div class="card"><h3>📱 Practice at home</h3><p>Open the lesson page: <b>Multiple choice</b> (8 questions) · <b>Open the box</b> (8 boxes) · <b>Speed sorting</b> (12 words). Restart as many times as you like.</p></div>
@@ -612,8 +641,8 @@ body.teacher .tmode{display:block}
     <tr><td>65–80'</td><td>6 Controlled practice</td><td>17–19</td><td>Word Form Ex. 1 (global, innovation, entertain, regulate, significantly); Ex. 3 Q1, 2, 4, 5, 7, 8, 9, 10</td><td>Ex. 3: 1 beautiful / beautifully · 2 good / well · 4 significantly · 5 significant · 7 late / lately · 8 hard / hardly · 9 healthy · 10 steady / steadily</td></tr>
     <tr><td>80–95'</td><td>7 Tactics application</td><td>20–22</td><td>Unit 1 Writing Ex. 1 Q1, 5, 6, 7 · Unit 2 Ex. 2 Q4, 5 · Unit 2 Writing Ex. 3 Q6</td><td>U1: 1 C · 5 A · 6 D · 7 C · U2: 4 D · 5 B · Q6: He is a talented and dedicated researcher. He has received a number of awards.</td></tr>
     <tr><td>95–105'</td><td>8 Translation challenge</td><td>23–24</td><td>Word Form Ex. 4 Q7, 10, 14</td><td>Some people travel to learn about different cultures. · Leaders are looking for ways to motivate employees. · Many companies have made plans to make their products environmentally friendly.</td></tr>
-    <tr><td>105–115'</td><td>9 Sentence formation &amp; translation</td><td>25–26</td><td>3 prompts → sentences; 3 Vietnamese sentences → English</td><td>Success: 4 of 6 sentences with accurate word forms</td></tr>
-    <tr><td>115–120'</td><td>10 Exit ticket</td><td>27</td><td>4 questions, individually</td><td>beneficial · significantly · environmental policies · hard = with effort, hardly = almost not</td></tr>
+    <tr><td>105–115'</td><td>9 Sentences → paragraph</td><td>25–27</td><td>3 prompts → sentences ①–③; 3 Vietnamese sentences → English ④–⑥; join with linkers into one paragraph</td><td>I strongly agree that technology has significantly improved education. Firstly, online learning is very convenient for students. They can easily access lessons anywhere and at any time. For example, many students learn English effectively with free apps. This helps them become more confident and more independent. Therefore, technology has a positive effect on education. · Success: 4 of 6 sentences accurate</td></tr>
+    <tr><td>115–120'</td><td>10 Exit ticket</td><td>28</td><td>4 questions, individually</td><td>beneficial · significantly · environmental policies · hard = with effort, hardly = almost not</td></tr>
   </table>
   <h2>Word Form Ex. 1 — suggested key (no key in the source; check with a dictionary)</h2>
   <table>
@@ -625,7 +654,7 @@ body.teacher .tmode{display:block}
     <tr><td>significance</td><td>signify</td><td>significant</td><td><b>significantly</b></td></tr>
   </table>
   <h2>Homework</h2>
-  <ul><li>Writing Task 2 body paragraph, 80–120 words (technology and education); underline 3 adjectives + 3 adverbs.</li><li>Word Form: remaining Ex. 1 and 3; Ex. 2 Q2, 3, 4, 6, 8, 10; Ex. 4 Q8, 9, 11, 13.</li><li>Tactics Unit 1: Writing Ex. 1 remaining; Writing Ex. 3 Q1, 2, 4 · Unit 2: Writing Ex. 3 Q4, 5, 7, 9.</li><li>Lesson page: Multiple choice, Open the box, Speed sorting.</li></ul>
+  <ul><li>Writing Task 2 body paragraph: grow the in-class paragraph (slide 27) to 80–120 words with a second reason; underline 3 adjectives + 3 adverbs.</li><li>Word Form: remaining Ex. 1 and 3; Ex. 2 Q2, 3, 4, 6, 8, 10; Ex. 4 Q8, 9, 11, 13.</li><li>Tactics Unit 1: Writing Ex. 1 remaining; Writing Ex. 3 Q1, 2, 4 · Unit 2: Writing Ex. 3 Q4, 5, 7, 9.</li><li>Lesson page: Multiple choice, Open the box, Speed sorting.</li></ul>
   <p><i>Source note:</i> the Tactics and Word Form PDFs have no answer key; the keys above are teacher-made. Reading Note/Summary and Flow-chart Completion are deferred.</p>
 </div>
 
@@ -679,11 +708,12 @@ const NOTES=[
 `<h3>21 · Unit 2 Ex. 2 Q4, 5 (4')</h3><p>Focus on <i>major population centres</i> and <i>keep an account of</i>. Q5 distinguishes the noun <i>account</i> from related forms — then show the word family.</p><p>Key: 4 D major · 5 B account.</p>`,
 `<h3>22 · Sentence reconstruction (5')</h3><p>Students write first; the model button unlocks once they have typed. Give clues one at a time only if needed.</p><p>Model: “He is a talented and dedicated researcher. He has received a number of awards.”</p>`,
 `<h3>23 · Translation challenge (6')</h3><p>Students translate independently, then exchange their work and underline all nouns, verbs, adjectives and adverbs.</p>`,
-`<h3>24 · Compare (4')</h3><p>Each student's version appears above the model. Reveal one at a time, then <b>Colour the word classes</b>.</p><p>These are model answers rather than the only acceptable translations — accept e.g. <i>to find out about other cultures</i>, <i>methods to motivate staff</i>.</p>`,
-`<h3>25 · Sentence formation (5')</h3><p><b>Instruction:</b> "Look at the words provided. Decide which ones need to change form, then write a complete sentence."</p><p>Students write independently before checking together. Accept other tenses if accurate (e.g. <i>Technology significantly improves education.</i>).</p>`,
-`<h3>26 · Sentence translation (5')</h3><p>Focus on adjectives and adverbs. Accept natural alternatives (e.g. <i>Exercising regularly is very good for health</i>).</p><p><b>Success criteria:</b> at least 4 out of 6 sentences (slides 25–26) contain accurate word forms and appropriate structures.</p>`,
-`<h3>27 · Exit ticket (5')</h3><p>Both students complete it independently. One student at a time: answer, <b>Check</b>, <b>Copy</b> (paste into your notes), then <b>Clear</b> for the next student.</p><p>Key: beneficial · significantly · environmental policies · <i>hard</i> means with effort, whereas <i>hardly</i> means almost not.</p><p>Use the results to decide whether next lesson needs more work on adjective positions, adverb formation or academic vocabulary choice.</p>`,
-`<h3>Homework</h3><p>The paragraph replaces in-class independent writing (revised Stage 9). Recognise → Classify → Understand → Practise → Form sentences → Write a paragraph at home.</p><p>Print the teacher overview with 🖨 in the bar.</p>`
+`<h3>24 · Compare (4')</h3><p>Each student's translation from slide 23 appears in the box, and they can fix it here. The ✓ / ✗ chips check only the <b>key word forms</b> (e.g. <i>different cultures</i>, <i>motivate</i>, <i>environmentally friendly</i>) and update as they type. Let students fix any ✗ first, then reveal the suggested answer and <b>Colour the word classes</b>.</p><p>These are model answers rather than the only acceptable translations — accept e.g. <i>to find out about other cultures</i>, <i>methods to motivate staff</i>.</p>`,
+`<h3>25 · Step 1: build the sentences (3')</h3><p>Stage 9 is now one chain: six sentences on the homework question become one paragraph on slide 27.</p><p><b>Instruction:</b> "Look at the words provided. Decide which ones need to change form, then write a complete sentence."</p><p>Point at the role tags: ① topic sentence, ② main idea, ③ explanation. Accept other tenses if accurate (e.g. <i>Technology significantly improves education</i>).</p>`,
+`<h3>26 · Step 2: translate the support (3')</h3><p>④ example, ⑤ result, ⑥ concluding sentence. Focus: <i>hiệu quả</i> → <b>effectively</b> (it describes <i>learn</i>); become + <b>confident / independent</b>; <i>tích cực</i> → <b>positive</b> effect or <b>positively</b> affects.</p><p>Accept natural alternatives (e.g. <i>apps that are free</i>, <i>more self-confident</i>).</p><p><b>Success criteria:</b> at least 4 out of 6 sentences (slides 25–26) contain accurate word forms and appropriate structures.</p>`,
+`<h3>27 · Step 3: sentences → paragraph (4')</h3><p>The left side collects each student's six sentences in order with the linkers <i>Firstly, For example, Therefore</i>. Press <b>Join into a paragraph</b>: the linkers are added where they are missing.</p><p>Ask them to read it aloud once and fix anything that sounds wrong, then unlock the model and compare. Two students: do one, <b>Copy for homework</b>, then the other.</p><p>Point out the homework step: add <i>Secondly, …</i> + explanation + example to reach 80–120 words.</p>`,
+`<h3>28 · Exit ticket (5')</h3><p>Both students complete it independently. One student at a time: answer, <b>Check</b>, <b>Copy</b> (paste into your notes), then <b>Clear</b> for the next student.</p><p>Key: beneficial · significantly · environmental policies · <i>hard</i> means with effort, whereas <i>hardly</i> means almost not.</p><p>Use the results to decide whether next lesson needs more work on adjective positions, adverb formation or academic vocabulary choice.</p>`,
+`<h3>Homework</h3><p>Students finish the paragraph they started in class (slide 27) rather than starting from nothing. Recognise → Classify → Understand → Practise → Form sentences → Join them in class → Grow the paragraph at home.</p><p>Print the teacher overview with 🖨 in the bar.</p>`
 ];
 
 /* ============ DECK ============ */
@@ -926,8 +956,38 @@ mcq($('#u2'),[
  {n:5,q:'They keep an … of the buildings, which is an excellent material for us to study about them.',o:['A. accountant','B. account','C. accounting','D. accounted'],a:1,why:'an + <b>noun</b>; <i>keep an account of</i> = keep a written record of. An accountant is a person.',hint:'an + ? — a noun. But which noun means a record, not a person?'}],'u2');
 
 /* ============ 24 TRANSLATION COMPARE ============ */
-hooks[23]=()=>$$('[data-yours]').forEach(p=>{const v=($('#'+p.dataset.yours)||{}).value||'';p.textContent=v?'Your version: '+v:'Your version: (not written yet — go back to slide 23)'});
+/* key word forms per sentence: [label, must match] ; common errors: [match, message] */
+const TRK={
+ tr7:{need:[['some people',/\bsome people\b/],['travel V',/\btravel/],['learn / find out V',/\b(learn|find out|discover|explore|understand)/],['different / other Adj',/\b(different|other|various)\b/],['cultures N plural',/\bcultures\b/]],
+      bad:[[/\bdifference cultures?\b/,'different (adj), not difference (n)'],[/\b(different|other) culture\b(?!s)/,'cultures needs -s']]},
+ tr10:{need:[['leaders N',/\bleaders\b/],['are looking / finding V',/\b(are|is) (looking|searching|trying to find|finding)\b/],['ways / methods N',/\b(ways|methods|strategies)\b/],['motivate V',/\bmotivate\b/],['employees / staff N',/\b(employees|staff|workers)\b/]],
+      bad:[[/\bleads\b|\bleadership\b/,'the people = leaders (n)'],[/\bmotivation (employees|staff|workers)\b/,'to + verb: to motivate']]},
+ tr14:{need:[['many companies',/\bmany companies\b/],['have planned / made plans V',/\bhave (planned|made (a )?plans?)\b/],['products N plural',/\bproducts\b/],['environmentally friendly Adv+Adj',/\benvironmentally[- ]friendly\b/]],
+      bad:[[/\benvironment(al)?[- ]friendly\b/,'adverb + adjective: environmentally friendly'],[/\bproduct\b(?!s)/,'their products (plural)']]}};
+function ckDraw(id){const box=$(`[data-ck="${id}"]`),v=norm(($('#'+id)||{}).value||'');if(!box)return;
+  if(v.length<3){box.innerHTML='<span class="ck">Write your translation first ↑</span>';return}
+  const t=TRK[id],hit=t.need.map(([l,r])=>[l,r.test(v)]),n=hit.filter(h=>h[1]).length;
+  const bad=t.bad.filter(([r])=>r.test(v)).map(([,m])=>`<span class="ck no">✗ ${m}</span>`);
+  box.innerHTML=`<span class="ck sc">${n} / ${hit.length}</span>`+hit.map(([l,ok])=>`<span class="ck ${ok?'ok':'no'}">${ok?'✓':'✗'} ${l}</span>`).join('')+bad.join('')}
+$$('.mirror').forEach(m=>m.addEventListener('input',()=>{const o=$('#'+m.dataset.mirror);o.value=m.value;ss.set(o.dataset.keep,m.value);ckDraw(m.dataset.mirror);gates()}));
+hooks[23]=()=>$$('.mirror').forEach(m=>{m.value=$('#'+m.dataset.mirror).value;ckDraw(m.dataset.mirror)});
 $('#clsBtn').onclick=()=>{$('#clsBtn').classList.toggle('on',$('#trCmp').classList.toggle('showcls'))};
+
+/* ============ 27 SENTENCES → PARAGRAPH ============ */
+const PARA=[['① Topic sentence','sf1',''],['② Main idea','sf2','Firstly,'],['③ Explanation','sf3',''],['④ Example','st1','For example,'],['⑤ Result','st2',''],['⑥ Conclusion','st3','Therefore,']];
+const hasLink=(s,l)=>!l||norm(s).startsWith(norm(l).replace(/,$/,''))||/^(first|secondly|second|in addition|moreover|for instance|as a result|thus|so|in conclusion|overall)\b/i.test(s);
+function pFrame(){$('#pFrame').innerHTML=PARA.map(([r,id,l])=>{const s=($('#'+id).value||'').trim();
+  return `<div class="pf"><span class="role">${r}</span><span>${s?(l&&!hasLink(s,l)?`<span class="lk">${l}</span> `+esc(lc(s)):esc(s)):`<span class="empty">empty: write it on slide ${id[1]==='f'?25:26}</span>`}</span></div>`}).join('');pWc()}
+const lc=s=>/^I\b/.test(s)?s:s[0].toLowerCase()+s.slice(1);
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function pWc(){const n=($('#para').value.match(/[A-Za-zÀ-ỹ'’-]+/g)||[]).length;$('#pWc').textContent=n?`${n} words · homework: 80–120`:''}
+$('#pJoin').onclick=()=>{const p=$('#para');if(p.value.trim()&&!confirm('Replace the paragraph in the box?'))return;
+  p.value=PARA.map(([,id,l])=>{let s=($('#'+id).value||'').trim();if(!s)return'';
+    if(!/[.!?]$/.test(s))s+='.';if(l&&!hasLink(s,l))s=l+' '+lc(s);return s}).filter(Boolean).join(' ');
+  ss.set('para',p.value);pWc();gates()};
+$('#para').addEventListener('input',pWc);
+$('#pCopy').onclick=()=>copy($('#para').value||'(no paragraph yet)',$('#pCopy'));
+hooks[26]=pFrame;
 
 /* ============ 27 EXIT TICKET ============ */
 function xtCheck(){let n=0;
