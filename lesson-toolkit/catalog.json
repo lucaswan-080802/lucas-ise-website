@@ -147,6 +147,14 @@
         "title": "Writer's opinion & inference",
         "subtitle": "Yes/No/Not Given, inference and paraphrasing for Task 2"
       }
+    ],
+    "ielts/build/writing": [
+      {
+        "folder": "lesson-02",
+        "number": "02",
+        "title": "Word forms",
+        "subtitle": "Nouns, verbs, adjectives and adverbs in IELTS sentences"
+      }
     ]
   }
 }

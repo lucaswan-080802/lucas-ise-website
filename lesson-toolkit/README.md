@@ -32,8 +32,9 @@ Lessons today:
 `communication/intermediate/kb/lesson-12` (Calling in sick),
 `communication/intermediate/vocabulary-workshop/lesson-17` (The impact of social media),
 `communication/pre-intermediate/grammar-workshop/lesson-39` (Relative clauses 3),
-`communication/elementary/kb/unit-07` (How was your trip to Florida?) and
-`ielts/boost/reading/zone-06` (Writer's opinion & inference).
+`communication/elementary/kb/unit-07` (How was your trip to Florida?),
+`ielts/boost/reading/zone-06` (Writer's opinion & inference) and
+`ielts/build/writing/lesson-02` (Word forms).
 
 ## Make a new lesson
 
@@ -87,6 +88,8 @@ To add a level or class, add it to `catalog.json`, then make the folder with a c
 
 - `gameshow.seconds`: time per question in Gameshow quiz (default 20).
 - `flashcards.mixed`: `true` makes every other card start from the meaning, so students recall the word.
+- `<activity>.uses`: make one activity read a different content key, e.g. `"openbox": { "uses": "boxQuestions" }`
+  gives Open the box its own questions, so it does not repeat the Quiz (IELTS Build Writing lesson 02).
 - `speaking.record`: `true` adds an optional Record button. Recordings stay on the student's phone; if the browser
   blocks the microphone (some in-app browsers do), the card says so and students just speak aloud.
 

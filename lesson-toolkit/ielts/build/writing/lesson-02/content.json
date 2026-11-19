@@ -1,0 +1,43 @@
+{
+  "lesson": {
+    "number": "02",
+    "title": "Word *forms*",
+    "subtitle": "Nouns, verbs, adjectives and adverbs in IELTS sentences",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["quiz", "openbox", "sorting"],
+  "settings": { "openbox": { "uses": "boxQuestions" } },
+  "questions": [
+    { "prompt": "Many students find online courses very ___.", "options": ["convenience", "convenient", "conveniently", "convene"], "answer": "convenient", "explanation": "very + *adjective*: very convenient." },
+    { "prompt": "The government should invest ___ in public transport.", "options": ["heavy", "heavily", "heaviness", "heavier"], "answer": "heavily", "explanation": "It describes the verb *invest* → adverb." },
+    { "prompt": "There has been a rapid ___ in the number of car owners.", "options": ["grow", "growth", "grown", "growing"], "answer": "growth", "explanation": "a + adjective (rapid) + *noun*: a rapid growth." },
+    { "prompt": "Regular exercise can ___ the risk of heart disease.", "options": ["reduction", "reduce", "reduced", "reducing"], "answer": "reduce", "explanation": "can + *base verb*: can reduce." },
+    { "prompt": "Unemployment rose ___ between 2010 and 2015.", "options": ["dramatic", "dramatically", "drama", "dramatize"], "answer": "dramatically", "explanation": "It describes the verb *rose* → adverb. Useful for Task 1!" },
+    { "prompt": "Children need a ___ diet to grow well.", "options": ["health", "healthy", "healthily", "heal"], "answer": "healthy", "explanation": "a + *adjective* + noun: a healthy diet." },
+    { "prompt": "The internet has made it ___ to find information.", "options": ["easy", "easily", "ease", "easiness"], "answer": "easy", "explanation": "make it + *adjective* + to do: made it easy to find." },
+    { "prompt": "She has ___ started her homework, so she will need more time.", "options": ["hard", "hardly", "harder", "hardness"], "answer": "hardly", "explanation": "*hardly* = almost not. *hard* = with effort." }
+  ],
+  "boxQuestions": [
+    { "prompt": "Air pollution is a serious ___ problem.", "options": ["environment", "environmental", "environmentally", "environmentalism"], "answer": "environmental", "explanation": "*adjective* + noun: an environmental problem." },
+    { "prompt": "Technology has ___ changed the way we communicate.", "options": ["complete", "completely", "completion", "completed"], "answer": "completely", "explanation": "has + *adverb* + changed: it describes the verb." },
+    { "prompt": "Which sentence is correct?", "options": ["He speaks English very good.", "He speaks English very well.", "He speaks very well English.", "He speaks English very goodly."], "answer": "He speaks English very well.", "explanation": "*well* is the adverb of good, and it goes after the object." },
+    { "prompt": "The ___ of the new library took two years.", "options": ["construct", "construction", "constructive", "constructively"], "answer": "construction", "explanation": "the + *noun* + of: the construction of." },
+    { "prompt": "Most people agree that education is ___.", "options": ["importance", "important", "importantly", "import"], "answer": "important", "explanation": "be + *adjective*: is important." },
+    { "prompt": "Which word is an adjective?", "options": ["successfully", "success", "successful", "succeed"], "answer": "successful", "explanation": "-ful is an adjective suffix: a *successful* student." },
+    { "prompt": "Which word is NOT an adverb?", "options": ["friendly", "quickly", "carefully", "easily"], "answer": "friendly", "explanation": "*friendly* ends in -ly, but it is an adjective: environmentally *friendly*." },
+    { "prompt": "I have been very busy ___.", "options": ["late", "lately", "latest", "lateness"], "answer": "lately", "explanation": "*lately* = recently, often with the present perfect." }
+  ],
+  "sorting": [
+    { "prompt": "Noun, verb, adjective or adverb?",
+      "groups": {
+        "Noun": ["knowledge", "pollution", "government"],
+        "Verb": ["protect", "improve", "encourage"],
+        "Adjective": ["sustainable", "digital", "efficient"],
+        "Adverb": ["rapidly", "effectively", "easily"]
+      } }
+  ]
+}

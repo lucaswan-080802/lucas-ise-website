@@ -192,10 +192,19 @@
       h('div', { class: 'card panel' }, h('p', { class: 'eyebrow' }, 'Something went wrong'), h('p', null, msg))));
   }
 
+  // An activity reads its own content key, unless settings.<id>.uses points it at another one
+  // (e.g. Open the box using "boxQuestions" so it does not repeat the Quiz questions).
+  function usesOf(a) { return ((data.settings || {})[a.id] || {}).uses || a.uses; }
+  // "8 questions", but "1 set" / "1 box"
+  function countLabel(a) {
+    var n = data[usesOf(a)].length;
+    return n + ' ' + (n === 1 ? a.unit.replace(/xes$/, 'x').replace(/s$/, '') : a.unit);
+  }
+
   function available() {
     var order = data.activities || CATALOGUE.map(function (a) { return a.id; });
     return order.map(function (id) { return CATALOGUE.find(function (a) { return a.id === id; }); })
-      .filter(function (a) { return a && Array.isArray(data[a.uses]) && data[a.uses].length; });
+      .filter(function (a) { return a && Array.isArray(data[usesOf(a)]) && data[usesOf(a)].length; });
   }
 
   function route() {
@@ -224,7 +233,7 @@
         return h('li', null, h('a', { class: 'act card', href: '#' + a.id },
           h('span', { class: 'disc' }, i + 1),
           h('span', { class: 'act-text' }, h('strong', null, a.title),
-            h('small', null, data[a.uses].length + ' ' + a.unit + ' · ' + a.blurb)),
+            h('small', null, countLabel(a) + ' · ' + a.blurb)),
           h('span', { class: 'go', 'aria-hidden': 'true' }, '›')));
       })),
       h('footer', { class: 'foot' },
@@ -277,7 +286,7 @@
     return {
       id: r.meta.id,
       data: data,
-      items: shuffle(data[r.meta.uses]),
+      items: shuffle(data[usesOf(r.meta)]),
       el: r.stage,
       settings: (data.settings || {})[r.meta.id] || {},
       setTotal: function (n) { r.total = n; paint(); },
