@@ -35,7 +35,7 @@
 
   "sentences": [
     { "full": "Tet usually takes place in January or February.", "gapWord": "takes place" },
-    { "full": "The Edinburgh Festival is held every year in August.", "gapWord": "is held" },
+    { "full": "The Hung Kings' Festival is held every year in the third lunar month.", "gapWord": "is held" },
     { "full": "Many families celebrate Tet with a big reunion meal.", "gapWord": "celebrate" },
     { "full": "The festival consists of music, dancing and parades.", "gapWord": "consists of" },
     { "full": "Children often dress up in new clothes for Tet.", "gapWord": "dress up" },
@@ -57,7 +57,7 @@
 
   "questions": [
     { "prompt": "The festival ___ place every year in March.", "options": ["takes", "holds", "makes", "is"], "answer": "takes", "explanation": "We say *take place* = happen. No passive: not \"is taken place\"." },
-    { "prompt": "The Edinburgh Festival ___ in August.", "options": ["is held", "holds", "is taken place", "helds"], "answer": "is held", "explanation": "People *hold* an event, so the event *is held*." },
+    { "prompt": "The Hung Kings' Festival ___ in the third lunar month.", "options": ["is held", "holds", "is taken place", "helds"], "answer": "is held", "explanation": "People *hold* an event, so the event *is held*." },
     { "prompt": "A *parade* is …", "options": ["people moving through the streets to celebrate", "a big family meal", "a show of lights in the sky", "money in a red envelope"], "answer": 0 },
     { "prompt": "At Tet, children receive ___ in red envelopes.", "options": ["lucky money", "fireworks", "customs", "parades"], "answer": "lucky money" },
     { "prompt": "The celebration ___ music, dancing and food.", "options": ["consists of", "consists", "is consisted of", "consist"], "answer": "consists of", "explanation": "*consist of* + the parts. It is never passive." },

@@ -292,6 +292,28 @@ button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(
 .tally .btn{padding:10px 22px}
 
 /* ===========================================
+   FIREBALL
+   =========================================== */
+.fb-grid{display:grid;grid-template-columns:1fr 600px;gap:50px;flex:1;min-height:0}
+.fb-main{display:flex;flex-direction:column;gap:20px;min-height:0}
+.fb-topic{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--gray-900);border-color:var(--gray-900);color:#fff;text-align:center;padding:20px 40px;transition:transform .3s var(--ease-out)}
+.fb-topic.pop{transform:scale(1.03)}
+.fb-emoji{font-size:150px;line-height:1}
+.fb-topic small{font-size:28px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.fb-topic b{font-size:88px;line-height:1.05;font-weight:800;color:var(--ise-yellow)}
+.fb-chips{display:flex;gap:14px;flex-wrap:wrap}
+.fb-chips .btn{font-size:26px;padding:10px 22px}
+.fb-bank{display:flex;flex-wrap:wrap;gap:10px}
+.fb-bank[hidden]{display:none}
+.fb-bank .pill{font-size:24px;padding:6px 18px}
+.fb-side{gap:22px}
+.fb-row{display:flex;align-items:center;gap:20px}
+.fb-row .btn.yel{font-size:36px;padding:16px 34px}
+.fb-count{font-size:34px;font-weight:700}
+.fb-count b{font-size:48px}
+.side .fb-row .btn{justify-content:center}
+
+/* ===========================================
    TEXTBOOK EXERCISES
    =========================================== */
 .ex-rows{display:flex;flex-direction:column;gap:12px}
@@ -374,9 +396,9 @@ button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(
   </div>
   <div class="band rv d5" style="position:absolute;left:110px;bottom:96px;width:980px">What special events do you celebrate?</div>
   <div class="photos">
-    <figure class="rv d2" style="height:360px"><img src="@@assets/fireworks.jpg@@" alt="Fireworks over Sydney harbour"><figcaption>Sydney, New Year's Eve</figcaption></figure>
+    <figure class="rv d2" style="height:360px"><img src="@@assets/sydney-harbour.jpg@@" alt="Fireworks over Sydney Harbour Bridge and the Opera House"><figcaption>Sydney, New Year's Eve</figcaption></figure>
     <figure class="rv d4 tall"><img src="@@assets/fallas.jpg@@" alt="Giant figures at the Fallas festival"><figcaption>The Fallas</figcaption></figure>
-    <figure class="rv d3" style="height:380px"><img src="@@assets/spring-festival.jpg@@" alt="A girl holding red envelopes"><figcaption>Spring Festival</figcaption></figure>
+    <figure class="rv d3" style="height:380px"><img src="@@assets/chinese-new-year.jpg@@" alt="Lion dancers under red lanterns at Chinese New Year"><figcaption>Spring Festival</figcaption></figure>
   </div>
 </section>
 
@@ -393,7 +415,7 @@ button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(
 </section>
 
 <!-- ===================== 03 · MISSION ===================== -->
-<section class="slide" data-label="Mission" data-notes="Read the three goals. Thinking flow for today: Activate (TPR) → Understand (dialogue + reading) → Discover and practise (vocabulary, TPR games) → Apply (textbook) → Personalize (a festival I remember). Keep it under 30 seconds.">
+<section class="slide" data-label="Mission" data-notes="Read the three goals. Thinking flow for today: Activate (TPR) → Understand (dialogue + reading) → Discover and practise (vocabulary, Fireball) → Apply (textbook) → Personalize (a festival I remember). Keep it under 30 seconds.">
   <div class="fr">
     <div class="rv d1"><span class="tag">Today's mission</span><h2 class="t">By the end of today, you can…</h2></div>
     <div class="can-row">
@@ -482,7 +504,7 @@ button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(
         <div class="gloss">Tap a yellow word to see its meaning.</div>
       </div>
       <div class="read-side rv d3">
-        <div class="pic"><img src="@@assets/fireworks.jpg@@" alt="Fireworks over Sydney harbour"></div>
+        <div class="pic"><img src="@@assets/sydney-harbour.jpg@@" alt="Fireworks over Sydney Harbour Bridge and the Opera House"></div>
         <button class="card qa tap" data-key="readA.0"><span class="q"><span class="disc sm">1</span>Where is the event held?</span><span class="a"></span></button>
         <button class="card qa tap" data-key="readA.1"><span class="q"><span class="disc sm">2</span>What happens at midnight?</span><span class="a"></span></button>
         <button class="card qa tap" data-key="readA.2"><span class="q"><span class="disc sm">3</span>Who is 9 pm for?</span><span class="a"></span></button>
@@ -493,19 +515,20 @@ button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(
 </section>
 
 <!-- ===================== 07 · READING B ===================== -->
-<section class="slide s-read" data-label="Reading B: An arts festival" data-notes="Scan for where, when and what. Notice: annual, consists of, takes place, popular, up to. Tap a question (or press 1–3) to reveal.">
+<section class="slide s-read" data-label="Reading B: The Hung Kings' Festival" data-notes="Scan for where, when and what. Notice: annual, consists of, takes place, last, popular, up to. Point at the photo: Where is this? (Hung Temple, Phu Tho.) Tap a question (or press 1–4) to reveal. Ask: Have you been to the Hung Temple? This passage replaces the textbook's Edinburgh text; the words are the same.">
   <div class="fr" style="gap:22px">
-    <div class="rv d1"><span class="tag">Reading B</span><h2 class="t">An arts festival</h2></div>
+    <div class="rv d1"><span class="tag">Reading B</span><h2 class="t">A national festival</h2></div>
     <div class="read-grid">
       <div class="read-col rv d2">
-        <div class="card passage">The Edinburgh <b class="w" data-g="a number of special events often continuing for several days">Festival</b> is an <b class="w" data-g="happening once a year">annual</b> event, and is the largest arts festival in the world. It <b class="w" data-g="is made of">consists of</b> at least six different festivals which <b class="w" data-g="happen">take place</b> in the city and <b class="w" data-g="continue">last</b> for almost six weeks during August and early September. The most <b class="w" data-g="liked by many people">popular</b> festival is The Fringe, which has <b class="w" data-g="the maximum (is 500)">up to</b> 500 daily performances in dance, music, drama and comedy in 180 places across the city.</div>
+        <div class="card passage">The Hung Kings' <b class="w" data-g="a number of special events often continuing for several days">Festival</b> is an <b class="w" data-g="happening once a year">annual</b> event to remember the Hung Kings, the first kings of Vietnam. It <b class="w" data-g="is made of">consists of</b> many different activities which <b class="w" data-g="happen">take place</b> at the Hung Temple in Phu Tho and <b class="w" data-g="continue">last</b> for about ten days in the third lunar month. There are parades, traditional games, folk music and banh chung cooking contests. The most <b class="w" data-g="liked by many people">popular</b> day is the 10th day of the third lunar month, a national holiday, when <b class="w" data-g="the maximum (is half a million)">up to</b> half a million people visit the temple to offer incense to the kings.</div>
         <div class="gloss">Tap a yellow word to see its meaning.</div>
       </div>
       <div class="read-side rv d3">
+        <div class="pic"><img src="@@assets/hung-kings-festival.jpg@@" alt="A ceremony in traditional clothes at the Hung Temple"></div>
         <button class="card qa tap" data-key="readB.0"><span class="q"><span class="disc sm">1</span>Where does it take place?</span><span class="a"></span></button>
         <button class="card qa tap" data-key="readB.1"><span class="q"><span class="disc sm">2</span>When? How long does it last?</span><span class="a"></span></button>
         <button class="card qa tap" data-key="readB.2"><span class="q"><span class="disc sm">3</span>What does it consist of?</span><span class="a"></span></button>
-        <button class="card qa tap" data-key="readB.3"><span class="q"><span class="disc sm">4</span>Which festival is the most popular?</span><span class="a"></span></button>
+        <button class="card qa tap" data-key="readB.3"><span class="q"><span class="disc sm">4</span>Which day is the most popular?</span><span class="a"></span></button>
       </div>
     </div>
   </div>
@@ -522,7 +545,7 @@ button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(
         <div class="gloss">Tap a yellow word to see its meaning.</div>
       </div>
       <div class="read-side rv d3">
-        <div class="pic"><img src="@@assets/spring-festival.jpg@@" alt="A girl holding red envelopes"></div>
+        <div class="pic"><img src="@@assets/chinese-new-year.jpg@@" alt="Lion dancers under red lanterns at Chinese New Year"></div>
         <button class="card qa tap" data-key="readC.0"><span class="q"><span class="disc sm">1</span>When does it take place?</span><span class="a"></span></button>
         <button class="card qa tap" data-key="readC.1"><span class="q"><span class="disc sm">2</span>What do children receive?</span><span class="a"></span></button>
         <button class="card qa tap" data-key="readC.2"><span class="q"><span class="disc sm">3</span>How is it like Tet?</span><span class="a"></span></button>
@@ -585,47 +608,31 @@ button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(
   <img class="sticker rv d6" src="@@assets/khang-07-confused.png@@" alt="">
 </section>
 
-<!-- ===================== 11 · TPR: MOVE TO THE MEANING ===================== -->
-<section class="slide" id="s-move" data-label="TPR game 1: Move to the meaning" data-notes="5 min. Put four cards around the room (A–D) with these words. Tap New clue and read it. Students move to, point at or raise the matching card, then say a full sentence. Reveal shows the station and a model sentence. Score the class with ✓ / ✗. Success: 3 out of 4.">
-  <div class="fr" style="gap:24px">
-    <div class="rv d1"><span class="tag">TPR · Game 1</span><h2 class="t">Move to the meaning</h2></div>
-    <div class="band clue rv d2"><small data-n>Clue</small><span data-clue>Tap New clue to start.</span></div>
-    <div class="stns rv d3"></div>
-    <p class="say rv d3" data-say></p>
-    <div class="actions rv d4">
-      <button class="btn dark" data-do="next"><i class="ic" style="--m:var(--i-shuffle)"></i>New clue</button>
-      <button class="btn" data-do="reveal"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</button>
-      <span class="tally">Class <button class="btn sm" data-do="yes">✓ <b data-yes>0</b></button><button class="btn sm" data-do="no">✗ <b data-no>0</b></button></span>
-    </div>
-  </div>
-  <img class="sticker rv d6" src="@@assets/khang-12-you-can.png@@" alt="">
-</section>
-
-<!-- ===================== 12 · TPR: ACT IT OUT ===================== -->
-<section class="slide" id="s-act" data-label="TPR game 2: Act it out" data-notes="6 min. Draw a card. Only the actor looks: press and hold Peek (others close their eyes). Start the 30-second timer (T). The partner guesses, then the actor says a full festival sentence. Level up: a second sentence with take place or consist of.">
-  <div class="fr">
-    <div class="rv d1"><span class="tag">TPR · Game 2</span><h2 class="t">Act it out</h2></div>
-    <div class="tpr-grid rv d2">
-      <div class="flip tpr" data-card>
-        <span class="face front"><b>?</b><span data-count>Draw a card</span></span>
-        <span class="face back"><small>Mime this</small><b data-action>—</b></span>
+<!-- ===================== 11 · FIREBALL ===================== -->
+<section class="slide" id="s-fire" data-label="Game: Fireball" data-notes="8 min. Everyone stands in a circle. Choose a topic (or New topic for a random one). Throw the ball: the catcher says a word from the topic before the 5-second timer ends (press Catch! or T for each throw), then throws the ball to someone new. No repeats. Too slow or a repeat? That student is out and sits down; or keep everyone in and just count the words. Round 1: one topic per round. Round 2: Mix: the topic changes on every catch. Round 3 (Level up): say a full sentence, e.g. We watch fireworks at Tet. / My brother has curly hair. Topics: today's special events plus sports and physical appearance from earlier lessons. Word bank is for hints only.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Speaking game</span><h2 class="t">Fireball</h2></div>
+    <div class="fb-grid rv d2">
+      <div class="fb-main">
+        <div class="card fb-topic"><span class="fb-emoji" data-emoji>🔥</span><small data-hint>Choose a topic</small><b data-topic>Ready?</b></div>
+        <div class="fb-chips"></div>
+        <div class="fb-bank" data-bank hidden></div>
       </div>
-      <div class="side">
-        <button class="btn dark" data-do="draw"><i class="ic" style="--m:var(--i-shuffle)"></i>Draw a card</button>
-        <button class="btn" data-do="peek"><i class="ic" style="--m:var(--i-eye)"></i>Peek (hold)</button>
-        <button class="btn" data-do="show">Show the class</button>
-        <button class="timer" data-sec="30"><i class="ic" style="--m:var(--i-timer)"></i><span>0:30</span></button>
-        <div class="steps" style="margin-top:6px">
-          <div class="step"><span class="disc sm">1</span>Mime it. No words!</div>
-          <div class="step"><span class="disc sm">2</span>Your partner guesses.</div>
-          <div class="step"><span class="disc sm">3</span>Say: People … during the festival.</div>
+      <div class="side fb-side">
+        <button class="btn dark" data-do="new"><i class="ic" style="--m:var(--i-shuffle)"></i>New topic</button>
+        <div class="fb-row"><button class="btn yel" data-do="catch">🏐 Catch!</button><button class="timer" data-sec="5"><i class="ic" style="--m:var(--i-timer)"></i><span>0:05</span></button></div>
+        <div class="steps">
+          <div class="step"><span class="disc sm">1</span>Catch the ball.</div>
+          <div class="step"><span class="disc sm">2</span>Say a word in 5 seconds.</div>
+          <div class="step"><span class="disc sm">3</span>No repeats! Throw it on.</div>
         </div>
-        <button class="btn sm lvl-btn" data-do="level">Level up</button>
-        <p class="note" data-level hidden>Add a sentence with <b>take place</b> or <b>consist of</b>.</p>
+        <div class="fb-row"><span class="fb-count">Words: <b data-count>0</b></span><button class="btn sm" data-do="bank"><i class="ic" style="--m:var(--i-eye)"></i>Word bank</button></div>
+        <button class="btn sm lvl-btn" data-do="level" style="align-self:flex-start">Level up</button>
+        <p class="note" data-level hidden>Say a full sentence: <b>My brother has curly hair.</b></p>
       </div>
     </div>
   </div>
-  <img class="sticker rv d6" src="@@assets/khang-16-heart.png@@" alt="">
+  <img class="sticker rv d6" src="@@assets/khang-04-fighting.png@@" alt="">
 </section>
 
 <!-- ===================== 13 · EXERCISE 1 ===================== -->
@@ -785,12 +792,12 @@ var KEY = {
           right: ['visit relatives', 'exchange well wishes', 'have a reunion meal', 'receive lucky money'] }
   },
   readA: ['At Sydney harbour, on New Year’s Eve.', 'A spectacular fireworks display, for almost fifteen minutes.', 'Families with younger children (‘Family fireworks’).'],
-  readB: ['In the city of Edinburgh, in 180 places.', 'August and early September, for almost six weeks.', 'At least six different festivals.', 'The Fringe: up to 500 performances a day.'],
+  readB: ['At the Hung Temple in Phu Tho.', 'In the third lunar month, for about ten days.', 'Parades, traditional games, folk music and banh chung cooking contests.', 'The 10th day of the third lunar month: up to half a million people visit.'],
   readC: ['Every year, between 21 January and 20 February.', 'Money from their parents in red envelopes, to bring them luck.', 'A family meal, dressing up, and money in red envelopes.'],
   mfu: [
     ['The Sydney fireworks display ', 'is held every year', '.', 'Date'],
     ['It ', 'takes place every year between 21 January and 20 February', '.', 'Date'],
-    ['It ', 'consists of at least six different festivals', '.', 'Activities'],
+    ['It ', 'consists of many different activities', '.', 'Activities'],
     ['A large number of boats ', 'parade around the harbour', '.', 'Activities'],
     ['Children receive money in red envelopes to ', 'bring them luck', '.', 'Tradition'],
     ['Another popular ', 'custom', ' is to put two-line poems on the gates.', 'Tradition']
@@ -815,22 +822,15 @@ var KEY = {
       { w: 'exchange well wishes', stress: 'ex·CHANGE well WISH·es', mean: 'say kind wishes to each other', vi: 'chúc nhau những lời tốt đẹp', ex: 'We visit relatives and exchange well wishes.', form: 'exchange = give and receive · exchange gifts / wishes', ccq: 'Do we say good things or bad things?', a: 'Good things: Happy New Year! Good health!' }
     ]
   },
-  stations: ['parade', 'fireworks display', 'family reunion', 'traditional clothes'],
-  clues: [
-    ['A group of people walking through the streets to celebrate something.', 0, 'People watched a parade in the streets.'],
-    ['Children watch it on the street, with music and drums.', 0, 'There is a big parade on the first day.'],
-    ['A show of coloured lights and loud bangs in the night sky.', 1, 'We watched a spectacular fireworks display.'],
-    ['It lights up the sky at midnight on New Year’s Eve.', 1, 'The fireworks display takes place at midnight.'],
-    ['The whole family comes home and eats together.', 2, 'Tet is a time for family reunion.'],
-    ['Grandparents, parents and children are together again after a long time.', 2, 'We have a family reunion every year.'],
-    ['Special clothes, like an ao dai, that people wear for festivals.', 3, 'Many people dress up in traditional clothes for Tet.'],
-    ['Very old styles of clothes that people still wear today.', 3, 'My grandmother wears traditional clothes at Tet.']
+  fireball: [
+    { name: 'Special events', emoji: '🏮', words: ['festival', 'celebrate', 'parade', 'fireworks', 'custom', 'tradition', 'lucky money', 'reunion', 'dress up', 'relatives', 'banh chung', 'annual', 'spectacular', 'display'] },
+    { name: 'Sports', emoji: '⚽', words: ['football', 'badminton', 'swimming', 'volleyball', 'basketball', 'tennis', 'table tennis', 'cycling', 'running', 'team', 'coach', 'match', 'goal', 'win'] },
+    { name: 'Physical appearance', emoji: '🧑', words: ['tall', 'short', 'slim', 'well-built', 'medium height', 'curly hair', 'straight hair', 'wavy hair', 'blonde', 'bald', 'beard', 'moustache', 'glasses', 'freckles'] }
   ],
-  cards: ['Watch fireworks', 'Give lucky money', 'Visit relatives', 'Have a reunion meal', 'Dress up in traditional clothes', 'Watch a parade', 'Decorate the house with flowers', 'Make banh chung', 'Exchange well wishes', 'Clean the house before Tet'],
   ex1: {
     rows: ['A display is a show for people to ___ .', 'If you are involved in an activity, you are ___ in it.', 'If you can have up to 25 people, 25 people is the ___ .', 'If an event is spectacular, it looks very good or ___ .', 'A harbour is a place where ___ are kept.', 'If people parade round the streets, they ___ round the streets in a group.'],
     answers: [['watch'], ['participating'], ['maximum'], ['exciting'], ['ships'], ['move']],
-    why: ['display: a show for people to watch', 'involved: included (in an event or activity)', 'up to: the maximum (is 500)', 'spectacular: looking extremely good or exciting', 'harbour: area of water where ships are kept', 'parade: move around as part of a group']
+    why: ['display: a show for people to watch', 'involved: included (in an event or activity)', 'up to: the maximum (is 25)', 'spectacular: looking extremely good or exciting', 'harbour: area of water where ships are kept', 'parade: move around as part of a group']
   },
   ex2: {
     rows: [['The festival happens in the summer.', 'TAKE'], ['The children wear special clothes.', 'DRESS'], ['People come from everywhere in Japan.', 'ALL'], ['They hold the event every year.', 'HELD'], ['Do you do anything special for your birthday?', 'CELEBRATE'], ['The festival happens every year.', 'ANNUAL']],
@@ -964,42 +964,36 @@ $$('.s-read').forEach(function(s){
   first();onReset(s,first);
 })();
 
-/* Move to the meaning */
+/* Fireball: topic, 5-second catch timer, word count, word bank */
 (function(){
-  var s=$('#s-move'),grid=$('.stns',s),order=[],i=-1,yes=0,no=0;
-  KEY.stations.forEach(function(w,n){var c=el('div','card stn');c.append(el('span','disc','ABCD'[n]),el('b',null,w));grid.append(c)});
-  function paint(){$('[data-yes]',s).textContent=yes;$('[data-no]',s).textContent=no}
-  $('[data-do=next]',s).onclick=function(){
-    if(++i>=order.length){order=shuffle(KEY.clues);i=0}
-    grid.classList.remove('shown');$$('.stn',grid).forEach(function(c){c.classList.remove('on')});
-    $('[data-n]',s).textContent='Clue '+(i+1);$('[data-clue]',s).textContent=order[i][0];$('[data-say]',s).textContent='';
+  var s=$('#s-fire'),T=KEY.fireball,topic=-1,mix=false,count=0,
+      card=$('.fb-topic',s),chips=$('.fb-chips',s),bank=$('[data-bank]',s),timer=$('.timer',s);
+  T.forEach(function(t,n){var b=el('button','btn',t.emoji+' '+t.name);b.onclick=function(){mix=false;set(n)};chips.append(b)});
+  var mixBtn=el('button','btn','🔀 Mix');mixBtn.onclick=function(){mix=!mix;if(mix)set(rand());paintChips()};chips.append(mixBtn);
+  function rand(){var n;do{n=Math.floor(Math.random()*T.length)}while(n===topic&&T.length>1);return n}
+  function paintChips(){$$('.btn',chips).forEach(function(b,n){b.classList.toggle('open',n<T.length?(!mix&&n===topic):mix)})}
+  function set(n){
+    topic=n;var t=T[n];
+    $('[data-emoji]',s).textContent=t.emoji;$('[data-topic]',s).textContent=t.name;
+    $('[data-hint]',s).textContent=mix?'Mix · say a word about':'Say a word about';
+    bank.innerHTML='';t.words.forEach(function(w){bank.append(el('span','pill',w))});
+    card.classList.add('pop');setTimeout(function(){card.classList.remove('pop')},300);
+    paintChips();
+  }
+  $('[data-do=new]',s).onclick=function(){mix=false;set(rand())};
+  $('[data-do=catch]',s).onclick=function(){
+    if(topic<0||mix)set(rand());
+    count++;$('[data-count]',s).textContent=count;
+    timer.reset();timer.toggle();
   };
-  $('[data-do=reveal]',s).onclick=function(){
-    if(i<0)return;var c=order[i];
-    grid.classList.add('shown');$$('.stn',grid).forEach(function(x,n){x.classList.toggle('on',n===c[1])});
-    var p=$('[data-say]',s);p.innerHTML='';p.append('Say a sentence: ',el('b',null,c[2]));
-  };
-  $('[data-do=yes]',s).onclick=function(){yes++;paint()};
-  $('[data-do=no]',s).onclick=function(){no++;paint()};
-  onReset(s,function(){order=[];i=-1;yes=no=0;paint();grid.classList.remove('shown');$('[data-n]',s).textContent='Clue';$('[data-clue]',s).textContent='Tap New clue to start.';$('[data-say]',s).textContent=''});
-})();
-
-/* Act it out */
-(function(){
-  var s=$('#s-act'),card=$('[data-card]',s),order=[],i=-1,peek=$('[data-do=peek]',s);
-  $('[data-do=draw]',s).onclick=function(){
-    if(++i>=order.length){order=shuffle(KEY.cards);i=0}
-    card.classList.remove('open');
-    setTimeout(function(){$('[data-action]',card).textContent=order[i]},150);
-    $('[data-count]',card).textContent='Card '+(i+1)+' · only the actor looks';
-    var t=$('.timer',s);t.reset();
-  };
-  function on(e){if(i<0)return;e.preventDefault();card.classList.add('peek')}
-  function off(){card.classList.remove('peek')}
-  peek.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(function(ev){peek.addEventListener(ev,off)});
-  $('[data-do=show]',s).onclick=function(){if(i>=0)card.classList.toggle('open')};
+  $('[data-do=bank]',s).onclick=function(e){bank.hidden=!bank.hidden;e.currentTarget.classList.toggle('open',!bank.hidden)};
   $('[data-do=level]',s).onclick=function(e){var p=$('[data-level]',s);p.hidden=!p.hidden;e.currentTarget.classList.toggle('open',!p.hidden)};
-  onReset(s,function(){order=[];i=-1;card.classList.remove('open','peek');$('[data-count]',card).textContent='Draw a card';$('[data-level]',s).hidden=true;$('.lvl-btn',s).classList.remove('open')});
+  onReset(s,function(){
+    topic=-1;mix=false;count=0;$('[data-count]',s).textContent='0';
+    $('[data-emoji]',s).textContent='🔥';$('[data-topic]',s).textContent='Ready?';$('[data-hint]',s).textContent='Choose a topic';
+    bank.innerHTML='';bank.hidden=true;$('[data-level]',s).hidden=true;
+    $$('[data-do=bank],[data-do=level]',s).forEach(function(b){b.classList.remove('open')});paintChips();
+  });
 })();
 
 /* Textbook exercises 1 and 2: type, check, show, retry */
