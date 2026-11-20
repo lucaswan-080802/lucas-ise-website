@@ -34,7 +34,7 @@ Lessons today:
 `communication/pre-intermediate/grammar-workshop/lesson-39` (Relative clauses 3),
 `communication/elementary/kb/unit-07` (How was your trip to Florida?),
 `ielts/boost/reading/zone-06` (Writer's opinion & inference) and
-`ielts/build/writing/lesson-02` (Word forms).
+`ielts/basic/writing/lesson-02` (Word forms).
 
 ## Make a new lesson
 
