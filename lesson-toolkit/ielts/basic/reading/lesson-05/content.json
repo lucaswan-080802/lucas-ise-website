@@ -1,0 +1,39 @@
+{
+  "lesson": {
+    "number": "05",
+    "title": "Summary *completion*",
+    "subtitle": "Find the same idea in different words, then write it yourself",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["quiz", "matchup", "unjumble"],
+  "questions": [
+    { "prompt": "The government protects endangered ___.", "options": ["noun", "verb", "adjective", "adverb"], "answer": "noun", "explanation": "After an adjective we need a noun: endangered *animals*." },
+    { "prompt": "Many tourists ___ the national park every year.", "options": ["noun", "verb", "adjective", "adverb"], "answer": "verb", "explanation": "Subject + ___ + object → a verb: tourists *visit* the park." },
+    { "prompt": "The forest is very ___.", "options": ["noun", "verb", "adjective", "adverb"], "answer": "adjective", "explanation": "is + very + ___ → an adjective: very *cold*." },
+    { "prompt": "The number of gorillas is rising ___.", "options": ["noun", "verb", "adjective", "adverb"], "answer": "adverb", "explanation": "It tells us how it is rising → an adverb: rising *slowly*." },
+    { "prompt": "Mountain gorillas are one of the most ___ species in the world. (ONE word)", "options": ["endangered", "critically endangered", "endanger", "danger"], "answer": "endangered", "explanation": "the most + *adjective*, and only ONE word." },
+    { "prompt": "The biggest factor is humans destroying their ___. (ONE word)", "options": ["habitat", "habitats", "homes", "territory"], "answer": "habitats", "explanation": "The text says “destroying their *habitats*” (plural)." },
+    { "prompt": "The Egyptians had ___ which could lift large pieces of stone. (NO MORE THAN TWO WORDS)", "options": ["wooden pulleys", "used wooden pulleys", "pulley", "blocks of stone"], "answer": "wooden pulleys", "explanation": "had + noun · *wooden pulleys* is 2 words." },
+    { "prompt": "Which answer breaks the rule NO MORE THAN TWO WORDS?", "options": ["stone", "messages", "sailors", "massive blocks of stone"], "answer": "massive blocks of stone", "explanation": "That is 4 words. The limit is 2." }
+  ],
+  "settings": { "matchup": { "meaning": "definition_en" } },
+  "vocab": [
+    { "word": "critically endangered", "meaning_vi": "cực kỳ nguy cấp", "definition_en": "in serious danger", "example": "Mountain gorillas are critically endangered." },
+    { "word": "territory", "meaning_vi": "lãnh thổ, khu vực sống", "definition_en": "the area where an animal lives", "example": "Humans are moving further into their territory." },
+    { "word": "poached", "meaning_vi": "bị săn trộm", "definition_en": "hunted and killed illegally", "example": "Gorillas face the threat of being poached." },
+    { "word": "accomplished", "meaning_vi": "giỏi, thành thạo", "definition_en": "very good at something", "example": "The Egyptians were accomplished sailors." },
+    { "word": "deliver", "meaning_vi": "chuyển, gửi", "definition_en": "send or take to someone", "example": "The Chinese used kites to deliver messages." },
+    { "word": "massive", "meaning_vi": "to lớn", "definition_en": "very large", "example": "massive blocks of stone" }
+  ],
+  "sentences": [
+    { "full": "Mountain gorillas live in African forests.", "gapWord": "live" },
+    { "full": "Humans destroy their habitats.", "gapWord": "destroy" },
+    { "full": "Conservation projects help mountain gorillas.", "gapWord": "help" },
+    { "full": "The Egyptians were good at sailing.", "gapWord": "sailing" },
+    { "full": "The Chinese used kites to send messages.", "gapWord": "send" }
+  ]
+}

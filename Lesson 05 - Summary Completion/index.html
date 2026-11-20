@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summary Completion · IELTS Basic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF7; --card:#FFFFFF; --ink:#1E201F; --mute:#5E6160; --line:#DCDEDD; --soft:#F4F5F5;
+  --y:#F6CC16; --y1:#FEF6DA; --y0:#FFFBEA; --gold:#7A5F00; --gold2:#B08C06;
+  --ok:#2E7D4F; --ok-l:#E4F3E8; --bad:#D2483B; --bad-l:#FBEDEB;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;font-size:clamp(15px,1.22vw,20px);line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:disabled{cursor:not-allowed;opacity:.45}
+input,textarea{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+.slide{display:none;position:absolute;inset:0 0 62px 0;padding:clamp(16px,2.8vh,34px) clamp(16px,4.5vw,72px);overflow:auto;flex-direction:column;gap:clamp(10px,1.6vh,16px)}
+.slide.on{display:flex;animation:in .2s ease}
+.slide>*{flex-shrink:0}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+h1{font-size:clamp(40px,5vw,80px);line-height:1.02;font-weight:800}
+h2{font-size:clamp(24px,2.4vw,38px);line-height:1.15;font-weight:800}
+h3{font-size:clamp(17px,1.4vw,22px);font-weight:700}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head .time{margin-left:auto;color:var(--mute);font-weight:600;font-size:.82em;white-space:nowrap}
+.stage{font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.src{display:inline-block;font-size:.62em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;vertical-align:middle}
+.src.ws{background:var(--ink);color:var(--y)}
+.src.tc{background:var(--y1);color:var(--gold);border:1.5px solid var(--gold2)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:clamp(12px,1.5vw,20px)}
+.btn{background:var(--ink);color:#fff;font-weight:700;padding:8px 15px;border-radius:12px;font-size:.86em}
+.btn:hover:not(:disabled){background:#454847}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover:not(:disabled){background:var(--y0)}
+.btn.on,.btn.ghost.on{background:var(--y);color:var(--ink);border-color:var(--y)}
+.btn.sm{padding:5px 11px;font-size:.76em;border-radius:10px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mute)}
+.small{font-size:.82em}
+.hl{background:linear-gradient(transparent 55%,var(--y) 55%);padding:0 .1em}
+.t{display:none!important}
+body.teacher .t{display:revert!important}
+body.teacher .t.flex{display:flex!important}
+.ans{display:none;color:var(--ok);font-weight:600;font-size:.92em;margin-top:4px}
+.ans.show{display:block}
+.fb{min-height:1.4em;font-weight:600;font-size:.88em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.pill{display:inline-flex;gap:6px;flex-wrap:wrap}
+.ch{border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px 13px;font-weight:700;font-size:.84em}
+.ch.sel{border-color:var(--ink);background:var(--y1)}
+.ch.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.ch.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+textarea.box,input.box{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;resize:vertical}
+textarea.box:focus,input.box:focus{border-color:var(--gold2);outline:none}
+input.box.ok{border-color:var(--ok);background:var(--ok-l)}input.box.no{border-color:var(--bad);background:var(--bad-l)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.2vw,16px)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.2vw,16px)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.2vw,16px)}
+
+/* word-class tags */
+.wt{display:inline-block;font-size:.66em;font-weight:800;letter-spacing:.08em;padding:2px 9px;border-radius:999px;flex:none;vertical-align:middle;text-transform:uppercase}
+.wt.n{background:var(--ink);color:#fff}
+.wt.v{background:var(--y);color:var(--ink)}
+.wt.a{background:var(--y1);color:var(--gold);border:1.5px solid var(--gold2)}
+.wt.d{background:var(--bad-l);color:var(--bad);border:1.5px solid var(--bad)}
+
+/* title */
+.title{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(18px,3vw,48px);align-items:center;flex:1 1 auto!important}
+.zone{display:inline-block;background:var(--ink);color:var(--y);font-weight:800;font-size:.72em;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.bigq{background:var(--y);border-radius:18px;padding:12px 20px;font-weight:700;font-size:1.12em;margin:14px 0;line-height:1.35}
+.bigq small{display:block;font-size:.6em;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.goals{list-style:none;display:grid;gap:6px}
+.goals li{display:flex;gap:10px;align-items:center;font-weight:600}
+.goals b{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--y);display:grid;place-items:center;font-size:.78em;flex:none}
+.family{display:grid;gap:12px}
+.fam{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 6px 16px rgba(30,32,31,.06)}
+.fam b{font-size:clamp(22px,2.4vw,38px);font-weight:800}
+.fam:nth-child(2){margin-left:6%}.fam:nth-child(3){margin-left:12%}.fam:nth-child(4){margin-left:18%}
+
+/* corners */
+.corners{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.corner{background:#fff;border:2.5px solid var(--line);border-radius:20px;padding:18px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;cursor:pointer}
+.corner .emo{font-size:clamp(40px,4.5vw,72px);line-height:1}
+.corner b{font-size:1.2em}
+.corner.now{border-color:var(--ink);background:var(--y0);box-shadow:0 0 0 4px var(--y)}
+.corner.now::before{content:'NOW';position:absolute;top:-13px;background:var(--ink);color:var(--y);font-size:.65em;font-weight:800;padding:2px 10px;border-radius:999px;letter-spacing:.1em}
+.tal{display:flex;align-items:center;gap:10px}
+.tal button{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);font-weight:800;background:#fff}
+.tal span{font-size:1.5em;font-weight:800;min-width:1.6em}
+.cbar{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.clock{font-size:clamp(40px,5vw,80px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.clock.end{color:var(--bad)}
+.total{margin-left:auto;font-weight:800;font-size:1.1em}
+.total.ok{color:var(--ok)}
+
+/* example vocab */
+.exv{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.exv h3{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.exw{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.exw span{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:700;font-size:1.05em;background:var(--soft);border-radius:10px;padding:6px 10px;min-height:2.3em}
+.exw .wt{display:none}
+.cls .exw .wt{display:inline-block}
+
+/* sorting */
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:14px;background:var(--soft);min-height:58px;cursor:pointer}
+.chip{padding:6px 12px;border-radius:12px;background:#fff;border:2px solid var(--ink);font-weight:700;font-size:.92em;user-select:none}
+.chip.sel{background:var(--y);border-color:var(--y)}
+.chip.ok{border-color:var(--ok);background:var(--ok-l)}
+.chip.both{border-color:var(--gold2);background:var(--y1)}
+.chip.no{border-color:var(--bad);background:var(--bad-l)}
+.sortcols{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.scol{border:2.5px dashed var(--line);border-radius:16px;padding:10px;background:#fff;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-height:clamp(150px,26vh,230px)}
+.scol.over{background:var(--y0);border-color:var(--gold2)}
+.scol .wt{font-size:.8em;align-self:flex-start}
+.scol .in{display:flex;flex-wrap:wrap;gap:6px}
+
+/* question lists */
+.mlist{display:grid;gap:10px}
+.mlist.two{grid-template-columns:1fr 1fr}
+.mq{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}
+.mq .q{font-weight:600;margin-bottom:6px}
+.mq .q b.n{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--ink);color:var(--y);font-size:.8em;margin-right:6px}
+
+/* tap the word */
+.ts{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}
+.ts p{font-size:1.15em;font-weight:600;display:flex;flex-wrap:wrap;gap:2px 4px}
+.ts p button{padding:0 5px;border-radius:6px;border-bottom:2px dotted var(--line)}
+.ts p button:hover{background:var(--y0)}
+.ts p button.right{background:var(--y);border-color:var(--y)}
+.ts p button.wrong{background:var(--bad-l);color:var(--bad)}
+
+/* patterns */
+.pat{font-weight:800;background:var(--ink);color:var(--y);border-radius:10px;padding:4px 10px;display:inline-block;margin-bottom:8px}
+.ex{margin-top:4px}
+.ex b{background:linear-gradient(transparent 55%,var(--y) 55%)}
+.qcard{display:flex;flex-direction:column;gap:6px}
+.qcard p{font-weight:700;font-size:1.05em}
+.strip{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--y0);border-radius:14px;padding:10px 14px;font-weight:600}
+.strip code{font-family:inherit;font-weight:800}
+
+/* suffix builder */
+.sfx{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sfrow{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;flex-wrap:wrap}
+.sfrow .base{font-weight:800;min-width:6.4em}
+.sfrow .res{margin-left:auto;font-weight:800}
+.sfrow .res.ok{color:var(--ok)}.sfrow .res.no{color:var(--bad)}
+
+/* gap inputs */
+input.gap{border:0;border-bottom:2.5px solid var(--ink);background:var(--y0);padding:1px 8px;border-radius:6px 6px 0 0;width:8.5em;font-weight:700;text-align:center}
+input.gap:focus{outline:none;background:var(--y1)}
+input.gap.ok{border-color:var(--ok);background:var(--ok-l)}
+input.gap.no{border-color:var(--bad);background:var(--bad-l)}
+.fix{color:var(--bad);font-weight:700;font-size:.85em;margin-left:6px}
+.drill{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.drill label{display:flex;flex-direction:column;gap:4px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:700}
+.drill label input.gap{width:100%}
+.rules{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.rules .card{padding:10px 12px}
+.rules b{display:block;font-size:.95em}
+.rules span{font-size:.86em}
+.tr{display:grid;grid-template-columns:1fr auto 1.25fr;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font-size:1.05em}
+.tr .arr{font-weight:800;color:var(--gold2)}
+
+/* pair cards */
+.pc h3{font-size:clamp(20px,2vw,30px);margin-bottom:6px}
+.pc ul{list-style:none;display:grid;gap:6px}
+.pc li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pc li .ans{width:100%;margin:0 0 0 0}
+
+/* slot strategy */
+.model{font-size:clamp(22px,2.4vw,38px);font-weight:700;text-align:center;padding:18px;background:#fff;border-radius:18px;border:1.5px solid var(--line)}
+.model .slotw{display:inline-block;min-width:4.5em;border-bottom:4px solid var(--ink);color:var(--ok)}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.st4{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;opacity:.4;transition:opacity .2s,background .2s}
+.st4.on{opacity:1;border-color:var(--ink);background:var(--y0)}
+.st4 .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--y);font-weight:800;margin-bottom:6px}
+.st4 h3{font-size:1.3em}
+.st4 .q{font-weight:600;color:var(--mute)}
+.st4 .a{margin-top:8px;font-weight:700;color:var(--gold);visibility:hidden}
+.st4.on .a{visibility:visible}
+
+/* tables */
+table.tb{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:1em}
+.tb th{text-align:left;padding:2px 10px}
+.tb td{background:#fff;padding:7px 10px;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);font-weight:700;vertical-align:middle}
+.tb td:first-child{border-left:1.5px solid var(--line);border-radius:12px 0 0 12px}
+.tb td:last-child{border-right:1.5px solid var(--line);border-radius:0 12px 12px 0}
+.tb td.given{background:var(--y1)}
+.tb button.hid{background:var(--soft);border-radius:10px;padding:2px 14px;font-weight:800;color:var(--mute);min-width:3em}
+.tb td input.gap{width:100%;text-align:left}
+.tb td .fix{display:block;margin:2px 0 0}
+
+/* Ex 3 pairs */
+.pq{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 14px}
+.pq p{font-size:1.04em;line-height:1.95}
+.slot{display:inline-flex;gap:3px;align-items:center;white-space:nowrap}
+.slot button{border:2px solid var(--line);border-radius:999px;padding:0 10px;font-weight:700;line-height:1.55;background:#fff}
+.slot button.sel{border-color:var(--ink);background:var(--y1)}
+.slot button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.slot button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+
+/* writing & translation */
+.prompt{background:var(--ink);color:#fff;border-radius:20px;padding:clamp(16px,2.2vw,30px);font-size:clamp(20px,2vw,32px);line-height:1.4;font-weight:600}
+.prompt small{display:block;color:var(--y);font-size:.55em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.vi{font-weight:700;font-size:1.08em}
+.tl{display:grid;gap:10px}
+.tl .card{display:grid;gap:6px}
+.tl.tight{gap:8px}
+.tl.tight .card{padding:8px 14px;gap:4px}
+.tl.tight .ans{margin-top:0}
+.lab{display:none}
+.showcls .lab{display:inline-block}
+.tag-s .w{border-radius:6px;padding:0 .12em}
+.showcls .w.n{background:var(--ink);color:#fff}
+.showcls .w.v{background:var(--y)}
+.showcls .w.a{background:var(--y1);box-shadow:inset 0 -2px 0 var(--gold2)}
+.showcls .w.d{background:var(--bad-l);color:var(--bad)}
+.ckrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.cks{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto;font-size:.78em}
+.ck{border-radius:999px;padding:1px 9px;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--mute)}
+.ck.ok{border-color:var(--ok);background:var(--ok-l);color:var(--ok)}
+.ck.no{border-color:var(--bad);background:var(--bad-l);color:var(--bad)}
+.ck.sc{border-color:var(--ink);background:var(--ink);color:#fff}
+.role{display:inline-block;font-size:.66em;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--y1);color:var(--gold);border:1.5px solid var(--y);border-radius:999px;padding:0 9px;margin-right:8px;vertical-align:.12em}
+.pgrid{align-items:start}
+.pframe{display:grid;gap:5px;font-size:.84em}
+.pf{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:4px}
+.pf .lk{background:var(--y);border-radius:5px;padding:0 5px;font-weight:700}
+.pf .empty{color:var(--bad);font-style:italic}
+.pcol{display:grid;gap:8px}
+.pcol textarea{font-size:.9em;line-height:1.45}
+.hw{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.hw .card h3{margin-bottom:4px}
+.hw .card p,.hw .card li{font-size:.88em}
+.hw ul{padding-left:18px}
+
+/* bar & notes */
+.bar{position:fixed;left:0;right:0;bottom:0;height:62px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;padding:0 14px;z-index:20}
+.bar button{color:#fff;padding:7px 11px;border-radius:9px;font-weight:700;font-size:.82em}
+.bar button:hover{background:rgba(255,255,255,.12)}
+.bar .on{background:var(--y)!important;color:var(--ink)!important}
+.bar .count{font-variant-numeric:tabular-nums;font-weight:700;min-width:4.4em;text-align:center;font-size:.85em}
+.bar .sp{flex:1}
+.bar .st{font-size:.78em;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tm{font-variant-numeric:tabular-nums;min-width:5.8em}
+#tm.end{background:var(--bad)!important;color:#fff!important}
+.prog{position:fixed;left:0;bottom:62px;height:5px;background:var(--y);z-index:21;transition:width .25s}
+#notes{position:fixed;right:0;top:0;bottom:62px;width:min(460px,92vw);background:#fff;border-left:4px solid var(--y);box-shadow:-10px 0 30px rgba(0,0,0,.12);padding:22px;overflow:auto;transform:translateX(105%);transition:transform .25s;z-index:30;font-size:.84em}
+#notes.open{transform:none}
+#notes h3{margin:12px 0 6px}
+#notes h3:first-child{margin-top:0}
+#notes p,#notes li{margin-bottom:6px}
+#notes ul,#notes ol{padding-left:18px}
+.tmode{position:fixed;top:10px;right:14px;background:var(--y);color:var(--ink);font-weight:800;font-size:.68em;padding:4px 10px;border-radius:999px;z-index:25;letter-spacing:.08em;display:none}
+body.teacher .tmode{display:block}
+
+#overview{display:none}
+@media (max-width:900px){
+  .title,.grid2,.grid3,.grid4,.corners,.exv,.sortcols,.mlist.two,.sfx,.drill,.rules,.steps4,.hw{grid-template-columns:1fr 1fr}
+  .tr{grid-template-columns:1fr}
+  .bar .st{display:none}
+}
+@media (max-width:560px){
+  .title,.grid2,.grid3,.grid4,.corners,.exv,.mlist.two,.sfx,.drill,.rules,.steps4,.hw{grid-template-columns:1fr}
+  table.tb{table-layout:fixed;font-size:.74em}
+  .tb td{padding:5px 4px;overflow-wrap:anywhere}
+  .tb th{padding:2px 3px}
+  .tb th .wt{font-size:.62em;padding:2px 5px}
+  .tb td input.gap{padding:1px 3px}
+}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff;font-size:10.5pt}
+  .slide,.bar,.prog,#notes,.tmode{display:none!important}
+  #overview{display:block}
+  #overview h1{font-size:22pt}
+  #overview h2{font-size:14pt;margin:14px 0 6px}
+  #overview table{width:100%;border-collapse:collapse;font-size:9.5pt}
+  #overview th,#overview td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top}
+  #overview th{background:#eee}
+  #overview ul{padding-left:18px}
+  #overview tr{break-inside:avoid}
+}
+
+/* ===== Summary completion lesson ===== */
+.lead{font-size:1.12em;font-weight:600}
+.pairs{display:grid;gap:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 16px}
+.pair p{font-size:1.1em;font-weight:600}
+.pair .vs{display:flex;gap:6px;flex-wrap:wrap}
+.frames{display:grid;gap:10px}
+.frame{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 16px}
+.frame p{font-size:1.2em;font-weight:600;flex:1 1 300px}
+.blank{display:inline-block;min-width:4.2em;border-bottom:3px solid var(--ink);margin:0 4px}
+/* one-at-a-time activities */
+.act{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:clamp(14px,2vw,26px);display:grid;gap:12px;max-width:980px;width:100%;align-self:center}
+.act .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:.86em;color:var(--mute)}
+.act .big{font-size:clamp(20px,2vw,32px);font-weight:700;line-height:1.35}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.opt{border:2px solid var(--line);border-radius:14px;padding:12px 8px;font-weight:800;background:#fff;text-align:center}
+.opt:hover:not(:disabled){border-color:var(--ink);background:var(--y0)}
+.opt kbd{display:block;font-family:inherit;font-size:.7em;color:var(--mute);font-weight:600}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}.opt.right kbd{color:#fff}
+.opt.wrong{background:var(--bad-l);border-color:var(--bad);color:var(--bad)}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.no{background:var(--bad)}.dots i.now{background:var(--ink)}
+.done{text-align:center;display:grid;gap:10px;justify-items:center}
+.done b{font-size:clamp(40px,5vw,72px);line-height:1}
+/* paraphrase match */
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pm h3{font-size:.8em;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.pm .col{display:grid;gap:8px;align-content:start}
+.mi{text-align:left;border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:600;background:#fff;display:flex;gap:10px;align-items:center}
+.mi:hover:not(:disabled){border-color:var(--ink)}
+.mi .k{flex:none;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:800;font-size:.8em}
+.mi.sel{border-color:var(--ink);background:var(--y)}
+.mi.linked .k{background:var(--ink);color:var(--y)}
+.mi.ok{border-color:var(--ok);background:var(--ok-l)}
+.mi.no{border-color:var(--bad);background:var(--bad-l)}
+/* P.R.E.S.S. */
+.press{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pl{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:6px;align-content:start}
+.pl b{font-size:clamp(34px,3.6vw,58px);line-height:1;font-weight:800;color:var(--ink)}
+.pl b::after{content:'';display:block;width:34px;height:6px;border-radius:3px;background:var(--y);margin-top:6px}
+.pl h3{font-size:1em}
+.pl p{font-size:.84em;color:var(--mute)}
+.pl.now{border-color:var(--ink);background:var(--y0);box-shadow:0 0 0 4px var(--y)}
+.pstep{display:inline-flex;gap:8px;align-items:center;background:var(--ink);color:var(--y);border-radius:999px;padding:3px 14px 3px 4px;font-weight:800;font-size:.8em}
+.pstep i{font-style:normal;background:var(--y);color:var(--ink);width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center}
+/* passages */
+.psg{font-size:.82em;line-height:1.6}
+.psg p+p{margin-top:8px}
+.psg h3{margin-bottom:6px}
+.ev{border-radius:4px;transition:background .2s}
+.ev.lit{background:var(--y);box-shadow:0 0 0 2px var(--y)}
+.kw{border-bottom:3px solid var(--gold2)}
+.kwoff .kw{border-bottom:0}
+.sum{line-height:2.05;font-size:.95em}
+.sum input.gap{width:7.5em}
+.sum .gn{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--ink);color:var(--y);font-size:.72em;font-weight:800;margin-right:3px;vertical-align:.1em}
+.sum .off{color:var(--mute);background:var(--soft);border-radius:6px;padding:0 6px;font-size:.85em}
+.instr{display:inline-block;background:var(--bad-l);color:var(--bad);font-weight:800;border-radius:10px;padding:4px 12px;font-size:.84em;letter-spacing:.02em}
+.rv{display:grid;gap:8px}
+.rvrow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
+.rvrow .ans{margin:0}
+.para{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.9em}
+.para .arr{font-weight:800;color:var(--gold2)}
+/* unscramble */
+.uj{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;display:grid;gap:8px}
+.uj .line{min-height:2.6em;border-bottom:2.5px dashed var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:6px}
+.uj .pieces{display:flex;flex-wrap:wrap;gap:6px}
+.uj.ok .line{border-color:var(--ok)}
+.uj.no .line{border-color:var(--bad)}
+.wlbad{color:var(--bad);font-weight:700;font-size:.8em}
+.frm{display:flex;flex-wrap:wrap;gap:6px}
+.frm span{background:var(--y1);border:1.5px dashed var(--gold2);border-radius:10px;padding:2px 10px;font-weight:600;font-size:.88em}
+.check{list-style:none;display:grid;gap:6px}
+.check li{display:flex;gap:10px;align-items:center;font-weight:600}
+.check input{width:20px;height:20px;accent-color:var(--ink)}
+.brk{flex:1 1 auto!important;display:grid;place-items:center;text-align:center;gap:14px}
+.brk .clock{font-size:clamp(70px,10vw,150px)}
+@media (max-width:900px){.press{grid-template-columns:repeat(3,1fr)}.opts{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.press,.pm,.pair,.para{grid-template-columns:1fr}.para .arr{display:none}}
+</style>
+</head>
+<body>
+<div class="tmode">TEACHER MODE</div>
+
+<!-- 1 OBJECTIVES -->
+<section class="slide" data-min="1" data-n="0" data-stage="Stage 1 · Lead-in (10')">
+  <div class="title">
+    <div>
+      <span class="zone">IELTS Basic · Reading + Writing</span>
+      <h1 style="margin-top:14px">Summary <span class="hl">Completion</span><br>× Basic Writing</h1>
+      <div class="bigq"><small>Today's big idea</small>One idea, different words. Find it in the text, then write it yourself.</div>
+    </div>
+    <div class="card"><h3 style="margin-bottom:10px">Today I can…</h3>
+      <ul class="goals">
+        <li><b>1</b>find the main idea and keywords.</li>
+        <li><b>2</b>guess the missing word: noun, verb, adjective or adverb.</li>
+        <li><b>3</b>find the answer when the words are different.</li>
+        <li><b>4</b>fill a summary inside the word limit.</li>
+        <li><b>5</b>write 3–4 simple sentences about a text.</li>
+      </ul>
+      <p class="muted small" style="margin-top:10px"><b>Success:</b> 4 of 5 summary answers correct · 3 clear summary sentences</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 SAME MEANING -->
+<section class="slide" data-min="5" data-n="1" data-stage="Stage 1 · Lead-in (10')">
+  <div class="head"><div><div class="stage">Stage 1 · Warm-up</div><h2>Same meaning, different words?</h2></div><span class="src tc">Teacher-made</span><span class="time">1–6'</span></div>
+  <p class="lead">Read each pair. Same meaning or different? Underline the words that change.</p>
+  <div class="pairs" id="smPairs"></div>
+  <div class="tools t flex"><button class="btn sm" id="smAll">Reveal all</button><button class="btn ghost sm" id="smClr">↺ Reset</button></div>
+</section>
+
+<!-- 3 PARAPHRASE MATCH -->
+<section class="slide" data-min="4" data-n="2" data-stage="Stage 1 · Lead-in (10')">
+  <div class="head"><div><div class="stage">Stage 1 · Interactive</div><h2>Paraphrase Match</h2></div><span class="src tc">Teacher-made</span><span class="time">6–10'</span></div>
+  <p class="muted">Tap a sentence on the left, then the sentence with the same meaning on the right. Keyboard: Tab to move, Enter to choose.</p>
+  <div class="pm" id="pm"></div>
+  <div class="tools"><button class="btn" id="pmCheck">Check</button><button class="btn ghost" id="pmRetry">Try again</button><button class="btn ghost" id="pmNew">↺ Restart</button><span class="fb" id="pmFb" aria-live="polite"></span></div>
+  <div class="fb small" id="pmWhy"></div>
+</section>
+
+<!-- 4 PREDICT THE WORD -->
+<section class="slide" data-min="5" data-n="3" data-stage="Stage 2 · Language foundation (15')">
+  <div class="head"><div><div class="stage">Stage 2 · Grammar detective</div><h2>What kind of word is missing?</h2></div><span class="src tc">Lesson plan</span><span class="time">10–15'</span></div>
+  <p class="muted">Look at the words <b>before</b> and <b>after</b> the gap. Choose.</p>
+  <div class="frames" id="frames"></div>
+  <div class="tools t flex"><button class="btn sm" id="frAll">Reveal all</button><button class="btn ghost sm" id="frClr">↺ Reset</button></div>
+</section>
+
+<!-- 5 GRAMMAR DETECTIVE -->
+<section class="slide" data-min="6" data-n="4" data-stage="Stage 2 · Language foundation (15')">
+  <div class="head"><div><div class="stage">Stage 2 · Interactive</div><h2>Grammar Detective</h2></div><span class="src tc">Teacher-made</span><span class="time">15–21'</span></div>
+  <div class="act" id="gd" aria-live="polite"></div>
+</section>
+
+<!-- 6 GRAMMAR IS NOT ENOUGH -->
+<section class="slide" data-min="4" data-n="5" data-stage="Stage 2 · Language foundation (15')">
+  <div class="head"><div><div class="stage">Stage 2 · Check</div><h2>Grammar helps. Meaning decides.</h2></div><span class="time">21–25'</span></div>
+  <div class="grid2">
+    <div class="card qcard"><p>“The government protects endangered ___.”</p>
+      <div class="pill"><button class="ch" data-gm="0">animals</button><button class="ch" data-gm="1">buildings</button><button class="ch" data-gm="2">protect</button></div>
+      <div class="fb" id="gmFb"></div></div>
+    <div class="card"><h3>Quick questions</h3>
+      <div class="qcard" style="margin-top:8px"><p>1. Can a noun come after <i>the</i>?</p><div class="pill" data-yn="yes"><button class="ch">Yes</button><button class="ch">No</button></div><div class="fb"></div></div>
+      <div class="qcard" style="margin-top:8px"><p>2. Can a word have the right grammar but the wrong meaning?</p><div class="pill" data-yn="yes"><button class="ch">Yes</button><button class="ch">No</button></div><div class="fb"></div></div>
+      <div class="qcard" style="margin-top:8px"><p>3. Is the word class enough to find the answer?</p><div class="pill" data-yn="no"><button class="ch">Yes</button><button class="ch">No</button></div><div class="fb"></div></div>
+    </div>
+  </div>
+  <div class="strip">Predict the word class → then find <b>evidence</b> in the passage.</div>
+</section>
+
+<!-- 7 PRESS -->
+<section class="slide" data-min="3" data-n="6" data-stage="Stage 3 · Strategy: P.R.E.S.S. (15')">
+  <div class="head"><div><div class="stage">Stage 3 · Strategy</div><h2>P.R.E.S.S. — five steps</h2></div><span class="time">25–28'</span></div>
+  <div class="press" id="press">
+    <div class="pl"><b>P</b><h3>Preview</h3><p>Read the title and the summary. What is the topic?</p></div>
+    <div class="pl"><b>R</b><h3>Read around the gap</h3><p>Look before and after the gap. Which word class?</p></div>
+    <div class="pl"><b>E</b><h3>Extract keywords</h3><p>Underline names, numbers, places, key nouns and verbs. Think of synonyms.</p></div>
+    <div class="pl"><b>S</b><h3>Scan and select</h3><p>Find the part of the passage. Read the whole sentence. Choose.</p></div>
+    <div class="pl"><b>S</b><h3>Substitute and check</h3><p>Put the word in. Check grammar, meaning, spelling, word limit.</p></div>
+  </div>
+  <p class="muted small">Worksheet strategy p.34: check the title and main content → find the right paragraph → use keywords → watch for paraphrasing.</p>
+</section>
+
+<!-- 8 PRESS: P + R -->
+<section class="slide" data-min="4" data-n="7" data-stage="Stage 3 · Strategy: P.R.E.S.S. (15')">
+  <div class="head"><div><div class="stage">Stage 3 · Teacher model</div><h2><span class="pstep"><i>P</i>Preview</span> <span class="pstep"><i>R</i>Read around the gap</span></h2></div><span class="src ws">Worksheet p.34</span><span class="time">28–32'</span></div>
+  <div class="card sum"><h3>Is Language Ability Inborn?</h3>Research suggests that there is an inborn element in learning a new language. When nerve fibres in the right hemisphere are lined up, <span class="blank"></span> of information becomes faster. A study on English speakers learning Chinese backs this up.<div class="small muted">(A) travel | (B) blockage | (C) storage</div></div>
+  <div class="grid2">
+    <div class="card qcard"><p>P · What is the topic?</p><button class="btn ghost sm" data-rev="lmP" style="justify-self:start">Reveal</button><div class="ans" id="lmP">Language learning and the brain.</div></div>
+    <div class="card qcard"><p>R · “___ of information becomes faster.” What word class?</p><div class="pill" id="lmR"><button class="ch">Noun</button><button class="ch">Verb</button><button class="ch">Adjective</button></div><div class="fb" id="lmRf"></div></div>
+  </div>
+</section>
+
+<!-- 9 PRESS: E + S -->
+<section class="slide" data-min="4" data-n="8" data-stage="Stage 3 · Strategy: P.R.E.S.S. (15')">
+  <div class="head"><div><div class="stage">Stage 3 · Teacher model</div><h2><span class="pstep"><i>E</i>Extract keywords</span> <span class="pstep"><i>S</i>Scan</span></h2></div><span class="src ws">Worksheet p.34</span><span class="time">32–36'</span></div>
+  <div class="grid2">
+    <div class="card"><h3>Summary sentence</h3><p class="sum">When <span class="kw">nerve fibres</span> in the right hemisphere are <span class="kw">lined up</span>, ___ of <span class="kw">information</span> becomes <span class="kw">faster</span>.</p><p class="muted small">Keywords: nerve fibres – are lined up</p></div>
+    <div class="card psg"><h3>Passage</h3><p>Research indicates that acquisition of a new language has an innate component. In other words, some people are naturally 'wired' for learning languages. A recent study in the Journal of Neurolinguistics revealed that nerve fibres in the right hemisphere of the brain were more aligned in successful language learners. Thus, it is thought that '<span class="ev" id="lmEv">when the fibres are aligned, information flows quicker</span> and without obstruction.' It travels like traffic on the express lane on a freeway. The study by Zhenghan Qi on native English speakers who were learning Chinese clearly supports this idea.</p></div>
+  </div>
+  <div class="tools"><button class="btn ghost" id="lmFind">Show the matching part</button></div>
+  <div class="rv">
+    <div class="para"><span>are lined up</span><span class="arr">=</span><span>are aligned</span></div>
+    <div class="para"><span>becomes faster</span><span class="arr">=</span><span>flows quicker</span></div>
+  </div>
+</section>
+
+<!-- 10 PRESS: S + S -->
+<section class="slide" data-min="4" data-n="9" data-stage="Stage 3 · Strategy: P.R.E.S.S. (15')">
+  <div class="head"><div><div class="stage">Stage 3 · Teacher model</div><h2><span class="pstep"><i>S</i>Select</span> <span class="pstep"><i>S</i>Substitute and check</span></h2></div><span class="src ws">Worksheet p.34</span><span class="time">36–40'</span></div>
+  <div class="card"><p class="lead">The passage says: “information <b>flows</b> quicker”. Which option means <i>flows</i>?</p>
+    <div class="pill" id="lmS" style="margin-top:8px"><button class="ch">(A) travel</button><button class="ch">(B) blockage</button><button class="ch">(C) storage</button></div><div class="fb" id="lmSf"></div></div>
+  <div class="card"><h3>Substitute and check</h3><p class="sum">When nerve fibres in the right hemisphere are lined up, <b class="hl">travel</b> of information becomes faster.</p>
+    <ul class="check" style="margin-top:6px"><li><input type="checkbox" id="ck1"><label for="ck1">Grammar: a noun after the comma, before <i>of</i></label></li><li><input type="checkbox" id="ck2"><label for="ck2">Meaning: same as <i>information flows quicker</i></label></li><li><input type="checkbox" id="ck3"><label for="ck3">From the list / the passage, spelled correctly</label></li></ul></div>
+  <p class="muted small">“I don't choose a word just because it looks familiar. First, I check what the sentence needs. Then I find where the passage says the same thing.”</p>
+</section>
+
+<!-- 11 GORILLA PREVIEW -->
+<section class="slide" data-min="3" data-n="10" data-stage="Stage 4 · Guided reading (20')">
+  <div class="head"><div><div class="stage">Stage 4 · Preview</div><h2>The Mountain Gorilla: 4 key words</h2></div><span class="src ws">Worksheet p.35</span><span class="time">40–43'</span></div>
+  <div class="grid4" id="kwCards">
+    <div class="card qcard"><p>habitat</p><button class="btn ghost sm" data-rev="kw1" style="justify-self:start">Meaning</button><div class="ans" id="kw1">the natural home of an animal</div></div>
+    <div class="card qcard"><p>endangered</p><button class="btn ghost sm" data-rev="kw2" style="justify-self:start">Meaning</button><div class="ans" id="kw2">in danger; there may soon be none left</div></div>
+    <div class="card qcard"><p>poached</p><button class="btn ghost sm" data-rev="kw3" style="justify-self:start">Meaning</button><div class="ans" id="kw3">hunted and killed illegally</div></div>
+    <div class="card qcard"><p>conservation</p><button class="btn ghost sm" data-rev="kw4" style="justify-self:start">Meaning</button><div class="ans" id="kw4">protecting animals and nature</div></div>
+  </div>
+  <div class="card"><p class="lead">P · Read the title and the summary only. What is the topic?</p><button class="btn ghost sm" data-rev="gTopic">Reveal</button><div class="ans" id="gTopic">Why mountain gorillas are in danger, and what people do to help them.</div></div>
+</section>
+
+<!-- 12 GORILLA: KEYWORDS + PREDICT -->
+<section class="slide" data-min="4" data-n="11" data-stage="Stage 4 · Guided reading (20')">
+  <div class="head"><div><div class="stage">Stage 4 · R + E</div><h2>Mark the keywords. Predict each gap.</h2></div><span class="src ws">Worksheet p.35</span><span class="time">43–47'</span></div>
+  <span class="instr">Complete the summary using ONE word from the text.</span>
+  <div class="card sum" id="gSumK">Mountain gorillas are one of the most <span class="gn">1</span><span class="blank"></span> <span class="kw">species</span> in the world. With <span class="kw">fewer than 900</span> surviving, there are several factors which have caused their decline. The biggest factor is <span class="kw">humans moving into their areas</span> and <span class="kw">destroying</span> their <span class="gn">2</span><span class="blank"></span>. The <span class="kw">risk of being</span> <span class="gn">3</span><span class="blank"></span> is another major reason. In response to this decline in mountain gorillas, efforts have been made by <span class="gn">4</span><span class="blank"></span> <span class="kw">groups</span> to try and increase numbers.</div>
+  <div class="tools"><button class="btn ghost sm" id="kwTgl">Hide / show keywords</button></div>
+  <div class="mlist two" id="gPred"></div>
+</section>
+
+<!-- 13 GORILLA: LOCATE -->
+<section class="slide" data-min="7" data-n="12" data-stage="Stage 4 · Guided reading (20')">
+  <div class="head"><div><div class="stage">Stage 4 · S + S</div><h2>Find the answers. Show the evidence.</h2></div><span class="src ws">Worksheet p.35</span><span class="time">47–54'</span></div>
+  <div class="grid2" style="align-items:start">
+    <div class="card psg"><h3>THE MOUNTAIN GORILLA</h3>
+      <p>As their name suggests, mountain gorillas live in forests in the mountains, at heights of around 2,400 to 4,000 m. The mountain gorilla's habitat is limited to protected national parks in two regions of Africa. They have thicker fur compared to other great apes and this helps them to survive in a habitat where temperatures often drop below freezing. Mountain gorillas also have shorter arms and tend to be a bit larger than other gorillas.</p>
+      <p>Currently there are fewer than 900 surviving and they are classed as <span class="ev" id="gE1">critically endangered</span>. They are endangered for several reasons, but most significantly because <span class="ev" id="gE2">humans are moving further into their territory and consequently destroying their habitats</span>. Human invasion also brings with it the risk of disease and <span class="ev" id="gE3">the threat of being poached</span>. Another problem the species faces is the area where they live, which is continuously troubled by war.</p>
+      <p>Consequently, gorillas have been killed by bombs and war refugees have removed trees from the forests to create new homes and farms. <span class="ev" id="gE4">Many conservation projects have been set up to aid mountain gorillas</span> and it is believed that their numbers may slowly be increasing. Nevertheless, they continue to face major threats from both loss of habitat and poaching.</p></div>
+    <div style="display:grid;gap:10px">
+      <div class="card sum">Mountain gorillas are one of the most <span class="gn">1</span><input class="gap" id="g1" data-keep="g1" data-acc="endangered" aria-label="Gap 1"> species in the world. With fewer than 900 surviving, there are several factors which have caused their decline. The biggest factor is humans moving into their areas and destroying their <span class="gn">2</span><input class="gap" id="g2" data-keep="g2" data-acc="habitats" aria-label="Gap 2">. The risk of being <span class="gn">3</span><input class="gap" id="g3" data-keep="g3" data-acc="poached" aria-label="Gap 3"> is another major reason. In response to this decline in mountain gorillas, efforts have been made by <span class="gn">4</span><input class="gap" id="g4" data-keep="g4" data-acc="conservation" aria-label="Gap 4"> groups to try and increase numbers.</div>
+      <div class="tools"><button class="btn" id="gCheck">Check mine</button><span class="fb" id="gScore"></span></div>
+      <div class="rv">
+        <div class="rvrow"><span class="gn">1</span><div class="ans" id="gA1">endangered · <span class="muted small">critically endangered</span></div><button class="btn ghost sm" data-show="1">Reveal 1</button></div>
+        <div class="rvrow"><span class="gn">2</span><div class="ans" id="gA2">habitats · <span class="muted small">plural: <i>their</i> habitats</span></div><button class="btn ghost sm" data-show="2">Reveal 2</button></div>
+        <div class="rvrow"><span class="gn">3</span><div class="ans" id="gA3">poached · <span class="muted small">being + past participle</span></div><button class="btn ghost sm" data-show="3">Reveal 3</button></div>
+        <div class="rvrow"><span class="gn">4</span><div class="ans" id="gA4">conservation · <span class="muted small">noun before <i>groups</i></span></div><button class="btn ghost sm" data-show="4">Reveal 4</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 GORILLA: PARAPHRASES -->
+<section class="slide" data-min="6" data-n="13" data-stage="Stage 4 · Guided reading (20')">
+  <div class="head"><div><div class="stage">Stage 4 · Compare</div><h2>Same idea, different words</h2></div><span class="src ws">Worksheet p.35</span><span class="time">54–60'</span></div>
+  <div class="rv">
+    <div class="para"><span><b>Summary:</b> humans moving into their areas</span><span class="arr">=</span><span><b>Text:</b> humans are moving further into their territory</span></div>
+    <div class="para"><span><b>Summary:</b> the risk of being poached</span><span class="arr">=</span><span><b>Text:</b> the threat of being poached</span></div>
+    <div class="para"><span><b>Summary:</b> efforts … by conservation groups</span><span class="arr">=</span><span><b>Text:</b> conservation projects have been set up</span></div>
+    <div class="para"><span><b>Summary:</b> one of the most endangered species</span><span class="arr">=</span><span><b>Text:</b> classed as critically endangered</span></div>
+  </div>
+  <div class="card"><h3>Check: ONE word only</h3><p class="muted small">Which answer for gap 1 is correct?</p>
+    <div class="pill" id="owChk" style="margin-top:6px"><button class="ch">critically endangered</button><button class="ch">endangered</button><button class="ch">endangerd</button></div><div class="fb" id="owFb"></div></div>
+</section>
+
+<!-- 15 UNSCRAMBLE -->
+<section class="slide" data-min="6" data-n="14" data-stage="Stage 5 · Reading → Writing (10')">
+  <div class="head"><div><div class="stage">Stage 5 · Build sentences</div><h2>Put the words in order</h2></div><span class="src tc">Lesson plan</span><span class="time">60–66'</span></div>
+  <p class="muted">Tap the pieces in order. Tap a piece in your sentence to send it back.</p>
+  <div style="display:grid;gap:10px" id="ujList"></div>
+  <div class="tools"><button class="btn" id="ujCheck">Check</button><button class="btn ghost" id="ujReset">↺ Restart</button><span class="fb" id="ujFb"></span></div>
+</section>
+
+<!-- 16 PARAPHRASE ONE -->
+<section class="slide" data-min="4" data-n="15" data-stage="Stage 5 · Reading → Writing (10')">
+  <div class="head"><div><div class="stage">Stage 5 · Your turn</div><h2>Say it another way</h2></div><span class="src tc">Lesson plan</span><span class="time">66–70'</span></div>
+  <div class="grid3">
+    <div class="card"><p class="small muted">Original passage</p><p class="lead">Humans are destroying the habitats of mountain gorillas.</p></div>
+    <div class="card"><p class="small muted">Reading: same idea</p><p class="lead">Human activity causes habitat loss.</p></div>
+    <div class="card"><p class="small muted">Writing: your words</p><p class="lead">Mountain gorillas lose their homes because of human activity.</p></div>
+  </div>
+  <div class="card qcard"><p>Rewrite one sentence. Change one word: <b>destroy → damage</b> or <b>help → protect</b>.</p>
+    <div class="frm"><span>Humans destroy their habitats.</span><span>Conservation projects help mountain gorillas.</span></div>
+    <input class="box" id="pp1" data-keep="pp1" placeholder="My sentence…">
+    <button class="btn ghost sm" data-rev="ppA" data-gate="pp1" style="justify-self:start">Examples</button>
+    <div class="ans" id="ppA">Humans damage their habitats. · Conservation projects protect mountain gorillas.</div></div>
+</section>
+
+<!-- 17 BREAK -->
+<section class="slide" data-min="10" data-n="16" data-stage="Break (10')">
+  <div class="brk"><div><div class="stage">70–80'</div><h1>Break ☕</h1></div><div class="clock" id="brClock">10:00</div><div class="tools" style="justify-content:center"><button class="btn" id="brGo" data-l="▶ Start">▶ Start</button><button class="btn ghost" id="brRe">↺</button></div><p class="muted">Next: Ancient Egyptian Kites · use P.R.E.S.S. on your own</p></div>
+</section>
+
+<!-- 18 KITES: INSTRUCTION -->
+<section class="slide" data-min="3" data-n="17" data-stage="Stage 7 · Supported practice (15')">
+  <div class="head"><div><div class="stage">Stage 7 · Read the instruction</div><h2>NO MORE THAN TWO WORDS</h2></div><span class="src ws">Worksheet p.36</span><span class="time">80–83'</span></div>
+  <span class="instr">Choose NO MORE THAN TWO WORDS from the passage for each answer.</span>
+  <div class="card"><p class="lead">The passage says: “massive blocks of stone”. Gap: “large pieces of ___”. Which answers are OK?</p>
+    <div id="wlDemo" class="mlist" style="margin-top:8px"></div></div>
+  <p class="muted small">1 word ✓ · 2 words ✓ · 3 words ✗ — even if the meaning is right.</p>
+</section>
+
+<!-- 19 KITES: PREDICT -->
+<section class="slide" data-min="3" data-n="18" data-stage="Stage 7 · Supported practice (15')">
+  <div class="head"><div><div class="stage">Stage 7 · P + R + E</div><h2>Ancient Egyptian Kites: predict</h2></div><span class="src ws">Worksheet p.36</span><span class="time">83–86'</span></div>
+  <div class="card sum"><h3>Additional evidence for theory of kite-lifting</h3>The Egyptians had <span class="gn">1</span><span class="blank"></span> which could lift large pieces of <span class="gn">2</span><span class="blank"></span> and they knew how to use the energy of the wind from their skill as <span class="gn">3</span><span class="blank"></span>. <span class="off">The discovery on one pyramid of an object which resembled a (4) ___ suggests they may have experimented with (5) ___ — homework</span> In addition, over two thousand years ago kites were used in China as weapons, as well as for sending <span class="gn">6</span><span class="blank"></span></div>
+  <div class="mlist two" id="kPred"></div>
+</section>
+
+<!-- 20 KITES: ANSWER -->
+<section class="slide" data-min="6" data-n="19" data-stage="Stage 7 · Supported practice (15')">
+  <div class="head"><div><div class="stage">Stage 7 · S + S</div><h2>Find the answers: gaps 1, 2, 3, 6</h2></div><span class="src ws">Worksheet p.36</span><span class="time">86–92'</span></div>
+  <div class="grid2" style="align-items:start">
+    <div class="card psg" id="kPsg"><h3>ANCIENT EGYPTIAN KITES</h3>
+      <p><span class="loc" data-loc="0">Others feel there is more of a case for the theory. Harnessing the wind would not have been a problem for <span class="ev" id="kE3">accomplished sailors like the Egyptians</span>. And they are known to have <span class="ev" id="kE1">used wooden pulleys</span>, which could have been made strong enough to bear the weight of <span class="ev" id="kE2">massive blocks of stone</span>.</span> In addition, there is some physical evidence that the ancient Egyptians were interested in flight. A wooden artefact found on the step pyramid at Saqqara looks uncannily like a modern glider. Although it dates from several hundred years after the building of the pyramids, its sophistication suggests that the Egyptians might have been developing ideas of flight for a long time. <span class="loc" data-loc="1">And other ancient civilizations certainly knew about kites; as early as 1250 BC, <span class="ev" id="kE6">the Chinese were using them to deliver messages</span> and dump flaming debris on their foes.</span></p></div>
+    <div style="display:grid;gap:10px">
+      <div class="card sum">The Egyptians had <span class="gn">1</span><input class="gap" id="k1" data-keep="k1" data-acc="wooden pulleys" aria-label="Gap 1"> which could lift large pieces of <span class="gn">2</span><input class="gap" id="k2" data-keep="k2" data-acc="stone" aria-label="Gap 2"> and they knew how to use the energy of the wind from their skill as <span class="gn">3</span><input class="gap" id="k3" data-keep="k3" data-acc="sailors" aria-label="Gap 3">. … In addition, over two thousand years ago kites were used in China as weapons, as well as for sending <span class="gn">6</span><input class="gap" id="k6" data-keep="k6" data-acc="messages" aria-label="Gap 6"></div>
+      <div class="tools"><button class="btn" id="kCheck">Check mine</button><button class="btn ghost sm" id="kHelp">Band 3.0 help: show where to look</button><span class="fb" id="kScore"></span></div>
+      <div class="fb small" id="kWl"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 KITES: EVIDENCE -->
+<section class="slide" data-min="3" data-n="20" data-stage="Stage 7 · Supported practice (15')">
+  <div class="head"><div><div class="stage">Stage 7 · Evidence</div><h2>Answers and evidence</h2></div><span class="src ws">Worksheet p.36</span><span class="time">92–95'</span></div>
+  <div class="rv">
+    <div class="rvrow"><span class="gn">1</span><div class="ans" id="kA1">wooden pulleys <span class="muted small">(2 words) · text: “they are known to have used wooden pulleys”</span></div><button class="btn ghost sm" data-rev="kA1">Reveal 1</button></div>
+    <div class="rvrow"><span class="gn">2</span><div class="ans" id="kA2">stone <span class="muted small">(1 word) · large pieces of stone = massive blocks of stone</span></div><button class="btn ghost sm" data-rev="kA2">Reveal 2</button></div>
+    <div class="rvrow"><span class="gn">3</span><div class="ans" id="kA3">sailors <span class="muted small">(1 word) · skill as sailors = accomplished sailors · a job (people)</span></div><button class="btn ghost sm" data-rev="kA3">Reveal 3</button></div>
+    <div class="rvrow"><span class="gn">6</span><div class="ans" id="kA6">messages <span class="muted small">(1 word, plural) · sending messages = deliver messages</span></div><button class="btn ghost sm" data-rev="kA6">Reveal 6</button></div>
+  </div>
+  <div class="card"><h3>Why does each answer fit?</h3><p class="small">had + <b>noun</b> · pieces of + <b>noun</b> · skill as + <b>people</b> · sending + <b>plural noun</b></p></div>
+</section>
+
+<!-- 22 REWRITE -->
+<section class="slide" data-min="5" data-n="21" data-stage="Stage 8 · Guided writing (15')">
+  <div class="head"><div><div class="stage">Stage 8 · Part A</div><h2>Rewrite the sentence</h2></div><span class="src tc">Lesson plan</span><span class="time">95–100'</span></div>
+  <p class="muted">Same meaning. Write one word.</p>
+  <div class="mlist">
+    <div class="mq"><p class="q"><b class="n">1</b>The Egyptians were skilled sailors.</p><p>→ The Egyptians were good at <input class="gap" id="rw1" data-keep="rw1" data-acc="sailing" aria-label="Rewrite 1">.</p></div>
+    <div class="mq"><p class="q"><b class="n">2</b>The Egyptians used wooden pulleys.</p><p>→ Wooden pulleys were <input class="gap" id="rw2" data-keep="rw2" data-acc="used" aria-label="Rewrite 2"> by the Egyptians.</p></div>
+    <div class="mq"><p class="q"><b class="n">3</b>The Chinese used kites to deliver messages.</p><p>→ The Chinese used kites to <input class="gap" id="rw3" data-keep="rw3" data-acc="send" aria-label="Rewrite 3"> messages.</p></div>
+  </div>
+  <div class="tools"><button class="btn" id="rwCheck">Check</button><span class="fb" id="rwFb"></span></div>
+  <p class="muted small">good at + <b>-ing</b> · were + <b>past participle</b> · to + <b>base verb</b></p>
+</section>
+
+<!-- 23 AND / BECAUSE -->
+<section class="slide" data-min="3" data-n="22" data-stage="Stage 8 · Guided writing (15')">
+  <div class="head"><div><div class="stage">Stage 8 · Part B</div><h2>Join ideas: <i>and</i> / <i>because</i></h2></div><span class="time">100–103'</span></div>
+  <div class="grid2">
+    <div class="card"><span class="pat">and = add an idea</span><p class="lead">The Egyptians used wooden pulleys. They lifted heavy stone.</p><p class="ex">→ The Egyptians used wooden pulleys <b>and</b> lifted heavy stone.</p></div>
+    <div class="card"><span class="pat">because = give a reason</span><p class="lead">The Egyptians were skilled sailors. They knew how to use wind energy.</p><p class="ex">→ The Egyptians knew how to use wind energy <b>because</b> they were skilled sailors.</p></div>
+  </div>
+  <div class="card qcard"><p>Check: “I stayed home ___ I was sick.” <i>and</i> or <i>because</i>?</p><div class="pill" id="abChk"><button class="ch">and</button><button class="ch">because</button></div><div class="fb" id="abFb"></div></div>
+</section>
+
+<!-- 24 COMBINE -->
+<section class="slide" data-min="4" data-n="23" data-stage="Stage 8 · Guided writing (15')">
+  <div class="head"><div><div class="stage">Stage 8 · Part B</div><h2>Combine the sentences</h2></div><span class="src tc">Teacher-made from p.36</span><span class="time">103–107'</span></div>
+  <div class="tl tight">
+    <div class="card"><p class="vi">1. The Chinese used kites as weapons. They used kites to send messages. <span class="muted">(and)</span></p><input class="box" id="cb1" data-keep="cb1" placeholder="Your sentence…"><button class="btn ghost sm" data-rev="cbA1" data-gate="cb1" style="justify-self:start">Sample</button><div class="ans" id="cbA1">The Chinese used kites as weapons and to send messages.</div></div>
+    <div class="card"><p class="vi">2. Some people think the Egyptians were interested in flight. A wooden object looks like a modern glider. <span class="muted">(because)</span></p><input class="box" id="cb2" data-keep="cb2" placeholder="Your sentence…"><button class="btn ghost sm" data-rev="cbA2" data-gate="cb2" style="justify-self:start">Sample</button><div class="ans" id="cbA2">Some people think the Egyptians were interested in flight because a wooden object looks like a modern glider.</div></div>
+    <div class="card"><p class="vi">3. The Egyptians had wooden pulleys. The pulleys were very strong. <span class="muted">(and)</span></p><input class="box" id="cb3" data-keep="cb3" placeholder="Your sentence…"><button class="btn ghost sm" data-rev="cbA3" data-gate="cb3" style="justify-self:start">Sample</button><div class="ans" id="cbA3">The Egyptians had wooden pulleys, and the pulleys were very strong.</div></div>
+  </div>
+</section>
+
+<!-- 25 PEER CHECK -->
+<section class="slide" data-min="3" data-n="24" data-stage="Stage 8 · Guided writing (15')">
+  <div class="head"><div><div class="stage">Stage 8 · Peer check</div><h2>Check your partner's sentences</h2></div><span class="time">107–110'</span></div>
+  <div class="grid2">
+    <div class="card"><ul class="check">
+      <li><input type="checkbox" id="pc1"><label for="pc1">Subject + verb in every sentence</label></li>
+      <li><input type="checkbox" id="pc2"><label for="pc2">Right verb form (were / used / to send)</label></li>
+      <li><input type="checkbox" id="pc3"><label for="pc3">Good word order</label></li>
+      <li><input type="checkbox" id="pc4"><label for="pc4">Same meaning as the passage</label></li>
+      <li><input type="checkbox" id="pc5"><label for="pc5"><i>and</i> adds · <i>because</i> gives a reason</label></li></ul></div>
+    <div class="card"><h3>Common mistakes</h3><p class="small">✗ The Egyptians <b>was</b> skilled sailors. → ✓ <b>were</b></p><p class="small">✗ They were good at <b>sail</b>. → ✓ <b>sailing</b></p><p class="small">✗ Because they were sailors. <span class="muted">(only half a sentence)</span></p><p class="small">✗ The Chinese used kites to <b>sent</b> messages. → ✓ <b>send</b></p></div>
+  </div>
+</section>
+
+<!-- 26 MINI SUMMARY -->
+<section class="slide" data-min="5" data-n="25" data-stage="Stage 9 · Independent writing (5')">
+  <div class="head"><div><div class="stage">Stage 9 · On your own</div><h2>Write 3 sentences about mountain gorillas</h2></div><span class="time">110–115'</span></div>
+  <p class="muted">Use your own words. Don't copy whole sentences from the text. Try <i>because</i> or <i>and</i>.</p>
+  <div class="tools"><button class="btn ghost sm" id="frTgl">Show sentence starters (optional)</button></div>
+  <div class="frm" id="msFrm" hidden><span>Mountain gorillas live in…</span><span>They are endangered because…</span><span>Conservation projects help…</span></div>
+  <textarea class="box" id="ms" data-keep="ms" rows="5" placeholder="1. …&#10;2. …&#10;3. …"></textarea>
+  <div class="tools"><button class="btn ghost" id="msCopy">Copy my sentences</button><span class="small muted" id="msWc"></span><button class="btn ghost sm" data-rev="msA" data-gate="ms">Model</button></div>
+  <div class="ans" id="msA" style="color:var(--ink)">Mountain gorillas live in forests in the mountains of Africa. They are endangered because humans destroy their homes and hunt them. Conservation projects help them, and their numbers may be increasing.</div>
+</section>
+
+<!-- 27 EXIT TICKET -->
+<section class="slide" data-min="5" data-n="26" data-stage="Stage 10 · Exit ticket (5')">
+  <div class="head"><div><div class="stage">Stage 10 · Exit ticket</div><h2>Three questions</h2></div><span class="time">115–120'</span></div>
+  <div class="tl tight">
+    <div class="card"><p class="vi">1. What should you check before you search for the answer?</p><input class="box" id="xt1" data-keep="xt1" placeholder="Your answer…"><div class="ans" id="xa1">The instructions (word limit) and the summary: title and topic.</div></div>
+    <div class="card"><p class="vi">2. Why do we look at the words before and after a gap?</p><input class="box" id="xt2" data-keep="xt2" placeholder="Your answer…"><div class="ans" id="xa2">To predict the word class we need (noun, verb, adjective, adverb).</div></div>
+    <div class="card"><p class="vi">3. Rewrite: “Many animals are in danger.”</p><input class="box" id="xt3" data-keep="xt3" placeholder="Many animals are…"><div class="ans" id="xa3">Many animals are endangered.</div></div>
+  </div>
+  <div class="tools"><button class="btn" id="xtRev">Reveal answers</button><button class="btn ghost" id="xtCopy">Copy my answers</button><button class="btn ghost" id="xtClear">↺ Clear for next student</button></div>
+</section>
+
+<!-- 28 HOMEWORK -->
+<section class="slide" data-min="0" data-n="27" data-stage="Homework">
+  <div class="head"><div><div class="stage">After class</div><h2>Homework + remember P.R.E.S.S.</h2></div></div>
+  <div class="press small">
+    <div class="pl"><b>P</b><h3>Preview</h3></div><div class="pl"><b>R</b><h3>Read around the gap</h3></div><div class="pl"><b>E</b><h3>Extract keywords</h3></div><div class="pl"><b>S</b><h3>Scan and select</h3></div><div class="pl"><b>S</b><h3>Substitute and check</h3></div>
+  </div>
+  <div class="hw">
+    <div class="card"><h3>📖 Reading · worksheet</h3><ul><li>Ancient Egyptian Kites: gaps 4 and 5 (p.36)</li><li>Roman Amphitheatres: 5 gaps (pp.37–38) (ask for vocabulary support)</li><li>Stronger students (optional): School Bullying (pp.36–37)</li></ul></div>
+    <div class="card"><h3>✍️ Writing</h3><p>Write <b>5 simple sentences</b> about one passage from the worksheet. Use <b>because</b> at least once. Check subject + verb in every sentence.</p></div>
+  </div>
+</section>
+
+<!-- PRINTABLE TEACHER OVERVIEW -->
+<div id="overview">
+  <h1>Reading Summary Completion × Basic Writing — teacher overview</h1>
+  <p>IELTS Basic · band 3.0–4.0 · 120 minutes (incl. 10' break) · Source: Lesson 5. Summary Completion, pp.34–40</p>
+  <p><b>Success criteria:</b> at least 4 of 5 accessible summary answers correct; three understandable summary sentences with subject–verb agreement and correct word forms.</p>
+  <h2>Lesson flow</h2>
+  <table>
+    <tr><th>Time</th><th>Stage</th><th>Slides</th><th>Activity</th><th>Key / target</th></tr>
+    <tr><td>0–10'</td><td>1 Lead-in</td><td>1–3</td><td>Same meaning? (3 pairs) · Paraphrase Match (teacher-made)</td><td>Same · Different · Same</td></tr>
+    <tr><td>10–25'</td><td>2 Language foundation</td><td>4–6</td><td>Predict word class · Grammar Detective · grammar vs meaning</td><td>N · N · Adj · V · Adv; detective: animals, visit, cold, slowly, structure</td></tr>
+    <tr><td>25–40'</td><td>3 P.R.E.S.S.</td><td>7–10</td><td>Think-aloud: Is Language Ability Inborn? (p.34)</td><td>(A) travel — information flows quicker</td></tr>
+    <tr><td>40–60'</td><td>4 Guided reading</td><td>11–14</td><td>The Mountain Gorilla (p.35), ONE word</td><td>1 endangered · 2 habitats · 3 poached · 4 conservation</td></tr>
+    <tr><td>60–70'</td><td>5 Reading → writing</td><td>15–16</td><td>Unscramble 3 sentences · one paraphrase</td><td>Mountain gorillas live in African forests. · Humans destroy their habitats. · Conservation projects help mountain gorillas.</td></tr>
+    <tr><td>70–80'</td><td>6 Break</td><td>17</td><td>10-minute timer</td><td></td></tr>
+    <tr><td>80–95'</td><td>7 Supported practice</td><td>18–21</td><td>Ancient Egyptian Kites (p.36), gaps 1, 2, 3, 6, NO MORE THAN TWO WORDS</td><td>1 wooden pulleys · 2 stone · 3 sailors · 6 messages</td></tr>
+    <tr><td>95–110'</td><td>8 Guided writing</td><td>22–25</td><td>Rewrite 3 · and/because · combine 3 · peer check</td><td>sailing · used · send</td></tr>
+    <tr><td>110–115'</td><td>9 Independent writing</td><td>26</td><td>3 sentences about mountain gorillas</td><td>Collect as writing evidence</td></tr>
+    <tr><td>115–120'</td><td>10 Exit ticket</td><td>27</td><td>3 questions</td><td>instructions + summary · predict word form · Many animals are endangered.</td></tr>
+  </table>
+  <h2>Anticipated difficulties</h2>
+  <ul><li>Translating every word → 30-second preview task first.</li><li>Choosing by grammar alone → evidence required for every answer.</li><li>Missing paraphrases → keep an "Original / Same meaning" board.</li><li>Copying whole sentences → subject + verb + complement frames.</li><li>Word limits → count words on a right and a wrong answer.</li></ul>
+  <h2>Homework</h2>
+  <ul><li>Kites gaps 4–5 · Roman Amphitheatres (5 gaps, with vocabulary support) · School Bullying optional · Is Photography Art? extension · Beyond the Blue Horizon later.</li><li>Writing: 5 simple sentences about one passage, at least one with <i>because</i>.</li></ul>
+  <p><i>Note:</i> warm-up pairs, Grammar Detective, Paraphrase Match, the combining pairs and model sentences are teacher-made. Passages, summaries and gap keys follow the worksheet.</p>
+</div>
+
+<div class="prog" id="prog"></div>
+<nav class="bar">
+  <button id="prev" aria-label="Previous slide">◀</button>
+  <span class="count" id="count"></span>
+  <button id="next" aria-label="Next slide">▶</button>
+  <span class="st" id="stageLbl"></span>
+  <span class="sp"></span>
+  <button id="tm" title="Start or pause the slide timer">⏱ 0:00</button>
+  <button id="tmReset" title="Reset timer" aria-label="Reset timer">↺</button>
+  <button id="tBtn" title="Teacher mode (T)">T</button>
+  <button id="nBtn" title="Teacher notes (N)">Notes</button>
+  <button id="pBtn" title="Print the teacher overview">🖨</button>
+  <button id="fBtn" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button>
+</nav>
+<aside id="notes" aria-label="Teacher notes"></aside>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ss={get(k){try{return sessionStorage.getItem('sc:'+k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem('sc:'+k,v)}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?;:"“”]/g,'').replace(/\s+/g,' ').trim();
+async function copy(t,btn){try{await navigator.clipboard.writeText(t);if(btn){const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1400)}}catch(e){prompt('Copy:',t)}}
+const WT={N:['n','Noun'],V:['v','Verb'],ADJ:['a','Adjective'],ADV:['d','Adverb']};
+const tag=(k,short)=>`<span class="wt ${WT[k][0]}">${short?k:WT[k][1]}</span>`;
+
+
+const NOTES=[
+`<h3>1 · Objectives (1')</h3><p>Read the five "I can" goals aloud. Point at the big idea: one idea, different words.</p><p><b>ICQ:</b> "Today, do we write an essay or sentences?" (Sentences.)</p>`,
+`<h3>2 · Same meaning? (5')</h3><p>Pairs decide, then class feedback. Students underline the words that change.</p><p><b>Target:</b> Same · Different · Same.</p><p><b>CCQs:</b> "Is <i>in danger</i> the same as <i>endangered</i>?" (Yes) "Is <i>falling</i> the same as <i>increasing</i>?" (No, opposite.)</p><p><b>Transition:</b> "In IELTS Reading, the answer is often hidden behind different words. Today we will learn how to find these words and use them in our own writing."</p>`,
+`<h3>3 · Paraphrase Match (4')</h3><p>Teacher-made. Students tap left, then right. <b>Check</b> scores and explains correct pairs; <b>Try again</b> clears only the red ones; <b>Restart</b> reshuffles.</p><p>Key: 1 serious danger · 2 going into the gorillas' areas · 3 a few more gorillas · 4 good at sailing · 5 sent messages with kites. These pre-teach ideas from both passages.</p><p><b>Common error:</b> matching by one shared word (e.g. <i>gorillas</i>) instead of the whole meaning.</p>`,
+`<h3>4 · Predict the word (5')</h3><p>Guided discovery. Ask "What is before the gap? After?" before students choose.</p><p>Key: noun · noun · adjective · verb · adverb.</p><p><b>CCQ:</b> "Can a noun follow <i>the</i>?" (Yes.)</p>`,
+`<h3>5 · Grammar Detective (6')</h3><p>Teacher-made, five new sentences. Students choose; a wrong option is disabled and they try again. Only the first try counts for the score. End screen: Restart or Retry my mistakes.</p><p>Keyboard: Tab / Enter, or keys 1–4.</p><p>Ask each time: "What is the clue?" Target: student names the word before/after the gap.</p>`,
+`<h3>6 · Grammar helps, meaning decides (4')</h3><p><i>buildings</i> is a noun, but the meaning is wrong. Prediction narrows the search; students still need <b>evidence</b>.</p><p><b>CCQs:</b> "Can a word be grammatically correct but have the wrong meaning?" (Yes.) "Is the word class enough?" (No.)</p>`,
+`<h3>7 · P.R.E.S.S. (3')</h3><p>Introduce the five steps. Students copy the letters in their notebook. Choral drill: P – Preview…</p><p>The small line below links to the worksheet strategy (p.34).</p>`,
+`<h3>8 · P + R (4')</h3><p>Think aloud with the worksheet example (p.34). "The title is about language and the brain. The gap is before <i>of information becomes</i> — it's the subject, so a noun."</p><p><b>Common error:</b> choosing <i>travel</i> because it's a verb they know — here it works as a noun.</p>`,
+`<h3>9 · E + S (4')</h3><p>Underline <i>nerve fibres, lined up, information, faster</i>. Press <b>Show the matching part</b> to highlight the sentence in the passage.</p><p>Paraphrases: lined up = aligned · faster = quicker.</p>`,
+`<h3>10 · S + S (4')</h3><p>Compare <i>flows</i> with travel / blockage / storage → <b>(A) travel</b>. Then tick the checklist together.</p><p><b>Teacher script:</b> "I don't choose a word just because it looks familiar. First, I check what the sentence needs. Then I find where the passage expresses the same meaning."</p>`,
+`<h3>11 · Gorilla preview (3')</h3><p>Pre-teach only four words; reveal each after students guess. Then a 30-second preview of the title + summary only.</p><p><b>CCQ:</b> "If an animal is poached, is it legal?" (No.) "Conservation: do we protect or destroy?" (Protect.)</p>`,
+`<h3>12 · Keywords + predict (4')</h3><p>Keywords are underlined; <b>Hide / show</b> lets students mark them on paper first.</p><p>Predict: 1 adjective · 2 plural noun · 3 past participle · 4 noun before <i>groups</i>.</p><p><b>ICQ:</b> "How many words in each gap?" (ONE.)</p>`,
+`<h3>13 · Locate + evidence (7')</h3><p>Pairs find answers and point to the evidence. <b>Check mine</b> marks green/red without showing the answer. Reveal one gap at a time: the evidence lights up in the passage.</p><p>Key: 1 endangered · 2 habitats · 3 poached · 4 conservation.</p><p><b>Formative check:</b> no point without evidence. <b>Common errors:</b> <i>habitat</i> (no -s), <i>poach</i>, <i>critically endangered</i> (2 words).</p>`,
+`<h3>14 · Paraphrases + ONE word (6')</h3><p>Students say the pairs aloud. Start an "Original / Same meaning" board column.</p><p>Check task: <i>critically endangered</i> is two words; <i>endangerd</i> is misspelled.</p>`,
+`<h3>15 · Unscramble (6')</h3><p>I do (sentence 1) → we do (2) → you do (3). Students tap pieces in order; tap again to send back.</p><p>Key: Mountain gorillas live in African forests. · Humans destroy their habitats. · Conservation projects help mountain gorillas.</p><p><b>Target:</b> subject + verb + rest. <b>Common error:</b> verb first.</p>`,
+`<h3>16 · Say it another way (4')</h3><p>Show how one idea moves from passage → summary → their own writing (teacher adaptation, not from the worksheet).</p><p>Students change one word: destroy → damage, help → protect. Model unlocks after typing.</p>`,
+`<h3>17 · Break (10')</h3><p>Start the timer.</p>`,
+`<h3>18 · NO MORE THAN TWO WORDS (3')</h3><p>Show a correct and incorrect response; students count words.</p><p><b>ICQ:</b> "Can the answer be 3 words?" (No.) "Can it be 1 word?" (Yes.)</p>`,
+`<h3>19 · Kites predict (3')</h3><p>The passage is harder, so only gaps 1, 2, 3, 6. Gaps 4–5 are greyed out for homework.</p>`,
+`<h3>20 · Find the answers (6')</h3><p>7 minutes alone (start here), then compare in pairs on the next slide.</p><p><b>Differentiation:</b> band 3.0 students press <b>Band 3.0 help</b> to highlight where to look; band 4.0 find it alone. <b>Check mine</b> also warns if an answer has more than two words.</p><p>Key: wooden pulleys · stone · sailors · messages.</p>`,
+`<h3>21 · Answers + evidence (3')</h3><p>Reveal one by one. Students explain why each fits grammatically.</p><p>Highlight: large pieces of stone ↔ massive blocks of stone · sending messages ↔ deliver messages.</p>`,
+`<h3>22 · Part A rewrite (5')</h3><p>Individual, then <b>Check</b>. Key: sailing · used · send.</p><p><b>Common errors:</b> good at <i>sail</i> · were <i>use</i> · to <i>sent</i>.</p>`,
+`<h3>23 · and / because (3')</h3><p>Teach two connectors only. <b>CCQ:</b> "Which word gives a reason?" (because.) "Which word adds another idea?" (and.)</p><p>Example from the lesson plan: The Egyptians knew how to use wind energy because they were skilled sailors.</p>`,
+`<h3>24 · Combine (4')</h3><p>Teacher-made pairs based on p.36. Samples unlock after typing; accept any accurate version.</p><p>Feedback priorities: subject + verb, verb form, word order, meaning kept.</p>`,
+`<h3>25 · Peer check (3')</h3><p>Swap notebooks. Partner ticks the checklist and circles one problem. Show the common mistakes.</p>`,
+`<h3>26 · Mini summary (5')</h3><p>Independent. Band 3.0 may show the starters; band 4.0 write alone and try <i>because</i> / <i>and</i>.</p><p><b>Target:</b> 3 understandable sentences with subject–verb agreement and correct word forms, not copied. Collect (Copy) as evidence.</p><p>Mark writing separately from reading: meaning, structure, word form.</p>`,
+`<h3>27 · Exit ticket (5')</h3><p>Individually, then <b>Reveal answers</b>. Copy, then Clear for the next student.</p><p>Expected: 1 instructions + summary/title · 2 to predict the word form · 3 Many animals are endangered.</p>`,
+`<h3>Homework</h3><p>Kites gaps 4–5 · Roman Amphitheatres (give vocabulary support) · School Bullying optional for stronger students. Is Photography Art? is an extension; Beyond the Blue Horizon is for a later lesson.</p><p>Writing: 5 simple sentences about one passage, at least one with <i>because</i>. No full paragraph yet.</p><p>Print the overview with 🖨.</p>`
+];
+
+/* ============ DECK ============ */
+const slides=$$('.slide');let cur=0;const hooks={};
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('on');cur=i;slides[cur].classList.add('on');slides[cur].scrollTop=0;
+  $('#count').textContent=`${cur+1} / ${slides.length}`;$('#prog').style.width=((cur+1)/slides.length*100)+'%';
+  $('#stageLbl').textContent=slides[cur].dataset.stage||'';$('#notes').innerHTML=NOTES[slides[cur].dataset.n]||'';ss.set('slide',cur);tmLoad();
+  const h=hooks[slides[cur].dataset.n];if(h)h()}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#tBtn').onclick=()=>{document.body.classList.toggle('teacher');$('#tBtn').classList.toggle('on')};
+$('#nBtn').onclick=()=>{$('#notes').classList.toggle('open');$('#nBtn').classList.toggle('on')};
+$('#pBtn').onclick=()=>window.print();
+$('#fBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea')){if(e.key==='Escape')e.target.blur();return}
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!e.target.matches('button'))){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);else if(k==='t'||k==='T')$('#tBtn').click();else if(k==='n'||k==='N')$('#nBtn').click();else if(k==='f'||k==='F')$('#fBtn').click()});
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function countdown(clockEl,btn,secs,label,onEnd){let left=secs,run=null;
+  const show=()=>{clockEl.textContent=(label?'⏱ ':'')+fmt(left);clockEl.classList.toggle('end',left===0&&secs>0);if(btn&&btn!==clockEl)btn.textContent=run?'❚❚ Pause':(btn.dataset.l||'▶ Start')};
+  const stop=()=>{clearInterval(run);run=null;if(btn)btn.classList.remove('on');show()};
+  return{toggle(){if(run){stop();return}if(left<=0)return;run=setInterval(()=>{left--;if(left<=0){stop();onEnd&&onEnd()}show()},1000);if(btn)btn.classList.add('on');show()},
+    reset(s){stop();if(s!==undefined)secs=s;left=secs;show()}}}
+const stageT=countdown($('#tm'),$('#tm'),0,true);
+function tmLoad(){stageT.reset(Math.round((+slides[cur].dataset.min||0)*60))}
+$('#tm').onclick=()=>stageT.toggle();$('#tmReset').onclick=tmLoad;
+document.addEventListener('click',e=>{const r=e.target.closest('[data-rev]');if(!r||r.disabled)return;const a=document.getElementById(r.dataset.rev);r.dataset.l0=r.dataset.l0||r.textContent;const on=a.classList.toggle('show');r.textContent=on?'Hide':r.dataset.l0});
+/* keep text inputs for the session */
+$$('[data-keep]').forEach(el=>{const v=ss.get(el.dataset.keep);if(v!==null)el.value=v;el.addEventListener('input',()=>ss.set(el.dataset.keep,el.value))});
+/* answers unlock only after an attempt */
+function gates(){$$('[data-gate]').forEach(b=>{const el=document.getElementById(b.dataset.gate);const ok=el&&el.value.trim().length>=3;b.disabled=!ok;b.title=ok?'':'Write your answer first';
+  if(!ok){const a=document.getElementById(b.dataset.rev);if(a&&a.classList.contains('show')){a.classList.remove('show');b.textContent=b.dataset.l0||b.textContent}}})}
+document.addEventListener('input',gates);gates();
+
+function choice(container,key,onPick){const bs=[...container.querySelectorAll('.ch')];
+  const paint=v=>bs.forEach(b=>b.classList.toggle('sel',b.textContent===v));
+  bs.forEach(b=>b.onclick=()=>{ss.set(key,b.textContent);paint(b.textContent);onPick&&onPick(b.textContent,b)});
+  const v=ss.get(key);if(v){paint(v);onPick&&onPick(v,bs.find(b=>b.textContent===v),true)}}
+
+/* generic multiple choice list: feedback appears after a pick */
+function mcq(el,items,key,noTools){
+  el.innerHTML=items.map((it,i)=>`<div class="mq"><p class="q">${it.n!=null?`<b class="n">${it.n}</b>`:''}${it.q}</p><div class="pill" id="${key}${i}">${it.o.map(o=>`<button class="ch">${o}</button>`).join('')}</div><div class="fb" id="${key}f${i}"></div></div>`).join('')+
+    (noTools?'':`<div class="tools t flex"><button class="btn sm" data-mall>Reveal all answers</button><button class="btn ghost sm" data-mclr>↺ Reset</button></div>`);
+  const mark=(i,v,b)=>{const it=items[i],ok=v===it.o[it.a],f=$('#'+key+'f'+i);
+    $$('#'+key+i+' .ch').forEach(x=>x.classList.remove('right','wrong'));if(b)b.classList.add(ok?'right':'wrong');
+    f.className='fb '+(ok?'ok':'no');f.innerHTML=ok?'✓ '+it.why:'✗ '+(it.hint||'Not quite. Look at the words before and after the gap.')};
+  items.forEach((it,i)=>choice($('#'+key+i),key+i,(v,b)=>mark(i,v,b)));
+  if(noTools)return;
+  el.querySelector('[data-mall]').onclick=()=>items.forEach((it,i)=>{const b=$$('#'+key+i+' .ch')[it.a];$$('#'+key+i+' .ch').forEach(x=>x.classList.remove('sel','right','wrong'));b.classList.add('right');const f=$('#'+key+'f'+i);f.className='fb ok';f.innerHTML='✓ '+it.why});
+  el.querySelector('[data-mclr]').onclick=()=>items.forEach((_,i)=>{ss.set(key+i,'');$$('#'+key+i+' .ch').forEach(x=>x.classList.remove('sel','right','wrong'));$('#'+key+'f'+i).textContent=''});
+}
+
+/* tap the target word in a sentence */
+function tapSent(el,items){
+  el.innerHTML=items.map((it,i)=>`<div class="ts" data-i="${i}"><p>${it.s.split(' ').map(w=>`<button>${w}</button>`).join('')}</p><div class="fb"></div></div>`).join('');
+  $$('#'+el.id+' .ts').forEach(row=>{const it=items[row.dataset.i],f=row.querySelector('.fb');
+    row.querySelectorAll('p button').forEach(b=>b.onclick=()=>{const w=b.textContent.replace(/[.,]/g,'');
+      row.querySelectorAll('p button').forEach(x=>x.classList.remove('wrong'));
+      if(w===it.t){b.classList.add('right');f.className='fb ok';f.innerHTML='✓ '+it.why}
+      else{b.classList.add('wrong');f.className='fb no';f.innerHTML='✗ '+(it.hint||'Try another word.')}})});
+}
+
+/* check typed answers: data-acc = "a|b"; "-" means no form (blank or dash accepted) */
+function judge(inp){const acc=inp.dataset.acc.split('|');const v=norm(inp.value);
+  if(acc.includes('-'))return v===''||/^[-–—x]$/.test(v)||v==='none';
+  const parts=v.split(/\s*[\/,;]\s*|\s+or\s+/).filter(Boolean);
+  return parts.length>0&&parts.every(p=>acc.map(norm).includes(p))}
+function markInp(inp,showFix){const ok=judge(inp);inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok);
+  let fx=inp.nextElementSibling;if(!fx||!fx.classList.contains('fix')){fx=document.createElement('span');fx.className='fix';inp.after(fx)}
+  const acc=inp.dataset.acc.split('|');fx.textContent=ok||!showFix?'':'→ '+(acc[0]==='-'?'—':acc.slice(0,2).join(' / '));return ok}
+function clearInp(list){list.forEach(inp=>{inp.value='';inp.classList.remove('ok','no');ss.set(inp.dataset.keep||'','');const fx=inp.nextElementSibling;if(fx&&fx.classList.contains('fix'))fx.textContent=''})}
+
+
+/* ============ 2 SAME MEANING ============ */
+const SM=[['Many animals are in danger.','Many animals are endangered.','Same','in danger = endangered'],
+ ['The number of animals is increasing.','The number of animals is falling.','Different','increasing ↑ is the opposite of falling ↓'],
+ ['People are destroying forests.','Humans are damaging forests.','Same','people = humans · destroying ≈ damaging']];
+$('#smPairs').innerHTML=SM.map((p,i)=>`<div class="pair"><p>${p[0]}</p><p>${p[1]}</p><div><div class="pill" id="sm${i}"><button class="ch">Same</button><button class="ch">Different</button></div><div class="fb" id="smf${i}"></div></div></div>`).join('');
+const smMark=(i,v)=>{const ok=v===SM[i][2],f=$('#smf'+i);$$('#sm'+i+' .ch').forEach(b=>{b.classList.remove('right','wrong');if(b.textContent===v)b.classList.add(ok?'right':'wrong')});f.className='fb '+(ok?'ok':'no');f.textContent=(ok?'✓ ':'✗ Look again: ')+SM[i][3]};
+SM.forEach((_,i)=>choice($('#sm'+i),'sm'+i,v=>smMark(i,v)));
+$('#smAll').onclick=()=>SM.forEach((p,i)=>smMark(i,p[2]));
+$('#smClr').onclick=()=>SM.forEach((_,i)=>{ss.set('sm'+i,'');$$('#sm'+i+' .ch').forEach(b=>b.classList.remove('sel','right','wrong'));$('#smf'+i).textContent=''});
+
+/* ============ 3 PARAPHRASE MATCH ============ */
+const PM=[['Mountain gorillas are critically endangered.','Mountain gorillas are in serious danger.','critically = very seriously · endangered = in danger'],
+ ['Humans are moving further into their territory.','People are going into the gorillas\' areas.','humans = people · territory = areas'],
+ ['Their numbers may slowly be increasing.','There may be a few more gorillas now.','numbers increasing = more gorillas'],
+ ['The Egyptians were accomplished sailors.','The Egyptians were very good at sailing.','accomplished = very skilled, very good'],
+ ['The Chinese used kites to deliver messages.','People in China sent messages with kites.','deliver = send / take to someone']];
+let pmOrder,pmLink,pmSel,pmDone;
+function pmNew(){pmOrder=shuffle(PM.map((_,i)=>i));pmLink={};pmSel=null;pmDone={};pmDraw();$('#pmFb').textContent='';$('#pmWhy').innerHTML=''}
+function pmDraw(){const L='ABCDE';
+  $('#pm').innerHTML=`<div class="col"><h3>Original</h3>${PM.map((p,i)=>`<button class="mi${pmSel===i?' sel':''}${pmLink[i]!=null?' linked':''}${pmDone[i]===true?' ok':pmDone[i]===false?' no':''}" data-l="${i}" aria-pressed="${pmSel===i}"><span class="k">${pmLink[i]!=null?L[pmOrder.indexOf(pmLink[i])]:i+1}</span>${p[0]}</button>`).join('')}</div>
+  <div class="col"><h3>Simpler sentence</h3>${pmOrder.map((j,k)=>{const used=Object.values(pmLink).includes(j);return `<button class="mi${used?' linked':''}" data-r="${j}"><span class="k">${L[k]}</span>${PM[j][1]}</button>`}).join('')}</div>`;
+  $$('#pm [data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(pmDone[i]===true)return;pmSel=pmSel===i?null:i;pmDraw();const n=$(`#pm [data-l="${i}"]`);n&&n.focus()});
+  $$('#pm [data-r]').forEach(b=>b.onclick=()=>{if(pmSel==null){$('#pmFb').className='fb no';$('#pmFb').textContent='First choose a sentence on the left.';return}
+    const j=+b.dataset.r;for(const k in pmLink)if(pmLink[k]===j&&pmDone[k]!==true)delete pmLink[k];pmLink[pmSel]=j;delete pmDone[pmSel];const nx=PM.findIndex((_,i)=>pmLink[i]==null);pmSel=null;pmDraw();$('#pmFb').textContent='';
+    const f=nx>=0?$(`#pm [data-l="${nx}"]`):$('#pmCheck');f&&f.focus()})}
+$('#pmCheck').onclick=()=>{let n=0;const why=[];PM.forEach((p,i)=>{if(pmLink[i]==null){delete pmDone[i];return}const ok=pmLink[i]===i;pmDone[i]=ok;if(ok){n++;why.push(`✓ ${i+1}: ${p[2]}`)}});pmDraw();
+  const f=$('#pmFb');f.className='fb '+(n===PM.length?'ok':'no');f.textContent=`${n} / ${PM.length}`+(n===PM.length?' — excellent!':' — press “Try again” to fix the red ones.');$('#pmWhy').innerHTML=why.join('<br>')};
+$('#pmRetry').onclick=()=>{PM.forEach((_,i)=>{if(pmDone[i]===false){delete pmLink[i];delete pmDone[i]}});pmSel=null;pmDraw();$('#pmFb').textContent=''};
+$('#pmNew').onclick=pmNew;pmNew();
+
+/* ============ 4 FRAMES ============ */
+const FR=[['The ___ is very large.','N','the + ___ + is → a noun'],['Animals live in the ___.','N','in the + ___ → a noun (a place)'],['The population is ___.','ADJ','is + ___ → an adjective describes the population'],['People ___ the forests.','V','subject + ___ + object → a verb'],['The number increases ___.','ADV','it describes the verb <i>increases</i> → an adverb']];
+const WC=['N','V','ADJ','ADV'];
+$('#frames').innerHTML=FR.map((f,i)=>`<div class="frame"><p>${i+1}. ${f[0].replace('___','<span class="blank"></span>')}</p><div class="pill" id="fr${i}">${WC.map(k=>`<button class="ch">${WT[k][1]}</button>`).join('')}</div><div class="fb" id="frf${i}" style="flex-basis:100%"></div></div>`).join('');
+const frMark=(i,v)=>{const ok=v===WT[FR[i][1]][1],f=$('#frf'+i);$$('#fr'+i+' .ch').forEach(b=>{b.classList.remove('right','wrong');if(b.textContent===v)b.classList.add(ok?'right':'wrong')});f.className='fb '+(ok?'ok':'no');f.innerHTML=ok?'✓ '+FR[i][2]:'✗ Look at the word just before the gap.'};
+FR.forEach((_,i)=>choice($('#fr'+i),'fr'+i,v=>frMark(i,v)));
+$('#frAll').onclick=()=>FR.forEach((f,i)=>frMark(i,WT[f[1]][1]));
+$('#frClr').onclick=()=>FR.forEach((_,i)=>{ss.set('fr'+i,'');$$('#fr'+i+' .ch').forEach(b=>b.classList.remove('sel','right','wrong'));$('#frf'+i).textContent=''});
+
+/* ============ 5 GRAMMAR DETECTIVE ============ */
+const GD=[{s:'The government protects endangered ___.',a:'N',w:'animals',why:'After an adjective (<i>endangered</i>) we need a noun: <b>animals</b>.'},
+ {s:'Many tourists ___ the national park every year.',a:'V',w:'visit',why:'Subject (<i>tourists</i>) + ___ + object → a verb: <b>visit</b>.'},
+ {s:'The forest is very ___.',a:'ADJ',w:'cold',why:'is + very + ___ → an adjective: <b>cold</b>.'},
+ {s:'The number of gorillas is rising ___.',a:'ADV',w:'slowly',why:'It tells us <i>how</i> the number is rising → an adverb: <b>slowly</b>.'},
+ {s:'Scientists studied the ___ of the brain.',a:'N',w:'structure',why:'the + ___ + of → a noun: <b>structure</b>.'}];
+let gdI=0,gdRes=[],gdLock=false;
+function gdDraw(){const el=$('#gd');
+  if(gdI>=GD.length){const n=gdRes.filter(Boolean).length;el.innerHTML=`<div class="done"><span class="muted">Your score</span><b>${n} / ${GD.length}</b><p>${n===GD.length?'Perfect detective work!':n>=3?'Good! Check the ones you missed.':'Try again: look before and after the gap.'}</p><div class="tools"><button class="btn" id="gdRe">↺ Restart</button>${n<GD.length?'<button class="btn ghost" id="gdMiss">Retry my mistakes</button>':''}</div></div>`;
+    $('#gdRe').onclick=()=>{gdI=0;gdRes=[];gdDraw()};if($('#gdMiss'))$('#gdMiss').onclick=()=>{gdRes=GD.map((_,i)=>gdRes[i]===true?true:undefined);gdI=GD.findIndex((_,i)=>gdRes[i]!==true);gdDraw()};$('#gdRe').focus();return}
+  const q=GD[gdI];gdLock=false;
+  el.innerHTML=`<div class="top"><span>Question ${gdI+1} of ${GD.length}</span><span class="dots">${GD.map((_,i)=>`<i class="${gdRes[i]===true?'ok':gdRes[i]===false?'no':i===gdI?'now':''}"></i>`).join('')}</span></div>
+   <p class="big">${q.s.replace('___','<span class="blank"></span>')}</p><p class="muted small">What kind of word is missing? Keys 1–4 work too.</p>
+   <div class="opts">${WC.map((k,j)=>`<button class="opt" data-k="${k}"><kbd>${j+1}</kbd>${WT[k][1]}</button>`).join('')}</div>
+   <div class="fb" id="gdFb"></div><div class="tools"><button class="btn" id="gdNext" hidden>Next ▶</button></div>`;
+  $$('#gd .opt').forEach(b=>b.onclick=()=>gdPick(b));$('#gd .opt').focus()}
+function gdPick(b){if(gdLock)return;const q=GD[gdI],ok=b.dataset.k===q.a;
+  if(gdRes[gdI]===undefined)gdRes[gdI]=ok;
+  if(ok){gdLock=true;b.classList.add('right');$$('#gd .opt').forEach(x=>x.disabled=true);
+    $('#gdFb').className='fb ok';$('#gdFb').innerHTML='✓ '+q.why;const nb=$('#gdNext');nb.hidden=false;nb.focus();nb.onclick=()=>{gdI=GD.findIndex((_,i)=>i>gdI&&gdRes[i]!==true);if(gdI<0)gdI=GD.length;gdDraw()}}
+  else{b.classList.add('wrong');b.disabled=true;$('#gdFb').className='fb no';$('#gdFb').innerHTML='✗ Not this one. Look at the word just before the gap. Try again.'}}
+document.addEventListener('keydown',e=>{if(slides[cur].dataset.n!=='4'||e.target.matches('input,textarea'))return;const k=+e.key;if(k>=1&&k<=4){const b=$$('#gd .opt')[k-1];if(b&&!b.disabled)gdPick(b)}});
+gdDraw();
+
+/* ============ 6 GRAMMAR VS MEANING ============ */
+$$('[data-gm]').forEach(b=>b.onclick=()=>{$$('[data-gm]').forEach(x=>x.classList.remove('right','wrong'));const i=+b.dataset.gm,f=$('#gmFb');
+  b.classList.add(i===0?'right':'wrong');f.className='fb '+(i===0?'ok':'no');
+  f.innerHTML=['✓ A noun and the right meaning: we protect animals that are endangered.','✗ Right word class (noun), but wrong meaning: buildings are not <i>endangered</i>.','✗ <i>protect</i> is a verb. After an adjective we need a noun.'][i]});
+$$('[data-yn]').forEach(p=>p.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{p.querySelectorAll('.ch').forEach(x=>x.classList.remove('right','wrong'));const ok=b.textContent.toLowerCase()===p.dataset.yn;b.classList.add(ok?'right':'wrong');const f=p.nextElementSibling;f.className='fb '+(ok?'ok':'no');f.textContent=ok?'✓ Correct.':'✗ Think again.'}));
+
+/* ============ 8–10 LANGUAGE ABILITY MODEL ============ */
+choice($('#lmR'),'lmR',(v,b)=>{const ok=v==='Noun',f=$('#lmRf');$$('#lmR .ch').forEach(x=>x.classList.remove('right','wrong'));b&&b.classList.add(ok?'right':'wrong');f.className='fb '+(ok?'ok':'no');f.innerHTML=ok?'✓ ___ + <i>of information</i> + verb → the subject is a noun.':'✗ What comes after the gap? “of information becomes…” The gap is the subject.'});
+$('#lmFind').onclick=()=>{$('#lmEv').classList.toggle('lit');$('#lmFind').classList.toggle('on')};
+choice($('#lmS'),'lmS',(v,b)=>{const ok=v.startsWith('(A)'),f=$('#lmSf');$$('#lmS .ch').forEach(x=>x.classList.remove('right','wrong'));b&&b.classList.add(ok?'right':'wrong');f.className='fb '+(ok?'ok':'no');f.innerHTML=ok?'✓ <b>travel</b>: information flows = information travels.':v.startsWith('(B)')?'✗ A blockage stops information. The text says <i>without obstruction</i>.':'✗ Storage = keeping information. The text is about moving fast.'});
+
+/* ============ 12 GORILLA PREDICT ============ */
+$('#kwTgl').onclick=()=>$('#gSumK').classList.toggle('kwoff');
+mcq($('#gPred'),[{n:1,q:'the most ___ species',o:['Noun','Adjective','Verb'],a:1,why:'the most + adjective + noun.'},
+ {n:2,q:'destroying their ___',o:['Noun','Adjective','Adverb'],a:0,why:'their + noun. Plural? Check the text.'},
+ {n:3,q:'the risk of being ___',o:['Noun','Verb (past participle)','Adverb'],a:1,why:'being + past participle (passive): being hunted…'},
+ {n:4,q:'by ___ groups',o:['Noun / adjective','Verb','Adverb'],a:0,why:'A word before <i>groups</i> that describes them.'}],'gp');
+
+/* ============ 13 GORILLA LOCATE ============ */
+$('#gCheck').onclick=()=>{let n=0;['g1','g2','g3','g4'].forEach(id=>{const i=$('#'+id),ok=judge(i);if(i.value.trim()){i.classList.toggle('ok',ok);i.classList.toggle('no',!ok)}if(ok)n++});const s=$('#gScore');s.className='fb '+(n>=3?'ok':'no');s.textContent=`${n} / 4 · red = look again (spelling? ONE word?)`};
+$$('[data-show]').forEach(b=>b.onclick=()=>{const k=b.dataset.show,a=$('#gA'+k),on=a.classList.toggle('show');$('#gE'+k).classList.toggle('lit',on);b.textContent=on?'Hide':'Reveal '+k});
+
+/* ============ 14 ONE WORD ============ */
+choice($('#owChk'),'ow',(v,b)=>{const ok=v==='endangered',f=$('#owFb');$$('#owChk .ch').forEach(x=>x.classList.remove('right','wrong'));b&&b.classList.add(ok?'right':'wrong');f.className='fb '+(ok?'ok':'no');f.innerHTML=ok?'✓ ONE word, correct spelling.':v.includes(' ')?'✗ Two words — the instruction says ONE word. Also “the most critically endangered” does not fit.':'✗ Check the spelling: endang<b>e</b>red.'});
+
+/* ============ 15 UNSCRAMBLE ============ */
+const UJ=[['Mountain gorillas','live','in African forests.'],['Humans','destroy','their habitats.'],['Conservation projects','help','mountain gorillas.']];
+let ujState;
+function ujNew(){ujState=UJ.map(p=>({pool:shuffle(p.map((_,i)=>i)),line:[]}));ujState.forEach((s,i)=>{while(s.pool.join()===UJ[i].map((_,k)=>k).join())s.pool=shuffle(s.pool)});ujDraw();$('#ujFb').textContent=''}
+function ujDraw(){$('#ujList').innerHTML=UJ.map((p,i)=>`<div class="uj" id="uj${i}"><b class="small muted">Sentence ${i+1}</b><div class="line">${ujState[i].line.map(k=>`<button class="chip" data-i="${i}" data-k="${k}" data-from="line">${p[k]}</button>`).join('')}</div><div class="pieces">${ujState[i].pool.map(k=>`<button class="chip" data-i="${i}" data-k="${k}" data-from="pool">${p[k]}</button>`).join('')}</div></div>`).join('');
+  $$('#ujList .chip').forEach(b=>b.onclick=()=>{const s=ujState[b.dataset.i],k=+b.dataset.k,[a,c]=b.dataset.from==='pool'?[s.pool,s.line]:[s.line,s.pool];a.splice(a.indexOf(k),1);c.push(k);ujDraw();const n=$(`#ujList .chip[data-i="${b.dataset.i}"]`);n&&n.focus()})}
+$('#ujCheck').onclick=()=>{let n=0;UJ.forEach((p,i)=>{const ok=ujState[i].line.join()===p.map((_,k)=>k).join();if(ok)n++;$('#uj'+i).classList.toggle('ok',ok);$('#uj'+i).classList.toggle('no',!ok&&ujState[i].line.length>0)});const f=$('#ujFb');f.className='fb '+(n===3?'ok':'no');f.textContent=n===3?'✓ 3 / 3 — subject + verb + the rest.':`${n} / 3 · Start with the subject (who?), then the verb.`};
+$('#ujReset').onclick=ujNew;ujNew();
+
+/* ============ 17 BREAK ============ */
+const brT=countdown($('#brClock'),$('#brGo'),600,false);$('#brGo').onclick=()=>brT.toggle();$('#brRe').onclick=()=>brT.reset();
+
+/* ============ 18 WORD LIMIT ============ */
+mcq($('#wlDemo'),[{q:'stone',o:['OK','Not OK'],a:0,why:'1 word, from the passage.'},{q:'blocks of stone',o:['OK','Not OK'],a:1,why:'3 words — too many. And “pieces of blocks of stone” is wrong.',hint:'Count the words: blocks · of · stone = 3.'},{q:'massive stone',o:['OK','Not OK'],a:1,why:'“massive stone” is not in the passage together, and the meaning changes.',hint:'Is “massive stone” written in the passage?'}],'wl',true);
+
+/* ============ 19 KITES PREDICT ============ */
+mcq($('#kPred'),[{n:1,q:'The Egyptians had ___ which could lift…',o:['Noun','Verb','Adverb'],a:0,why:'had + noun (a thing that can lift).'},
+ {n:2,q:'large pieces of ___',o:['Noun','Adjective','Verb'],a:0,why:'pieces of + noun (a material).'},
+ {n:3,q:'their skill as ___',o:['Noun (people)','Adjective','Verb'],a:0,why:'as + a job / type of person.'},
+ {n:6,q:'for sending ___',o:['Plural noun','Adjective','Adverb'],a:0,why:'sending + a thing → plural noun.'}],'kp');
+
+/* ============ 20 KITES ANSWER ============ */
+$('#kCheck').onclick=()=>{let n=0;const wl=[];['k1','k2','k3','k6'].forEach(id=>{const i=$('#'+id),ok=judge(i),w=i.value.trim().split(/\s+/).filter(Boolean).length;if(w>2)wl.push(id.slice(1));if(i.value.trim()){i.classList.toggle('ok',ok);i.classList.toggle('no',!ok)}if(ok)n++});
+  const s=$('#kScore');s.className='fb '+(n>=3?'ok':'no');s.textContent=`${n} / 4`;const f=$('#kWl');f.className='fb small no';f.textContent=wl.length?`✗ Gap ${wl.join(', ')}: more than TWO words.`:''};
+$('#kHelp').onclick=()=>{const on=$('#kHelp').classList.toggle('on');$$('#kPsg .loc').forEach(l=>l.classList.toggle('hl',on))};
+
+/* ============ 22 REWRITE ============ */
+$('#rwCheck').onclick=()=>{let n=0;['rw1','rw2','rw3'].forEach(id=>{if(markInp($('#'+id),true))n++});const f=$('#rwFb');f.className='fb '+(n===3?'ok':'no');f.textContent=`${n} / 3`};
+
+/* ============ 23 AND / BECAUSE ============ */
+choice($('#abChk'),'ab',(v,b)=>{const ok=v==='because',f=$('#abFb');$$('#abChk .ch').forEach(x=>x.classList.remove('right','wrong'));b&&b.classList.add(ok?'right':'wrong');f.className='fb '+(ok?'ok':'no');f.textContent=ok?'✓ “I was sick” is the reason.':'✗ “I was sick” is the reason → because.'});
+
+/* ============ 26 MINI SUMMARY ============ */
+$('#frTgl').onclick=()=>{const h=$('#msFrm').hidden=!$('#msFrm').hidden;$('#frTgl').classList.toggle('on',!h)};
+const msWc=()=>{const n=($('#ms').value.match(/[A-Za-z'’-]+/g)||[]).length,s=($('#ms').value.match(/[.!?](\s|$)/g)||[]).length;$('#msWc').textContent=n?`${n} words · ${s} sentence${s===1?'':'s'}`:''};
+$('#ms').addEventListener('input',msWc);msWc();
+$('#msCopy').onclick=()=>copy($('#ms').value||'(nothing yet)',$('#msCopy'));
+
+/* ============ 27 EXIT TICKET ============ */
+$('#xtRev').onclick=()=>{const on=!$('#xa1').classList.contains('show');['xa1','xa2','xa3'].forEach(id=>$('#'+id).classList.toggle('show',on));$('#xtRev').textContent=on?'Hide answers':'Reveal answers'};
+$('#xtCopy').onclick=()=>copy(`Summary completion — exit ticket\n1. ${$('#xt1').value}\n2. ${$('#xt2').value}\n3. ${$('#xt3').value}`,$('#xtCopy'));
+$('#xtClear').onclick=()=>{['xt1','xt2','xt3'].forEach(id=>{$('#'+id).value='';ss.set(id,'')});['xa1','xa2','xa3'].forEach(id=>$('#'+id).classList.remove('show'));$('#xtRev').textContent='Reveal answers'};
+
+go(+(ss.get('slide')||0)||0);
+</script>
+</body>
+</html>

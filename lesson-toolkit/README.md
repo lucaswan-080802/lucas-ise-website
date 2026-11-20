@@ -33,8 +33,9 @@ Lessons today:
 `communication/intermediate/vocabulary-workshop/lesson-17` (The impact of social media),
 `communication/pre-intermediate/grammar-workshop/lesson-39` (Relative clauses 3),
 `communication/elementary/kb/unit-07` (How was your trip to Florida?),
-`ielts/boost/reading/zone-06` (Writer's opinion & inference) and
-`ielts/basic/writing/lesson-02` (Word forms).
+`ielts/boost/reading/zone-06` (Writer's opinion & inference),
+`ielts/basic/writing/lesson-02` (Word forms) and
+`ielts/basic/reading/lesson-05` (Summary completion).
 
 ## Make a new lesson
 
