@@ -9,6 +9,8 @@ no build step, no framework, nothing to install to use it.
 | [`Lesson 08 - Taking Public Transport/`](<Lesson 08 - Taking Public Transport/>) | Class deck for Lesson 08. `index.html` is the finished deck; edit `_build/index.src.html`. |
 | [`Lesson 09 - Special Events/`](<Lesson 09 - Special Events/>) | Class deck for Lesson 09, same layout. |
 | [`Lesson 12 - Calling in Sick/`](<Lesson 12 - Calling in Sick/>) | Class deck for Lesson 12 (Knowledge Basic), same layout. Works offline: fonts and icons are embedded. |
+| [`Lesson 14 - Clothing/`](<Lesson 14 - Clothing/>) | IELTS Speaking deck for Lesson 14 (Parts 1–3, Part 3 focus), same layout, plus `clothing-speaking-practice.html` for after class. Photos: drop `<slug>.jpg` into `_build/assets/photos` and rebuild. |
+| [`Extra 4 - Communicating with Caution/`](<Extra 4 - Communicating with Caution/>) | Class deck for Intermediate 1 · KB Extra 4 (diplomatic language and a budget negotiation), same layout. Works offline. |
 | `.github/workflows/pages.yml` | Publishes `lesson-toolkit/` to GitHub Pages on every push to `main`. |
 
 How to add lessons, the `content.json` format, keyboard keys and settings are in
@@ -21,6 +23,8 @@ How to add lessons, the `content.json` format, keyboard keys and settings are in
 | 08 · Taking public transport | Communication › Elementary › Vocabulary workshop |
 | 09 · Special events | Communication › Pre-intermediate › Vocabulary workshop |
 | 12 · Calling in sick | Communication › Intermediate › KB |
+| E4 · Communicating with caution & impact | Communication › Intermediate › KB |
+| 14 · Clothing & fashion | IELTS › Build › Speaking |
 
 ## Put it online
 

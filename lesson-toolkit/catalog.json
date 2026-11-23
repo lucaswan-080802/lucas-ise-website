@@ -106,6 +106,12 @@
         "number": "12",
         "title": "Calling in sick",
         "subtitle": "Symptoms, sick calls and kind replies"
+      },
+      {
+        "folder": "extra-04",
+        "number": "E4",
+        "title": "Communicating with caution & impact",
+        "subtitle": "Diplomatic language, emphasis and negotiation"
       }
     ],
     "communication/pre-intermediate/kb": [
@@ -162,6 +168,14 @@
         "number": "05",
         "title": "Summary completion",
         "subtitle": "Reading summary completion × basic writing"
+      }
+    ],
+    "ielts/build/speaking": [
+      {
+        "folder": "lesson-14",
+        "number": "14",
+        "title": "Clothing & fashion",
+        "subtitle": "Part 3: opinion, reason, example, contrast"
       }
     ]
   }

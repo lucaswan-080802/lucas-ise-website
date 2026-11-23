@@ -1,0 +1,310 @@
+{
+  "lesson": {
+    "number": "14",
+    "title": "Clothing & *fashion*",
+    "subtitle": "Part 3 answers: opinion, reason, example, contrast",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "complete",
+    "sorting",
+    "rank",
+    "quiz",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "speaking": {
+      "seconds": 60,
+      "record": true
+    }
+  },
+  "vocab": [
+    {
+      "word": "fit my style",
+      "meaning_vi": "hợp với phong cách của tôi",
+      "definition_en": "Match the kind of clothes I personally like.",
+      "example": "Simple black jackets really fit my style.",
+      "alt": [
+        "suit my style",
+        "fits my style"
+      ]
+    },
+    {
+      "word": "express my personality",
+      "meaning_vi": "thể hiện cá tính của tôi",
+      "definition_en": "Show who you are through the clothes you wear.",
+      "example": "I wear bright colours to express my personality.",
+      "alt": [
+        "express their personality",
+        "express your personality"
+      ]
+    },
+    {
+      "word": "put together a look",
+      "meaning_vi": "phối đồ thành một bộ trang phục",
+      "definition_en": "Choose different pieces of clothing and combine them into one outfit.",
+      "example": "I put together a simple look with a white shirt and black trousers.",
+      "alt": [
+        "put together an outfit"
+      ]
+    },
+    {
+      "word": "dress up",
+      "meaning_vi": "ăn diện, mặc đẹp hơn thường ngày",
+      "definition_en": "Wear more formal or special clothes than usual, for an event.",
+      "example": "We all dressed up for my cousin's graduation."
+    },
+    {
+      "word": "easy to mix and match",
+      "meaning_vi": "dễ phối đồ",
+      "definition_en": "Can be worn with many different pieces of clothing.",
+      "example": "A plain white shirt is easy to mix and match."
+    },
+    {
+      "word": "go-to outfit",
+      "meaning_vi": "bộ đồ \"ruột\", bộ hay mặc nhất",
+      "definition_en": "The clothes you choose most often, because they always work.",
+      "example": "Jeans and a hoodie are my go-to outfit at the weekend.",
+      "alt": [
+        "go to outfit"
+      ]
+    },
+    {
+      "word": "feel at ease",
+      "meaning_vi": "cảm thấy thoải mái, dễ chịu",
+      "definition_en": "Feel relaxed and comfortable, not nervous.",
+      "example": "I feel at ease in loose cotton clothes."
+    },
+    {
+      "word": "enhance an elegant appearance",
+      "meaning_vi": "tôn lên vẻ thanh lịch",
+      "definition_en": "Make someone look more stylish and graceful (a formal phrase).",
+      "example": "A well-cut coat can enhance an elegant appearance."
+    },
+    {
+      "word": "presentable",
+      "meaning_vi": "chỉn chu, tươm tất",
+      "definition_en": "Clean, neat and suitable for other people to see.",
+      "example": "I iron my shirt so I look presentable at work."
+    },
+    {
+      "word": "overdress",
+      "meaning_vi": "ăn mặc quá trang trọng",
+      "definition_en": "Wear much more formal clothing than the situation requires.",
+      "example": "I overdressed for the party: everyone else wore jeans.",
+      "alt": [
+        "overdressed"
+      ]
+    },
+    {
+      "word": "dress to the nines",
+      "meaning_vi": "diện thật lộng lẫy",
+      "definition_en": "Wear your most elegant, fancy clothes (an idiom).",
+      "example": "Everyone was dressed to the nines at the gala dinner.",
+      "alt": [
+        "dressed to the nines"
+      ]
+    },
+    {
+      "word": "fit like a glove",
+      "meaning_vi": "vừa như in",
+      "definition_en": "Fit perfectly: the size and shape are exactly right.",
+      "example": "These running shoes fit like a glove.",
+      "alt": [
+        "fits like a glove"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "full": "My black trousers are easy to mix and match because I can pair them with almost anything.",
+      "gapWord": "easy to mix and match"
+    },
+    {
+      "full": "I usually dress up for weddings, but not for casual dinners.",
+      "gapWord": "dress up"
+    },
+    {
+      "full": "This tailored jacket fits like a glove; the shoulders and sleeves are perfect.",
+      "gapWord": "fits like a glove"
+    },
+    {
+      "full": "My go-to outfit is a white T-shirt with loose trousers.",
+      "gapWord": "go-to outfit"
+    },
+    {
+      "full": "I don't want to overdress at a picnic, so I'll wear something simple.",
+      "gapWord": "overdress"
+    },
+    {
+      "full": "I never feel at ease in high heels, so I usually wear flat shoes.",
+      "gapWord": "feel at ease"
+    },
+    {
+      "full": "Before a video interview, make sure your shirt is ironed and you look presentable.",
+      "gapWord": "presentable"
+    },
+    {
+      "full": "At the film festival, the actors were dressed to the nines in designer gowns.",
+      "gapWord": "dressed to the nines"
+    },
+    {
+      "full": "With one white shirt and two pairs of trousers, you can put together a look for almost any occasion.",
+      "gapWord": "put together a look"
+    },
+    {
+      "full": "Many teenagers wear colourful jackets to express their personality.",
+      "gapWord": "express their personality"
+    }
+  ],
+  "sorting": [
+    {
+      "prompt": "Which group does each expression belong to?",
+      "groups": {
+        "Personal style": [
+          "fit my style",
+          "express my personality",
+          "put together a look",
+          "go-to outfit"
+        ],
+        "Comfort & versatility": [
+          "easy to mix and match",
+          "feel at ease",
+          "fit like a glove"
+        ],
+        "Formality & appearance": [
+          "dress up",
+          "enhance an elegant appearance",
+          "presentable",
+          "overdress",
+          "dress to the nines"
+        ]
+      }
+    }
+  ],
+  "ranking": [
+    {
+      "prompt": "Build the answer (O → R → E → C): Should students wear school uniforms?",
+      "itemsInCorrectOrder": [
+        "On the whole, I think school uniforms are a good idea.",
+        "The main reason is that they reduce the pressure on students to wear expensive, fashionable clothes.",
+        "For example, in many Vietnamese high schools everyone wears the same white shirt, so nobody is judged for their brand.",
+        "However, uniforms can stop teenagers from expressing their personality, so schools could allow some free-dress days."
+      ]
+    },
+    {
+      "prompt": "Build the answer (O → R → E → C): Why do some people spend a lot of money on clothes?",
+      "itemsInCorrectOrder": [
+        "I'd say many people see expensive clothes as an investment in their image.",
+        "This is because well-made clothes help them look presentable and feel confident at work.",
+        "For instance, a lawyer might buy a tailored suit that fits like a glove, because first impressions matter.",
+        "Having said that, some people simply follow trends and spend far more than they need."
+      ]
+    },
+    {
+      "prompt": "Build the answer (O → R → E → C): Is it important to dress well for a job interview?",
+      "itemsInCorrectOrder": [
+        "Yes, I believe it's very important.",
+        "Interviewers form a first impression within minutes, and clothes are a big part of it.",
+        "For example, a candidate in a clean, ironed shirt shows that they have prepared carefully.",
+        "That said, overdressing can look strange at a relaxed start-up, so check the company's style first."
+      ]
+    },
+    {
+      "prompt": "Build the answer (O → R → E → C): How has social media changed the way people dress?",
+      "itemsInCorrectOrder": [
+        "In my opinion, social media has made people much more aware of fashion.",
+        "The reason is that influencers post new outfits every day, so trends spread very quickly.",
+        "For example, a jacket worn by a famous K-pop star can sell out online within hours.",
+        "On the other hand, it has also helped people find unusual styles that express their personality."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Why do people wear uniforms at work? — \"Uniforms. Because of work.\" What is the main problem?",
+      "options": [
+        "Too short",
+        "Too personal",
+        "No reason or example",
+        "Memorised phrases"
+      ],
+      "answer": "Too short",
+      "explanation": "Four words that repeat the question. Add a reason (to look *professional*) and an example (nurses, flight attendants)."
+    },
+    {
+      "prompt": "Do you think people judge others by their clothes? — \"My sister always wears big hoodies. Yesterday she wore a yellow one to the supermarket, and then we watched a film.\" What is the main problem?",
+      "options": [
+        "Too short",
+        "Too personal",
+        "No reason or example",
+        "Memorised phrases"
+      ],
+      "answer": "Too personal",
+      "explanation": "A story about one person that never answers the question about *people in general*. Use personal examples only to support a general idea."
+    },
+    {
+      "prompt": "Is fast fashion a problem? — \"Yes, it is a big problem. It's really a problem for everyone, and I think it's very bad.\" What is the main problem?",
+      "options": [
+        "Too short",
+        "Too personal",
+        "No reason or example",
+        "Memorised phrases"
+      ],
+      "answer": "No reason or example",
+      "explanation": "The opinion is repeated three times, but there is no *because* and no *for example*."
+    },
+    {
+      "prompt": "Why do young people follow fashion trends? — \"That's a million-dollar question. Every cloud has a silver lining. All in all, it is what it is.\" What is the main problem?",
+      "options": [
+        "Too short",
+        "Too personal",
+        "No reason or example",
+        "Memorised phrases"
+      ],
+      "answer": "Memorised phrases",
+      "explanation": "Learned idioms that do not answer the question. Say a real idea in natural words."
+    },
+    {
+      "prompt": "Should people dress up to go to the theatre? Choose the strongest answer.",
+      "options": [
+        "Yes, they should.",
+        "Not necessarily. Theatres are quite relaxed now, so smart-casual clothes are fine. For example, many people wear jeans with a blazer. That said, dressing up for an opening night shows respect.",
+        "I went to the theatre once. I wore a red dress and the show was very long.",
+        "This is a very interesting question. There are pros and cons, so it depends."
+      ],
+      "answer": "Not necessarily. Theatres are quite relaxed now, so smart-casual clothes are fine. For example, many people wear jeans with a blazer. That said, dressing up for an opening night shows respect.",
+      "explanation": "B has an *opinion*, a *reason*, an *example* and a *contrast*."
+    },
+    {
+      "prompt": "\"I think comfort is the most important thing in clothing, because people wear their clothes all day. For example, office workers in soft trousers can concentrate better.\" Which sentence is the best CONTRAST?",
+      "options": [
+        "However, for events such as weddings, people accept less comfort in order to look presentable.",
+        "Also, I like blue shirts very much.",
+        "In conclusion, comfort is important because it is important.",
+        "For example, my shoes are black."
+      ],
+      "answer": "However, for events such as weddings, people accept less comfort in order to look presentable.",
+      "explanation": "A good contrast shows *another side* of the same idea."
+    }
+  ],
+  "speakingPrompts": [
+    "Part 1 · What type of clothing do you like?",
+    "Part 1 · Do you follow fashion trends? Why or why not?",
+    "Part 1 · How do you choose clothes for special occasions?",
+    "Part 3 · How does clothing reflect personality? (Opinion → Reason → Example → Contrast)",
+    "Part 3 · Why do people dress differently for different occasions?",
+    "Part 3 · Do you think fashion trends change too quickly?",
+    "Part 3 · Can we always judge someone's personality from their clothes?",
+    "Part 3 · Do you think formal dress codes are still necessary?",
+    "Part 3 · How might fast fashion affect the environment?"
+  ]
+}

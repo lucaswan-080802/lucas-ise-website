@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 14 — Clothing &amp; Fashion · IELTS Speaking</title>
+<!-- SOURCE FILE. Edit this, then run: perl _build/build.pl  (inlines fonts, icons and photos from _build/assets into ../index.html, so it works offline).
+     Photos: drop <slug>.jpg into _build/assets/photos (e.g. fit-like-a-glove.jpg, outfit-casual.jpg) and rebuild; slides without a photo show a drawn illustration. -->
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;src:url(@@assets/BeVietnamPro-Regular.ttf@@) format("truetype")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url(@@assets/BeVietnamPro-SemiBold.ttf@@) format("truetype")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;font-display:swap;src:url(@@assets/BeVietnamPro-Bold.ttf@@) format("truetype")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;font-display:swap;src:url(@@assets/BeVietnamPro-ExtraBold.ttf@@) format("truetype")}
+
+/* ISE TOKENS: yellow / ink / cream only (no blues) */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-200:#FBE89A; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB;
+  /* O–R–E–C stage colours */
+  --o:#F6CC16; --o-50:#FEF6DA; --r:#1E201F; --r-50:#EAECEB; --e:#3E9C5E; --e-50:#E4F3E8; --c:#D2483B; --c-50:#FBEDEB;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* FIXED 16:9 STAGE */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck-controls,.notes,.progress{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ICONS: offline SVG masks */
+.ic{display:inline-block;flex:none;width:60px;height:60px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.i-timer{--m:url(@@assets/ic-timer.svg@@)}.i-eye{--m:url(@@assets/ic-eye.svg@@)}.i-eyeoff{--m:url(@@assets/ic-eyeoff.svg@@)}
+.i-shuffle{--m:url(@@assets/ic-shuffle.svg@@)}.i-reset{--m:url(@@assets/ic-reset.svg@@)}.i-check{--m:url(@@assets/ic-check.svg@@)}.i-x{--m:url(@@assets/ic-x.svg@@)}
+.i-left{--m:url(@@assets/ic-left.svg@@)}.i-right{--m:url(@@assets/ic-right.svg@@)}.i-highlighter{--m:url(@@assets/ic-highlighter.svg@@)}.i-book{--m:url(@@assets/ic-book.svg@@)}
+.i-bulb{--m:url(@@assets/ic-bulb.svg@@)}.i-users{--m:url(@@assets/ic-users.svg@@)}.i-zap{--m:url(@@assets/ic-zap.svg@@)}.i-hand{--m:url(@@assets/ic-hand.svg@@)}
+.i-message{--m:url(@@assets/ic-message.svg@@)}.i-pencil{--m:url(@@assets/ic-pencil.svg@@)}.i-clipboard{--m:url(@@assets/ic-clipboard.svg@@)}
+.i-repeat{--m:url(@@assets/ic-repeat.svg@@)}.i-help{--m:url(@@assets/ic-help.svg@@)}.i-flip{--m:url(@@assets/ic-flip.svg@@)}
+.i-sound{--m:url(@@assets/ic-sound.svg@@)}.i-mic{--m:url(@@assets/ic-mic.svg@@)}.i-search{--m:url(@@assets/ic-search.svg@@)}.i-scale{--m:url(@@assets/ic-scale.svg@@)}
+
+/* SHARED COMPONENTS (Lesson 08/12) */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:disabled{cursor:default;opacity:.4}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.45)}
+.fr{position:absolute;inset:0;padding:60px 110px 96px;display:flex;flex-direction:column;gap:28px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.tag.tc{background:var(--gray-900);color:#fff;margin-left:12px}
+.tag.src{background:#fff;border:3px solid var(--gray-200);padding:5px 23px;margin-left:12px}
+.t{font-size:84px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:16px}
+.t.sm{font-size:68px;margin-top:12px}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:42px;line-height:1.35;color:var(--gray-700)}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:36px;box-shadow:var(--shadow-card)}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--ise-yellow);display:grid;place-items:center;font-size:44px;font-weight:800;flex:none}
+.disc.sm{width:60px;height:60px;font-size:30px}
+.disc.xs{width:48px;height:48px;font-size:24px}
+.disc.k{background:var(--gray-900);color:#fff}
+.band{background:var(--ise-yellow);border-radius:30px;font-size:44px;font-weight:600;padding:28px 44px;line-height:1.3}
+.pill{display:inline-block;font-size:36px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:12px 32px}
+.hl{background:var(--ise-yellow);padding:0 .2em;border-radius:.2em}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none}
+.pills{display:flex;flex-wrap:wrap;gap:16px}
+.lbl{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500)}
+h3.lbl{margin-bottom:4px}
+
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;letter-spacing:.02em;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:14px 30px;white-space:nowrap;transition:background .2s,border-color .2s,transform .12s var(--ease-out)}
+.btn .ic{width:36px;height:36px}
+.btn:hover{border-color:var(--gray-900)}
+.btn:active{transform:scale(.97)}
+.btn.y,.btn.open,.btn[aria-pressed="true"]{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.btn.k{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.k[aria-pressed="true"],.btn.k.open{background:var(--ise-yellow);border-color:var(--ise-yellow);color:var(--gray-900)}
+.btn.sm{font-size:24px;padding:9px 22px;gap:10px}
+.btn.sm .ic{width:28px;height:28px}
+.btn-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.ctl-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+.lift{transition:transform .12s var(--ease-out),box-shadow .2s var(--ease-out)}
+.lift:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(30,32,31,.16)}
+
+/* Reveal blocks: .tap toggles .open; [data-for] content appears */
+.rev{max-height:0;overflow:hidden;opacity:0;transition:opacity .3s,max-height .35s var(--ease-out)}
+.open>.rev,.open .rev.own,.rev.show{max-height:600px;opacity:1}
+
+.timer{display:inline-flex;align-items:center;gap:16px;font-size:44px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:14px 36px 14px 28px;font-variant-numeric:tabular-nums;transition:background .2s;align-self:flex-start}
+.timer .ic{width:44px;height:44px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+.timer.big{font-size:120px;padding:24px 70px 24px 56px;gap:30px}
+.timer.big .ic{width:100px;height:100px}
+
+.check{display:flex;align-items:center;gap:28px;padding:20px 32px;background:#fff;border:2px solid var(--gray-100);border-radius:30px;box-shadow:var(--shadow-card);font-size:36px;font-weight:600;width:100%;line-height:1.25}
+.check .box{width:58px;height:58px;border:5px solid var(--gray-900);border-radius:14px;flex:none;display:grid;place-items:center;transition:background .2s}
+.check .box .ic{width:34px;height:34px;opacity:0;transition:opacity .2s}
+.check.open{border-color:var(--ise-yellow)}
+.check.open .box{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.check.open .box .ic{opacity:1}
+.check.mini{font-size:28px;padding:12px 22px;gap:18px;border-radius:22px}
+.check.mini .box{width:42px;height:42px;border-width:4px;border-radius:10px}
+.check.mini .box .ic{width:26px;height:26px}
+
+/* Teacher-only answer key (teacher mode + ANSWERS on) */
+.key{display:none;background:var(--yellow-50);border:3px dashed var(--yellow-700);color:var(--gray-900);border-radius:24px;padding:16px 24px;font-size:26px;font-weight:600;line-height:1.4;z-index:20}
+.key b{color:var(--yellow-700);letter-spacing:.08em;text-transform:uppercase;font-size:20px;display:block}
+body.teacher.answers .key{display:block}
+.t-only{display:none!important}
+body.teacher .t-only{display:inline-flex!important}
+
+.fb{font-size:32px;font-weight:700;min-height:42px}
+.fb.ok{color:var(--green)}.fb.bad{color:var(--red)}.fb.info{color:var(--gray-600)}
+.score{font-size:30px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:12px 28px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Student toggle A/B */
+.seg{display:inline-flex;background:var(--gray-50);border-radius:999px;padding:6px;gap:6px}
+.seg button{font-size:28px;font-weight:800;border-radius:999px;padding:10px 28px;text-align:center}
+.seg button[aria-pressed="true"]{background:var(--gray-900);color:#fff}
+
+/* ===========================================
+   COVER
+   =========================================== */
+.cover{background:var(--yellow-50)}
+.cover .logo{position:absolute;left:110px;top:70px;height:96px}
+.lesson-no{display:inline-block;margin-left:14px;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-700);background:#fff;border:3px solid var(--gray-100);border-radius:999px;padding:5px 24px}
+.title-block{position:absolute;left:110px;top:210px;width:1060px}
+.cover .title{font-size:128px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:28px 0 24px;text-transform:uppercase}
+.cover .title em{font-style:normal;color:var(--yellow-700)}
+.cover .sub{font-size:44px;font-weight:500;color:var(--gray-700);line-height:1.3}
+.journey{display:flex;gap:14px;margin-top:40px}
+.journey span{flex:1;background:#fff;border:2px solid var(--gray-100);border-radius:26px;padding:18px 22px;font-size:26px;font-weight:700;line-height:1.25}
+.journey span b{display:block;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500)}
+.journey span.main{background:var(--gray-900);color:#fff;border-color:var(--gray-900)}
+.journey span.main b{color:var(--ise-yellow)}
+.panel{position:absolute;right:0;top:0;bottom:0;width:660px;background:var(--ise-yellow);display:flex;flex-direction:column;gap:26px;padding:70px 60px;justify-content:center}
+.scene{background:#fff;border-radius:36px;padding:20px;box-shadow:0 14px 30px rgba(30,32,31,.12)}
+.scene svg{display:block;width:100%;height:auto}
+.panel .mini{display:flex;gap:18px;align-items:center;background:var(--gray-900);color:#fff;border-radius:30px;padding:26px 32px;font-size:40px;font-weight:700;line-height:1.25}
+.panel .mini .ic{width:56px;height:56px;color:var(--ise-yellow)}
+
+/* ===========================================
+   FIREBALL
+   =========================================== */
+.howto{display:grid;grid-template-columns:1080px 1fr;gap:40px;flex:1}
+.steps{display:flex;flex-direction:column;gap:20px}
+.step{display:flex;align-items:center;gap:30px;padding:20px 34px}
+.step p{font-size:36px;font-weight:600;line-height:1.3}
+.step p b{font-weight:800}
+.side{padding:34px 40px;display:flex;flex-direction:column;gap:18px;background:var(--yellow-50);border-color:var(--yellow-100);align-self:start}
+.side h3{font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.demo{display:flex;flex-direction:column;gap:14px}
+.demo span{font-size:40px;font-weight:800;background:#fff;border-radius:24px;padding:14px 26px;display:flex;align-items:center;gap:18px}
+.demo span i{font-style:normal;font-size:24px;font-weight:800;color:var(--gray-500);letter-spacing:.1em}
+.fire{display:grid;grid-template-columns:1fr 520px;gap:36px;flex:1;min-height:0}
+.f-main{display:flex;flex-direction:column;gap:22px;min-height:0}
+.f-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.f-cats button{border:3px solid var(--gray-200);border-radius:26px;padding:16px 18px;background:#fff;font-size:26px;font-weight:800;line-height:1.2;display:flex;align-items:center;gap:12px;text-align:left}
+.f-cats button .em{font-size:40px}
+.f-cats button[aria-pressed="true"]{background:var(--gray-900);color:#fff;border-color:var(--gray-900)}
+.f-topic{flex:1;border-radius:40px;background:var(--yellow-50);border:4px solid var(--ise-yellow);display:flex;align-items:center;gap:50px;padding:40px 60px}
+.f-topic .em{font-size:170px;line-height:1}
+.f-topic small{display:block;font-size:28px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow-700)}
+.f-topic b{display:block;font-size:92px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.f-topic p{font-size:32px;font-weight:600;color:var(--gray-700);margin-top:10px}
+.f-side{display:flex;flex-direction:column;gap:22px;align-items:stretch}
+.count3{position:relative;width:300px;height:300px;align-self:center}
+.count3 svg{width:300px;height:300px;transform:rotate(-90deg)}
+.count3 circle{fill:none;stroke-width:26}
+.count3 .bg{stroke:var(--gray-100)}
+.count3 .fg{stroke:var(--ise-yellow);stroke-linecap:round;stroke-dasharray:817;stroke-dashoffset:0}
+.count3.run .fg{transition:stroke-dashoffset 3s linear;stroke-dashoffset:817}
+.count3.out .fg{stroke:var(--red)}
+.count3 .n{position:absolute;inset:0;display:grid;place-items:center;font-size:150px;font-weight:800;font-variant-numeric:tabular-nums}
+.count3.out .n{font-size:70px;color:var(--red)}
+.f-score{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f-score .pl{border-radius:26px;background:var(--gray-50);padding:16px 20px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.f-score .pl b{font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.f-score .pl span{font-size:64px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.f-bank{display:flex;flex-wrap:wrap;gap:10px}
+.f-bank .pill{font-size:24px;padding:6px 18px}
+
+/* ===========================================
+   MFU: CONTEXT (three outfits)
+   =========================================== */
+.outfits{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.outfit{display:flex;flex-direction:column;gap:14px;padding:20px 20px 24px;border-radius:36px;border:3px solid var(--gray-100);background:#fff;box-shadow:var(--shadow-card);text-align:center;align-items:center}
+.outfit .pic{width:100%;height:330px;border-radius:26px;overflow:hidden;background:var(--yellow-50)}
+.outfit .pic svg,.outfit .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.outfit b{font-size:40px;font-weight:800}
+.outfit .where{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.outfit .where button{font-size:22px;font-weight:800;border:3px solid var(--gray-200);border-radius:999px;padding:6px 16px;background:#fff}
+.outfit .where button.ok{background:var(--green);border-color:var(--green);color:#fff}
+.outfit .where button.no{background:var(--red-50);border-color:var(--red);color:var(--red)}
+.tmodel{display:flex;gap:30px;align-items:flex-start;padding:26px 36px;background:var(--gray-900);color:#fff;border-radius:34px;border:0}
+.tmodel p{font-size:36px;font-weight:600;line-height:1.4}
+.tmodel .x{background:transparent;color:var(--ise-yellow);font-weight:800;border-bottom:4px solid var(--ise-yellow);transition:background .2s,color .2s}
+.tmodel.open .x{background:var(--ise-yellow);color:var(--gray-900);border-radius:.15em}
+.tmodel .disc{background:var(--ise-yellow);color:var(--gray-900)}
+
+/* ===========================================
+   MFU: WORD CARD (one slide per expression)
+   =========================================== */
+.w-slide .fr{padding-top:50px}
+.wgrid{display:grid;grid-template-columns:680px 1fr;gap:44px;flex:1;min-height:0}
+.wpic{border-radius:40px;overflow:hidden;background:var(--yellow-50);border:3px solid var(--yellow-100);display:flex;flex-direction:column}
+.wpic .pic{flex:1;min-height:0;display:grid;place-items:center}
+.wpic .pic svg,.wpic .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.wpic .cap{background:#fff;font-size:26px;font-weight:700;padding:16px 26px;color:var(--gray-700);border-top:3px solid var(--yellow-100)}
+.wbody{display:flex;flex-direction:column;gap:12px;min-height:0}
+.wtop{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.wphr{font-size:80px;font-weight:800;line-height:1.02;letter-spacing:-.02em}
+.wst{font-size:32px;font-weight:600;color:var(--gray-600);letter-spacing:.02em}
+.wst b{color:var(--gray-900);font-weight:800}
+.wcat{font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:6px 18px;background:var(--gray-900);color:#fff}
+.wrow{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:baseline;padding:10px 0;border-top:2px solid var(--gray-100)}
+.wrow small{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500)}
+.wrow p{font-size:31px;font-weight:600;line-height:1.35}
+.wrow .vi{font-size:26px;color:var(--gray-600);font-weight:600;margin-top:4px}
+.wrow .ex{border-left:8px solid var(--ise-yellow);padding-left:20px}
+.wrow .ex b{background:var(--yellow-100);border-radius:.15em;padding:0 .1em}
+.wrow .note{font-size:24px;color:var(--gray-700);background:var(--gray-50);border-radius:16px;padding:6px 16px;margin-top:6px;font-weight:600}
+.mean-hide .m-body{filter:blur(14px);opacity:.5;transition:filter .3s,opacity .3s;user-select:none}
+.mean-hide.open .m-body{filter:none;opacity:1}
+.ccqs{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.ccq{display:flex;align-items:center;gap:20px;padding:10px 22px;border:3px solid var(--gray-100);border-radius:24px;background:#fff;width:100%}
+.ccq .q{font-size:28px;font-weight:700;line-height:1.3;flex:1}
+.ccq{flex-wrap:wrap;row-gap:2px}
+.ccq .a{font-size:26px;font-weight:800;color:var(--green);display:none;flex-basis:100%}
+.ccq.open{border-color:var(--green);background:var(--green-50)}
+.ccq.open .a{display:block}
+.ccq .hint{font-size:20px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.ccq.open .hint{display:none}
+.wnav{display:flex;gap:8px;align-items:center}
+.wnav i{width:16px;height:16px;border-radius:50%;background:var(--gray-200)}
+.wnav i.cur{background:var(--gray-900);transform:scale(1.3)}
+
+/* ===========================================
+   MFU: SORT INTO THREE GROUPS
+   =========================================== */
+.sort{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;flex:1;min-height:0}
+.col3{border-radius:34px;border:4px dashed var(--gray-200);background:var(--gray-50);padding:20px 22px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,background .2s;text-align:left;align-items:stretch;justify-content:flex-start}
+.col3:hover{border-color:var(--gray-900)}
+.col3 h3{font-size:34px;font-weight:800;line-height:1.15;display:flex;gap:14px;align-items:center}
+.col3 h3 small{display:block;font-size:22px;font-weight:700;color:var(--gray-600);letter-spacing:0;margin-top:2px}
+.col3 .slot{display:flex;flex-direction:column;gap:10px}
+.chip{font-size:30px;font-weight:800;background:#fff;border:3px solid var(--gray-200);border-radius:18px;padding:10px 20px;box-shadow:0 5px 0 var(--gray-200);transition:border-color .2s,background .2s;text-align:left}
+.chip.sel{border-color:var(--gray-900);background:var(--ise-yellow);box-shadow:0 5px 0 var(--gray-900)}
+.chip.ok{border-color:var(--green);background:var(--green-50);box-shadow:0 5px 0 var(--green)}
+.chip.bad{border-color:var(--red);background:var(--red-50);box-shadow:0 5px 0 var(--red)}
+.bank{display:flex;flex-wrap:wrap;gap:14px;min-height:72px;padding:14px 18px;border-radius:26px;background:var(--yellow-50);border:3px solid var(--yellow-100)}
+.bank:empty::before{content:"All expressions are sorted. Press Check.";font-size:28px;font-weight:700;color:var(--gray-500);padding:8px}
+
+/* ===========================================
+   GAP-FILL
+   =========================================== */
+.gf{display:flex;flex-direction:column;gap:10px}
+.gq{display:flex;align-items:center;gap:22px;padding:8px 26px;border:3px solid var(--gray-100);border-radius:28px;background:#fff;transition:border-color .2s,background .2s}
+.gq p{font-size:32px;font-weight:600;line-height:1.35;flex:1}
+.gq input{font:inherit;font-size:30px;font-weight:800;width:380px;padding:4px 14px;border:0;border-bottom:5px solid var(--gray-900);background:var(--yellow-50);border-radius:10px 10px 0 0;color:var(--gray-900)}
+.gq .msg{font-size:22px;font-weight:700;display:block;margin-top:2px;color:var(--gray-600)}
+.gq .msg:empty{display:none}
+.gq.ok{border-color:var(--green);background:var(--green-50)}
+.gq.ok .msg{color:var(--green)}
+.gq.bad{border-color:var(--red);background:var(--red-50)}
+.gq.bad .msg{color:var(--red)}
+.gq.rev{border-color:var(--yellow-700);background:var(--yellow-50)}
+.gq.rev .msg{color:var(--yellow-700)}
+
+/* ===========================================
+   FLASHCARDS
+   =========================================== */
+.fc-wrap{display:grid;grid-template-columns:1180px 1fr;gap:40px;flex:1;min-height:0}
+.fc{position:relative;border-radius:40px;border:2px solid var(--gray-100);box-shadow:0 18px 40px rgba(30,32,31,.12);background:#fff;overflow:hidden}
+.fc .face{position:absolute;inset:0;padding:44px 60px;display:flex;flex-direction:column;justify-content:center;gap:22px;transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.fc .bk{opacity:0;transform:translateY(16px);pointer-events:none;background:var(--yellow-50)}
+.fc.open .fr2{opacity:0;transform:translateY(-16px);pointer-events:none}
+.fc.open .bk{opacity:1;transform:none;pointer-events:auto}
+.fc .def{font-size:60px;font-weight:800;line-height:1.18;letter-spacing:-.01em}
+.fc .expr{font-size:96px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.fc .exm{font-size:38px;font-weight:600;line-height:1.35;color:var(--gray-700);border-left:8px solid var(--ise-yellow);padding-left:26px}
+.fc .rule{font-size:30px;font-weight:700;color:var(--gray-600);display:flex;gap:14px;align-items:center}
+.fc .rule .ic{width:40px;height:40px;color:var(--yellow-700)}
+.fc-side{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.fc-count{font-size:72px;font-weight:800;font-variant-numeric:tabular-nums}
+.fc-count small{font-size:36px;color:var(--gray-500)}
+.turn{border-radius:30px;background:var(--gray-900);color:#fff;padding:22px 28px;font-size:30px;font-weight:700;line-height:1.35}
+.turn b{color:var(--ise-yellow)}
+
+/* ===========================================
+   PART 1
+   =========================================== */
+.arc{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.arc .st{border-radius:32px;padding:26px 30px;display:flex;flex-direction:column;gap:10px}
+.arc .st b{font-size:46px;font-weight:800}
+.arc .st p{font-size:30px;font-weight:600;line-height:1.35;color:var(--gray-700)}
+.arc .st small{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.st.a1{background:var(--yellow-50);border:4px solid var(--ise-yellow)}
+.st.a2{background:var(--gray-50);border:4px solid var(--gray-900)}
+.st.a3{background:#fff;border:4px dashed var(--gray-500)}
+.ans-line{font-size:40px;font-weight:600;line-height:1.45}
+.ans-line .s1{background:var(--yellow-100);border-bottom:5px solid var(--ise-yellow)}
+.ans-line .s2{background:var(--gray-100);border-bottom:5px solid var(--gray-900)}
+.ans-line .s3{border-bottom:5px dashed var(--gray-500)}
+.ans-line b.al{font-weight:800;color:var(--yellow-700)}
+.mhide .ans-line{filter:blur(14px);opacity:.45;transition:filter .3s,opacity .3s}
+.mhide.open .ans-line{filter:none;opacity:1}
+.mh-cue{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:16px;font-size:34px;font-weight:800;transition:opacity .3s}
+.mh-cue .ic{width:48px;height:48px;color:var(--yellow-700)}
+.mhide.open .mh-cue{opacity:0}
+.notesline{font-size:32px;font-weight:700;color:var(--gray-700);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.notesline span{background:var(--gray-50);border-radius:16px;padding:6px 16px}
+.qbig{font-size:76px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.qnum{font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow-700)}
+.roles{display:flex;gap:18px;flex-wrap:wrap}
+.role{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700;background:var(--gray-50);border-radius:999px;padding:10px 26px 10px 12px}
+.role .disc{width:52px;height:52px;font-size:26px}
+
+/* ===========================================
+   PART 2
+   =========================================== */
+.cues{display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;min-height:0}
+.cue{border-radius:36px;padding:34px 42px;display:flex;flex-direction:column;gap:16px;border:4px solid var(--gray-900);background:#fff;position:relative}
+.cue .who{position:absolute;top:-26px;left:36px;font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 22px}
+.cue h3{font-size:48px;font-weight:800;line-height:1.15;margin-top:14px}
+.cue small{font-size:26px;font-weight:700;color:var(--gray-600)}
+.cue ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.cue li{font-size:34px;font-weight:600;display:flex;gap:16px;align-items:center}
+.cue li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--ise-yellow);flex:none}
+.frame{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.frame div{background:var(--yellow-50);border-radius:24px;padding:14px 18px;font-size:24px;font-weight:600;line-height:1.35}
+.frame div b{display:block;font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow-700)}
+.mdl{display:grid;grid-template-columns:1fr 470px;gap:40px;flex:1;min-height:0}
+.mtext{font-size:33px;font-weight:500;line-height:1.55;display:flex;flex-direction:column;gap:14px}
+.seg-s{border-radius:.2em;padding:.04em .1em;transition:background .25s,box-shadow .25s;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mdl-wrap[data-on~="intro"] .seg-s.intro{background:var(--yellow-200)}
+.mdl-wrap[data-on~="context"] .seg-s.context{background:var(--gray-200)}
+.mdl-wrap[data-on~="freq"] .seg-s.freq{background:#D9EEDF}
+.mdl-wrap[data-on~="reasons"] .seg-s.reasons{background:var(--ise-yellow)}
+.mdl-wrap[data-on~="feel"] .seg-s.feel{background:#F6D6D1}
+.tx{font-weight:inherit}
+.mdl-wrap[data-on~="expr"] .tx{font-weight:800;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.mdl-wrap[data-on~="although"] .alt{font-weight:800;color:#fff;background:var(--gray-900);border-radius:.2em;padding:0 .15em}
+.hlbtns{display:flex;flex-direction:column;gap:12px}
+.hlb{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:800;border:3px solid var(--gray-200);border-radius:24px;padding:12px 20px;background:#fff;width:100%}
+.hlb i.sw{width:34px;height:34px;border-radius:10px;flex:none;border:3px solid var(--gray-900)}
+.hlb[aria-pressed="true"]{border-color:var(--gray-900);box-shadow:0 5px 0 var(--gray-900)}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;flex:1;min-height:0}
+.pbox{display:flex;flex-direction:column;gap:6px;min-height:0}
+.pbox label{font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600);display:flex;justify-content:space-between;align-items:center}
+.pbox label span{font-size:20px;letter-spacing:.04em;text-transform:none;color:var(--gray-500)}
+.pbox input{font:inherit;font-size:32px;font-weight:700;padding:12px 20px;border:3px solid var(--gray-200);border-radius:20px;background:var(--yellow-50);color:var(--gray-900);width:100%}
+.pbox.warn input{border-color:var(--red);background:var(--red-50)}
+.pbox.warn label span{color:var(--red)}
+.sp{display:grid;grid-template-columns:1fr 640px;gap:40px;flex:1;min-height:0}
+.sp-main{display:flex;flex-direction:column;gap:24px;align-items:flex-start;justify-content:center}
+.prompts{display:flex;flex-direction:column;gap:12px}
+.prompts .btn{font-size:28px}
+.xchips{display:flex;flex-wrap:wrap;gap:10px}
+.xchip{font-size:24px;font-weight:700;border:3px solid var(--gray-200);border-radius:999px;padding:6px 16px;background:#fff}
+.xchip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+
+/* ===========================================
+   PART 3: MISTAKE DETECTIVE
+   =========================================== */
+.md{display:grid;grid-template-columns:1fr 1fr;gap:36px;flex:1;min-height:0}
+.md-l{display:flex;flex-direction:column;gap:20px;min-height:0}
+.md-q{font-size:44px;font-weight:800;line-height:1.2}
+.weak{border-radius:34px;background:var(--gray-50);border:3px solid var(--gray-200);padding:28px 34px;font-size:36px;font-weight:600;line-height:1.45;font-style:italic;position:relative}
+.weak::before{content:"Weak answer";position:absolute;top:-18px;left:28px;font-style:normal;font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--gray-900);color:#fff;border-radius:999px;padding:4px 16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{display:flex;align-items:center;gap:16px;border:3px solid var(--gray-200);border-radius:26px;padding:16px 20px;background:#fff;font-size:28px;font-weight:700;line-height:1.25}
+.opt .disc{width:46px;height:46px;font-size:22px}
+.opt.ok{border-color:var(--green);background:var(--green-50)}
+.opt.ok .disc{background:var(--green);color:#fff}
+.opt.no{border-color:var(--red);background:var(--red-50);opacity:.8}
+.diag{border-radius:34px;padding:30px 36px;display:flex;flex-direction:column;gap:16px;background:#fff;border:4px solid var(--green);opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s;pointer-events:none}
+.diag.show{opacity:1;transform:none;pointer-events:auto}
+.diag h4{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.diag p{font-size:30px;font-weight:600;line-height:1.4}
+.diag .better{background:var(--green-50);border-radius:24px;padding:18px 24px;font-size:30px;line-height:1.45}
+.locked{display:flex;align-items:center;justify-content:center;gap:20px;flex-direction:column;border:4px dashed var(--gray-200);border-radius:34px;font-size:32px;font-weight:700;color:var(--gray-500);text-align:center;padding:40px}
+.locked .ic{width:90px;height:90px}
+.case-dots{display:flex;gap:10px;align-items:center;font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.case-dots i{width:18px;height:18px;border-radius:50%;background:var(--gray-200)}
+.case-dots i.cur{background:var(--gray-900)}
+
+/* ===========================================
+   O–R–E–C
+   =========================================== */
+.orec{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.ob{border-radius:36px;padding:30px 30px 34px;display:flex;flex-direction:column;gap:12px;min-height:330px}
+.ob .L{font-size:150px;font-weight:800;line-height:.9}
+.ob b{font-size:44px;font-weight:800}
+.ob p{font-size:28px;font-weight:600;line-height:1.35}
+.ob.O{background:var(--o-50);border:5px solid var(--o)}
+.ob.R{background:var(--r-50);border:5px solid var(--r)}
+.ob.E{background:var(--e-50);border:5px solid var(--e)}.ob.E .L{color:var(--e)}
+.ob.C{background:var(--c-50);border:5px dashed var(--c)}.ob.C .L{color:var(--c)}
+.ob.O .L{color:var(--yellow-700)}
+.lab{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:18px;font-size:34px;font-weight:800;flex:none;border:4px solid var(--gray-300,#c9cbca);background:#fff;color:var(--gray-500)}
+.lab.O{background:var(--o);border-color:var(--o);color:var(--gray-900)}
+.lab.R{background:var(--r);border-color:var(--r);color:#fff}
+.lab.E{background:var(--e);border-color:var(--e);color:#fff}
+.lab.C{background:var(--c);border-color:var(--c);color:#fff}
+.sents{display:flex;flex-direction:column;gap:14px}
+.sent{display:flex;align-items:center;gap:24px;padding:16px 26px;border-radius:28px;border:3px solid var(--gray-100);background:#fff;transition:background .25s,border-color .25s}
+.sent p{font-size:34px;font-weight:600;line-height:1.4;flex:1}
+.sent.O{background:var(--o-50);border-color:var(--o)}
+.sent.R{background:var(--r-50);border-color:var(--r)}
+.sent.E{background:var(--e-50);border-color:var(--e)}
+.sent.C{background:var(--c-50);border-color:var(--c)}
+.sent.wrong{border-color:var(--red);box-shadow:0 0 0 4px var(--red-50)}
+.sent .lab{cursor:pointer}
+.stems{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stem{display:flex;align-items:center;gap:18px;border-radius:24px;padding:14px 20px;font-size:30px;font-weight:700;background:var(--gray-50)}
+.strat{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;flex:1}
+.sc{border-radius:32px;padding:24px 28px;display:flex;flex-direction:column;gap:10px;border:3px solid var(--gray-100);background:#fff;box-shadow:var(--shadow-card);width:100%;justify-content:flex-start}
+.sc b{font-size:36px;font-weight:800;line-height:1.15;display:flex;gap:14px;align-items:center}
+.sc .why{font-size:26px;font-weight:600;color:var(--gray-700);line-height:1.35}
+.sc .say{font-size:27px;font-weight:700;background:var(--yellow-50);border-radius:20px;padding:12px 18px;line-height:1.35;display:none}
+.sc.open{border-color:var(--ise-yellow)}
+.sc.open .say{display:block}
+.sc .tapme{font-size:20px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500);margin-top:auto}
+.sc.open .tapme{display:none}
+.sc.warn{background:var(--red-50);border-color:var(--red)}
+.surv{display:flex;flex-direction:column;gap:14px}
+.sv{display:grid;grid-template-columns:520px 1fr;gap:26px;align-items:center;border-radius:28px;border:3px solid var(--gray-100);background:#fff;padding:16px 26px;width:100%}
+.sv .d{font-size:32px;font-weight:800;display:flex;gap:18px;align-items:center}
+.sv .r{font-size:32px;font-weight:600;color:var(--gray-500);font-style:italic}
+.sv .r span{display:none;font-style:normal;color:var(--gray-900)}
+.sv.open{border-color:var(--ise-yellow);background:var(--yellow-50)}
+.sv.open .r span{display:inline}
+.sv.open .r i{display:none}
+
+/* ===========================================
+   PART 3 PRACTICE
+   =========================================== */
+.pq{display:grid;grid-template-columns:1fr 1fr;gap:36px;flex:1;min-height:0}
+.pcol{display:flex;flex-direction:column;gap:18px;min-height:0}
+.miss{font-size:28px;font-weight:700;color:var(--gray-600)}
+.bs{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-height:0}
+.bs textarea{font:inherit;font-size:28px;font-weight:600;line-height:1.4;width:100%;height:100%;min-height:150px;resize:none;padding:16px 20px;border:3px solid var(--gray-200);border-radius:24px;background:var(--yellow-50);color:var(--gray-900)}
+.bs label{font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600);display:block;margin-bottom:6px}
+.bs div{display:flex;flex-direction:column}
+.scaf{display:flex;flex-direction:column;gap:10px}
+.scaf .row{display:flex;gap:16px;align-items:center;font-size:28px;font-weight:600;line-height:1.3}
+.scaf .lab{width:50px;height:50px;font-size:28px;border-radius:14px}
+.scaf-wrap{display:none}
+.scaf-wrap.show{display:flex}
+.model-box{display:flex;flex-direction:column;gap:10px}
+.mline{font-size:31px;font-weight:600;line-height:1.5}
+.mline .sg{border-radius:.2em;padding:.04em .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mline .sg.O{background:var(--o-50);border-bottom:5px solid var(--o)}
+.mline .sg.R{background:var(--r-50);border-bottom:5px solid var(--r)}
+.mline .sg.E{background:var(--e-50);border-bottom:5px solid var(--e)}
+.mline .sg.C{background:var(--c-50);border-bottom:5px dashed var(--c)}
+.mline sup{font-size:18px;font-weight:800;margin-right:4px;padding:1px 6px;border-radius:6px;background:var(--gray-900);color:#fff;vertical-align:4px}
+.curtain{position:relative}
+.curtain .cv{position:absolute;inset:0;border-radius:30px;background:var(--gray-900);color:#fff;display:flex;align-items:center;justify-content:center;gap:20px;font-size:36px;font-weight:800;transition:opacity .3s;z-index:2}
+.curtain .cv .ic{width:56px;height:56px;color:var(--ise-yellow)}
+.curtain.open .cv{opacity:0;pointer-events:none}
+.task{border-radius:30px;background:var(--yellow-50);border:3px solid var(--yellow-100);padding:22px 28px;font-size:29px;font-weight:600;line-height:1.4}
+.task b{font-weight:800}
+.fup{border-radius:30px;background:var(--gray-900);color:#fff;padding:22px 28px;display:flex;gap:20px;align-items:center;width:100%}
+.fup .ic{width:50px;height:50px;color:var(--ise-yellow)}
+.fup p{font-size:32px;font-weight:700;line-height:1.3}
+.fup small{display:block;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--ise-yellow);font-weight:800}
+.fup .hid{display:none}
+.fup.open .hid{display:block}
+.fup.open .sh{display:none}
+.deb{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.side-d{border-radius:30px;padding:22px 26px;display:flex;flex-direction:column;gap:8px}
+.side-d.a{background:var(--c-50);border:4px solid var(--c)}
+.side-d.b{background:var(--e-50);border:4px solid var(--e)}
+.side-d h4{font-size:30px;font-weight:800;line-height:1.2}
+.side-d small{font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.side-d ol{padding-left:30px;font-size:26px;font-weight:600;line-height:1.4}
+.deb-steps{display:flex;gap:10px;flex-wrap:wrap}
+.deb-steps button{font-size:24px;font-weight:800;border:3px solid var(--gray-200);border-radius:999px;padding:8px 18px;background:#fff}
+.deb-steps button[aria-pressed="true"]{background:var(--gray-900);color:#fff;border-color:var(--gray-900)}
+
+/* ===========================================
+   EXIT
+   =========================================== */
+.mock{display:grid;grid-template-columns:1fr 560px;gap:40px;flex:1;min-height:0}
+.mock-q{border-radius:40px;background:var(--gray-900);color:#fff;padding:50px 60px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.mock-q .qbig{font-size:80px}
+.mock-q small{font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ise-yellow)}
+.mock-q p{font-size:30px;font-weight:600;opacity:.8}
+.cl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cl .check{font-size:30px;padding:16px 24px}
+.done-n{font-size:80px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.done-n small{font-size:36px;color:var(--gray-500)}
+.refl{border-radius:30px;background:var(--yellow-50);border:3px solid var(--yellow-100);padding:22px 30px;font-size:32px;font-weight:700;line-height:1.35}
+.hw{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.hwi{display:flex;gap:22px;align-items:flex-start;padding:22px 28px}
+.hwi p{font-size:30px;font-weight:600;line-height:1.35}
+.hwi p b{display:block;font-size:34px;font-weight:800}
+
+/* Hidden SVG sprite */
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* PRESENTER CHROME */
+.deck-controls{display:flex;align-items:center;gap:8px;background:rgba(30,32,31,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls:focus-within{opacity:1}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls button:focus-visible{box-shadow:0 0 0 3px var(--ise-yellow)}
+.deck-controls button[aria-pressed="true"]{background:var(--ise-yellow);color:var(--gray-900)}
+.deck-controls button:disabled{opacity:.35}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:13px;letter-spacing:.06em}
+.deck-controls .sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ise-yellow);padding:0 8px;white-space:nowrap}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.notes{position:fixed;left:20px;bottom:76px;width:580px;max-height:calc(100vh - 110px);overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:16px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002}
+.notes b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:2px}
+.notes .time{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;background:var(--ise-yellow);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.help{font-size:12px;color:var(--gray-500);margin-top:10px;border-top:1px solid var(--gray-100);padding-top:8px}
+</style>
+</head>
+<body>
+<!-- Garment drawings (fill = currentColor, outline = ink). Used by the outfit and word pictures. -->
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <symbol id="g-tee" viewBox="0 0 200 200"><path d="M70 30 88 22Q100 38 112 22L130 30 168 58 150 86 134 76V180H66V76L50 86 32 58Z" fill="currentColor" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/></symbol>
+    <symbol id="g-shirt" viewBox="0 0 200 200"><path d="M70 30 88 20 100 40 112 20 130 30 168 62 152 86 134 76V182H66V76L48 86 32 62Z" fill="currentColor" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/><path d="M88 20 84 44 100 40 116 44 112 20M100 40V182" fill="none" stroke="#1E201F" stroke-width="5" stroke-linejoin="round"/><circle cx="108" cy="80" r="4" fill="#1E201F"/><circle cx="108" cy="112" r="4" fill="#1E201F"/><circle cx="108" cy="144" r="4" fill="#1E201F"/></symbol>
+    <symbol id="g-blazer" viewBox="0 0 200 200"><path d="M64 26 88 18 100 60 112 18 136 26 166 62 160 182H40L34 62Z" fill="currentColor" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/><path d="M88 18 100 60 112 18Z" fill="#fff" stroke="#1E201F" stroke-width="5" stroke-linejoin="round"/><path d="M88 18 80 56 100 112 120 56 112 18M66 72V182M134 72V182" fill="none" stroke="#1E201F" stroke-width="5" stroke-linejoin="round"/><circle cx="100" cy="134" r="6" fill="#1E201F"/><circle cx="100" cy="156" r="6" fill="#1E201F"/></symbol>
+    <symbol id="g-trousers" viewBox="0 0 200 200"><path d="M62 18H138L152 186H110L100 76 90 186H48Z" fill="currentColor" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/><path d="M62 36H138" stroke="#1E201F" stroke-width="5"/></symbol>
+    <symbol id="g-dress" viewBox="0 0 200 200"><path d="M84 16H90L100 30 110 16H116L122 70 164 186H36L78 70Z" fill="currentColor" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/><path d="M78 72H122" stroke="#1E201F" stroke-width="5"/></symbol>
+    <symbol id="g-hoodie" viewBox="0 0 200 200"><path d="M66 42 48 48 28 74 46 104 66 92V184H134V92L154 104 172 74 152 48 134 42Z" fill="currentColor" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/><path d="M68 46Q68 10 100 10T132 46Q116 60 100 60T68 46Z" fill="currentColor" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/><path d="M78 136H122L128 168H72Z" fill="none" stroke="#1E201F" stroke-width="5" stroke-linejoin="round"/><path d="M92 58V88M108 58V88" stroke="#1E201F" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="g-sneaker" viewBox="0 0 200 200"><path d="M22 132Q24 100 50 98L92 110Q120 120 152 122Q180 126 178 152V162H22Z" fill="currentColor" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/><path d="M22 148H178M70 108 64 124M86 114 80 128M102 118 98 132" stroke="#1E201F" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="g-shoe" viewBox="0 0 200 200"><path d="M22 150Q26 118 60 116L112 122Q154 126 174 140Q184 150 176 160H22Z" fill="currentColor" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/><path d="M22 160H176" stroke="#1E201F" stroke-width="6"/></symbol>
+    <symbol id="g-heel" viewBox="0 0 200 200"><path d="M36 156Q56 116 96 126Q136 138 166 104L176 112Q164 150 124 158L120 178H110L108 160H36Z" fill="currentColor" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/></symbol>
+    <symbol id="g-tie" viewBox="0 0 200 200"><path d="M90 14H110L114 34 104 46 122 150 100 178 78 150 96 46 86 34Z" fill="currentColor" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/></symbol>
+    <symbol id="g-glove" viewBox="0 0 200 200"><path d="M62 188V112Q54 92 40 78Q34 66 46 62Q56 60 68 80L72 88V38Q72 26 82 26T92 38V82L94 26Q94 14 104 14T114 26V82L116 32Q116 22 126 22T136 32V88L138 48Q138 38 147 38T156 48L154 122Q152 154 142 188Z" fill="currentColor" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/><path d="M62 162H146" stroke="#1E201F" stroke-width="5"/></symbol>
+    <symbol id="g-hanger" viewBox="0 0 200 200"><path d="M100 60Q100 46 92 42Q86 30 98 26Q112 24 112 38M100 60 24 108Q16 116 26 118H174Q184 116 176 108Z" fill="none" stroke="#1E201F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="g-spark" viewBox="0 0 200 200"><path d="M100 10Q110 90 190 100Q110 110 100 190Q90 110 10 100Q90 90 100 10Z" fill="currentColor"/></symbol>
+    <symbol id="g-ok" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="#3E9C5E"/><path d="M58 102 88 132 144 74" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="g-warn" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="#D2483B"/><path d="M100 50V112" stroke="#fff" stroke-width="22" stroke-linecap="round"/><circle cx="100" cy="148" r="13" fill="#fff"/></symbol>
+    <symbol id="g-basket" viewBox="0 0 200 200"><path d="M56 92Q56 40 100 40T144 92" fill="none" stroke="#1E201F" stroke-width="8"/><path d="M26 92H174L156 176H44Z" fill="#B08C06" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/><path d="M40 120H160M48 148H152M78 92 72 176M122 92 128 176" stroke="#1E201F" stroke-width="4"/></symbol>
+    <symbol id="g-smile" viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="#F6CC16" stroke="#1E201F" stroke-width="6"/><path d="M64 84Q74 74 84 84M116 84Q126 74 136 84" fill="none" stroke="#1E201F" stroke-width="7" stroke-linecap="round"/><path d="M62 118Q100 156 138 118" fill="none" stroke="#1E201F" stroke-width="8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<!-- ===================== 01 · COVER + WARM-UP QUESTION ===================== -->
+<section class="slide cover" data-label="Lesson 14 · Clothing &amp; Fashion" data-time="Warm-up total 5 min (this slide 1 min)"
+  data-notes="0–1'. Greet both students and ask the worksheet warm-up question on the slide: Are you a fan of fashion? Take one short answer from each student (one sentence is fine; no correction yet). Point at the journey strip: today we go from talking about my clothes (Parts 1 and 2) to explaining why people dress the way they do (Part 3, the main focus).">
+  <img class="logo rv d1" src="@@assets/logo-ise-lockup.png@@" alt="ISE: I Study English">
+  <div class="title-block">
+    <div class="rv d2"><span class="tag">IELTS Speaking</span><span class="lesson-no">Lesson 14</span></div>
+    <h1 class="title rv d3">Clothing &amp; <em>fashion</em></h1>
+    <p class="sub rv d4">From describing your clothes to explaining why people dress the way they do.</p>
+    <div class="journey rv d5">
+      <span><b>Part 1</b>Quick answers</span>
+      <span><b>Part 2</b>A long turn</span>
+      <span class="main"><b>Part 3 · Focus</b>Develop your ideas</span>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="scene rv d3" role="img" aria-label="Three outfits on hangers: a casual T-shirt, a blazer and an elegant dress">
+      <svg viewBox="0 0 600 380" aria-hidden="true">
+        <rect width="600" height="380" rx="26" fill="#FFFBEA"/>
+        <path d="M30 60H570" stroke="#1E201F" stroke-width="10" stroke-linecap="round"/>
+        <use href="#g-hanger" x="40" y="22" width="160" height="160"/>
+        <use href="#g-tee" x="40" y="90" width="160" height="230" style="color:#F6CC16"/>
+        <use href="#g-hanger" x="220" y="22" width="160" height="160"/>
+        <use href="#g-blazer" x="216" y="90" width="168" height="240" style="color:#454847"/>
+        <use href="#g-hanger" x="400" y="22" width="160" height="160"/>
+        <use href="#g-dress" x="396" y="86" width="168" height="270" style="color:#D2483B"/>
+        <use href="#g-spark" x="520" y="250" width="44" height="44" style="color:#B08C06"/>
+      </svg>
+    </div>
+    <div class="mini rv d4"><i class="ic i-help"></i>Are you a fan of fashion?</div>
+  </div>
+</section>
+
+<!-- ===================== 02 · FIREBALL: HOW TO PLAY ===================== -->
+<section class="slide" data-label="Fireball: how to play" data-time="~1 min"
+  data-notes="Students stand opposite each other with a soft ball. Demonstrate the rhythm yourself in 10 seconds: Blazer! (throw) Hoodie! (throw) Cardigan! Rules: name ONE item from the category within 3 seconds, then throw. Repeat a word or hesitate past 3 seconds = you lose the round, and your partner gets the point. Transition to the game slide.">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">Warm-up</span><h2 class="t">Fireball <em>🔥</em></h2></div>
+    <div class="howto">
+      <div class="steps">
+        <div class="card step rv d2"><span class="disc">1</span><p>Stand up and face your partner.</p></div>
+        <div class="card step rv d3"><span class="disc">2</span><p>Catch the ball. Say <b>one item</b> from the category.</p></div>
+        <div class="card step rv d4"><span class="disc">3</span><p>You have <b>3 seconds</b>. Then throw the ball back.</p></div>
+        <div class="card step rv d5"><span class="disc">4</span><p><b>Repeat a word</b> or <b>hesitate</b>? You lose the round.</p></div>
+      </div>
+      <div class="card side rv d4">
+        <h3>Example: clothing items</h3>
+        <div class="demo">
+          <span><i>A</i>Blazer!</span>
+          <span><i>B</i>Hoodie!</span>
+          <span><i>A</i>Cardigan!</span>
+          <span style="background:var(--red-50);color:var(--red)"><i>B</i>Umm… Blazer? ✗</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-04-fighting.png@@" alt="" style="right:110px;top:50px;height:170px">
+</section>
+
+<!-- ===================== 03 · FIREBALL GAME ===================== -->
+<section class="slide" id="s-fire" data-label="Fireball: four categories" data-time="~3 min"
+  data-notes="Play one quick round per category (about 45 seconds each). Choose a category, then press Catch! (or T) every time a student catches the ball: the ring counts down 3-2-1. If the ring turns red, that student loses the round: press the partner's +1. Word bank (teacher mode) is for hints only. Transition: 'You know many clothing items already. But how can you use them to express your personal style?'">
+  <div class="fr" style="gap:22px">
+    <div class="hd rv d1">
+      <div><span class="tag">Warm-up</span><h2 class="t sm">Fireball: name it in <em>3 seconds</em></h2></div>
+    </div>
+    <div class="fire rv d2">
+      <div class="f-main">
+        <div class="f-cats" id="fCats"></div>
+        <div class="f-topic" aria-live="polite"><span class="em" id="fEm">🔥</span><div><small id="fHint">Choose a category</small><b id="fTopic">Ready?</b><p id="fEx">Catch · say one word · throw</p></div></div>
+        <div class="f-bank t-only" id="fBank" style="display:none"></div>
+      </div>
+      <div class="f-side">
+        <div class="count3" id="fRing" aria-live="assertive"><svg viewBox="0 0 300 300" aria-hidden="true"><circle class="bg" cx="150" cy="150" r="130"/><circle class="fg" cx="150" cy="150" r="130"/></svg><span class="n" id="fN">3</span></div>
+        <button class="btn y" id="fCatch" style="justify-content:center;font-size:40px"><i class="ic i-zap"></i>Catch!</button>
+        <div class="f-score">
+          <div class="pl"><b>Student A</b><span id="fA">0</span><button class="btn sm" data-pt="A">+1</button></div>
+          <div class="pl"><b>Student B</b><span id="fB">0</span><button class="btn sm" data-pt="B">+1</button></div>
+        </div>
+        <button class="btn sm t-only" id="fBankBtn" style="align-self:center"><i class="ic i-eye"></i>Word bank</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 · MFU CONTEXT: THREE OUTFITS ===================== -->
+<section class="slide" id="s-ctx" data-label="Context: which outfit?" data-time="MFU total 15 min (this slide 3 min)"
+  data-notes="5–8'. Ask: Which outfit would you wear to a coffee shop? To a job interview? To a wedding? Students tap a place under each outfit (green = the most usual match; this is a discussion, so accept good reasons). Then tap the model (or press 1) to read your short answer and highlight the four expressions. Ask: What does 'fits my style' mean here? 'presentable'? Don't explain yet: the next slides check each expression.">
+  <div class="fr" style="gap:24px">
+    <div class="rv d1"><span class="tag">Meaning, form &amp; use</span><h2 class="t sm">Coffee shop, interview or wedding?</h2></div>
+    <div class="outfits rv d2" id="outfits"></div>
+    <button class="card tmodel tap rv d3" aria-label="Teacher model: tap to highlight the expressions"><span class="disc sm">T</span><p>"I would choose the second outfit because it <span class="x">fits my style</span>. The blazer makes me look <span class="x">presentable</span> without being too formal, and the trousers are <span class="x">easy to mix and match</span>."</p></button>
+  </div>
+</section>
+
+<!-- Slides 05–16 (one per expression) are built from WORDS in the script, here: -->
+<div id="wordsHere" hidden></div>
+
+<!-- ===================== 17 · SORT INTO THREE GROUPS ===================== -->
+<section class="slide" id="s-sort" data-label="Sort the 12 expressions" data-time="3 min"
+  data-notes="17–20'. Students work together: tap an expression, then tap a group (keyboard: Tab to a chip, Enter, then Tab to a group, Enter). Press Check: green = correct, red = try again. Show answers is in teacher mode. Point out the collocations under the groups: feel at ease IN + clothing; dress up FOR + occasion; put together + a look/outfit; fit someone like a glove. Some phrases could fit two groups (e.g. presentable is about appearance, but also about respect): accept a good argument.">
+  <div class="fr" style="gap:20px">
+    <div class="hd rv d1">
+      <div><span class="tag">Meaning, form &amp; use</span><h2 class="t sm">Which group?</h2></div>
+      <div class="btn-row" style="margin-top:14px"><span class="score" id="sortScore">0 / 12</span></div>
+    </div>
+    <div class="bank rv d2" id="sortBank" aria-label="Expressions to sort"></div>
+    <div class="sort rv d3" id="sortCols"></div>
+    <div class="ctl-row rv d4">
+      <p class="fb info" id="sortFb">Tap an expression, then tap its group.</p>
+      <div class="btn-row">
+        <button class="btn k" id="sortCheck"><i class="ic i-check"></i>Check</button>
+        <button class="btn t-only" id="sortShow"><i class="ic i-eye"></i>Show answers</button>
+        <button class="btn" id="sortReset"><i class="ic i-reset"></i>Retry</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 18 · GAP-FILL ===================== -->
+<section class="slide" id="s-gap" data-label="Vocabulary practice A: gap-fill" data-time="Practice total 10 min (this slide 5 min)"
+  data-notes="20–25'. Students complete the five sentences individually (2 minutes, worksheet or on screen), then compare. Type their answers and press Check: it accepts small changes in form (fits / fit, overdress / overdressed). Wrong answers turn red: ask the class to self-correct first, then Retry. Show answers (teacher mode) fills the key. CCQ after each: Why is 'easy to mix and match' right? (can pair with almost anything).">
+  <div class="fr" style="gap:20px">
+    <div class="hd rv d1">
+      <div><span class="tag">Vocabulary practice</span><h2 class="t sm">Complete the sentences</h2></div>
+      <span class="score" id="gapScore" style="margin-top:14px">0 / 5</span>
+    </div>
+    <div class="pills rv d2" id="gapBank"></div>
+    <div class="gf rv d3" id="gapList"></div>
+    <div class="ctl-row rv d4">
+      <p class="fb info" id="gapFb">Type the expression in the right form.</p>
+      <div class="btn-row">
+        <button class="btn k" id="gapCheck"><i class="ic i-check"></i>Check</button>
+        <button class="btn t-only" id="gapShow"><i class="ic i-eye"></i>Show answers</button>
+        <button class="btn" id="gapReset"><i class="ic i-reset"></i>Retry</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 19 · FLASHCARDS: HOW TO PLAY ===================== -->
+<section class="slide" data-label="Vocabulary practice B: how to play" data-time="~1 min"
+  data-notes="25–26'. Explain the flashcard game. Student A reads the definition and explains it in their own words without saying the expression; Student B guesses. Swap roles after three cards. A point only counts if the guesser also makes a correct sentence with the expression.">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">Vocabulary practice</span><h2 class="t">Explain it. <em>Guess it.</em></h2></div>
+    <div class="howto" style="grid-template-columns:1fr 1fr">
+      <div class="steps">
+        <div class="card step rv d2"><span class="disc">A</span><p><b>Explain</b> the definition in your own words. Don't say the expression!</p></div>
+        <div class="card step rv d3"><span class="disc k">B</span><p><b>Guess</b> the expression, then <b>make a sentence</b> with it.</p></div>
+        <div class="card step rv d4"><span class="disc"><i class="ic i-repeat" style="width:44px;height:44px"></i></span><p><b>Swap roles</b> after three cards.</p></div>
+      </div>
+      <div class="card side rv d4" style="align-self:stretch">
+        <h3>Example</h3>
+        <p class="lead" style="font-size:36px">"You wear much more formal clothing than the situation requires."</p>
+        <span class="pill" style="align-self:flex-start;background:var(--ise-yellow);border-color:var(--ise-yellow);font-weight:800">overdress</span>
+        <p class="lead" style="font-size:32px">"I overdressed for the barbecue: I wore a suit!"</p>
+        <p class="hint-line" style="font-size:28px;font-weight:700;color:var(--green)">✓ Correct guess + correct sentence = 1 point</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 20 · FLASHCARDS ===================== -->
+<section class="slide" id="s-fc" data-label="Vocabulary practice B: flashcards" data-time="~4 min"
+  data-notes="26–30'. The 'Explainer' badge shows whose turn it is (it swaps every three cards). Explainer reads the definition silently, explains it. Guesser answers. Tap the card (or Flip) to check. Award the point only if the guesser's sentence is correct: press 'Point'. Then Next. Shuffle for a new order.">
+  <div class="fr" style="gap:22px">
+    <div class="hd rv d1">
+      <div><span class="tag">Vocabulary practice</span><h2 class="t sm">Definition → expression</h2></div>
+    </div>
+    <div class="fc-wrap rv d2">
+      <button class="fc" id="fc" aria-live="polite" aria-label="Flashcard: tap to flip">
+        <div class="face fr2"><span class="lbl">Definition · explain it, don't read the answer</span><p class="def" id="fcDef"></p><p class="rule"><i class="ic i-message"></i>Guesser: say the expression and make a sentence.</p></div>
+        <div class="face bk"><span class="lbl">Expression</span><p class="expr" id="fcExp"></p><p class="exm" id="fcEx"></p></div>
+      </button>
+      <div class="fc-side">
+        <div class="fc-count" id="fcCount">1 <small>/ 12</small></div>
+        <div class="turn" id="fcTurn"></div>
+        <div class="f-score">
+          <div class="pl"><b>Student A</b><span id="fcA">0</span></div>
+          <div class="pl"><b>Student B</b><span id="fcB">0</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="fcPrev" aria-label="Previous card"><i class="ic i-left"></i></button>
+          <button class="btn y" id="fcFlip"><i class="ic i-flip"></i>Flip</button>
+          <button class="btn" id="fcPoint"><i class="ic i-check"></i>Point</button>
+          <button class="btn k" id="fcNext">Next<i class="ic i-right"></i></button>
+        </div>
+        <div class="btn-row"><button class="btn sm" id="fcShuffle"><i class="ic i-shuffle"></i>Shuffle</button><button class="btn sm" id="fcReset"><i class="ic i-reset"></i>Restart</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 21 · PART 1 TECHNIQUE ===================== -->
+<section class="slide" data-label="Part 1: Answer → Reason → Contrast" data-time="Part 1 total 10 min (this slide 2 min)"
+  data-notes="30–32'. Part 1 answers are short: about 2–3 sentences, 20–30 seconds. Show the three steps. Read the worksheet note line first (keywords only, not sentences), then tap the model (or press 1) to reveal it. Ask: Which part is the answer? the reason? Which word introduces the contrast? (Although). Point out the contrast is optional: use it when it is true for you.">
+  <div class="fr" style="gap:26px">
+    <div class="rv d1"><span class="tag">Speaking Part 1</span><h2 class="t sm">Answer → Reason → <em>(Contrast)</em></h2></div>
+    <div class="arc rv d2">
+      <div class="st a1"><small>Step 1</small><b>Answer</b><p>Answer the question directly.</p></div>
+      <div class="st a2"><small>Step 2</small><b>Reason</b><p>Say why: <i>because… / so…</i></p></div>
+      <div class="st a3"><small>Step 3 · optional</small><b>Contrast</b><p><b>Although</b> I…, I…</p></div>
+    </div>
+    <div class="card rv d3" style="padding:26px 36px;display:flex;flex-direction:column;gap:16px">
+      <span class="lbl">What type of clothing do you like?</span>
+      <div class="notesline"><b style="font-size:24px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)">Notes</b><span>casual clothes</span>→<span>feel at ease</span>→<span>follow trends, but not strictly</span></div>
+      <button class="tap mhide" style="width:100%;position:relative" aria-label="Reveal the model answer"><p class="ans-line"><span class="s1">I generally prefer casual clothes</span> <span class="s2">because they help me feel at ease.</span> <span class="s3"><b class="al">Although</b> I sometimes follow fashion trends, I usually choose pieces that fit my style.</span></p><span class="mh-cue"><i class="ic i-eye"></i>Tap to reveal the model</span></button>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-05-thinking.png@@" alt="" style="right:110px;top:46px;height:160px">
+</section>
+
+<!-- ===================== 22 · PART 1 QUICK FIRE ===================== -->
+<section class="slide" id="s-p1" data-label="Part 1: quick fire" data-time="~6 min"
+  data-notes="32–38'. Student A is the examiner, Student B answers naturally; then swap (Swap roles). Three worksheet questions. Start the 30-second timer (T) for each answer. Notes only, no written sentences. Listener notes one thing that was good. Show model (teacher mode) only after both students have answered.">
+  <div class="fr" style="gap:24px">
+    <div class="hd rv d1">
+      <div><span class="tag">Speaking Part 1</span><span class="tag src">Worksheet p. 82</span><h2 class="t sm">Quick fire</h2></div>
+      <button class="timer" data-sec="30" style="margin-top:14px" aria-label="30-second answer timer"><i class="ic i-timer"></i><span>0:30</span></button>
+    </div>
+    <div class="roles rv d2" id="p1Roles"></div>
+    <div class="card rv d3" style="flex:1;padding:44px 56px;display:flex;flex-direction:column;justify-content:center;gap:22px">
+      <span class="qnum" id="p1Num"></span>
+      <p class="qbig" id="p1Q"></p>
+      <p class="notesline" id="p1Help"></p>
+      <div class="key" id="p1Key"></div>
+    </div>
+    <div class="ctl-row rv d4">
+      <div class="btn-row">
+        <button class="btn" id="p1Prev"><i class="ic i-left"></i>Previous</button>
+        <button class="btn k" id="p1Next">Next question<i class="ic i-right"></i></button>
+      </div>
+      <button class="btn y" id="p1Swap"><i class="ic i-repeat"></i>Swap roles</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 23 · PART 1 PEER FEEDBACK ===================== -->
+<section class="slide" id="s-p1fb" data-label="Part 1: peer feedback" data-time="~2 min"
+  data-notes="38–40'. Each student gives their partner feedback with the three checks. Focus: relevant, developed, natural. Not: how many advanced phrases they used. Ask each student to say one 'although' sentence about clothes to finish.">
+  <div class="fr" style="gap:26px">
+    <div class="hd rv d1">
+      <div><span class="tag">Speaking Part 1</span><h2 class="t sm">Peer feedback</h2></div>
+      <div class="seg" id="p1fbSeg" style="margin-top:14px"><button aria-pressed="true" data-s="0">Student A</button><button aria-pressed="false" data-s="1">Student B</button></div>
+    </div>
+    <div class="steps rv d2" id="p1fbList"></div>
+    <div class="band rv d3" style="font-size:38px"><b>Your turn:</b> one sentence with <b>although</b> about clothes.<br><span style="font-size:32px;font-weight:600">"Although I love sneakers, I wear dress shoes for formal events."</span></div>
+  </div>
+</section>
+
+<!-- ===================== 24 · PART 2 CUE CARDS ===================== -->
+<section class="slide" data-label="Part 2: two cue cards" data-time="Part 2 total 30 min (this slide 2 min)"
+  data-notes="40–42'. Show both cue cards from the worksheet (p. 83). Student A: card 1; Student B: card 2. Read the bullet points together. Then point at the worksheet's four-step structure along the bottom: Introduction → Context → three reasons (comfort, design, emotional value) → Feelings. First we analyse a model of card 1.">
+  <div class="fr" style="gap:40px">
+    <div class="rv d1"><span class="tag">Speaking Part 2</span><span class="tag src">Worksheet p. 83</span><h2 class="t sm">Your cue cards</h2></div>
+    <div class="cues rv d2">
+      <div class="cue"><span class="who">Student A</span><h3>Describe a piece of clothing you enjoy wearing.</h3><small>You should say:</small><ul><li>what it is</li><li>when you wear it</li><li>how often you wear it</li><li>why you like it</li></ul></div>
+      <div class="cue"><span class="who">Student B</span><h3>Talk about a special outfit you wore for an event.</h3><small>You should say:</small><ul><li>what the event was</li><li>what you wore</li><li>why you wore it</li><li>how it made you feel</li></ul></div>
+    </div>
+    <div class="frame rv d3">
+      <div><b>Introduction</b>Now I will talk about a …, which is …</div>
+      <div><b>Context</b>If I'm not mistaken, I bought / got … I've worn it for …</div>
+      <div><b>3 reasons</b>comfort · design · emotional value</div>
+      <div><b>Feelings</b>I really … That's all I want to say.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 25 · PART 2 MODEL ===================== -->
+<section class="slide" id="s-p2m" data-label="Part 2: analyse the model" data-time="~8 min"
+  data-notes="42–50'. Read the teacher-created model aloud once (about 90 seconds). Noticing: students say where each stage starts; tap the stage buttons (or 1–5) to colour it. Then 'Target expressions' underlines the lesson phrases (students should find at least four first) and 'Although' shows the contrast. Stress: this is a scaffold for organising ideas, not a script to memorise. Ask: Which reason is about comfort? design? feelings?">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Speaking Part 2</span><span class="tag tc">Teacher model</span><h2 class="t sm">My navy blazer</h2></div>
+    <div class="mdl mdl-wrap rv d2" id="p2m" data-on="">
+      <div class="card mtext" style="padding:34px 44px">
+        <p><span class="seg-s intro">I'd like to talk about a navy blazer that I bought about two years ago. It's probably one of the most useful pieces of clothing in my wardrobe.</span></p>
+        <p><span class="seg-s context">I normally wear it for important events, particularly presentations or formal dinners.</span> <span class="seg-s freq"><span class="alt">Although</span> I don't wear it every day, it's definitely my <span class="tx">go-to outfit</span> whenever I want to look <span class="tx">presentable</span>.</span></p>
+        <p><span class="seg-s reasons">One reason I love it is that it <span class="tx">fits like a glove</span>. It's also <span class="tx">easy to mix and match</span> with different shirts and trousers, so I can <span class="tx">put together</span> several <span class="tx">looks</span> without buying lots of clothes. What makes it special is that it <span class="tx">fits my style</span>. I prefer simple, elegant clothing rather than flashy fashion trends.</span></p>
+        <p><span class="seg-s feel">Whenever I put it on, I feel more confident and <span class="tx">at ease</span>. That's why I've kept it for so long.</span></p>
+      </div>
+      <div class="hlbtns">
+        <span class="lbl">Find each stage</span>
+        <button class="hlb" data-k="intro" aria-pressed="false"><i class="sw" style="background:var(--yellow-200)"></i>Introduction</button>
+        <button class="hlb" data-k="context" aria-pressed="false"><i class="sw" style="background:var(--gray-200)"></i>Context</button>
+        <button class="hlb" data-k="freq" aria-pressed="false"><i class="sw" style="background:#D9EEDF"></i>Frequency</button>
+        <button class="hlb" data-k="reasons" aria-pressed="false"><i class="sw" style="background:var(--ise-yellow)"></i>Reasons</button>
+        <button class="hlb" data-k="feel" aria-pressed="false"><i class="sw" style="background:#F6D6D1"></i>Feelings</button>
+        <span class="lbl" style="margin-top:10px">Language</span>
+        <button class="hlb" data-k="expr" aria-pressed="false"><i class="sw" style="background:#fff;border-style:dashed"></i>Target expressions</button>
+        <button class="hlb" data-k="although" aria-pressed="false"><i class="sw" style="background:var(--gray-900)"></i>Although</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 26 · PART 2 PLAN ===================== -->
+<section class="slide" id="s-plan" data-label="Part 2: plan with keywords" data-time="~4 min (2 min clarify + model notes, 2 min prepare)"
+  data-notes="50–54'. 2 min: clarify both cards and model keyword-only notes (teacher mode: Model notes shows notes for the blazer answer). 2 min: both students prepare: first 1 minute under exam conditions (start the 1:00 timer, T), then 1 more minute with your help. Keywords only: each box warns after 5 words. Use the A/B switch so each student has their own plan.">
+  <div class="fr" style="gap:22px">
+    <div class="hd rv d1">
+      <div><span class="tag">Speaking Part 2</span><h2 class="t sm">Plan: <em>keywords only</em></h2></div>
+      <div class="btn-row" style="margin-top:14px">
+        <div class="seg" id="planSeg"><button aria-pressed="true" data-s="0">Student A</button><button aria-pressed="false" data-s="1">Student B</button></div>
+        <button class="timer" data-sec="60" aria-label="One-minute preparation timer"><i class="ic i-timer"></i><span>1:00</span></button>
+      </div>
+    </div>
+    <p class="lead rv d2" id="planCard" style="font-size:34px;font-weight:700;color:var(--gray-900)"></p>
+    <div class="plan rv d3" id="planBoxes"></div>
+    <div class="ctl-row rv d4">
+      <p class="fb info">No full sentences: 1–5 words per box.</p>
+      <div class="btn-row"><button class="btn t-only" id="planModel"><i class="ic i-eye"></i>Model notes</button><button class="btn" id="planClear"><i class="ic i-reset"></i>Clear</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 27 · PART 2 SPEAK ===================== -->
+<section class="slide" id="s-speak" data-label="Part 2: speak for two minutes" data-time="~8 min (4 min each)"
+  data-notes="54–62'. Student A speaks for up to two minutes (start the timer, T); Student B listens and taps every target expression A uses. Then swap: Student B speaks, A listens. If a speaker stops early, use a prompt (teacher mode) rather than giving complete sentences: What does it look like? When did you get it? Why is it special? Aim: 90–120 seconds.">
+  <div class="fr" style="gap:22px">
+    <div class="hd rv d1">
+      <div><span class="tag">Speaking Part 2</span><h2 class="t sm">Your long turn</h2></div>
+      <div class="seg" id="spSeg" style="margin-top:14px"><button aria-pressed="true" data-s="0">A speaks</button><button aria-pressed="false" data-s="1">B speaks</button></div>
+    </div>
+    <div class="sp rv d2">
+      <div class="sp-main">
+        <p class="lead" id="spCard" style="font-size:40px;font-weight:800;color:var(--gray-900)"></p>
+        <button class="timer big" data-sec="120" aria-label="Two-minute speaking timer"><i class="ic i-mic"></i><span>2:00</span></button>
+        <p class="fb info" style="font-size:30px">Aim for 1½ to 2 minutes. Keep going until the timer stops.</p>
+        <div class="prompts t-only" style="flex-direction:column;gap:12px">
+          <span class="lbl">Prompts if the speaker stops</span>
+          <div class="btn-row"><span class="pill" style="font-size:28px">What does it look like?</span><span class="pill" style="font-size:28px">When did you get it?</span><span class="pill" style="font-size:28px">Why is it special?</span></div>
+        </div>
+      </div>
+      <div class="card" style="padding:28px 32px;display:flex;flex-direction:column;gap:16px;background:var(--yellow-50);border-color:var(--yellow-100)">
+        <span class="lbl" id="spListener">Listener: tap each expression you hear</span>
+        <div class="xchips" id="spChips"></div>
+        <p class="fb ok" id="spCount" style="font-size:30px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 28 · PART 2 FEEDBACK + REDO ===================== -->
+<section class="slide" id="s-p2fb" data-label="Part 2: feedback and re-delivery" data-time="~8 min (5 feedback + 3 re-delivery)"
+  data-notes="62–70'. 5 min: peer feedback with the four criteria (tap the ones your partner did well), then your delayed correction: 2–3 language points on the board, not a list of every error. 3 min: each student chooses their weakest section (introduction, context, reasons or feelings) and says it again, better (start the 1:00 timer).">
+  <div class="fr" style="gap:24px">
+    <div class="hd rv d1">
+      <div><span class="tag">Speaking Part 2</span><h2 class="t sm">Feedback, then try again</h2></div>
+      <div class="btn-row" style="margin-top:14px">
+        <div class="seg" id="p2fbSeg"><button aria-pressed="true" data-s="0">Feedback for A</button><button aria-pressed="false" data-s="1">Feedback for B</button></div>
+      </div>
+    </div>
+    <div class="two rv d2" style="display:grid;grid-template-columns:1.1fr 1fr;gap:36px;flex:1">
+      <div class="steps" id="p2fbList"></div>
+      <div class="card" style="padding:34px 40px;display:flex;flex-direction:column;gap:20px;background:var(--yellow-50);border-color:var(--yellow-100)">
+        <span class="lbl">Re-deliver your weakest section</span>
+        <div class="pills"><span class="pill">Introduction</span><span class="pill">Context</span><span class="pill">Reasons</span><span class="pill">Feelings</span></div>
+        <p class="lead" style="font-size:32px">Choose one. Say it again with <b>more detail</b> and <b>one new expression</b>.</p>
+        <button class="timer" data-sec="60" aria-label="One-minute re-delivery timer"><i class="ic i-timer"></i><span>1:00</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slides 29–32 (Mistake Detective, one case per slide) are built from CASES in the script, here: -->
+<div id="casesHere" hidden></div>
+
+<!-- ===================== 33 · O–R–E–C ===================== -->
+<section class="slide" data-label="Part 3 strategy: O–R–E–C" data-time="Strategy total 12 min (this slide 1 min)"
+  data-notes="80–81'. Introduce the classroom framework (adapted from IELTS Advantage's answer-extension ideas). O–R–E normally gives enough development; C (contrast) adds nuance when it is relevant. Say clearly: this is a speaking scaffold, not an IELTS rule; examiners do not count the parts.">
+  <div class="fr" style="gap:30px">
+    <div class="rv d1"><span class="tag">Speaking Part 3</span><h2 class="t">O–R–E–C</h2></div>
+    <div class="orec rv d2">
+      <div class="ob O"><span class="L">O</span><b>Opinion</b><p>State your view clearly.</p></div>
+      <div class="ob R"><span class="L">R</span><b>Reason</b><p>Explain why.</p></div>
+      <div class="ob E"><span class="L">E</span><b>Example</b><p>Give a relevant, specific example.</p></div>
+      <div class="ob C"><span class="L">C</span><b>Contrast</b><p>Add another side, if appropriate.</p></div>
+    </div>
+    <div class="band rv d3" style="display:flex;gap:24px;align-items:center"><i class="ic i-bulb" style="width:56px;height:56px"></i><span>A flexible <b>scaffold</b>, not a formula. O + R + E is often enough.</span></div>
+  </div>
+</section>
+
+<!-- ===================== 34 · O–R–E–C MODEL: LABEL IT ===================== -->
+<section class="slide" id="s-label" data-label="O–R–E–C model: label it" data-time="~3 min"
+  data-notes="81–84'. Read the model aloud. Students label each sentence: tap the box to cycle O → R → E → C. Press Check (wrong labels get a red outline). Show answers (teacher mode) colours all four stages. Ask: Which sentence could you leave out and still have a good answer? (C, but it adds nuance.)">
+  <div class="fr" style="gap:22px">
+    <div class="hd rv d1">
+      <div><span class="tag">Speaking Part 3</span><h2 class="t sm">How does clothing reflect personality?</h2></div>
+    </div>
+    <p class="fb info rv d2" id="labFb" style="font-size:30px">Tap each box to label the sentence: O, R, E or C.</p>
+    <div class="sents rv d3" id="labList"></div>
+    <div class="ctl-row rv d4">
+      <div class="pills" style="gap:12px"><span class="lab O">O</span><span class="lab R">R</span><span class="lab E">E</span><span class="lab C">C</span></div>
+      <div class="btn-row">
+        <button class="btn k" id="labCheck"><i class="ic i-check"></i>Check</button>
+        <button class="btn t-only" id="labShow"><i class="ic i-eye"></i>Show answers</button>
+        <button class="btn" id="labReset"><i class="ic i-reset"></i>Retry</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 35 · GUIDED PRACTICE ===================== -->
+<section class="slide" id="s-guided" data-label="Guided practice: improve it together" data-time="~5 min"
+  data-notes="84–89'. Both students improve the weak answer together using the four stems. One student writes (or you type what they say). Then compare with the teacher version (teacher mode → Show a version). Accept any answer that has a clear opinion, a reason and a relevant example.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Speaking Part 3</span><h2 class="t sm">Why do people dress differently for different occasions?</h2></div>
+    <div class="weak rv d2" style="margin-top:12px">"Because it's different. Like weddings."</div>
+    <div class="stems rv d3">
+      <div class="stem"><span class="lab O">O</span>Generally speaking, I think…</div>
+      <div class="stem"><span class="lab R">R</span>The main reason is that…</div>
+      <div class="stem"><span class="lab E">E</span>For example, …</div>
+      <div class="stem"><span class="lab C">C</span>However, this isn't always the case because…</div>
+    </div>
+    <div class="bs rv d4" style="grid-template-columns:1fr;flex:1">
+      <div><label for="guidedTa">Our improved answer</label><textarea id="guidedTa" placeholder="Generally speaking, I think…"></textarea></div>
+    </div>
+    <div class="ctl-row rv d5">
+      <div class="key" id="guidedKey" style="flex:1"><b>One possible version</b>Generally speaking, I think people dress to suit the situation they are in. The main reason is that each occasion has its own expectations: at a wedding, looking presentable shows respect for the couple. For example, most guests dress up in a suit or an elegant dress. However, this isn't always the case, because at a beach wedding, a suit could make you overdressed.</div>
+      <button class="btn" id="guidedClear"><i class="ic i-reset"></i>Clear</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 36 · SUPPORTING STRATEGIES ===================== -->
+<section class="slide" data-label="Strategies that help" data-time="~2 min"
+  data-notes="89–91'. Six supporting strategies (ideas from IELTS Advantage's Part 3 advice, examples are our own). Tap a card (or 1–6) to show an example. Stress the last one: thinking-time phrases are fine once, not at the start of every answer.">
+  <div class="fr" style="gap:24px">
+    <div class="rv d1"><span class="tag">Speaking Part 3</span><h2 class="t sm">Six strategies that help</h2></div>
+    <div class="strat rv d2">
+      <button class="sc tap"><b><span class="disc xs">1</span>Paraphrase when useful</b><span class="why">Use your own words, not the examiner's.</span><span class="say">"dress differently" → "adjust their clothes to the situation"</span><span class="tapme">Tap for an example</span></button>
+      <button class="sc tap"><b><span class="disc xs">2</span>Explain why</b><span class="why">Every opinion needs a reason.</span><span class="say">"…because they want to show respect."</span><span class="tapme">Tap for an example</span></button>
+      <button class="sc tap"><b><span class="disc xs">3</span>Give relevant examples</b><span class="why">Specific, everyday and on topic.</span><span class="say">"For instance, at a job interview most people wear a blazer."</span><span class="tapme">Tap for an example</span></button>
+      <button class="sc tap"><b><span class="disc xs">4</span>Make concessions</b><span class="why">Show you see the other side.</span><span class="say">"Having said that, trends can also be fun."</span><span class="tapme">Tap for an example</span></button>
+      <button class="sc tap"><b><span class="disc xs">5</span>Ask for clarification</b><span class="why">It's fine to check the question.</span><span class="say">"Sorry, do you mean fashion in general or in my country?"</span><span class="tapme">Tap for an example</span></button>
+      <button class="sc tap warn"><b><span class="disc xs" style="background:var(--red);color:#fff">6</span>Thinking time: sparingly</b><span class="why">Once is fine. Every answer? No.</span><span class="say">"That's an interesting question… I'd say…"</span><span class="tapme">Tap for an example</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 37 · SURVIVAL STRATEGIES ===================== -->
+<section class="slide" data-label="When it gets difficult" data-time="~1 min"
+  data-notes="91–92'. Students guess what to say in each situation before you tap (or press 1–5) to reveal. These are flexible strategies, not memorised openings: don't start every answer with a filler and don't repeat the examiner's whole question.">
+  <div class="fr" style="gap:24px">
+    <div class="rv d1"><span class="tag">Speaking Part 3</span><h2 class="t sm">When it gets difficult…</h2></div>
+    <div class="surv rv d2">
+      <button class="sv tap"><span class="d"><span class="disc xs">1</span>You don't understand the question.</span><span class="r"><i>What could you say?</i><span>"Could you repeat the question, please?"</span></span></button>
+      <button class="sv tap"><span class="d"><span class="disc xs">2</span>You need a moment.</span><span class="r"><i>What could you say?</i><span>"That's an interesting question. I'd say…"</span></span></button>
+      <button class="sv tap"><span class="d"><span class="disc xs">3</span>You don't know much about it.</span><span class="r"><i>What could you say?</i><span>"I'm not entirely sure, but I imagine…"</span></span></button>
+      <button class="sv tap"><span class="d"><span class="disc xs">4</span>You have no example.</span><span class="r"><i>What could you do?</i><span>Use a plausible everyday example: "Imagine someone who…"</span></span></button>
+      <button class="sv tap"><span class="d"><span class="disc xs">5</span>Your answer is too short.</span><span class="r"><i>What could you do?</i><span>Ask yourself: "Why?" "Can I give an example?"</span></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- Slides 38–43 (three Part 3 questions, two slides each) are built from PQ in the script, here: -->
+<div id="pqHere" hidden></div>
+
+<!-- ===================== 44 · MINI MOCK ===================== -->
+<section class="slide" id="s-mock" data-label="Exit: mini mock test" data-time="Exit total 8 min (this slide ~4 min)"
+  data-notes="112–116'. Each student answers ONE of the three Part 3 questions, chosen at random (Draw a question). The second draw never repeats the first. About one minute per answer (start the timer). You are the examiner: listen, don't help. Use the checklist on the next slide for both students.">
+  <div class="fr" style="gap:24px">
+    <div class="hd rv d1">
+      <div><span class="tag">Exit assessment</span><h2 class="t sm">Mini mock test</h2></div>
+      <div class="seg" id="mockSeg" style="margin-top:14px"><button aria-pressed="true" data-s="0">Student A</button><button aria-pressed="false" data-s="1">Student B</button></div>
+    </div>
+    <div class="mock rv d2">
+      <div class="mock-q" aria-live="polite"><small id="mockWho">Student A · Part 3</small><p class="qbig" id="mockQ">Ready when you are.</p><p>Answer in about one minute. Opinion, reason, example (and contrast, if relevant).</p></div>
+      <div style="display:flex;flex-direction:column;gap:22px;justify-content:center">
+        <button class="btn y" id="mockDraw" style="font-size:38px;justify-content:center"><i class="ic i-shuffle"></i>Draw a question</button>
+        <button class="timer big" data-sec="60" aria-label="One-minute answer timer" style="align-self:center"><i class="ic i-mic"></i><span>1:00</span></button>
+        <button class="btn" id="mockReset" style="justify-content:center"><i class="ic i-reset"></i>Reset draws</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 45 · CHECKLIST + REFLECTION ===================== -->
+<section class="slide" id="s-check" data-label="Exit: checklist and reflection" data-time="~4 min"
+  data-notes="116–120'. Tick the criteria each student met in the mini mock (switch A/B). Give one piece of targeted feedback each. Then both students answer the reflection question aloud. This checklist is a lesson-specific formative check, not an official IELTS band score.">
+  <div class="fr" style="gap:22px">
+    <div class="hd rv d1">
+      <div><span class="tag">Exit assessment</span><h2 class="t sm">Did the answer…?</h2></div>
+      <div class="btn-row" style="margin-top:14px">
+        <div class="seg" id="ckSeg"><button aria-pressed="true" data-s="0">Student A</button><button aria-pressed="false" data-s="1">Student B</button></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 320px;gap:30px;align-items:center" class="rv d2">
+      <div class="cl" id="ckList"></div>
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center">
+        <span class="lbl">Completed criteria</span>
+        <div class="done-n" id="ckN">0 <small>/ 6</small></div>
+        <button class="btn sm" id="ckReset"><i class="ic i-reset"></i>Reset</button>
+      </div>
+    </div>
+    <div class="refl rv d3"><span class="lbl" style="display:block;margin-bottom:6px">Reflect</span>What was your most common Part 3 mistake today, and what will you do differently next time?</div>
+    <p class="fb info rv d4" style="font-size:24px">A classroom checklist for today's lesson, not an official IELTS band score.</p>
+  </div>
+</section>
+
+<!-- ===================== 46 · HOMEWORK ===================== -->
+<section class="slide" data-label="Homework" data-time="No class time"
+  data-notes="Set the homework. Worksheet exercises 3, 5 and 7 (pp. 80–81). Recording: three Part 3 answers, then listen back for missing reasons and examples. Online practice: the clothing-speaking-practice.html file in this lesson folder (flashcards, build the answer, Mistake Detective).">
+  <div class="fr" style="gap:30px">
+    <div class="rv d1"><span class="tag">After class</span><h2 class="t">Practise at <em>home</em></h2></div>
+    <div class="hw rv d2">
+      <div class="card hwi"><span class="disc">1</span><p><b>Worksheet</b>Exercise 3 (unscramble), Exercise 5 (adjectives), Exercise 7 (although).</p></div>
+      <div class="card hwi"><span class="disc">2</span><p><b>Record yourself</b>Answer the three Part 3 questions. Listen: any missing reasons or examples?</p></div>
+      <div class="card hwi"><span class="disc">3</span><p><b>Online practice</b>Flashcards · Build the answer · Mistake Detective</p></div>
+      <div class="card hwi" style="background:var(--yellow-50);border-color:var(--yellow-100)"><span class="disc k">✓</span><p><b>Remember</b>Opinion → Reason → Example → (Contrast)</p></div>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-12-you-can.png@@" alt="" style="right:110px;top:46px;height:170px">
+</section>
+
+</div>
+</div>
+
+<!-- Presenter chrome -->
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 46</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="teacherBtn" aria-pressed="false" aria-label="Teacher mode: notes, timing and answer keys">TEACHER</button>
+  <button class="nb" id="notesBtn" aria-pressed="false" aria-label="Toggle teacher notes">NOTES</button>
+  <button class="nb" id="answersBtn" aria-pressed="false" aria-label="Show or hide answer keys (teacher mode)" disabled>ANSWERS</button>
+  <button class="nb" id="resetBtn" aria-label="Reset the activity on this slide">RESET</button>
+  <button id="fsBtn" aria-label="Toggle full screen">⛶</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle">Notes</b><span class="time" id="notesTime"></span><div id="notesText"></div><div class="help">← → or Space: slides · 1–9: reveal · T: timer · R: reset slide · M: teacher mode · N: notes · A: answers · F: full screen</div></div>
+<script>
+/* ===========================================
+   STAGE SCALING: fit 1920×1080 to the window
+   =========================================== */
+var stage=document.getElementById('stage'),SCALE=1;
+(function(){
+  function fit(){
+    SCALE=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform='translate('+(innerWidth-1920*SCALE)/2+'px,'+(innerHeight-1080*SCALE)/2+'px) scale('+SCALE+')';
+  }
+  addEventListener('resize',fit);fit();
+})();
+
+/* ===========================================
+   HELPERS + SESSION STATE (sessionStorage, optional)
+   =========================================== */
+var KEY='ise-l14-clothing';
+var S={};
+try{S=JSON.parse(sessionStorage.getItem(KEY))||{}}catch(e){S={}}
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function $$(sel,root){return[].slice.call((root||document).querySelectorAll(sel))}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function range(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function norm(s){return String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[-–]/g,' ').replace(/\s+/g,' ').replace(/^[\s"'.,!?;:]+|[\s"'.,!?;:]+$/g,'').trim()}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function onReset(sec,fn){sec._reset=fn}
+function mk(html){var d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild}
+stage.addEventListener('scroll',function(e){var t=e.target;if(t.scrollTop||t.scrollLeft){t.scrollTop=0;t.scrollLeft=0}},true);
+
+/* ===========================================
+   PICTURES: drawn from the garment sprite (a photo in _build/assets/photos replaces each one)
+   =========================================== */
+function u(id,x,y,w,h,c){return'<use href="#g-'+id+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'+(c?' style="color:'+c+'"':'')+'/>'}
+function tx(x,y,s,size,fill,anchor){return'<text x="'+x+'" y="'+y+'" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="800" font-size="'+(size||40)+'" fill="'+(fill||'#1E201F')+'" text-anchor="'+(anchor||'middle')+'">'+s+'</text>'}
+function svg(body,vb){return'<svg viewBox="'+(vb||'0 0 600 440')+'" aria-hidden="true"><rect width="100%" height="100%" fill="#FFFBEA"/>'+body+'</svg>'}
+var INK='#1E201F',Y='#F6CC16',GOLD='#B08C06',G2='#DCDEDD',G5='#454847',RED='#D2483B',WH='#fff';
+var PIC={
+  'outfit-casual':svg(u('trousers',160,150,180,180,G5)+u('tee',150,0,200,190,Y)+u('sneaker',14,196,140,140,WH)+u('sneaker',346,196,140,140,WH),'0 0 500 330'),
+  'outfit-smart':svg(u('trousers',160,150,180,180,G2)+u('tee',150,6,200,180,WH)+u('blazer',144,-4,212,200,GOLD)+u('shoe',14,200,140,140,G5)+u('shoe',346,200,140,140,G5),'0 0 500 330'),
+  'outfit-formal':svg(u('trousers',160,150,180,180,G5)+u('blazer',144,-4,212,200,INK)+u('tie',220,12,60,60,RED)+u('shoe',14,200,140,140,INK)+u('shoe',346,200,140,140,INK)+u('spark',420,30,50,50,GOLD),'0 0 500 330'),
+  'fit-my-style':svg(u('hanger',60,10,220,220)+u('tee',60,110,220,270,Y)+'<rect x="330" y="80" width="230" height="110" rx="34" fill="'+INK+'"/><path d="M370 188l-14 34 44-34z" fill="'+INK+'"/>'+tx(445,150,'So me!',46,Y)+u('ok',395,240,120,120)),
+  'express-my-personality':svg(u('tee',20,80,180,210,RED)+u('tee',210,80,180,210,Y)+u('tee',400,80,180,210,G2)+u('spark',150,70,46,46,GOLD)+u('spark',350,60,36,36,GOLD)+tx(110,360,'bold',38)+tx(300,360,'cheerful',38)+tx(490,360,'calm',38)),
+  'put-together-a-look':svg(u('shirt',10,100,170,170,WH)+tx(196,205,'+',70)+u('trousers',212,100,170,170,G5)+tx(398,205,'+',70)+u('shoe',412,100,170,170,GOLD)+'<rect x="150" y="320" width="300" height="80" rx="40" fill="'+INK+'"/>'+tx(300,374,'= one look',40,Y)),
+  'dress-up':svg(u('tee',30,100,200,230,G2)+'<path d="M250 220H330M310 196 336 220 310 244" fill="none" stroke="'+INK+'" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>'+u('blazer',346,80,230,250,G5)+u('tie',436,96,50,70,RED)+u('spark',540,60,50,50,GOLD)+u('spark',340,70,34,34,GOLD)+tx(130,390,'every day',34,'#5E6160')+tx(460,390,'a special day',34)),
+  'easy-to-mix-and-match':svg('<path d="M110 190 300 250M300 190V250M490 190 300 250" stroke="'+GOLD+'" stroke-width="6" stroke-dasharray="14 10" fill="none"/>'+u('tee',30,20,160,170,Y)+u('shirt',220,20,160,170,WH)+u('hoodie',410,20,160,170,G2)+u('trousers',215,236,170,190,INK)+u('ok',40,300,80,80)+u('ok',480,300,80,80)),
+  'go-to-outfit':svg([20,135,250,365,480].map(function(x,i){return u('trousers',x,170,100,130,G5)+u('tee',x,86,100,110,WH)+tx(x+50,70,['Mon','Tue','Wed','Thu','Fri'][i],30)}).join('')+'<rect x="130" y="330" width="340" height="80" rx="40" fill="'+Y+'"/>'+tx(300,384,'Again! ✓',40)),
+  'feel-at-ease':svg(u('hoodie',50,60,290,330,G2)+u('smile',380,70,160,160)+tx(460,300,'Ahh…',46)+tx(460,354,'so comfy',36,'#5E6160')),
+  'enhance-an-elegant-appearance':svg(u('dress',160,40,280,360,INK)+'<path d="M262 118Q300 150 338 118" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round"/>'+u('heel',430,290,150,130,RED)+u('spark',80,80,70,70,GOLD)+u('spark',460,60,56,56,GOLD)+u('spark',100,280,40,40,GOLD)),
+  'presentable':svg(u('shirt',30,60,290,300,WH)+u('tie',100,90,150,150,GOLD)+u('ok',350,96,64,64)+tx(430,144,'clean',40,INK,'start')+u('ok',350,186,64,64)+tx(430,234,'neat',40,INK,'start')+u('ok',350,276,64,64)+tx(430,324,'ironed',40,INK,'start')),
+  'overdress':svg('<path d="M10 410 70 300H530L590 410Z" fill="#FBEDEB" stroke="'+RED+'" stroke-width="5"/><path d="M150 300 120 410M300 300V410M450 300 480 410M40 355H560" stroke="'+RED+'" stroke-width="4" opacity=".5"/>'+u('basket',60,170,200,200)+u('blazer',320,60,230,270,INK)+u('tie',410,76,50,70,RED)+u('warn',490,20,90,90)+tx(170,80,'A picnic…',40)+tx(170,130,'in a suit?',40,RED)),
+  'dress-to-the-nines':svg(u('dress',40,50,250,350,RED)+u('blazer',300,60,250,280,INK)+u('tie',400,78,50,70,Y)+u('spark',20,30,60,60,GOLD)+u('spark',270,20,50,50,GOLD)+u('spark',540,40,46,46,GOLD)+u('spark',270,330,40,40,GOLD)+u('spark',540,330,60,60,GOLD)+tx(420,410,'★ ★ ★',36,GOLD)),
+  'fit-like-a-glove':svg(u('glove',30,80,240,270,Y)+tx(300,250,'=',90)+u('blazer',330,60,250,290,G5)+u('ok',500,300,90,90)+tx(300,412,'a perfect fit',36))
+};
+function picHTML(slug,photo,alt){return photo?'<img src="'+photo+'" alt="'+esc(alt)+'">':'<div role="img" aria-label="'+esc(alt)+'" style="width:100%;height:100%">'+PIC[slug]+'</div>'}
+
+/* ===========================================
+   DATA: 12 TARGET EXPRESSIONS (teacher-created examples)
+   [ ] marks the expression inside the example sentence.
+   =========================================== */
+var CAT={style:'Personal style',comfort:'Comfort & versatility',formal:'Formality & appearance'};
+var WORDS=[
+ {p:'fit my style',slug:'fit-my-style',photo:'@@photo:fit-my-style@@',cat:'style',st:'<b>FIT</b> my <b>STYLE</b>',m:'match the kind of clothes I like',vi:'hợp với phong cách của tôi',ex:'Simple black jackets really [fit my style].',f:'something + fits + my / your / her style',note:'Also natural: suit my style.',cap:'A T-shirt that matches my taste.',q:[['If a shirt fits your style, do you like that kind of shirt?','Yes.'],['Is "fit my style" about the size of the clothes?','No. It\'s about your taste.']],def:'Match the kind of clothes you personally like.'},
+ {p:'express my personality',slug:'express-my-personality',photo:'@@photo:express-my-personality@@',cat:'style',st:'ex<b>PRESS</b> my per·son·<b>AL</b>·i·ty',m:'show who I am through what I wear',vi:'thể hiện cá tính của tôi',ex:'I wear bright colours to [express my personality].',f:'wear / use + something + to express my personality',note:'Change the possessive: express their / her personality.',cap:'Different colours, different people.',q:[['Do your clothes say something about you?','Yes.'],['Does everyone express their personality in the same way?','No. People choose different styles.']],def:'Show who you are through the clothes you wear.'},
+ {p:'put together a look',slug:'put-together-a-look',photo:'@@photo:put-together-a-look@@',cat:'style',st:'put to<b>GETH</b>·er a <b>LOOK</b>',m:'choose different pieces and combine them into one outfit',vi:'phối đồ thành một bộ trang phục',ex:'I [put together a simple look] with a white shirt and black trousers.',f:'put together + a look / an outfit · put a look together',note:'Collocation: put together + a look / an outfit.',cap:'Shirt + trousers + shoes = one look.',q:[['Do you use one piece or several pieces?','Several pieces.'],['Do you always need new clothes to put together a look?','No. You can combine clothes you already have.']],def:'Choose different pieces of clothing and combine them into one outfit.'},
+ {p:'dress up',slug:'dress-up',photo:'@@photo:dress-up@@',cat:'formal',st:'dress <b>UP</b>',m:'wear more formal or special clothes than usual',vi:'ăn diện, mặc đẹp hơn thường ngày',ex:'We all [dressed up] for my cousin\'s graduation.',f:'dress up + for + occasion · dress up + in + clothes',note:'dress up FOR a wedding · dress up IN a suit',cap:'Everyday clothes → special-day clothes.',q:[['Do you dress up to go to sleep?','No. For special occasions.'],['Are your clothes more special than usual?','Yes.']],def:'Wear more formal or special clothes than usual, for an event.'},
+ {p:'easy to mix and match',slug:'easy-to-mix-and-match',photo:'@@photo:easy-to-mix-and-match@@',cat:'comfort',st:'<b>EA</b>·sy to <b>MIX</b> and <b>MATCH</b>',m:'can be worn with many other clothes',vi:'dễ phối đồ',ex:'A plain white shirt is [easy to mix and match].',f:'be + easy to mix and match (with + clothes)',note:'Neutral colours (black, white, grey) are usually easy to mix and match.',cap:'One pair of trousers, many tops.',q:[['Can you wear it with only one top?','No. With many different tops.'],['Are plain, neutral colours usually easy to mix and match?','Yes.']],def:'Can be worn with many different pieces of clothing.'},
+ {p:'go-to outfit',slug:'go-to-outfit',photo:'@@photo:go-to-outfit@@',cat:'style',st:'<b>GO</b>-to <b>OUT</b>·fit',m:'the clothes you choose most often because they always work',vi:'bộ đồ "ruột", bộ hay mặc nhất',ex:'Jeans and a hoodie are my [go-to outfit] at the weekend.',f:'my go-to outfit (for + situation)',note:'Also: my go-to jacket / go-to shoes.',cap:'The same outfit, again and again.',q:[['Do you wear your go-to outfit rarely?','No. Very often.'],['Do you need to think hard before you choose it?','No. It\'s an easy choice.']],def:'The clothes you choose most often, because they always work.'},
+ {p:'feel at ease',slug:'feel-at-ease',photo:'@@photo:feel-at-ease@@',cat:'comfort',st:'feel at <b>EASE</b>',m:'feel relaxed and comfortable',vi:'cảm thấy thoải mái, dễ chịu',ex:'I [feel at ease] in loose cotton clothes.',f:'feel at ease + in + clothing',note:'Also: feel at ease with / around people.',cap:'Soft clothes, relaxed feeling.',q:[['If you feel at ease, are you nervous?','No. You\'re relaxed.'],['Do tight, uncomfortable shoes help you feel at ease?','Probably not.']],def:'Feel relaxed and comfortable, not nervous.'},
+ {p:'enhance an elegant appearance',slug:'enhance-an-elegant-appearance',photo:'@@photo:enhance-an-elegant-appearance@@',cat:'formal',st:'en<b>HANCE</b> an <b>EL</b>·e·gant ap<b>PEAR</b>·ance',m:'make someone look more stylish and graceful',vi:'tôn lên vẻ thanh lịch',ex:'A well-cut coat can [enhance an elegant appearance].',f:'clothes / colours + enhance + an elegant appearance',note:'Formal. In conversation, "create a more elegant look" sounds more natural.',cap:'Simple, stylish and graceful.',q:[['Does it make you look better or worse?','Better: more stylish.'],['Is this phrase formal or casual?','Formal. In speaking, "look more elegant" is more natural.']],def:'Make someone look more stylish and graceful (a formal phrase).'},
+ {p:'presentable',slug:'presentable',photo:'@@photo:presentable@@',cat:'formal',st:'pre<b>SENT</b>·a·ble',m:'clean, neat and suitable for other people to see',vi:'chỉn chu, tươm tất',ex:'I iron my shirt so I look [presentable] at work.',f:'look / be + presentable (for + event)',note:'Adjective. Presentable ≠ expensive.',cap:'Clean, neat and ironed.',q:[['Is a presentable outfit always expensive?','No. It\'s clean and neat.'],['Is a dirty T-shirt presentable for an interview?','No.']],def:'Clean, neat and suitable for other people to see.'},
+ {p:'overdress',slug:'overdress',photo:'@@photo:overdress@@',cat:'formal',st:'o·ver<b>DRESS</b>',m:'wear clothes that are too formal for the situation',vi:'ăn mặc quá trang trọng',ex:'I [overdressed] for the party: everyone else wore jeans.',f:'overdress (for + event) · be overdressed',note:'Opposite: underdress / be underdressed.',cap:'Too formal for a picnic.',q:[['If you wear a suit to the beach, are you overdressed?','Yes.'],['Is overdressing usually a good feeling?','No. It can feel awkward.']],def:'Wear much more formal clothing than the situation requires.'},
+ {p:'dress to the nines',slug:'dress-to-the-nines',photo:'@@photo:dress-to-the-nines@@',cat:'formal',st:'dress to the <b>NINES</b>',m:'wear your most elegant, fancy clothes',vi:'diện thật lộng lẫy',ex:'Everyone was [dressed to the nines] at the gala dinner.',f:'be + dressed to the nines · dress to the nines',note:'Idiom: always "nines", never "nine".',cap:'The fanciest clothes you have.',q:[['Are you wearing casual home clothes?','No. Very elegant clothes.'],['Is it stronger than "dress up"?','Yes. Much more.']],def:'Wear your most elegant, fancy clothes (an idiom).'},
+ {p:'fit like a glove',slug:'fit-like-a-glove',photo:'@@photo:fit-like-a-glove@@',cat:'comfort',st:'fit like a <b>GLOVE</b>',m:'fit perfectly: exactly the right size and shape',vi:'vừa như in',ex:'These running shoes [fit like a glove].',f:'clothes + fit(s) + (someone) + like a glove',note:'This jacket fits (me) like a glove.',cap:'The right size and shape.',q:[['If clothes fit like a glove, are they uncomfortable?','No. They fit perfectly.'],['Is it about style or about size and shape?','Size and shape.']],def:'Fit perfectly: the size and shape are exactly right.'}
+];
+function exHTML(s){return esc(s).replace(/\[(.+?)\]/g,'<b>$1</b>')}
+
+/* Slides 05–16: one slide per expression */
+(function(){
+  var anchor=$('wordsHere');
+  WORDS.forEach(function(w,i){
+    var long=w.p.length>20;
+    var dots=WORDS.map(function(_,j){return'<i'+(j===i?' class="cur"':'')+'></i>'}).join('');
+    var sec=mk('<section class="slide w-slide" data-label="Expression '+(i+1)+' of 12: '+esc(w.p)+'" data-time="~55 sec"'+
+      ' data-notes="'+esc('Point at the picture: What can you see? Elicit the meaning BEFORE you tap Meaning (or press 1). Model the stress (Listen) and drill it: chorally, then individually. Read the example. Show the form. Ask the two check questions (2, 3) and wait for answers before you reveal them.'+(w.note?' Note: '+w.note:''))+'">'+
+      '<div class="fr" style="gap:22px">'+
+        '<div class="hd rv d1"><div><span class="tag">Meaning, form &amp; use</span><span class="tag src">'+esc(CAT[w.cat])+'</span></div><div class="wnav" aria-hidden="true" style="margin-top:16px">'+dots+'</div></div>'+
+        '<div class="wgrid rv d2">'+
+          '<div class="wpic"><div class="pic">'+picHTML(w.slug,w.photo,w.cap)+'</div><div class="cap">'+esc(w.cap)+'</div></div>'+
+          '<div class="wbody">'+
+            '<p class="wphr"'+(long?' style="font-size:58px"':'')+'>'+esc(w.p)+'</p>'+
+            '<div class="wtop"><span class="wst">'+w.st+'</span><button class="btn sm say"><i class="ic i-sound"></i>Listen</button></div>'+
+            '<button class="wrow mean-hide tap" aria-label="Reveal the meaning"><small>Meaning</small><div class="m-body"><p>'+esc(w.m)+'</p><p class="vi">'+esc(w.vi)+'</p></div></button>'+
+            '<div class="wrow"><small>Example</small><p class="ex">'+exHTML(w.ex)+'</p></div>'+
+            '<div class="wrow"><small>Form &amp; use</small><div><p>'+esc(w.f)+'</p>'+(w.note?'<p class="note">'+esc(w.note)+'</p>':'')+'</div></div>'+
+            '<div class="ccqs">'+w.q.map(function(q){return'<button class="ccq tap"><span class="q">'+esc(q[0])+'</span><span class="hint">Answer</span><span class="a">'+esc(q[1])+'</span></button>'}).join('')+'</div>'+
+          '</div>'+
+        '</div>'+
+      '</div></section>');
+    sec.querySelector('.say').onclick=function(){speak(w.p+'. '+w.ex.replace(/[\[\]]/g,''))};
+    anchor.parentNode.insertBefore(sec,anchor);
+  });
+})();
+
+/* ===========================================
+   03 · FIREBALL: four categories, visible 3-second countdown
+   =========================================== */
+var FIRE=[
+ {em:'🧥',name:'Clothing items',ex:'e.g. blazer, hoodie, cardigan',words:['T-shirt','shirt','blouse','jeans','trousers','shorts','skirt','dress','jacket','blazer','hoodie','cardigan','sweater','coat','suit','uniform','pyjamas','tank top']},
+ {em:'👟',name:'Shoes & accessories',ex:'e.g. sneakers, belt, scarf',words:['sneakers','boots','sandals','high heels','slippers','loafers','belt','tie','scarf','hat','cap','gloves','watch','necklace','earrings','handbag','sunglasses','backpack']},
+ {em:'✨',name:'Adjectives for clothes',ex:'e.g. casual, elegant, loose',words:['casual','formal','comfortable','stylish','elegant','loose','tight','baggy','soft','warm','trendy','colourful','plain','smart','fashionable','old-fashioned','waterproof','cosy']},
+ {em:'🎩',name:'Occasions to dress up for',ex:'e.g. a wedding, a job interview',words:['wedding','job interview','graduation','birthday party','Tet','prom','business meeting','gala dinner','presentation','first date','concert','conference','anniversary','year-end party','engagement party']}
+];
+(function(){
+  var sec=$('s-fire'),cats=$('fCats'),ring=$('fRing'),n=$('fN'),bank=$('fBank'),cur=-1,iv=null,sc={A:0,B:0};
+  cats.innerHTML=FIRE.map(function(c,i){return'<button data-i="'+i+'" aria-pressed="false"><span class="em">'+c.em+'</span>'+esc(c.name)+'</button>'}).join('');
+  function set(i){
+    cur=i;var c=FIRE[i];
+    $$('button',cats).forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});
+    $('fEm').textContent=c.em;$('fTopic').textContent=c.name;$('fHint').textContent='Category '+(i+1)+' of 4';$('fEx').textContent=c.ex;
+    bank.innerHTML=c.words.map(function(w){return'<span class="pill">'+esc(w)+'</span>'}).join('');
+    stop();n.textContent='3';
+  }
+  function stop(){clearInterval(iv);iv=null;ring.classList.remove('run','out')}
+  function go(){
+    if(cur<0)set(0);
+    stop();void ring.offsetWidth;
+    var left=3;n.textContent=left;ring.classList.add('run');
+    iv=setInterval(function(){left--;if(left>0){n.textContent=left}else{clearInterval(iv);iv=null;n.textContent='Time!';ring.classList.add('out')}},1000);
+  }
+  cats.onclick=function(e){var b=e.target.closest('button');if(b)set(+b.dataset.i)};
+  $('fCatch').onclick=go;
+  sec.tKey=go;
+  $$('[data-pt]',sec).forEach(function(b){b.onclick=function(){sc[b.dataset.pt]++;$('f'+b.dataset.pt).textContent=sc[b.dataset.pt]}});
+  $('fBankBtn').onclick=function(){var on=bank.style.display==='none';bank.style.display=on?'flex':'none';this.classList.toggle('open',on)};
+  onReset(sec,function(){stop();cur=-1;sc={A:0,B:0};$('fA').textContent=0;$('fB').textContent=0;n.textContent='3';$('fEm').textContent='🔥';$('fTopic').textContent='Ready?';$('fHint').textContent='Choose a category';$('fEx').textContent='Catch · say one word · throw';bank.innerHTML='';bank.style.display='none';$('fBankBtn').classList.remove('open');$$('button',cats).forEach(function(b){b.setAttribute('aria-pressed','false')})});
+})();
+
+/* ===========================================
+   04 · CONTEXT: three outfits
+   =========================================== */
+(function(){
+  var O=[{slug:'outfit-casual',photo:'@@photo:outfit-casual@@',name:'Casual',fit:'Coffee shop',alt:'A yellow T-shirt, dark trousers and white sneakers'},
+         {slug:'outfit-smart',photo:'@@photo:outfit-smart@@',name:'Smart casual',fit:'Interview',alt:'A blazer over a white T-shirt, light trousers and loafers'},
+         {slug:'outfit-formal',photo:'@@photo:outfit-formal@@',name:'Formal',fit:'Wedding',alt:'A dark suit with a red tie and black shoes'}];
+  var P=['Coffee shop','Interview','Wedding'];
+  var box=$('outfits');
+  box.innerHTML=O.map(function(o,i){return'<div class="outfit"><div class="pic">'+picHTML(o.slug,o.photo,o.alt)+'</div><b>'+(i+1)+' · '+esc(o.name)+'</b><div class="where">'+P.map(function(p){return'<button data-ok="'+(p===o.fit)+'">'+p+'</button>'}).join('')+'</div></div>'}).join('');
+  box.onclick=function(e){var b=e.target.closest('.where button');if(!b)return;b.classList.add(b.dataset.ok==='true'?'ok':'no')};
+  onReset($('s-ctx'),function(){$$('.where button',box).forEach(function(b){b.classList.remove('ok','no')})});
+})();
+
+/* ===========================================
+   17 · SORT the 12 expressions
+   =========================================== */
+(function(){
+  var sec=$('s-sort'),bank=$('sortBank'),cols=$('sortCols'),fb=$('sortFb'),sel=null;
+  var COLS=[['style','Personal style','put together + a look / an outfit'],['comfort','Comfort & versatility','feel at ease IN + clothes · fit (someone) like a glove'],['formal','Formality & appearance','dress up FOR + an occasion']];
+  cols.innerHTML=COLS.map(function(c){return'<button class="col3" data-c="'+c[0]+'"><h3>'+esc(c[1])+'</h3><small style="font-size:22px;font-weight:700;color:var(--gray-600)">'+esc(c[2])+'</small><div class="slot"></div></button>'}).join('');
+  function build(){
+    bank.innerHTML='';sel=null;
+    $$('.slot',cols).forEach(function(s){s.innerHTML=''});
+    shuffle(range(WORDS.length)).forEach(function(i){var b=document.createElement('button');b.className='chip';b.textContent=WORDS[i].p;b.dataset.i=i;bank.appendChild(b)});
+    fb.className='fb info';fb.textContent='Tap an expression, then tap its group.';$('sortScore').textContent='0 / 12';
+  }
+  function pick(ch){if(sel)sel.classList.remove('sel');sel=(sel===ch)?null:ch;if(sel)sel.classList.add('sel')}
+  sec.addEventListener('click',function(e){
+    var ch=e.target.closest('.chip');
+    if(ch){e.stopPropagation();ch.classList.remove('ok','bad');pick(ch);return}
+    var col=e.target.closest('.col3');
+    if(col&&sel){sel.classList.remove('sel','ok','bad');col.querySelector('.slot').appendChild(sel);sel=null}
+  });
+  $('sortCheck').onclick=function(){
+    var ok=0;
+    $$('.col3',cols).forEach(function(c){$$('.chip',c).forEach(function(ch){var r=WORDS[+ch.dataset.i].cat===c.dataset.c;ch.classList.toggle('ok',r);ch.classList.toggle('bad',!r);if(r)ok++})});
+    $('sortScore').textContent=ok+' / 12';
+    var left=$$('.chip',bank).length;
+    fb.className='fb '+(ok===12?'ok':'bad');
+    fb.textContent=ok===12?'Perfect! All 12 are in the right group.':(left?left+' still to sort. ':'')+'Move the red ones and check again.';
+  };
+  $('sortShow').onclick=function(){
+    $$('.chip',sec).forEach(function(ch){var c=WORDS[+ch.dataset.i].cat;cols.querySelector('[data-c="'+c+'"] .slot').appendChild(ch);ch.classList.remove('sel','bad');ch.classList.add('ok')});
+    $('sortScore').textContent='12 / 12';fb.className='fb ok';fb.textContent='Answer key shown.';
+  };
+  $('sortReset').onclick=build;onReset(sec,build);build();
+})();
+
+/* ===========================================
+   18 · GAP-FILL (lesson plan, Activity A)
+   =========================================== */
+var GAP=[
+ {s:'My black trousers are ___ because I can pair them with almost anything.',a:['easy to mix and match'],show:'easy to mix and match'},
+ {s:'I usually ___ for weddings, but not for casual dinners.',a:['dress up'],near:{'dressed up':'Almost: "usually" needs the present simple: dress up.'},show:'dress up'},
+ {s:'This tailored jacket ___; the shoulders and sleeves are perfect.',a:['fits like a glove','fits me like a glove'],near:{'fit like a glove':'Almost: "this jacket" is singular, so: fits like a glove.'},show:'fits like a glove'},
+ {s:'My ___ is a white T-shirt with loose trousers.',a:['go to outfit'],show:'go-to outfit'},
+ {s:"I don't want to ___ at a picnic, so I'll wear something simple.",a:['overdress','be overdressed','look overdressed'],near:{'overdressed':'Almost: after "want to" use the base form: overdress (or: be overdressed).','dress up':'Close in meaning, but the sentence says it would be TOO formal: overdress.'},show:'overdress'}
+];
+(function(){
+  var sec=$('s-gap'),list=$('gapList'),fb=$('gapFb');
+  $('gapBank').innerHTML=shuffle(['easy to mix and match','dress up','fit like a glove','go-to outfit','overdress']).map(function(w){return'<span class="pill">'+w+'</span>'}).join('');
+  list.innerHTML=GAP.map(function(g,i){var p=esc(g.s).split('___');return'<div class="gq" data-i="'+i+'"><span class="disc sm">'+(i+1)+'</span><div style="flex:1"><p>'+p[0]+'<input aria-label="Gap '+(i+1)+'" autocomplete="off" spellcheck="false">'+p[1]+'</p><span class="msg"></span></div></div>'}).join('');
+  function rows(){return $$('.gq',list)}
+  function check(){
+    var ok=0;
+    rows().forEach(function(r){
+      var g=GAP[+r.dataset.i],inp=r.querySelector('input'),v=norm(inp.value),m=r.querySelector('.msg');
+      r.classList.remove('ok','bad','rev');
+      if(!v){m.textContent='Write an answer.';r.classList.add('bad');return}
+      if(g.a.indexOf(v)>-1){ok++;r.classList.add('ok');m.textContent='Correct!'}
+      else{r.classList.add('bad');m.textContent=(g.near&&g.near[v])||'Not quite. Check the meaning and the form.'}
+    });
+    $('gapScore').textContent=ok+' / 5';
+    fb.className='fb '+(ok===5?'ok':'bad');fb.textContent=ok===5?'5 out of 5. Well done!':'Fix the red sentences, then check again.';
+  }
+  $('gapCheck').onclick=check;
+  list.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+  $('gapShow').onclick=function(){rows().forEach(function(r){var g=GAP[+r.dataset.i];r.querySelector('input').value=g.show;r.classList.remove('ok','bad');r.classList.add('rev');r.querySelector('.msg').textContent='Answer: '+g.show});fb.className='fb info';fb.textContent='Answer key shown.'};
+  function reset(){rows().forEach(function(r){r.classList.remove('ok','bad','rev');r.querySelector('input').value='';r.querySelector('.msg').textContent=''});$('gapScore').textContent='0 / 5';fb.className='fb info';fb.textContent='Type the expression in the right form.'}
+  $('gapReset').onclick=reset;onReset(sec,reset);
+})();
+
+/* ===========================================
+   20 · FLASHCARDS: definition → expression, A/B turns
+   =========================================== */
+(function(){
+  var sec=$('s-fc'),fc=$('fc');
+  function init(){S.fc={order:range(WORDS.length),i:0,open:false,a:0,b:0,got:[]}}
+  if(!S.fc||!S.fc.order||S.fc.order.length!==WORDS.length)init();
+  function explainer(i){return Math.floor(i/3)%2?'B':'A'}
+  function render(){
+    var f=S.fc,w=WORDS[f.order[f.i]],ex=explainer(f.i),gu=ex==='A'?'B':'A';
+    $('fcDef').textContent=w.def;$('fcExp').textContent=w.p;$('fcEx').innerHTML=exHTML(w.ex);
+    fc.classList.toggle('open',f.open);
+    $('fcCount').innerHTML=(f.i+1)+' <small>/ '+WORDS.length+'</small>';
+    $('fcTurn').innerHTML='Explainer: <b>Student '+ex+'</b><br>Guesser: Student '+gu;
+    $('fcA').textContent=f.a;$('fcB').textContent=f.b;
+    var got=f.got.indexOf(f.i)>-1;$('fcPoint').disabled=got;$('fcPoint').innerHTML='<i class="ic i-check"></i>'+(got?'Point given':'Point for '+gu);
+    $('fcPrev').disabled=f.i===0;$('fcNext').disabled=f.i===WORDS.length-1;
+    save();
+  }
+  function flip(){S.fc.open=!S.fc.open;render()}
+  fc.onclick=flip;$('fcFlip').onclick=flip;
+  $('fcNext').onclick=function(){if(S.fc.i<WORDS.length-1){S.fc.i++;S.fc.open=false;render()}};
+  $('fcPrev').onclick=function(){if(S.fc.i>0){S.fc.i--;S.fc.open=false;render()}};
+  $('fcPoint').onclick=function(){var f=S.fc;if(f.got.indexOf(f.i)>-1)return;f.got.push(f.i);if(explainer(f.i)==='A')f.b++;else f.a++;render()};
+  $('fcShuffle').onclick=function(){var f=S.fc;f.order=shuffle(f.order);f.i=0;f.open=false;f.got=[];render()};
+  $('fcReset').onclick=function(){init();render()};
+  onReset(sec,function(){init();render()});
+  render();
+})();
+
+/* ===========================================
+   22 · PART 1 QUICK FIRE (worksheet p. 82)
+   =========================================== */
+var P1=[
+ {q:'What type of clothing do you like?',m:'I generally prefer casual clothes because they help me feel at ease. Although I sometimes follow fashion trends, I usually choose pieces that fit my style.'},
+ {q:'Do you follow fashion trends? Why or why not?',m:"Not really. I like looking at new styles online, but I rarely buy trendy clothes because they go out of fashion so quickly. Although some trends are fun, I'd rather buy pieces that are easy to mix and match."},
+ {q:'How do you choose clothes for special occasions?',m:'It depends on the event. For a wedding, I usually dress up in something presentable, like a shirt and a blazer, because I want to show respect. Although I prefer comfortable clothes, I try not to overdress for small parties.'}
+];
+(function(){
+  var sec=$('s-p1');
+  function init(){S.p1={i:0,swap:false}}
+  if(!S.p1)init();
+  function render(){
+    var p=S.p1,x=P1[p.i];
+    $('p1Num').textContent='Question '+(p.i+1)+' of 3';$('p1Q').textContent=x.q;
+    $('p1Help').innerHTML='<span>Answer</span>→<span>because…</span>→<span>(Although…)</span>';
+    $('p1Key').innerHTML='<b>Teacher model</b>'+esc(x.m);
+    var ex=p.swap?'B':'A',ca=p.swap?'A':'B';
+    $('p1Roles').innerHTML='<span class="role"><span class="disc k">'+ex+'</span>Examiner: ask the question</span><span class="role"><span class="disc">'+ca+'</span>Candidate: 2–3 sentences</span>';
+    $('p1Prev').disabled=p.i===0;$('p1Next').disabled=p.i===P1.length-1;
+    var t=sec.querySelector('.timer');if(t&&t.reset)t.reset();
+    save();
+  }
+  $('p1Prev').onclick=function(){S.p1.i--;render()};
+  $('p1Next').onclick=function(){S.p1.i++;render()};
+  $('p1Swap').onclick=function(){S.p1.swap=!S.p1.swap;render()};
+  onReset(sec,function(){init();render()});
+  sec._render=render;
+})();
+
+/* ===========================================
+   Checklists per student (A/B): Part 1 feedback, Part 2 feedback, exit checklist
+   =========================================== */
+function studentChecks(segId,listId,key,items,opts){
+  opts=opts||{};
+  var seg=$(segId),list=$(listId);
+  function init(){S[key]={s:0,v:[items.map(function(){return false}),items.map(function(){return false})]}}
+  if(!S[key]||!S[key].v||S[key].v[0].length!==items.length)init();
+  function render(){
+    var st=S[key];
+    $$('button',seg).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.s===st.s)});
+    list.innerHTML=items.map(function(t,i){var on=st.v[st.s][i];return'<button class="check'+(opts.mini?' mini':'')+(on?' open':'')+'" data-i="'+i+'" aria-pressed="'+on+'"><span class="box"><i class="ic i-check"></i></span>'+t+'</button>'}).join('');
+    if(opts.count)opts.count(st.v[st.s].filter(Boolean).length);
+    save();
+  }
+  seg.onclick=function(e){var b=e.target.closest('button');if(b){S[key].s=+b.dataset.s;render()}};
+  list.onclick=function(e){var b=e.target.closest('.check');if(!b)return;var st=S[key];st.v[st.s][+b.dataset.i]=!st.v[st.s][+b.dataset.i];render()};
+  var api={reset:function(){init();render()},render:render};
+  render();return api;
+}
+(function(){
+  var a=studentChecks('p1fbSeg','p1fbList','p1fb',['<span><b>Relevant</b>: answered the exact question.</span>','<span><b>Developed</b>: gave a reason (and maybe a contrast).</span>','<span><b>Natural</b>: sounded like speaking, not a script.</span>']);
+  onReset($('s-p1fb'),a.reset);
+  var b=studentChecks('p2fbSeg','p2fbList','p2fb',['<span><b>Specific description</b>: what it looks like.</span>','<span><b>Clear order</b>: introduction → context → reasons → feelings.</span>','<span><b>Reasons with detail</b>: because… / so…</span>','<span><b>Natural vocabulary</b>: lesson expressions used naturally.</span>']);
+  onReset($('s-p2fb'),b.reset);
+  var c=studentChecks('ckSeg','ckList','exit',['Answers the exact question','States a clear viewpoint','Explains at least one reason','Includes a relevant example','Uses clothing vocabulary naturally','Adds a contrast when relevant'],{count:function(n){$('ckN').innerHTML=n+' <small>/ 6</small>'}});
+  $('ckReset').onclick=function(){var st=S.exit;st.v[st.s]=st.v[st.s].map(function(){return false});c.render()};
+  onReset($('s-check'),c.reset);
+})();
+
+/* ===========================================
+   25 · PART 2 MODEL: clickable highlights
+   =========================================== */
+(function(){
+  var sec=$('s-p2m'),wrap=$('p2m');
+  function sync(){var on=$$('.hlb',sec).filter(function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.dataset.k});wrap.dataset.on=on.join(' ')}
+  $$('.hlb',sec).forEach(function(b){b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');sync()}});
+  sec.numKey=function(n){var b=$$('.hlb',sec)[n-1];if(b){b.click();return true}};
+  onReset(sec,function(){$$('.hlb',sec).forEach(function(b){b.setAttribute('aria-pressed','false')});sync()});
+})();
+
+/* ===========================================
+   26 · PART 2 PLAN: keyword-only boxes per student
+   =========================================== */
+var CUES=['Describe a piece of clothing you enjoy wearing.','Talk about a special outfit you wore for an event.'];
+(function(){
+  var sec=$('s-plan'),seg=$('planSeg'),box=$('planBoxes');
+  var F=[['Introduction','what it is'],['Context','when · where · how often'],['Reason 1','comfort / function'],['Reason 2','design / colour'],['Reason 3','emotional value'],['Feelings','how you feel']];
+  var MODEL=[['navy blazer · 2 years ago','presentations · formal dinners · not every day','fits like a glove','mix & match · several looks','fits my style · simple, elegant','confident · at ease'],
+             ["cousin's wedding · last year",'light-grey suit · white shirt','dress up · show respect','tailored · fits like a glove','photos · elegant look','confident · a bit nervous']];
+  function init(){S.plan={s:0,v:[F.map(function(){return''}),F.map(function(){return''})]}}
+  if(!S.plan)init();
+  function wc(s){var m=String(s).trim().match(/[^\s·,/]+/g);return m?m.length:0}
+  function render(){
+    var p=S.plan;
+    $$('button',seg).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.s===p.s)});
+    $('planCard').textContent='Student '+(p.s?'B':'A')+': '+CUES[p.s];
+    box.innerHTML=F.map(function(f,i){return'<div class="pbox"><label for="pl'+i+'">'+f[0]+'<span>'+f[1]+'</span></label><input id="pl'+i+'" data-i="'+i+'" autocomplete="off" placeholder="keywords…" value="'+esc(p.v[p.s][i])+'"></div>'}).join('');
+    $$('input',box).forEach(warn);save();
+  }
+  function warn(inp){var n=wc(inp.value);inp.parentNode.classList.toggle('warn',n>5);inp.parentNode.querySelector('label span').textContent=n>5?'Too long: keywords only!':F[+inp.dataset.i][1]}
+  box.addEventListener('input',function(e){var i=e.target.dataset.i;if(i==null)return;S.plan.v[S.plan.s][+i]=e.target.value;warn(e.target);save()});
+  seg.onclick=function(e){var b=e.target.closest('button');if(b){S.plan.s=+b.dataset.s;render()}};
+  $('planModel').onclick=function(){S.plan.v[S.plan.s]=MODEL[S.plan.s].slice();render()};
+  $('planClear').onclick=function(){S.plan.v[S.plan.s]=F.map(function(){return''});render()};
+  onReset(sec,function(){init();render()});
+  render();
+})();
+
+/* ===========================================
+   27 · PART 2 SPEAK: listener taps expressions
+   =========================================== */
+(function(){
+  var sec=$('s-speak'),seg=$('spSeg'),chips=$('spChips');
+  function init(){S.sp={s:0,v:[[],[]]}}
+  if(!S.sp)init();
+  function render(){
+    var p=S.sp,me=p.s?'B':'A',other=p.s?'A':'B';
+    $$('button',seg).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.s===p.s)});
+    $('spCard').textContent='Student '+me+': '+CUES[p.s];
+    $('spListener').textContent='Student '+other+' listens: tap each expression you hear';
+    chips.innerHTML=WORDS.map(function(w,i){return'<button class="xchip" data-i="'+i+'" aria-pressed="'+(p.v[p.s].indexOf(i)>-1)+'">'+esc(w.p)+'</button>'}).join('');
+    var n=p.v[p.s].length;$('spCount').textContent=n?'Student '+me+' used '+n+' expression'+(n>1?'s':'')+'.':'';
+    save();
+  }
+  seg.onclick=function(e){var b=e.target.closest('button');if(b){S.sp.s=+b.dataset.s;var t=sec.querySelector('.timer');if(t.reset)t.reset();render()}};
+  chips.onclick=function(e){var b=e.target.closest('.xchip');if(!b)return;var a=S.sp.v[S.sp.s],i=+b.dataset.i,k=a.indexOf(i);if(k>-1)a.splice(k,1);else a.push(i);render()};
+  onReset(sec,function(){init();render()});
+  render();
+})();
+
+/* ===========================================
+   29–32 · MISTAKE DETECTIVE: identify first, then reveal
+   =========================================== */
+var MOPTS=['Too short','Too personal','No reason or example','Memorised phrases'];
+var CASES=[
+ {q:'How does clothing reflect personality?',w:'Because clothes show personality.',k:0,
+  why:'One short sentence that only repeats the question. There is no explanation and no example. Part 3 answers need development: aim for about 3–5 sentences.',
+  better:'I think clothing often reflects personality, because people choose colours and styles they feel comfortable in. For example, a creative person might put together a bold, colourful look, while a quieter person may prefer simple, neutral clothes.',
+  wrong:['It is short, but look again: is it about the speaker\'s own life?','It doesn\'t have a reason or example, true. But what is the BIGGEST problem? Count the sentences.','There are no special phrases here. It is simply very short.']},
+ {q:'Why do people dress differently for different occasions?',w:"Well, I always wear jeans and a T-shirt. Last week I went to my friend's birthday party and I wore my black jeans. My mum said I should wear a shirt, but I didn't, because I really like my jeans.",k:1,
+  why:'The whole answer is a story about the speaker. Part 3 asks about people in general. A personal example is fine, but only to support a general idea.',
+  better:"Generally, people adjust their clothes to match what each situation expects. At work or at a wedding, looking presentable shows respect, whereas at home people care more about feeling at ease. Personally, I'm the same: I dress up for formal events, but I live in jeans at the weekend.",
+  wrong:['It is long enough. The problem is what it talks about.','There IS a reason ("because I like my jeans"). But whose reason is it?','The language is simple and natural. Look at the topic: me, or people in general?']},
+ {q:'Do you think fashion trends change too quickly?',w:'Yes, I think they change too quickly. It is not good. Fashion trends change very fast nowadays and I think it is bad.',k:2,
+  why:'There is a clear opinion, but it is repeated three times. The speaker never explains WHY trends change quickly or WHY that is a problem, and gives no example.',
+  better:"Yes, I'd say they do. The main reason is that social media shows people new styles every day, so brands release new collections very often. For instance, a jacket that looks fashionable in spring can feel out of date by the autumn.",
+  wrong:['It has three sentences, so length is not the main problem. Is there any "because" or "for example"?','It is about trends in general, not about the speaker\'s life.','The phrases are simple, not memorised. What is missing after the opinion?']},
+ {q:'How does clothing reflect personality?',w:'That\'s a very interesting question. Every coin has two sides. Clothing is the mirror of the soul and, as the saying goes, you are what you wear. In a nutshell, it depends.',k:3,
+  why:'Learned idioms and fillers that do not answer the question. Examiners notice pre-learned language. "It depends" needs an explanation: depends on what?',
+  better:"I think clothing can say quite a lot about someone. People usually pick styles that fit their personality, so a confident person might wear bold colours or unusual patterns. That said, it's not always reliable, since many people have to wear a uniform at work.",
+  wrong:['It has several sentences. Listen to HOW it sounds.','It isn\'t about the speaker\'s life at all.','True, there is no real reason or example. But why? What fills the answer instead?']}
+];
+(function(){
+  var anchor=$('casesHere');
+  var TIMES=['70–72\'','72–75\'','75–77\'','77–80\''];
+  CASES.forEach(function(c,i){
+    var dots=CASES.map(function(_,j){return'<i'+(j===i?' class="cur"':'')+'></i>'}).join('');
+    var sec=mk('<section class="slide s-case" data-label="Mistake Detective: case '+(i+1)+' of 4" data-time="'+(i===0?'Mistake clinic total 10 min (this slide ':'')+TIMES[i]+(i===0?')':'')+'"'+
+      ' data-notes="'+esc((i===0?'Teacher script: “Your English doesn’t need to sound more complicated. Your ideas need to become clearer. Let’s transform these short answers into developed arguments.” ':'')+'Read the question and the weak answer aloud. Students discuss: What’s wrong with this answer? They must choose a problem first; the diagnosis stays locked until they do (teacher mode can unlock it). Then reveal the diagnosis and read the stronger version. Ask: What did the stronger answer add?')+'">'+
+      '<div class="fr" style="gap:22px">'+
+        '<div class="hd rv d1"><div><span class="tag">Speaking Part 3</span><span class="tag tc">Mistake Detective</span><h2 class="t sm">Case '+(i+1)+': what\'s wrong?</h2></div><div class="case-dots" style="margin-top:16px">Case '+(i+1)+' of 4 '+dots+'</div></div>'+
+        '<div class="md rv d2">'+
+          '<div class="md-l"><span class="lbl">Examiner\'s question</span><p class="md-q">'+esc(c.q)+'</p><div class="weak" style="margin-top:14px">"'+esc(c.w)+'"</div><span class="lbl" style="margin-top:6px">What\'s the main problem?</span><div class="opts">'+MOPTS.map(function(o,j){return'<button class="opt" data-j="'+j+'"><span class="disc">'+String.fromCharCode(65+j)+'</span>'+o+'</button>'}).join('')+'</div><p class="fb" aria-live="polite"></p></div>'+
+          '<div style="display:flex;flex-direction:column;gap:16px;min-height:0">'+
+            '<div class="locked"><i class="ic i-search"></i>Choose a problem first.<br>Then reveal the diagnosis.</div>'+
+            '<div class="diag" aria-live="polite" style="display:none"><h4>Diagnosis · '+MOPTS[c.k]+'</h4><p>'+esc(c.why)+'</p><div class="better"><span class="lbl" style="display:block;color:var(--green)">A stronger answer</span>'+esc(c.better)+'</div></div>'+
+            '<div class="btn-row"><button class="btn k dg" disabled><i class="ic i-eye"></i>Show diagnosis</button><button class="btn sm t-only unl"><i class="ic i-eye"></i>Teacher: unlock</button></div>'+
+          '</div>'+
+        '</div>'+
+      '</div></section>');
+    var opts=$$('.opt',sec),fb=sec.querySelector('.fb'),dg=sec.querySelector('.dg'),diag=sec.querySelector('.diag'),lock=sec.querySelector('.locked');
+    function reveal(){lock.style.display='none';diag.style.display='flex';requestAnimationFrame(function(){diag.classList.add('show')})}
+    opts.forEach(function(b){b.onclick=function(){
+      var j=+b.dataset.j;dg.disabled=false;
+      if(j===c.k){b.classList.add('ok');fb.className='fb ok';fb.textContent='Yes! Now reveal the diagnosis.'}
+      else{b.classList.add('no');fb.className='fb bad';var wi=[0,1,2,3].filter(function(x){return x!==c.k}).indexOf(j);fb.textContent=c.wrong[wi]}
+    }});
+    dg.onclick=reveal;sec.querySelector('.unl').onclick=function(){dg.disabled=false;reveal()};
+    onReset(sec,function(){opts.forEach(function(b){b.classList.remove('ok','no')});fb.textContent='';fb.className='fb';dg.disabled=true;diag.classList.remove('show');diag.style.display='none';lock.style.display=''});
+    anchor.parentNode.insertBefore(sec,anchor);
+  });
+})();
+
+/* ===========================================
+   34 · O–R–E–C MODEL: label it
+   =========================================== */
+(function(){
+  var sec=$('s-label'),list=$('labList'),fb=$('labFb'),L=['O','R','E','C'];
+  var M=[['O',"I think clothing can reveal certain aspects of someone's personality."],['R','This is because people often choose colours and styles that express their identity.'],['E','For instance, someone who enjoys bright colours might want to stand out.'],['C',"However, clothing doesn't always reflect personality because people may have to follow a dress code."]];
+  var v=[-1,-1,-1,-1];
+  function render(){
+    list.innerHTML=M.map(function(m,i){var l=v[i]>-1?L[v[i]]:'';return'<div class="sent'+(l?' '+l:'')+'" data-i="'+i+'"><button class="lab'+(l?' '+l:'')+'" aria-label="Label sentence '+(i+1)+(l?': '+l:'')+'">'+(l||'?')+'</button><p>'+esc(m[1])+'</p></div>'}).join('');
+  }
+  list.onclick=function(e){var b=e.target.closest('.lab');if(!b)return;var i=+b.closest('.sent').dataset.i;v[i]=(v[i]+1)%4;render();b=list.querySelectorAll('.lab')[i];b.focus()};
+  $('labCheck').onclick=function(){var ok=0;$$('.sent',list).forEach(function(s,i){var r=v[i]>-1&&L[v[i]]===M[i][0];s.classList.toggle('wrong',!r);if(r)ok++});fb.className='fb '+(ok===4?'ok':'bad');fb.textContent=ok===4?'All four correct: Opinion → Reason → Example → Contrast.':ok+' of 4 correct. Change the red ones.'};
+  $('labShow').onclick=function(){v=M.map(function(m){return L.indexOf(m[0])});render();fb.className='fb ok';fb.textContent='Answer key shown.'};
+  function reset(){v=[-1,-1,-1,-1];render();fb.className='fb info';fb.textContent='Tap each box to label the sentence: O, R, E or C.'}
+  $('labReset').onclick=reset;onReset(sec,reset);render();
+})();
+(function(){var sec=$('s-guided');$('guidedTa').value=S.guided||'';$('guidedTa').oninput=function(){S.guided=this.value;save()};function c(){$('guidedTa').value='';S.guided='';save()}$('guidedClear').onclick=c;onReset(sec,c)})();
+
+/* ===========================================
+   38–43 · PART 3 PRACTICE: three worksheet questions (p. 84)
+   Model segments: [label, text]
+   =========================================== */
+var PQ=[
+ {q:'How does clothing reflect personality?',time:['92–95\'','95–98\''],
+  weak:'Yes, clothing reflects personality. For example, I like black.',
+  miss:'"Yes" doesn\'t answer a HOW question, and the example isn\'t explained: what does liking black show?',
+  target:'Give an opinion, explain HOW it works, and add a concrete example.',
+  scaf:[['O','I think clothing can reflect personality through…'],['R','This is because people often…'],['E','For example, someone who…'],['C','However, this isn\'t always accurate, since…']],
+  model:[['O',"I think clothing can reflect people's personality through their choice of colours, patterns and styles."],['R','This is because people often put together looks that express their individuality.'],['E','For example, someone who enjoys bold colours might want to appear creative and confident.'],['C',"However, this isn't always accurate, since people sometimes have to follow strict dress codes."]],
+  task:'<b>Student A</b>: point to O, R, E and C in the model.<br><b>Student B</b>: give your own answer with a <b>different example</b>.',
+  fup:'Can we always judge someone\'s personality from their clothes?'},
+ {q:'Why do people dress differently for different occasions?',time:['98–101\'','101–104\''],
+  weak:'Because occasions are different, so people wear different clothes.',
+  miss:'It just repeats the question in a circle. Why are occasions different? What do people want to show?',
+  target:'Move from personal preference to social expectations.',
+  scaf:[['O','People usually adjust their clothes to…'],['R','The main reason is that they want to…'],['E','For instance, at a wedding / at work…'],['C','In contrast, when they\'re relaxing…']],
+  model:[['O','People usually adjust their clothing to match the expectations of different situations.'],['E','For instance, they may dress up for weddings or job interviews'],['R','because they want to look presentable and show respect.'],['C',"In contrast, when they're relaxing with friends, they often prefer casual clothes that help them feel at ease."],['O',"So, I'd say clothing serves both practical and social purposes."]],
+  task:'Cover the model. Both students answer again.<br><b>Student A</b>: use a <b>wedding</b> example. <b>Student B</b>: use a <b>workplace</b> example.',
+  fup:'Do you think formal dress codes are still necessary?'},
+ {q:'Do you think fashion trends change too quickly?',time:['104–107\'','107–112\''],debate:true,
+  weak:'Yes. Too quickly. I don\'t like it. My friends buy new clothes every week, they are crazy.',
+  miss:'Very short ideas, only about the speaker\'s friends, and no explanation of WHY trends move fast or why it matters.',
+  target:'Evaluate both sides and reach a clear judgement.',
+  scaf:[['O','To some extent, yes. I think…'],['R','This is mainly because social media / fast fashion…'],['E','For example, an outfit that…'],['C','Having said that, changing trends also…']],
+  model:[['O','To some extent, yes.'],['R',"I think social media and fast-fashion brands have made trends change much faster than before. As a result, some people feel pressured to buy new clothes regularly, even when their old clothes are still in good condition."],['E',"For example, an outfit that becomes popular online might disappear from people's feeds within a few weeks."],['C',"Having said that, changing trends also allow people to explore different styles, so I don't think it's entirely negative."]],
+  fup:'How might fast fashion affect the environment?'}
+];
+(function(){
+  var anchor=$('pqHere');
+  var NAMES={O:'Opinion',R:'Reason',E:'Example',C:'Contrast'};
+  PQ.forEach(function(x,i){
+    var n=i+1;
+    /* Slide A: weak sample + brainstorm + optional scaffold */
+    var a=mk('<section class="slide" data-label="Part 3 · Question '+n+': think first" data-time="'+(i===0?'Practice total 20 min (this slide ':'')+x.time[0]+(i===0?')':'')+'"'+
+      ' data-notes="'+esc('Read the weak sample aloud. Ask: What’s missing? Students answer, then tap (or press 1) to compare. Brainstorm for one minute (T): keywords only, each student in their own box. Differentiation: for a B1 student, open the O–R–E–C help (opinion + because + for example). For a B2 student, keep it closed and ask for a concession or comparison. Assess ideas (relevant, developed) separately from grammar.')+'">'+
+      '<div class="fr" style="gap:22px">'+
+        '<div class="hd rv d1"><div><span class="tag">Speaking Part 3</span><span class="tag src">Question '+n+' of 3</span><h2 class="t sm">'+esc(x.q)+'</h2></div><button class="timer" data-sec="60" style="margin-top:14px" aria-label="One-minute brainstorm timer"><i class="ic i-timer"></i><span>1:00</span></button></div>'+
+        '<div class="pq rv d2">'+
+          '<div class="pcol"><div class="weak" style="margin-top:16px">"'+esc(x.weak)+'"</div>'+
+            '<button class="card tap" style="padding:20px 26px;display:flex;flex-direction:column;gap:8px;width:100%"><span class="lbl">What\'s missing? Tap to check</span><span class="rev miss">'+esc(x.miss)+'</span></button>'+
+            '<div class="band" style="font-size:30px;padding:20px 28px"><b>Target:</b> '+esc(x.target)+'</div>'+
+          '</div>'+
+          '<div class="pcol">'+
+            '<div class="bs"><div><label>Student A · ideas</label><textarea data-k="a" placeholder="keywords…"></textarea></div><div><label>Student B · ideas</label><textarea data-k="b" placeholder="keywords…"></textarea></div></div>'+
+            '<button class="btn sm scbtn" aria-pressed="false" style="align-self:flex-start"><i class="ic i-bulb"></i>O–R–E–C help (optional)</button>'+
+            '<div class="scaf scaf-wrap">'+x.scaf.map(function(s){return'<div class="row"><span class="lab '+s[0]+'">'+s[0]+'</span>'+esc(s[1])+'</div>'}).join('')+'</div>'+
+          '</div>'+
+        '</div>'+
+      '</div></section>');
+    var scb=a.querySelector('.scbtn'),scw=a.querySelector('.scaf-wrap');
+    scb.onclick=function(){var on=scb.getAttribute('aria-pressed')!=='true';scb.setAttribute('aria-pressed',on);scw.classList.toggle('show',on)};
+    var tas=$$('textarea',a);S.bs=S.bs||{};
+    tas.forEach(function(t){var k=n+t.dataset.k;t.value=S.bs[k]||'';t.oninput=function(){S.bs[k]=t.value;save()}});
+    onReset(a,function(){scb.setAttribute('aria-pressed','false');scw.classList.remove('show');tas.forEach(function(t){t.value='';S.bs[n+t.dataset.k]=''});save()});
+    anchor.parentNode.insertBefore(a,anchor);
+
+    /* Slide B: model reveal + practice / debate + follow-up */
+    var modelHTML='<p class="mline">'+x.model.map(function(m){return'<span class="sg '+m[0]+'"><sup>'+m[0]+'</sup>'+esc(m[1])+'</span>'}).join(' ')+'</p>';
+    var right=x.debate?
+      '<div class="card" style="padding:24px 28px;display:flex;flex-direction:column;gap:16px"><div class="ctl-row"><span class="lbl">Mini debate</span><button class="timer" data-sec="60" aria-label="One-minute debate turn timer"><i class="ic i-timer"></i><span>1:00</span></button></div>'+
+        '<div class="deb"><div class="side-d a"><small>Student A argues</small><h4>Fashion moves too quickly.</h4></div><div class="side-d b"><small>Student B argues</small><h4>Fast trends encourage creativity.</h4></div></div>'+
+        '<div class="deb-steps" role="group" aria-label="Debate steps"><button aria-pressed="true">1 · A: reason + example</button><button aria-pressed="false">2 · B: reason + example</button><button aria-pressed="false">3 · A responds to B</button><button aria-pressed="false">4 · B responds to A</button></div>'+
+        '<p class="miss" style="font-size:24px">Respond with: "I see your point, but…" · "That may be true, however…"</p></div>'
+      :'<div class="task"><span class="lbl" style="display:block;margin-bottom:6px">Practice</span>'+x.task+'</div>';
+    var b=mk('<section class="slide" data-label="Part 3 · Question '+n+': model and follow-up" data-time="'+x.time[1]+'"'+
+      ' data-notes="'+esc((x.debate?'Mini debate: Student A argues that fashion moves too quickly; Student B argues that rapid trends encourage creativity. Each gives one reason and one example (1 minute each, T), then each responds to the other’s argument (step buttons show whose turn it is). Then reveal the model and compare. ':'Students try the practice task first, THEN tap the model (or press 1) to compare. Ask: Where is the O? the R? the E? Is the C needed? ')+'Finish with the follow-up question (press 2): the examiner often asks one, so answer it with O–R–E.')+'">'+
+      '<div class="fr" style="gap:22px">'+
+        '<div class="hd rv d1"><div><span class="tag">Speaking Part 3</span><span class="tag src">Question '+n+' of 3</span><h2 class="t sm">'+esc(x.q)+'</h2></div></div>'+
+        '<div class="pq rv d2">'+
+          '<div class="pcol"><button class="card curtain tap" style="padding:26px 32px;width:100%;flex:1;display:flex;flex-direction:column;gap:14px;justify-content:center" aria-label="Reveal the teacher model answer"><span class="cv"><i class="ic i-eye"></i>Teacher model: tap to reveal</span><span class="lbl">Teacher model</span>'+modelHTML+'<span class="pills" style="gap:10px">'+['O','R','E','C'].map(function(l){return'<span style="display:inline-flex;gap:8px;align-items:center;font-size:20px;font-weight:800"><span class="lab '+l+'" style="width:34px;height:34px;font-size:18px;border-radius:10px;border-width:3px">'+l+'</span>'+NAMES[l]+'</span>'}).join('')+'</span></button></div>'+
+          '<div class="pcol">'+right+
+            '<button class="fup tap"><i class="ic i-message"></i><p><small>Follow-up question</small><span class="sh">Tap to show the examiner\'s follow-up</span><span class="hid">'+esc(x.fup)+'</span></p></button>'+
+          '</div>'+
+        '</div>'+
+      '</div></section>');
+    if(x.debate){var st=$$('.deb-steps button',b);st.forEach(function(btn,k){btn.onclick=function(){st.forEach(function(o,m){o.setAttribute('aria-pressed',m===k)});var t=b.querySelector('.timer');if(t&&t.reset)t.reset()}});onReset(b,function(){st.forEach(function(o,m){o.setAttribute('aria-pressed',m===0)})})}
+    anchor.parentNode.insertBefore(b,anchor);
+  });
+})();
+
+/* ===========================================
+   44 · MINI MOCK: random draw, no repeat between students
+   =========================================== */
+(function(){
+  var sec=$('s-mock'),seg=$('mockSeg');
+  function init(){S.mock={s:0,q:[-1,-1]}}
+  if(!S.mock)init();
+  function render(){
+    var m=S.mock,who=m.s?'B':'A';
+    $$('button',seg).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.s===m.s)});
+    $('mockWho').textContent='Student '+who+' · Part 3';
+    $('mockQ').textContent=m.q[m.s]>-1?PQ[m.q[m.s]].q:'Ready when you are.';
+    save();
+  }
+  seg.onclick=function(e){var b=e.target.closest('button');if(b){S.mock.s=+b.dataset.s;var t=sec.querySelector('.timer');if(t.reset)t.reset();render()}};
+  $('mockDraw').onclick=function(){var m=S.mock,other=m.q[1-m.s];var pool=range(PQ.length).filter(function(i){return i!==other&&i!==m.q[m.s]});if(!pool.length)pool=range(PQ.length).filter(function(i){return i!==other});m.q[m.s]=pool[Math.floor(Math.random()*pool.length)];var t=sec.querySelector('.timer');if(t.reset)t.reset();render()};
+  $('mockReset').onclick=function(){init();render()};
+  onReset(sec,function(){init();render()});
+  render();
+})();
+</script>
+
+<script>
+/* ===========================================
+   DECK ENGINE (Lesson 08/12): navigation, .tap reveals, timers, notes, teacher mode
+   =========================================== */
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+function toggle(el,force){
+  var open=typeof force==='boolean'?force:!el.classList.contains('open');
+  el.classList.toggle('open',open);el.setAttribute('aria-pressed',open);
+}
+function tapsAll(){return[].slice.call(document.querySelectorAll('.tap'))}
+function saveTaps(){S.taps=tapsAll().map(function(el,i){return el.classList.contains('open')?i:-1}).filter(function(i){return i>-1});save()}
+function resetTaps(scope){scope.querySelectorAll('.tap').forEach(function(el){toggle(el,false)});saveTaps()}
+(function(){
+  var cur=0;
+  var count=$('count'),progress=$('progress'),notes=$('notes');
+  tapsAll().forEach(function(el,i){
+    toggle(el,(S.taps||[]).indexOf(i)>-1);
+    el.addEventListener('click',function(){toggle(el);saveTaps()});
+  });
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    slides[cur].classList.remove('active','visible');
+    cur=i;var s=slides[cur];
+    s.classList.add('active');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){s.classList.add('visible')})});
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    $('notesTitle').textContent=(cur+1)+' · '+(s.dataset.label||'');
+    $('notesTime').textContent=s.dataset.time||'';
+    $('notesText').textContent=s.dataset.notes||'';
+    if(s._render)s._render();
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+
+  /* Timers */
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  document.querySelectorAll('.timer').forEach(function(t){
+    t.left=+t.dataset.sec;t.label=t.querySelector('span');
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){
+        t.left--;t.label.textContent=fmt(t.left);
+        if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done')}
+      },1000);
+    };
+    t.addEventListener('click',t.toggle);
+  });
+
+  function resetSlide(i){
+    var s=slides[i];
+    resetTaps(s);
+    s.querySelectorAll('.timer').forEach(function(t){t.reset()});
+    if(s._reset)s._reset();
+  }
+
+  /* Teacher mode: notes + timing + answer keys */
+  var body=document.body;
+  function setTeacher(on){
+    body.classList.toggle('teacher',on);$('teacherBtn').setAttribute('aria-pressed',on);
+    $('answersBtn').disabled=!on;
+    if(!on){setAnswers(false);setNotes(false)}else{setNotes(true);setAnswers(true)}
+    S.teacher=on;save();
+  }
+  function setNotes(on){notes.hidden=!on;$('notesBtn').setAttribute('aria-pressed',on)}
+  function setAnswers(on){on=on&&body.classList.contains('teacher');body.classList.toggle('answers',on);$('answersBtn').setAttribute('aria-pressed',on)}
+  function fs(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+
+  /* Keyboard (ignored while typing in a field) */
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var tg=e.target,typing=tg.matches&&tg.matches('input,textarea,select');
+    if(typing)return;
+    var k=e.key,s=slides[cur],onBtn=tg.closest&&tg.closest('button');
+    if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!onBtn)){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){if(s.numKey&&s.numKey(+k))return;var t=s.querySelectorAll('.tap')[+k-1];if(t)t.click()}
+    else if(k==='r'||k==='R')resetSlide(cur);
+    else if(k==='t'||k==='T'){if(s.tKey){s.tKey();return}var tm=s.querySelector('.timer');if(tm)tm.toggle()}
+    else if(k==='m'||k==='M')setTeacher(!body.classList.contains('teacher'));
+    else if(k==='n'||k==='N')setNotes(notes.hidden);
+    else if(k==='a'||k==='A')setAnswers(!body.classList.contains('answers'));
+    else if(k==='f'||k==='F')fs();
+  });
+
+  $('prev').onclick=function(){show(cur-1)};
+  $('next').onclick=function(){show(cur+1)};
+  $('teacherBtn').onclick=function(){setTeacher(!body.classList.contains('teacher'))};
+  $('notesBtn').onclick=function(){setNotes(notes.hidden)};
+  $('answersBtn').onclick=function(){setAnswers(!body.classList.contains('answers'))};
+  $('resetBtn').onclick=function(){resetSlide(cur)};
+  $('fsBtn').onclick=fs;
+
+  /* Swipe (ignored when the swipe starts on an interactive element) */
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,input,textarea')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+
+  var controls=$('controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);addEventListener('touchstart',wake,{passive:true});wake();
+
+  if(S.teacher)setTeacher(true);
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(start>0?start-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>

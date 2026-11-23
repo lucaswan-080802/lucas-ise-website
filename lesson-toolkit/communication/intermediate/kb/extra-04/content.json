@@ -1,0 +1,70 @@
+{
+  "lesson": {
+    "number": "E4",
+    "title": "Communicating with *caution* & impact",
+    "subtitle": "Soften your message, highlight what matters, negotiate politely",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · swipe or use the arrows",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "complete", "sorting", "quiz", "speaking"],
+  "settings": {
+    "flashcards": { "mixed": true },
+    "speaking": { "seconds": 45, "record": true }
+  },
+
+  "vocab": [
+    { "word": "might want to", "meaning_vi": "có lẽ nên (gợi ý nhẹ nhàng)", "definition_en": "A soft way to suggest something. (We ___ cancel it.)", "example": "We might want to cancel the subscription." },
+    { "word": "it seems", "meaning_vi": "có vẻ như", "definition_en": "Makes an opinion sound less certain.", "example": "It seems a little expensive for our budget." },
+    { "word": "could consider", "meaning_vi": "có thể cân nhắc", "definition_en": "Suggest an option without forcing it.", "example": "We could consider another plan." },
+    { "word": "perhaps", "meaning_vi": "có lẽ", "definition_en": "Maybe; makes a suggestion softer.", "example": "Perhaps you could let your manager know as soon as possible." },
+    { "word": "I'm afraid", "meaning_vi": "tôi e rằng (báo tin không vui một cách lịch sự)", "definition_en": "A polite start before bad news.", "example": "I'm afraid I'm not feeling well enough to come in today.", "alt": ["im afraid"] },
+    { "word": "what concerns me most is", "meaning_vi": "điều tôi lo nhất là", "definition_en": "Points the listener to your main worry.", "example": "What concerns me most is the monthly cost." },
+    { "word": "the thing is", "meaning_vi": "vấn đề là", "definition_en": "Introduces the important point.", "example": "The thing is, flight prices have become much higher." },
+    { "word": "the reason I'd rather", "meaning_vi": "lý do tôi muốn … hơn", "definition_en": "Explains why you prefer one option. (___ wait is that…)", "example": "The reason I'd rather wait is that we don't have enough savings.", "alt": ["the reason i would rather"] },
+    { "word": "I see your point, but", "meaning_vi": "tôi hiểu ý bạn, nhưng", "definition_en": "Disagree politely.", "example": "I see your point, but perhaps we could wait." },
+    { "word": "find a compromise", "meaning_vi": "tìm cách dung hòa / thỏa hiệp", "definition_en": "Agree on a middle solution.", "example": "Could we find a compromise?" }
+  ],
+
+  "sentences": [
+    { "full": "We might want to cancel the subscription.", "gapWord": "might want to" },
+    { "full": "It seems a little expensive for our budget.", "gapWord": "It seems" },
+    { "full": "We could consider postponing the holiday.", "gapWord": "could consider" },
+    { "full": "I'm afraid I might need to take sick leave today.", "gapWord": "I'm afraid" },
+    { "full": "What concerns me most is our limited budget.", "gapWord": "What concerns me most" },
+    { "full": "The thing is, flight prices have become much higher.", "gapWord": "The thing is" },
+    { "full": "I see your point, but perhaps we could wait.", "gapWord": "I see your point" },
+    { "full": "Could we find a compromise?", "gapWord": "compromise" }
+  ],
+
+  "sorting": [
+    { "prompt": "Does the word soften the message or make it stronger?", "groups": {
+      "Softens / less direct": ["may", "might", "perhaps", "could", "it seems", "probably", "I think"],
+      "Makes an opinion stronger": ["definitely", "must", "absolutely"]
+    } }
+  ],
+
+  "questions": [
+    { "prompt": "Streaming. Which speaker sounds more diplomatic?", "options": ["\"This subscription is too expensive. Cancel it.\"", "\"It seems a little expensive. Perhaps we could consider a cheaper plan.\""], "answer": "\"It seems a little expensive. Perhaps we could consider a cheaper plan.\"", "explanation": "*It seems*, *a little*, *perhaps* and *could* make the message softer." },
+    { "prompt": "Budget. Which speaker sounds more diplomatic?", "options": ["\"We must stop spending money on this.\"", "\"We might want to set aside some money before making that purchase.\""], "answer": "\"We might want to set aside some money before making that purchase.\"", "explanation": "*Might want to* is a suggestion; *must* sounds like an order." },
+    { "prompt": "Calling in sick. Which speaker sounds more diplomatic?", "options": ["\"I'm sick. I'm not coming.\"", "\"I'm afraid I'm feeling under the weather, so I might need to take sick leave today.\""], "answer": "\"I'm afraid I'm feeling under the weather, so I might need to take sick leave today.\"", "explanation": "*I'm afraid* and *might need to* sound polite. The short version is fine for a close friend, but not for a manager." },
+    { "prompt": "Does direct language always sound rude?", "options": ["Yes, always", "No, it depends on the listener and the situation"], "answer": "No, it depends on the listener and the situation", "explanation": "With friends, in emergencies or when you give clear instructions, direct language is normal." },
+    { "prompt": "Which is the best professional version of \"This app is useless.\"?", "options": ["This app is absolutely useless.", "I'm not sure this app meets our needs.", "You must delete this app."], "answer": "I'm not sure this app meets our needs.", "explanation": "*I'm not sure* softens the opinion. *Absolutely* and *must* make it stronger." },
+    { "prompt": "What does \"What concerns me most is the monthly cost\" do?", "options": ["It makes the speaker sound unsure.", "It highlights the speaker's main concern.", "It ends the conversation."], "answer": "It highlights the speaker's main concern.", "explanation": "Focus structures point the listener to the most important reason." },
+    { "prompt": "\"WE should cancel the subscription.\" Stress on WE means…", "options": ["We, not another team, should cancel it.", "Cancel it, don't keep it.", "This subscription, not another one."], "answer": "We, not another team, should cancel it.", "explanation": "The stressed word shows the contrast. Stress CANCEL to mean \"cancel, don't keep it\"." },
+    { "prompt": "Budget meeting: $2,000, exactly two options. Which pair is OVER budget?", "options": ["Team Dinner ($800) + New Office Chairs ($1,200)", "New Office Chairs ($1,200) + Online Training Course ($900)", "Gym Membership ($600) + Online Training Course ($900)"], "answer": "New Office Chairs ($1,200) + Online Training Course ($900)", "explanation": "$1,200 + $900 = $2,100, which is $100 over the budget." }
+  ],
+
+  "speakingPrompts": [
+    "Calling in sick · You have a fever and will miss an important presentation. Tell your manager and suggest another plan.",
+    "Calling in sick · Now tell a colleague who is also your friend.",
+    "Monthly budget · Your household expenses are increasing. Suggest cutting costs to your flatmate.",
+    "Streaming · A subscription is becoming too expensive. Suggest a cheaper plan to your manager.",
+    "A tough week · Several deadlines have increased your workload. Ask your manager for more time on one of them.",
+    "In the hospital · You are recovering. Ask your manager for more time off and offer a plan for your return.",
+    "Smart home tech · A device costs more than your budget. Ask the shop assistant politely about a cheaper option.",
+    "Disagree politely · Your manager wants a costly subscription, but your team has limited savings. Disagree and highlight your concern."
+  ]
+}

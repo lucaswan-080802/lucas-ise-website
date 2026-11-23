@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Extra 4 — Communicating with Caution &amp; Impact · Intermediate 1</title>
+<!-- SOURCE FILE. Edit this, then run: perl _build/build.pl  (inlines fonts, icons and photos from _build/assets into ../index.html, so it works offline).
+     -->
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;src:url(@@assets/BeVietnamPro-Regular.ttf@@) format("truetype")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url(@@assets/BeVietnamPro-SemiBold.ttf@@) format("truetype")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;font-display:swap;src:url(@@assets/BeVietnamPro-Bold.ttf@@) format("truetype")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;font-display:swap;src:url(@@assets/BeVietnamPro-ExtraBold.ttf@@) format("truetype")}
+
+/* ISE TOKENS: yellow / ink / cream only (no blues) */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-200:#FBE89A; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB;
+  /* O–R–E–C stage colours */
+  --o:#F6CC16; --o-50:#FEF6DA; --r:#1E201F; --r-50:#EAECEB; --e:#3E9C5E; --e-50:#E4F3E8; --c:#D2483B; --c-50:#FBEDEB;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* FIXED 16:9 STAGE */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck-controls,.notes,.progress{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ICONS: offline SVG masks */
+.ic{display:inline-block;flex:none;width:60px;height:60px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.i-timer{--m:url(@@assets/ic-timer.svg@@)}.i-eye{--m:url(@@assets/ic-eye.svg@@)}.i-eyeoff{--m:url(@@assets/ic-eyeoff.svg@@)}
+.i-shuffle{--m:url(@@assets/ic-shuffle.svg@@)}.i-reset{--m:url(@@assets/ic-reset.svg@@)}.i-check{--m:url(@@assets/ic-check.svg@@)}.i-x{--m:url(@@assets/ic-x.svg@@)}
+.i-left{--m:url(@@assets/ic-left.svg@@)}.i-right{--m:url(@@assets/ic-right.svg@@)}.i-highlighter{--m:url(@@assets/ic-highlighter.svg@@)}.i-book{--m:url(@@assets/ic-book.svg@@)}
+.i-bulb{--m:url(@@assets/ic-bulb.svg@@)}.i-users{--m:url(@@assets/ic-users.svg@@)}.i-zap{--m:url(@@assets/ic-zap.svg@@)}.i-hand{--m:url(@@assets/ic-hand.svg@@)}
+.i-message{--m:url(@@assets/ic-message.svg@@)}.i-pencil{--m:url(@@assets/ic-pencil.svg@@)}.i-clipboard{--m:url(@@assets/ic-clipboard.svg@@)}
+.i-repeat{--m:url(@@assets/ic-repeat.svg@@)}.i-help{--m:url(@@assets/ic-help.svg@@)}.i-flip{--m:url(@@assets/ic-flip.svg@@)}
+.i-sound{--m:url(@@assets/ic-sound.svg@@)}.i-mic{--m:url(@@assets/ic-mic.svg@@)}.i-search{--m:url(@@assets/ic-search.svg@@)}.i-scale{--m:url(@@assets/ic-scale.svg@@)}
+
+/* SHARED COMPONENTS (Lesson 08/12) */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:disabled{cursor:default;opacity:.4}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.45)}
+.fr{position:absolute;inset:0;padding:60px 110px 96px;display:flex;flex-direction:column;gap:28px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.tag.tc{background:var(--gray-900);color:#fff;margin-left:12px}
+.tag.src{background:#fff;border:3px solid var(--gray-200);padding:5px 23px;margin-left:12px}
+.t{font-size:84px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:16px}
+.t.sm{font-size:68px;margin-top:12px}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:42px;line-height:1.35;color:var(--gray-700)}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:36px;box-shadow:var(--shadow-card)}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--ise-yellow);display:grid;place-items:center;font-size:44px;font-weight:800;flex:none}
+.disc.sm{width:60px;height:60px;font-size:30px}
+.disc.xs{width:48px;height:48px;font-size:24px}
+.disc.k{background:var(--gray-900);color:#fff}
+.band{background:var(--ise-yellow);border-radius:30px;font-size:44px;font-weight:600;padding:28px 44px;line-height:1.3}
+.pill{display:inline-block;font-size:36px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:12px 32px}
+.hl{background:var(--ise-yellow);padding:0 .2em;border-radius:.2em}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none}
+.pills{display:flex;flex-wrap:wrap;gap:16px}
+.lbl{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500)}
+h3.lbl{margin-bottom:4px}
+
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;letter-spacing:.02em;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:14px 30px;white-space:nowrap;transition:background .2s,border-color .2s,transform .12s var(--ease-out)}
+.btn .ic{width:36px;height:36px}
+.btn:hover{border-color:var(--gray-900)}
+.btn:active{transform:scale(.97)}
+.btn.y,.btn.open,.btn[aria-pressed="true"]{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.btn.k{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.k[aria-pressed="true"],.btn.k.open{background:var(--ise-yellow);border-color:var(--ise-yellow);color:var(--gray-900)}
+.btn.sm{font-size:24px;padding:9px 22px;gap:10px}
+.btn.sm .ic{width:28px;height:28px}
+.btn-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.ctl-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+.lift{transition:transform .12s var(--ease-out),box-shadow .2s var(--ease-out)}
+.lift:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(30,32,31,.16)}
+
+/* Reveal blocks: .tap toggles .open; [data-for] content appears */
+.rev{max-height:0;overflow:hidden;opacity:0;transition:opacity .3s,max-height .35s var(--ease-out)}
+.open>.rev,.open .rev.own,.rev.show{max-height:600px;opacity:1}
+
+.timer{display:inline-flex;align-items:center;gap:16px;font-size:44px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:14px 36px 14px 28px;font-variant-numeric:tabular-nums;transition:background .2s;align-self:flex-start}
+.timer .ic{width:44px;height:44px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+.timer.big{font-size:120px;padding:24px 70px 24px 56px;gap:30px}
+.timer.big .ic{width:100px;height:100px}
+
+.check{display:flex;align-items:center;gap:28px;padding:20px 32px;background:#fff;border:2px solid var(--gray-100);border-radius:30px;box-shadow:var(--shadow-card);font-size:36px;font-weight:600;width:100%;line-height:1.25}
+.check .box{width:58px;height:58px;border:5px solid var(--gray-900);border-radius:14px;flex:none;display:grid;place-items:center;transition:background .2s}
+.check .box .ic{width:34px;height:34px;opacity:0;transition:opacity .2s}
+.check.open{border-color:var(--ise-yellow)}
+.check.open .box{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.check.open .box .ic{opacity:1}
+.check.mini{font-size:28px;padding:12px 22px;gap:18px;border-radius:22px}
+.check.mini .box{width:42px;height:42px;border-width:4px;border-radius:10px}
+.check.mini .box .ic{width:26px;height:26px}
+
+/* Teacher-only answer key (teacher mode + ANSWERS on) */
+.key{display:none;background:var(--yellow-50);border:3px dashed var(--yellow-700);color:var(--gray-900);border-radius:24px;padding:16px 24px;font-size:26px;font-weight:600;line-height:1.4;z-index:20}
+.key b{color:var(--yellow-700);letter-spacing:.08em;text-transform:uppercase;font-size:20px;display:block}
+body.teacher.answers .key{display:block}
+.t-only{display:none!important}
+body.teacher .t-only{display:inline-flex!important}
+
+.fb{font-size:32px;font-weight:700;min-height:42px}
+.fb.ok{color:var(--green)}.fb.bad{color:var(--red)}.fb.info{color:var(--gray-600)}
+.score{font-size:30px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:12px 28px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Student toggle A/B */
+.seg{display:inline-flex;background:var(--gray-50);border-radius:999px;padding:6px;gap:6px}
+.seg button{font-size:28px;font-weight:800;border-radius:999px;padding:10px 28px;text-align:center}
+.seg button[aria-pressed="true"]{background:var(--gray-900);color:#fff}
+
+/* ===========================================
+   COVER
+   =========================================== */
+.cover{background:var(--yellow-50)}
+.cover .logo{position:absolute;left:110px;top:70px;height:96px}
+.lesson-no{display:inline-block;margin-left:14px;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-700);background:#fff;border:3px solid var(--gray-100);border-radius:999px;padding:5px 24px}
+.title-block{position:absolute;left:110px;top:210px;width:1060px}
+.cover .title{font-size:128px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:28px 0 24px;text-transform:uppercase}
+.cover .title em{font-style:normal;color:var(--yellow-700)}
+.cover .sub{font-size:44px;font-weight:500;color:var(--gray-700);line-height:1.3}
+.journey{display:flex;gap:14px;margin-top:40px}
+.journey span{flex:1;background:#fff;border:2px solid var(--gray-100);border-radius:26px;padding:18px 22px;font-size:26px;font-weight:700;line-height:1.25}
+.journey span b{display:block;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500)}
+.journey span.main{background:var(--gray-900);color:#fff;border-color:var(--gray-900)}
+.journey span.main b{color:var(--ise-yellow)}
+.panel{position:absolute;right:0;top:0;bottom:0;width:660px;background:var(--ise-yellow);display:flex;flex-direction:column;gap:26px;padding:70px 60px;justify-content:center}
+.scene{background:#fff;border-radius:36px;padding:20px;box-shadow:0 14px 30px rgba(30,32,31,.12)}
+.scene svg{display:block;width:100%;height:auto}
+.panel .mini{display:flex;gap:18px;align-items:center;background:var(--gray-900);color:#fff;border-radius:30px;padding:26px 32px;font-size:40px;font-weight:700;line-height:1.25}
+.panel .mini .ic{width:56px;height:56px;color:var(--ise-yellow)}
+
+/* ===========================================
+   EXTRA 4: SOURCE BADGES
+   =========================================== */
+.srcs{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.badge{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 18px}
+.badge.ws{background:#fff;border:3px solid var(--gray-900);color:var(--gray-900)}
+.badge.ws::before{content:"";width:14px;height:14px;border-radius:3px;background:var(--gray-900)}
+.badge.tc{background:var(--yellow-100);border:3px dashed var(--yellow-700);color:var(--yellow-700)}
+.badge.tc::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--yellow-700)}
+.mins{font-size:24px;font-weight:800;letter-spacing:.06em;color:var(--gray-500)}
+
+/* COVER: five-stage path */
+.path{display:flex;gap:10px;margin-top:44px;align-items:stretch}
+.path span{flex:1;background:#fff;border:2px solid var(--gray-100);border-radius:24px;padding:16px 16px;font-size:30px;font-weight:800;text-align:center;position:relative}
+.path span small{display:block;font-size:18px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);font-weight:800}
+.path span.end{background:var(--gray-900);color:#fff;border-color:var(--gray-900)}
+.path span.end small{color:var(--ise-yellow)}
+.goal{background:#fff;border-radius:30px;padding:26px 32px;font-size:36px;font-weight:700;line-height:1.35;box-shadow:0 14px 30px rgba(30,32,31,.12)}
+.goal small{display:block;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow-700);font-weight:800;margin-bottom:6px}
+.stat{display:flex;gap:14px;flex-wrap:wrap}
+.stat span{background:var(--gray-900);color:#fff;border-radius:999px;padding:10px 24px;font-size:26px;font-weight:700}
+
+/* VOCAB BATTLE */
+.vb-top{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.team{display:flex;align-items:center;gap:14px;background:var(--gray-50);border-radius:999px;padding:8px 10px 8px 26px}
+.team b{font-size:26px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.team .n{font-size:52px;font-weight:800;min-width:76px;text-align:center;font-variant-numeric:tabular-nums}
+.team .btn{padding:8px 18px;font-size:24px}
+.vb{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;flex:1;min-height:0}
+.vcol{position:relative;border-radius:34px;border:3px solid var(--gray-100);background:#fff;box-shadow:var(--shadow-card);display:flex;flex-direction:column;overflow:hidden;text-align:left;width:100%}
+.vcol h3{font-size:38px;font-weight:800;padding:20px 28px;background:var(--ise-yellow);display:flex;gap:16px;align-items:center}
+.vcol .in{padding:18px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.vcol .lbl{font-size:20px}
+.vcol ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.vcol li{font-size:27px;font-weight:700;line-height:1.3;padding-left:22px;position:relative}
+.vcol li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--yellow-700)}
+.vcol .pills{gap:8px}
+.vcol .pill{font-size:24px;padding:5px 16px;border-width:2px}
+.cover-up{position:absolute;inset:82px 0 0 0;background:var(--gray-50);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:30px;font-weight:800;color:var(--gray-600);transition:opacity .3s;text-align:center;padding:30px}
+.cover-up .ic{width:70px;height:70px;color:var(--gray-500)}
+.vcol.open .cover-up{opacity:0;pointer-events:none}
+.pts{font-size:26px;font-weight:700;color:var(--gray-600)}
+
+/* SITUATION CARDS */
+.sits{display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;min-height:0}
+.sit{border-radius:36px;border:4px solid var(--gray-900);padding:30px 40px;display:flex;flex-direction:column;gap:14px;position:relative;background:#fff}
+.sit .who{position:absolute;top:-26px;left:36px;font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 22px}
+.sit h3{font-size:46px;font-weight:800;line-height:1.1;margin-top:12px}
+.sit p{font-size:32px;font-weight:600;line-height:1.4}
+.sit .q{font-size:29px;font-weight:700;font-style:italic;color:var(--gray-700);border-left:8px solid var(--ise-yellow);padding-left:22px}
+.opt-card{border:3px dashed var(--gray-200);border-radius:28px;padding:16px 26px;display:flex;flex-direction:column;gap:6px;width:100%}
+.opt-card .t1{font-size:28px;font-weight:800;display:flex;gap:14px;align-items:center}
+.opt-card .rev p{font-size:28px;font-weight:600;line-height:1.35;padding-top:4px}
+.ticks{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:26px;font-weight:700;max-width:760px;justify-content:flex-end;padding-top:6px}
+.ticks .pill{font-size:26px;padding:8px 22px}
+
+/* AUDIENCE AWARENESS */
+.aud{display:grid;grid-template-columns:1fr 600px;gap:36px;flex:1;min-height:0}
+.arows{display:flex;flex-direction:column;gap:18px}
+.arow{border-radius:30px;border:3px solid var(--gray-100);background:#fff;box-shadow:var(--shadow-card);padding:16px 22px;display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:stretch}
+.arow h4{align-self:center}
+.sayb{display:flex;flex-direction:column;gap:6px;border-radius:22px;padding:12px 18px;border:3px solid var(--gray-200);background:#fff;width:100%;min-height:150px;justify-content:flex-start}
+.sayb small{font-size:22px;font-weight:800;letter-spacing:.06em}
+.sayb .txt{font-size:27px;font-weight:700;line-height:1.3;display:none}
+.sayb .hint{font-size:18px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.sayb[aria-pressed="true"] .txt{display:block}
+.sayb[aria-pressed="true"] .hint{display:none}
+.sayb.f[aria-pressed="true"]{background:var(--gray-50);border-color:var(--gray-500)}
+.sayb.m[aria-pressed="true"]{background:var(--yellow-50);border-color:var(--ise-yellow)}
+.arow h4{font-size:32px;font-weight:800;line-height:1.15}
+.abtns{display:flex;gap:12px;flex-wrap:wrap}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.say p{font-size:30px;font-weight:700;line-height:1.35;border-radius:20px;padding:10px 20px;display:none}
+.say p small{display:block;font-size:18px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--gray-600)}
+.say p.f{background:var(--gray-50);border-left:8px solid var(--gray-500)}
+.say p.m{background:var(--yellow-50);border-left:8px solid var(--ise-yellow)}
+.say p.on{display:block}
+.qs{display:flex;flex-direction:column;gap:12px}
+.qcard{border-radius:28px;border:3px solid var(--gray-100);background:#fff;padding:14px 22px;display:flex;flex-direction:column;gap:6px;width:100%}
+.qcard .q{font-size:28px;font-weight:800;line-height:1.25}
+.qcard .a{font-size:24px;font-weight:600;color:var(--green);display:none;line-height:1.35}
+.qcard .hint{font-size:18px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.qcard.open{border-color:var(--green);background:var(--green-50)}
+.qcard.open .a{display:block}
+.qcard.open .hint{display:none}
+.rule-box{border-radius:28px;background:var(--gray-900);color:#fff;padding:16px 24px;font-size:26px;font-weight:700;line-height:1.35}
+.rule-box b{color:var(--ise-yellow)}
+
+/* LISTENING A/B */
+.lis{display:flex;flex-direction:column;gap:18px;flex:1;min-height:0}
+.lrow{display:grid;grid-template-columns:280px 1fr 1fr;gap:20px;align-items:stretch}
+.lrow .sit-n{display:flex;flex-direction:column;justify-content:center;gap:4px;background:var(--gray-50);border-radius:28px;padding:16px 24px}
+.lrow .sit-n b{font-size:34px;font-weight:800}
+.lrow .sit-n small{font-size:20px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.spk{border:3px solid var(--gray-200);border-radius:28px;background:#fff;padding:16px 22px;display:flex;flex-direction:column;gap:8px;width:100%;transition:border-color .2s,background .2s}
+.spk .who{display:flex;align-items:center;gap:14px;font-size:28px;font-weight:800}
+.spk .who .disc{width:50px;height:50px;font-size:26px}
+.spk .line{font-size:28px;font-weight:600;line-height:1.35;filter:blur(12px);opacity:.45;transition:filter .3s,opacity .3s;user-select:none}
+.lis.txt .spk .line{filter:none;opacity:1;user-select:auto}
+.spk[aria-pressed="true"]{border-color:var(--gray-900);background:var(--yellow-50);box-shadow:0 5px 0 var(--gray-900)}
+.spk.ok{border-color:var(--green);background:var(--green-50);box-shadow:0 5px 0 var(--green)}
+.spk.no{border-color:var(--red);background:var(--red-50);box-shadow:0 5px 0 var(--red)}
+.spk .say-it{align-self:flex-start}
+
+/* LANGUAGE DETECTIVES + SORT */
+.det{display:flex;flex-direction:column;gap:10px;border-radius:30px;background:var(--gray-50);padding:18px 26px}
+.det p{font-size:30px;font-weight:600;line-height:1.4}
+.det .w{border-radius:.2em;padding:0 .08em;cursor:pointer;transition:background .2s}
+.det .w:hover{background:var(--gray-200)}
+.det .w.on{background:var(--yellow-200)}
+.det.show .w.s{background:var(--ise-yellow);box-shadow:inset 0 -5px 0 var(--yellow-700)}
+.det.show .w.on:not(.s){background:var(--red-50)}
+.sortb{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;min-height:0}
+.dz{border-radius:32px;border:4px dashed var(--gray-200);background:#fff;padding:18px 22px;display:flex;flex-direction:column;gap:12px;text-align:left;justify-content:flex-start;align-items:stretch;transition:border-color .2s,background .2s;width:100%}
+.dz h3{font-size:32px;font-weight:800;display:flex;gap:14px;align-items:center}
+.dz .slot{display:flex;flex-wrap:wrap;gap:12px}
+.dz.over,.dz:hover{border-color:var(--gray-900);background:var(--yellow-50)}
+.chip{font-size:30px;font-weight:800;background:#fff;border:3px solid var(--gray-200);border-radius:18px;padding:10px 22px;box-shadow:0 5px 0 var(--gray-200);transition:border-color .2s,background .2s;cursor:grab}
+.chip.sel{border-color:var(--gray-900);background:var(--ise-yellow);box-shadow:0 5px 0 var(--gray-900)}
+.chip.ok{border-color:var(--green);background:var(--green-50);box-shadow:0 5px 0 var(--green)}
+.chip.bad{border-color:var(--red);background:var(--red-50);box-shadow:0 5px 0 var(--red)}
+.chip.dragging{opacity:.4}
+.bank{display:flex;flex-wrap:wrap;gap:14px;min-height:76px;padding:14px 18px;border-radius:26px;background:var(--yellow-50);border:3px solid var(--yellow-100)}
+.bank:empty::before{content:"All ten are sorted. Press Check.";font-size:28px;font-weight:700;color:var(--gray-500);padding:8px}
+
+/* TOOLKIT */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:30px;flex:1;min-height:0}
+.tool{border-radius:34px;border:3px solid var(--gray-100);background:#fff;box-shadow:var(--shadow-card);padding:22px 28px;display:flex;flex-direction:column;gap:12px}
+.tool h3{font-size:36px;font-weight:800;display:flex;align-items:center;gap:16px}
+.tr{display:flex;flex-direction:column;gap:4px;border-radius:22px;padding:10px 18px;background:var(--gray-50);width:100%;text-align:left}
+.tr .from{font-size:26px;font-weight:600;color:var(--gray-600);text-decoration:line-through;text-decoration-color:rgba(210,72,59,.6);text-decoration-thickness:3px}
+.tr .to{font-size:30px;font-weight:700;line-height:1.3;display:none}
+.tr .to b{background:var(--ise-yellow);border-radius:.15em;padding:0 .12em}
+.tr .hint{font-size:18px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.tr.open{background:var(--yellow-50)}
+.tr.open .to{display:block}
+.tr.open .hint{display:none}
+.formula{font-size:26px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:20px;padding:12px 20px;line-height:1.35}
+.formula b{color:var(--ise-yellow)}
+.ccqrow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ccq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:12px 22px;border:3px solid var(--gray-100);border-radius:24px;background:#fff;width:100%}
+.ccq .q{font-size:27px;font-weight:700;line-height:1.3;flex:1}
+.ccq .a{font-size:25px;font-weight:800;color:var(--green);display:none;flex-basis:100%}
+.ccq .hint{font-size:18px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.ccq.open{border-color:var(--green);background:var(--green-50)}
+.ccq.open .a{display:block}
+.ccq.open .hint{display:none}
+
+/* UPGRADE CHALLENGE */
+.up{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:12px 24px;align-content:start}
+.urow{display:flex;flex-direction:column;gap:8px;border:3px solid var(--gray-100);border-radius:26px;background:#fff;padding:12px 20px;transition:border-color .2s,background .2s}
+.uh{display:flex;align-items:center;gap:14px}
+.urow .orig{font-size:28px;font-weight:800;line-height:1.25;flex:1}
+.urow .orig small{font-size:18px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500);margin-left:10px;white-space:nowrap}
+.urow input{font:inherit;font-size:27px;font-weight:600;width:100%;padding:6px 16px;border:0;border-bottom:4px solid var(--gray-900);background:var(--yellow-50);border-radius:10px 10px 0 0;color:var(--gray-900)}
+.urow .smp{font-size:25px;font-weight:700;color:var(--green);display:none;line-height:1.3}
+.urow .smp small{font-size:18px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500);margin-right:10px}
+.urow.open{border-color:var(--green);background:var(--green-50)}
+.urow.open .smp{display:block}
+
+/* SCENARIO SWITCH */
+.sw{display:grid;grid-template-columns:420px 1fr;gap:36px;flex:1;min-height:0}
+.topics{display:flex;flex-direction:column;gap:10px}
+.topics button{display:flex;align-items:center;gap:14px;font-size:28px;font-weight:800;border:3px solid var(--gray-200);border-radius:22px;padding:12px 18px;background:#fff;width:100%}
+.topics button .disc{width:44px;height:44px;font-size:22px;background:var(--gray-100)}
+.topics button[aria-pressed="true"]{background:var(--gray-900);color:#fff;border-color:var(--gray-900)}
+.topics button[aria-pressed="true"] .disc{background:var(--ise-yellow);color:var(--gray-900)}
+.scard{border-radius:40px;border:4px solid var(--gray-900);background:#fff;padding:34px 44px;display:flex;flex-direction:column;gap:18px;position:relative}
+.scard .sit-t{font-size:64px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.scard .sit-d{font-size:34px;font-weight:600;line-height:1.35;color:var(--gray-700)}
+.goalbox{border-radius:28px;padding:20px 28px;display:flex;flex-direction:column;gap:6px;transition:background .25s}
+.goalbox small{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.goalbox p{font-size:36px;font-weight:700;line-height:1.3}
+.goalbox.f{background:var(--gray-50);border-left:10px solid var(--gray-500)}
+.goalbox.f small{color:var(--gray-600)}
+.goalbox.m{background:var(--yellow-50);border-left:10px solid var(--ise-yellow)}
+.goalbox.m small{color:var(--yellow-700)}
+.cues3{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.cues3 .pill{font-size:30px;font-weight:800}
+.seg.big button{font-size:30px;padding:12px 30px}
+
+/* PRONUNCIATION LAB */
+.pl-s{border-radius:30px;border:3px solid var(--gray-100);background:#fff;box-shadow:var(--shadow-card);padding:12px 24px;display:flex;flex-direction:column;gap:6px}
+.toks{display:flex;flex-wrap:wrap;align-items:center;row-gap:2px;font-size:33px;font-weight:600;line-height:1.25}
+.tok{padding:2px 6px;border-radius:10px;font-weight:600;transition:background .2s}
+.tok:hover{background:var(--gray-50)}
+.tok.st{font-weight:800;text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:8px;text-decoration-color:var(--ise-yellow)}
+.gap{width:22px;height:46px;border-radius:8px;display:inline-grid;place-items:center;font-size:40px;font-weight:800;color:transparent;transition:background .2s}
+.gap:hover{background:var(--gray-100)}
+.gap.p{color:var(--red);width:34px}
+.modelln{font-size:27px;font-weight:600;line-height:1.4;background:var(--yellow-50);border-radius:18px;padding:6px 18px;display:none}
+.modelln b{font-weight:800;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px;text-decoration-color:var(--yellow-700)}
+.modelln i{font-style:normal;color:var(--red);font-weight:800;padding:0 .2em}
+.pl-s.open .modelln{display:block}
+.sd{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:stretch}
+.sdq{font-size:32px;font-weight:700;background:var(--gray-900);color:#fff;border-radius:28px;padding:14px 24px;display:flex;align-items:center;line-height:1.25}
+.sdq .k{color:var(--ise-yellow);font-weight:800;text-transform:uppercase}
+.sdb{border:3px solid var(--gray-200);border-radius:28px;background:#fff;padding:10px 20px;display:flex;flex-direction:column;gap:6px;width:100%}
+.sdb b{font-size:32px;font-weight:800}
+.sdb b span{text-transform:uppercase;background:var(--ise-yellow);border-radius:.15em;padding:0 .12em}
+.sdb p{font-size:23px;font-weight:600;line-height:1.35;display:none}
+.sdb .hint{font-size:18px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.sdb.open{border-color:var(--green);background:var(--green-50)}
+.sdb.open p{display:block}
+.sdb.open .hint{display:none}
+
+/* BUDGET NEGOTIATION */
+.neg{display:grid;grid-template-columns:1fr 600px;gap:30px;flex:1;min-height:0}
+.nleft{display:flex;flex-direction:column;gap:16px;min-height:0}
+.opts6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bo{border:4px solid var(--gray-200);border-radius:28px;background:#fff;padding:16px 20px;display:flex;flex-direction:column;gap:2px;width:100%;transition:border-color .2s,background .2s,transform .12s;position:relative}
+.bo .em{font-size:44px;line-height:1.1}
+.bo b{font-size:28px;font-weight:800;line-height:1.15}
+.bo span{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums}
+.bo[aria-pressed="true"]{border-color:var(--gray-900);background:var(--ise-yellow);box-shadow:0 6px 0 var(--gray-900)}
+.bo.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tally div{border-radius:24px;background:var(--gray-50);padding:12px 20px;display:flex;flex-direction:column}
+.tally small{font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.tally b{font-size:52px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.tally .neg-v{color:var(--red)}
+.status{border-radius:24px;padding:14px 22px;font-size:28px;font-weight:800;display:flex;gap:14px;align-items:center;background:var(--gray-50);color:var(--gray-700);line-height:1.3}
+.status .ic{width:40px;height:40px}
+.status.ok{background:var(--green-50);color:var(--green);border:3px solid var(--green)}
+.status.bad{background:var(--red-50);color:var(--red);border:3px solid var(--red)}
+.nright{display:flex;flex-direction:column;gap:14px;min-height:0}
+.rolesg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rl{border-radius:22px;border:3px solid var(--gray-100);padding:10px 16px;display:flex;gap:12px;align-items:flex-start;background:#fff}
+.rl .disc{width:42px;height:42px;font-size:22px}
+.rl p{font-size:22px;font-weight:600;line-height:1.3;color:var(--gray-700)}
+.rl p b{display:block;font-size:24px;font-weight:800;color:var(--gray-900)}
+.lbank{border-radius:28px;background:var(--gray-900);color:#fff;padding:16px 22px;display:flex;flex-direction:column;gap:8px;transition:opacity .3s}
+.lbank .lbl{color:var(--ise-yellow)}
+.lbank p{font-size:25px;font-weight:700;line-height:1.3}
+.lbank.hid p{filter:blur(10px);opacity:.35}
+.phases{display:flex;gap:8px;flex-wrap:wrap}
+.phases button{font-size:22px;font-weight:800;border:3px solid var(--gray-200);border-radius:999px;padding:8px 16px;background:#fff}
+.phases button[aria-pressed="true"]{background:var(--gray-900);color:#fff;border-color:var(--gray-900)}
+
+/* EXIT */
+.exit{display:grid;grid-template-columns:1fr 640px;gap:36px;flex:1;min-height:0}
+.ecol{display:flex;flex-direction:column;gap:18px}
+.stem-box{border-radius:32px;background:var(--yellow-50);border:3px solid var(--yellow-100);padding:20px 28px;font-size:34px;font-weight:700;line-height:1.4}
+.stem-box input{font:inherit;font-size:34px;font-weight:700;width:100%;margin-top:10px;padding:8px 16px;border:0;border-bottom:5px solid var(--gray-900);background:#fff;border-radius:10px 10px 0 0;color:var(--gray-900)}
+.ideas{font-size:26px;font-weight:600;color:var(--gray-700);display:none;margin-top:10px}
+.stem-box.open .ideas{display:block}
+.task2{border-radius:32px;background:var(--gray-900);color:#fff;padding:24px 30px;display:flex;flex-direction:column;gap:12px}
+.task2 p{font-size:30px;font-weight:700;line-height:1.35}
+.task2 .ans{font-size:30px;font-weight:700;background:#fff;color:var(--gray-900);border-radius:22px;padding:16px 22px;line-height:1.4;display:none}
+.task2 .ans b{background:var(--ise-yellow);border-radius:.15em;padding:0 .1em}
+.task2.open .ans{display:block}
+.cl4{display:flex;flex-direction:column;gap:12px}
+/* PRESENTER CHROME */
+.deck-controls{display:flex;align-items:center;gap:8px;background:rgba(30,32,31,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls:focus-within{opacity:1}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls button:focus-visible{box-shadow:0 0 0 3px var(--ise-yellow)}
+.deck-controls button[aria-pressed="true"]{background:var(--ise-yellow);color:var(--gray-900)}
+.deck-controls button:disabled{opacity:.35}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:13px;letter-spacing:.06em}
+.deck-controls .sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ise-yellow);padding:0 8px;white-space:nowrap}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.notes{position:fixed;left:20px;bottom:76px;width:580px;max-height:calc(100vh - 110px);overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:16px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002}
+.notes b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:2px}
+.notes .time{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;background:var(--ise-yellow);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.help{font-size:12px;color:var(--gray-500);margin-top:10px;border-top:1px solid var(--gray-100);padding-top:8px}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<!-- ===================== 01 · LESSON MISSION ===================== -->
+<section class="slide cover" data-label="Lesson mission" data-time="0–1' · 1 min"
+  data-notes="Read the goal aloud. Point at the pathway: we start by remembering language (Retrieve), notice how tone changes with the listener (Notice), build two tools (Build), use them in role-plays (Apply) and finish with a real meeting (Negotiate). Tell students the final task now so they know where the lesson is going: a 4-person budget meeting. Success criteria for the final task: each student uses at least two softeners, one focus structure, two topic phrases from earlier lessons and one polite response to disagreement.">
+  <img class="logo rv d1" src="@@assets/logo-ise-lockup.png@@" alt="ISE: I Study English">
+  <div class="title-block" style="width:1080px">
+    <div class="rv d2"><span class="tag">Knowledge Basic · Review</span><span class="lesson-no">Inter 1 · Extra 4</span></div>
+    <h1 class="title rv d3" style="font-size:104px">Communicating with <em>caution</em> &amp; <em>impact</em></h1>
+    <p class="sub rv d4">Same message, different listener: choose the right tone.</p>
+    <div class="path rv d5">
+      <span><small>1</small>Retrieve</span>
+      <span><small>2</small>Notice</span>
+      <span><small>3</small>Build</span>
+      <span><small>4</small>Apply</span>
+      <span class="end"><small>5</small>Negotiate</span>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="goal rv d3"><small>Learning goal</small>Adapt your communication style to different audiences and negotiate professionally.</div>
+    <div class="stat rv d4"><span>60 minutes</span><span>4 students</span><span>Final task: budget meeting</span></div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-04-fighting.png@@" alt="" style="right:60px;bottom:40px;height:260px">
+</section>
+
+<!-- ===================== 02 · VOCABULARY BATTLE ===================== -->
+<section class="slide" id="s-vb" data-label="Vocabulary Battle: the big recall" data-time="1–7' · 6 min"
+  data-notes="Two teams of two. 1' rules. 3' (press the timer, or T): teams write as many words and expressions as they remember for all three topics, on the board or on paper. Then reveal one column at a time (tap it, or keys 1–3) and check: +1 for each correct word, +2 for each natural expression. Last minute: each team turns one expression into a polite suggestion, e.g. “I need to call in sick.” → “I'm afraid I might need to take sick leave today.” Students do not need to recall every item; the columns are a reference bank. Transition: “You already know what to say. But should you say it the same way to your friend, your manager and a customer?”">
+  <div class="fr">
+    <div class="hd rv d1">
+      <div>
+        <span class="tag">1 · Retrieve</span>
+        <div class="srcs"><span class="badge tc">Teacher-created recall bank</span><span class="mins">6 min</span></div>
+        <h2 class="t sm">Vocabulary Battle</h2>
+      </div>
+      <button class="timer big" data-sec="180" aria-label="Three-minute timer"><i class="ic i-timer"></i><span>3:00</span></button>
+    </div>
+    <div class="vb-top rv d2">
+      <div class="team" data-team="0"><b>Team A</b><span class="n" id="scA">0</span><button class="btn sm" data-add="1">+1 word</button><button class="btn sm y" data-add="2">+2 expression</button><button class="btn sm" data-add="-1" aria-label="Team A minus one">−1</button></div>
+      <div class="team" data-team="1"><b>Team B</b><span class="n" id="scB">0</span><button class="btn sm" data-add="1">+1 word</button><button class="btn sm y" data-add="2">+2 expression</button><button class="btn sm" data-add="-1" aria-label="Team B minus one">−1</button></div>
+      <button class="btn sm" id="vbAll"><i class="ic i-eye"></i>Reveal all</button>
+    </div>
+    <div class="vb rv d3">
+      <button class="vcol tap" aria-label="Reveal Calling in Sick">
+        <h3>🤒 Calling in Sick</h3>
+        <div class="in">
+          <span class="lbl">Key expressions</span>
+          <ul><li>I feel under the weather.</li><li>I think I'm coming down with something.</li><li>I need to call in sick.</li></ul>
+          <span class="lbl">Vocabulary</span>
+          <div class="pills"><span class="pill">contagious</span><span class="pill">nauseous</span><span class="pill">upset stomach</span><span class="pill">doctor's note</span><span class="pill">sick leave</span><span class="pill">symptoms</span><span class="pill">recovery</span></div>
+        </div>
+        <div class="cover-up"><i class="ic i-eyeoff"></i>Brainstorm first.<br>Tap to reveal · key 1</div>
+      </button>
+      <button class="vcol tap" aria-label="Reveal Monthly Budgeting">
+        <h3>💰 Monthly Budgeting</h3>
+        <div class="in">
+          <span class="lbl">Key expressions</span>
+          <ul><li>We need to set aside some money.</li><li>This should be enough to cover the basic necessities.</li><li>What's left over can go into savings.</li></ul>
+          <span class="lbl">Vocabulary</span>
+          <div class="pills"><span class="pill">expenses</span><span class="pill">income</span><span class="pill">necessities</span><span class="pill">savings</span><span class="pill">affordable</span><span class="pill">subscription</span><span class="pill">priorities</span></div>
+        </div>
+        <div class="cover-up"><i class="ic i-eyeoff"></i>Brainstorm first.<br>Tap to reveal · key 2</div>
+      </button>
+      <button class="vcol tap" aria-label="Reveal Streaming Services">
+        <h3>🍿 Streaming Services</h3>
+        <div class="in">
+          <span class="lbl">Key expressions</span>
+          <ul><li>We might want to cancel the subscription.</li><li>Is it worth the monthly fee?</li><li>We could switch to a cheaper plan.</li></ul>
+          <span class="lbl">Vocabulary</span>
+          <div class="pills"><span class="pill">binge-watch</span><span class="pill">subscription</span><span class="pill">streaming platform</span><span class="pill">ad-free</span><span class="pill">monthly fee</span><span class="pill">content library</span><span class="pill">free trial</span></div>
+        </div>
+        <div class="cover-up"><i class="ic i-eyeoff"></i>Brainstorm first.<br>Tap to reveal · key 3</div>
+      </button>
+    </div>
+    <p class="pts rv d4">Scoring: <b>+1</b> each correct word · <b>+2</b> each useful, natural expression</p>
+  </div>
+</section>
+
+<!-- ===================== 03 · QUICK DECISIONS ===================== -->
+<section class="slide" data-label="Quick Decisions" data-time="7–11' · 4 min"
+  data-notes="Worksheet p. 1, Activity 1. Pair A gets Streaming Services, Pair B gets Work Emergency. 1 minute to decide (press the timer). Students use their natural style; do not correct tone yet. Then each pair shares ONE decision in a sentence or two. Write 2–3 of their sentences on the board exactly as said: you will come back to them (Natural? Too direct? Professional?). Holiday Plans (Situation B on the worksheet) is optional, for early finishers only.">
+  <div class="fr">
+    <div class="hd rv d1">
+      <div>
+        <span class="tag">2 · Notice</span>
+        <div class="srcs"><span class="badge ws">Worksheet p. 1</span><span class="mins">4 min</span></div>
+        <h2 class="t sm">Quick Decisions</h2>
+      </div>
+      <button class="timer big" data-sec="60" aria-label="One-minute timer"><i class="ic i-timer"></i><span>1:00</span></button>
+    </div>
+    <p class="lead rv d2">Decide quickly with your partner, then share <b>one</b> decision.</p>
+    <div class="sits rv d3">
+      <div class="sit"><span class="who">Pair A</span>
+        <h3>🍿 Streaming Services</h3>
+        <p>Your family currently pays for four streaming services. The total monthly cost is becoming expensive. You can only keep two.</p>
+        <p class="q">Which two would you keep? Why? Which two would you cancel?</p>
+      </div>
+      <div class="sit"><span class="who">Pair B</span>
+        <h3>🤒 Work Emergency</h3>
+        <p>You wake up with a fever. You are supposed to give an important presentation at work this morning.</p>
+        <p class="q">Would you still go to work? Would you call your manager? What would you say?</p>
+      </div>
+    </div>
+    <div class="rv d4" style="display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start">
+      <button class="opt-card tap"><span class="t1">🧳 Early finishers (optional): Holiday Plans</span><div class="rev"><p>You have saved money for a holiday. Flight prices have increased by 30%. Would you still travel? Change your destination? Postpone the trip?</p></div></button>
+      <div class="ticks">On the board, which sound <span class="pill">Natural?</span><span class="pill">Too direct?</span><span class="pill">Professional?</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 · AUDIENCE AWARENESS ===================== -->
+<section class="slide" id="s-aud" data-label="Audience Awareness" data-time="11–15' · 4 min"
+  data-notes="Worksheet p. 2, Activity 2 (the examples are teacher-created). For each situation, ask: what would you say to a friend? Then to your manager or a customer? Let students try first, then click Friend / Manager to show an example. Questions on the right (keys 1–3 reveal the answers): Which sounds more diplomatic? (the manager/customer version). Does direct language always mean rude? (No: with friends it is normal and friendly.) When should we be clear and direct? (Emergencies, clear instructions, close relationships, decisions that need clarity.) Extra CCQ: Is tentative language right in every situation? (No. It depends on audience, purpose, urgency and relationship.) Transition: “Let's listen to how speakers make their messages softer without losing their meaning.”">
+  <div class="fr">
+    <div class="hd rv d1">
+      <div>
+        <span class="tag">2 · Notice</span>
+        <div class="srcs"><span class="badge ws">Worksheet p. 2</span><span class="badge tc">Teacher-created examples</span><span class="mins">4 min</span></div>
+        <h2 class="t sm">Who are you talking to?</h2>
+      </div>
+    </div>
+    <div class="aud rv d2">
+      <div class="arows">
+        <div class="arow"><h4>🍿 Cancel a streaming service</h4>
+          <div class="say"><button class="sayb f" aria-pressed="false"><small>🙂 Friend</small><span class="hint">Click to show</span><span class="txt">“Let's cancel it.”</span></button><button class="sayb m" aria-pressed="false"><small>💼 Manager / Customer</small><span class="hint">Click to show</span><span class="txt">“Perhaps we could reconsider the subscription.”</span></button></div></div>
+        <div class="arow"><h4>🧳 Delay a holiday</h4>
+          <div class="say"><button class="sayb f" aria-pressed="false"><small>🙂 Friend</small><span class="hint">Click to show</span><span class="txt">“Let's go another time.”</span></button><button class="sayb m" aria-pressed="false"><small>💼 Manager / Customer</small><span class="hint">Click to show</span><span class="txt">“I was wondering if we could postpone the trip.”</span></button></div></div>
+        <div class="arow"><h4>🤒 Call in sick</h4>
+          <div class="say"><button class="sayb f" aria-pressed="false"><small>🙂 Friend</small><span class="hint">Click to show</span><span class="txt">“I'm sick. Can't come.”</span></button><button class="sayb m" aria-pressed="false"><small>💼 Manager / Customer</small><span class="hint">Click to show</span><span class="txt">“I'm afraid I'm not feeling well enough to come in today.”</span></button></div></div>
+      </div>
+      <div class="qs">
+        <button class="qcard tap"><span class="q">Which message sounds more diplomatic?</span><span class="hint">Tap for answer · 1</span><span class="a">The Manager / Customer version: softer, more careful words.</span></button>
+        <button class="qcard tap"><span class="q">Does direct language always mean rude?</span><span class="hint">Tap for answer · 2</span><span class="a">No. With friends, direct is normal and friendly.</span></button>
+        <button class="qcard tap"><span class="q">When should we be clear and direct?</span><span class="hint">Tap for answer · 3</span><span class="a">Emergencies, clear instructions, close relationships, decisions that need clarity.</span></button>
+        <div class="rule-box">The right language depends on <b>audience</b>, <b>purpose</b>, <b>urgency</b> and <b>relationship</b>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 · LISTENING A/B ===================== -->
+<section class="slide" id="s-lis" data-label="Listening: who sounds more diplomatic?" data-time="15–18' · 3 min"
+  data-notes="Worksheet pp. 2–3, Activity 1: Listen and Decide. The worksheet has no audio or transcript, so these lines are teacher-created alternatives: read each pair aloud once (use the original recording instead if you have it). Students choose Speaker A or B; click their choice, then Check (answer key: B, B, B). Show text afterwards so they can see the language. Lines to read — 1 Streaming. A: This subscription is too expensive. Cancel it. B: It seems a little expensive. Perhaps we could consider a cheaper plan. 2 Budget. A: We must stop spending money on this. B: We might want to set aside some money before making that purchase. 3 Calling in sick. A: I'm sick. I'm not coming. B: I'm afraid I'm feeling under the weather, so I might need to take sick leave today. Point out: Speaker A is not grammatically wrong. The difference is audience, register and how direct it is.">
+  <div class="fr">
+    <div class="hd rv d1">
+      <div>
+        <span class="tag">3 · Notice the language</span>
+        <div class="srcs"><span class="badge ws">Worksheet pp. 2–3 · task</span><span class="badge tc">Teacher-created lines</span><span class="mins">3 min</span></div>
+        <h2 class="t sm">Who sounds more diplomatic?</h2>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="lisCheck"><i class="ic i-check"></i>Check</button>
+        <button class="btn" id="lisTxt" aria-pressed="false"><i class="ic i-eye"></i>Show text</button>
+      </div>
+    </div>
+    <p class="lead rv d2">Listen to your teacher. Choose <b>A</b> or <b>B</b> for each situation.</p>
+    <div class="lis rv d3" id="lisBox">
+      <div class="lrow" data-ans="B">
+        <div class="sit-n"><small>1</small><b>🍿 Streaming</b></div>
+        <button class="spk" data-v="A" aria-pressed="false"><span class="who"><span class="disc k">A</span>Speaker A</span><span class="line">“This subscription is too expensive. Cancel it.”</span></button>
+        <button class="spk" data-v="B" aria-pressed="false"><span class="who"><span class="disc">B</span>Speaker B</span><span class="line">“It seems a little expensive. Perhaps we could consider a cheaper plan.”</span></button>
+      </div>
+      <div class="lrow" data-ans="B">
+        <div class="sit-n"><small>2</small><b>💰 Budget</b></div>
+        <button class="spk" data-v="A" aria-pressed="false"><span class="who"><span class="disc k">A</span>Speaker A</span><span class="line">“We must stop spending money on this.”</span></button>
+        <button class="spk" data-v="B" aria-pressed="false"><span class="who"><span class="disc">B</span>Speaker B</span><span class="line">“We might want to set aside some money before making that purchase.”</span></button>
+      </div>
+      <div class="lrow" data-ans="B">
+        <div class="sit-n"><small>3</small><b>🤒 Calling in sick</b></div>
+        <button class="spk" data-v="A" aria-pressed="false"><span class="who"><span class="disc k">A</span>Speaker A</span><span class="line">“I'm sick. I'm not coming.”</span></button>
+        <button class="spk" data-v="B" aria-pressed="false"><span class="who"><span class="disc">B</span>Speaker B</span><span class="line">“I'm afraid I'm feeling under the weather, so I might need to take sick leave today.”</span></button>
+      </div>
+      <p class="fb info" id="lisFb"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 · LANGUAGE DETECTIVES + SORT ===================== -->
+<section class="slide" id="s-sort" data-label="Language Detectives &amp; Sort" data-time="18–25' · 7 min"
+  data-notes="Worksheet p. 3, Activities 2 and 3. Step 1 (3 min): reread Speaker B's three lines. Students click every word that makes the speaker sound more careful, then press Show softeners. Elicit: it seems, a little, perhaps, could, might want to, I'm afraid, might need to. Step 2 (4 min): pairs sort the ten worksheet expressions: drag a card into a box, or click a card and then a box. Check marks right and wrong; Reveal answer places all ten. Answer: Softens = may, might, perhaps, could, it seems, probably, I think. Stronger = definitely, must, absolutely. Note: these are general functions, not rigid rules (“I think” can sound firm with strong stress; “must” can be a rule, not an opinion). Transition: “We can now control how certain or direct we sound. Next, we need to make sure people understand our most important message.”">
+  <div class="fr" style="gap:20px">
+    <div class="hd rv d1">
+      <div>
+        <span class="tag">3 · Notice the language</span>
+        <div class="srcs"><span class="badge ws">Worksheet p. 3</span><span class="mins">7 min</span></div>
+        <h2 class="t sm">Language Detectives</h2>
+      </div>
+      <button class="btn" id="detShow" aria-pressed="false"><i class="ic i-search"></i>Show softeners</button>
+    </div>
+    <div class="det rv d2" id="det">
+      <span class="lbl">Step 1 · Click every word that makes the speaker sound more careful</span>
+      <p data-line="[It seems] [a little] expensive. [Perhaps] we [could] consider a cheaper plan."></p>
+      <p data-line="We [might want to] set aside some money before making that purchase."></p>
+      <p data-line="[I'm afraid] I'm feeling under the weather, so I [might need to] take sick leave today."></p>
+    </div>
+    <div class="ctl-row rv d3">
+      <span class="lbl">Step 2 · Sort the expressions: drag, or click a card then a box</span>
+      <div class="btn-row"><button class="btn sm" id="sortCheck"><i class="ic i-check"></i>Check</button><button class="btn sm" id="sortShow"><i class="ic i-eye"></i>Reveal answer</button><span class="score" id="sortScore">0 / 10</span></div>
+    </div>
+    <div class="bank rv d3" id="sortBank" aria-label="Word bank"></div>
+    <div class="sortb rv d4">
+      <div class="dz" role="button" tabindex="0" data-cat="A"><h3><span class="disc sm">A</span>Softens / less direct</h3><div class="slot"></div></div>
+      <div class="dz" role="button" tabindex="0" data-cat="B"><h3><span class="disc sm k">B</span>Makes an opinion stronger</h3><div class="slot"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 · COMMUNICATION TOOLKIT ===================== -->
+<section class="slide" data-label="Communication Toolkit" data-time="25–29' · 4 min"
+  data-notes="Worksheet p. 4. Tool 1 (meaning → form → use): read the direct sentence, ask students to soften it, then tap to show the diplomatic version. Form: subject + might want to / could + base verb; it seems + adjective. Use: suggest a possibility without sounding too forceful. Tool 2: read the basic sentence, then show the focus structure. Form: What concerns me most is + noun phrase; The thing is, + clause; The reason I'd rather + verb + is that + clause. Use: point the listener to the most important reason. Model the stress and the pause before the key reason (What concerns me MOST / is the monthly COST). CCQs (keys 7–8): Is “might” a definite decision? (No.) What does “What concerns me most…” highlight? (The speaker's main concern, not uncertainty.) Extra chunks if time: I see your point, but… · I could be wrong, but… · We could consider…">
+  <div class="fr" style="gap:20px">
+    <div class="hd rv d1">
+      <div>
+        <span class="tag">4 · Build</span>
+        <div class="srcs"><span class="badge ws">Worksheet p. 4</span><span class="mins">4 min</span></div>
+        <h2 class="t sm">Communication Toolkit</h2>
+      </div>
+      <button class="btn" id="toolAll"><i class="ic i-eye"></i>Show all</button>
+    </div>
+    <div class="tools rv d2">
+      <div class="tool">
+        <h3><span class="disc sm">1</span>Sound less direct</h3>
+        <button class="tr tap"><span class="from">We should cancel it.</span><span class="hint">Tap to soften · 1</span><span class="to">We <b>might want to</b> cancel it.</span></button>
+        <button class="tr tap"><span class="from">It's too expensive.</span><span class="hint">Tap to soften · 2</span><span class="to">It <b>seems a little</b> expensive.</span></button>
+        <button class="tr tap"><span class="from">We need another plan.</span><span class="hint">Tap to soften · 3</span><span class="to">We <b>could consider</b> another plan.</span></button>
+        <div class="formula">Subject + <b>might want to / could</b> + base verb · It <b>seems</b> + (a little) adjective</div>
+      </div>
+      <div class="tool">
+        <h3><span class="disc sm k">2</span>Highlight your main message</h3>
+        <button class="tr tap"><span class="from">The service is expensive.</span><span class="hint">Tap to focus · 4</span><span class="to"><b>What concerns me most is</b> the monthly cost.</span></button>
+        <button class="tr tap"><span class="from">I don't want to travel.</span><span class="hint">Tap to focus · 5</span><span class="to"><b>The thing is,</b> flight prices have become much higher.</span></button>
+        <button class="tr tap"><span class="from">We should wait.</span><span class="hint">Tap to focus · 6</span><span class="to"><b>The reason I'd rather wait is that</b> we don't have enough savings.</span></button>
+        <div class="formula"><b>What concerns me most is</b> + noun · <b>The thing is,</b> + clause · <b>The reason I'd rather…is that</b> + clause</div>
+      </div>
+    </div>
+    <div class="ccqrow rv d3">
+      <button class="ccq tap"><span class="q">Is “might” a definite decision?</span><span class="hint">Answer · 7</span><span class="a">No. It is a possibility, not a firm decision.</span></button>
+      <button class="ccq tap"><span class="q">What does “What concerns me most…” highlight?</span><span class="hint">Answer · 8</span><span class="a">The speaker's main concern (a priority, not uncertainty).</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 · UPGRADE CHALLENGE ===================== -->
+<section class="slide" id="s-up" data-label="Upgrade Challenge" data-time="29–35' · 6 min"
+  data-notes="Worksheet p. 5 (6 of the 12 sentences; the other six are homework). Give each pair three sentences (Pair A: 1–3, Pair B: 4–6). Pairs rewrite them diplomatically; type their best version in the box. Then reveal a sample (keys 1–6). The samples are teacher-created suggestions: accept any appropriate reformulation, and do not mark a different correct version as wrong. Pair check: which word makes it softer? Then each pair picks one sentence and adds a focus structure, e.g. “What concerns me most is that it seems a little expensive for our budget.” Transition: “Now you can change the words. Can you also change your voice and tone for the person you're talking to?”">
+  <div class="fr" style="gap:18px">
+    <div class="hd rv d1">
+      <div>
+        <span class="tag">4 · Build</span>
+        <div class="srcs"><span class="badge ws">Worksheet p. 5 · sentences</span><span class="badge tc">Teacher-created samples</span><span class="mins">6 min</span></div>
+        <h2 class="t sm">Upgrade Challenge</h2>
+      </div>
+      <div class="btn-row"><button class="btn sm" id="upAll"><i class="ic i-eye"></i>Show all samples</button><button class="timer" data-sec="180" aria-label="Three-minute timer"><i class="ic i-timer"></i><span>3:00</span></button></div>
+    </div>
+    <p class="lead rv d2" style="font-size:30px">Pair A: 1–3 · Pair B: 4–6. Make each sentence more professional. <b>Many answers are possible.</b></p>
+    <div class="up rv d3" id="upList"></div>
+  </div>
+</section>
+
+<!-- ===================== 09 · SCENARIO SWITCH ===================== -->
+<section class="slide" id="s-sw" data-label="Scenario Switch" data-time="35–41' · 6 min"
+  data-notes="Teacher-created extension. 35–37': model one situation in both registers (choose Calling in Sick, speak as a friend, then switch to Manager). 37–41': two rounds in pairs. Click a topic (or Random), choose the audience, student speaks for 30–45 seconds (press T for the timer), then switch to the other audience and the partner answers. Rotate pairs for round 2. Feedback order: audience appropriateness first, then clarity, stress and accuracy.">
+  <div class="fr">
+    <div class="hd rv d1">
+      <div>
+        <span class="tag">5 · Apply</span>
+        <div class="srcs"><span class="badge tc">Teacher-created</span><span class="mins">6 min</span></div>
+        <h2 class="t sm">Scenario Switch</h2>
+      </div>
+      <button class="timer big" data-sec="45" aria-label="45-second timer"><i class="ic i-timer"></i><span>0:45</span></button>
+    </div>
+    <div class="sw rv d2">
+      <div class="topics" id="swTopics"></div>
+      <div class="scard">
+        <div class="ctl-row">
+          <div class="seg big" role="group" aria-label="Audience"><button data-a="f" aria-pressed="true">🙂 Friend · Informal</button><button data-a="m" aria-pressed="false">💼 Manager · Professional</button></div>
+          <button class="btn sm" id="swRand"><i class="ic i-shuffle"></i>Random</button>
+        </div>
+        <div class="sit-t" id="swT"></div>
+        <div class="sit-d" id="swD"></div>
+        <div class="goalbox f" id="swGoal"><small id="swWho"></small><p id="swG"></p></div>
+        <div class="cues3"><span class="lbl">Try to use</span><span id="swCues" class="cues3"></span></div>
+        <p class="pts">Speak for 30–45 seconds, then <b>switch audience</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10 · PRONUNCIATION LAB ===================== -->
+<section class="slide" id="s-pron" data-label="Pronunciation Lab" data-time="41–45' · 4 min"
+  data-notes="Worksheet pp. 6–7 (Activity 1 sentences 1–2 and Stress Detective). Students read each sentence aloud. Click a word to mark it stressed (underline); click the space between two words to add a pause ( / ). Then press Show model. Possible grouping: I might not be able to come in today / because my symptoms have become worse overnight. What concerns me most / is the monthly subscription cost / rather than the service itself. Accept other natural groupings. Stress Detective: say the sentence twice. Stress WE = we, not another team or company, should cancel it (worksheet situation 1). Stress CANCEL = cancel it, don't keep it (situation 2). The other Stress Detective items and sentences 3–6 are homework if time is short.">
+  <div class="fr" style="gap:14px">
+    <div class="hd rv d1">
+      <div>
+        <span class="tag">5 · Apply</span>
+        <div class="srcs"><span class="badge ws">Worksheet pp. 6–7</span><span class="mins">4 min</span></div>
+        <h2 class="t sm">Pronunciation Lab</h2>
+      </div>
+      <p class="pts" style="text-align:right;max-width:620px">Click a <b>word</b> to stress it · click the <b>space</b> between words to add a pause <b style="color:var(--red)">/</b></p>
+    </div>
+    <div class="pl-s rv d2" data-s="I might not be able to come in today because my symptoms have become worse overnight." data-m="I might not be able to come in <b>today</b> <i>/</i> because my <b>symptoms</b> have become <b>worse</b> overnight.">
+      <div class="ctl-row"><span class="lbl">Sentence 1</span><button class="btn sm pl-show"><i class="ic i-eye"></i>Show model</button></div>
+      <div class="toks"></div><div class="modelln"></div>
+    </div>
+    <div class="pl-s rv d3" data-s="What concerns me most is the monthly subscription cost rather than the service itself." data-m="What concerns me <b>most</b> <i>/</i> is the monthly subscription <b>cost</b> <i>/</i> rather than the <b>service</b> itself.">
+      <div class="ctl-row"><span class="lbl">Sentence 2</span><button class="btn sm pl-show"><i class="ic i-eye"></i>Show model</button></div>
+      <div class="toks"></div><div class="modelln"></div>
+    </div>
+    <span class="lbl rv d4">Stress Detective · same words, different meaning</span>
+    <div class="sd rv d4">
+      <div class="sdq">“We should cancel the subscription.”</div>
+      <button class="sdb tap"><b>Stress <span>we</span></b><span class="hint">What does it mean? · 1</span><p>We (not another team or company) should cancel it.</p></button>
+      <button class="sdb tap"><b>Stress <span>cancel</span></b><span class="hint">What does it mean? · 2</span><p>Cancel it, don't keep it: you disagree with your friend.</p></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 11 · BUDGET NEGOTIATION ===================== -->
+<section class="slide" id="s-neg" data-label="Final Mission: Company Budget Negotiation" data-time="45–57' · 12 min"
+  data-notes="Worksheet pp. 7–8. Give each student one role card (A–D). Phases (click a phase to load its timer, then T): 2' preparation: choose two options, prepare one strong argument and one alternative. 4' opening statements: 45–60 seconds each. 4' negotiation: question each other, disagree politely, suggest compromises, agree on exactly TWO options within $2,000. 2' final decision: the group presents its two choices, total cost, remaining budget and strongest reason. Click options on the board as they decide (max two). Hide the language bank after the opening statements for more independent speaking. Watch for: students responding to each other rather than four separate speeches; an agreement; trade-offs explained; professional tone. Note for the teacher: only Chairs + Training ($2,100) goes over budget; every other pair fits.">
+  <div class="fr" style="gap:18px">
+    <div class="hd rv d1">
+      <div>
+        <span class="tag">6 · Negotiate</span>
+        <div class="srcs"><span class="badge ws">Worksheet pp. 7–8</span><span class="mins">12 min</span></div>
+        <h2 class="t sm">Budget Negotiation</h2>
+      </div>
+      <div style="display:flex;gap:16px;align-items:center">
+        <div class="phases" id="negPh"><button data-sec="120" aria-pressed="true">Prepare 2'</button><button data-sec="240" aria-pressed="false">Opening 4'</button><button data-sec="240" aria-pressed="false">Negotiate 4'</button><button data-sec="120" aria-pressed="false">Decision 2'</button></div>
+        <button class="timer" id="negTimer" data-sec="120" aria-label="Phase timer"><i class="ic i-timer"></i><span>2:00</span></button>
+      </div>
+    </div>
+    <div class="neg rv d2">
+      <div class="nleft">
+        <p class="pts" style="font-size:30px">Staff welfare budget: <b>$2,000</b>. Choose exactly <b>TWO</b> options.</p>
+        <div class="opts6" id="negOpts"></div>
+        <div class="tally"><div><small>Selected</small><b id="negN">0 / 2</b></div><div><small>Total cost</small><b id="negT">$0</b></div><div><small>Remaining</small><b id="negR">$2,000</b></div></div>
+        <div class="ctl-row"><div class="status" id="negS"><i class="ic i-help"></i><span>Choose exactly two options within the $2,000 budget.</span></div><button class="btn sm" id="negReset"><i class="ic i-reset"></i>Reset</button></div>
+      </div>
+      <div class="nright">
+        <div class="rolesg">
+          <div class="rl"><span class="disc">A</span><p><b>Finance Manager</b>Spend as little as possible.</p></div>
+          <div class="rl"><span class="disc">B</span><p><b>HR Manager</b>Employee happiness and well-being.</p></div>
+          <div class="rl"><span class="disc">C</span><p><b>Department Manager</b>Productivity and efficiency.</p></div>
+          <div class="rl"><span class="disc">D</span><p><b>New Employee</b>Skills and training.</p></div>
+        </div>
+        <div class="lbank" id="lbank">
+          <div class="ctl-row"><span class="lbl">Language bank</span><button class="btn sm" id="lbToggle" aria-pressed="false" style="color:var(--gray-900)"><i class="ic i-eyeoff"></i>Hide</button></div>
+          <p>I see your point, but perhaps we could…</p>
+          <p>What concerns me most is…</p>
+          <p>We might want to prioritise…</p>
+          <p>The reason I'd rather choose this option is that…</p>
+          <p>Could we find a compromise?</p>
+          <p>I think we should definitely…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 12 · EXIT TICKET ===================== -->
+<section class="slide" id="s-exit" data-label="Exit Ticket" data-time="57–60' · 3 min"
+  data-notes="Worksheet p. 8 sentence, plus one teacher-created situation. Students complete the sentence individually (say it or type it). Possible endings: choosing the right tone for the listener; being polite but clear; thinking about who you are talking to. Then the new situation: one student answers aloud, then reveal the model. Accept any polite disagreement + clear concern. Students tick the four outcomes they feel confident about. Homework: (1) the other six Upgrade Challenge sentences, p. 5; (2) record a 45–60-second professional message about A Tough Week, In the Hospital or Smart Home Tech with two softeners and one focus structure; (3) self-check: clear, polite, right for the audience?">
+  <div class="fr">
+    <div class="hd rv d1">
+      <div>
+        <span class="tag">Reflect</span>
+        <div class="srcs"><span class="badge ws">Worksheet p. 8</span><span class="badge tc">+ one teacher-created task</span><span class="mins">3 min</span></div>
+        <h2 class="t sm">Exit Ticket</h2>
+      </div>
+    </div>
+    <div class="exit rv d2">
+      <div class="ecol">
+        <div class="stem-box tap-box" id="exStem">“Today I learned that good communication is not only about speaking English well. It is also about…”
+          <input type="text" aria-label="Complete the sentence" placeholder="…">
+          <button class="btn sm" id="exIdeas" style="margin-top:12px"><i class="ic i-bulb"></i>Possible endings</button>
+          <p class="ideas">choosing the right tone for the listener · being polite but clear · thinking about who you are talking to</p>
+        </div>
+        <button class="task2 tap" style="text-align:left">
+          <p>Your manager suggests buying a costly subscription, but your team has limited savings. <span style="color:var(--ise-yellow)">Politely disagree and highlight your concern.</span></p>
+          <span class="pts" style="color:#fff;opacity:.7">Answer first, then tap to reveal a possible answer · 1</span>
+          <span class="ans">“<b>I see your point, but perhaps</b> we could wait. <b>What concerns me most is</b> our limited budget.”</span>
+        </button>
+      </div>
+      <div class="ecol">
+        <div class="ctl-row"><span class="lbl">Today I can…</span><span class="done-n" style="font-size:56px"><span id="exN">0</span><small> / 4</small></span></div>
+        <div class="cl4" id="exCl">
+          <button class="check tap"><span class="box"><i class="ic i-check"></i></span>Adapt communication to the audience</button>
+          <button class="check tap"><span class="box"><i class="ic i-check"></i></span>Use tentative and diplomatic language</button>
+          <button class="check tap"><span class="box"><i class="ic i-check"></i></span>Emphasise the main message</button>
+          <button class="check tap"><span class="box"><i class="ic i-check"></i></span>Negotiate professionally</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <img class="sticker rv d6" src="@@assets/khang-12-you-can.png@@" alt="" style="right:110px;top:40px;height:170px">
+</section>
+
+</div>
+</div>
+
+<!-- Presenter chrome -->
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 12</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="teacherBtn" aria-pressed="false" aria-label="Teacher mode: notes, timing and answer keys">TEACHER</button>
+  <button class="nb" id="notesBtn" aria-pressed="false" aria-label="Toggle teacher notes">NOTES</button>
+  <button class="nb" id="answersBtn" aria-pressed="false" aria-label="Show or hide answer keys (teacher mode)" disabled>ANSWERS</button>
+  <button class="nb" id="resetBtn" aria-label="Reset the activity on this slide">RESET</button>
+  <button id="fsBtn" aria-label="Toggle full screen">⛶</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle">Notes</b><span class="time" id="notesTime"></span><div id="notesText"></div><div class="help">← → or Space: slides · 1–9: reveal · T: timer · R: reset slide · M: teacher mode · N: notes · A: answers · F: full screen</div></div>
+<script>
+/* ===========================================
+   STAGE SCALING: fit 1920×1080 to the window
+   =========================================== */
+var stage=document.getElementById('stage'),SCALE=1;
+(function(){
+  function fit(){
+    SCALE=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform='translate('+(innerWidth-1920*SCALE)/2+'px,'+(innerHeight-1080*SCALE)/2+'px) scale('+SCALE+')';
+  }
+  addEventListener('resize',fit);fit();
+})();
+
+/* ===========================================
+   HELPERS + SESSION STATE (sessionStorage, optional)
+   =========================================== */
+var KEY='ise-kb-extra4';
+var S={};
+try{S=JSON.parse(sessionStorage.getItem(KEY))||{}}catch(e){S={}}
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function $$(sel,root){return[].slice.call((root||document).querySelectorAll(sel))}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function range(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function norm(s){return String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[-–]/g,' ').replace(/\s+/g,' ').replace(/^[\s"'.,!?;:]+|[\s"'.,!?;:]+$/g,'').trim()}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function onReset(sec,fn){sec._reset=fn}
+function mk(html){var d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild}
+stage.addEventListener('scroll',function(e){var t=e.target;if(t.scrollTop||t.scrollLeft){t.scrollTop=0;t.scrollLeft=0}},true);
+</script>
+<script>
+/* ===========================================
+   SLIDE 2 · VOCABULARY BATTLE: team scores
+   =========================================== */
+(function(){
+  var sec=$('s-vb');S.vb=S.vb||[0,0];
+  var out=[$('scA'),$('scB')];
+  function draw(){out[0].textContent=S.vb[0];out[1].textContent=S.vb[1]}
+  $$('.team',sec).forEach(function(t){
+    var i=+t.dataset.team;
+    $$('button',t).forEach(function(b){b.onclick=function(){S.vb[i]=Math.max(0,S.vb[i]+(+b.dataset.add));save();draw()}});
+  });
+  $('vbAll').onclick=function(){$$('.vcol',sec).forEach(function(c){toggle(c,true)});saveTaps()};
+  onReset(sec,function(){S.vb=[0,0];save();draw()});
+  draw();
+})();
+
+/* ===========================================
+   SLIDE 4 · AUDIENCE AWARENESS: Friend / Manager examples
+   =========================================== */
+(function(){
+  var sec=$('s-aud');
+  $$('.sayb',sec).forEach(function(b){b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')}});
+  onReset(sec,function(){$$('.sayb',sec).forEach(function(b){b.setAttribute('aria-pressed','false')})});
+})();
+
+/* ===========================================
+   SLIDE 5 · LISTENING A/B
+   =========================================== */
+(function(){
+  var sec=$('s-lis'),box=$('lisBox'),fb=$('lisFb'),txt=$('lisTxt');
+  $$('.lrow',sec).forEach(function(r){
+    $$('.spk',r).forEach(function(b){
+      b.onclick=function(){
+        $$('.spk',r).forEach(function(x){x.setAttribute('aria-pressed',x===b);x.classList.remove('ok','no')});
+        fb.textContent='';fb.className='fb info';
+      };
+    });
+  });
+  $('lisCheck').onclick=function(){
+    var right=0,done=0;
+    $$('.lrow',sec).forEach(function(r){
+      var pick=r.querySelector('.spk[aria-pressed="true"]');
+      $$('.spk',r).forEach(function(x){x.classList.remove('ok','no')});
+      if(!pick)return;done++;
+      if(pick.dataset.v===r.dataset.ans){right++;pick.classList.add('ok')}else{pick.classList.add('no');r.querySelector('.spk[data-v="'+r.dataset.ans+'"]').classList.add('ok')}
+    });
+    if(!done){fb.className='fb info';fb.textContent='Choose A or B for each situation first.';return}
+    fb.className='fb '+(right===3?'ok':'info');
+    fb.textContent=right+' / 3 correct. Speaker B is more diplomatic each time. Speaker A is not wrong, just more direct.';
+  };
+  txt.onclick=function(){var on=!box.classList.contains('txt');box.classList.toggle('txt',on);txt.setAttribute('aria-pressed',on)};
+  onReset(sec,function(){$$('.spk',sec).forEach(function(x){x.setAttribute('aria-pressed','false');x.classList.remove('ok','no')});box.classList.remove('txt');txt.setAttribute('aria-pressed','false');fb.textContent=''});
+})();
+
+/* ===========================================
+   SLIDE 6 · LANGUAGE DETECTIVES + SORT (drag or click)
+   =========================================== */
+(function(){
+  var sec=$('s-sort'),det=$('det'),show=$('detShow');
+  /* Step 1: clickable words; [brackets] mark the softeners */
+  $$('p[data-line]',det).forEach(function(p){
+    var html='';
+    p.dataset.line.split(/(\[[^\]]+\])/).forEach(function(part){
+      if(!part)return;
+      if(part.charAt(0)==='['){html+='<span class="w s">'+esc(part.slice(1,-1))+'</span>';return}
+      part.split(/(\s+)/).forEach(function(w){html+=/^\s*$/.test(w)?w:'<span class="w">'+esc(w)+'</span>'});
+    });
+    p.innerHTML=html;
+  });
+  $$('.w',det).forEach(function(w){w.onclick=function(){w.classList.toggle('on')}});
+  show.onclick=function(){var on=!det.classList.contains('show');det.classList.toggle('show',on);show.setAttribute('aria-pressed',on)};
+
+  /* Step 2: sort */
+  var ITEMS=[['may','A'],['might','A'],['perhaps','A'],['could','A'],['it seems','A'],['probably','A'],['I think','A'],['definitely','B'],['must','B'],['absolutely','B']];
+  var bank=$('sortBank'),zones=$$('.dz',sec),score=$('sortScore'),sel=null,drag=null;
+  function chip(it){
+    var c=mk('<button class="chip" draggable="true" data-cat="'+it[1]+'">'+esc(it[0])+'</button>');
+    c.onclick=function(e){e.stopPropagation();if(sel===c){c.classList.remove('sel');sel=null;return}if(sel)sel.classList.remove('sel');sel=c;c.classList.add('sel')};
+    c.addEventListener('dragstart',function(e){drag=c;c.classList.add('dragging');try{e.dataTransfer.setData('text/plain',c.textContent);e.dataTransfer.effectAllowed='move'}catch(x){}});
+    c.addEventListener('dragend',function(){c.classList.remove('dragging');drag=null;zones.forEach(function(z){z.classList.remove('over')})});
+    return c;
+  }
+  function place(c,z){c.classList.remove('sel','ok','bad');(z?z.querySelector('.slot'):bank).appendChild(c);sel=null;count()}
+  function count(){score.textContent=(10-bank.children.length)+' / 10 sorted'}
+  zones.forEach(function(z){
+    z.onclick=function(){if(sel)place(sel,z)};
+    z.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target===z){e.preventDefault();if(sel)place(sel,z)}});
+    z.addEventListener('dragover',function(e){e.preventDefault();z.classList.add('over')});
+    z.addEventListener('dragleave',function(){z.classList.remove('over')});
+    z.addEventListener('drop',function(e){e.preventDefault();z.classList.remove('over');if(drag)place(drag,z)});
+  });
+  bank.addEventListener('dragover',function(e){e.preventDefault()});
+  bank.addEventListener('drop',function(e){e.preventDefault();if(drag)place(drag,null)});
+  bank.onclick=function(){if(sel)place(sel,null)};
+  $('sortCheck').onclick=function(){
+    var right=0;
+    zones.forEach(function(z){$$('.chip',z).forEach(function(c){var ok=c.dataset.cat===z.dataset.cat;c.classList.toggle('ok',ok);c.classList.toggle('bad',!ok);if(ok)right++})});
+    score.textContent=right+' / 10 correct';
+  };
+  $('sortShow').onclick=function(){
+    $$('.chip',sec).forEach(function(c){var z=sec.querySelector('.dz[data-cat="'+c.dataset.cat+'"] .slot');z.appendChild(c);c.classList.remove('sel','bad');c.classList.add('ok')});
+    sel=null;score.textContent='10 / 10 · answer shown';
+  };
+  function build(){bank.innerHTML='';zones.forEach(function(z){z.querySelector('.slot').innerHTML=''});shuffle(ITEMS).forEach(function(it){bank.appendChild(chip(it))});sel=null;count()}
+  onReset(sec,function(){build();det.classList.remove('show');show.setAttribute('aria-pressed','false');$$('.w',det).forEach(function(w){w.classList.remove('on')})});
+  build();
+})();
+
+/* ===========================================
+   SLIDE 7 · TOOLKIT: show all
+   =========================================== */
+$('toolAll').onclick=function(){var s=this.closest('.slide');$$('.tr',s).forEach(function(t){toggle(t,true)});saveTaps()};
+
+/* ===========================================
+   SLIDE 8 · UPGRADE CHALLENGE (worksheet p. 5, numbers as on the worksheet)
+   =========================================== */
+(function(){
+  var sec=$('s-up'),list=$('upList');
+  var UP=[
+    [1,'This service is too expensive.','It seems a little expensive for our budget.'],
+    [5,"We can't afford this trip.",'We might need to reconsider the trip.'],
+    [11,'Tell your manager now.','Perhaps you could let your manager know as soon as possible.'],
+    [10,"You're too sick to work.",'It might be better for you to take some sick leave.'],
+    [8,'We should cancel our holiday.','We could consider postponing the holiday.'],
+    [3,'This app is useless.',"I'm not sure this app meets our needs."]
+  ];
+  S.up=S.up||{};
+  UP.forEach(function(u,i){
+    var r=mk('<div class="urow"><div class="uh"><span class="disc xs">'+(i+1)+'</span>'+
+      '<p class="orig">'+esc(u[1])+'<small>WS no. '+u[0]+'</small></p>'+
+      '<button class="btn sm"><i class="ic i-eye"></i>Sample</button></div>'+
+      '<input type="text" aria-label="Your diplomatic version of: '+esc(u[1])+'" placeholder="Your version…">'+
+      '<p class="smp">✓ '+esc(u[2])+'</p></div>');
+    var inp=r.querySelector('input'),b=r.querySelector('button');
+    inp.value=S.up[i]||'';
+    inp.oninput=function(){S.up[i]=inp.value;save()};
+    b.onclick=function(){var on=!r.classList.contains('open');r.classList.toggle('open',on);b.setAttribute('aria-pressed',on)};
+    list.appendChild(r);
+  });
+  var rows=$$('.urow',list);
+  sec.numKey=function(n){var r=rows[n-1];if(!r)return false;r.querySelector('button').click();return true};
+  $('upAll').onclick=function(){rows.forEach(function(r){r.classList.add('open');r.querySelector('button').setAttribute('aria-pressed','true')})};
+  onReset(sec,function(){S.up={};save();rows.forEach(function(r){r.classList.remove('open');r.querySelector('button').setAttribute('aria-pressed','false');r.querySelector('input').value=''})});
+})();
+
+/* ===========================================
+   SLIDE 9 · SCENARIO SWITCH (teacher-created)
+   =========================================== */
+(function(){
+  var sec=$('s-sw');
+  var SC=[
+    {t:'Calling in Sick',e:'🤒',d:'You have a fever and will miss an important presentation.',
+      f:['A colleague who is also your friend','Tell them you are ill and ask them to tell the team.',['under the weather','coming down with something','Could you…?']],
+      m:['Your manager','Explain the situation and suggest another plan for the presentation.',["I'm afraid…",'sick leave','We could reschedule…']]},
+    {t:'Monthly Budget',e:'💰',d:'Your household expenses are increasing.',
+      f:['Your flatmate','Suggest cutting some shared costs.',['set aside','cut back on',"what's left over"]],
+      m:['Your bank adviser','Explain the problem and ask politely for advice on saving.',['expenses','basic necessities','I was wondering if…']]},
+    {t:'Streaming Services',e:'🍿',d:'A subscription is becoming too expensive.',
+      f:['Your sister or brother','Persuade them to cancel one service.',['not worth it','binge-watch','switch to a cheaper plan']],
+      m:['Your manager (office subscriptions)','Suggest a cheaper plan for the company.',['monthly fee','We might want to…','What concerns me most is…']]},
+    {t:'A Tough Week',e:'📅',d:'Several deadlines have increased your workload.',
+      f:['A friend','Cancel your weekend plans and explain why.',['deadlines','exhausted','Can we do it another time?']],
+      m:['Your manager','Ask for more time on one deadline and suggest priorities.',['workload','prioritise','Perhaps we could…']]},
+    {t:'In the Hospital',e:'🩹',d:'You are recovering and may need additional time off.',
+      f:['A close friend','Update them on your recovery and ask for a small favour.',['recovery','getting better slowly','symptoms']],
+      m:['Your manager','Ask for more time off and offer a plan for your return.',["doctor's note",'sick leave','The thing is,…']]},
+    {t:'Smart Home Tech',e:'💡',d:'A new smart-home device exceeds your planned budget.',
+      f:['Your partner or flatmate','Tell them the device costs too much and suggest waiting.',['affordable','worth the money','wait for a sale']],
+      m:['A shop assistant','Ask politely about a cheaper model or a discount.',['budget','Could you possibly…?',"The reason I'd rather…"]]}
+  ];
+  var list=$('swTopics'),aud=$$('.seg button',sec);
+  S.sw=S.sw||{i:0,a:'f'};
+  SC.forEach(function(s,i){
+    var b=mk('<button aria-pressed="false"><span class="disc">'+(i+1)+'</span>'+s.e+' '+esc(s.t)+'</button>');
+    b.onclick=function(){S.sw.i=i;S.sw.a='f';draw()};
+    list.appendChild(b);
+  });
+  aud.forEach(function(b){b.onclick=function(){S.sw.a=b.dataset.a;draw()}});
+  $('swRand').onclick=function(){var n;do{n=Math.floor(Math.random()*SC.length)}while(n===S.sw.i);S.sw.i=n;S.sw.a='f';draw()};
+  function draw(){
+    var s=SC[S.sw.i],a=s[S.sw.a];save();
+    $$('button',list).forEach(function(b,i){b.setAttribute('aria-pressed',i===S.sw.i)});
+    aud.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.a===S.sw.a)});
+    $('swT').textContent=s.e+' '+s.t;
+    $('swD').textContent=s.d;
+    $('swGoal').className='goalbox '+S.sw.a;
+    $('swWho').textContent=(S.sw.a==='f'?'Informal · talk to: ':'Professional · talk to: ')+a[0];
+    $('swG').textContent=a[1];
+    $('swCues').innerHTML=a[2].map(function(c){return'<span class="pill">'+esc(c)+'</span>'}).join('');
+    var tm=sec.querySelector('.timer');if(tm&&tm.reset)tm.reset();
+  }
+  sec.numKey=function(n){if(n>SC.length)return false;S.sw.i=n-1;S.sw.a='f';draw();return true};
+  onReset(sec,function(){S.sw={i:0,a:'f'};draw()});
+  draw();
+})();
+
+/* ===========================================
+   SLIDE 10 · PRONUNCIATION LAB: stress + pauses
+   =========================================== */
+(function(){
+  var sec=$('s-pron');
+  $$('.pl-s',sec).forEach(function(box){
+    var toks=box.querySelector('.toks'),words=box.dataset.s.split(' ');
+    box.querySelector('.modelln').innerHTML=box.dataset.m;
+    words.forEach(function(w,i){
+      if(i){var g=mk('<button class="gap" aria-label="Pause after '+esc(words[i-1])+'">/</button>');g.onclick=function(){g.classList.toggle('p')};toks.appendChild(g)}
+      var t=mk('<button class="tok">'+esc(w)+'</button>');t.onclick=function(){t.classList.toggle('st');t.setAttribute('aria-pressed',t.classList.contains('st'))};toks.appendChild(t);
+    });
+    var b=box.querySelector('.pl-show');
+    b.onclick=function(){var on=!box.classList.contains('open');box.classList.toggle('open',on);b.setAttribute('aria-pressed',on)};
+  });
+  onReset(sec,function(){$$('.tok',sec).forEach(function(t){t.classList.remove('st')});$$('.gap',sec).forEach(function(g){g.classList.remove('p')});$$('.pl-s',sec).forEach(function(b){b.classList.remove('open');b.querySelector('.pl-show').setAttribute('aria-pressed','false')})});
+})();
+
+/* ===========================================
+   SLIDE 11 · BUDGET NEGOTIATION
+   =========================================== */
+(function(){
+  var sec=$('s-neg'),BUD=2000;
+  var OPT=[['🍽️','Team Dinner',800],['☕','Office Coffee Machine',700],['🪑','New Office Chairs',1200],['🎓','Online Training Course',900],['💪','Gym Membership',600],['🎁','Employee Appreciation Gifts',700]];
+  var box=$('negOpts'),st=$('negS');
+  S.neg=S.neg||[];
+  function money(n){return(n<0?'−$':'$')+Math.abs(n).toLocaleString('en-US')}
+  OPT.forEach(function(o,i){
+    var b=mk('<button class="bo" aria-pressed="false"><span class="em">'+o[0]+'</span><b>'+esc(o[1])+'</b><span>'+money(o[2])+'</span></button>');
+    b.onclick=function(){
+      var k=S.neg.indexOf(i);
+      if(k>-1)S.neg.splice(k,1);
+      else if(S.neg.length>=2){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');msg('bad','Only two options. Deselect one first.');return}
+      else S.neg.push(i);
+      draw();
+    };
+    box.appendChild(b);
+  });
+  var btns=$$('.bo',box);
+  function msg(cls,t){st.className='status'+(cls?' '+cls:'');st.innerHTML='<i class="ic '+(cls==='ok'?'i-check':cls==='bad'?'i-x':'i-help')+'"></i><span>'+t+'</span>'}
+  function draw(){
+    save();
+    var tot=S.neg.reduce(function(s,i){return s+OPT[i][2]},0),rem=BUD-tot;
+    btns.forEach(function(b,i){b.setAttribute('aria-pressed',S.neg.indexOf(i)>-1)});
+    $('negN').textContent=S.neg.length+' / 2';
+    $('negT').textContent=money(tot);
+    var r=$('negR');r.textContent=money(rem);r.classList.toggle('neg-v',rem<0);
+    if(rem<0)msg('bad','Over budget by '+money(-rem)+'. Find a compromise!');
+    else if(S.neg.length===2)msg('ok','Agreement within budget! '+OPT[S.neg[0]][1]+' + '+OPT[S.neg[1]][1]+', '+money(rem)+' left.');
+    else msg('',S.neg.length?'Choose one more option.':'Choose exactly two options within the $2,000 budget.');
+  }
+  $('negReset').onclick=function(){S.neg=[];draw()};
+  /* phase timer */
+  var tm=$('negTimer'),ph=$$('#negPh button');
+  ph.forEach(function(b){b.onclick=function(){ph.forEach(function(x){x.setAttribute('aria-pressed',x===b)});tm.dataset.sec=b.dataset.sec;tm.reset()}});
+  /* language bank */
+  var lb=$('lbank'),lt=$('lbToggle');
+  lt.onclick=function(){var on=!lb.classList.contains('hid');lb.classList.toggle('hid',on);lt.setAttribute('aria-pressed',on);lt.lastChild.textContent=on?'Show':'Hide'};
+  onReset(sec,function(){S.neg=[];draw();lb.classList.remove('hid');lt.setAttribute('aria-pressed','false');lt.lastChild.textContent='Hide';ph.forEach(function(x,i){x.setAttribute('aria-pressed',i===0)});tm.dataset.sec=120;tm.reset()});
+  draw();
+})();
+
+/* ===========================================
+   SLIDE 12 · EXIT TICKET
+   =========================================== */
+(function(){
+  var sec=$('s-exit'),stem=$('exStem'),inp=stem.querySelector('input');
+  inp.value=S.exit||'';inp.oninput=function(){S.exit=inp.value;save()};
+  $('exIdeas').onclick=function(){stem.classList.toggle('open')};
+  function cnt(){$('exN').textContent=$$('#exCl .check.open').length}
+  $$('#exCl .check').forEach(function(c){c.addEventListener('click',function(){setTimeout(cnt)})});
+  sec._render=cnt;
+  onReset(sec,function(){S.exit='';save();inp.value='';stem.classList.remove('open');setTimeout(cnt)});
+})();
+</script>
+
+<script>
+/* ===========================================
+   DECK ENGINE (Lesson 08/12): navigation, .tap reveals, timers, notes, teacher mode
+   =========================================== */
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+function toggle(el,force){
+  var open=typeof force==='boolean'?force:!el.classList.contains('open');
+  el.classList.toggle('open',open);el.setAttribute('aria-pressed',open);
+}
+function tapsAll(){return[].slice.call(document.querySelectorAll('.tap'))}
+function saveTaps(){S.taps=tapsAll().map(function(el,i){return el.classList.contains('open')?i:-1}).filter(function(i){return i>-1});save()}
+function resetTaps(scope){scope.querySelectorAll('.tap').forEach(function(el){toggle(el,false)});saveTaps()}
+(function(){
+  var cur=0;
+  var count=$('count'),progress=$('progress'),notes=$('notes');
+  tapsAll().forEach(function(el,i){
+    toggle(el,(S.taps||[]).indexOf(i)>-1);
+    el.addEventListener('click',function(){toggle(el);saveTaps()});
+  });
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    slides[cur].classList.remove('active','visible');
+    cur=i;var s=slides[cur];
+    s.classList.add('active');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){s.classList.add('visible')})});
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    $('notesTitle').textContent=(cur+1)+' · '+(s.dataset.label||'');
+    $('notesTime').textContent=s.dataset.time||'';
+    $('notesText').textContent=s.dataset.notes||'';
+    if(s._render)s._render();
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+
+  /* Timers */
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  document.querySelectorAll('.timer').forEach(function(t){
+    t.left=+t.dataset.sec;t.label=t.querySelector('span');
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){
+        t.left--;t.label.textContent=fmt(t.left);
+        if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done')}
+      },1000);
+    };
+    t.addEventListener('click',t.toggle);
+  });
+
+  function resetSlide(i){
+    var s=slides[i];
+    resetTaps(s);
+    s.querySelectorAll('.timer').forEach(function(t){t.reset()});
+    if(s._reset)s._reset();
+  }
+
+  /* Teacher mode: notes + timing + answer keys */
+  var body=document.body;
+  function setTeacher(on){
+    body.classList.toggle('teacher',on);$('teacherBtn').setAttribute('aria-pressed',on);
+    $('answersBtn').disabled=!on;
+    if(!on){setAnswers(false);setNotes(false)}else{setNotes(true);setAnswers(true)}
+    S.teacher=on;save();
+  }
+  function setNotes(on){notes.hidden=!on;$('notesBtn').setAttribute('aria-pressed',on)}
+  function setAnswers(on){on=on&&body.classList.contains('teacher');body.classList.toggle('answers',on);$('answersBtn').setAttribute('aria-pressed',on)}
+  function fs(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+
+  /* Keyboard (ignored while typing in a field) */
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var tg=e.target,typing=tg.matches&&tg.matches('input,textarea,select');
+    if(typing)return;
+    var k=e.key,s=slides[cur],onBtn=tg.closest&&tg.closest('button,[role=button]');
+    if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!onBtn)){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){if(s.numKey&&s.numKey(+k))return;var t=s.querySelectorAll('.tap')[+k-1];if(t)t.click()}
+    else if(k==='r'||k==='R')resetSlide(cur);
+    else if(k==='t'||k==='T'){if(s.tKey){s.tKey();return}var tm=s.querySelector('.timer');if(tm)tm.toggle()}
+    else if(k==='m'||k==='M')setTeacher(!body.classList.contains('teacher'));
+    else if(k==='n'||k==='N')setNotes(notes.hidden);
+    else if(k==='a'||k==='A')setAnswers(!body.classList.contains('answers'));
+    else if(k==='f'||k==='F')fs();
+  });
+
+  $('prev').onclick=function(){show(cur-1)};
+  $('next').onclick=function(){show(cur+1)};
+  $('teacherBtn').onclick=function(){setTeacher(!body.classList.contains('teacher'))};
+  $('notesBtn').onclick=function(){setNotes(notes.hidden)};
+  $('answersBtn').onclick=function(){setAnswers(!body.classList.contains('answers'))};
+  $('resetBtn').onclick=function(){resetSlide(cur)};
+  $('fsBtn').onclick=fs;
+
+  /* Swipe (ignored when the swipe starts on an interactive element) */
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,input,textarea')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+
+  var controls=$('controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);addEventListener('touchstart',wake,{passive:true});wake();
+
+  if(S.teacher)setTeacher(true);
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(start>0?start-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>
