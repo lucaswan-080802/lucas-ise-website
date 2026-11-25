@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 02 · Where Can I Put This?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFBEA; --card:#FFFFFF; --ink:#1E201F; --ink2:#454847; --mute:#5E6160; --line:#DCDEDD;
+  --gold:#7A5F00; --gold2:#B08C06; --yellow:#F6CC16; --cream:#FEF6DA; --sand:#F4F5F5;
+  --ok:#2E7D4F; --ok-l:#E4F3E8; --bad:#D2483B; --bad-l:#FBEDEB;
+  /* illustration only */
+  --wood:#C5A487; --wood-d:#9C7B5E; --wood-l:#E6D5BF; --sage:#87986A; --sage-d:#6B7A52; --sage-l:#D3DBC3; --terra:#C87E65;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;font-size:clamp(15px,1.25vw,20px);line-height:1.45}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+/* ---------- deck ---------- */
+.slide{display:none;position:absolute;inset:0 0 58px 0;padding:clamp(16px,3vh,34px) clamp(16px,4.5vw,72px);overflow:auto;flex-direction:column;gap:clamp(10px,1.8vh,18px)}
+.slide.on{display:flex;animation:in .25s ease}
+.slide>*{flex-shrink:0}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}*{transition:none!important}}
+h1{font-size:clamp(34px,4.6vw,70px);line-height:1.06;font-weight:800}
+h2{font-size:clamp(24px,2.5vw,40px);line-height:1.15;font-weight:800}
+h3{font-size:clamp(17px,1.45vw,23px);font-weight:700}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head .time{margin-left:auto;color:var(--mute);font-weight:600;font-size:.85em}
+.src{display:inline-block;font-size:.62em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.src.tb{background:var(--ink);color:var(--yellow)}
+.src.tc{background:var(--cream);color:var(--ink);border:1.5px solid var(--yellow)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(12px,1.6vw,22px)}
+.card.tb-box{border:2px solid var(--ink)}
+.card.tc-box{border:2px dashed var(--gold2)}
+.card>.src{margin-bottom:8px}
+.row{display:flex;gap:clamp(12px,1.6vw,24px);flex-wrap:wrap}
+.grow{flex:1 1 300px;min-width:0}
+.btn{background:var(--ink);color:#fff;font-weight:700;padding:9px 16px;border-radius:12px;font-size:.88em;transition:background .15s}
+.btn:hover{background:var(--ink2)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--cream)}
+.btn.on,.btn.ghost.on{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.btn.sm{padding:6px 11px;font-size:.78em;border-radius:10px}
+.btn:disabled{opacity:.4;cursor:default}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mute)}
+.gist{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--cream);border-radius:14px;padding:10px 16px;font-weight:700}
+.gist .lab{font-size:.7em;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.ans{display:none;color:var(--ok);font-weight:700}
+.ans.show{display:block}
+span.ans.show{display:inline}
+.t{display:none!important}
+body.teacher .t{display:revert!important}
+svg text{font-family:inherit}
+
+/* ---------- 1 title ---------- */
+.title-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(18px,3vw,48px);align-items:center;flex:1}
+.kicker{font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-size:.85em}
+.sub{font-size:clamp(18px,1.7vw,26px);font-weight:600;margin-top:8px;color:var(--ink2)}
+.goals{list-style:none;margin-top:20px;display:grid;gap:10px}
+.goals li{display:flex;gap:12px;align-items:center;font-size:1.08em;font-weight:600}
+.goals li span{width:40px;height:40px;border-radius:12px;background:var(--cream);display:grid;place-items:center;flex:none;font-size:1.1em}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.8em;font-weight:600;color:var(--mute)}
+.hero{width:100%;height:auto;border-radius:22px;background:#fff;border:1.5px solid var(--line)}
+
+/* ---------- 2 TPR ---------- */
+.cmd{font-size:clamp(26px,3vw,48px);font-weight:800;line-height:1.15}
+.cmd .p{background:var(--yellow);border-radius:8px;padding:0 6px}
+.cmdnum{font-weight:800;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:.8em}
+.scene{width:100%;height:auto;max-height:40vh;background:#fff;border-radius:18px;border:1.5px solid var(--line)}
+.scene .obj{transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.dots{display:flex;gap:6px}
+.dots button{width:30px;height:30px;border-radius:50%;background:var(--line);font-weight:800;font-size:.75em}
+.dots button.cur{background:var(--ink);color:var(--yellow)}
+
+/* ---------- dialogues ---------- */
+.dlg-wrap{display:grid;grid-template-columns:1fr minmax(230px,290px);gap:clamp(12px,2vw,28px);align-items:start}
+.dlg{display:grid;gap:6px}
+.turn{display:flex;flex-direction:column;max-width:82%;transition:opacity .2s}
+.turn.b{margin-left:auto;align-items:flex-end}
+.who{font-weight:800;font-size:.76em;display:flex;gap:8px;align-items:center;padding:0 6px 1px}
+.bub{border-radius:18px 18px 18px 4px;padding:7px 15px;font-size:clamp(17px,1.5vw,25px);line-height:1.35;background:#fff;border:2px solid var(--ink);cursor:pointer;transition:background .2s,box-shadow .2s}
+.turn.b .bub{border-radius:18px 18px 4px 18px;background:var(--cream);border-color:var(--gold2)}
+.bub p+p{margin-top:2px}
+.dlg.hl-a .turn.b,.dlg.hl-b .turn.a{opacity:.3}
+.turn.hid .bub p,.dlg.allhid .turn .bub p{color:transparent;background:repeating-linear-gradient(90deg,var(--line) 0 70%,transparent 70% 100%);background-size:1.2em 3px;background-repeat:repeat-x;background-position:0 85%;user-select:none}
+.turn.peek .bub p,.dlg.allhid .turn.peek .bub p{color:inherit;background:none}
+.side{display:grid;gap:12px}
+.ctl h4{font-size:.72em;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.suppl{border:2px dashed var(--gold2);border-radius:16px;padding:12px;background:#fff}
+
+/* ---------- comprehension / functions ---------- */
+.qs{display:grid;gap:10px}
+.qq{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+.qq .n{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:.85em}
+.qq p{font-weight:600;font-size:1.04em}
+.qq .ans small{display:block;color:var(--mute);font-weight:500}
+.funcs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.fn{border-radius:999px;padding:4px 12px;font-weight:700;font-size:.8em;border:2px solid}
+.fn.help{border-color:var(--sage-d);background:var(--sage-l)}
+.fn.ins{border-color:var(--ink);background:#fff}
+.fn.sug{border-color:var(--gold2);background:var(--cream)}
+.fn.agr{border-color:var(--ok);background:var(--ok-l)}
+.fn.ask{border-color:var(--line);background:var(--sand)}
+.exps{display:grid;gap:8px}
+.exp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 12px;border-radius:12px;background:var(--sand)}
+.exp q{font-weight:700;font-size:1.08em;quotes:none}
+.exp .fn{display:none;margin-left:auto}
+.exp.show .fn{display:inline-block}
+
+/* ---------- flashcards ---------- */
+.fcards{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,18px)}
+.fcard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:150px;justify-content:center}
+.fcard svg{width:100%;max-width:150px;height:auto}
+.fcard .w{font-weight:800;font-size:clamp(18px,1.7vw,26px);visibility:hidden}
+.fcard .vi{font-weight:600;color:var(--gold);font-size:.85em;display:none}
+.fcard.show{border-color:var(--gold2)}
+.fcard.show .w{visibility:visible}
+.show-vi .fcard.show .vi{display:block}
+.fcard .tap{font-size:.75em;color:var(--mute)}
+.fcard.show .tap{display:none}
+
+/* ---------- prepositions ---------- */
+.preps{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.2vw,14px)}
+.prep{background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.prep svg{width:100%;height:auto}
+.prep .l{font-weight:800;font-size:clamp(17px,1.6vw,25px);visibility:hidden}
+.prep .s{font-size:.72em;color:var(--mute);visibility:hidden;text-align:center}
+.prep.show .l,.prep.show .s{visibility:visible}
+.prep.show{border-color:var(--gold2)}
+.prep.opt{border-style:dashed}
+.prep .x{font-size:.6em;font-weight:800;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.ccq{display:grid;gap:6px}
+.ccq div{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:600}
+
+/* ---------- MFU ---------- */
+.forms{display:grid;gap:10px}
+.form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.form .k{width:7.5em;font-weight:800;font-size:.75em;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.form span.c{border-radius:10px;padding:4px 12px;font-weight:700;font-size:1.08em}
+.c.s{background:var(--sand)}.c.v{background:var(--ink);color:#fff}.c.p{background:var(--yellow)}.c.o{background:var(--sage-l)}
+.form b{color:var(--mute)}
+.sb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sbi{display:flex;gap:10px;align-items:center;background:var(--sand);border-radius:14px;padding:8px}
+.sbi svg{width:96px;height:72px;flex:none;background:#fff;border-radius:10px}
+.sbi p{font-weight:600}
+.sbi .gap{display:inline-block;min-width:4.2em;border-bottom:2.5px solid var(--ink);text-align:center;font-weight:800}
+.sbi .gap.ok{color:var(--ok);border-color:var(--ok)}
+.opts{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+.opts button{border:2px solid var(--ink);border-radius:9px;padding:2px 10px;font-weight:700;background:#fff;font-size:.88em}
+.opts button.ok{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}
+.opts button.no{background:var(--bad-l);border-color:var(--bad);color:var(--bad)}
+.fb{min-height:1.4em;font-weight:700;font-size:.85em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+
+/* ---------- pronunciation ---------- */
+.clus{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cl{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px;text-align:center}
+.cl .w{font-size:clamp(22px,2.3vw,36px);font-weight:800}
+.cl .w b{color:var(--gold2);text-decoration:underline 3px;text-underline-offset:5px}
+.cl .ipa{color:var(--mute);font-weight:600}
+.chain{display:grid;gap:6px}
+.chain .st{font-size:clamp(18px,1.8vw,28px);font-weight:600;color:var(--mute);display:flex;gap:10px;align-items:baseline}
+.chain .st i{font-style:normal;font-size:.6em;font-weight:800;color:var(--gold)}
+.chain .st.cur{color:var(--ink);font-weight:800;font-size:clamp(22px,2.3vw,36px)}
+.pol{display:grid;gap:10px}
+.pr{display:grid;grid-template-columns:1fr auto 1.4fr;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 14px}
+.pr .d{font-size:clamp(18px,1.7vw,26px);font-weight:600;color:var(--mute)}
+.pr .arr{font-size:1.4em;color:var(--gold2)}
+.pr .pl{font-size:clamp(19px,1.9vw,30px);font-weight:800;visibility:hidden}
+.pr.show .pl{visibility:visible}
+.pr .pl .cy{position:relative;background:var(--yellow);border-radius:8px;padding:0 4px}
+.link-on .pr .pl .cy::after{content:"/kʊdʒuː/";position:absolute;left:0;top:-1.25em;font-size:.45em;font-weight:700;color:var(--gold);white-space:nowrap}
+.tone{font-size:.7em;color:var(--gold);font-weight:700}
+
+/* ---------- storyboard ---------- */
+.sit{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.sit svg{width:120px;height:auto}
+.say{background:#fff;border:2px solid var(--ink);border-radius:16px 16px 16px 4px;padding:8px 14px;font-weight:700;font-size:1.05em}
+.resp{margin-top:6px;border:2px dashed var(--gold2);border-radius:16px 16px 4px 16px;padding:8px 14px;background:var(--cream);font-weight:700;min-height:2.6em}
+.resp .ans{color:var(--ink)}
+.pats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pat h4{background:var(--ink);color:var(--yellow);border-radius:10px;padding:4px 10px;font-size:.88em;margin-bottom:6px}
+.pat li{list-style:none;padding:4px 8px;border-radius:8px;background:var(--sand);margin-bottom:5px;font-weight:600;font-size:.95em}
+.pats.off li{color:transparent;user-select:none}
+
+/* ---------- listening ---------- */
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.tf{display:grid;gap:6px}
+.tfr{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;background:var(--sand);border-radius:12px;padding:6px 10px;font-weight:600}
+.tfr button.pick{background:var(--yellow);border-color:var(--yellow)}
+.sa{display:grid;gap:6px;margin-top:8px}
+.sa div{font-weight:600}
+.keytag{font-size:.6em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--cream);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.lst{display:grid;gap:4px;font-size:clamp(15px,1.25vw,20px)}
+.lst div{display:grid;grid-template-columns:4.2em 1fr;gap:8px}
+.lst b{color:var(--gold)}
+.lst.blur div span{filter:blur(6px);user-select:none}
+.xp{display:flex;flex-wrap:wrap;gap:8px}
+.xp span{background:var(--sage-l);border-radius:10px;padding:4px 10px;font-weight:700}
+.xp small{font-weight:500;color:var(--ink2)}
+
+/* ---------- interior designer ---------- */
+.studio{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:clamp(10px,1.6vw,20px);align-items:start}
+.planbox{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:8px;position:relative}
+#plan{width:100%;height:auto;display:block;max-height:calc(100vh - 250px);touch-action:none;user-select:none;-webkit-user-select:none}
+#plan .pc{cursor:grab}
+#plan .pc:focus{outline:none}
+#plan .pc:focus-visible .selbox,#plan .pc.sel .selbox{display:block}
+#plan .selbox{display:none;fill:none;stroke:var(--gold2);stroke-width:4;stroke-dasharray:10 6}
+#plan .pc.bad .selbox{display:block;stroke:var(--bad);stroke-dasharray:none}
+#plan .lbl{font-size:20px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+#plan .rm{font-size:20px;font-weight:800;fill:#B9B2A0;letter-spacing:.12em}
+#plan .mk{font-size:16px;font-weight:700;fill:var(--mute)}
+.pmsg{min-height:1.5em;font-weight:700;font-size:.85em;color:var(--gold);padding:4px 6px}
+.pmsg.no{color:var(--bad)}
+.pal{display:flex;flex-wrap:wrap;gap:6px}
+.pal button{border:2px solid var(--ink);border-radius:10px;padding:5px 10px;font-weight:700;background:#fff;font-size:.85em;touch-action:none}
+.pal button.placed{background:var(--sand);border-color:var(--line);color:var(--mute)}
+.pal button.sel{background:var(--yellow);border-color:var(--gold2);color:var(--ink)}
+.panel{display:grid;gap:10px}
+.rtimer{font-size:clamp(24px,2.4vw,38px);font-weight:800;font-variant-numeric:tabular-nums}
+.rtimer.end{color:var(--bad)}
+.bank li{list-style:none;background:var(--sand);border-radius:10px;padding:5px 10px;font-weight:700;margin-bottom:5px}
+.bank.off li{color:transparent;user-select:none}
+.cust{display:grid;gap:6px}
+.cu{background:var(--cream);border-left:5px solid var(--gold2);border-radius:10px;padding:6px 10px;font-weight:600}
+.cu b{display:block}
+.chk{list-style:none;display:grid;gap:4px}
+.chk button{display:flex;gap:8px;align-items:center;text-align:left;width:100%;padding:4px 6px;border-radius:8px;font-weight:600;font-size:.88em}
+.chk button::before{content:"";width:20px;height:20px;border-radius:6px;border:2px solid var(--line);flex:none}
+.chk button.on::before{content:"✓";background:var(--ok-l);border-color:var(--ok);color:var(--ok);display:grid;place-items:center;font-size:.8em}
+.legend{font-size:.72em;color:var(--mute)}
+
+/* ---------- exit ---------- */
+.tasks{display:grid;gap:8px}
+.tasks li{list-style:none;display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:1.08em}
+.tasks li span{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;flex:none;font-size:.8em}
+.samp{display:none;color:var(--gold);font-style:italic}
+.samp.show{display:block}
+
+/* ---------- practice mode ---------- */
+#practice{position:fixed;inset:0 0 58px 0;background:var(--bg);z-index:15;overflow:auto;padding:clamp(16px,3vh,34px) clamp(16px,4.5vw,72px);display:none;flex-direction:column;gap:14px}
+body.practice #practice{display:flex}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap}
+.ppane{display:none}.ppane.on{display:block}
+.flip{width:min(560px,100%);aspect-ratio:16/10;perspective:1000px;cursor:pointer;margin:0 auto}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;backface-visibility:hidden;padding:18px;text-align:center}
+.flip .f{background:#fff;border:2px solid var(--ink)}
+.flip .f svg{width:46%;height:auto}
+.flip .f strong{font-size:clamp(28px,3.4vw,50px);font-weight:800}
+.flip .b{background:var(--ink);color:#fff;transform:rotateY(180deg)}
+.flip .b strong{color:var(--yellow);font-size:1.4em}
+.flip .b .vi{color:var(--yellow);font-weight:700}
+.fprog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;width:min(560px,100%);margin:10px auto 0}
+.fprog i{display:block;height:100%;background:var(--yellow);transition:width .25s}
+.uj-build,.uj-bank{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:10px;border-radius:14px;align-items:center}
+.uj-build{border:2.5px dashed var(--ink2);background:#fff}
+.uj-build.ok{border:2.5px solid var(--ok);background:var(--ok-l)}
+.uj-build.no{border:2.5px solid var(--bad)}
+.uj-bank{background:var(--sand)}
+.tile{padding:7px 14px;border-radius:10px;background:#fff;border:2px solid var(--ink);font-weight:700;font-size:1.05em}
+.preps-chk{display:flex;flex-wrap:wrap;gap:6px}
+.preps-chk button{border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700;background:#fff}
+.preps-chk button.on{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}
+
+/* ---------- bar & notes ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;height:58px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:6px;padding:0 12px;z-index:20}
+.bar button{color:#fff;padding:7px 11px;border-radius:9px;font-weight:700;font-size:.82em}
+.bar button:hover{background:rgba(255,255,255,.12)}
+.bar .on{background:var(--yellow)!important;color:var(--ink)!important}
+.bar .count{font-variant-numeric:tabular-nums;font-weight:700;min-width:4.4em;text-align:center;font-size:.85em}
+.bar .sp{flex:1}
+.bar .ttl{font-size:.8em;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tm{font-variant-numeric:tabular-nums;min-width:5.6em}
+#tm.end{background:var(--bad)!important}
+.prog{position:fixed;left:0;bottom:58px;height:5px;background:var(--yellow);z-index:21;transition:width .25s}
+#notes{position:fixed;right:0;top:0;bottom:58px;width:min(460px,92vw);background:#fff;border-left:3px solid var(--ink);box-shadow:-10px 0 30px rgba(0,0,0,.12);padding:22px;overflow:auto;transform:translateX(105%);transition:transform .25s;z-index:30;font-size:.86em}
+#notes.open{transform:none}
+#notes h3{margin-bottom:8px}
+#notes p,#notes li{margin-bottom:8px}
+#notes ul,#notes ol{padding-left:18px}
+#notes .key{background:var(--ok-l);border-radius:10px;padding:8px 10px}
+.tmode{position:fixed;top:10px;right:14px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:.7em;padding:4px 10px;border-radius:999px;z-index:25;letter-spacing:.08em;display:none}
+body.teacher .tmode{display:block}
+
+@media (max-width:1000px){
+  .studio{grid-template-columns:1fr}
+  #plan{max-height:none}
+  .preps{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:860px){
+  .title-wrap,.dlg-wrap{grid-template-columns:1fr}
+  .fcards{grid-template-columns:repeat(2,1fr)}
+  .clus{grid-template-columns:1fr 1fr}
+  .sb,.pats{grid-template-columns:1fr}
+  .pr{grid-template-columns:1fr}
+  .pr .arr{display:none}
+  .turn{max-width:94%}
+  .bar .ttl{display:none}
+  .bar button{padding:7px 8px}
+}
+@media (max-width:600px){
+  .preps{grid-template-columns:1fr 1fr}
+  .bar{gap:0;padding:0 4px}
+  .bar button{padding:6px 6px}
+  .bar .count{min-width:3.4em}
+  #tm{min-width:0}
+  #tmReset{display:none}
+}
+</style>
+</head>
+<body>
+<div class="tmode">TEACHER MODE</div>
+
+<!-- 1 · TITLE -->
+<section class="slide" data-min="1" data-n="0" aria-label="Title">
+  <div class="title-wrap">
+    <div>
+      <div class="kicker">Lesson 02 · Knowledge Basic · Pre Get Up To Speed 1</div>
+      <h1>Where Can I Put This?</h1>
+      <p class="sub">Moving day: furniture, places and polite help.</p>
+      <ul class="goals">
+        <li><span>🛋️</span>Help someone arrange furniture.</li>
+        <li><span>📍</span>Describe where objects are.</li>
+        <li><span>🤝</span>Ask for help and make suggestions.</li>
+      </ul>
+      <div class="meta"><span class="chip">60 minutes</span><span class="chip">1 learner</span><span class="chip">Pre-intermediate 1</span><span class="chip">Pages 15–18</span></div>
+    </div>
+    <svg class="hero" id="hero" viewBox="0 0 600 380" role="img" aria-label="A living room with a sofa, bookshelf, television, coffee table and lamp"></svg>
+  </div>
+</section>
+
+<!-- 2 · TPR -->
+<section class="slide" data-min="5" data-n="1" aria-label="TPR: The Moving Assistant">
+  <div class="head"><h2>The Moving Assistant 📦</h2><span class="src tc">Teacher-created · TPR</span><span class="time">⏱ 5 min</span></div>
+  <div class="tools" style="justify-content:space-between">
+    <div><div class="cmdnum" id="cmdNum"></div><div class="cmd" id="cmdTxt" aria-live="polite"></div></div>
+    <div class="tools"><div class="dots" id="cmdDots"></div></div>
+  </div>
+  <svg class="scene" id="tprScene" viewBox="0 0 1080 340" role="img" aria-label="Desk, chair, box, book and pen"></svg>
+  <div class="tools"><button class="btn" id="cmdRev">Show the position</button><button class="btn ghost" id="cmdPrev">◂ Back</button><button class="btn ghost" id="cmdNext">Next ▸</button><button class="btn ghost sm" id="cmdRand">🔀 Random</button><button class="btn ghost sm" id="cmdReset">↺ Reset</button><span class="muted">Do it with real objects first — then check here.</span></div>
+</section>
+
+<!-- 3 · DIALOGUE -->
+<section class="slide" data-min="4" data-n="2" aria-label="Dialogue: Helping someone move">
+  <div class="head"><h2>Helping someone move</h2><span class="src tb">Textbook · Dialogue Practice, p. 17</span><span class="time">⏱ 4 min</span></div>
+  <div class="gist"><span class="lab">Gist question</span>What furniture are they moving? <button class="btn sm ghost" data-reveal="g1">Answer</button><span class="ans" id="g1">A box and the sofa.</span></div>
+  <div class="dlg-wrap">
+    <div class="dlg" id="d1" aria-label="Dialogue: May and Susanna"></div>
+    <div class="side card" id="d1c"></div>
+  </div>
+</section>
+
+<!-- 4 · COMPREHENSION + FUNCTIONS -->
+<section class="slide" data-min="4" data-n="3" aria-label="Comprehension and functional language">
+  <div class="head"><h2>Check &amp; useful expressions</h2><span class="time">⏱ 4 min</span></div>
+  <div class="row">
+    <div class="card tb-box grow">
+      <span class="src tb">Textbook · Comprehension Questions, p. 17</span>
+      <div class="qs">
+        <div class="qq"><span class="n">1</span><div><p>Whose house are they in?</p><span class="ans" id="c1">Probably May's house.<small>We guess this — the dialogue doesn't say it directly.</small></span></div><button class="btn sm ghost" data-reveal="c1">Answer</button></div>
+        <div class="qq"><span class="n">2</span><div><p>What do they put in the living room?</p><span class="ans" id="c2">The sofa.</span></div><button class="btn sm ghost" data-reveal="c2">Answer</button></div>
+        <div class="qq"><span class="n">3</span><div><p>What might they move next?</p><span class="ans" id="c3">Your idea! e.g. a table or the television.<small>Open question — any sensible prediction.</small></span></div><button class="btn sm ghost" data-reveal="c3">Answer</button></div>
+      </div>
+      <p class="muted" style="font-size:.75em;margin-top:8px">Suggested answers from the teacher — not the book's official key.</p>
+    </div>
+    <div class="card grow">
+      <h3 style="margin-bottom:6px">What does each expression do?</h3>
+      <div class="funcs"><span class="fn ask">asking where</span><span class="fn help">asking for help</span><span class="fn ins">giving an instruction</span><span class="fn sug">making a suggestion</span><span class="fn ask">asking for an opinion</span><span class="fn agr">agreeing</span></div>
+      <div class="exps" id="exps">
+        <div class="exp"><q>Where does this box go?</q><span class="fn ask">asking where</span></div>
+        <div class="exp"><q>Put it in the bedroom.</q><span class="fn ins">giving an instruction</span></div>
+        <div class="exp"><q>Could you help me move the sofa?</q><span class="fn help">asking for help</span></div>
+        <div class="exp"><q>How about the living room?</q><span class="fn sug">making a suggestion</span></div>
+        <div class="exp"><q>What do you think?</q><span class="fn ask">asking for an opinion</span></div>
+        <div class="exp"><q>Good idea.</q><span class="fn agr">agreeing</span></div>
+      </div>
+      <div class="tools" style="margin-top:8px"><button class="btn sm ghost" id="expAll">Show all</button><button class="btn sm ghost" id="expReset">↺ Reset</button><span class="muted" style="font-size:.8em">Click an expression to check.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · FLASHCARDS -->
+<section class="slide" data-min="2" data-n="4" aria-label="Furniture flashcards">
+  <div class="head"><h2>Furniture 🛋️</h2><span class="src tc">Teacher-created</span><span class="time">⏱ 2 min</span></div>
+  <p class="muted">What is it? Say the word, then click to check.</p>
+  <div class="fcards" id="fcards"></div>
+  <div class="tools"><button class="btn sm ghost" id="fcAll">Show all</button><button class="btn sm ghost" data-cls="show-vi" data-tgt="fcards">Tiếng Việt</button><button class="btn sm ghost" id="fcReset">↺ Reset</button><span class="muted" style="font-size:.85em">Quick review: box · table · window · door</span></div>
+</section>
+
+<!-- 6 · PREPOSITIONS -->
+<section class="slide" data-min="3" data-n="5" aria-label="Prepositions of place">
+  <div class="head"><h2>Where is the ball? ⚽</h2><span class="src tc">Teacher-created · from the Grammar Note, p. 16</span><span class="time">⏱ 3 min</span></div>
+  <div class="preps" id="preps"></div>
+  <div class="row">
+    <div class="tools"><button class="btn sm ghost" id="prAll">Show all</button><button class="btn sm ghost" id="prReset">↺ Reset</button></div>
+    <div class="card ccq grow">
+      <div>Does <b>on</b> mean touching the top? <button class="btn sm ghost" data-reveal="q61">Answer</button><span class="ans" id="q61">Yes.</span></div>
+      <div>How many objects do we need for <b>between</b>? <button class="btn sm ghost" data-reveal="q62">Answer</button><span class="ans" id="q62">Two.</span></div>
+      <div>Is <b>behind</b> the same as <b>in front of</b>? <button class="btn sm ghost" data-reveal="q63">Answer</button><span class="ans" id="q63">No — the opposite.</span></div>
+      <div>Does <b>near</b> mean touching? <button class="btn sm ghost" data-reveal="q64">Answer</button><span class="ans" id="q64">No.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · MFU -->
+<section class="slide" data-min="3" data-n="6" aria-label="Meaning, form and use">
+  <div class="head"><h2>Say where · tell · suggest</h2><span class="time">⏱ 3 min</span></div>
+  <div class="card forms">
+    <span class="src tc" style="width:fit-content">Teacher-created</span>
+    <div class="form"><span class="k">Location</span><span class="c s">The sofa</span><b>+</b><span class="c v">is</span><b>+</b><span class="c p">next to</span><b>+</b><span class="c o">the window.</span></div>
+    <div class="form"><span class="k">Instruction</span><span class="c v">Put</span><b>+</b><span class="c s">the sofa</span><b>+</b><span class="c p">next to</span><b>+</b><span class="c o">the window.</span></div>
+    <div class="form"><span class="k">Suggestion</span><span class="c v">Let's put</span><b>+</b><span class="c s">the sofa</span><b>+</b><span class="c p">next to</span><b>+</b><span class="c o">the window.</span></div>
+  </div>
+  <div class="card tb-box">
+    <div class="tools" style="margin-bottom:8px"><span class="src tb">Textbook · Sentence Building, p. 16 (items 1, 5, 6, 7)</span><span class="muted" style="font-size:.78em">Pictures &amp; choices: teacher-created</span><button class="btn sm ghost" id="sbReset" style="margin-left:auto">↺ Reset</button></div>
+    <div class="sb" id="sb"></div>
+  </div>
+</section>
+
+<!-- 8 · PRONUNCIATION 1 -->
+<section class="slide" data-min="4" data-n="7" aria-label="Pronunciation Station 1">
+  <div class="head"><h2>Pronunciation Station 1 · <span class="muted">consonant clusters</span></h2><span class="src tc">Teacher-created</span><span class="time">⏱ 4 min</span></div>
+  <div class="clus">
+    <div class="cl"><div class="w">de<b>sk</b></div><div class="ipa">/desk/</div></div>
+    <div class="cl"><div class="w">ne<b>xt</b> to</div><div class="ipa">/nekst tə/</div></div>
+    <div class="cl"><div class="w">he<b>lp</b> me</div><div class="ipa">/help miː/</div></div>
+    <div class="cl"><div class="w">le<b>t's</b> move</div><div class="ipa">/lets muːv/</div></div>
+  </div>
+  <p class="muted">No extra vowel at the end: <b>desk</b> ✓ — <s>des-kuh</s> ✗</p>
+  <div class="row">
+    <div class="card grow"><div class="tools" style="margin-bottom:8px"><h3 style="margin-right:auto">Backchain 1</h3><button class="btn sm" data-chain="0">Next ▸</button><button class="btn sm ghost" data-chainreset="0">↺</button></div><div class="chain" id="chain0"></div></div>
+    <div class="card grow"><div class="tools" style="margin-bottom:8px"><h3 style="margin-right:auto">Backchain 2</h3><button class="btn sm" data-chain="1">Next ▸</button><button class="btn sm ghost" data-chainreset="1">↺</button></div><div class="chain" id="chain1"></div></div>
+  </div>
+</section>
+
+<!-- 9 · STORYBOARD + PATTERNS -->
+<section class="slide" data-min="6" data-n="8" aria-label="Story board and guided role-play">
+  <div class="head"><h2>Where does this go?</h2><span class="time">⏱ 6 min</span></div>
+  <div class="row">
+    <div class="card tb-box grow">
+      <span class="src tb">Textbook · Story Board, p. 17 · Situation 01</span>
+      <div class="sit"><svg id="sit1" viewBox="0 0 120 90" aria-hidden="true"></svg><div><div class="say">Where do you want this table?</div><div class="resp"><span class="muted">You: …</span> <button class="btn sm ghost" data-reveal="r1">Possible answer</button> <span class="ans" id="r1">Put it next to the window, please.</span></div></div></div>
+    </div>
+    <div class="card tb-box grow">
+      <span class="src tb">Textbook · Story Board, p. 17 · Situation 02</span>
+      <div class="sit"><svg id="sit2" viewBox="0 0 120 90" aria-hidden="true"></svg><div><div class="say">The sofa goes in the living room. Put it in front of the window.</div><div class="resp"><span class="muted">You: …</span> <button class="btn sm ghost" data-reveal="r2">Possible answer</button> <span class="ans" id="r2">Sure. Could you help me move it?</span></div></div></div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:.78em;margin-top:-6px">Possible answers are teacher-created examples — other answers are fine.</p>
+  <div class="card tb-box">
+    <div class="tools" style="margin-bottom:8px"><span class="src tb">Textbook · Speaking Patterns, p. 18</span><button class="btn sm ghost" id="patTog" style="margin-left:auto">Hide prompts</button></div>
+    <div class="pats" id="pats">
+      <div class="pat"><h4>Put it…</h4><ul><li>Put it in the living room.</li><li>Put it over there.</li><li>Put it next to the window.</li></ul></div>
+      <div class="pat"><h4>Could you help me…?</h4><ul><li>Could you help me move the table?</li><li>Could you help me pick this up?</li><li>Could you help me find my book?</li></ul></div>
+      <div class="pat"><h4>Where does…go?</h4><ul><li>Where does the television go?</li><li>Where does this table go?</li><li>Where does the box go?</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · LISTENING -->
+<section class="slide" data-min="10" data-n="9" aria-label="Comprehensive listening">
+  <div class="head"><h2>Sarah's bedroom 🎧</h2><span class="src tb">Textbook · Comprehensive Listening, p. 18</span><span class="time">⏱ 10 min</span></div>
+  <div class="modes" id="lModes"><button class="btn ghost on" data-mode="A">Mode A · Textbook audio</button><button class="btn ghost" data-mode="B">Mode B · Teacher-created listening</button></div>
+  <div class="row">
+    <div class="card tb-box grow">
+      <span class="src tb">Textbook questions, p. 18</span>
+      <h3>A · True or False?</h3>
+      <div class="tf" id="tf"></div>
+      <h3 style="margin-top:10px">B · Answer in full sentences.</h3>
+      <div class="sa" id="sa"></div>
+      <div class="tools" style="margin-top:8px"><button class="btn sm ghost" id="lReset">↺ Reset choices</button></div>
+      <p class="muted" id="lNoteA" style="font-size:.8em;margin-top:6px">Mode A: play the textbook audio separately. No answer key is shown — check with the book's key.</p>
+    </div>
+    <div class="grow" id="lB" hidden style="display:grid;gap:12px;align-content:start">
+      <div class="suppl">
+        <div class="tools" style="margin-bottom:6px"><span class="src tc">Teacher-created · NOT the textbook recording</span><button class="btn sm ghost" id="lTx" style="margin-left:auto">Show transcript</button></div>
+        <div class="lst blur" id="lst"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:6px">New expressions</h3>
+        <div class="xp"><span>against the wall <small>· sát tường</small></span><span>block the window <small>· che / chắn cửa sổ</small></span><span>It looks much better. <small>· Trông đẹp hơn nhiều.</small></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · PRONUNCIATION 2 -->
+<section class="slide" data-min="3" data-n="10" aria-label="Pronunciation Station 2">
+  <div class="head"><h2>Pronunciation Station 2 · <span class="muted">polite &amp; friendly</span></h2><span class="src tc">Teacher-created</span><span class="time">⏱ 3 min</span></div>
+  <p class="muted">Too direct? Make it polite. Then say it with a friendly voice ↗↘.</p>
+  <div class="pol" id="pol">
+    <div class="pr"><span class="d">Move the sofa.</span><span class="arr">→</span><span class="pl"><span class="cy">Could you</span> help me move the sofa? <span class="tone">↗</span></span></div>
+    <div class="pr"><span class="d">Put it here.</span><span class="arr">→</span><span class="pl"><span class="cy">Could you</span> put it here, please? <span class="tone">↘</span></span></div>
+    <div class="pr"><span class="d">Move the desk again.</span><span class="arr">→</span><span class="pl">How about moving the desk? <span class="tone">↗</span></span></div>
+  </div>
+  <div class="tools"><button class="btn" id="polNext">Show next ▸</button><button class="btn ghost sm" data-cls="link-on" data-tgt="pol">could you → /kʊdʒuː/</button><button class="btn ghost sm" id="polReset">↺ Reset</button></div>
+</section>
+
+<!-- 12 · INTERIOR DESIGNER -->
+<section class="slide" data-min="12" data-n="11" aria-label="The Interior Designer">
+  <div class="head"><h2>The Interior Designer 📐</h2><span class="src tc">Teacher-created · main task</span><span class="time">⏱ 12 min</span></div>
+  <div class="studio">
+    <div class="planbox">
+      <svg id="plan" viewBox="0 0 1000 600" aria-label="Apartment floor plan. Select a piece of furniture, then click the plan to place it, or drag it.">
+        <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#EFEADB" stroke-width="1"/></pattern></defs>
+        <rect id="floor" x="20" y="20" width="960" height="560" fill="url(#grid)"/>
+        <rect x="604" y="24" width="372" height="552" fill="#FBF7EC"/>
+        <rect x="604" y="24" width="372" height="552" fill="url(#grid)"/>
+        <text class="rm" x="44" y="62">LIVING ROOM</text>
+        <text class="rm" x="628" y="62">BEDROOM</text>
+        <g stroke="#1E201F" stroke-width="10" stroke-linecap="square" fill="none">
+          <path d="M20 20H220M420 20H980V200M980 380V580H240M120 580H20V20"/>
+          <path d="M600 20V250M600 350V580"/>
+        </g>
+        <g fill="#fff" stroke="#1E201F" stroke-width="2.5">
+          <rect x="220" y="14" width="200" height="12"/><path d="M220 20H420"/>
+          <rect x="974" y="200" width="12" height="180"/><path d="M980 200V380"/>
+        </g>
+        <text class="mk" x="320" y="46" text-anchor="middle">window</text>
+        <text class="mk" x="952" y="290" text-anchor="middle" transform="rotate(-90 952 290)">window</text>
+        <path d="M240 580A120 120 0 0 0 120 460" fill="none" stroke="#B9B2A0" stroke-width="2" stroke-dasharray="6 5"/>
+        <path d="M120 580V460" stroke="#1E201F" stroke-width="4"/>
+        <text class="mk" x="180" y="598" text-anchor="middle" style="font-size:14px">▲ entrance</text>
+        <text class="mk" x="575" y="300" text-anchor="middle" transform="rotate(-90 575 300)">doorway</text>
+        <g id="pieces"></g>
+      </svg>
+      <div class="pmsg" id="pmsg" role="status" aria-live="polite"></div>
+    </div>
+    <div class="panel">
+      <div class="card" style="padding:12px">
+        <div class="tools" style="justify-content:space-between;margin-bottom:6px"><b>Furniture</b><span class="muted" id="pcount" style="font-size:.85em"></span></div>
+        <div class="pal" id="pal"></div>
+        <div class="tools" style="margin-top:8px"><button class="btn sm ghost" id="pRot">⟳ Rotate</button><button class="btn sm ghost" id="pDel">✕ Remove</button><button class="btn sm ghost" id="pUndo">↶ Undo</button><button class="btn sm ghost" id="pReset">↺ Reset room</button></div>
+        <p class="legend" style="margin-top:6px">Drag, or select then click the plan. Keys: arrows move · R rotate · Del remove. ▼ = front of the sofa / TV.</p>
+      </div>
+      <div class="card" style="padding:12px">
+        <div class="tools" style="justify-content:space-between">
+          <div class="tools" id="rounds"><button class="btn sm ghost on" data-r="0">Round 1</button><button class="btn sm ghost" data-r="1">Round 2</button><button class="btn sm ghost" data-r="2">Round 3</button></div>
+          <div class="tools"><span class="rtimer" id="rt">4:00</span><button class="btn sm" id="rtGo">▶</button><button class="btn sm ghost" id="rtReset" aria-label="Reset round timer">↺</button></div>
+        </div>
+        <p style="font-weight:700;margin:6px 0" id="rInfo"></p>
+        <div id="rBank">
+          <ul class="bank" id="bank"><li>Where does the sofa go?</li><li>Put it next to the window.</li><li>Let's put it in the living room.</li><li>Could you help me move the desk?</li></ul>
+          <button class="btn sm ghost" id="bankTog">Hide language bank</button>
+        </div>
+        <div id="rCust" hidden>
+          <div class="cust" id="cust"></div>
+          <div class="tools" style="margin-top:6px"><button class="btn sm" id="custNext">Next request ▸</button><button class="btn sm ghost" id="custReset">↺</button></div>
+        </div>
+      </div>
+      <details class="card" style="padding:12px">
+        <summary style="font-weight:700;cursor:pointer">Teacher checklist <span class="muted" id="ckN">0/5</span></summary>
+        <ul class="chk" id="chk" style="margin-top:6px"></ul>
+        <button class="btn sm ghost" id="ckReset" style="margin-top:6px">↺ Clear</button>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · EXIT -->
+<section class="slide" data-min="3" data-n="12" aria-label="Exit ticket">
+  <div class="head"><h2>Exit Ticket 🎟️</h2><span class="src tc">Teacher-created</span><span class="time">⏱ 3 min</span></div>
+  <svg class="scene" id="exitScene" viewBox="0 0 1080 340" role="img" aria-label="A box on the desk, a pen next to the box, a book under the desk"></svg>
+  <div class="row">
+    <ul class="tasks card grow">
+      <li><span>1</span><div>Say where two things are.<div class="samp">The box is on the desk. The book is under the desk.</div></div></li>
+      <li><span>2</span><div>Give one instruction.<div class="samp">Put the pen in the box.</div></div></li>
+      <li><span>3</span><div>Ask politely for help.<div class="samp">Could you help me move the chair?</div></div></li>
+    </ul>
+    <div class="tools" style="align-self:flex-start"><button class="btn ghost sm" id="exSamp">Show examples</button><button class="btn ghost sm" id="practiceGo">🏠 Practice at home</button></div>
+  </div>
+</section>
+
+<!-- POST-CLASS PRACTICE -->
+<section id="practice" aria-label="Post-class practice">
+  <div class="head"><h2>Practice at home 🏠</h2><span class="src tc">Teacher-created · after class</span><button class="btn ghost sm" id="practiceClose" style="margin-left:auto">✕ Back to the lesson</button></div>
+  <div class="ptabs" id="ptabs"><button class="btn ghost on" data-p="0">1 · Flashcards</button><button class="btn ghost" data-p="1">2 · Unjumble</button><button class="btn ghost" data-p="2">3 · My bedroom</button></div>
+  <div class="ppane on" data-p="0">
+    <div class="flip" id="flip" tabindex="0" role="button" aria-label="Flashcard. Press Enter to flip."><div class="in"><div class="f" id="flipF"></div><div class="b" id="flipB"></div></div></div>
+    <div class="fprog"><i id="fprog"></i></div>
+    <div class="tools" style="justify-content:center;margin-top:10px"><button class="btn ghost" id="fPrev">◂ Previous</button><button class="btn" id="fFlip">Flip</button><button class="btn ghost" id="fNext">Next ▸</button><span class="muted" id="fN"></span></div>
+  </div>
+  <div class="ppane" data-p="1">
+    <div class="card" style="display:grid;gap:10px;max-width:820px">
+      <div class="tools" style="justify-content:space-between"><b id="ujN"></b><span class="muted">Click the words in order.</span></div>
+      <div class="uj-build" id="ujBuild" aria-label="Your sentence"></div>
+      <div class="uj-bank" id="ujBank" aria-label="Word bank"></div>
+      <div class="fb" id="ujFb" role="status"></div>
+      <div class="tools"><button class="btn" id="ujCheck">Check</button><button class="btn ghost" id="ujPrev">◂</button><button class="btn ghost" id="ujNext">Next ▸</button><button class="btn ghost sm" id="ujShow">Show answer</button><button class="btn ghost sm" id="ujReset">↺ Reset</button></div>
+    </div>
+  </div>
+  <div class="ppane" data-p="2">
+    <div class="card" style="max-width:820px;display:grid;gap:10px">
+      <h3>Describe your bedroom 🛏️</h3>
+      <ol style="padding-left:20px;display:grid;gap:4px;font-weight:600"><li>Take a photo of your bedroom, or draw a simple plan.</li><li>Record a one-minute voice message describing it.</li><li>Use at least <b>five</b> prepositions of place. Send it to your teacher.</li></ol>
+      <p class="muted">Example: "My bed is next to the window. There is a lamp on my desk. My bag is under the bed…"</p>
+      <div><b>Tick the prepositions you used:</b> <span class="muted" id="bpN">0 / 5</span></div>
+      <div class="preps-chk" id="bp"></div>
+      <button class="btn ghost sm" id="bpReset" style="width:fit-content">↺ Reset</button>
+    </div>
+  </div>
+</section>
+
+<div class="prog" id="prog"></div>
+<nav class="bar" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide">◀</button>
+  <span class="count" id="count"></span>
+  <button id="next" aria-label="Next slide">▶</button>
+  <span class="ttl">Lesson 02 · Where Can I Put This?</span>
+  <span class="sp"></span>
+  <button id="tm" title="Start or pause the stage timer">⏱ 0:00</button>
+  <button id="tmReset" title="Reset timer" aria-label="Reset stage timer">↺</button>
+  <button id="pBtn" title="Post-class practice (P)">Practice</button>
+  <button id="tBtn" title="Teacher mode (T)">T</button>
+  <button id="nBtn" title="Teacher notes (N)">Notes</button>
+  <button id="fBtn" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button>
+</nav>
+<aside id="notes" aria-label="Teacher notes"></aside>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[.?!,]/g,"").replace(/\s+/g," ").trim();
+
+/* ================= ILLUSTRATIONS (front view, 120×90) ================= */
+const IC={
+sofa:`<rect x="16" y="24" width="88" height="24" rx="7" fill="#6B7A52"/><rect x="10" y="42" width="100" height="26" rx="6" fill="#87986A"/><rect x="6" y="36" width="16" height="32" rx="6" fill="#6B7A52"/><rect x="98" y="36" width="16" height="32" rx="6" fill="#6B7A52"/><rect x="18" y="68" width="5" height="9" fill="#9C7B5E"/><rect x="97" y="68" width="5" height="9" fill="#9C7B5E"/><rect x="28" y="30" width="22" height="14" rx="4" fill="#F6CC16"/>`,
+armchair:`<rect x="32" y="12" width="56" height="40" rx="10" fill="#C87E65"/><rect x="24" y="46" width="72" height="22" rx="6" fill="#C87E65"/><rect x="18" y="36" width="16" height="32" rx="6" fill="#A9654F"/><rect x="86" y="36" width="16" height="32" rx="6" fill="#A9654F"/><rect x="28" y="68" width="5" height="10" fill="#9C7B5E"/><rect x="87" y="68" width="5" height="10" fill="#9C7B5E"/>`,
+desk:`<rect x="8" y="32" width="104" height="8" rx="2" fill="#9C7B5E"/><rect x="70" y="40" width="38" height="28" fill="#C5A487"/><rect x="80" y="48" width="18" height="3" rx="1.5" fill="#9C7B5E"/><rect x="80" y="58" width="18" height="3" rx="1.5" fill="#9C7B5E"/><rect x="13" y="40" width="6" height="40" fill="#9C7B5E"/><rect x="101" y="68" width="6" height="12" fill="#9C7B5E"/><rect x="24" y="20" width="22" height="12" rx="2" fill="#454847"/>`,
+shelf:`<rect x="26" y="6" width="68" height="78" rx="3" fill="#9C7B5E"/><rect x="31" y="11" width="58" height="20" fill="#FEF6DA"/><rect x="31" y="36" width="58" height="20" fill="#FEF6DA"/><rect x="31" y="61" width="58" height="18" fill="#FEF6DA"/><rect x="34" y="14" width="6" height="17" fill="#C87E65"/><rect x="41" y="16" width="5" height="15" fill="#87986A"/><rect x="47" y="13" width="7" height="18" fill="#F6CC16"/><rect x="62" y="39" width="6" height="17" fill="#454847"/><rect x="69" y="41" width="5" height="15" fill="#C87E65"/><rect x="75" y="40" width="6" height="16" fill="#87986A"/><circle cx="46" cy="72" r="6" fill="#87986A"/><rect x="66" y="66" width="16" height="13" fill="#C5A487"/>`,
+bed:`<rect x="8" y="24" width="12" height="52" rx="3" fill="#9C7B5E"/><rect x="104" y="44" width="8" height="32" rx="3" fill="#9C7B5E"/><rect x="16" y="56" width="92" height="12" fill="#C5A487"/><rect x="18" y="44" width="88" height="14" rx="4" fill="#FFFFFF" stroke="#DCDEDD"/><rect x="22" y="36" width="24" height="12" rx="5" fill="#FEF6DA" stroke="#DCDEDD"/><path d="M50 42h56v18H50z" fill="#87986A"/><rect x="18" y="68" width="5" height="10" fill="#9C7B5E"/><rect x="100" y="68" width="5" height="10" fill="#9C7B5E"/>`,
+table:`<ellipse cx="60" cy="46" rx="48" ry="9" fill="#C5A487"/><rect x="12" y="46" width="96" height="6" fill="#9C7B5E"/><rect x="24" y="52" width="6" height="24" fill="#9C7B5E"/><rect x="90" y="52" width="6" height="24" fill="#9C7B5E"/><rect x="50" y="30" width="10" height="12" rx="2" fill="#FFFFFF" stroke="#454847"/><circle cx="76" cy="36" r="6" fill="#87986A"/>`,
+tv:`<rect x="16" y="10" width="88" height="54" rx="4" fill="#1E201F"/><rect x="21" y="15" width="78" height="44" rx="2" fill="#454847"/><path d="M28 50l18-18 14 12 10-8 22 14z" fill="#5E6160"/><rect x="54" y="64" width="12" height="8" fill="#1E201F"/><rect x="38" y="72" width="44" height="5" rx="2" fill="#1E201F"/>`,
+lamp:`<polygon points="44,10 76,10 88,38 32,38" fill="#F6CC16"/><rect x="58" y="38" width="4" height="38" fill="#1E201F"/><ellipse cx="60" cy="78" rx="18" ry="4" fill="#1E201F"/>`,
+box:`<rect x="30" y="30" width="60" height="46" fill="#C5A487"/><rect x="30" y="30" width="60" height="10" fill="#9C7B5E"/><rect x="56" y="30" width="8" height="46" fill="#E6D5BF"/>`,
+move:`<rect x="18" y="38" width="44" height="36" fill="#C5A487"/><path d="M70 56h34m-10-10 10 10-10 10" stroke="#1E201F" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+pickup:`<rect x="38" y="44" width="44" height="34" fill="#C5A487"/><path d="M60 38V10m-10 10 10-10 10 10" stroke="#1E201F" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+};
+const icon=(k,cls='')=>`<svg viewBox="0 0 120 90" class="${cls}" aria-hidden="true">${IC[k]}</svg>`;
+const place=(k,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${IC[k]}</g>`;
+
+/* hero */
+$('#hero').innerHTML=`<rect width="600" height="380" fill="#FFFFFF"/><rect width="600" height="280" fill="#FEF6DA"/><rect y="280" width="600" height="100" fill="#E6D5BF"/>
+<rect x="380" y="40" width="150" height="120" rx="4" fill="#FFFFFF" stroke="#C5A487" stroke-width="6"/><path d="M455 40v120M380 100h150" stroke="#C5A487" stroke-width="4"/>
+<rect x="190" y="60" width="70" height="50" rx="3" fill="#FFFFFF" stroke="#9C7B5E" stroke-width="5"/><circle cx="225" cy="85" r="12" fill="#87986A"/>
+${place('shelf',-10,95,2.4)}${place('lamp',150,150,1.8)}${place('sofa',190,160,2.6)}${place('tv',400,170,1.9)}${place('table',220,250,2.2)}`;
+
+/* ================= NOTES ================= */
+const NOTES=[
+`<h3>1 · Title (0–1')</h3><p>Point at the picture: <b>"What furniture can you see?"</b> Accept single words; recast: "Yes — a <i>sofa</i>."</p><p>Read the three goals together.</p><p><b>Optional (p. 15 Getting Started):</b> "What furniture do you have in your home?"</p><p><b>Transition:</b> "Imagine I'm helping you move into your new house. Where should I put everything?"</p>`,
+`<h3>2 · TPR: The Moving Assistant (1–6')</h3><p><b>Real objects first:</b> book, pen, small box, desk, chair. The learner must <i>move the objects</i> — the screen only checks.</p><ol><li><b>Model</b> commands 1 and 2 yourself; learner copies.</li><li>Give the rest in <b>random order</b> (🔀) without modelling.</li><li>Click <b>Show the position</b> after the learner acts.</li><li><b>Reverse roles:</b> the learner gives you the commands.</li></ol><p>Seated alternative: paper furniture cards on the table.</p><p><b>Diagnostic:</b> check <i>in, on, under, next to</i> before moving on.</p>`,
+`<h3>3 · Dialogue: Helping someone move (6–10')</h3><p><b>Before:</b> "What furniture do you think they are moving?"</p><p>Read aloud (or play the original audio). No synthetic audio. Gist: <i>a box and the sofa</i>.</p><ul><li>Second read: learner takes <b>May</b>, you read Susanna (Highlight May). Swap.</li><li>Use <b>Hide</b> for the third read — the learner says the hidden lines from memory. Click a hidden bubble to peek.</li></ul>`,
+`<h3>4 · Comprehension &amp; functions (10–14')</h3><p>Learner answers first; then reveal.</p><p class="key">1. Probably May's house (inferred — not stated). 2. The sofa. 3. Open: a table, the TV…</p><p><b>Functions:</b> learner matches each expression to a function aloud, then click to check.</p><p>Where does this box go? → asking where · Put it in the bedroom. → instruction · Could you help me…? → asking for help · How about…? → suggestion · What do you think? → opinion · Good idea. → agreeing.</p><p><b>Bridge:</b> "Now we need more words to say <i>exactly</i> where things go."</p>`,
+`<h3>5 · Furniture (14–16')</h3><p>Learner names each picture before you click. Use <b>Tiếng Việt</b> only if needed.</p><p>"Which of these do you have at home? Where is your bed?"</p><p>Quick review: <i>box, table, window, door</i>.</p>`,
+`<h3>6 · Prepositions (16–19')</h3><p>Demonstrate with a real box and a ball/pen first. Learner says the preposition, then click the card.</p><p><b>opposite</b> is optional — skip if time is short (it's needed later for the TV task, though).</p><p><b>CCQs:</b> on = touching the top? (Yes) · between = how many objects? (Two) · behind = in front of? (No) · near = touching? (No)</p><p>Note: <i>by</i> and <i>next to</i> are very close; <i>near</i> can have a gap.</p>`,
+`<h3>7 · Meaning · Form · Use (19–22')</h3><p>Point at the three patterns: say where (<b>is</b>), tell (<b>Put</b>), suggest (<b>Let's put</b>). Learner makes one of each with "the lamp / the bed".</p><p><b>Sentence Building (p. 16, items 1, 5, 6, 7):</b> the pictures fix one answer.</p><p class="key">on · under · between · in</p><p>Accept other answers if they fit the picture and are grammatical (e.g. <i>near</i>). The other four items are homework.</p><p><b>Bridge:</b> "Let's say the whole phrases clearly."</p>`,
+`<h3>8 · Pronunciation Station 1 (22–26')</h3><p>Model each cluster; learner repeats. Watch for an added vowel: <i>desk-uh, nexta</i>.</p><p><b>Backchaining:</b> click <b>Next</b> — build from the end of the phrase. Learner repeats each step.</p><p>Then the learner says "Put it next to the window" while moving a furniture card.</p>`,
+`<h3>9 · Where does this go? (26–32')</h3><ul><li><b>Round 1:</b> you are the moving assistant. Read the Situation lines; learner answers. Reveal the possible answer after.</li><li><b>Round 2:</b> swap — learner asks "Where does … go?"; you instruct; learner moves cards.</li><li><b>Round 3:</b> <b>Hide prompts</b>; add a new item (a lamp).</li></ul><p><b>Deliberate misunderstanding:</b> put the card <i>behind</i> the sofa → learner corrects: "No, not behind the sofa. Put it next to the sofa."</p><p><b>Bridge:</b> "Sometimes the first place is wrong and we move things again…"</p>`,
+`<h3>10 · Sarah's bedroom (32–42')</h3><p><b>Mode A (textbook):</b> play the original recording twice. Learner taps True/False. No key is shown — use the book's key.</p><p><b>Mode B (if no audio):</b> read the teacher-created dialogue aloud (transcript hidden). Make clear it is <i>not</i> the textbook recording.</p><ol><li>Listen 1 — gist: "What are they moving?"</li><li>Listen 2 — details: T/F + short answers.</li><li>Reconstruct the room with paper furniture cards.</li></ol><p class="key">Mode B key only: F · T · T · F. Father and daughter · next to the window (at first) · it blocks the window · next to the bookshelf.</p>`,
+`<h3>11 · Pronunciation Station 2 (42–45')</h3><p>Read the direct version — sound a bit bossy. Learner makes it polite first, then click <b>Show next</b>.</p><p>Turn on <b>could you → /kʊdʒuː/</b>. Model the linking, a smile and a soft, friendly fall/rise.</p><p>Learner picks up three furniture cards and makes one polite request for each.</p>`,
+`<h3>12 · The Interior Designer (45–57')</h3><p>Learner = interior designer. You = customer and mover. <b>Protect all 12 minutes.</b></p><ul><li><b>Round 1 (4'):</b> you ask "Where does the sofa go?" — learner <i>says</i> the instruction, then places it. No typing.</li><li><b>Round 2 (4'):</b> reveal customer requests one by one. Learner rearranges and explains: <i>How about…? Let's put… because…</i></li><li><b>Round 3 (4'):</b> prompts hidden. Learner gives a tour: "This is the living room. The sofa is…"</li></ul><p>Follow-up: "Why did you put the desk there?"</p><p>There is <b>no single correct design</b>. Tick the checklist as you listen.</p><p>Weaker learner: keep the language bank. Stronger: add a constraint and require <i>because</i>.</p>`,
+`<h3>13 · Exit ticket (57–60')</h3><p>Ideally rearrange your real book, pen and box. Learner speaks alone: two locations, one instruction, one polite request.</p><p>Give delayed correction on one recurring error.</p><p><b>Homework:</b> open <b>Practice</b> (flashcards, unjumble, my bedroom). Also: p. 16 Sentence Building items 2, 3, 4, 8. Vocatree and Common Mistakes are optional.</p>`
+];
+
+/* ================= DECK ================= */
+const slides=$$('.slide'); let cur=0;
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  slides[cur].classList.remove('on'); cur=i; slides[cur].classList.add('on');
+  $('#count').textContent=`${cur+1} / ${slides.length}`;
+  $('#prog').style.width=((cur+1)/slides.length*100)+'%';
+  $('#notes').innerHTML=NOTES[slides[cur].dataset.n]||'';
+  slides[cur].scrollTop=0; store.set('l02-slide',cur); timerLoad();
+}
+function practice(on){document.body.classList.toggle('practice',on);$('#pBtn').classList.toggle('on',on);if(on)$('#practice').scrollTop=0}
+$('#prev').onclick=()=>go(cur-1); $('#next').onclick=()=>go(cur+1);
+$('#tBtn').onclick=()=>{document.body.classList.toggle('teacher');$('#tBtn').classList.toggle('on')};
+$('#nBtn').onclick=()=>{$('#notes').classList.toggle('open');$('#nBtn').classList.toggle('on')};
+$('#pBtn').onclick=()=>practice(!document.body.classList.contains('practice'));
+$('#practiceGo').onclick=()=>practice(true);$('#practiceClose').onclick=()=>practice(false);
+$('#fBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.target.matches('input,textarea'))return;
+  const k=e.key,pr=document.body.classList.contains('practice');
+  if(k==='p'||k==='P'){$('#pBtn').click();return}
+  if(k==='t'||k==='T'){$('#tBtn').click();return}
+  if(k==='n'||k==='N'){$('#nBtn').click();return}
+  if(k==='f'||k==='F'){$('#fBtn').click();return}
+  if(k==='Escape'){if(pr)practice(false);else if($('#notes').classList.contains('open'))$('#nBtn').click();return}
+  if(pr)return;
+  if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();go(cur+1)}
+  else if(k===' '&&!e.target.matches('button,[role=button]')){e.preventDefault();go(cur+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0); else if(k==='End')go(slides.length-1);
+});
+let tLeft=0,tRun=null;
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function timerShow(){$('#tm').textContent='⏱ '+fmt(tLeft);$('#tm').classList.toggle('end',tLeft===0&&$('#tm').dataset.started==='1')}
+function timerStop(){clearInterval(tRun);tRun=null;$('#tm').classList.remove('on')}
+function timerLoad(){timerStop();tLeft=(+slides[cur].dataset.min||0)*60;$('#tm').dataset.started='0';timerShow()}
+$('#tm').onclick=()=>{if(tRun){timerStop();return}if(tLeft<=0)return;$('#tm').dataset.started='1';$('#tm').classList.add('on');tRun=setInterval(()=>{tLeft--;timerShow();if(tLeft<=0)timerStop()},1000)};
+$('#tmReset').onclick=timerLoad;
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-reveal]');
+  if(r){const a=document.getElementById(r.dataset.reveal);const s=a.classList.toggle('show');if(!r.dataset.label)r.dataset.label=r.textContent;r.textContent=s?'Hide':r.dataset.label;r.classList.toggle('on',s)}
+  const c=e.target.closest('[data-cls]');
+  if(c){const on=document.getElementById(c.dataset.tgt).classList.toggle(c.dataset.cls);c.classList.toggle('on',on)}
+});
+$$('[data-reveal]').forEach(b=>b.dataset.label=b.textContent);
+
+/* ================= 2 · TPR SCENE ================= */
+function buildScene(svg){
+  svg.innerHTML=`<rect width="1080" height="340" fill="#fff"/><path d="M0 320H1080" stroke="#DCDEDD" stroke-width="3"/>
+  <g fill="#9C7B5E"><rect x="40" y="180" width="240" height="14" rx="3"/><rect x="52" y="194" width="10" height="126"/><rect x="258" y="194" width="10" height="126"/></g>
+  <text x="160" y="214" text-anchor="middle" font-size="18" font-weight="700" fill="#5E6160">desk</text>
+  <g fill="#C5A487"><rect x="600" y="228" width="120" height="12" rx="3"/><rect x="706" y="110" width="12" height="130" rx="3"/><rect x="604" y="240" width="8" height="80"/><rect x="708" y="240" width="8" height="80"/></g>
+  <text x="652" y="216" text-anchor="middle" font-size="18" font-weight="700" fill="#5E6160">chair</text>
+  <g class="obj" data-o="boxB"><rect width="90" height="60" fill="#B89470"/><rect width="90" height="12" fill="#7E6248"/></g>
+  <g class="obj" data-o="pen"><rect width="50" height="6" rx="3" fill="#1E201F"/><polygon points="50,0 58,3 50,6" fill="#C87E65"/></g>
+  <g class="obj" data-o="boxF"><rect y="14" width="90" height="46" fill="#C5A487"/><rect x="40" y="14" width="10" height="46" fill="#E6D5BF"/><text x="45" y="48" text-anchor="middle" font-size="15" font-weight="800" fill="#7E6248">BOX</text></g>
+  <g class="obj" data-o="book"><rect width="70" height="16" rx="2" fill="#C87E65"/><rect x="4" y="4" width="62" height="3" fill="#fff"/></g>`;
+  const set=st=>{const m={boxB:st.box,boxF:st.box,pen:st.pen,book:st.book};
+    for(const k in m){const g=svg.querySelector(`[data-o="${k}"]`),p=m[k];g.style.transform=`translate(${p[0]}px,${p[1]}px) rotate(${p[2]||0}deg)`}};
+  return set;
+}
+const STG={box:[760,260],book:[870,304],pen:[960,314]};
+const CMDS=[
+  {t:['Put the book ','on',' the desk.'],st:{book:[140,164]}},
+  {t:['Put the pen ','in',' the box.'],st:{pen:[800,302,-75]}},
+  {t:['Put the box ','under',' the chair.'],st:{box:[614,260]}},
+  {t:['Put the book ','next to',' the box.'],st:{box:[330,260],book:[440,304]}},
+  {t:['Put the pen ','between',' the book and the box.'],st:{box:[320,260],pen:[440,314],book:[510,304]}}];
+const tprSet=buildScene($('#tprScene'));
+let ci=0,cShown=false;
+function cmdDraw(){const c=CMDS[ci];$('#cmdNum').textContent=`Instruction ${ci+1} / ${CMDS.length}`;
+  $('#cmdTxt').innerHTML=`${c.t[0]}<span class="p">${c.t[1]}</span>${c.t[2]}`;
+  tprSet(cShown?{...STG,...c.st}:STG);$('#cmdRev').textContent=cShown?'Hide the position':'Show the position';$('#cmdRev').classList.toggle('on',cShown);
+  $('#cmdDots').innerHTML=CMDS.map((_,k)=>`<button class="${k===ci?'cur':''}" data-k="${k}" aria-label="Instruction ${k+1}">${k+1}</button>`).join('');
+  $$('#cmdDots button').forEach(b=>b.onclick=()=>{ci=+b.dataset.k;cShown=false;cmdDraw()})}
+$('#cmdRev').onclick=()=>{cShown=!cShown;cmdDraw()};
+$('#cmdNext').onclick=()=>{ci=(ci+1)%CMDS.length;cShown=false;cmdDraw()};
+$('#cmdPrev').onclick=()=>{ci=(ci-1+CMDS.length)%CMDS.length;cShown=false;cmdDraw()};
+$('#cmdRand').onclick=()=>{let n;do{n=Math.random()*CMDS.length|0}while(n===ci);ci=n;cShown=false;cmdDraw()};
+$('#cmdReset').onclick=()=>{ci=0;cShown=false;cmdDraw()};
+cmdDraw();
+const exitSet=buildScene($('#exitScene'));exitSet({box:[110,120],pen:[215,174],book:[130,304]});
+
+/* ================= 3 · DIALOGUE (verbatim, p. 17) ================= */
+const D1=[
+  ['May',['Thank you so much for helping me move.']],
+  ['Susanna',['No problem. I’m always happy to help.']],
+  ['May',['Where does this box go?']],
+  ['Susanna',['Put it in the bedroom.']],
+  ['May',['Could you help me move the sofa?']],
+  ['Susanna',['Sure. Where should we put it?']],
+  ['May',['I’m not sure. How about the living room?','What do you think?']],
+  ['Susanna',['I think it would look good between the two tables.']],
+  ['May',['Good idea. Let’s move it on three.']]];
+function dialogue(id,data){
+  const box=$('#'+id),ctl=$('#'+id+'c'),A=data[0][0],B=data[1][0];
+  const turns=data.map(([sp,lines])=>{const t=el('div','turn '+(sp===A?'a':'b'));
+    const w=el('div','who');w.append(el('b','',sp));const bub=el('div','bub');bub.tabIndex=0;bub.setAttribute('role','button');
+    lines.forEach(l=>bub.append(el('p','',l)));
+    const act=()=>{if(t.classList.contains('hid')||box.classList.contains('allhid'))t.classList.toggle('peek')};
+    bub.onclick=act;bub.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}};
+    t.append(w,bub);box.append(t);return t});
+  ctl.innerHTML=`<div class="ctl"><h4>Highlight a speaker</h4><div class="tools"><button class="btn sm ghost" data-h="a">${A}</button><button class="btn sm ghost" data-h="b">${B}</button><button class="btn sm ghost on" data-h="">Both</button></div></div>
+  <div class="ctl"><h4>Show / hide</h4><div class="tools"><button class="btn sm ghost" data-x="a">Hide ${A}</button><button class="btn sm ghost" data-x="b">Hide ${B}</button><button class="btn sm ghost" data-all="1">Hide all</button></div></div>
+  <button class="btn sm ghost" data-rs="1">↺ Reset</button>
+  <p class="muted" style="font-size:.78em">Teacher reads aloud or plays the original audio. Click a hidden line to peek.</p>`;
+  const hb=ctl.querySelectorAll('[data-h]');
+  hb.forEach(b=>b.onclick=()=>{box.classList.remove('hl-a','hl-b');if(b.dataset.h)box.classList.add('hl-'+b.dataset.h);hb.forEach(x=>x.classList.toggle('on',x===b))});
+  ctl.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const on=b.classList.toggle('on');turns.forEach(t=>{if(t.classList.contains(b.dataset.x)){t.classList.toggle('hid',on);t.classList.remove('peek')}})});
+  const all=ctl.querySelector('[data-all]');all.onclick=()=>{const on=box.classList.toggle('allhid');all.classList.toggle('on',on);all.textContent=on?'Show all':'Hide all';turns.forEach(t=>t.classList.remove('peek'))};
+  ctl.querySelector('[data-rs]').onclick=()=>{box.className='dlg';turns.forEach(t=>t.classList.remove('hid','peek'));ctl.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));hb[2].classList.add('on');all.textContent='Hide all'};
+}
+dialogue('d1',D1);
+
+/* ================= 4 · FUNCTIONS ================= */
+$$('#exps .exp').forEach(x=>{x.tabIndex=0;x.setAttribute('role','button');x.style.cursor='pointer';const t=()=>x.classList.toggle('show');x.onclick=t;x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();t()}}});
+$('#expAll').onclick=()=>$$('#exps .exp').forEach(x=>x.classList.add('show'));
+$('#expReset').onclick=()=>$$('#exps .exp').forEach(x=>x.classList.remove('show'));
+
+/* ================= 5 · FLASHCARDS ================= */
+const FC=[['sofa','sofa','ghế sofa'],['armchair','armchair','ghế bành'],['desk','desk','bàn làm việc / bàn học'],['shelf','bookshelf','kệ sách'],['bed','bed','giường'],['table','coffee table','bàn trà (bàn sofa)'],['tv','television','tivi'],['lamp','lamp','đèn']];
+FC.forEach(([k,w,vi])=>{const b=el('button','fcard');b.innerHTML=icon(k)+`<span class="w">${w}</span><span class="vi">${vi}</span><span class="tap">click to check</span>`;b.setAttribute('aria-label','Furniture card');b.onclick=()=>{b.classList.toggle('show');b.setAttribute('aria-label',b.classList.contains('show')?w:'Furniture card')};$('#fcards').append(b)});
+$('#fcAll').onclick=()=>$$('.fcard').forEach(b=>b.classList.add('show'));
+$('#fcReset').onclick=()=>$$('.fcard').forEach(b=>b.classList.remove('show'));
+
+/* ================= 6 · PREPOSITIONS ================= */
+const BX=(x,y,w=60,h=50,d=12)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#C5A487"/><polygon points="${x},${y} ${x+d},${y-d} ${x+w+d},${y-d} ${x+w},${y}" fill="#E6D5BF"/><polygon points="${x+w},${y} ${x+w+d},${y-d} ${x+w+d},${y+h-d} ${x+w},${y+h}" fill="#9C7B5E"/>`;
+const BALL=(cx,cy,r=11)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#C87E65"/><circle cx="${cx-r/3}" cy="${cy-r/3}" r="${r/3.5}" fill="#fff" opacity=".6"/>`;
+const FLOOR=`<path d="M0 100H160" stroke="#DCDEDD" stroke-width="2"/>`;
+const PREPS=[
+ ['in','The ball is in the box.',`<polygon points="45,50 59,38 119,38 105,50" fill="#7E6248"/>${BALL(82,47)}<rect x="45" y="50" width="60" height="50" fill="#C5A487"/><polygon points="105,50 119,38 119,88 105,100" fill="#9C7B5E"/>`],
+ ['on','The ball is on the box.',BX(45,50)+BALL(84,27)],
+ ['under','The ball is under the table.',`<polygon points="26,50 40,38 136,38 122,50" fill="#E6D5BF"/><rect x="26" y="50" width="96" height="7" fill="#9C7B5E"/><rect x="128" y="44" width="5" height="44" fill="#9C7B5E"/><rect x="42" y="44" width="5" height="40" fill="#9C7B5E" opacity=".7"/>${BALL(78,88)}<rect x="30" y="57" width="6" height="43" fill="#9C7B5E"/><rect x="112" y="57" width="6" height="43" fill="#9C7B5E"/>`],
+ ['next to','The ball is next to the box.',BX(62,50)+BALL(50,89)],
+ ['behind','The ball is behind the box.',BALL(92,36,14)+BX(45,50)],
+ ['in front of','The ball is in front of the box.',BX(52,48)+BALL(84,106,15)],
+ ['between','The ball is between the boxes.',BX(8,60,40,40,10)+BX(102,60,40,40,10)+BALL(80,89)],
+ ['by / near','The ball is near the box.',BX(92,50)+BALL(28,89)+`<path d="M42 89H88" stroke="#B08C06" stroke-width="2" stroke-dasharray="4 4"/>`],
+ ['opposite','The ball is opposite the box.',BX(8,60,40,40,10)+BALL(136,89)+`<path d="M62 70h22m-6-5 6 5-6 5M122 70h-22m6-5-6 5 6 5" stroke="#1E201F" stroke-width="2.5" fill="none"/><path d="M60 100H122" stroke="#B08C06" stroke-width="2" stroke-dasharray="4 4"/>`,1]];
+PREPS.forEach(([l,s,g,opt])=>{const b=el('button','prep'+(opt?' opt':''));b.innerHTML=`<svg viewBox="0 -4 160 124" aria-hidden="true">${FLOOR}${g}</svg><span class="l">${l}</span><span class="s">${s}</span>${opt?'<span class="x">optional extra</span>':''}`;b.setAttribute('aria-label','Preposition picture');b.onclick=()=>{b.classList.toggle('show');b.setAttribute('aria-label',b.classList.contains('show')?s:'Preposition picture')};$('#preps').append(b)});
+$('#prAll').onclick=()=>$$('.prep').forEach(b=>b.classList.add('show'));
+$('#prReset').onclick=()=>$$('.prep').forEach(b=>b.classList.remove('show'));
+
+/* ================= 7 · SENTENCE BUILDING ================= */
+const SB=[
+ {n:1,a:'I put the book ',b:' the desk.',ans:'on',opts:['on','between','in'],pic:place('desk',8,6,.9)+`<rect x="22" y="22" width="30" height="7" rx="1" fill="#C87E65"/>`},
+ {n:5,a:'Put the box ',b:' the table, so we have more space.',ans:'under',opts:['under','between','in'],pic:place('table',2,0,.95)+`<rect x="44" y="58" width="32" height="20" fill="#C5A487"/><rect x="58" y="58" width="4" height="20" fill="#E6D5BF"/>`},
+ {n:6,a:'I want the couch ',b:' the two windows.',ans:'between',opts:['between','in','on'],pic:`<rect x="4" y="8" width="22" height="34" fill="#fff" stroke="#9C7B5E" stroke-width="3"/><rect x="94" y="8" width="22" height="34" fill="#fff" stroke="#9C7B5E" stroke-width="3"/><path d="M15 8v34M105 8v34" stroke="#9C7B5E" stroke-width="2"/>`+place('sofa',28,26,.53)},
+ {n:7,a:'Put the table ',b:' the dining room.',ans:'in',opts:['in','on','between'],pic:`<rect x="6" y="6" width="108" height="78" rx="4" fill="#FEF6DA" stroke="#1E201F" stroke-width="3"/><text x="60" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#7A5F00">DINING ROOM</text>`+place('table',22,18,.65)}];
+function sbDraw(){$('#sb').innerHTML='';SB.forEach((s,k)=>{const d=el('div','sbi');
+  d.innerHTML=`<svg viewBox="0 0 120 90" aria-hidden="true">${s.pic}</svg><div><p>${s.n}. ${s.a}<span class="gap" id="sbg${k}">___</span>${s.b}</p><div class="opts">${s.opts.map(o=>`<button>${o}</button>`).join('')}</div><div class="fb" id="sbf${k}"></div></div>`;
+  d.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const ok=b.textContent===s.ans;b.classList.add(ok?'ok':'no');
+    if(ok){$('#sbg'+k).textContent=s.ans;$('#sbg'+k).classList.add('ok');d.querySelectorAll('.opts button').forEach(x=>x.disabled=true);$('#sbf'+k).className='fb ok';$('#sbf'+k).textContent='✓ Look at the picture — yes!'}
+    else{$('#sbf'+k).className='fb no';$('#sbf'+k).textContent='Look at the picture again.'}});
+  $('#sb').append(d)})}
+$('#sbReset').onclick=sbDraw;sbDraw();
+
+/* ================= 8 · BACKCHAINING ================= */
+const CH=[['window','the window','next to the window','put it next to the window'],['sofa','move the sofa','help me move the sofa','could you help me move the sofa?']];
+const chI=[0,0];
+function chDraw(n){$('#chain'+n).innerHTML=CH[n].slice(0,chI[n]+1).map((s,k)=>`<div class="st${k===chI[n]?' cur':''}"><i>${k+1}</i>${s}</div>`).join('')}
+$$('[data-chain]').forEach(b=>b.onclick=()=>{const n=+b.dataset.chain;if(chI[n]<CH[n].length-1)chI[n]++;chDraw(n)});
+$$('[data-chainreset]').forEach(b=>b.onclick=()=>{const n=+b.dataset.chainreset;chI[n]=0;chDraw(n)});
+chDraw(0);chDraw(1);
+
+/* ================= 9 · STORYBOARD ================= */
+$('#sit1').innerHTML=place('table',0,8,1)+`<text x="60" y="20" text-anchor="middle" font-size="22">🙋‍♂️🙋</text>`;
+$('#sit2').innerHTML=`<rect x="20" y="4" width="80" height="34" fill="#fff" stroke="#9C7B5E" stroke-width="3"/><path d="M60 4v34" stroke="#9C7B5E" stroke-width="2"/>`+place('sofa',6,30,.9);
+$('#patTog').onclick=()=>{const on=$('#pats').classList.toggle('off');$('#patTog').textContent=on?'Show prompts':'Hide prompts';$('#patTog').classList.toggle('on',on)};
+
+/* ================= 10 · LISTENING ================= */
+const TF=['They are moving a bed.','The man is Sarah’s father.','The man is moving the desk.','Sarah likes the bed by the door.'];
+const TFB=['False','True','True','False'];
+const SA=['What is the relationship between the two people?','Where does Sarah want the desk?','Why do they move the desk again?','Where is the desk now?'];
+const SAB=['They are father and daughter.','She wants it next to the window (at first).','Because it blocks the window.','It is next to the bookshelf.'];
+const LB=[['Sarah','Dad, could you help me move my desk?'],['Dad','Sure. Where do you want it?'],['Sarah','Put it next to the window, please.'],['Dad','Okay. What about your bed? Do you like it by the door?'],['Sarah',"No, I don't. I want it against the wall."],['Dad','How does the desk look now?'],['Sarah','Hmm. It blocks the window. Could we move it again?'],['Dad','How about next to the bookshelf?'],['Sarah',"Good idea! Let's put it there."],['Dad','All done!'],['Sarah','Thanks, Dad. It looks much better now.']];
+$('#lst').innerHTML=LB.map(([s,t])=>`<div><b>${s}</b><span>${t}</span></div>`).join('');
+let lMode='A';
+function lDraw(){const B=lMode==='B';
+  $('#tf').innerHTML=TF.map((t,k)=>`<div class="tfr"><span>${k+1}. ${t}</span><button class="btn sm ghost" data-tf="${k}">True</button><button class="btn sm ghost" data-tf="${k}">False</button>${B?`<span><button class="btn sm ghost" data-reveal="tfa${k}" data-label="Key">Key</button> <span class="ans" id="tfa${k}">${TFB[k]}</span></span>`:'<span></span>'}</div>`).join('');
+  $('#sa').innerHTML=SA.map((q,k)=>`<div>${k+1}. ${q}${B?` <button class="btn sm ghost" data-reveal="saa${k}" data-label="Key">Key</button><span class="ans" id="saa${k}">${SAB[k]} <span class="keytag">Mode B key</span></span>`:''}</div>`).join('');
+  $$('#tf [data-tf]').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('pick',x===b))});
+  $('#lB').hidden=!B;$('#lB').style.display=B?'grid':'none';
+  $('#lNoteA').textContent=B?'Mode B keys are for the teacher-created listening only — not the textbook answer key.':'Mode A: play the textbook audio separately. No answer key is shown — check with the book’s key.';
+  $$('#lModes [data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===lMode))}
+$$('#lModes [data-mode]').forEach(b=>b.onclick=()=>{lMode=b.dataset.mode;lDraw()});
+$('#lReset').onclick=lDraw;
+$('#lTx').onclick=()=>{const bl=$('#lst').classList.toggle('blur');$('#lTx').textContent=bl?'Show transcript':'Hide transcript';$('#lTx').classList.toggle('on',!bl)};
+lDraw();
+
+/* ================= 11 · POLITE ================= */
+let polI=0;
+$('#polNext').onclick=()=>{const r=$$('#pol .pr');if(polI<r.length){r[polI].classList.add('show');polI++}};
+$('#polReset').onclick=()=>{polI=0;$$('#pol .pr').forEach(r=>r.classList.remove('show'))};
+
+/* ================= 12 · INTERIOR DESIGNER ================= */
+const P={
+ sofa:{n:'Sofa',w:200,h:84,home:[300,300]},
+ tv:{n:'TV',w:150,h:26,home:[300,450]},
+ table:{n:'Coffee table',w:110,h:64,home:[300,380]},
+ bed:{n:'Bed',w:150,h:210,home:[790,300]},
+ desk:{n:'Desk',w:140,h:64,home:[790,480]},
+ shelf:{n:'Bookshelf',w:160,h:40,home:[120,300]},
+ lamp:{n:'Lamp',w:44,h:44,home:[700,140]}};
+const front=h=>`<polygon points="-11,${h/2+3} 11,${h/2+3} 0,${h/2+16}" fill="#C87E65"/>`;
+const sb=(w,h)=>`<rect class="selbox" x="${-w/2-7}" y="${-h/2-7}" width="${w+14}" height="${h+14}" rx="8"/>`;
+const PS={
+ sofa:`<rect x="-100" y="-42" width="200" height="84" rx="12" fill="#87986A"/><rect x="-100" y="-42" width="200" height="24" rx="10" fill="#6B7A52"/><rect x="-100" y="-42" width="22" height="84" rx="10" fill="#6B7A52"/><rect x="78" y="-42" width="22" height="84" rx="10" fill="#6B7A52"/><path d="M0 -18V42" stroke="#6B7A52" stroke-width="2"/>`+front(84)+sb(200,84),
+ tv:`<rect x="-75" y="-13" width="150" height="26" rx="4" fill="#1E201F"/><rect x="-70" y="7" width="140" height="4" fill="#F6CC16"/>`+front(26)+sb(150,26),
+ table:`<rect x="-55" y="-32" width="110" height="64" rx="14" fill="#C5A487"/><rect x="-45" y="-22" width="90" height="44" rx="10" fill="none" stroke="#9C7B5E" stroke-width="2"/>`+sb(110,64),
+ bed:`<rect x="-75" y="-105" width="150" height="210" rx="8" fill="#9C7B5E"/><rect x="-68" y="-92" width="136" height="190" rx="6" fill="#FFFFFF"/><rect x="-60" y="-86" width="54" height="30" rx="8" fill="#FEF6DA" stroke="#DCDEDD"/><rect x="6" y="-86" width="54" height="30" rx="8" fill="#FEF6DA" stroke="#DCDEDD"/><rect x="-68" y="-30" width="136" height="128" rx="6" fill="#D3DBC3"/>`+sb(150,210),
+ desk:`<rect x="-70" y="-32" width="140" height="64" rx="4" fill="#C5A487"/><rect x="-58" y="-22" width="44" height="28" rx="3" fill="#454847"/><circle cx="0" cy="50" r="15" fill="#E6D5BF" stroke="#9C7B5E" stroke-width="2"/>`+sb(140,64),
+ shelf:`<rect x="-80" y="-20" width="160" height="40" rx="3" fill="#9C7B5E"/><g fill="#E6D5BF"><rect x="-72" y="-12" width="10" height="24"/><rect x="-58" y="-12" width="8" height="24"/><rect x="-44" y="-12" width="12" height="24"/><rect x="-6" y="-12" width="10" height="24"/><rect x="30" y="-12" width="8" height="24"/><rect x="50" y="-12" width="14" height="24"/></g>`+sb(160,40),
+ lamp:`<circle r="22" fill="#F6CC16" stroke="#B08C06" stroke-width="3"/><circle r="6" fill="#1E201F"/>`+sb(44,44)};
+const BND={x0:25,y0:25,x1:975,y1:575};
+const OB=[{x0:595,y0:15,x1:605,y1:250,n:'the wall'},{x0:595,y0:350,x1:605,y1:585,n:'the wall'},{x0:555,y0:250,x1:645,y1:350,n:'the doorway'},{x0:110,y0:470,x1:250,y1:585,n:'the entrance'}];
+let room={},sel=null,hist=[];
+const dims=(id,r)=>r%180?[P[id].h,P[id].w]:[P[id].w,P[id].h];
+const bbox=(id,p)=>{const [w,h]=dims(id,p.r);return{x0:p.x-w/2,y0:p.y-h/2,x1:p.x+w/2,y1:p.y+h/2}};
+const hit=(a,b)=>a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0;
+function clash(id,p){const b=bbox(id,p);if(b.x0<BND.x0||b.y0<BND.y0||b.x1>BND.x1||b.y1>BND.y1)return 'the outside wall';
+  for(const o of OB)if(hit(b,o))return o.n;
+  for(const k in room)if(k!==id&&hit(b,bbox(k,room[k])))return 'the '+P[k].n.toLowerCase();return null}
+function clampP(id,p){const [w,h]=dims(id,p.r);const r5=v=>Math.round(v/5)*5;
+  return{x:r5(Math.min(BND.x1-w/2,Math.max(BND.x0+w/2,p.x))),y:r5(Math.min(BND.y1-h/2,Math.max(BND.y0+h/2,p.y))),r:p.r}}
+function findFree(id,p){p=clampP(id,p);if(!clash(id,p))return p;
+  for(let rad=10;rad<=200;rad+=10)for(let a=0;a<360;a+=15){const q=clampP(id,{x:p.x+rad*Math.cos(a*Math.PI/180),y:p.y+rad*Math.sin(a*Math.PI/180),r:p.r});if(!clash(id,q))return q}return null}
+const where=p=>p.x<600?'in the living room':'in the bedroom';
+function msg(t,bad){$('#pmsg').textContent=t||'';$('#pmsg').classList.toggle('no',!!bad)}
+const snap=()=>{hist.push(JSON.stringify(room));if(hist.length>60)hist.shift()};
+const save=()=>store.set('l02-room',JSON.stringify(room));
+function tryPlace(id,p,orig){
+  const want=clampP(id,p),c=clash(id,want),q=findFree(id,want);
+  if(orig)room[id]=orig;else delete room[id];
+  if(!q){msg(`No space there — it hits ${c}. Try another spot.`,true);render();return false}
+  snap();room[id]={...q};sel=id;
+  msg(c?`Moved a little — it was touching ${c}.`:`${P[id].n} ${where(q)}.`);render();save();return true}
+function render(){
+  const layer=$('#pieces');
+  for(const id in P){let g=layer.querySelector(`[data-id="${id}"]`);const p=room[id];
+    if(!p){if(g)g.remove();continue}
+    if(!g){g=document.createElementNS(NS,'g');g.dataset.id=id;g.setAttribute('class','pc');g.setAttribute('tabindex','0');g.setAttribute('role','button');
+      g.innerHTML=PS[id]+`<text class="lbl" text-anchor="middle" dominant-baseline="central">${P[id].n}</text>`;layer.append(g)}
+    g.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${p.r})`);g.querySelector('.lbl').setAttribute('transform',`rotate(${-p.r})`);
+    g.classList.toggle('sel',sel===id);g.setAttribute('aria-label',`${P[id].n}, ${where(p)}${sel===id?', selected':''}`)}
+  $$('#pal button').forEach(b=>{const id=b.dataset.id;b.classList.toggle('placed',!!room[id]&&sel!==id);b.classList.toggle('sel',sel===id);b.setAttribute('aria-pressed',sel===id)});
+  $('#pcount').textContent=`${Object.keys(room).length} / 7 placed`;
+  const has=sel&&room[sel];$('#pRot').disabled=!has;$('#pDel').disabled=!has;$('#pUndo').disabled=!hist.length}
+const svg=$('#plan');
+function spt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=p.matrixTransform(svg.getScreenCTM().inverse());return{x:m.x,y:m.y}}
+function inSvg(e){const r=svg.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom}
+let drag=null;
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.pc');const q=spt(e);
+  if(g){const id=g.dataset.id;drag={id,start:q,orig:{...room[id]},moved:false};e.preventDefault();g.focus({preventScroll:true})}
+  else drag={bg:true,start:q,moved:false};
+  svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(!drag||drag.pal)return;const q=spt(e);
+  if(Math.hypot(q.x-drag.start.x,q.y-drag.start.y)>6)drag.moved=true;
+  if(drag.id&&drag.moved){const p=clampP(drag.id,{x:drag.orig.x+q.x-drag.start.x,y:drag.orig.y+q.y-drag.start.y,r:drag.orig.r});room[drag.id]=p;render();
+    $(`#pieces [data-id="${drag.id}"]`).classList.toggle('bad',!!clash(drag.id,p))}});
+svg.addEventListener('pointerup',e=>{if(!drag||drag.pal)return;const d=drag;drag=null;
+  if(d.id){const g=$(`#pieces [data-id="${d.id}"]`);g&&g.classList.remove('bad');
+    if(!d.moved){sel=sel===d.id?null:d.id;msg(sel?`${P[sel].n} selected — drag it, use the arrow keys, or click the plan.`:'');render();return}
+    tryPlace(d.id,room[d.id],d.orig)}
+  else if(d.bg&&!d.moved&&sel){tryPlace(sel,{...spt(e),r:room[sel]?room[sel].r:0},room[sel]?{...room[sel]}:null)}});
+svg.addEventListener('pointercancel',()=>{if(drag&&drag.id){room[drag.id]=drag.orig;render()}drag=null});
+/* palette: click, keyboard or drag onto the plan */
+for(const id in P){const b=el('button','',P[id].n);b.dataset.id=id;$('#pal').append(b);
+  b.addEventListener('pointerdown',e=>{drag={pal:true,id,x:e.clientX,y:e.clientY,moved:false,orig:room[id]?{...room[id]}:null}});
+  b.addEventListener('click',e=>{if(b.dataset.dragged){delete b.dataset.dragged;return}
+    if(e.detail===0){const h=P[id].home;if(tryPlace(id,room[id]||{x:h[0],y:h[1],r:0},room[id]?{...room[id]}:null)){const g=$(`#pieces [data-id="${id}"]`);g&&g.focus()}return}
+    sel=sel===id?null:id;msg(sel?(room[id]?`${P[id].n} selected — click the plan to move it.`:`Now click the plan to put the ${P[id].n.toLowerCase()} there.`):'');render()})}
+document.addEventListener('pointermove',e=>{if(!drag||!drag.pal)return;
+  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;
+  if(drag.moved&&inSvg(e)){const q=spt(e);room[drag.id]=clampP(drag.id,{x:q.x,y:q.y,r:drag.orig?drag.orig.r:0});sel=drag.id;render();$(`#pieces [data-id="${drag.id}"]`).classList.toggle('bad',!!clash(drag.id,room[drag.id]))}});
+document.addEventListener('pointerup',e=>{if(!drag||!drag.pal)return;const d=drag;drag=null;if(!d.moved)return;
+  $(`#pal [data-id="${d.id}"]`).dataset.dragged='1';setTimeout(()=>{const b=$(`#pal [data-id="${d.id}"]`);if(b)delete b.dataset.dragged},50);
+  if(inSvg(e)&&room[d.id])tryPlace(d.id,room[d.id],d.orig);else{if(d.orig)room[d.id]=d.orig;else delete room[d.id];render()}});
+function rotate(id){if(!room[id])return;const p=room[id],q=findFree(id,{...p,r:(p.r+90)%360});
+  if(!q){msg('No space to turn it here — move it first.',true);return}snap();room[id]=q;msg(`${P[id].n} turned.`);render();save()}
+function remove(id){if(!room[id])return;snap();delete room[id];sel=null;msg(`${P[id].n} back in the list.`);render();save()}
+function nudge(id,dx,dy){const p=room[id],q=clampP(id,{x:p.x+dx,y:p.y+dy,r:p.r});const c=clash(id,q);
+  if(c){msg(`Blocked by ${c}.`,true);return}snap();room[id]=q;msg(`${P[id].n} ${where(q)}.`);render();save()}
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.pc');if(!g)return;const id=g.dataset.id,k=e.key,st=e.shiftKey?40:10;
+  const mv={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[k];
+  if(mv){e.preventDefault();sel=id;nudge(id,...mv)}
+  else if(k==='r'||k==='R'){e.preventDefault();sel=id;rotate(id)}
+  else if(k==='Delete'||k==='Backspace'){e.preventDefault();remove(id);$(`#pal [data-id="${id}"]`).focus()}
+  else if(k==='Enter'||k===' '){e.preventDefault();sel=sel===id?null:id;render()}
+  else if(k==='Escape'){e.preventDefault();sel=null;render()}});
+$('#pRot').onclick=()=>sel&&rotate(sel);
+$('#pDel').onclick=()=>sel&&remove(sel);
+$('#pUndo').onclick=()=>{if(!hist.length)return;room=JSON.parse(hist.pop());if(sel&&!room[sel])sel=null;msg('Undone.');render();save()};
+$('#pReset').onclick=()=>{if(!Object.keys(room).length)return;snap();room={};sel=null;msg('Empty room. (Undo brings it back.)');render();save()};
+try{const s=JSON.parse(store.get('l02-room')||'{}');for(const k in s){const p=s[k];if(P[k]&&p&&isFinite(p.x)&&isFinite(p.y)&&!clash(k,p))room[k]=p}}catch(e){}
+render();
+
+/* rounds */
+const RD=[{i:'Round 1 · Arrange the furniture. Say it first — then move it.'},{i:'Round 2 · The picky customer. Rearrange and explain.'},{i:'Round 3 · Apartment tour. Describe the finished rooms.'}];
+const CUST=[['I need more sunlight.','The desk should not block the window.'],['I love watching movies.','I want the television opposite the sofa.'],['I like reading before bed.','I need the lamp next to my bed.']];
+let custI=0,rSec=240,rRun=null;
+const custDraw=()=>{$('#cust').innerHTML=CUST.slice(0,custI).map(([a,b],k)=>`<div class="cu"><b>${k+1}. “${a}”</b>${b}</div>`).join('')||'<p class="muted">Click “Next request” for the customer’s first problem.</p>';$('#custNext').disabled=custI>=CUST.length};
+$('#custNext').onclick=()=>{if(custI<CUST.length)custI++;custDraw()};$('#custReset').onclick=()=>{custI=0;custDraw()};
+const bankSet=off=>{$('#bank').classList.toggle('off',off);$('#bankTog').textContent=off?'Show language bank':'Hide language bank'};
+$('#bankTog').onclick=()=>bankSet(!$('#bank').classList.contains('off'));
+const rtShow=()=>{$('#rt').textContent=fmt(rSec);$('#rt').classList.toggle('end',rSec===0)};
+const rtStop=()=>{clearInterval(rRun);rRun=null;$('#rtGo').textContent='▶'};
+$('#rtGo').onclick=()=>{if(rRun){rtStop();return}if(rSec<=0)return;$('#rtGo').textContent='⏸';rRun=setInterval(()=>{rSec--;rtShow();if(rSec<=0)rtStop()},1000)};
+$('#rtReset').onclick=()=>{rtStop();rSec=240;rtShow()};
+function round(i){$$('#rounds [data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===i));$('#rInfo').textContent=RD[i].i;
+  $('#rBank').hidden=i===1;$('#rCust').hidden=i!==1;bankSet(i===2);$('#rtReset').click()}
+$$('#rounds [data-r]').forEach(b=>b.onclick=()=>round(+b.dataset.r));
+round(0);custDraw();
+const CK=['Names six pieces of furniture','Uses five different prepositions','Gives three instructions','Makes two polite requests or suggestions','Describes the finished room alone'];
+$('#chk').innerHTML=CK.map(c=>`<li><button aria-pressed="false">${c}</button></li>`).join('');
+const ckCount=()=>$('#ckN').textContent=`${$$('#chk button.on').length}/5`;
+$$('#chk button').forEach(b=>b.onclick=()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);ckCount()});
+$('#ckReset').onclick=()=>{$$('#chk button').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false')});ckCount()};
+
+/* ================= 13 · EXIT ================= */
+$('#exSamp').onclick=()=>{const on=!$('.samp').classList.contains('show');$$('.samp').forEach(s=>s.classList.toggle('show',on));$('#exSamp').textContent=on?'Hide examples':'Show examples';$('#exSamp').classList.toggle('on',on)};
+
+/* ================= PRACTICE MODE ================= */
+$$('#ptabs [data-p]').forEach(b=>b.onclick=()=>{$$('#ptabs [data-p]').forEach(x=>x.classList.toggle('on',x===b));$$('.ppane').forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.p))});
+const PF=[
+ ['sofa','sofa','A long, soft seat for two or more people.','ghế sofa','The sofa is next to the window.'],
+ ['armchair','armchair','A soft chair for one person, with arms.','ghế bành','I read in my armchair.'],
+ ['shelf','bookshelf','Furniture with shelves for books.','kệ sách','Put the books on the bookshelf.'],
+ ['desk','desk','A table where you study or work.','bàn học / bàn làm việc','My desk is under the window.'],
+ ['table','coffee table','A low table in front of a sofa.','bàn trà','Put the cups on the coffee table.'],
+ ['lamp','lamp','A light you can move. It stands on a table or the floor.','đèn','I need a lamp next to my bed.'],
+ ['move','move','To take something to a different place.','di chuyển / dời','Could you help me move the sofa?'],
+ ['pickup','pick up','To lift something with your hands.','nhấc lên / nhặt lên','Could you help me pick this up?']];
+let fi=0;
+function fDraw(){const c=PF[fi];$('#flip').classList.remove('on');$('#flipF').innerHTML=icon(c[0])+`<strong>${c[1]}</strong><span class="muted">tap to flip</span>`;
+  $('#flipB').innerHTML=`<strong>${c[1]}</strong><div>${c[2]}</div><div class="vi">${c[3]}</div><div><i>${c[4]}</i></div>`;
+  $('#fN').textContent=`${fi+1} / ${PF.length}`;$('#fprog').style.width=((fi+1)/PF.length*100)+'%'}
+const fFlip=()=>$('#flip').classList.toggle('on');
+$('#flip').onclick=fFlip;$('#fFlip').onclick=fFlip;$('#flip').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fFlip()}};
+$('#fNext').onclick=()=>{fi=(fi+1)%PF.length;fDraw()};$('#fPrev').onclick=()=>{fi=(fi-1+PF.length)%PF.length;fDraw()};
+fDraw();
+const UJ=[[['put','the lamp','next to','the bed'],'Put the lamp next to the bed.'],[['does','where','the sofa','go'],'Where does the sofa go?'],[['help me','could you','move','the table'],'Could you help me move the table?'],[['is','the box','under','the desk'],'The box is under the desk.'],[['put',"let's",'the chair','by the window'],"Let's put the chair by the window."]];
+let ui=0,uBuilt=[],uBank=[];
+function ujLoad(){uBuilt=[];let s;do{s=shuffle(UJ[ui][0])}while(s.join()===UJ[ui][0].join()&&UJ[ui][0].length>1);uBank=s;ujDraw();$('#ujFb').textContent='';$('#ujFb').className='fb'}
+function ujDraw(){$('#ujN').textContent=`Sentence ${ui+1} / ${UJ.length}`;$('#ujBuild').className='uj-build';
+  const mk=(arr,from)=>arr.map((w,k)=>{const b=el('button','tile',w);b.onclick=()=>{const [x]=from.splice(k,1);(from===uBank?uBuilt:uBank).push(x);ujDraw()};return b});
+  $('#ujBuild').replaceChildren(...mk(uBuilt,uBuilt));$('#ujBank').replaceChildren(...mk(uBank,uBank))}
+$('#ujCheck').onclick=()=>{if(uBank.length){$('#ujFb').className='fb no';$('#ujFb').textContent='Use all the words.';return}
+  const ok=norm(uBuilt.join(' '))===norm(UJ[ui][1]);$('#ujBuild').className='uj-build '+(ok?'ok':'no');$('#ujFb').className='fb '+(ok?'ok':'no');$('#ujFb').textContent=ok?`✓ ${UJ[ui][1]}`:'Not yet — try again.'};
+$('#ujShow').onclick=()=>{$('#ujFb').className='fb ok';$('#ujFb').textContent=UJ[ui][1]};
+$('#ujNext').onclick=()=>{ui=(ui+1)%UJ.length;ujLoad()};$('#ujPrev').onclick=()=>{ui=(ui-1+UJ.length)%UJ.length;ujLoad()};$('#ujReset').onclick=ujLoad;
+ujLoad();
+const BP=['in','on','under','next to','behind','in front of','between','near','opposite','against'];
+$('#bp').innerHTML=BP.map(p=>`<button aria-pressed="false">${p}</button>`).join('');
+const bpN=()=>$('#bpN').textContent=`${$$('#bp button.on').length} / 5`;
+$$('#bp button').forEach(b=>b.onclick=()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);bpN()});
+$('#bpReset').onclick=()=>{$$('#bp button').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false')});bpN()};
+
+/* ---- start ---- */
+slides[0].classList.add('on');go(+(store.get('l02-slide')||0)||0);
+if(location.hash==='#practice')practice(true);
+</script>
+</body>
+</html>

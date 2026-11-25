@@ -1,0 +1,44 @@
+{
+  "lesson": {
+    "number": "U8",
+    "title": "What did you do *last night*?",
+    "subtitle": "Talk about last night and last weekend with the past simple",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "complete", "unjumble", "quiz"],
+  "settings": { "flashcards": { "mixed": true }, "complete": { "extraWords": ["go", "study", "watched"] } },
+  "vocab": [
+    { "word": "studied", "meaning_vi": "đã học", "definition_en": "The past of study (regular: study → studied).", "example": "I studied math last night." },
+    { "word": "played", "meaning_vi": "đã chơi", "definition_en": "The past of play (regular: play → played).", "example": "I played video games for 3 hours." },
+    { "word": "visited", "meaning_vi": "đã thăm", "definition_en": "The past of visit (regular: visit → visited).", "example": "We visited my grandma last weekend." },
+    { "word": "went", "meaning_vi": "đã đi", "definition_en": "The past of go (irregular).", "example": "I went home early." },
+    { "word": "got", "meaning_vi": "đã nhận / đã đến", "definition_en": "The past of get (irregular).", "example": "I got up at 7:30 yesterday morning." },
+    { "word": "made", "meaning_vi": "đã làm / đã nấu", "definition_en": "The past of make (irregular).", "example": "She made dinner last night." },
+    { "word": "took", "meaning_vi": "đã lấy / đã đi (xe)", "definition_en": "The past of take (irregular).", "example": "We took a bus to the park." },
+    { "word": "had", "meaning_vi": "đã có / đã ăn", "definition_en": "The past of have (irregular).", "example": "I had a test this morning." },
+    { "word": "brought", "meaning_vi": "đã mang theo", "definition_en": "The past of bring (irregular).", "example": "He brought a cake to the party." }
+  ],
+  "sentences": [
+    { "full": "I went to the supermarket yesterday.", "gapWord": "went" },
+    { "full": "She studied English last night.", "gapWord": "studied" },
+    { "full": "Did you watch a movie?", "gapWord": "watch" },
+    { "full": "We had a picnic last weekend.", "gapWord": "had" },
+    { "full": "I didn't play video games.", "gapWord": "play" },
+    { "full": "What did you do last night?", "gapWord": "do" },
+    { "full": "How was your weekend?", "gapWord": "was" },
+    { "full": "Where did you go?", "gapWord": "go" }
+  ],
+  "questions": [
+    { "prompt": "Yesterday, I ___ to the supermarket.", "options": ["go", "went", "goed", "going"], "answer": "went", "explanation": "Yesterday = past. go → went (irregular)." },
+    { "prompt": "She ___ English last night.", "options": ["study", "studies", "studied", "studyed"], "answer": "studied", "explanation": "Last night = past. study → studied (y → ied)." },
+    { "prompt": "Did you ___ a movie?", "options": ["watched", "watch", "watching", "watches"], "answer": "watch", "explanation": "Did + subject + base verb: Did you watch …?" },
+    { "prompt": "We ___ a picnic last weekend.", "options": ["have", "has", "haved", "had"], "answer": "had", "explanation": "Last weekend = past. have → had." },
+    { "prompt": "I didn't ___ video games.", "options": ["played", "play", "plays", "playing"], "answer": "play", "explanation": "didn't + base verb: I didn't play." },
+    { "prompt": "___ you work late yesterday?", "options": ["Do", "Were", "Did", "Was"], "answer": "Did", "explanation": "Past question with a verb: Did you work …?" },
+    { "prompt": "How ___ your weekend?", "options": ["did", "was", "were", "is"], "answer": "was", "explanation": "How was your weekend? = Was it good or bad?" }
+  ]
+}

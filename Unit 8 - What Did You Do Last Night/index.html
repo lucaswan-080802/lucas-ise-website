@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 8 · What Did You Do Last Night?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFBEA; --card:#FFFFFF; --ink:#1E201F; --ink2:#454847; --mute:#5E6160; --line:#DCDEDD;
+  --gold:#7A5F00; --gold2:#B08C06; --yellow:#F6CC16; --cream:#FEF6DA; --sand:#F4F5F5;
+  --ok:#2E7D4F; --ok-l:#E4F3E8; --bad:#D2483B; --bad-l:#FBEDEB;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;font-size:clamp(15px,1.25vw,20px);line-height:1.45}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+/* ---------- deck ---------- */
+.slide{display:none;position:absolute;inset:0 0 58px 0;padding:clamp(18px,3vh,36px) clamp(16px,4.5vw,72px);overflow:auto;flex-direction:column;gap:clamp(10px,1.8vh,18px)}
+.slide.on{display:flex;animation:in .25s ease}
+.slide>*{flex-shrink:0}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}*{transition:none!important}}
+h1{font-size:clamp(34px,4.6vw,70px);line-height:1.06;font-weight:800}
+h2{font-size:clamp(24px,2.5vw,40px);line-height:1.15;font-weight:800}
+h3{font-size:clamp(17px,1.45vw,23px);font-weight:700}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head .time{margin-left:auto;color:var(--mute);font-weight:600;font-size:.85em}
+.src{display:inline-block;font-size:.62em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.src.tb{background:var(--ink);color:var(--yellow)}
+.src.tc{background:var(--cream);color:var(--ink);border:1.5px solid var(--yellow)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(12px,1.6vw,22px)}
+.card.tb-box{border:2px solid var(--ink)}
+.card.tc-box{border:2px dashed var(--gold2)}
+.card>.src{margin-bottom:8px}
+.row{display:flex;gap:clamp(12px,1.6vw,24px);flex-wrap:wrap}
+.grow{flex:1 1 300px;min-width:0}
+.btn{background:var(--ink);color:#fff;font-weight:700;padding:9px 16px;border-radius:12px;font-size:.88em;transition:background .15s}
+.btn:hover{background:var(--ink2)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--cream)}
+.btn.on,.btn.ghost.on{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.btn.sm{padding:6px 11px;font-size:.78em;border-radius:10px}
+.btn:disabled{opacity:.4;cursor:default}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mute)}
+.emo{font-size:clamp(40px,5vw,80px);line-height:1}
+.gist{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--cream);border-radius:14px;padding:10px 16px;font-weight:700}
+.gist .lab{font-size:.7em;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.pv{background:var(--yellow);padding:0 4px;border-radius:5px;font-weight:800}
+
+/* teacher-only */
+.t{display:none!important}
+body.teacher .t{display:revert!important}
+.ans{display:none;color:var(--ok);font-weight:700}
+.ans.show{display:block}
+
+/* ---------- 1 title ---------- */
+.title-wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(18px,3vw,48px);align-items:center;flex:1}
+.kicker{font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-size:.85em}
+.sub{font-size:clamp(19px,1.9vw,28px);font-weight:600;margin-top:8px}
+.obj{margin-top:20px;border-left:5px solid var(--yellow);padding:6px 0 6px 14px;font-size:1.02em}
+.obj b{display:block;font-size:.72em;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.starters{display:grid;gap:12px;margin-top:20px}
+.bubble{background:var(--card);border:2px solid var(--ink);border-radius:20px 20px 20px 4px;padding:12px 18px;font-weight:700;font-size:clamp(18px,1.7vw,26px);width:fit-content}
+.bubble:nth-child(2){border-radius:20px 20px 4px 20px;background:var(--yellow);border-color:var(--yellow);margin-left:clamp(0px,4vw,60px)}
+.polar{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.polar figure{aspect-ratio:4/5;background:#fff;border:10px solid #fff;border-radius:14px;box-shadow:0 8px 22px rgba(30,32,31,.15);display:grid;place-items:center;text-align:center;font-size:.8em;color:var(--mute);font-weight:600}
+.polar figure:first-child{transform:rotate(-3deg)}.polar figure:last-child{transform:rotate(3deg);background:var(--cream)}
+.polar figcaption{padding:0 6px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.8em;font-weight:600;color:var(--mute)}
+
+/* ---------- 2 charades ---------- */
+.cards6{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,20px);flex:1;min-height:320px}
+.cc{border-radius:20px;border:2.5px solid var(--ink);background:var(--ink);color:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px;min-height:130px;transition:transform .15s,background .2s}
+.cc:hover{transform:translateY(-3px)}
+.cc .q{font-size:clamp(40px,4.5vw,72px);font-weight:800;line-height:1}
+.cc .s{font-size:.78em;font-weight:600;opacity:.8}
+.cc.st1{background:var(--card);color:var(--ink)}
+.cc.st1 .act{font-size:clamp(20px,2vw,32px);font-weight:800}
+.cc.st2{background:var(--cream);color:var(--ink);border-color:var(--gold2)}
+.cc .sent{font-size:clamp(18px,1.8vw,28px);font-weight:700;line-height:1.25}
+
+/* ---------- dialogues ---------- */
+.dlg-wrap{display:grid;grid-template-columns:1fr minmax(230px,300px);gap:clamp(12px,2vw,28px);align-items:start}
+.dlg{display:grid;gap:6px}
+.turn{display:flex;flex-direction:column;max-width:82%;transition:opacity .2s}
+.turn.b{margin-left:auto;align-items:flex-end}
+.who{font-weight:800;font-size:.76em;display:flex;gap:8px;align-items:center;padding:0 6px 1px}
+.who .role{font-weight:600;color:var(--mute)}
+.bub{border-radius:18px 18px 18px 4px;padding:7px 15px;font-size:clamp(17px,1.5vw,25px);line-height:1.35;background:#fff;border:2px solid var(--ink);cursor:pointer;transition:background .2s,box-shadow .2s}
+.turn.b .bub{border-radius:18px 18px 4px 18px;background:var(--cream);border-color:var(--gold2)}
+.bub p+p{margin-top:2px}
+.dlg.hl-a .turn.b,.dlg.hl-b .turn.a{opacity:.3}
+.dlg.step .turn{opacity:.3}
+.dlg.step .turn.cur{opacity:1}
+.turn.cur .bub{box-shadow:0 0 0 4px var(--yellow)}
+.turn.hid .bub p{color:transparent;background:repeating-linear-gradient(90deg,var(--line) 0 70%,transparent 70% 100%);background-size:1.2em 3px;background-repeat:repeat-x;background-position:0 85%;user-select:none}
+.turn.hid.peek .bub p{color:inherit;background:none}
+.side{display:grid;gap:12px}
+.roles{display:grid;gap:8px}
+.roles label{display:grid;grid-template-columns:5em 1fr;gap:8px;align-items:center;font-weight:700;font-size:.88em}
+.roles input{border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;width:100%;background:#fff}
+.ctl h4{font-size:.72em;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+
+/* ---------- comprehension ---------- */
+.qs{display:grid;gap:10px}
+.qq{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+.qq .n{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:.85em}
+.qq p{font-weight:600;font-size:1.06em}
+.notice-list{display:grid;gap:8px;list-style:none}
+.notice-list li{font-size:clamp(18px,1.7vw,27px);font-weight:600;padding:6px 12px;border-radius:12px;background:var(--sand)}
+.mk{border-radius:6px;padding:0 3px;transition:background .2s,color .2s}
+.show-past .mk.past{background:var(--yellow);font-weight:800}
+.show-did .mk.did{background:var(--ink);color:var(--yellow)}
+.show-did .mk.base{text-decoration:underline 3px var(--gold2);text-underline-offset:5px;font-weight:800}
+.ccq{display:grid;gap:8px}
+.ccq div{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:600}
+
+/* ---------- 5 quiz ---------- */
+.quiz{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(12px,2vw,28px);align-items:start}
+.qcard{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.qnum{font-weight:800;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:.8em}
+.qverb{font-size:clamp(38px,5vw,78px);font-weight:800;line-height:1}
+.qverb span{color:var(--gold2)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.opt{padding:14px 10px;border-radius:14px;border:2.5px solid var(--ink);background:#fff;font-weight:800;font-size:clamp(20px,2vw,30px)}
+.opt:hover:not(:disabled){background:var(--cream)}
+.opt.ok{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--bad-l);border-color:var(--bad);color:var(--bad)}
+.fb{min-height:1.5em;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.score{font-weight:800;font-size:1.1em}
+.qdots{display:flex;gap:6px;justify-content:center}
+.qdots i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.qdots i.ok{background:var(--ok)}.qdots i.no{background:var(--bad)}.qdots i.cur{background:var(--ink)}
+.form-tbl{width:100%;border-collapse:collapse}
+.form-tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.form-tbl td:first-child{font-weight:800;width:6.5em}
+.form-tbl .f{font-weight:700}
+.err{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:1.1em;font-weight:700;margin-top:12px}
+.err s{color:var(--bad);text-decoration-thickness:3px}
+.err .good{color:var(--ok)}
+.hiddenpanel{display:none}.hiddenpanel.show{display:block}
+
+/* ---------- 6 pron 1 ---------- */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,22px)}
+.cat{border-radius:22px;border:3px solid var(--ink);background:#fff;padding:clamp(14px,2vw,26px);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;transition:transform .15s,box-shadow .2s}
+.cat .fing{font-size:clamp(28px,3vw,46px)}
+.cat .snd{font-size:clamp(34px,3.6vw,58px);font-weight:800;color:var(--gold2)}
+.cat .w{font-size:clamp(24px,2.4vw,38px);font-weight:800}
+.cat .syl{display:flex;gap:6px}
+.cat .syl i{width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.cat .syl i.x{background:var(--yellow);box-shadow:0 0 0 2px var(--gold2)}
+.cat .ex{font-size:.85em;color:var(--mute)}
+.cat .more{font-size:.8em;font-weight:600}
+.cat.hit{box-shadow:0 0 0 6px var(--yellow);transform:scale(1.03)}
+.mystery{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.mword{font-size:clamp(24px,2.4vw,38px);font-weight:800;min-width:6em}
+
+/* ---------- 7 detective ---------- */
+.rolecards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,22px)}
+.rc{border-radius:20px;padding:clamp(14px,1.8vw,24px);display:flex;gap:14px;align-items:flex-start}
+.rc.a{background:var(--ink);color:#fff}
+.rc.a b{color:var(--yellow)}
+.rc.b{background:var(--cream);border:2px solid var(--gold2)}
+.rc p{font-size:1.08em;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.act-chip{display:flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:700}
+.act-chip.pick{border-color:var(--gold2);background:var(--yellow)}
+.qsup{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qsup div{background:var(--sand);border-radius:12px;padding:8px 12px;font-weight:700;font-size:1.05em}
+.prompts-off .qsup div{color:transparent;background:repeating-linear-gradient(45deg,var(--sand) 0 10px,#fff 10px 20px);user-select:none}
+.prompts-off .acts .act-chip{opacity:.25}
+
+/* ---------- 9 picture speaking ---------- */
+.phr{display:flex;flex-wrap:wrap;gap:8px}
+.phr span{background:var(--yellow);border-radius:10px;padding:5px 12px;font-weight:700}
+.scen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sc{border:2px solid var(--ink);border-radius:16px;background:#fff;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.sc .l{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-weight:800}
+.sc .e{font-size:clamp(30px,3vw,46px)}
+.sc .t1{font-weight:700}
+.sc.pick{background:var(--yellow);border-color:var(--gold2)}
+
+/* ---------- 10 pron 2 ---------- */
+.rhythm{display:grid;gap:12px}
+.rl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.35em;padding:10px 16px;border-radius:16px;background:#fff;border:2px solid var(--line);transition:opacity .2s,box-shadow .2s;cursor:pointer}
+.rl .wd{display:flex;flex-direction:column;align-items:center;font-size:clamp(20px,2.2vw,34px);color:var(--mute);font-weight:500}
+.rl .wd::before{content:"·";height:1em;line-height:1em;font-size:.8em;color:var(--line)}
+.rl .wd.s{color:var(--ink);font-weight:800;font-size:clamp(26px,2.9vw,46px)}
+.rl .wd.s::before{content:"●";color:var(--gold2);font-size:.45em}
+.rl.cur{box-shadow:0 0 0 4px var(--yellow);border-color:var(--gold2)}
+.rhythm.focus .rl{opacity:.35}.rhythm.focus .rl.cur{opacity:1}
+.rhythm.cue .wd:not(.s) .tx{visibility:hidden}
+.modebox{background:var(--cream);border-radius:14px;padding:10px 16px;font-weight:600}
+
+/* ---------- 11 catch-up ---------- */
+.scenario{background:var(--ink);color:#fff;border-radius:18px;padding:12px 20px;display:flex;gap:14px;align-items:center;font-size:1.08em;font-weight:600}
+.scenario b{color:var(--yellow)}
+.rounds{display:flex;gap:6px;flex-wrap:wrap}
+.rtimer{font-size:clamp(28px,3vw,46px);font-weight:800;font-variant-numeric:tabular-nums}
+.rtimer.end{color:var(--bad)}
+.pairs{display:flex;gap:10px;flex-wrap:wrap}
+.pairs span{background:var(--yellow);border-radius:12px;padding:6px 14px;font-weight:800;font-size:1.1em}
+.guide{list-style:none;display:grid;gap:6px;counter-reset:g}
+.guide li{counter-increment:g;display:flex;gap:10px;align-items:center;font-weight:700;font-size:1.05em}
+.guide li::before{content:counter(g);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-size:.75em;flex:none}
+.guide-off .guide li{color:transparent;user-select:none}
+.guide-off .guide li::after{content:"";flex:1;height:3px;background:var(--line);margin-right:20%}
+.bankw{display:flex;flex-wrap:wrap;gap:6px}
+.bankw span{border:1.5px solid var(--gold2);border-radius:8px;padding:2px 9px;font-weight:700;background:#fff}
+.stems{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.stems span{background:var(--sand);border-radius:8px;padding:2px 9px;font-weight:600}
+.chk{width:100%;border-collapse:collapse;font-size:.9em}
+.chk th,.chk td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:center}
+.chk th:first-child,.chk td:first-child{text-align:left;font-weight:600}
+.chk button{width:34px;height:34px;border-radius:9px;border:2px solid var(--line);font-weight:800;color:var(--ok)}
+.chk button.on{background:var(--ok-l);border-color:var(--ok)}
+.report{font-size:1.15em;font-weight:700;background:var(--cream);border-radius:14px;padding:12px 16px}
+
+/* ---------- 12 exit ---------- */
+.exit{display:grid;gap:12px}
+.exit label{display:grid;gap:6px;font-weight:700;font-size:1.05em}
+.exit textarea{border:2px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical;min-height:2.8em;background:#fff;font-size:1em}
+.exit textarea:focus{border-color:var(--gold2);outline:none}
+.sample{display:none;color:var(--gold);font-weight:700;font-style:italic;font-size:.92em}
+.show-sample .sample{display:block}
+.hw{list-style:none;display:grid;gap:8px}
+.hw li{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border-radius:12px;padding:8px 12px;font-weight:600}
+.hw .src{margin-left:auto;flex:none}
+.prac{margin-top:10px;font-size:.92em;display:grid;gap:4px}
+.prac .a{color:var(--ok);font-weight:800}
+
+/* ---------- bar & notes ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;height:58px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:6px;padding:0 12px;z-index:20}
+.bar button{color:#fff;padding:7px 11px;border-radius:9px;font-weight:700;font-size:.82em}
+.bar button:hover{background:rgba(255,255,255,.12)}
+.bar .on{background:var(--yellow)!important;color:var(--ink)!important}
+.bar .count{font-variant-numeric:tabular-nums;font-weight:700;min-width:4.4em;text-align:center;font-size:.85em}
+.bar .sp{flex:1}
+.bar .ttl{font-size:.8em;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tm{font-variant-numeric:tabular-nums;min-width:5.6em}
+#tm.end{background:var(--bad)!important}
+.prog{position:fixed;left:0;bottom:58px;height:5px;background:var(--yellow);z-index:21;transition:width .25s}
+#notes{position:fixed;right:0;top:0;bottom:58px;width:min(460px,92vw);background:#fff;border-left:3px solid var(--ink);box-shadow:-10px 0 30px rgba(0,0,0,.12);padding:22px;overflow:auto;transform:translateX(105%);transition:transform .25s;z-index:30;font-size:.86em}
+#notes.open{transform:none}
+#notes h3{margin-bottom:8px}
+#notes p,#notes li{margin-bottom:8px}
+#notes ul,#notes ol{padding-left:18px}
+#notes .key{background:var(--ok-l);border-radius:10px;padding:8px 10px}
+.tmode{position:fixed;top:10px;right:14px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:.7em;padding:4px 10px;border-radius:999px;z-index:25;letter-spacing:.08em;display:none}
+body.teacher .tmode{display:block}
+
+@media (max-width:860px){
+  .title-wrap,.dlg-wrap,.quiz,.rolecards{grid-template-columns:1fr}
+  .cards6{grid-template-columns:1fr 1fr}
+  .cats,.scen{grid-template-columns:1fr}
+  .qsup{grid-template-columns:1fr}
+  .turn{max-width:94%}
+  .polar{max-width:360px}
+  .bar .ttl{display:none}
+  .bar button{padding:7px 8px}
+}
+@media (max-width:600px){
+  .bar{gap:0;padding:0 4px}
+  .bar button{padding:6px 7px}
+  .bar .count{min-width:3.4em}
+  #tm{min-width:0}
+  #tmReset{display:none}
+}
+</style>
+</head>
+<body>
+<div class="tmode">TEACHER MODE</div>
+
+<!-- 1 · TITLE -->
+<section class="slide" data-min="1" data-n="0" aria-label="Title">
+  <div class="title-wrap">
+    <div>
+      <div class="kicker">Unit 8 · Knowledge Basic</div>
+      <h1>What Did You Do Last Night?</h1>
+      <p class="sub">Let's talk about yesterday and last weekend.</p>
+      <div class="obj"><b>Today you can…</b>talk about activities from your recent past, ask and answer simple past-tense questions, and keep a short conversation about last night or last weekend.</div>
+      <div class="starters">
+        <div class="bubble">What did you do last night?</div>
+        <div class="bubble">How was your weekend?</div>
+      </div>
+      <div class="meta"><span class="chip">60 minutes</span><span class="chip">4 learners</span><span class="chip">Elementary – Pre-intermediate 1</span></div>
+    </div>
+    <div class="polar" aria-hidden="true">
+      <figure><div><div class="emo">🍩🌙</div><figcaption>A late-night snack?</figcaption></div></figure>
+      <figure><div><div class="emo">💼🌙</div><figcaption>Working late?</figcaption></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · CHARADES -->
+<section class="slide" data-min="5" data-n="1" aria-label="Yesterday Charades">
+  <div class="head"><h2>Yesterday Charades</h2><span class="src tc">Teacher-created</span><span class="time">⏱ 5 min</span></div>
+  <p class="muted">Pick a card. Mime the action — the class guesses. Then click again for the past sentence.</p>
+  <div class="cards6" id="cards6"></div>
+  <div class="tools"><button class="btn ghost sm" id="chReset">↺ Turn all face down</button><button class="btn ghost sm" id="chShuffle">🔀 Shuffle</button></div>
+</section>
+
+<!-- 3 · DIALOGUE 1 -->
+<section class="slide" data-min="5" data-n="2" aria-label="Dialogue 1">
+  <div class="head"><h2>What did you do last night?</h2><span class="src tb">Textbook · Unit 8, p. 52</span><span class="time">⏱ 5 min</span></div>
+  <div class="gist"><span class="lab">Gist question</span>Why does Emma look tired? <button class="btn sm ghost" data-reveal="g1">Answer</button><span class="ans" id="g1">She studied math for about 3 hours last night. She had a test this morning.</span></div>
+  <div class="dlg-wrap">
+    <div class="dlg" id="d1" aria-label="Dialogue: Steve and Emma"></div>
+    <div class="side card" id="d1c"></div>
+  </div>
+</section>
+
+<!-- 4 · DIALOGUE 1 CHECK -->
+<section class="slide" data-min="4" data-n="3" aria-label="Dialogue 1 comprehension">
+  <div class="head"><h2>Check &amp; notice</h2><span class="time">⏱ 4 min</span></div>
+  <div class="row">
+    <div class="card tb-box grow">
+      <span class="src tb">Textbook · Comprehension Questions, p. 52</span>
+      <div class="qs">
+        <div class="qq"><span class="n">1</span><div><p>What did Emma do last night?</p><span class="ans" id="c11">She studied math.</span></div><button class="btn sm ghost" data-reveal="c11">Answer</button></div>
+        <div class="qq"><span class="n">2</span><div><p>Did Steve work late?</p><span class="ans" id="c12">No, he didn't.</span></div><button class="btn sm ghost" data-reveal="c12">Answer</button></div>
+        <div class="qq"><span class="n">3</span><div><p>What did Steve do after work?</p><span class="ans" id="c13">He went home early and rented a DVD.</span></div><button class="btn sm ghost" data-reveal="c13">Answer</button></div>
+      </div>
+    </div>
+    <div class="card tc-box grow" id="notice">
+      <span class="src tc">Teacher-created · Noticing</span>
+      <p class="muted" style="margin-bottom:8px">Find the past verbs. What verb comes after <b>did</b>?</p>
+      <ul class="notice-list">
+        <li>I <span class="mk past">studied</span> math.</li>
+        <li>I <span class="mk past">went</span> home early.</li>
+        <li>What <span class="mk did">did</span> you <span class="mk base">do</span> last night?</li>
+        <li><span class="mk did">Did</span> you <span class="mk base">work</span> late yesterday?</li>
+      </ul>
+      <div class="tools" style="margin-top:10px"><button class="btn sm ghost" data-cls="show-past" data-tgt="notice">Past verbs</button><button class="btn sm ghost" data-cls="show-did" data-tgt="notice">did + base verb</button></div>
+    </div>
+  </div>
+  <div class="card ccq">
+    <h3>Quick check</h3>
+    <div>Did these activities happen in the past? <button class="btn sm ghost" data-reveal="q41">Answer</button><span class="ans" id="q41">Yes.</span></div>
+    <div>Do we use <i>went</i> after <i>did</i>? <button class="btn sm ghost" data-reveal="q42">Answer</button><span class="ans" id="q42">No. Did you <u>go</u>…?</span></div>
+  </div>
+</section>
+
+<!-- 5 · VERB TIME MACHINE -->
+<section class="slide" data-min="6" data-n="4" aria-label="Verb Time Machine">
+  <div class="head"><h2>Verb Time Machine ⏳</h2><span class="src tc">Teacher-created</span><span class="time">⏱ 6 min</span></div>
+  <div class="quiz">
+    <div class="card qcard">
+      <div class="qnum" id="qNum"></div>
+      <div class="qverb" id="qVerb"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="fb" id="qFb" role="status"></div>
+      <div class="qdots" id="qDots"></div>
+      <div class="tools"><span class="score" id="qScore"></span><button class="btn" id="qNext">Next ▸</button><button class="btn ghost sm" id="qRestart">↺ Restart</button></div>
+    </div>
+    <div class="card">
+      <div class="tools" style="margin-bottom:10px"><h3 style="margin-right:auto">The past: three patterns</h3><button class="btn sm ghost" id="gShow">Show</button></div>
+      <div class="hiddenpanel" id="gPanel">
+        <table class="form-tbl">
+          <tr><td>Positive</td><td><div class="f">Subject + past verb.</div><div class="muted">I <span class="pv">went</span> home early.</div></td></tr>
+          <tr><td>Negative</td><td><div class="f">Subject + didn't + base verb.</div><div class="muted">I <span class="pv">didn't work</span> late.</div></td></tr>
+          <tr><td>Question</td><td><div class="f">Did + subject + base verb?</div><div class="muted"><span class="pv">Did</span> you <span class="pv">work</span> late?</div></td></tr>
+        </table>
+        <div class="err"><s>Did you went home?</s> → <span class="good">Did you go home? ✓</span></div>
+      </div>
+      <p class="muted" id="gHint">Finish the quiz first — then show the patterns.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · PRONUNCIATION 1 -->
+<section class="slide" data-min="4" data-n="5" aria-label="Pronunciation Station 1">
+  <div class="head"><h2>Pronunciation Station 1 · <span class="muted">-ed</span></h2><span class="src tc">Teacher-created</span><span class="time">⏱ 4 min</span></div>
+  <p class="muted">Listen. Which ending? Show <b>1, 2 or 3 fingers</b>. Does the ending add a syllable?</p>
+  <div class="cats" id="cats">
+    <div class="cat" data-c="t"><div class="fing">☝️ 1</div><div class="snd">/t/</div><div class="w">worked</div><div class="syl"><i></i></div><div class="ex">1 syllable</div><div class="more">watched · cooked · walked</div></div>
+    <div class="cat" data-c="d"><div class="fing">✌️ 2</div><div class="snd">/d/</div><div class="w">played</div><div class="syl"><i></i></div><div class="ex">1 syllable</div><div class="more">cleaned · studied · stayed</div></div>
+    <div class="cat" data-c="id"><div class="fing">🤟 3</div><div class="snd">/ɪd/</div><div class="w">visited</div><div class="syl"><i></i><i></i><i class="x"></i></div><div class="ex">+1 syllable</div><div class="more">rented · wanted · needed</div></div>
+  </div>
+  <div class="card mystery">
+    <strong>Mini challenge:</strong>
+    <button class="btn" id="mNew">🎧 New word</button>
+    <span class="mword" id="mWord" aria-live="polite">—</span>
+    <button class="btn ghost sm" id="mShow">Show word</button>
+    <button class="btn ghost sm" id="mRev">Reveal ending</button>
+    <span class="muted">Then say it in a sentence: “I worked yesterday.” “I visited my friend.”</span>
+  </div>
+</section>
+
+<!-- 7 · DETECTIVE -->
+<section class="slide" data-min="6" data-n="6" aria-label="Last Night Detective">
+  <div class="head"><h2>Last Night Detective 🔍</h2><span class="src tc">Teacher-created</span><span class="time">⏱ 6 min</span></div>
+  <div class="rolecards">
+    <div class="rc a"><span class="emo" style="font-size:2.4em">🥱</span><div><b>Student A</b><p>You are tired today. Choose what you did last night and explain why.</p></div></div>
+    <div class="rc b"><span class="emo" style="font-size:2.4em">🕵️</span><div><b>Student B</b><p>Ask questions to find out what happened.</p></div></div>
+  </div>
+  <div id="det" class="row">
+    <div class="card grow">
+      <h3 style="margin-bottom:8px">What did A do?</h3>
+      <div class="acts" id="acts"></div>
+      <div class="tools" style="margin-top:10px"><button class="btn sm ghost" id="actPick">🎲 Secret pick for A</button><span class="muted" id="actMsg"></span></div>
+    </div>
+    <div class="card grow">
+      <h3 style="margin-bottom:8px">Question support</h3>
+      <div class="qsup"><div>What did you do last night?</div><div>How long did you …?</div><div>Did you … yesterday?</div><div>How about you?</div></div>
+    </div>
+  </div>
+  <div class="tools"><button class="btn" id="detHide">Hide prompts (Round 2)</button><span class="muted">Swap roles after each round · Ask at least 2 questions</span></div>
+</section>
+
+<!-- 8 · DIALOGUE 2 -->
+<section class="slide" data-min="5" data-n="7" aria-label="Dialogue 2">
+  <div class="head"><h2>How was your weekend?</h2><span class="src tb">Textbook · Unit 8, p. 54</span><span class="time">⏱ 5 min</span></div>
+  <div class="gist"><span class="lab">Gist question</span>What did Esther and Harry do last weekend? <button class="btn sm ghost" data-reveal="g2">Answer</button><span class="ans" id="g2">Esther went biking in the park with Gina. Harry went to his friend's birthday party.</span></div>
+  <div class="dlg-wrap">
+    <div class="dlg" id="d2" aria-label="Dialogue: Harry and Esther"></div>
+    <div class="side card" id="d2c"></div>
+  </div>
+</section>
+
+<!-- 9 · DIALOGUE 2 CHECK + PICTURES -->
+<section class="slide" data-min="5" data-n="8" aria-label="Dialogue 2 comprehension and pictures">
+  <div class="head"><h2>Check &amp; speak with pictures</h2><span class="time">⏱ 5 min</span></div>
+  <div class="row">
+    <div class="card tb-box grow">
+      <span class="src tb">Textbook · Comprehension Questions, p. 54</span>
+      <div class="qs">
+        <div class="qq"><span class="n">1</span><div><p>What did Gina do this weekend?</p><span class="ans" id="c21">She went biking in the park with Esther.</span></div><button class="btn sm ghost" data-reveal="c21">Answer</button></div>
+        <div class="qq"><span class="n">2</span><div><p>Why was Esther tired?</p><span class="ans" id="c22">Because there were lots of hills.</span></div><button class="btn sm ghost" data-reveal="c22">Answer</button></div>
+        <div class="qq"><span class="n">3</span><div><p>Who did Harry see this weekend?</p><span class="ans" id="c23">He saw many old friends at a birthday party; his ex-girlfriend did not come.</span></div><button class="btn sm ghost" data-reveal="c23">Answer</button></div>
+      </div>
+      <h3 style="margin:12px 0 6px">Useful phrases from the dialogue</h3>
+      <div class="phr"><span>How was your weekend?</span><span>went biking</span><span>went to my friend's birthday party</span><span>How did you spend last weekend?</span><span>It was really fun.</span></div>
+    </div>
+    <div class="grow" style="display:grid;gap:12px;align-content:start">
+      <div class="card tb-box">
+        <span class="src tb">Textbook · p. 55, Speaking with Pictures</span>
+        <div class="scen" id="scen">
+          <button class="sc"><span class="l">A</span><span class="e" aria-hidden="true">🌳🧺</span><span class="t1">a park, have a picnic</span></button>
+          <button class="sc"><span class="l">B</span><span class="e" aria-hidden="true">💒🥂</span><span class="t1">a wedding, meet many old friends</span></button>
+          <button class="sc"><span class="l">C</span><span class="e" aria-hidden="true">🎬🍿</span><span class="t1">a theater, watch a movie</span></button>
+        </div>
+      </div>
+      <div class="card tc-box">
+        <span class="src tc">Teacher-created · Pair task</span>
+        <p style="font-weight:600">Choose A, B or C. Ask and answer:</p>
+        <div class="starters" style="margin-top:8px">
+          <div class="bubble">Where did you go?</div>
+          <div class="bubble">What did you do there?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · PRONUNCIATION 2 -->
+<section class="slide" data-min="4" data-n="9" aria-label="Pronunciation Station 2">
+  <div class="head"><h2>Pronunciation Station 2 · <span class="muted">question rhythm</span></h2><span class="src tc">Teacher-created</span><span class="time">⏱ 4 min</span></div>
+  <div class="tools" id="pModes"><button class="btn ghost on" data-m="model">1 · Teacher model</button><button class="btn ghost" data-m="repeat">2 · Repeat</button><button class="btn ghost" data-m="pair">3 · Pair questions</button><span class="sp" style="flex:1"></span><button class="btn sm ghost" id="pPrev">◂ Line</button><button class="btn sm ghost" id="pNext">Line ▸</button></div>
+  <div class="modebox" id="pMsg"></div>
+  <div class="rhythm" id="rhythm"></div>
+</section>
+
+<!-- 11 · WEEKEND CATCH-UP -->
+<section class="slide" data-min="12" data-n="10" aria-label="The Weekend Catch-Up">
+  <div class="head"><h2>The Weekend Catch-Up ☕</h2><span class="src tc">Teacher-created</span><span class="time">⏱ 12 min</span></div>
+  <div class="scenario"><span class="emo" style="font-size:1.8em">📅</span><span><b>It's Monday morning.</b> You meet a friend and talk about your weekend.</span></div>
+  <div class="row" id="cu">
+    <div class="card grow" style="flex-basis:340px">
+      <div class="tools" style="justify-content:space-between">
+        <div class="rounds" id="rounds"><button class="btn ghost on" data-r="0">Round 1</button><button class="btn ghost" data-r="1">Round 2</button><button class="btn ghost" data-r="2">Round 3</button></div>
+        <div class="tools"><span class="rtimer" id="rt">4:00</span><button class="btn sm" id="rtGo">▶ Start</button><button class="btn sm ghost" id="rtReset" aria-label="Reset round timer">↺</button></div>
+      </div>
+      <p style="margin:10px 0 6px;font-weight:600" id="rInfo"></p>
+      <div class="pairs" id="rPairs"></div>
+      <div id="gBox" style="margin-top:12px">
+        <ol class="guide"><li>How was your weekend?</li><li>Where did you go?</li><li>What did you do there?</li><li>Who did you go with?</li><li>Did you enjoy it? Why?</li></ol>
+        <button class="btn sm ghost" id="gTog" style="margin-top:8px">Hide prompts</button>
+      </div>
+      <div class="report" id="rReport" hidden>___ went to ___ last weekend. He / She ___ with ___. It was ___.</div>
+    </div>
+    <div class="grow" style="display:grid;gap:12px;align-content:start;flex-basis:300px">
+      <div class="card">
+        <div class="tools" style="justify-content:space-between"><h3>Help</h3><button class="btn sm ghost" id="helpTog">Hide help</button></div>
+        <div id="help">
+          <div class="bankw" style="margin-top:6px"><span>went</span><span>watched</span><span>studied</span><span>played</span><span>visited</span><span>had</span><span>saw</span><span>ate</span></div>
+          <div class="stems"><span>I went to…</span><span>I watched…</span><span>It was…</span><span>We…</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:4px">Success checklist</h3>
+        <table class="chk" id="chk"><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody></tbody></table>
+        <button class="btn sm ghost" id="chkReset" style="margin-top:6px">↺ Clear</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · EXIT TICKET -->
+<section class="slide" data-min="3" data-n="11" aria-label="Exit Ticket">
+  <div class="head"><h2>Exit Ticket 🎟️</h2><span class="src tc">Teacher-created</span><span class="time">⏱ 3 min</span></div>
+  <div class="row">
+    <div class="card grow exit" id="exit">
+      <label>1. One thing I did last night.<textarea rows="1" placeholder="I …"></textarea><span class="sample">I studied English last night.</span></label>
+      <label>2. One thing I did last weekend.<textarea rows="1" placeholder="I …"></textarea><span class="sample">I went shopping last weekend.</span></label>
+      <label>3. One question I can ask a friend.<textarea rows="1" placeholder="Did you …? / What did you …?"></textarea><span class="sample">Did you watch a movie yesterday?</span></label>
+      <div class="tools"><button class="btn ghost sm" data-cls="show-sample" data-tgt="exit">Show sample</button><button class="btn ghost sm" id="exClear">↺ Clear</button></div>
+    </div>
+    <div class="card grow">
+      <h3 style="margin-bottom:8px">Homework 🏠</h3>
+      <ul class="hw">
+        <li>📘 Page 53, Check It Out 2 <span class="src tb">Textbook</span></li>
+        <li>📘 Page 55, Check It Out 2 <span class="src tb">Textbook</span></li>
+        <li>✏️ Five-item past-tense practice <span class="src tc">Teacher-created</span></li>
+        <li>🎙️ A 45–60-second voice message about yesterday (5+ past verbs) <span class="src tc">Teacher-created</span></li>
+      </ul>
+      <div class="prac">
+        <div>1. Yesterday, I ___ (go) to the supermarket. <span class="a t">went</span></div>
+        <div>2. She ___ (study) English last night. <span class="a t">studied</span></div>
+        <div>3. Did you ___ (watch) a movie? <span class="a t">watch</span></div>
+        <div>4. We ___ (have) a picnic last weekend. <span class="a t">had</span></div>
+        <div>5. I didn't ___ (play) video games. <span class="a t">play</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="prog" id="prog"></div>
+<nav class="bar" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide">◀</button>
+  <span class="count" id="count"></span>
+  <button id="next" aria-label="Next slide">▶</button>
+  <span class="ttl">Unit 8 · What Did You Do Last Night?</span>
+  <span class="sp"></span>
+  <button id="tm" title="Start or pause the stage timer">⏱ 0:00</button>
+  <button id="tmReset" title="Reset timer" aria-label="Reset stage timer">↺</button>
+  <button id="tBtn" title="Teacher mode (T)">T</button>
+  <button id="nBtn" title="Teacher notes (N)">Notes</button>
+  <button id="fBtn" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button>
+</nav>
+<aside id="notes" aria-label="Teacher notes"></aside>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+
+/* ================= NOTES ================= */
+const NOTES=[
+`<h3>1 · Title &amp; objective (0–1')</h3><p><b>Script:</b> "Good morning! You look a little tired… What did you do last night?" Let 1–2 learners answer in any form.</p><p>Read the objective. Point at the two speech bubbles — "By the end of class, you can answer both."</p><p><b>Optional (Getting Started, p. 51):</b> "Do you sometimes eat snacks late at night? Do you sometimes work at night?"</p><p><b>Transition:</b> "First, let's play a game."</p>`,
+`<h3>2 · Yesterday Charades (1–6')</h3><ol><li><b>Model two actions</b> yourself: study 📚 and play video games 🎮. Students copy the gestures.</li><li><b>Whole class:</b> call actions in random order without modelling; all four mime.</li><li><b>Select learners:</b> each picks a card and mimes; others guess. Seated mime is fine.</li><li>Click the card again to show the past sentence. Learners repeat it.</li></ol><p><b>Script:</b> "Yesterday, I did something interesting. Can you guess what I did?" … "Yes! I <i>played</i> video games. Not <i>play</i> — <i>played</i>, because it was yesterday."</p><p><b>Check:</b> each learner says one past sentence. Accept the verb first, then model the full sentence.</p><p class="key">Key: studied · played · watched · cleaned · went (shopping) · ate</p><p><b>Transition:</b> "What did <i>you</i> do yesterday? … Now let's hear two people talk about last night."</p>`,
+`<h3>3 · Dialogue 1 (6–11')</h3><p><b>Gist first:</b> "Why does Emma look tired?" Read the dialogue aloud (or play the textbook audio). No synthetic audio.</p><p class="key">Gist: She studied math for about 3 hours. She had a test this morning.</p><ul><li>Type names in the role boxes; use <b>Highlight</b> so each reader sees their lines.</li><li><b>Line by line:</b> click a bubble (or <i>Next line</i>) to focus one turn for choral repetition.</li><li><b>Hide Steve / Hide Emma:</b> second read-through — learners say the hidden lines from memory. Click a hidden bubble to peek.</li></ul><p>Pairs read twice, swapping roles.</p>`,
+`<h3>4 · Comprehension &amp; noticing (11–15')</h3><p>Pairs answer the three textbook questions orally, then reveal.</p><p class="key">1. She studied math. · 2. No, he didn't. · 3. He went home early and rented a DVD.</p><p><b>Noticing:</b> "Which words show the past?" → click <b>Past verbs</b>. "What comes after <i>did</i>?" → click <b>did + base verb</b>: <i>do, work</i> — not <i>did, worked</i>.</p><p><b>CCQs:</b> Is Emma studying now? (No.) Did it happen before today? (Yes.) Do we use <i>went</i> after <i>did</i>? (No — <i>go</i>.)</p><p><b>Transition:</b> "Some verbs add -ed. Some change completely. Let's travel in time!"</p>`,
+`<h3>5 · Verb Time Machine (15–21')</h3><p>Nominate one learner per question; rotate A → B → C → D. Others write their choice on paper first, then the learner clicks.</p><p>You control <b>Next</b> — pause after each answer: "Regular or irregular?"</p><p class="key">studied · played · visited (regular) · went · got · made · took · had · brought (irregular)</p><p><b>Then (60 s):</b> click <b>Show</b>. Positive / negative / question. Stress the error: <i>Did you went?</i> ✗ → <i>Did you go?</i> Also <i>I didn't studied</i> ✗ → <i>I didn't study</i>.</p><p><b>CCQ:</b> "After <i>did</i> or <i>didn't</i> — past verb or base verb?" (Base verb.)</p><p><b>Transition:</b> "Now we know the forms. Can we say them clearly?"</p>`,
+`<h3>6 · Pronunciation Station 1 (21–25')</h3><p>Model <i>worked · played · visited</i>. Students repeat. Ask only one thing: <b>"Is there an extra syllable?"</b> Only /ɪd/ adds one — after a /t/ or /d/ sound. Avoid a long phonetics talk.</p><p><b>Mini challenge:</b> click <b>New word</b> (the word stays hidden), say it aloud, learners show 1, 2 or 3 fingers, then <b>Reveal ending</b>. Each learner then says a sentence with it.</p><p class="key">/t/ worked, watched, cooked, walked · /d/ played, cleaned, studied, stayed · /ɪd/ visited, rented, wanted, needed</p>`,
+`<h3>7 · Last Night Detective (25–31')</h3><p>Pairs A–B and C–D. Student A secretly picks an activity (or use <b>Secret pick</b> while B looks away). B asks questions to find out what happened.</p><p><b>Sample:</b> B: You look tired. What did you do last night? A: I watched a movie. B: How long did you watch it? A: For about three hours. How about you?</p><ul><li>Round 1 (≈2.5'): prompts visible. Swap roles.</li><li>Round 2 (≈2.5'): <b>Hide prompts</b>. Swap again.</li></ul><p><b>Monitor:</b> base verb after <i>did</i>; at least <b>two questions</b> each; understandable answers.</p><p><b>Transition:</b> "You can talk about one evening. Now — the whole weekend!"</p>`,
+`<h3>8 · Dialogue 2 (31–36')</h3><p><b>Gist:</b> "What did Esther and Harry do last weekend?" Read aloud (or play audio) once.</p><p class="key">Esther went biking in the park with Gina. Harry went to his friend's birthday party.</p><p>Pairs read with roles; use Highlight / Line by line. Second read: hide one speaker.</p><p><b>Meaning check:</b> "That must have been fun" = I think it was fun (just recognise it; no grammar). "ex-girlfriend" = old girlfriend, not now.</p><p>Textbook note: the book prints "Yeah, It was…" with a capital I.</p>`,
+`<h3>9 · Comprehension &amp; pictures (36–41')</h3><p>Ask the three questions; reveal after answers.</p><p class="key">1. She went biking in the park with Esther. · 2. Because there were lots of hills. · 3. He saw many old friends at a birthday party; his ex-girlfriend did not come.</p><p>Drill the useful phrases chorally (30 s).</p><p><b>Pictures (p. 55):</b> each pair picks A, B or C (click to mark). One short exchange: "Where did you go?" "I went to a park." "What did you do there?" "We had a picnic." Model past forms: <i>had, met, watched</i>.</p><p>Don't complete p. 55 Check It Out 2 in class — it's homework.</p>`,
+`<h3>10 · Pronunciation Station 2 (41–45')</h3><ol><li><b>Teacher model:</b> say each question; clap or tap on the ● beats. Weak <i>did you</i> → /dɪdʒə/ in fast speech when natural.</li><li><b>Repeat:</b> step with <i>Line ▸</i>; class shadows, then individuals.</li><li><b>Pair questions:</b> cue mode shows only the stressed words. Learners ask a partner from memory; partner answers.</li></ol><p><b>Check:</b> each learner asks one question with clear stress on the information word.</p><p><b>Transition:</b> "Now let's put everything together."</p>`,
+`<h3>11 · The Weekend Catch-Up (45–57')</h3><p><b>Protect these 12 minutes.</b> This is the evidence for the objective.</p><ul><li><b>Round 1 (4'):</b> A–B, C–D with the guide.</li><li><b>Round 2 (4'):</b> A–C, B–D; prompts hidden automatically.</li><li><b>Round 3 (4'):</b> each learner tells the class one interesting fact about their partner: "Minh went to the beach. He went with his friends."</li></ul><p><b>Differentiation:</b> weaker learners use the word bank and stems; stronger learners must ask <i>How long…?</i> or <i>Why…?</i> and give a reason (then click <b>Hide help</b>).</p><p><b>Assess</b> fluency, meaning and past-tense accuracy. Tick the checklist quietly while you listen. Don't interrupt every mistake — note them.</p><p><b>Feedback (end of round 3):</b> one great example + one common pattern, usually <i>did + base verb</i>.</p>`,
+`<h3>12 · Exit Ticket (57–60')</h3><p>Learners write on paper or type here. Click <b>Show sample</b> only for anyone stuck.</p><p>Check: question formation (<i>Did you watch…?</i>) and past verb accuracy.</p><p class="key">Practice key (T mode shows it): went · studied · watch · had · play</p><p>Homework: p. 53 &amp; p. 55 Check It Out 2, the five-item practice (also on the lesson page → Practice at home), and a 45–60-second voice message about yesterday with at least five past verbs.</p>`
+];
+
+/* ================= DECK ================= */
+const slides=$$('.slide'); let cur=0;
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  slides[cur].classList.remove('on'); cur=i; slides[cur].classList.add('on');
+  $('#count').textContent=`${cur+1} / ${slides.length}`;
+  $('#prog').style.width=((cur+1)/slides.length*100)+'%';
+  $('#notes').innerHTML=NOTES[slides[cur].dataset.n]||'';
+  slides[cur].scrollTop=0;
+  store.set('u8-slide',cur); timerLoad();
+}
+$('#prev').onclick=()=>go(cur-1); $('#next').onclick=()=>go(cur+1);
+$('#tBtn').onclick=()=>{document.body.classList.toggle('teacher');$('#tBtn').classList.toggle('on')};
+$('#nBtn').onclick=()=>{$('#notes').classList.toggle('open');$('#nBtn').classList.toggle('on')};
+$('#fBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea'))return;
+  const k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();go(cur+1)}
+  else if(k===' '&&!e.target.matches('button')){e.preventDefault();go(cur+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0); else if(k==='End')go(slides.length-1);
+  else if(k==='t'||k==='T')$('#tBtn').click();
+  else if(k==='n'||k==='N')$('#nBtn').click();
+  else if(k==='f'||k==='F')$('#fBtn').click();
+  else if(k==='Escape'&&$('#notes').classList.contains('open'))$('#nBtn').click();
+});
+
+/* stage timer */
+let tLeft=0,tRun=null;
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function timerShow(){$('#tm').textContent='⏱ '+fmt(tLeft);$('#tm').classList.toggle('end',tLeft===0&&+slides[cur].dataset.min>0&&$('#tm').dataset.started==='1')}
+function timerStop(){clearInterval(tRun);tRun=null;$('#tm').classList.remove('on')}
+function timerLoad(){timerStop();tLeft=(+slides[cur].dataset.min||0)*60;$('#tm').dataset.started='0';timerShow()}
+$('#tm').onclick=()=>{if(tRun){timerStop();return}if(tLeft<=0)return;$('#tm').dataset.started='1';$('#tm').classList.add('on');
+  tRun=setInterval(()=>{tLeft--;timerShow();if(tLeft<=0)timerStop()},1000)};
+$('#tmReset').onclick=timerLoad;
+
+/* generic reveal + class toggles */
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-reveal]');
+  if(r){const a=document.getElementById(r.dataset.reveal);const s=a.classList.toggle('show');r.textContent=s?'Hide':'Answer';r.classList.toggle('on',s)}
+  const c=e.target.closest('[data-cls]');
+  if(c){const on=document.getElementById(c.dataset.tgt).classList.toggle(c.dataset.cls);c.classList.toggle('on',on)}
+});
+
+/* ================= 2 · CHARADES ================= */
+const CH=[
+  ['📚','study',['I ','studied',' yesterday.']],
+  ['🎮','play video games',['I ','played',' video games yesterday.']],
+  ['🎬','watch a movie',['I ','watched',' a movie yesterday.']],
+  ['🧹','clean the house',['I ','cleaned',' the house yesterday.']],
+  ['🛍️','go shopping',['I ','went',' shopping yesterday.']],
+  ['🍩','eat a snack',['I ','ate',' a snack yesterday.']]];
+let chOrder=CH.map((_,i)=>i);
+function chDraw(){
+  const box=$('#cards6');box.innerHTML='';
+  chOrder.forEach((ci,pos)=>{
+    const b=el('button','cc');b.dataset.st='0';b.setAttribute('aria-label',`Card ${pos+1}, face down`);
+    const paint=()=>{const st=+b.dataset.st,[em,act,s]=CH[ci];b.className='cc'+(st?' st'+st:'');b.innerHTML='';
+      if(st===0){b.append(el('span','q',String(pos+1)),el('span','s','Click to reveal'));b.setAttribute('aria-label',`Card ${pos+1}, face down`)}
+      else if(st===1){b.append(el('span','emo',em),el('span','act',act),el('span','s','Mime it! · click for the past'));b.setAttribute('aria-label',`Card ${pos+1}: ${act}`)}
+      else{const p=el('span','sent');p.append(s[0],el('span','pv',s[1]),s[2]);b.append(el('span','emo',em),p);b.setAttribute('aria-label',s.join(''))}};
+    b.onclick=()=>{b.dataset.st=(+b.dataset.st+1)%3;paint()};paint();box.append(b);
+  });
+}
+$('#chReset').onclick=chDraw;$('#chShuffle').onclick=()=>{chOrder=shuffle(chOrder);chDraw()};chDraw();
+
+/* ================= DIALOGUES (verbatim textbook text) ================= */
+const D1=[
+  ['Steve',['You look tired. What did you do last night?']],
+  ['Emma',['I studied math. I had a test this morning.']],
+  ['Steve',['How long did you study?']],
+  ['Emma',['I studied for about 3 hours. How about you?','Did you work late yesterday?']],
+  ['Steve',["No, I didn't. I went home early and rented a DVD."]],
+  ['Emma',['Good for you.',"I'm glad you could relax yesterday."]]];
+const D2=[
+  ['Harry',['How was your weekend?']],
+  ['Esther',['It was great. Gina and I went biking in the park.']],
+  ['Harry',['Oh, really? That must have been fun for you guys.']],
+  ['Esther',['Yeah, it was really fun. But there were lots of hills.','I was very tired. How did you spend last weekend?']],
+  ['Harry',["I went to my friend's birthday party.",'There were many old friends.']],
+  ['Esther',['Did you see your ex-girlfriend there?']],
+  ['Harry',['Unfortunately,','she did not come.']]];
+function dialogue(id,data){
+  const box=$('#'+id),ctl=$('#'+id+'c'),A=data[0][0],B=data[1][0];let step=-1;
+  const turns=data.map(([sp,lines],i)=>{
+    const t=el('div','turn '+(sp===A?'a':'b'));t.dataset.sp=sp;
+    const w=el('div','who');w.append(el('b','',sp),el('span','role',''));
+    const bub=el('div','bub');bub.tabIndex=0;bub.setAttribute('role','button');
+    lines.forEach(l=>bub.append(el('p','',l)));
+    const act=()=>{if(t.classList.contains('hid'))t.classList.toggle('peek');else setStep(i)};
+    bub.onclick=act;bub.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();act()}};
+    t.append(w,bub);box.append(t);return t});
+  function setStep(i){step=i;box.classList.add('step');turns.forEach((t,k)=>t.classList.toggle('cur',k===i));stepBtn.classList.add('on')}
+  ctl.innerHTML=`<div class="ctl"><h4>Roles</h4><div class="roles"><label>${A}<input placeholder="Student name"></label><label>${B}<input placeholder="Student name"></label></div></div>
+  <div class="ctl"><h4>Highlight</h4><div class="tools"><button class="btn sm ghost" data-h="a">${A}</button><button class="btn sm ghost" data-h="b">${B}</button><button class="btn sm ghost on" data-h="">Both</button></div></div>
+  <div class="ctl"><h4>Line by line</h4><div class="tools"><button class="btn sm ghost" data-s="1">Next line ▸</button><button class="btn sm ghost" data-s="0">Off</button></div></div>
+  <div class="ctl"><h4>Hide lines</h4><div class="tools"><button class="btn sm ghost" data-x="a">Hide ${A}</button><button class="btn sm ghost" data-x="b">Hide ${B}</button></div></div>
+  <p class="muted" style="font-size:.78em">Teacher reads aloud or plays the textbook audio.</p>`;
+  const stepBtn=ctl.querySelector('[data-s="1"]');
+  const ins=ctl.querySelectorAll('input');
+  ins.forEach((inp,k)=>inp.oninput=()=>turns.forEach(t=>{if(t.classList.contains(k?'b':'a'))t.querySelector('.role').textContent=inp.value?'· '+inp.value:''}));
+  ctl.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{box.classList.remove('hl-a','hl-b');if(b.dataset.h)box.classList.add('hl-'+b.dataset.h);ctl.querySelectorAll('[data-h]').forEach(x=>x.classList.toggle('on',x===b))});
+  stepBtn.onclick=()=>setStep((step+1)%turns.length);
+  ctl.querySelector('[data-s="0"]').onclick=()=>{step=-1;box.classList.remove('step');turns.forEach(t=>t.classList.remove('cur'));stepBtn.classList.remove('on')};
+  ctl.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const on=b.classList.toggle('on');turns.forEach(t=>{if(t.classList.contains(b.dataset.x)){t.classList.toggle('hid',on);t.classList.remove('peek')}})});
+}
+dialogue('d1',D1);dialogue('d2',D2);
+
+/* ================= 5 · VERB TIME MACHINE ================= */
+const VQ=[['study','studied',['studyed','studid'],'R'],['play','played',['plaied','plaid'],'R'],['visit','visited',['visitted','visit'],'R'],
+  ['go','went',['goed','gone'],'I'],['get','got',['getted','gat'],'I'],['make','made',['maked','maded'],'I'],
+  ['take','took',['taked','tooked'],'I'],['have','had',['haved','has'],'I'],['bring','brought',['bringed','brang'],'I']];
+let qi=0,qs=0,qRes=[],qDone=false;
+function qDraw(){
+  const [base,ans,dis,type]=VQ[qi];qDone=false;
+  $('#qNum').textContent=`Question ${qi+1} / ${VQ.length} · Choose the past form`;
+  $('#qVerb').innerHTML=`${base} → <span>?</span>`;
+  $('#qFb').textContent='';$('#qFb').className='fb';
+  const o=$('#qOpts');o.innerHTML='';
+  shuffle([ans,...dis]).forEach(w=>{const b=el('button','opt',w);b.onclick=()=>qPick(b,w);o.append(b)});
+  $('#qNext').disabled=true;$('#qNext').textContent=qi===VQ.length-1?'Finish ▸':'Next ▸';qPaint();
+}
+function qPick(b,w){
+  if(qDone)return;qDone=true;const [base,ans,,type]=VQ[qi],ok=w===ans;
+  if(ok)qs++;qRes[qi]=ok;
+  $$('#qOpts .opt').forEach(x=>{x.disabled=true;if(x.textContent===ans)x.classList.add('ok')});
+  if(!ok)b.classList.add('no');
+  $('#qVerb').innerHTML=`${base} → <span>${ans}</span>`;
+  $('#qFb').className='fb '+(ok?'ok':'no');
+  $('#qFb').textContent=(ok?'✓ Correct! ':'✗ Not quite. ')+(type==='R'?`Regular: ${base} + -ed → ${ans}`:`Irregular: ${base} → ${ans}`);
+  $('#qNext').disabled=false;qPaint();
+}
+function qPaint(){$('#qScore').textContent=`Score: ${qs} / ${VQ.length}`;
+  $('#qDots').innerHTML=VQ.map((_,k)=>`<i class="${qRes[k]===true?'ok':qRes[k]===false?'no':k===qi?'cur':''}"></i>`).join('')}
+$('#qNext').onclick=()=>{if(qi<VQ.length-1){qi++;qDraw()}else{
+  $('#qNum').textContent='Finished!';$('#qVerb').innerHTML=`${qs} / ${VQ.length} <span>${qs>=8?'🎉':qs>=5?'👍':'💪'}</span>`;
+  $('#qOpts').innerHTML='';$('#qFb').className='fb';$('#qFb').textContent='Now look at the three patterns →';$('#qNext').disabled=true;$('#gHint').textContent='';}};
+$('#qRestart').onclick=()=>{qi=0;qs=0;qRes=[];qDraw()};
+$('#gShow').onclick=()=>{const s=$('#gPanel').classList.toggle('show');$('#gShow').textContent=s?'Hide':'Show';$('#gShow').classList.toggle('on',s);if(s)$('#gHint').textContent=''};
+qDraw();
+
+/* ================= 6 · PRONUNCIATION 1 ================= */
+const PW=[['worked','t'],['played','d'],['visited','id'],['watched','t'],['cleaned','d'],['studied','d'],['rented','id'],['cooked','t'],['wanted','id'],['stayed','d'],['needed','id'],['walked','t']];
+let pw=null,pwBag=[];
+$('#mNew').onclick=()=>{if(!pwBag.length)pwBag=shuffle(PW);pw=pwBag.pop();$('#mWord').textContent='🎧 Listen…';$$('.cat').forEach(c=>c.classList.remove('hit'));
+  if(document.body.classList.contains('teacher'))$('#mWord').textContent='🎧 '+pw[0]};
+$('#mShow').onclick=()=>{if(pw)$('#mWord').textContent=pw[0]};
+$('#mRev').onclick=()=>{if(!pw)return;$('#mWord').textContent=pw[0];$$('.cat').forEach(c=>c.classList.toggle('hit',c.dataset.c===pw[1]))};
+$$('.cat').forEach(c=>{c.tabIndex=0});
+
+/* ================= 7 · DETECTIVE ================= */
+const ACTS=[['📖','study for a test'],['🎮','play video games'],['🎬','watch a movie'],['💼','work late'],['🧹','clean the house']];
+ACTS.forEach(([e,t])=>{const c=el('button','act-chip');c.append(el('span','',e),t);c.onclick=()=>{const on=!c.classList.contains('pick');$$('.act-chip').forEach(x=>x.classList.remove('pick'));c.classList.toggle('pick',on);$('#actMsg').textContent=''};$('#acts').append(c)});
+$('#actPick').onclick=()=>{$$('.act-chip').forEach(x=>x.classList.remove('pick'));$('#actMsg').textContent='B, look away! A: your activity is…';
+  const a=ACTS[Math.random()*ACTS.length|0];setTimeout(()=>{$('#actMsg').textContent=`A: ${a[0]} ${a[1]} — keep it secret!`;setTimeout(()=>$('#actMsg').textContent='🤫 Hidden. B, start asking!',3000)},1200)};
+$('#detHide').onclick=()=>{const on=$('#det').classList.toggle('prompts-off');$('#detHide').textContent=on?'Show prompts':'Hide prompts (Round 2)';$('#detHide').classList.toggle('on',on)};
+
+/* ================= 10 · PRONUNCIATION 2 ================= */
+const RH=['HOW was your WEEKEND?','WHAT did you DO last NIGHT?','WHERE did you GO?','DID you SEE your ex-girlfriend there?'];
+const MODES={model:'👂 Listen. Your teacher says each question. Tap the table on every ● beat.',repeat:'🔁 Repeat after your teacher — one line at a time. Big words loud and long, small words quick.',pair:'💬 Ask your partner — only the big words are shown. Your partner answers in the past!'};
+let rl=0;
+RH.forEach((q,i)=>{const d=el('div','rl');d.tabIndex=0;q.split(' ').forEach(w=>{const s=/^[A-Z]{2,}[?]?$/.test(w);const sp=el('span','wd'+(s?' s':''));sp.append(el('span','tx',s?w:w.toLowerCase()));d.append(sp)});
+  d.setAttribute('aria-label',q);d.onclick=()=>rlSet(i);d.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();rlSet(i)}};$('#rhythm').append(d)});
+function rlSet(i){rl=(i+RH.length)%RH.length;$$('.rl').forEach((d,k)=>d.classList.toggle('cur',k===rl))}
+function pMode(m){$$('#pModes [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#pMsg').textContent=MODES[m];
+  $('#rhythm').classList.toggle('focus',m==='repeat');$('#rhythm').classList.toggle('cue',m==='pair');if(m==='repeat')rlSet(0)}
+$$('#pModes [data-m]').forEach(b=>b.onclick=()=>pMode(b.dataset.m));
+$('#pNext').onclick=()=>rlSet(rl+1);$('#pPrev').onclick=()=>rlSet(rl-1);
+pMode('model');rlSet(0);
+
+/* ================= 11 · CATCH-UP ================= */
+const RD=[
+  {info:'Round 1 · 4 min — talk with your partner. Use the guide.',pairs:['A + B','C + D'],guide:true},
+  {info:'Round 2 · 4 min — new partner. No prompts this time!',pairs:['A + C','B + D'],guide:false},
+  {info:'Round 3 · 4 min — tell the class one interesting fact about your partner.',pairs:['A','B','C','D'],guide:false,report:true}];
+let rSec=240,rRun=null;
+const rtShow=()=>{$('#rt').textContent=fmt(rSec);$('#rt').classList.toggle('end',rSec===0)};
+const rtStop=()=>{clearInterval(rRun);rRun=null;$('#rtGo').textContent='▶ Start'};
+$('#rtGo').onclick=()=>{if(rRun){rtStop();return}if(rSec<=0)return;$('#rtGo').textContent='⏸ Pause';rRun=setInterval(()=>{rSec--;rtShow();if(rSec<=0)rtStop()},1000)};
+$('#rtReset').onclick=()=>{rtStop();rSec=240;rtShow()};
+function setGuide(on){$('#gBox').classList.toggle('guide-off',!on);$('#gTog').textContent=on?'Hide prompts':'Show prompts'}
+function round(i){const r=RD[i];$$('#rounds [data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===i));$('#rInfo').textContent=r.info;
+  $('#rPairs').innerHTML=r.pairs.map(p=>`<span>${p}</span>`).join('');setGuide(r.guide);$('#gBox').hidden=!!r.report;$('#rReport').hidden=!r.report;$('#rtReset').click()}
+$$('#rounds [data-r]').forEach(b=>b.onclick=()=>round(+b.dataset.r));
+$('#gTog').onclick=()=>setGuide($('#gBox').classList.contains('guide-off'));
+$('#helpTog').onclick=()=>{const h=$('#help').hidden=!$('#help').hidden;$('#helpTog').textContent=h?'Show help':'Hide help'};
+const CK=['Four past verbs','Two questions','Complete sentences','One follow-up question'];
+$('#chk tbody').innerHTML=CK.map(c=>`<tr><td>${c}</td>${'ABCD'.split('').map(s=>`<td><button aria-label="${c} — student ${s}" aria-pressed="false"></button></td>`).join('')}</tr>`).join('');
+$$('#chk button').forEach(b=>b.onclick=()=>{const on=b.classList.toggle('on');b.textContent=on?'✓':'';b.setAttribute('aria-pressed',on)});
+$('#chkReset').onclick=()=>$$('#chk button').forEach(b=>{b.classList.remove('on');b.textContent='';b.setAttribute('aria-pressed','false')});
+round(0);
+
+/* ================= 9 · PICTURES ================= */
+$$('#scen .sc').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{const on=b.classList.toggle('pick');b.setAttribute('aria-pressed',on)}});
+
+/* ================= 12 · EXIT ================= */
+$('#exClear').onclick=()=>$$('#exit textarea').forEach(t=>t.value='');
+
+/* ---- start ---- */
+$$('.slide').forEach(s=>s.classList.remove('on'));
+cur=0;slides[0].classList.add('on');go(+(store.get('u8-slide')||0)||0);
+</script>
+</body>
+</html>

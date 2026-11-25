@@ -1,0 +1,41 @@
+{
+  "lesson": {
+    "number": "02",
+    "title": "Where can I put *this*?",
+    "subtitle": "Arrange furniture, say where things are, ask for help politely",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "complete", "unjumble", "quiz"],
+  "settings": { "flashcards": { "mixed": true }, "complete": { "extraWords": ["at", "between", "behind"] } },
+  "vocab": [
+    { "word": "sofa", "meaning_vi": "ghế sofa", "definition_en": "A long, soft seat for two or more people.", "example": "The sofa is next to the window." },
+    { "word": "armchair", "meaning_vi": "ghế bành", "definition_en": "A soft chair for one person, with arms.", "example": "I read in my armchair." },
+    { "word": "bookshelf", "meaning_vi": "kệ sách", "definition_en": "Furniture with shelves for books.", "example": "Put the books on the bookshelf." },
+    { "word": "desk", "meaning_vi": "bàn học / bàn làm việc", "definition_en": "A table where you study or work.", "example": "My desk is under the window." },
+    { "word": "coffee table", "meaning_vi": "bàn trà", "definition_en": "A low table in front of a sofa.", "example": "Put the cups on the coffee table." },
+    { "word": "lamp", "meaning_vi": "đèn", "definition_en": "A light you can move. It stands on a table or the floor.", "example": "I need a lamp next to my bed." },
+    { "word": "move", "meaning_vi": "di chuyển / dời", "definition_en": "To take something to a different place.", "example": "Could you help me move the sofa?" },
+    { "word": "pick up", "meaning_vi": "nhấc lên / nhặt lên", "definition_en": "To lift something with your hands.", "example": "Could you help me pick this up?" }
+  ],
+  "sentences": [
+    { "full": "Put the lamp next to the bed.", "gapWord": "next" },
+    { "full": "Where does the sofa go?", "gapWord": "does" },
+    { "full": "Could you help me move the table?", "gapWord": "help" },
+    { "full": "The box is under the desk.", "gapWord": "under" },
+    { "full": "Let's put the chair by the window.", "gapWord": "by" },
+    { "full": "I put the book on the desk.", "gapWord": "on" },
+    { "full": "Put the table in the dining room.", "gapWord": "in" }
+  ],
+  "questions": [
+    { "prompt": "The ball is touching the top of the box. The ball is ___ the box.", "options": ["under", "on", "in", "behind"], "answer": "on", "explanation": "On = touching the top." },
+    { "prompt": "The sofa has a window on the left and a window on the right. It is ___ the two windows.", "options": ["next to", "opposite", "between", "behind"], "answer": "between", "explanation": "Between = in the middle of two things." },
+    { "prompt": "___ does this box go?", "options": ["What", "Where", "Who", "When"], "answer": "Where", "explanation": "Ask about a place with Where: Where does this box go?" },
+    { "prompt": "Could you help me ___ the sofa?", "options": ["moving", "to moving", "move", "moved"], "answer": "move", "explanation": "help me + base verb: help me move." },
+    { "prompt": "Which one is a suggestion?", "options": ["Move the desk.", "How about moving the desk?", "The desk is here.", "Where is the desk?"], "answer": "How about moving the desk?", "explanation": "How about …? makes a friendly suggestion." },
+    { "prompt": "The TV faces the sofa from the other side of the room. The TV is ___ the sofa.", "options": ["opposite", "under", "in", "on"], "answer": "opposite", "explanation": "Opposite = facing it, across a space." }
+  ]
+}

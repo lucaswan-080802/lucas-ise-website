@@ -11,6 +11,8 @@ no build step, no framework, nothing to install to use it.
 | [`Lesson 12 - Calling in Sick/`](<Lesson 12 - Calling in Sick/>) | Class deck for Lesson 12 (Knowledge Basic), same layout. Works offline: fonts and icons are embedded. |
 | [`Lesson 14 - Clothing/`](<Lesson 14 - Clothing/>) | IELTS Speaking deck for Lesson 14 (Parts 1–3, Part 3 focus), same layout, plus `clothing-speaking-practice.html` for after class. Photos: drop `<slug>.jpg` into `_build/assets/photos` and rebuild. |
 | [`Extra 4 - Communicating with Caution/`](<Extra 4 - Communicating with Caution/>) | Class deck for Intermediate 1 · KB Extra 4 (diplomatic language and a budget negotiation), same layout. Works offline. |
+| [`Unit 8 - What Did You Do Last Night/`](<Unit 8 - What Did You Do Last Night/>) | Class deck for Elementary · KB Unit 8 (past simple: last night and last weekend). One `index.html`, no build step; copy it to `lesson-toolkit/communication/elementary/kb/unit-08/slides.html` after editing. |
+| [`Lesson 02 - Where Can I Put This/`](<Lesson 02 - Where Can I Put This/>) | Class deck for Pre-intermediate · KB Lesson 02 (furniture, prepositions, Interior Designer floor-plan task, post-class practice mode). One `index.html`; copy it to `lesson-toolkit/communication/pre-intermediate/kb/lesson-02/slides.html` after editing. |
 | `.github/workflows/pages.yml` | Publishes `lesson-toolkit/` to GitHub Pages on every push to `main`. |
 
 How to add lessons, the `content.json` format, keyboard keys and settings are in
@@ -24,6 +26,8 @@ How to add lessons, the `content.json` format, keyboard keys and settings are in
 | 09 · Special events | Communication › Pre-intermediate › Vocabulary workshop |
 | 12 · Calling in sick | Communication › Intermediate › KB |
 | E4 · Communicating with caution & impact | Communication › Intermediate › KB |
+| U8 · What did you do last night? | Communication › Elementary › KB |
+| 02 · Where can I put this? | Communication › Pre-intermediate › KB |
 | 14 · Clothing & fashion | IELTS › Build › Speaking |
 
 ## Put it online
