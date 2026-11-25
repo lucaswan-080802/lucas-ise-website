@@ -34,7 +34,9 @@ Lessons today:
 `communication/intermediate/vocabulary-workshop/lesson-17` (The impact of social media),
 `communication/pre-intermediate/grammar-workshop/lesson-39` (Relative clauses 3),
 `communication/elementary/kb/unit-07` (How was your trip to Florida?),
+`communication/intermediate/kb/critical-thinking-01` (Generalist or specialist?),
 `ielts/boost/reading/zone-06` (Writer's opinion & inference),
+`ielts/boost/listening/lab-06` (Micro-decoding & number accuracy),
 `ielts/basic/writing/lesson-02` (Word forms) and
 `ielts/basic/reading/lesson-05` (Summary completion).
 
@@ -67,6 +69,7 @@ To add a level or class, add it to `catalog.json`, then make the folder with a c
 | `questions` | `[{ prompt, options[], answer, explanation? }]`. `answer` is the option text, or its index (0 = first). Up to 4 options. | Quiz, Open the box, Gameshow quiz, Maze chase, Airplane, Flying fruit |
 | `statements` | `[{ text, isTrue, explanation? }]` | True or false |
 | `sentences` | `[{ full, gapWord }]` | Unjumble, Complete the sentence, Word magnets |
+| `listening` | `[{ task, say, answer, alt?, unit?, tip? }]` | Listen and type (browser voice, labelled as synthetic practice audio) |
 | `ranking` | `[{ prompt, itemsInCorrectOrder[] }]` | Rank order |
 | `sorting` | `[{ prompt, groups: { "group name": [items], … } }]`. 2–4 groups per set. | Speed sorting, Balloon pop |
 | `speakingPrompts` | `[string]` | Speaking cards |

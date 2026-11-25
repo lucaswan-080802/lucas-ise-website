@@ -32,7 +32,8 @@
     { id: 'whack',      title: 'Whack-a-mole',    uses: 'vocab',      unit: 'words',     blurb: 'Hit the word that matches' },
     { id: 'fruit',      title: 'Flying fruit',    uses: 'questions',  unit: 'questions', blurb: 'Tap the right answer as it flies past' },
     { id: 'balloon',    title: 'Balloon pop',     uses: 'sorting',    unit: 'sets',      blurb: 'Pop only the balloons that belong' },
-    { id: 'reading',    title: 'Reading comprehension', uses: 'reading', unit: 'text', blurb: 'Read, answer, check the evidence' }
+    { id: 'reading',    title: 'Reading comprehension', uses: 'reading', unit: 'text', blurb: 'Read, answer, check the evidence' },
+    { id: 'listentype', title: 'Listen and type', uses: 'listening', unit: 'questions', blurb: 'Hear it, type it: numbers, names and sounds' }
   ];
 
   var app = document.getElementById('app');

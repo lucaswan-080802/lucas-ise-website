@@ -112,6 +112,12 @@
         "number": "E4",
         "title": "Communicating with caution & impact",
         "subtitle": "Diplomatic language, emphasis and negotiation"
+      },
+      {
+        "folder": "critical-thinking-01",
+        "number": "CT",
+        "title": "Generalist or specialist?",
+        "subtitle": "Critical thinking: depth, breadth and context"
       }
     ],
     "communication/pre-intermediate/kb": [
@@ -188,6 +194,14 @@
         "number": "14",
         "title": "Clothing & fashion",
         "subtitle": "Part 3: opinion, reason, example, contrast"
+      }
+    ],
+    "ielts/boost/listening": [
+      {
+        "folder": "lab-06",
+        "number": "L6",
+        "title": "Micro-decoding & number accuracy",
+        "subtitle": "Teen vs -ty numbers, final consonants and form completion"
       }
     ]
   }

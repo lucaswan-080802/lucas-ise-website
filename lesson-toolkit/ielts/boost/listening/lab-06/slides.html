@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 6 · Micro-Decoding &amp; Number Accuracy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF7; --card:#FFFFFF; --ink:#1E201F; --mute:#5E6160; --line:#DCDEDD; --soft:#F4F5F5;
+  --y:#F6CC16; --y1:#FEF6DA; --y0:#FFFBEA; --gold:#7A5F00; --gold2:#B08C06;
+  --ok:#2E7D4F; --ok-l:#E4F3E8; --bad:#D2483B; --bad-l:#FBEDEB;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;font-size:clamp(15px,1.22vw,20px);line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+.slide{display:none;position:absolute;inset:0 0 62px 0;padding:clamp(16px,2.8vh,34px) clamp(16px,4.5vw,72px);overflow:auto;flex-direction:column;gap:clamp(10px,1.6vh,16px)}
+.slide.on{display:flex;animation:in .2s ease}
+.slide>*{flex-shrink:0}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+h1{font-size:clamp(34px,4.2vw,64px);line-height:1.08;font-weight:800}
+h2{font-size:clamp(24px,2.4vw,38px);line-height:1.15;font-weight:800}
+h3{font-size:clamp(17px,1.4vw,22px);font-weight:700}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head .time{margin-left:auto;color:var(--mute);font-weight:600;font-size:.82em;white-space:nowrap}
+.stage{font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.src{display:inline-block;font-size:.62em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;vertical-align:middle}
+.src.ws{background:var(--ink);color:var(--y)}
+.src.tc{background:var(--y1);color:var(--gold);border:1.5px solid var(--gold2)}
+.src.syn{background:#fff;color:var(--mute);border:1.5px dashed var(--mute)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:clamp(12px,1.5vw,20px)}
+.row{display:flex;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;align-items:flex-start}
+.grow{flex:1 1 320px;min-width:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px);align-items:start}
+.btn{background:var(--ink);color:#fff;font-weight:700;padding:8px 15px;border-radius:12px;font-size:.86em}
+.btn:hover{background:#454847}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--y0)}
+.btn.yel{background:var(--y);color:var(--ink)}
+.btn.on,.btn.ghost.on{background:var(--y);color:var(--ink);border-color:var(--y)}
+.btn.sm{padding:5px 11px;font-size:.76em;border-radius:10px}
+.btn:disabled{opacity:.4;cursor:default}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mute)}
+.small{font-size:.82em}
+.hl{background:linear-gradient(transparent 55%,var(--y) 55%);padding:0 .1em}
+.t{display:none!important}
+body.teacher .t{display:revert!important}
+body.teacher .t.flex{display:flex!important}
+.ans{display:none;color:var(--ok);font-weight:700;font-size:.92em}
+.ans.show{display:block}
+.ans.nokey{color:var(--gold)}
+.fb{min-height:1.4em;font-weight:600;font-size:.9em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.ch{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 13px;font-weight:700;font-size:.82em}
+.ch.sel{border-color:var(--ink);background:var(--y1)}
+.ch.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.ch.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+table.tb{width:100%;border-collapse:collapse;font-size:.92em}
+.tb th,.tb td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tb th{font-size:.76em;text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+input.box,textarea.box,select.box{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}
+input.box:focus,textarea.box:focus,select.box:focus{border-color:var(--gold2);outline:none}
+input.box.ok{border-color:var(--ok);background:var(--ok-l)}
+input.box.no{border-color:var(--bad);background:var(--bad-l)}
+.note{background:var(--y0);border:1.5px solid var(--y);border-radius:14px;padding:10px 14px;font-size:.88em}
+.extract{background:var(--y0);border-left:6px solid var(--y);border-radius:12px;padding:12px 16px}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.78em;font-weight:600;color:var(--mute)}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:.92em;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--ink);flex:none;margin-top:3px}
+.cks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+
+/* title */
+.title{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,3vw,48px);align-items:center;flex:1}
+.zone{display:inline-block;background:var(--y);font-weight:800;padding:4px 14px;border-radius:999px;font-size:.8em;letter-spacing:.08em}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.flow div{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.flow b{display:block;font-size:.7em;color:var(--gold);letter-spacing:.1em}
+.flow strong{display:block;font-size:1.1em}
+.flow span{font-size:.78em;color:var(--mute)}
+.goals{list-style:none;display:grid;gap:8px;margin-top:16px}
+.goals li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.goals b{flex:none;width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--y);display:grid;place-items:center;font-size:.85em}
+
+/* showdown */
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(12px,2vw,30px);align-items:center}
+.duel .num{background:#fff;border:4px solid var(--line);border-radius:24px;text-align:center;font-size:clamp(56px,9vw,150px);font-weight:800;line-height:1.1;padding:clamp(10px,2vh,24px) 10px;font-variant-numeric:tabular-nums;transition:transform .15s}
+.duel .num.win{border-color:var(--ok);background:var(--ok-l);transform:scale(1.03)}
+.duel .vs{font-weight:800;color:var(--mute)}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.score div{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;align-items:center;gap:8px}
+.score input{border:0;font-weight:700;width:100%;min-width:0;background:transparent}
+.score b{font-size:1.4em;min-width:1.4em;text-align:center;font-variant-numeric:tabular-nums}
+.score button{width:30px;height:30px;border-radius:8px;background:var(--y);font-weight:800;flex:none}
+.score button.m{background:var(--soft)}
+
+/* forms */
+.form{display:grid;gap:4px}
+.fl{display:grid;grid-template-columns:2.2em 1fr minmax(120px,1fr) auto;gap:6px 12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.fl:last-child{border-bottom:0}
+.fl .n{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--y);display:grid;place-items:center;font-weight:800;font-size:.78em}
+.fl .ctx{font-weight:600;font-size:.95em}
+.fl .ans{grid-column:2/-1}
+.fl .types{display:flex;gap:5px;flex-wrap:wrap;grid-column:3/-1}
+.fhead{font-weight:800;text-align:center;letter-spacing:.04em}
+.audio{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:14px;padding:8px 14px}
+.audio audio{height:36px;flex:1 1 260px;max-width:520px}
+.audio .lbl{font-weight:700;font-size:.82em}
+.audio .miss{font-size:.8em;color:var(--y)}
+
+/* stress */
+.stress{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stress .card{text-align:center}
+.syl{font-size:clamp(30px,3.6vw,56px);font-weight:800;letter-spacing:.02em}
+.syl .w{font-size:.6em;color:var(--mute);font-weight:600}
+.pairs{display:grid;gap:8px}
+.pr{display:grid;grid-template-columns:2.2em auto 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.pr:last-child{border-bottom:0}
+.pr .opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:5px 14px;font-weight:800;font-size:1.05em;font-variant-numeric:tabular-nums}
+.opt.sel{border-color:var(--ink);background:var(--y1);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.opt.right{border-color:var(--ok);background:var(--ok-l)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-l)}
+.play{width:38px;height:38px;border-radius:50%;background:var(--y);font-weight:800;display:grid;place-items:center;flex:none}
+.play:hover{background:#ffd93a}
+.play.on{background:var(--ink);color:var(--y)}
+
+/* vocab */
+.vocab{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(14px,2vw,30px);align-items:start;flex:1}
+.vbig{font-size:clamp(38px,4.6vw,72px);font-weight:800;line-height:1.05}
+.ipa{font-size:1.15em;color:var(--mute);font-weight:500;margin-top:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.form-tag{display:inline-block;background:var(--ink);color:var(--y);border-radius:999px;padding:3px 12px;font-size:.7em;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.step{visibility:hidden;opacity:0;transition:opacity .2s}
+.step.show{visibility:visible;opacity:1}
+.vdef{font-size:1.25em;font-weight:600}
+.vex{font-size:1.15em;font-style:italic;background:var(--y0);border-left:6px solid var(--y);border-radius:12px;padding:10px 16px}
+.vex b{font-style:normal;background:var(--y);padding:0 .12em;border-radius:4px}
+.vq{background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;font-size:1.05em}
+.vq span{display:block;color:var(--y);font-size:.7em;font-weight:800;letter-spacing:.1em}
+.vimg{width:100%;border-radius:18px;object-fit:cover;aspect-ratio:4/3;display:block}
+.ccq{display:grid;gap:6px}
+.ccq p{font-weight:600}
+.ccq .ans{margin-top:-2px}
+.vnum{font-size:.72em;font-weight:800;letter-spacing:.1em;color:var(--gold)}
+
+/* gap fill */
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:14px;background:var(--soft);min-height:52px}
+.tile{display:inline-flex;align-items:center;padding:6px 13px;border-radius:12px;background:#fff;border:2px solid var(--ink);font-weight:700;font-size:.9em;cursor:pointer;user-select:none}
+.tile.sel{background:var(--y);border-color:var(--y)}
+.tile.used{opacity:.3;pointer-events:none}
+.gf{display:grid;gap:8px}
+.gf p{font-size:1.05em;font-weight:500;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:6px 0;border-bottom:1px solid var(--line)}
+.gap{min-width:9em;min-height:1.9em;border-bottom:3px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0 8px;font-weight:700;cursor:pointer;border-radius:6px 6px 0 0}
+.gap:empty::after{content:"tap here";color:var(--line);font-weight:500;font-size:.8em}
+.gap.ok{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}
+.gap.no{background:var(--bad-l);border-color:var(--bad);color:var(--bad)}
+
+/* distractors */
+.dist{display:grid;gap:8px}
+.di{display:grid;grid-template-columns:auto 1fr minmax(110px,180px) auto;gap:6px 12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
+.di .q{font-weight:700}
+.di .scr{grid-column:1/-1;display:none;font-size:.88em;background:var(--y0);border-radius:10px;padding:6px 10px}
+.di .scr.show{display:block}
+.di .scr s{color:var(--bad)}
+.di .scr b{background:var(--y);padding:0 .15em;border-radius:3px}
+.sig{display:flex;flex-wrap:wrap;gap:8px}
+.sig span{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:6px 12px;font-weight:700}
+
+/* role play */
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rbtn{border-radius:18px;border:3px solid var(--ink);background:#fff;padding:14px;text-align:left}
+.rbtn b{display:block;font-size:1.3em}
+.rbtn span{font-size:.85em;color:var(--mute);font-weight:600}
+.rbtn.on{background:var(--y);border-color:var(--y)}
+.rcard{border:3px solid var(--ink);border-radius:20px;background:#fff;padding:clamp(14px,1.8vw,24px);display:grid;gap:10px}
+.rcard .tag{display:inline-block;font-size:.68em;font-weight:800;letter-spacing:.12em;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--y)}
+.rcard.b .tag{background:var(--y);color:var(--ink)}
+.rcard h3{font-size:1.4em}
+.rcard td input{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:4px 8px}
+.rcard .task{font-size:.9em;background:var(--y0);border-radius:10px;padding:8px 12px}
+.cover{border:3px dashed var(--line);border-radius:20px;padding:30px;text-align:center;color:var(--mute);font-weight:600}
+.timerbox{display:inline-flex;gap:10px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:6px 14px}
+.clock{font-size:clamp(24px,2.4vw,36px);font-weight:800;font-variant-numeric:tabular-nums}
+.clock.end{color:var(--bad)}
+.timerbox .btn{background:var(--y);color:var(--ink)}
+.timerbox .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.acc td:nth-child(n+3){text-align:center}
+.acc input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok)}
+.acc .key{display:none;font-weight:800;color:var(--ok)}
+.acc.show .key{display:inline}
+.tot{font-weight:800;font-variant-numeric:tabular-nums}
+.func td:first-child{font-weight:700;white-space:nowrap}
+.func td:last-child{font-style:italic}
+
+/* error map */
+.em td{padding:4px 5px}
+.em input,.em select{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;font-size:.88em;background:#fff}
+.tally{display:flex;gap:8px;flex-wrap:wrap}
+.tally span{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700;font-size:.82em}
+.tally b{color:var(--gold)}
+.post{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.post a{text-decoration:none;color:inherit}
+.post .card:hover{border-color:var(--ink);background:var(--y0)}
+.post h3{margin:4px 0}
+
+/* bar & notes */
+.bar{position:fixed;left:0;right:0;bottom:0;height:62px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;padding:0 14px;z-index:20}
+.bar button{color:#fff;padding:7px 11px;border-radius:9px;font-weight:700;font-size:.82em}
+.bar button:hover{background:rgba(255,255,255,.12)}
+.bar .on{background:var(--y)!important;color:var(--ink)!important}
+.bar .count{font-variant-numeric:tabular-nums;font-weight:700;min-width:4.4em;text-align:center;font-size:.85em}
+.bar .sp{flex:1}
+.bar .st{font-size:.78em;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tm{font-variant-numeric:tabular-nums;min-width:5.8em}
+#tm.end{background:var(--bad)!important;color:#fff!important}
+.prog{position:fixed;left:0;bottom:62px;height:5px;background:var(--y);z-index:21;transition:width .25s}
+#notes{position:fixed;right:0;top:0;bottom:62px;width:min(460px,92vw);background:#fff;border-left:4px solid var(--y);box-shadow:-10px 0 30px rgba(0,0,0,.12);padding:22px;overflow:auto;transform:translateX(105%);transition:transform .25s;z-index:30;font-size:.84em}
+#notes.open{transform:none}
+#notes h3{margin:12px 0 6px}
+#notes h3:first-child{margin-top:0}
+#notes p,#notes li{margin-bottom:6px}
+#notes ul,#notes ol{padding-left:18px}
+.tmode{position:fixed;top:10px;right:14px;background:var(--y);color:var(--ink);font-weight:800;font-size:.68em;padding:4px 10px;border-radius:999px;z-index:25;letter-spacing:.08em;display:none}
+body.teacher .tmode{display:block}
+template{display:none}
+
+/* solo card view (one student's phone) and print */
+#solo{display:none}
+body.solo{overflow:auto}
+body.solo .slide,body.solo .bar,body.solo .prog,body.solo #notes,body.solo .tmode{display:none!important}
+body.solo #solo{display:block;max-width:640px;margin:0 auto;padding:20px 16px 40px}
+#printArea{display:none}
+@media print{
+  body{overflow:visible;background:#fff}
+  .slide,.bar,.prog,#notes,.tmode,#solo{display:none!important}
+  #printArea{display:block}
+  #printArea .rcard{page-break-after:always;break-after:page;margin:0 0 20px}
+  #printArea .rcard td input{border:0;border-bottom:1.5px solid #999;border-radius:0}
+}
+
+@media (max-width:900px){
+  .title,.vocab,.g2,.stress,.roles,.post,.flow{grid-template-columns:1fr}
+  .score{grid-template-columns:repeat(2,1fr)}
+  .cks{grid-template-columns:1fr}
+  .fl{grid-template-columns:2.2em 1fr}
+  .fl>input,.fl .types,.fl>.play{grid-column:2/-1}
+  .di{grid-template-columns:auto 1fr}
+  .di>input,.di>.tools{grid-column:1/-1}
+  .bar .st{display:none}
+}
+</style>
+</head>
+<body>
+<div class="tmode">TEACHER MODE</div>
+
+<!-- 1 TITLE -->
+<section class="slide" data-min="1" data-stage="Number Showdown (8')">
+  <div class="title">
+    <div>
+      <span class="zone">LAB 6 · BOOST · TARGET BAND 6.0+</span>
+      <h1 style="margin-top:12px">Micro-Decoding &amp; Number Accuracy</h1>
+      <p class="muted" style="margin-top:6px;font-size:1.05em">IELTS Listening Lab · Form completion · 120 minutes</p>
+      <ul class="goals">
+        <li><b>1</b>Distinguish teen and -ty numbers (13 vs 30)</li>
+        <li><b>2</b>Hear final consonants more clearly</li>
+        <li><b>3</b>Spell names and words accurately while listening</li>
+        <li><b>4</b>Use B2 service vocabulary and check information in conversation</li>
+      </ul>
+    </div>
+    <div class="flow">
+      <div><b>01</b><strong>Diagnose</strong><span>Find your listening weaknesses</span></div>
+      <div><b>02</b><strong>Decode</strong><span>Numbers, stress, final sounds</span></div>
+      <div><b>03</b><strong>Acquire</strong><span>B2 collocations in context</span></div>
+      <div><b>04</b><strong>Communicate</strong><span>Exchange information accurately</span></div>
+      <div><b>05</b><strong>Transfer</strong><span>Apply it to IELTS Listening</span></div>
+      <div><b>06</b><strong>Reflect</strong><span>Analyse errors, measure progress</span></div>
+    </div>
+  </div>
+  <template class="nt"><h3>Title (1')</h3><p>Show the six-step flow. Ask: "In Section 1, which answers do you usually lose marks on?" Take one answer from each student.</p><p>Keys: <b>→</b> next · <b>T</b> teacher mode (shows keys) · <b>N</b> notes · <b>F</b> fullscreen · <b>R</b> reveal next step on vocabulary slides.</p><p>Listening tasks: put the ISE recordings in an <code>audio/</code> folder next to this file (names shown on each player). If a file is missing, play the recording from your own device.</p></template>
+</section>
+
+<!-- 2 NUMBER SHOWDOWN -->
+<section class="slide" data-min="7" data-stage="Number Showdown (8')">
+  <div class="head"><span class="stage">Warm-up · Number Showdown</span><span class="src tc">Teacher-made</span><span class="time">7 min</span></div>
+  <h2>Which number did you hear?</h2>
+  <p class="muted">Point to the left or right card as fast as you can. First correct point wins a point.</p>
+  <div class="duel"><div class="num" id="sdA">13</div><div class="vs">or</div><div class="num" id="sdB">30</div></div>
+  <div class="tools">
+    <button class="btn" id="sdNew">New pair ▶</button>
+    <button class="btn ghost" id="sdSay">🔊 Say it <span class="small">(synthetic voice)</span></button>
+    <button class="btn yel" id="sdRev">Reveal</button>
+    <span class="t small" id="sdHint" style="font-weight:800;color:var(--gold)"></span>
+    <span class="muted small" id="sdRound"></span>
+  </div>
+  <div class="score" id="score"></div>
+  <template class="nt"><h3>Number Showdown (7')</h3><ol><li>Click <b>New pair</b>. In teacher mode (T) you see which number to say.</li><li>Say it yourself in a natural sentence ("The room is on floor <i>sixteen</i>"), or click <b>Say it</b> for the synthetic voice.</li><li>Students point. Click <b>Reveal</b>, then + for the fastest correct student.</li><li>From round 6, students take turns as the caller: they whisper the number to you first.</li></ol><p>Teach on the spot: -teen = long /iː/ + clear /n/, stress on 2nd syllable; -ty = short /i/, stress on 1st. In counting ("thirteen, fourteen") the stress can move forward, so the /n/ is the safest clue.</p></template>
+</section>
+
+<!-- 3 PRACTICE 1 PREDICT -->
+<section class="slide" data-min="3" data-stage="Diagnostic Listening · Practice 1 (15')">
+  <div class="head"><span class="stage">01 Diagnose · Activation</span><span class="src ws">ISE worksheet</span><span class="time">3 min</span></div>
+  <h2>Predict the answer type before you listen</h2>
+  <div class="g2">
+    <div class="card">
+      <p class="fhead">COMMUNITY COOKING COURSE</p>
+      <div class="form" id="p1pred"></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="note"><b>The Lab's note</b><ul style="padding-left:18px;margin-top:4px">
+        <li>Completion tasks test your ability to <b>catch specific information</b>.</li>
+        <li>Answers usually <b>come in order</b>.</li>
+        <li>Predict the <b>word type</b> before listening.</li>
+        <li>Use grammar and context around the gap.</li>
+        <li>Expect <b>paraphrasing</b>, not exact keywords.</li>
+        <li>Check spelling, plurals, numbers and dates.</li>
+        <li>Follow the <b>word limit</b> exactly.</li>
+      </ul></div>
+      <div class="card small"><b>Discuss with a partner</b><br>Which answers might be numbers? Which might need careful spelling?</div>
+      <div class="tools"><button class="btn yel" data-reveal="#p1pred">Show likely types</button><button class="btn ghost sm" data-clear="#p1pred">Reset</button></div>
+    </div>
+  </div>
+  <template class="nt"><h3>Predict (3')</h3><p>Students tap a type for each gap, in pairs. Then reveal the likely types. These are predictions from grammar and context, not the answer key.</p><p>Point out: Q1 "every ___" → a day; Q2 before p.m. → a time; Q6 after £ → a price; Q10 "Ms ___" → a surname: be ready to spell.</p></template>
+</section>
+
+<!-- 4 PRACTICE 1 LISTEN -->
+<section class="slide" data-min="8" data-stage="Diagnostic Listening · Practice 1 (15')">
+  <div class="head"><span class="stage">01 Diagnose · Practice 1</span><span class="src ws">ISE worksheet</span><span class="time">8 min</span></div>
+  <h2>Questions 1–10 · Write ONE WORD AND/OR A NUMBER</h2>
+  <div class="audio" data-src="audio/practice-1.mp3" data-label="Practice 1 · Community Cooking Course"></div>
+  <div class="card"><p class="fhead">COMMUNITY COOKING COURSE</p><div class="form" id="p1form"></div></div>
+  <template class="nt"><h3>Practice 1 · diagnostic (8')</h3><p>Play once, exam conditions. No pausing. This is the baseline: don't teach yet.</p><p>Students write on paper (or type here if they each have a device). Keep the answers for the Error Mapping stage.</p></template>
+</section>
+
+<!-- 5 PRACTICE 1 CHECK -->
+<section class="slide" data-min="4" data-stage="Diagnostic Listening · Practice 1 (15')">
+  <div class="head"><span class="stage">01 Diagnose · Check</span><span class="src ws">ISE answer key</span><span class="time">4 min</span></div>
+  <h2>Check your answers · What caused your mistakes?</h2>
+  <div class="g2">
+    <div class="card"><div class="form" id="p1key"></div>
+      <div class="tools" style="margin-top:8px"><button class="btn yel" id="p1Show">Reveal answers</button><span class="muted small" id="p1Score"></span></div></div>
+    <div class="card">
+      <h3>Quick reflection</h3>
+      <p class="muted small">Tick every cause that applies to you.</p>
+      <div class="cks" id="p1Ref"></div>
+      <p class="note small" style="margin-top:10px">Write your score: <b>___ / 10</b>. This is your baseline. We will compare it with Practice 3.</p>
+    </div>
+  </div>
+  <template class="nt"><h3>Check (4')</h3><p>Reveal answers one by one or all at once. For each wrong answer, ask: "Which cause?" Students tick the reflection box.</p><p>Spelling counts: a misspelt answer is wrong in IELTS.</p></template>
+</section>
+
+<!-- 6 NUMBER DECODING: STRESS + TASK 4 -->
+<section class="slide" data-min="5" data-stage="Number Decoding (15')">
+  <div class="head"><span class="stage">02 Decode · Micro-perception drill</span><span class="src ws">ISE worksheet</span><span class="time">5 min</span></div>
+  <h2>-teen vs -ty</h2>
+  <div class="stress">
+    <div class="card"><div class="syl"><span class="w">thir</span>TEEN</div><p><b>-teen</b> · /-tiːn/ · stress on the <b>2nd</b> syllable · long /iː/ + clear <b>/n/</b></p><p class="muted small">thirteen, fourteen, fifteen</p></div>
+    <div class="card"><div class="syl">THIR<span class="w">ty</span></div><p><b>-ty</b> · /-ti/ · stress on the <b>1st</b> syllable · short /i/, no /n/</p><p class="muted small">thirty, forty, fifty</p></div>
+  </div>
+  <div class="card">
+    <div class="head"><h3>Task 4 · Listen and underline the number you hear</h3></div>
+    <div class="audio" data-src="audio/task-4.mp3" data-label="Task 4 · ISE recording" style="margin:8px 0"></div>
+    <div class="pairs" id="t4"></div>
+    <p class="muted small" style="margin-top:6px">No recording? Use the 🔊 buttons (synthetic practice audio) or your teacher's voice.</p>
+  </div>
+  <template class="nt"><h3>Stress + Task 4 (5')</h3><ol><li>Clap the stress: thir-<b>TEEN</b> / <b>THIR</b>-ty. Students repeat with the clap.</li><li>Play the ISE Task 4 recording. Students tap to underline. Confirm with the recording.</li><li>No recording: click 🔊 on each row: the voice says one number at random; <b>Reveal</b> shows which.</li></ol></template>
+</section>
+
+<!-- 7 NUMBER DECODING: IN CONTEXT -->
+<section class="slide" data-min="6" data-stage="Number Decoding (15')">
+  <div class="head"><span class="stage">02 Decode · Numbers in context</span><span class="src syn">Synthetic practice audio</span><span class="time">6 min</span></div>
+  <h2>Prices, times, dates and room numbers</h2>
+  <p class="muted">Press 🔊, then choose what you heard. IELTS Section 1 hides numbers inside sentences.</p>
+  <div class="card"><div class="pairs" id="ctxNums"></div></div>
+  <div class="tools"><button class="btn yel" id="ctxRev">Reveal all</button><button class="btn ghost sm" id="ctxNew">New set</button><span class="muted small" id="ctxScore"></span></div>
+  <template class="nt"><h3>Numbers in context (6')</h3><p>Each 🔊 picks one of the two options at random and says it inside a sentence. Students choose individually, then compare. Click <b>Reveal all</b>.</p><p>Point out: <b>6:15</b> = "six fifteen" or "a quarter past six"; <b>6:50</b> = "six fifty" or "ten to seven". Dates: "the thirteenth" /θɜːˈtiːnθ/ vs "the thirtieth" /ˈθɜːtiəθ/: count the syllables.</p></template>
+</section>
+
+<!-- 8 PAIR DICTATION -->
+<section class="slide" data-min="4" data-stage="Number Decoding (15')">
+  <div class="head"><span class="stage">02 Decode · Say it, write it</span><span class="src tc">Teacher-made</span><span class="time">4 min</span></div>
+  <h2>Pair dictation: your partner can't see your list</h2>
+  <p class="muted">Student A reads list A in full sentences. Student B writes. Then swap. Ask <i>"Was that thirteen or thirty?"</i> if you are not sure.</p>
+  <div class="roles">
+    <button class="rbtn" data-pd="A"><b>Student A list</b><span>Only Student A looks</span></button>
+    <button class="rbtn" data-pd="B"><b>Student B list</b><span>Only Student B looks</span></button>
+  </div>
+  <div id="pdView" class="cover">Choose a list. Only one list is shown at a time.</div>
+  <template class="nt"><h3>Pair dictation (4')</h3><p>Pairs sit back to back or B looks away while A's list is on screen. A says each item in a sentence ("The fee is <i>forty pounds fifty</i>"). B writes. Swap after 2 minutes. Check by reading back.</p></template>
+</section>
+
+<!-- 9 FINAL CONSONANT: CONTRAST -->
+<section class="slide" data-min="6" data-stage="Final Consonant Lab (12')">
+  <div class="head"><span class="stage">02 Decode · Final Consonant Lab</span><span class="src ws">ISE worksheet</span><span class="src syn">Synthetic practice audio</span><span class="time">6 min</span></div>
+  <h2>Final consonants change the meaning</h2>
+  <div class="g2">
+    <div class="card">
+      <h3>Task 5.2 · Circle the word you hear</h3>
+      <div class="pairs" id="t52"></div>
+      <h3 style="margin-top:10px">Extra pairs</h3>
+      <div class="pairs" id="t52x"></div>
+      <div class="tools" style="margin-top:8px"><button class="btn yel" id="fcRev">Reveal all</button><button class="btn ghost sm" id="fcNew">New set</button><span class="muted small" id="fcScore"></span></div>
+    </div>
+    <div style="display:grid;gap:12px">
+      <div class="card"><h3>Listen for…</h3>
+        <table class="tb"><tr><th>Voiceless</th><th>Voiced</th><th>Clue</th></tr>
+        <tr><td>/t/ sea<b>t</b></td><td>/d/ see<b>d</b></td><td rowspan="2">Vowel before a voiced sound is <b>longer</b></td></tr>
+        <tr><td>/s/ pri<b>ce</b></td><td>/z/ pri<b>ze</b></td></tr>
+        <tr><td>/k/ ba<b>ck</b></td><td>/g/ ba<b>g</b></td><td>Short, clipped vowel = voiceless</td></tr>
+        </table></div>
+      <div class="note small">In IELTS, <b>cost</b> vs <b>cause</b> or <b>part</b> vs <b>park</b> can make a correct-looking answer wrong.</div>
+    </div>
+  </div>
+  <template class="nt"><h3>Sound contrast (6')</h3><p>The ISE Task 5.2 items are park/part, cost/cause, seat/seed, price/prize. If you have the ISE clips, play them instead and confirm with the recording.</p><p>With 🔊: the synthetic voice says one word of the pair in a carrier sentence. Students tap, then reveal. Model the vowel length: <i>seat</i> (short) vs <i>seed</i> (longer).</p></template>
+</section>
+
+<!-- 10 FINAL CONSONANT: DICTATION -->
+<section class="slide" data-min="6" data-stage="Final Consonant Lab (12')">
+  <div class="head"><span class="stage">02 Decode · Dictation</span><span class="src syn">Synthetic practice audio</span><span class="time">6 min</span></div>
+  <h2>Task 5.1 · Write the exact word</h2>
+  <div class="g2">
+    <div class="card"><div class="form" id="dict"></div>
+      <div class="tools" style="margin-top:8px"><button class="btn yel" id="dictChk">Check</button><button class="btn ghost sm" id="dictRst">Reset</button><span class="muted small" id="dictScore"></span></div></div>
+    <div class="card">
+      <h3>Self-diagnosis</h3>
+      <p class="muted small">Which sounds are hardest for you?</p>
+      <div id="selfDx"></div>
+    </div>
+  </div>
+  <template class="nt"><h3>Dictation (6')</h3><p>Students press 🔊 for each item (twice maximum) and type the word only. These are teacher-made clips: the final sounds are -ed /t/ /d/, plural -s /s/ /z/ and clusters.</p><p>After checking, students tick their hardest sounds. Ask: "Which ending did you leave out?" Most common: -ed after /k/ (<i>booked</i>) and -s after /t/ (<i>helmets</i>).</p></template>
+</section>
+
+<!-- 11 VOCAB INTRO -->
+<section class="slide" data-min="1" data-stage="Vocabulary Station (15')">
+  <div class="head"><span class="stage">03 Acquire · Vocabulary Station</span><span class="time">1 min</span></div>
+  <h2>Eight B2 collocations for services and memberships</h2>
+  <p class="muted">Meaning → Form → Use. These come from the language of the Cooking Course and Bicycle Hire recordings.</p>
+  <div class="post" id="vList" style="grid-template-columns:repeat(4,1fr)"></div>
+  <template class="nt"><h3>Vocabulary Station (15' in total)</h3><p>8 slides × about 75 seconds, then a 6-minute retrieval task.</p><p>On each slide press <b>R</b> (or the button) to reveal: meaning → example → speaking question → CCQs (teacher). Drill the phrase with the 🔊 model, then ask one student the speaking question.</p><p><i>Work out cheaper</i> and <i>operate around the clock</i> are useful variations of the script wording, not answers from the recordings.</p></template>
+</section>
+
+<!-- 12–19 VOCAB SLIDES (built by script) -->
+<div id="vocabSlot"></div>
+
+<!-- 20 GAP FILL -->
+<section class="slide" data-min="6" data-stage="Vocabulary Station (15')">
+  <div class="head"><span class="stage">03 Acquire · Retrieval</span><span class="src tc">Teacher-made</span><span class="time">6 min</span></div>
+  <h2>Complete the sentence</h2>
+  <p class="muted">Tap a phrase, then tap a gap. Two phrases are not needed.</p>
+  <div class="bank" id="gfBank"></div>
+  <div class="card gf" id="gf"></div>
+  <div class="tools"><button class="btn yel" id="gfChk">Check answers</button><button class="btn ghost" id="gfRst">Reset activity</button><span class="muted small" id="gfScore"></span></div>
+  <template class="nt"><h3>Retrieval (6')</h3><p>4 minutes without looking back at the slides, then check. Students may need to change the form (works / operates / included).</p><p>Key: 1 works out cheaper · 2 replacement fee · 3 included in · 4 receive a discount · 5 operates around the clock · 6 strongly recommend.</p></template>
+</section>
+
+<!-- 21 DISTRACTOR SIGNALS -->
+<section class="slide" data-min="3" data-stage="Distractor Detection (10')">
+  <div class="head"><span class="stage">04 Decode · Distractor Detection</span><span class="time">3 min</span></div>
+  <h2>The first number you hear is often wrong</h2>
+  <div class="g2">
+    <div class="card"><h3>Correction signals</h3>
+      <div class="sig" style="margin-top:8px"><span>Actually, …</span><span>Sorry, I mean …</span><span>No, wait …</span><span>That was the old price.</span><span>It used to be …</span><span>It's changed to …</span><span>… rather than …</span><span>not …, but …</span></div></div>
+    <div class="card"><h3>Example</h3>
+      <p class="extract" style="margin-top:8px">"The class <s>used to start at six thirty</s>, but from next week it <b>starts at six fifteen</b>."</p>
+      <p class="small muted" style="margin-top:8px">Write the <b>final</b> information, not the first.</p></div>
+  </div>
+  <template class="nt"><h3>Signals (3')</h3><p>Elicit: "Why does IELTS do this?" (To test if you follow the whole sentence.) Students read the signals aloud. Ask them to add one more ("Let me check… oh, it's…").</p></template>
+</section>
+
+<!-- 22 DISTRACTOR ITEMS -->
+<section class="slide" data-min="7" data-stage="Distractor Detection (10')">
+  <div class="head"><span class="stage">04 Decode · Catch the correction</span><span class="src syn">Synthetic practice audio</span><span class="time">7 min</span></div>
+  <h2>Listen and write the final answer</h2>
+  <div class="dist" id="dist"></div>
+  <div class="tools"><button class="btn yel" id="distChk">Check</button><button class="btn ghost sm" id="distScr">Show scripts</button><span class="muted small" id="distScore"></span></div>
+  <template class="nt"><h3>Catch the correction (7')</h3><p>Two synthetic voices. Play each once (twice for item 5). Students write the final answer only. Then <b>Show scripts</b>: the distractor is crossed out and the answer highlighted.</p><p>Key: 1 6:15 · 2 £35 · 3 D17 · 4 Thursday · 5 Bennett · 6 16.</p></template>
+</section>
+
+<!-- 23 FUNCTIONAL LANGUAGE -->
+<section class="slide" data-min="3" data-stage="Speaking Station (15')">
+  <div class="head"><span class="stage">05 Communicate · Did I hear you correctly?</span><span class="time">3 min</span></div>
+  <h2>Functional language: check before you write</h2>
+  <div class="card"><table class="tb func">
+    <tr><th>Function</th><th>Useful expressions</th></tr>
+    <tr><td>Asking for repetition</td><td>Could you say that again? · Sorry, I didn't catch that.</td></tr>
+    <tr><td>Clarifying numbers</td><td>Was that thirteen or thirty? · Fifteen, one-five?</td></tr>
+    <tr><td>Checking understanding</td><td>Just to confirm, is that £65? · Do you mean per month?</td></tr>
+    <tr><td>Correcting information</td><td>Actually, that's the previous price. · No, sorry, it's now …</td></tr>
+    <tr><td>Asking for spelling</td><td>Could you spell that for me? · Is that double T?</td></tr>
+    <tr><td>Confirming details</td><td>So, that's 6:30 rather than 6:15? · Let me read that back to you.</td></tr>
+  </table></div>
+  <p class="note small">Each student must use <b>three vocabulary expressions</b> and <b>two clarification questions</b> in the role-play.</p>
+  <template class="nt"><h3>Model the language (3')</h3><p>Model a short exchange with one student: you give a wrong price, then correct it. Students repeat the stressed numbers: "Was that thir<b>TEEN</b> or <b>THIR</b>ty?"</p><p>Point out: these same signals appear in IELTS recordings: they tell you an answer is coming.</p></template>
+</section>
+
+<!-- 24 ROUND 1 -->
+<section class="slide" data-min="5" data-stage="Speaking Station (15')" data-round="r1">
+  <div class="head"><span class="stage">05 Communicate · Round 1</span><span class="src tc">Teacher-made role-play</span><span class="time">5 min</span></div>
+  <h2>Fitness Centre Membership</h2>
+  <div class="row"><div class="grow rp"></div></div>
+  <template class="nt"><h3>Round 1 (5')</h3><p>Two pairs. In each pair Student A = Receptionist, Student B = Customer.</p><p><b>Cards:</b> click one card at a time on the projector while the other student looks away, or send each student their own link (teacher mode → <b>Copy link</b>), or print the cards.</p><p>Start the 5-minute timer. After the round, B reads back their notes; tick each item in the accuracy check (5/6 = success).</p><p>A must mention two old prices/policies as distractors (e.g. "It used to be £350, but we've reduced it to £315").</p></template>
+</section>
+
+<!-- 25 ROUND 2 -->
+<section class="slide" data-min="5" data-stage="Speaking Station (15')" data-round="r2">
+  <div class="head"><span class="stage">05 Communicate · Round 2</span><span class="src tc">Teacher-made role-play</span><span class="time">5 min</span></div>
+  <h2>Weekend Photography Workshop</h2>
+  <div class="row"><div class="grow rp"></div></div>
+  <template class="nt"><h3>Round 2 (5')</h3><p>Swap roles <b>and</b> partners. Student A = Organiser, Student B = Participant.</p><p>A must say the workshop previously accepted 20 students and used Room D70. B also asks what is included in the fee and whether any equipment is recommended.</p></template>
+</section>
+
+<!-- 26 FEEDBACK -->
+<section class="slide" data-min="2" data-stage="Speaking Station (15')">
+  <div class="head"><span class="stage">05 Communicate · Feedback</span><span class="time">2 min</span></div>
+  <h2>How accurate were you?</h2>
+  <div class="card"><table class="tb" id="crit"></table></div>
+  <template class="nt"><h3>Feedback (2')</h3><p>Tick each student against the four criteria. Share one good clarification question you heard and one number that caused confusion. Drill that number.</p></template>
+</section>
+
+<!-- 27 PRACTICE 3 -->
+<section class="slide" data-min="12" data-stage="Independent Listening · Practice 3 (15')">
+  <div class="head"><span class="stage">05 Transfer · Practice 3 · Performance trial</span><span class="src ws">ISE worksheet</span><span class="time">12 min</span></div>
+  <h2>Electric Bicycle Hire Scheme · Questions 1–10</h2>
+  <div class="audio" data-src="audio/practice-3.mp3" data-label="Practice 3 · Electric Bicycle Hire Scheme"></div>
+  <div class="g2">
+    <div class="card"><h3>Stage 1 · Target listening (2 min before the audio)</h3>
+      <p>On your worksheet, circle the questions that need:</p>
+      <div class="sig" style="margin-top:8px"><span>numbers</span><span>prices</span><span>dates</span><span>names (spelling)</span></div></div>
+    <div class="card"><h3>Stage 2 · Full completion</h3>
+      <p>Apply the strategies you practised:</p>
+      <div class="cks" id="p3strat" style="margin-top:4px"></div></div>
+  </div>
+  <div class="row"><span class="timerbox"><span class="clock" id="p3clk">12:00</span><button class="btn sm" id="p3go" data-l="▶ Start">▶ Start</button><button class="btn ghost sm" id="p3rs">↺</button></span></div>
+  <template class="nt"><h3>Practice 3 (12')</h3><p>2' Stage 1: students read the worksheet questions and circle number/price/date/name gaps. Then play the recording once, exam conditions.</p><p>Students write on the worksheet. Collect their answers for Error Mapping.</p></template>
+</section>
+
+<!-- 28 PRACTICE 3 CHECK -->
+<section class="slide" data-min="3" data-stage="Independent Listening · Practice 3 (15')">
+  <div class="head"><span class="stage">05 Transfer · Check</span><span class="src ws">ISE answer key</span><span class="time">3 min</span></div>
+  <h2>Practice 3 · Answers</h2>
+  <div class="card"><div class="form" id="p3key" style="grid-template-columns:1fr 1fr;display:grid;gap:4px 24px"></div>
+    <div class="tools" style="margin-top:8px"><button class="btn yel" id="p3Show">Reveal answers</button></div></div>
+  <p class="note small">Compare: Practice 1 score ___ / 10 → Practice 3 score ___ / 10.</p>
+  <template class="nt"><h3>Check (3')</h3><p>Reveal answers. Students mark their worksheet and write both scores. Keep wrong answers for the error map.</p></template>
+</section>
+
+<!-- 29 ERROR MAPPING -->
+<section class="slide" data-min="10" data-stage="Error Mapping (10')">
+  <div class="head"><span class="stage">06 Reflect · Error Mapping</span><span class="src ws">ISE worksheet</span><span class="time">10 min</span></div>
+  <h2>Task 7 · Why was each answer wrong?</h2>
+  <div class="card" style="overflow:auto"><table class="tb em" id="em"></table></div>
+  <div class="tools"><button class="btn ghost sm" id="emAdd">+ Row</button><span class="muted small">Error types so far:</span><div class="tally" id="emTally"></div></div>
+  <template class="nt"><h3>Error Mapping (10')</h3><p>Each student chooses their 5 most important mistakes from Practice 1 and Practice 3 and fills the table on the worksheet. Do one example together on screen first.</p><p>Ask: "Which error type appears most often for you?" That becomes their strategy for next time.</p></template>
+</section>
+
+<!-- 30 EXIT TICKET -->
+<section class="slide" data-min="5" data-stage="Exit Ticket (5')">
+  <div class="head"><span class="stage">06 Reflect · Exit ticket</span><span class="src ws">ISE worksheet</span><span class="time">5 min</span></div>
+  <h2>Lab report</h2>
+  <div class="g2">
+    <div class="card"><h3>Today I improved:</h3><div id="impr"></div></div>
+    <div class="card" style="display:grid;gap:8px">
+      <label>Today I discovered that I often miss …<input class="box"></label>
+      <label>The listening feature that causes me the most difficulty is …<input class="box"></label>
+      <label>The strategy I will use in the next listening test is …<input class="box"></label>
+    </div>
+  </div>
+  <template class="nt"><h3>Exit ticket (5')</h3><p>Students complete the lab report on the worksheet. Each student reads one sentence aloud. Then show the practice-at-home link.</p></template>
+</section>
+
+<!-- 31 POST CLASS -->
+<section class="slide" data-min="0" data-stage="After class">
+  <div class="head"><span class="stage">Practice at home</span></div>
+  <h2>Keep training your ear</h2>
+  <div class="post">
+    <a href="index.html#flashcards"><div class="card"><span class="vnum">3–5 MIN</span><h3>Flashcards</h3><p class="small muted">The 8 collocations: meaning, pronunciation and example.</p></div></a>
+    <a href="index.html#magnets"><div class="card"><span class="vnum">5 MIN</span><h3>Word magnets</h3><p class="small muted">Rebuild 6 sentences. Some words are not needed.</p></div></a>
+    <a href="index.html#listentype"><div class="card"><span class="vnum">5 MIN</span><h3>Listen and type</h3><p class="small muted">10 prices, dates, rooms, names and final sounds. Synthetic practice audio.</p></div></a>
+  </div>
+  <template class="nt"><h3>Homework</h3><p>The three activities are on the lesson page (the link above opens it). Practice 2 (The Honey Bee) and Practice 4 are not used in class: set them as extra homework with the ISE audio if you want.</p></template>
+</section>
+
+<nav class="bar">
+  <button id="prev" aria-label="Previous slide">◀</button>
+  <span class="count" id="count"></span>
+  <button id="next" aria-label="Next slide">▶</button>
+  <span class="st" id="stageLbl"></span>
+  <span class="sp"></span>
+  <button id="tm" title="Start or pause the slide timer">⏱ 0:00</button>
+  <button id="tmReset" title="Reset timer">↺</button>
+  <button id="tBtn" title="Teacher mode (T)">T</button>
+  <button id="nBtn" title="Teacher notes (N)">Notes</button>
+  <button id="fBtn" title="Fullscreen (F)">⛶</button>
+</nav>
+<div class="prog" id="prog"></div>
+<aside id="notes" aria-label="Teacher notes"></aside>
+<div id="solo"></div>
+<div id="printArea"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ss={get(k){try{return sessionStorage.getItem('lab6:'+k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem('lab6:'+k,v)}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?;:"“”£%]/g,'').replace(/\s+/g,' ').trim();
+async function copy(t,btn){try{await navigator.clipboard.writeText(t);if(btn){const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1400)}}catch(e){prompt('Copy:',t)}}
+
+/* ============ ANSWER KEYS (ISE) ============
+   Paste the official ISE answers here. null = not added yet (teacher sees a reminder). */
+const KEYS={
+  p1:[null,null,null,null,null,null,null,null,null,null],
+  p3:[null,null,null,null,null,null,null,null,null,null]
+};
+
+/* ============ SPEECH (synthetic practice audio) ============ */
+const TTS='speechSynthesis' in window;let VOICES=[];
+function loadVoices(){if(!TTS)return;const v=speechSynthesis.getVoices();const gb=v.filter(x=>/^en-GB/i.test(x.lang)),en=v.filter(x=>/^en/i.test(x.lang));VOICES=(gb.length?gb:en).concat(en.filter(x=>!gb.includes(x)))}
+if(TTS){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function utt(text,who=0,rate=.92){const u=new SpeechSynthesisUtterance(text);const v=VOICES[who%Math.max(VOICES.length,1)]||VOICES[0];if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=rate;
+  if(who===1&&(VOICES.length<2||VOICES[1]===VOICES[0]))u.pitch=.75;return u}
+function say(text,rate){if(!TTS){alert('This browser has no speech voice. Please read the item aloud.');return}speechSynthesis.cancel();speechSynthesis.speak(utt(text,0,rate))}
+function sayLines(lines){if(!TTS){alert('This browser has no speech voice. Please read the script aloud.');return}speechSynthesis.cancel();lines.forEach(([w,t])=>speechSynthesis.speak(utt(t,w)))}
+
+/* ============ AUDIO SLOTS (original ISE recordings) ============ */
+$$('.audio').forEach(el=>{const a=document.createElement('audio');a.controls=true;a.preload='metadata';a.src=el.dataset.src;
+  el.innerHTML=`<span class="lbl">🎧 ${esc(el.dataset.label)}</span>`;el.append(a);
+  const miss=document.createElement('span');miss.className='miss';miss.hidden=true;
+  miss.textContent=`Recording not found: add it as ${el.dataset.src}, or play the ISE audio from your device.`;el.append(miss);
+  a.addEventListener('error',()=>{a.hidden=true;miss.hidden=false})});
+
+/* ============ DATA ============ */
+const P1=[
+ ['Classes are held every','',''],['Starting time:','','p.m.'],['Venue:','','Community Centre'],['Room number:','',''],
+ ['Maximum class size:','','participants'],['Course fee:','£',''],['Students should bring','','shoes.'],
+ ['A personal','','is recommended.'],['First session topic:','','cooking'],['Course organiser: Ms','','']];
+const P1HEAD={6:'Equipment',8:'First Session'};
+const P1TYPE=['Day','Time','Name / place','Number','Number','Price','Adjective','Noun','Adjective / noun','Name (spell)'];
+const TYPES=['Day','Time','Number','Price','Name','Noun','Adjective'];
+
+const PAIRS=[[13,30],[14,40],[15,50],[16,60],[17,70],[18,80],[19,90],['£13','£30'],['£14.50','£40.50'],['2016','2060'],['Room 17','Room 70'],['15%','50%']];
+const SPOKEN={'13':'thirteen','30':'thirty','14':'fourteen','40':'forty','15':'fifteen','50':'fifty','16':'sixteen','60':'sixty','17':'seventeen','70':'seventy','18':'eighteen','80':'eighty','19':'nineteen','90':'ninety',
+ '£13':'thirteen pounds','£30':'thirty pounds','£14.50':'fourteen pounds fifty','£40.50':'forty pounds fifty','2016':'twenty sixteen','2060':'twenty sixty','Room 17':'room seventeen','Room 70':'room seventy','15%':'fifteen per cent','50%':'fifty per cent'};
+const SENT=['The answer is X.','It costs X.','Please write down X.','I said X.','That\'s X.'];
+
+const T4=[[13,30],[15,50],[16,60],[17,70],[18,80]];
+
+const CTX=[
+ {a:'£13.50',b:'£30.50',sa:'The replacement card costs thirteen pounds fifty.',sb:'The replacement card costs thirty pounds fifty.'},
+ {a:'6:15',b:'6:50',sa:'The gym opens at six fifteen.',sb:'The gym opens at six fifty.'},
+ {a:'13th May',b:'30th May',sa:'The course starts on the thirteenth of May.',sb:'The course starts on the thirtieth of May.'},
+ {a:'D17',b:'D70',sa:'The workshop is in room D seventeen.',sb:'The workshop is in room D seventy.'},
+ {a:'15%',b:'50%',sa:'Students get fifteen per cent off.',sb:'Students get fifty per cent off.'},
+ {a:'1914',b:'1940',sa:'The building opened in nineteen fourteen.',sb:'The building opened in nineteen forty.'},
+ {a:'£316',b:'£360',sa:'The annual fee is three hundred and sixteen pounds.',sb:'The annual fee is three hundred and sixty pounds.'},
+ {a:'7:45',b:'7:15',sa:'The bus leaves at a quarter to eight.',sb:'The bus leaves at a quarter past seven.'}];
+
+const PD={A:['£40.50','Room 13B','the 16th of July','7:45 p.m.','0161 870 3318','Saunders (spell it)'],
+          B:['£14.50','Room 30B','the 60th birthday','6:15 a.m.','0207 916 4450','Hughes (spell it)']};
+
+const FC=[['park','part'],['cost','cause'],['seat','seed'],['price','prize']];
+const FCX=[['back','bag'],['rice','rise'],['bet','bed'],['card','cart'],['fees','feet'],['place','plays']];
+const CARRIER=['Write the word X.','Number one: X.','The next word is X.','Listen: X.'];
+
+const DICT=[{w:'booked',s:'We booked the room yesterday.'},{w:'helmets',s:'All helmets are provided.'},{w:'discount',s:'You get a discount on Mondays.'},{w:'cards',s:'Bring your memory cards.'},
+ {w:'fixed',s:'The price is fixed for one year.'},{w:'asked',s:'She asked for a refund.'},{w:'ingredients',s:'All ingredients are included.'},{w:'prize',s:'The winner gets a prize.'}];
+const SOUNDS=['/t/','/d/','/s/','/z/','consonant clusters'];
+
+const VOCAB=[
+ {p:'Annual membership',ipa:'/ˈænjuəl ˈmembəʃɪp/',f:'Noun phrase',d:'A membership that lasts for one year.',ex:'An <b>annual</b> gym <b>membership</b> is usually more economical.',q:'What services would you pay for annually?',
+  c:[['If you join in March, when does it end?','Next March. It lasts one year.'],['Do you usually pay once or every month?','Usually once, for the whole year.']]},
+ {p:'Work out cheaper',ipa:'/wɜːk aʊt ˈtʃiːpə/',f:'Verb phrase',d:'To cost less after calculating the total expense.',ex:'Paying annually <b>works out cheaper</b> than paying monthly.',q:'Does cooking at home work out cheaper than eating out?',
+  c:[['Do we know this before or after we add up the total?','After. We calculate the total cost.'],['Is each single payment always lower?','No. The total is lower.']]},
+ {p:'Receive a discount',ipa:'/rɪˈsiːv ə ˈdɪskaʊnt/',f:'Verb + noun',d:'To pay less than the original price.',ex:'University students <b>receive a</b> 25% <b>discount</b>.',q:'Who should receive discounts on public transport?',
+  c:[['Do you pay the full price?','No, you pay less.'],['Who gives the discount: the customer or the business?','The business.']]},
+ {p:'Replacement fee',ipa:'/rɪˈpleɪsmənt fiː/',f:'Noun phrase',d:'An amount paid to replace something lost or damaged.',ex:'There is a <b>replacement fee</b> for lost access cards.',q:'Should customers pay a replacement fee for damaged equipment?',
+  c:[['Do you pay it when you join?','No. Only when something is lost or damaged.'],['What does the money pay for?','A new one.']]},
+ {p:'Be included in',ipa:'/bi ɪnˈkluːdɪd ɪn/',f:'Passive verb phrase',d:'To be provided as part of a price or service.',ex:'All ingredients <b>are included in</b> the course fee.',q:'What should be included in a gym membership?',
+  c:[['Do you pay extra for it?','No.'],['Is it part of the price?','Yes.']]},
+ {p:'Strongly recommend',ipa:'/ˈstrɒŋli ˌrekəˈmend/',f:'Adverb + verb',d:'To advise someone very firmly to do something.',ex:'We <b>strongly recommend</b> bringing your own helmet.',q:'What would you strongly recommend to a first-time visitor to Vietnam?',
+  c:[['Is it a rule?','No, it is advice.'],['Is the advice weak or firm?','Firm.']]},
+ {p:'Report a problem',ipa:'/rɪˈpɔːt ə ˈprɒbləm/',f:'Verb + noun',d:'To inform someone about an issue that needs attention.',ex:'Customers can <b>report a problem</b> through the mobile app.',q:'How do you normally report problems with online orders?',
+  c:[['Do you fix the problem yourself?','No. You tell someone about it.'],['Who could you report it to?','Staff, customer service, an app.']]},
+ {p:'Operate around the clock',ipa:'/ˈɒpəreɪt əˌraʊnd ðə ˈklɒk/',f:'Verb phrase',d:'To remain available 24 hours a day.',ex:'The customer helpline <b>operates around the clock</b>.',q:'Which public services should operate around the clock?',
+  c:[['Can I call at 3 a.m.?','Yes.'],['Does it close at night?','No.']]}];
+
+const GF=[['Paying for the whole year usually','than paying monthly.','works out cheaper'],['If you lose your membership card, you must pay a','.','replacement fee'],
+ ['All ingredients are','the course fee.','included in'],['Students can','of 25%.','receive a discount'],['The emergency helpline','.','operates around the clock'],['We','wearing a helmet when cycling.','strongly recommend']];
+const GFX=['annual membership','report a problem'];
+
+const DIST=[
+ {q:'Start time',a:['6:15','615','6.15'],l:[[0,'What time does the class start?'],[1,'It used to start at six thirty, but from next week it starts at six fifteen.']],
+  s:'B: It <s>used to start at six thirty</s>, but from next week it <b>starts at six fifteen</b>.'},
+ {q:'Monthly fee (£)',a:['35','£35'],l:[[0,'How much is the monthly fee?'],[1,'It\'s thirty pounds. Sorry, no, that\'s the old price. It\'s now thirty-five.']],
+  s:'B: <s>It\'s thirty pounds.</s> Sorry, no, that\'s the old price. It\'s now <b>thirty-five</b>.'},
+ {q:'Room',a:['D17','d 17'],l:[[0,'Which room are we in?'],[1,'Room D seventy. Oh, wait. They\'ve moved us to D seventeen.']],
+  s:'B: <s>Room D seventy.</s> Oh, wait. They\'ve moved us to <b>D seventeen</b>.'},
+ {q:'Meeting day',a:['Thursday','Thursdays'],l:[[0,'Do you still meet on Tuesdays?'],[1,'We did last term, but now it\'s Thursdays.']],
+  s:'B: <s>We did last term</s>, but now it\'s <b>Thursdays</b>.'},
+ {q:'Organiser\'s surname',a:['Bennett'],l:[[0,'How do you spell the organiser\'s name? B, E, N, E, T?'],[1,'No, it\'s B, E, double N, E, double T.']],
+  s:'A: <s>B, E, N, E, T?</s> B: No, it\'s <b>B, E, double N, E, double T</b>.'},
+ {q:'Maximum class size',a:['16','sixteen'],l:[[0,'How many people can join?'],[1,'We can take twenty in the hall, but the kitchen only fits sixteen, so the limit is sixteen.']],
+  s:'B: We can take <s>twenty</s> in the hall, but the kitchen only fits sixteen, so the limit is <b>sixteen</b>.'}];
+
+const ROLES={
+ r1:{title:'Fitness Centre Membership',
+  A:{role:'Receptionist',rows:[['Monthly fee','£30'],['Annual fee','£315'],['Student discount','15%'],['Replacement fee','£13'],['Opening time','6:15 a.m.'],['Manager','Bennett']],
+     task:'Introduce <b>two numerical distractors</b> by mentioning previous prices or policies. Clearly confirm the current information.',open:'Good morning. How can I help you?'},
+  B:{role:'Customer',task:'Ask questions, take notes and <b>confirm at least two</b> pieces of information.',
+     open:'Hi! I\'m interested in becoming a member. I was wondering if you could tell me a bit more about your membership options.'}},
+ r2:{title:'Weekend Photography Workshop',
+  A:{role:'Organiser',rows:[['Course fee','£80'],['Maximum capacity','18'],['Room','D17'],['Starting time','9:30 a.m.'],['Equipment','Tripod'],['Instructor','Mitchell']],
+     task:'Mention that the workshop <b>previously accepted 20 students</b> and <b>used Room D70</b>.',open:'Hello, Weekend Photography Workshop. How can I help?'},
+  B:{role:'Participant',task:'Ask for the missing details. Find out <b>what is included in the course fee</b> and whether any <b>equipment is recommended</b>.',
+     open:'Hi, I\'d like some information about the weekend workshop, please.'}}};
+const CRIT=['Information accuracy: at least 5/6 correct','Vocabulary: at least three target expressions','Interaction: asks for clarification naturally','Pronunciation: numbers and key consonants are clear'];
+const ERRS=['misheard number','missed final consonant','spelling mistake','lost concentration','wrote too slowly','distractor','word limit'];
+
+/* ============ BUILD: vocab slides ============ */
+const slot=$('#vocabSlot');
+VOCAB.forEach((v,i)=>{const s=document.createElement('section');s.className='slide';s.dataset.min='1';s.dataset.stage='Vocabulary Station (15\')';s.dataset.vocab=i;
+  const slug=v.p.toLowerCase().replace(/[^a-z]+/g,'-');
+  s.innerHTML=`<div class="head"><span class="vnum">VOCABULARY 0${i+1} / 08</span><span class="time">1 min</span></div>
+  <div class="vocab"><div style="display:grid;gap:14px">
+    <div><span class="form-tag">${v.f}</span><div class="vbig" style="margin-top:10px">${v.p}</div>
+      <div class="ipa">${v.ipa}<button class="play" title="Listen (synthetic voice)" data-say="${esc(v.p)}">🔊</button></div></div>
+    <div class="step vdef">${v.d}</div>
+    <div class="step vex">${v.ex}</div>
+    <div class="step vq"><span>SPEAKING</span>${v.q}</div>
+    <div class="tools"><button class="btn yel" data-step>Reveal next ▸</button><button class="btn ghost sm" data-unstep>Hide all</button></div>
+  </div>
+  <div style="display:grid;gap:12px">
+    <img class="vimg" alt="" src="img/${slug}.jpg" onerror="this.remove()">
+    <div class="card ccq t"><span class="vnum">CONCEPT CHECK</span>${v.c.map(c=>`<p>${c[0]}</p><div class="ans">${c[1]}</div>`).join('')}
+      <div class="tools"><button class="btn sm ghost" data-ccq>Show answers</button></div></div>
+  </div></div>
+  <template class="nt"><h3>${v.p} (about 75")</h3><p>Reveal: meaning → example → speaking question. Drill the phrase (🔊 or your model). Stress: ${v.ipa}.</p><p>Ask the CCQs (teacher mode), then the speaking question to one student. Push for a full B2 answer with a reason.</p><p>Picture (optional): add <code>img/${slug}.jpg</code>.</p></template>`;
+  slot.before(s)});
+slot.remove();
+$('#vList').innerHTML=VOCAB.map((v,i)=>`<div class="card"><span class="vnum">0${i+1}</span><h3>${v.p}</h3><p class="small muted">${v.f}</p></div>`).join('');
+
+/* ============ DECK ============ */
+const slides=$$('.slide');let cur=0;
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('on');cur=i;slides[cur].classList.add('on');slides[cur].scrollTop=0;
+  $('#count').textContent=`${cur+1} / ${slides.length}`;$('#prog').style.width=((cur+1)/slides.length*100)+'%';
+  $('#stageLbl').textContent=slides[cur].dataset.stage||'';const nt=slides[cur].querySelector('template.nt');$('#notes').innerHTML=nt?nt.innerHTML:'';ss.set('slide',cur);tmLoad();if(TTS)speechSynthesis.cancel()}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#tBtn').onclick=()=>{document.body.classList.toggle('teacher');$('#tBtn').classList.toggle('on')};
+$('#nBtn').onclick=()=>{$('#notes').classList.toggle('open');$('#nBtn').classList.toggle('on')};
+$('#fBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+document.addEventListener('keydown',e=>{if(document.body.classList.contains('solo'))return;if(e.target.matches('input,textarea,select')){if(e.key==='Escape')e.target.blur();return}
+  const k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);else if(k==='t'||k==='T')$('#tBtn').click();else if(k==='n'||k==='N')$('#nBtn').click();else if(k==='f'||k==='F')$('#fBtn').click();
+  else if(k==='r'||k==='R'){const b=slides[cur].querySelector('[data-step]');if(b)b.click()}});
+
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function countdown(clockEl,btn,secs,label){let left=secs,run=null;
+  const show=()=>{clockEl.textContent=(label?'⏱ ':'')+fmt(left);clockEl.classList.toggle('end',left===0&&secs>0);if(btn&&btn!==clockEl)btn.textContent=run?'❚❚ Pause':(btn.dataset.l||'▶ Start')};
+  const stop=()=>{clearInterval(run);run=null;if(btn)btn.classList.remove('on');show()};
+  const toggle=()=>{if(run)return stop();if(left===0)left=secs;run=setInterval(()=>{left=Math.max(0,left-1);show();if(left===0)stop()},1000);if(btn)btn.classList.add('on');show()};
+  const reset=s=>{stop();if(s!=null)secs=s;left=secs;show()};show();return{toggle,reset,stop}}
+const barT=countdown($('#tm'),$('#tm'),0,true);$('#tm').onclick=()=>barT.toggle();$('#tmReset').onclick=()=>barT.reset();
+function tmLoad(){barT.reset((+slides[cur].dataset.min||0)*60)}
+
+/* ============ GENERIC: reveal, steps, ccq, say ============ */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.say!=null){say(b.dataset.say)}
+  if(b.hasAttribute('data-step')){const st=$$('.step',b.closest('.slide')).find(x=>!x.classList.contains('show'));if(st)st.classList.add('show');if(!$$('.step',b.closest('.slide')).some(x=>!x.classList.contains('show')))b.textContent='All shown ✓'}
+  if(b.hasAttribute('data-unstep')){const sl=b.closest('.slide');$$('.step',sl).forEach(x=>x.classList.remove('show'));sl.querySelector('[data-step]').textContent='Reveal next ▸'}
+  if(b.hasAttribute('data-ccq')){$$('.ans',b.closest('.ccq')).forEach(x=>x.classList.toggle('show'))}
+  if(b.dataset.reveal){$$('.ans',$(b.dataset.reveal)).forEach(x=>x.classList.add('show'))}
+  if(b.dataset.clear){const r=$(b.dataset.clear);$$('.ans',r).forEach(x=>x.classList.remove('show'));$$('.ch',r).forEach(x=>x.classList.remove('sel'))}
+});
+
+/* ============ SHOWDOWN ============ */
+let sd={pair:PAIRS[0],t:0,n:0,shown:false};
+function sdNew(){sd.pair=pick(PAIRS);sd.t=Math.random()<.5?0:1;sd.n++;sd.shown=false;
+  $('#sdA').textContent=sd.pair[0];$('#sdB').textContent=sd.pair[1];$('#sdA').classList.remove('win');$('#sdB').classList.remove('win');
+  $('#sdHint').textContent='Say: '+sd.pair[sd.t];$('#sdRound').textContent='Round '+sd.n}
+$('#sdNew').onclick=sdNew;
+$('#sdSay').onclick=()=>{if(!sd.n)sdNew();const w=SPOKEN[String(sd.pair[sd.t])];say(pick(SENT).replace('X',w))};
+$('#sdRev').onclick=()=>{if(!sd.n)return;(sd.t?$('#sdB'):$('#sdA')).classList.add('win')};
+const sc=JSON.parse(ss.get('score')||'null')||[['Student 1',0],['Student 2',0],['Student 3',0],['Student 4',0]];
+function scDraw(){$('#score').innerHTML=sc.map((s,i)=>`<div><input value="${esc(s[0])}" data-i="${i}" aria-label="Name"><button class="m" data-m="${i}">−</button><b>${s[1]}</b><button data-p="${i}">+</button></div>`).join('');ss.set('score',JSON.stringify(sc))}
+$('#score').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p!=null)sc[b.dataset.p][1]++;if(b.dataset.m!=null)sc[b.dataset.m][1]=Math.max(0,sc[b.dataset.m][1]-1);scDraw()});
+$('#score').addEventListener('change',e=>{if(e.target.dataset.i!=null){sc[e.target.dataset.i][0]=e.target.value;scDraw()}});
+scDraw();
+
+/* ============ PRACTICE 1 ============ */
+function p1ctx(i){const [a,pre,b]=P1[i];return `${esc(a)} ${pre?'<b>'+pre+'</b> ':''}<b>${i+1}</b> ______ ${esc(b)}`}
+function head(i){return P1HEAD[i]?`<p style="font-weight:800;margin-top:6px">${P1HEAD[i]}</p>`:''}
+$('#p1pred').innerHTML=P1.map((r,i)=>head(i)+`<div class="fl"><span class="n">${i+1}</span><span class="ctx">${p1ctx(i)}</span>
+  <span class="types">${TYPES.map(t=>`<button class="ch">${t}</button>`).join('')}</span><div class="ans">Likely: ${P1TYPE[i]}</div></div>`).join('');
+$('#p1pred').addEventListener('click',e=>{const c=e.target.closest('.ch');if(!c)return;$$('.ch',c.parentElement).forEach(x=>x.classList.toggle('sel',x===c))});
+$('#p1form').innerHTML=P1.map((r,i)=>head(i)+`<div class="fl"><span class="n">${i+1}</span><span class="ctx">${p1ctx(i)}</span><input class="box" data-p1="${i}" aria-label="Answer ${i+1}"></div>`).join('');
+$$('[data-p1]').forEach(inp=>{inp.value=ss.get('p1-'+inp.dataset.p1)||'';inp.addEventListener('input',()=>ss.set('p1-'+inp.dataset.p1,inp.value))});
+function keyRows(el,key,mine){el.innerHTML=key.map((k,i)=>`<div class="fl" style="grid-template-columns:2.2em 1fr auto"><span class="n">${i+1}</span><span class="ctx">${mine?esc(mine(i)||'—'):''}</span>
+  <span class="ans ${k==null?'nokey':''}">${k==null?'Use the ISE key':esc(k)}</span></div>`).join('')}
+keyRows($('#p1key'),KEYS.p1,i=>ss.get('p1-'+i));
+$('#p1Show').onclick=()=>{keyRows($('#p1key'),KEYS.p1,i=>ss.get('p1-'+i));$$('#p1key .ans').forEach(a=>a.classList.add('show'));
+  if(KEYS.p1.every(k=>k!=null)){let n=0;KEYS.p1.forEach((k,i)=>{if(norm(ss.get('p1-'+i)||'')===norm(k))n++});$('#p1Score').textContent=`Typed answers on this screen: ${n}/10`}};
+const REF=['misheard number','missed final consonant','spelling mistake','lost concentration','wrote too slowly'];
+$('#p1Ref').innerHTML=REF.map(r=>`<label class="ck"><input type="checkbox">${r}</label>`).join('');
+
+/* ============ TASK 4 + CONTEXT + FINAL CONSONANTS (choice rows) ============ */
+function choiceRows(el,items,opts){/* items: [{a,b,sa,sb}] */
+  el.innerHTML=items.map((it,i)=>`<div class="pr" data-i="${i}"><span class="n" style="font-weight:800">${i+1}</span>
+   <button class="play" title="Play (synthetic voice)">🔊</button><span class="opts"><button class="opt" data-v="0">${esc(it.a)}</button><button class="opt" data-v="1">${esc(it.b)}</button></span>
+   <span class="muted small" data-fb></span></div>`).join('');
+  const st=items.map(()=>({t:Math.random()<.5?0:1,sel:null}));
+  el.onclick=e=>{const r=e.target.closest('.pr');if(!r)return;const i=+r.dataset.i,it=items[i];
+    if(e.target.closest('.play')){say(st[i].t?it.sb:it.sa)}
+    const o=e.target.closest('.opt');if(o){st[i].sel=+o.dataset.v;$$('.opt',r).forEach(x=>{x.classList.toggle('sel',x===o);x.classList.remove('right','wrong')});r.querySelector('[data-fb]').textContent=''}};
+  return{reveal(){let n=0;items.forEach((it,i)=>{const r=el.children[i];$$('.opt',r).forEach(x=>{const v=+x.dataset.v;x.classList.toggle('right',v===st[i].t);x.classList.toggle('wrong',v===st[i].sel&&v!==st[i].t)});
+      if(st[i].sel===st[i].t)n++;r.querySelector('[data-fb]').textContent='Heard: '+(st[i].t?it.b:it.a)});return n},
+    renew(){st.forEach(s=>{s.t=Math.random()<.5?0:1;s.sel=null});$$('.opt',el).forEach(x=>x.classList.remove('sel','right','wrong'));$$('[data-fb]',el).forEach(x=>x.textContent='')}}}
+const sent=w=>pick(SENT).replace('X',w);
+/* Task 4: tap to underline; 🔊 says one at random; per-row reveal via feedback */
+const t4=choiceRows($('#t4'),T4.map(p=>({a:p[0],b:p[1],sa:'Number: '+SPOKEN[p[0]]+'.',sb:'Number: '+SPOKEN[p[1]]+'.'})));
+$('#t4').insertAdjacentHTML('afterend','<div class="tools" style="margin-top:6px"><button class="btn yel sm" id="t4Rev">Reveal (synthetic clips)</button><button class="btn ghost sm" id="t4New">New set</button></div>');
+$('#t4Rev').onclick=()=>t4.reveal();$('#t4New').onclick=()=>t4.renew();
+let ctxSet=shuffle(CTX).slice(0,6);let ctxR=choiceRows($('#ctxNums'),ctxSet);
+$('#ctxRev').onclick=()=>{$('#ctxScore').textContent=`${ctxR.reveal()} / ${ctxSet.length} correct`};
+$('#ctxNew').onclick=()=>{ctxSet=shuffle(CTX).slice(0,6);ctxR=choiceRows($('#ctxNums'),ctxSet);$('#ctxScore').textContent=''};
+const fcItems=a=>a.map(p=>({a:p[0],b:p[1],sa:pick(CARRIER).replace('X',p[0]),sb:pick(CARRIER).replace('X',p[1])}));
+const fc1=choiceRows($('#t52'),fcItems(FC));let fcxSet=shuffle(FCX).slice(0,4),fc2=choiceRows($('#t52x'),fcItems(fcxSet));
+$('#fcRev').onclick=()=>{$('#fcScore').textContent=`${fc1.reveal()+fc2.reveal()} / 8 correct`};
+$('#fcNew').onclick=()=>{fc1.renew();fcxSet=shuffle(FCX).slice(0,4);fc2=choiceRows($('#t52x'),fcItems(fcxSet));$('#fcScore').textContent=''};
+
+/* ============ PAIR DICTATION ============ */
+$$('[data-pd]').forEach(b=>b.onclick=()=>{const on=!b.classList.contains('on');$$('[data-pd]').forEach(x=>x.classList.remove('on'));
+  if(!on){$('#pdView').className='cover';$('#pdView').textContent='Choose a list. Only one list is shown at a time.';return}
+  b.classList.add('on');const L=PD[b.dataset.pd];$('#pdView').className='rcard'+(b.dataset.pd==='B'?' b':'');
+  $('#pdView').innerHTML=`<span class="tag">STUDENT ${b.dataset.pd} · READ ALOUD</span><table class="tb">${L.map((x,i)=>`<tr><td style="width:2em;font-weight:800">${i+1}</td><td style="font-size:1.3em;font-weight:700">${esc(x)}</td></tr>`).join('')}</table>`});
+
+/* ============ DICTATION ============ */
+$('#dict').innerHTML=DICT.map((d,i)=>`<div class="fl" style="grid-template-columns:2.2em auto 1fr auto"><span class="n">${i+1}</span><button class="play" data-d="${i}" title="Play (synthetic voice)">🔊</button>
+  <input class="box" data-di="${i}" aria-label="Word ${i+1}" autocomplete="off" spellcheck="false"><span class="ans">${d.w}</span></div>`).join('');
+$('#dict').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){const d=DICT[b.dataset.d];say(`${d.w}. ${d.s} ${d.w}.`,.85)}});
+$('#dictChk').onclick=()=>{let n=0;$$('[data-di]').forEach(inp=>{const ok=norm(inp.value)===DICT[inp.dataset.di].w;if(ok)n++;inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok)});$$('#dict .ans').forEach(a=>a.classList.add('show'));$('#dictScore').textContent=`${n} / ${DICT.length}`};
+$('#dictRst').onclick=()=>{$$('[data-di]').forEach(i=>{i.value='';i.classList.remove('ok','no')});$$('#dict .ans').forEach(a=>a.classList.remove('show'));$('#dictScore').textContent=''};
+$('#selfDx').innerHTML=SOUNDS.map(s=>`<label class="ck"><input type="checkbox">${s}</label>`).join('');
+
+/* ============ GAP FILL ============ */
+let gfSel=null;
+function gfBuild(){gfSel=null;$('#gfBank').innerHTML=shuffle(GF.map(g=>g[2]).concat(GFX)).map(w=>`<span class="tile" tabindex="0">${w}</span>`).join('');
+  $('#gf').innerHTML=GF.map((g,i)=>`<p><b>${i+1}.</b> ${esc(g[0])} <span class="gap" data-g="${i}" tabindex="0"></span> ${esc(g[1])}</p>`).join('');$('#gfScore').textContent=''}
+$('#gfBank').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;$$('.tile').forEach(x=>x.classList.toggle('sel',x===t&&!t.classList.contains('sel')));gfSel=t.classList.contains('sel')?t:null});
+$('#gf').addEventListener('click',e=>{const g=e.target.closest('.gap');if(!g)return;g.classList.remove('ok','no');
+  if(g.textContent){const back=$$('#gfBank .tile').find(t=>t.textContent===g.textContent&&t.classList.contains('used'));if(back)back.classList.remove('used');g.textContent='';}
+  if(gfSel){g.textContent=gfSel.textContent;gfSel.classList.add('used');gfSel.classList.remove('sel');gfSel=null}});
+$('#gfChk').onclick=()=>{let n=0;$$('.gap').forEach(g=>{const ok=g.textContent===GF[g.dataset.g][2];if(ok)n++;g.classList.toggle('ok',ok);g.classList.toggle('no',!ok&&!!g.textContent)});$('#gfScore').textContent=`${n} / 6 correct`};
+$('#gfRst').onclick=gfBuild;gfBuild();
+
+/* ============ DISTRACTORS ============ */
+$('#dist').innerHTML=DIST.map((d,i)=>`<div class="di"><button class="play" data-x="${i}" title="Play (synthetic voices)">🔊</button><span class="q">${i+1}. ${esc(d.q)}</span>
+  <input class="box" data-xi="${i}" autocomplete="off" spellcheck="false" aria-label="${esc(d.q)}"><span class="ans">${esc(d.a[0])}</span><div class="scr">${d.s}</div></div>`).join('');
+$('#dist').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b)sayLines(DIST[b.dataset.x].l)});
+$('#distChk').onclick=()=>{let n=0;$$('[data-xi]').forEach(inp=>{const ok=DIST[inp.dataset.xi].a.map(norm).includes(norm(inp.value));if(ok)n++;inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok)});$$('#dist .ans').forEach(a=>a.classList.add('show'));$('#distScore').textContent=`${n} / ${DIST.length}`};
+$('#distScr').onclick=()=>$$('#dist .scr').forEach(s=>s.classList.toggle('show'));
+
+/* ============ ROLE CARDS ============ */
+function cardHTML(r,who){const R=ROLES[r],C=R[who],rows=(who==='A'?C.rows:R.A.rows);
+  return `<div class="rcard ${who==='B'?'b':''}"><span class="tag">STUDENT ${who} · ${who==='A'?'CONFIDENTIAL INFORMATION':'INFORMATION TO COLLECT'}</span>
+  <h3>${R.title} · ${C.role}</h3>
+  <table class="tb"><tr><th>Item</th><th>${who==='A'?'Details':'Answer'}</th>${who==='B'?'<th>Confirmed?</th>':''}</tr>
+  ${rows.map(x=>`<tr><td style="font-weight:700">${x[0]}</td><td>${who==='A'?`<span style="font-size:1.15em;font-weight:800">${x[1]}</span>`:'<input aria-label="'+x[0]+'">'}</td>${who==='B'?'<td><input type="checkbox" style="width:20px;height:20px;accent-color:var(--ink)"></td>':''}</tr>`).join('')}</table>
+  <p class="task">${C.task}</p><p class="small"><b>${who==='A'?'You start':'You say'}:</b> <i>"${C.open}"</i></p>
+  <p class="small muted">Use 3 target expressions and 2 clarification questions. Don't show this card to your partner.</p></div>`}
+const link=(r,w)=>location.href.split('#')[0]+'#card='+r+w;
+$$('[data-round]').forEach(sl=>{const r=sl.dataset.round,R=ROLES[r];
+  sl.querySelector('.rp').innerHTML=`<div class="row" style="align-items:center"><span class="timerbox"><span class="clock">5:00</span><button class="btn sm" data-l="▶ Start 5'">▶ Start 5'</button><button class="btn ghost sm">↺</button></span>
+    <button class="btn ghost sm" data-print>🖨 Print role cards</button>
+    <span class="t flex tools"><button class="btn ghost sm" data-copy="A">Copy link: card A</button><button class="btn ghost sm" data-copy="B">Copy link: card B</button></span></div>
+   <div class="roles" style="margin-top:12px"><button class="rbtn" data-card="A"><b>Student A · ${R.A.role}</b><span>Student B looks away</span></button><button class="rbtn" data-card="B"><b>Student B · ${R.B.role}</b><span>Student A looks away</span></button></div>
+   <div class="cv cover" style="margin-top:12px">Only one card is shown at a time. Click a card, or open your own card on your phone.</div>
+   <div class="card" style="margin-top:12px"><div class="head"><h3>Information-accuracy check</h3><button class="btn yel sm" data-acc>Show correct information</button></div>
+   <table class="tb acc"><tr><th>Item</th><th>Correct</th><th>Pair 1</th><th>Pair 2</th></tr>
+   ${R.A.rows.map(x=>`<tr><td>${x[0]}</td><td><span class="key">${x[1]}</span></td><td><input type="checkbox" data-p="1"></td><td><input type="checkbox" data-p="2"></td></tr>`).join('')}
+   <tr><td><b>Total</b></td><td></td><td class="tot" data-t="1">0/6</td><td class="tot" data-t="2">0/6</td></tr></table></div>`;
+  const clk=sl.querySelector('.clock'),bt=sl.querySelector('.timerbox .btn'),rs=sl.querySelectorAll('.timerbox .btn')[1];const T=countdown(clk,bt,300);bt.onclick=()=>T.toggle();rs.onclick=()=>T.reset();
+  const cv=sl.querySelector('.cv');
+  $$('[data-card]',sl).forEach(b=>b.onclick=()=>{const on=!b.classList.contains('on');$$('[data-card]',sl).forEach(x=>x.classList.remove('on'));
+    if(on){b.classList.add('on');cv.className='cv';cv.innerHTML=cardHTML(r,b.dataset.card)}else{cv.className='cv cover';cv.textContent='Only one card is shown at a time. Click a card, or open your own card on your phone.'}});
+  $$('[data-copy]',sl).forEach(b=>b.onclick=()=>copy(link(r,b.dataset.copy),b));
+  sl.querySelector('[data-print]').onclick=()=>{$('#printArea').innerHTML=['r1','r2'].map(x=>cardHTML(x,'A')+cardHTML(x,'B')).join('');window.print()};
+  sl.querySelector('[data-acc]').onclick=e=>{sl.querySelector('.acc').classList.toggle('show')};
+  sl.querySelector('.acc').addEventListener('change',()=>{['1','2'].forEach(p=>{sl.querySelector(`[data-t="${p}"]`).textContent=$$(`[data-p="${p}"]:checked`,sl).length+'/6'})});
+});
+$('#crit').innerHTML=`<tr><th>Criterion</th>${[1,2,3,4].map(i=>`<th style="text-align:center"><input value="${esc(sc[i-1][0])}" style="border:0;width:7em;text-align:center;font-weight:700;background:transparent"></th>`).join('')}</tr>`+
+  CRIT.map(c=>`<tr><td>${c}</td>${[1,2,3,4].map(()=>'<td style="text-align:center"><input type="checkbox" style="width:20px;height:20px;accent-color:var(--ok)"></td>').join('')}</tr>`).join('');
+
+/* ============ PRACTICE 3 ============ */
+const STRAT=['teen vs -ty distinction','final consonant awareness','careful spelling','fast number recognition','watch for corrections'];
+$('#p3strat').innerHTML=STRAT.map(s=>`<label class="ck"><input type="checkbox">${s}</label>`).join('');
+const p3T=countdown($('#p3clk'),$('#p3go'),720);$('#p3go').onclick=()=>p3T.toggle();$('#p3rs').onclick=()=>p3T.reset();
+keyRows($('#p3key'),KEYS.p3);
+$('#p3Show').onclick=()=>$$('#p3key .ans').forEach(a=>a.classList.add('show'));
+
+/* ============ ERROR MAP ============ */
+let em=JSON.parse(ss.get('em')||'null')||Array.from({length:5},()=>['','','','','','']);
+function emDraw(){$('#em').innerHTML=`<tr><th>Question</th><th>My answer</th><th>Correct answer</th><th>Error type</th><th>Cause</th><th>Note</th></tr>`+
+  em.map((r,i)=>`<tr>${r.map((v,j)=>`<td>${j===3?`<select data-r="${i}" data-c="3"><option value=""></option>${ERRS.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`:`<input data-r="${i}" data-c="${j}" value="${esc(v)}">`}</td>`).join('')}</tr>`).join('');emTally()}
+function emTally(){const c={};em.forEach(r=>{if(r[3])c[r[3]]=(c[r[3]]||0)+1});$('#emTally').innerHTML=Object.keys(c).length?Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span>${k} <b>×${v}</b></span>`).join(''):'<span class="muted">none yet</span>';ss.set('em',JSON.stringify(em))}
+$('#em').addEventListener('input',e=>{const t=e.target;if(t.dataset.r==null)return;em[t.dataset.r][t.dataset.c]=t.value;emTally()});
+$('#emAdd').onclick=()=>{em.push(['','','','','','']);emDraw()};emDraw();
+$('#impr').innerHTML=['number recognition','final consonant perception','spelling accuracy','listening concentration','writing speed'].map(s=>`<label class="ck"><input type="checkbox">${s}</label>`).join('');
+
+/* ============ SOLO CARD (a student's own phone) ============ */
+function solo(){const m=location.hash.match(/^#card=(r[12])([AB])$/);if(!m){document.body.classList.remove('solo');return false}
+  document.body.classList.add('solo');$('#solo').innerHTML=`<p class="stage" style="margin-bottom:10px">LAB 6 · Speaking Station</p>`+cardHTML(m[1],m[2]);return true}
+window.addEventListener('hashchange',()=>{if(!solo())go(cur)});
+if(!solo()){go(Math.min(+ss.get('slide')||0,slides.length-1))}
+</script>
+</body>
+</html>

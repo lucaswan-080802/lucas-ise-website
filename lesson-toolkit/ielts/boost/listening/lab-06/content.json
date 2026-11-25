@@ -1,0 +1,44 @@
+{
+  "lesson": {
+    "number": "L6",
+    "title": "Micro-decoding & *number accuracy*",
+    "subtitle": "Teen vs -ty numbers, final consonants, distractors and form completion",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "magnets", "listentype"],
+  "settings": { "flashcards": { "mixed": true }, "magnets": { "uses": "magnetSentences" } },
+  "vocab": [
+    { "word": "annual membership", "meaning_vi": "gói thành viên theo năm", "definition_en": "A membership that lasts for one year. /ˈænjuəl ˈmembəʃɪp/", "example": "An annual gym membership is usually more economical." },
+    { "word": "work out cheaper", "meaning_vi": "tính ra rẻ hơn", "definition_en": "To cost less after calculating the total expense. /wɜːk aʊt ˈtʃiːpə/", "example": "Paying annually works out cheaper than paying monthly." },
+    { "word": "receive a discount", "meaning_vi": "được giảm giá", "definition_en": "To pay less than the original price. /rɪˈsiːv ə ˈdɪskaʊnt/", "example": "University students receive a 25% discount." },
+    { "word": "replacement fee", "meaning_vi": "phí thay thế / làm lại", "definition_en": "An amount paid to replace something lost or damaged. /rɪˈpleɪsmənt fiː/", "example": "There is a replacement fee for lost access cards." },
+    { "word": "be included in", "meaning_vi": "được bao gồm trong", "definition_en": "To be provided as part of a price or service. /bi ɪnˈkluːdɪd ɪn/", "example": "All ingredients are included in the course fee." },
+    { "word": "strongly recommend", "meaning_vi": "đặc biệt khuyên", "definition_en": "To advise someone very firmly to do something. /ˈstrɒŋli ˌrekəˈmend/", "example": "We strongly recommend bringing your own helmet." },
+    { "word": "report a problem", "meaning_vi": "báo cáo sự cố", "definition_en": "To inform someone about an issue that needs attention. /rɪˈpɔːt ə ˈprɒbləm/", "example": "Customers can report a problem through the mobile app." },
+    { "word": "operate around the clock", "meaning_vi": "hoạt động 24/7", "definition_en": "To remain available 24 hours a day. /ˈɒpəreɪt əˌraʊnd ðə ˈklɒk/", "example": "The customer helpline operates around the clock." }
+  ],
+  "magnetSentences": [
+    { "full": "Paying annually works out cheaper than paying monthly.", "gapWord": "cheaper" },
+    { "full": "Full-time students receive a discount on all courses.", "gapWord": "discount" },
+    { "full": "There is a replacement fee for lost membership cards.", "gapWord": "replacement" },
+    { "full": "All ingredients are included in the course fee.", "gapWord": "included" },
+    { "full": "We strongly recommend bringing your own helmet.", "gapWord": "recommend" },
+    { "full": "The customer helpline operates around the clock.", "gapWord": "clock" }
+  ],
+  "listening": [
+    { "task": "Type the annual fee (number only).", "say": "The annual membership costs three hundred and fifteen pounds.", "unit": "£", "answer": "315", "alt": ["£315", "315 pounds"] },
+    { "task": "Type the date the course starts (e.g. 4 June).", "say": "The course starts on the thirteenth of May.", "answer": "13 May", "alt": ["13th May", "May 13", "May 13th", "13/5"] },
+    { "task": "Type the room number.", "say": "The workshop is in Room D seventeen, on the second floor.", "answer": "D17", "alt": ["d 17", "room d17"] },
+    { "task": "Type the manager's surname.", "say": "The manager's surname is Bennett. That's B, E, double N, E, double T.", "answer": "Bennett" },
+    { "task": "Type the student discount (number only).", "say": "Students receive a fifteen per cent discount.", "unit": "%", "answer": "15", "alt": ["15%", "15 percent", "15 per cent"] },
+    { "task": "Type the replacement fee (number only).", "say": "If you lose your card, the replacement fee is thirteen pounds fifty.", "unit": "£", "answer": "13.50", "alt": ["£13.50", "13,50", "1350"] },
+    { "task": "Type the opening time (e.g. 7:45).", "say": "The centre opens at six fifteen in the morning.", "answer": "6:15", "alt": ["6.15", "6:15 am", "6.15 am", "615"] },
+    { "task": "Type the instructor's surname.", "say": "Your instructor is Mr Mitchell. M, I, T, C, H, E, double L.", "answer": "Mitchell" },
+    { "task": "Type the word you hear. Listen to the final sound.", "say": "The winner receives a prize.", "answer": "prize", "tip": "Prize ends in /z/; price ends in /s/." },
+    { "task": "Type the word you hear. Listen to the final sound.", "say": "Plant the seed in spring.", "answer": "seed", "tip": "Seed ends in /d/; seat ends in /t/." }
+  ]
+}

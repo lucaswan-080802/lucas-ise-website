@@ -1,0 +1,291 @@
+{
+  "lesson": {
+    "number": "CT",
+    "title": "Generalist or *specialist*?",
+    "subtitle": "Decide who to hire with Depth → Breadth → Context",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "matchup",
+    "reading",
+    "complete",
+    "quiz",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "matchup": {
+      "meaning": "definition_en"
+    },
+    "speaking": {
+      "seconds": 60,
+      "record": true
+    }
+  },
+  "vocab": [
+    {
+      "word": "generalist",
+      "meaning_vi": "người hiểu biết nhiều lĩnh vực",
+      "definition_en": "Someone with knowledge in many different areas.",
+      "example": "A generalist doctor considers a patient's overall health."
+    },
+    {
+      "word": "specialist",
+      "meaning_vi": "chuyên gia (trong một lĩnh vực)",
+      "definition_en": "Someone with deep knowledge in one particular area.",
+      "example": "A heart specialist treats patients with heart problems."
+    },
+    {
+      "word": "expertise",
+      "meaning_vi": "chuyên môn sâu",
+      "definition_en": "Advanced knowledge or skill in a subject.",
+      "example": "Heart surgery requires medical expertise."
+    },
+    {
+      "word": "versatility",
+      "meaning_vi": "sự đa năng",
+      "definition_en": "The ability to adapt to different tasks or situations.",
+      "example": "Her versatility allows her to serve customers and manage the café's finances."
+    },
+    {
+      "word": "collaboration",
+      "meaning_vi": "sự hợp tác",
+      "definition_en": "Working together with others to achieve a goal.",
+      "example": "Collaboration between doctors and nurses improves patient care."
+    },
+    {
+      "word": "adaptability",
+      "meaning_vi": "khả năng thích nghi",
+      "definition_en": "The ability to adjust successfully to new situations.",
+      "example": "Adaptability helps nurses adjust to new responsibilities."
+    }
+  ],
+  "reading": [
+    {
+      "title": "Why Hospitals Need More Generalist Doctors and Specialist Nurses",
+      "level": "B1–B2",
+      "source": "Adapted from Don Campbell (2014), The Conversation",
+      "passage": [
+        "Modern medicine helps people live longer. However, as people get older, they are more likely to develop several health problems at the same time. This creates new challenges for hospitals.",
+        "Traditionally, a specialist doctor focused on one area of medicine, such as heart disease. Their expertise is extremely valuable when a patient needs a particular treatment.",
+        "However, an older patient may have diabetes, heart disease and other illnesses at the same time. In this situation, a generalist doctor can use their broad medical knowledge to understand the patient's overall health. Their versatility allows them to manage different health problems.",
+        "Nurses also have an important role. With additional training, specialist nurses can perform certain medical procedures and help patients manage long-term illnesses. This requires adaptability, as healthcare professionals need to adjust to changing responsibilities.",
+        "Effective collaboration between doctors and nurses can help hospitals provide better-organized care.",
+        "The author argues that hospitals need more generalist doctors and more nurses trained for specialized responsibilities. The goal is to build a healthcare team with the right combination of broad knowledge and deep expertise."
+      ],
+      "multipleChoice": [
+        {
+          "prompt": "Why are hospitals facing new challenges?",
+          "options": [
+            "Older patients often have several illnesses at the same time.",
+            "Hospitals have too many doctors.",
+            "Modern medicine is becoming less effective.",
+            "Nurses do not want more training."
+          ],
+          "answer": 0,
+          "evidence": "they are more likely to develop several health problems at the same time"
+        },
+        {
+          "prompt": "What can a generalist doctor do for an older patient?",
+          "options": [
+            "Understand the patient's overall health",
+            "Perform only heart surgery",
+            "Replace all the nurses",
+            "Train specialist nurses"
+          ],
+          "answer": 0,
+          "evidence": "understand the patient's overall health"
+        },
+        {
+          "prompt": "With additional training, what can specialist nurses do?",
+          "options": [
+            "Perform certain medical procedures",
+            "Manage the hospital's finances",
+            "Become heart surgeons",
+            "Work without any doctors"
+          ],
+          "answer": 0,
+          "evidence": "specialist nurses can perform certain medical procedures"
+        },
+        {
+          "prompt": "What does the author recommend?",
+          "options": [
+            "More generalist doctors and more nurses trained for specialized responsibilities",
+            "Removing all specialist doctors",
+            "Fewer nurses and more specialist doctors",
+            "Hiring only generalists"
+          ],
+          "answer": 0,
+          "evidence": "hospitals need more generalist doctors and more nurses trained for specialized responsibilities"
+        }
+      ],
+      "vocabMatch": [
+        {
+          "word": "specialist",
+          "meaning": "someone with deep knowledge in one particular area",
+          "evidence": "a specialist doctor focused on one area of medicine"
+        },
+        {
+          "word": "expertise",
+          "meaning": "advanced knowledge or skill in a subject",
+          "evidence": "Their expertise is extremely valuable"
+        },
+        {
+          "word": "generalist",
+          "meaning": "someone with knowledge in many different areas",
+          "evidence": "a generalist doctor can use their broad medical knowledge"
+        },
+        {
+          "word": "versatility",
+          "meaning": "the ability to adapt to different tasks or situations",
+          "evidence": "Their versatility allows them to manage different health problems"
+        },
+        {
+          "word": "adaptability",
+          "meaning": "the ability to adjust successfully to new situations",
+          "evidence": "This requires adaptability"
+        },
+        {
+          "word": "collaboration",
+          "meaning": "working together with others to achieve a goal",
+          "evidence": "Effective collaboration between doctors and nurses"
+        }
+      ],
+      "shortAnswer": [
+        {
+          "prompt": "Why might a specialist not always be the best person to manage a patient with several illnesses?",
+          "model": "A specialist focuses on one area, so they may not look at all of the patient's illnesses and overall health. A generalist can consider everything together.",
+          "evidence": "an older patient may have diabetes, heart disease and other illnesses at the same time"
+        }
+      ],
+      "selfCheck": [
+        "I can explain the difference between a generalist and a specialist.",
+        "I can find the six target words in the text and explain them."
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "full": "A small business needs a generalist who understands different areas of business.",
+      "gapWord": "generalist"
+    },
+    {
+      "full": "For heart surgery, you should consult a specialist.",
+      "gapWord": "specialist"
+    },
+    {
+      "full": "Building advanced computer chips requires technical expertise.",
+      "gapWord": "expertise"
+    },
+    {
+      "full": "Her versatility allows her to work in sales, marketing and customer service.",
+      "gapWord": "versatility"
+    },
+    {
+      "full": "Good collaboration between departments helps a company achieve its goals.",
+      "gapWord": "collaboration"
+    },
+    {
+      "full": "Employees need adaptability when their company introduces new technology.",
+      "gapWord": "adaptability"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "A ___ doctor considers a patient's overall health.",
+      "options": [
+        "generalist",
+        "specialist",
+        "expertise",
+        "collaboration"
+      ],
+      "answer": "generalist",
+      "explanation": "A *generalist* knows about many areas, so they look at the whole patient."
+    },
+    {
+      "prompt": "Heart surgery requires medical ___.",
+      "options": [
+        "versatility",
+        "expertise",
+        "generalist",
+        "adaptability"
+      ],
+      "answer": "expertise",
+      "explanation": "*Expertise* = advanced knowledge or skill. It is uncountable: no *an*, no *-s*."
+    },
+    {
+      "prompt": "Is basic knowledge enough to be called *expertise*?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "explanation": "Expertise means *advanced* knowledge or skill."
+    },
+    {
+      "prompt": "A worker can cook, serve customers and manage the finances. This shows ___.",
+      "options": [
+        "versatility",
+        "adaptability",
+        "collaboration",
+        "expertise"
+      ],
+      "answer": "versatility",
+      "explanation": "*Versatility* = a variety of abilities."
+    },
+    {
+      "prompt": "A worker quickly learns to use a new ordering system. This shows ___.",
+      "options": [
+        "versatility",
+        "adaptability",
+        "specialist",
+        "expertise"
+      ],
+      "answer": "adaptability",
+      "explanation": "*Adaptability* = adjusting when something changes."
+    },
+    {
+      "prompt": "___ between doctors and nurses improves patient care.",
+      "options": [
+        "Collaboration",
+        "Expertise",
+        "Specialist",
+        "Versatility"
+      ],
+      "answer": "Collaboration",
+      "explanation": "*Collaboration* = working together to achieve a goal."
+    },
+    {
+      "prompt": "You need heart surgery. Which framework question matters most?",
+      "options": [
+        "Depth: Does this task require deep expertise?",
+        "Breadth: Would broad knowledge create more value?"
+      ],
+      "answer": 0,
+      "explanation": "Heart surgery needs *deep expertise*, so a specialist is usually the better choice."
+    },
+    {
+      "prompt": "A small café can hire only one person. Who is usually more useful?",
+      "options": [
+        "Someone who can make drinks, serve customers and run social media",
+        "A barista who only makes excellent coffee"
+      ],
+      "answer": 0,
+      "explanation": "A small business with a limited budget needs *breadth*, so the versatile employee usually fits the context better."
+    }
+  ],
+  "speakingPrompts": [
+    "Is it better to be a generalist or a specialist? Give one reason and one example.",
+    "Think about your job or your studies. Do you need more depth or more breadth? Why?",
+    "Your company can hire one person: an AI engineer or a product manager. Who would you choose? Use Depth, Breadth and Context.",
+    "Describe a time when you had to show adaptability. What changed, and how did you adjust?",
+    "Which qualities will become more valuable in the future? Explain your opinion."
+  ]
+}

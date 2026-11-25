@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generalist or Specialist? · ISE Critical Thinking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   ISE TOKENS (ISE Classroom palette — no blue)
+   =========================================== */
+:root{
+  --ink:#1E201F; --ink2:#454847; --mute:#5E6160; --line:#DCDEDD; --line2:#EAECEB; --panel:#F4F5F5;
+  --yellow:#F6CC16; --yellow-soft:#FCEBA3; --cream:#FFFBEA; --cream2:#FEF6DA; --gold:#B08C06; --gold-dk:#7A6104;
+  --ok:#3E9C5E; --ok-l:#EDF7F0; --bad:#D2483B; --bad-l:#FBEDEB;
+  --stage-bg:#E9EAE9; --slide-bg:#FFFFFF;
+  --ease:cubic-bezier(.16,.84,.44,1);
+  --bar-h:56px;
+}
+
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck-controls,.bar,#notes{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ===========================================
+   BASE
+   =========================================== */
+*{box-sizing:border-box}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.35}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+textarea{font:inherit;color:var(--ink)}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.deck-viewport{bottom:var(--bar-h)}
+
+.slide{padding:64px 110px 70px;transition:opacity .28s var(--ease)}
+.slide.cover{background:var(--cream)}
+.slide.active .rise{animation:rise .42s var(--ease) both}
+.slide.active .rise.d1{animation-delay:.06s}.slide.active .rise.d2{animation-delay:.12s}.slide.active .rise.d3{animation-delay:.18s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* Header grammar */
+.tag{display:inline-flex;align-items:center;gap:12px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:26px;letter-spacing:.08em;text-transform:uppercase;padding:9px 22px;border-radius:999px;white-space:nowrap}
+.tag.ink{background:var(--ink);color:var(--yellow)}
+.tag.line{background:#fff;border:3px solid var(--ink)}
+.hdr{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.hdr .right{margin-left:auto;display:flex;gap:12px;align-items:center}
+.ttl{font-size:76px;font-weight:800;line-height:1.08;letter-spacing:-.015em}
+.ttl em{font-style:normal;color:var(--gold)}
+.lead{font-size:40px;line-height:1.4;color:var(--ink2);font-weight:500}
+.mut{color:var(--mute)}
+.hl{background:var(--yellow);padding:0 .18em;border-radius:.18em;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.chip{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 20px;font-size:28px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.chip.fict{border-color:var(--gold);color:var(--gold-dk);background:var(--cream)}
+
+.card{background:#fff;border:2px solid var(--line2);border-radius:36px;box-shadow:0 12px 30px rgba(30,32,31,.08)}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:44px;flex:none}
+.disc.ink{background:var(--ink);color:var(--yellow)}
+.band{background:var(--yellow);border-radius:30px;padding:26px 40px;font-size:46px;font-weight:700;display:flex;align-items:center;gap:24px}
+.band.ink{background:var(--ink);color:#fff}
+.band.ink b{color:var(--yellow)}
+
+/* Buttons inside slides */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-weight:700;font-size:28px;padding:14px 28px;border-radius:999px;transition:background .2s,transform .12s}
+.btn:hover{background:var(--ink2)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--ink);border:3px solid var(--ink)}
+.btn.ghost:hover{background:var(--cream2)}
+.btn.y{background:var(--yellow);color:var(--ink)}
+.btn.y:hover{background:#F9D84E}
+.btn.sm{font-size:24px;padding:9px 20px}
+.btn:disabled{opacity:.35;cursor:default}
+
+/* Photos with offline fallback */
+.pic{position:relative;overflow:hidden;border-radius:30px;background:var(--cream2)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;max-width:none;max-height:none}
+.pic.off img{visibility:hidden}
+.pic.off::after{content:attr(data-alt);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;font-size:28px;font-weight:700;color:var(--gold-dk)}
+.credit{font-size:22px;color:var(--mute)}
+
+/* Click-to-reveal answer (generic) */
+.ra{display:flex;align-items:flex-start;gap:16px}
+.ra-btn{flex:none;background:#fff;border:3px solid var(--ink);border-radius:999px;font-weight:700;font-size:24px;padding:8px 20px;white-space:nowrap}
+.ra-btn:hover{background:var(--cream2)}
+.ra-txt{visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .25s var(--ease),transform .25s var(--ease);font-weight:700;background:var(--cream2);border-left:8px solid var(--yellow);border-radius:14px;padding:8px 20px}
+.ra.open .ra-txt{visibility:visible;opacity:1;transform:none}
+.ra.open .ra-btn{background:var(--yellow);border-color:var(--yellow)}
+
+/* Teacher-only */
+.t-only{display:none!important}
+body.teacher .t-only{display:flex!important}
+body.teacher span.t-only{display:inline-flex!important}
+.tkey{background:var(--ok-l);border:3px dashed var(--ok);color:#24603A;border-radius:22px;padding:14px 24px;font-size:28px;font-weight:700;align-items:center;gap:14px}
+
+.sticker{position:absolute;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none}
+
+/* ===========================================
+   1 · COVER
+   =========================================== */
+.cover-grid{display:grid;grid-template-columns:1fr 640px;height:100%;margin:-64px -110px -70px;}
+.cover-l{padding:70px 90px 70px 110px;display:flex;flex-direction:column;position:relative}
+.cover-l .logo{height:96px;width:auto;align-self:flex-start}
+.cover-l .tag{align-self:flex-start;margin-top:70px}
+.cover-t{font-size:118px;font-weight:800;line-height:1.02;letter-spacing:-.02em;margin-top:30px}
+.cover-t em{font-style:normal;color:var(--gold)}
+.cover-s{font-size:46px;font-weight:500;color:var(--ink2);margin-top:30px;line-height:1.3;max-width:1000px}
+.cover-meta{display:flex;gap:14px;margin-top:auto;padding-left:190px}
+.cover-r{background:var(--yellow);padding:70px 56px;display:flex;flex-direction:column;gap:30px;justify-content:center}
+.cover-r .pic{height:330px;border:8px solid #fff;box-shadow:0 14px 30px rgba(30,32,31,.16)}
+.cover-r .lbl{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:30px;letter-spacing:.06em;text-transform:uppercase}
+.cover-r .lbl span{background:#fff;border-radius:999px;padding:6px 18px}
+.cover-r .vs{align-self:center;background:var(--ink);color:var(--yellow);font-weight:800;font-size:34px;border-radius:999px;padding:6px 26px;margin:-12px 0}
+
+/* ===========================================
+   2–7 · VOTE SLIDES
+   =========================================== */
+.vote-top{display:grid;grid-template-columns:1fr 600px;gap:56px;align-items:center;height:330px}
+.vote-top .pic{height:330px}
+.vote-q{font-size:84px;font-weight:800;line-height:1.08;letter-spacing:-.015em;margin-top:22px}
+.vote-cards{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;height:360px}
+.vc{padding:34px 40px;display:flex;flex-direction:column;gap:18px;position:relative}
+.vc.b{background:var(--cream)}
+.vc .who{display:flex;align-items:center;gap:22px}
+.vc .who b{font-size:34px;font-weight:800;display:block}
+.vc .who small{font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dk)}
+.vc .desc{font-size:46px;font-weight:600;line-height:1.25}
+.tally{position:absolute;right:30px;bottom:26px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:28px}
+.tally button{width:52px;height:52px;border-radius:50%;border:3px solid var(--line);font-size:30px;font-weight:800;line-height:1;background:#fff}
+.tally button:hover{border-color:var(--ink)}
+.tally .n{min-width:1.6em;text-align:center;font-size:40px}
+.tally .hand{font-size:24px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.vote-band{margin-top:38px;justify-content:space-between}
+
+/* ===========================================
+   8 · READING
+   =========================================== */
+.read-head{display:grid;grid-template-columns:1fr 360px;gap:50px;align-items:end}
+.read-head .ttl{font-size:60px}
+.read-head .pic{height:180px}
+.read-cols{columns:2;column-gap:64px;column-rule:2px solid var(--line2);margin-top:24px;font-size:31px;line-height:1.45;color:var(--ink)}
+.read-cols p{margin-bottom:14px;break-inside:avoid-column}
+.read-cols .hl{font-weight:800}
+.src-line{position:absolute;left:110px;right:110px;bottom:40px;font-size:24px;color:var(--mute);display:flex;gap:16px;align-items:center}
+.src-line a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:4px;text-underline-offset:4px}
+
+/* ===========================================
+   9 · COMPREHENSION
+   =========================================== */
+.cq{display:grid;gap:22px;margin-top:10px}
+.cq .row{display:grid;grid-template-columns:84px 1fr;gap:28px;align-items:start}
+.cq .q{font-size:40px;font-weight:700;margin:12px 0 10px}
+.cq .ra-txt{font-size:32px}
+.discuss{margin-top:34px;font-size:38px}
+
+/* ===========================================
+   10–15 · VOCABULARY
+   =========================================== */
+.voc{display:grid;grid-template-columns:660px 1fr;grid-template-rows:946px;gap:64px;height:946px}
+.voc-pic{position:relative;height:100%}
+.voc-pic .pic{height:100%}
+.voc-r{display:flex;flex-direction:column;gap:18px;min-width:0}
+.voc-word{font-size:112px;font-weight:800;line-height:1;letter-spacing:-.02em;margin-top:8px}
+.voc-pron{display:flex;align-items:center;gap:18px;flex-wrap:nowrap;font-size:34px;white-space:nowrap}
+.voc-pron .ipa{font-weight:500;color:var(--ink2)}
+.voc-pron .stress{font-weight:600;color:var(--mute);letter-spacing:.02em}
+.voc-pron .stress b{color:var(--ink);font-weight:800;text-decoration:underline 5px var(--yellow);text-underline-offset:8px}
+.listen{display:inline-flex;align-items:center;gap:10px;border:3px solid var(--ink);border-radius:999px;padding:6px 20px;font-weight:700;font-size:26px;background:#fff}
+.listen:hover{background:var(--cream2)}
+.listen svg{width:28px;height:28px}
+.voc-ex{background:var(--panel);border-radius:24px;padding:18px 28px;font-size:36px;font-weight:500;line-height:1.35}
+.voc-ex small{display:block;font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.voc-col{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:28px}
+.voc-col .k{font-weight:800;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.voc-col .chip{font-size:28px;color:var(--ink)}
+.mean{border:3px dashed var(--gold);border-radius:24px;padding:18px 28px;min-height:118px;display:flex;align-items:center;gap:22px;background:#fff;text-align:left;width:100%}
+.mean .q{font-size:34px;font-weight:700;color:var(--gold-dk)}
+.mean .a{display:none;font-size:38px;font-weight:700;line-height:1.3}
+.mean .a small{display:block;font-size:28px;font-weight:500;color:var(--mute);margin-top:4px}
+.mean.open{border:3px solid var(--yellow);background:var(--cream)}
+.mean.open .q{display:none}.mean.open .a{display:block}
+.ccq{display:flex;flex-direction:column;gap:12px}
+.ccq .q{font-size:34px;font-weight:700}
+.ccq .q span{display:inline-block;background:var(--ink);color:var(--yellow);font-size:22px;letter-spacing:.12em;padding:4px 14px;border-radius:999px;margin-right:14px;vertical-align:middle}
+.ccq .ra-txt{font-size:32px}
+.cmp{position:absolute;inset:0;background:#fff;border-radius:30px;border:3px solid var(--ink);padding:40px 40px;display:flex;flex-direction:column;gap:22px;visibility:hidden;opacity:0;transition:opacity .25s}
+.cmp.show{visibility:visible;opacity:1}
+.cmp h3{font-size:40px;font-weight:800}
+.cmp table{border-collapse:collapse;width:100%;font-size:28px}
+.cmp th{font-size:32px;text-align:left;padding:12px;background:var(--yellow)}
+.cmp th:first-child{border-radius:16px 0 0 16px}.cmp th:last-child{border-radius:0 16px 16px 0}
+.cmp td{padding:16px 12px;border-bottom:2px solid var(--line2);vertical-align:top;font-weight:600;width:50%}
+.cmp-btn{position:absolute;left:24px;bottom:24px;z-index:2}
+
+/* ===========================================
+   16 · WORD MAGNETS
+   =========================================== */
+.bank{display:flex;flex-wrap:wrap;gap:18px;margin:6px 0 30px}
+.mag{font-weight:800;font-size:34px;padding:12px 30px;border-radius:16px;background:var(--yellow);box-shadow:0 6px 0 var(--gold);transition:transform .12s,opacity .2s}
+.mag:hover{transform:translateY(-3px)}
+.mag.sel{background:var(--ink);color:var(--yellow);box-shadow:0 6px 0 #000}
+.mag.used{opacity:.25;pointer-events:none}
+.gaps{display:grid;gap:30px}
+.gap-row{display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:center;font-size:40px;font-weight:500}
+.gap-row .n{width:60px;height:60px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-weight:800;font-size:30px}
+.blank{display:inline-flex;min-width:300px;justify-content:center;border-bottom:6px solid var(--ink);padding:0 14px;font-weight:800;color:var(--ink);margin:0 6px;min-height:1.2em;vertical-align:baseline;transition:background .2s}
+.blank:empty::after{content:"\00a0"}
+.blank.ready{background:var(--cream2)}
+.blank.ok{background:var(--ok-l);border-color:var(--ok);color:#24603A}
+.blank.no{background:var(--bad-l);border-color:var(--bad);color:var(--bad)}
+.mag-tools{display:flex;gap:18px;align-items:center;position:absolute;right:110px;top:64px}
+.score{font-size:34px;font-weight:800;margin-right:10px}
+
+/* ===========================================
+   17 · FRAMEWORK
+   =========================================== */
+.fw{display:grid;grid-template-columns:1fr 90px 1fr 90px 1fr;align-items:stretch;margin-top:60px}
+.fw-card{padding:46px 40px;display:flex;flex-direction:column;gap:24px}
+.fw-card .ic{width:110px;height:110px;border-radius:30px;background:var(--yellow);display:grid;place-items:center}
+.fw-card .ic svg{width:64px;height:64px}
+.fw-card h3{font-size:64px;font-weight:800;letter-spacing:.04em}
+.fw-card p{font-size:44px;font-weight:600;line-height:1.3}
+.fw-card.c3{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fw-card.c3 h3{color:var(--yellow)}
+.fw-arrow{display:grid;place-items:center}
+.fw-arrow svg{width:64px;height:64px}
+.fw-note{margin-top:50px;font-size:38px;font-weight:600;color:var(--ink2)}
+
+/* ===========================================
+   18 / 20 · SCENARIOS
+   =========================================== */
+.scn{display:grid;grid-template-columns:1fr 520px;gap:50px;align-items:center}
+.scn .pic{height:250px}
+.scn p{font-size:44px;font-weight:600;line-height:1.35}
+.cands{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+.cand{display:grid;grid-template-columns:200px 1fr;gap:34px;padding:34px;align-items:start}
+.cand .pic{height:200px;border-radius:26px}
+.cand .lab{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dk)}
+.cand h3{font-size:44px;font-weight:800;margin:4px 0 14px;line-height:1.15}
+.cand ul{list-style:none;display:grid;gap:10px}
+.cand li{font-size:32px;font-weight:500;line-height:1.3;padding-left:34px;position:relative}
+.cand li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:16px;border-radius:50%;background:var(--yellow)}
+.cand li.lim::before{background:var(--line)}
+.cand.b{background:var(--cream)}
+
+/* ===========================================
+   19 / 21 · FRAMEWORK WALK-THROUGH
+   =========================================== */
+.walk{display:grid;gap:13px;margin-top:4px}
+.wrow{display:grid;grid-template-columns:230px 1fr;gap:30px;align-items:start;padding:15px 28px;border-radius:26px;background:var(--panel)}
+.wrow .lab{background:var(--ink);color:var(--yellow);font-weight:800;font-size:28px;letter-spacing:.1em;border-radius:999px;padding:10px 0;text-align:center}
+.wrow.dec .lab{background:var(--yellow);color:var(--ink)}
+.wrow.chal{background:#fff;border:3px dashed var(--ink)}
+.wrow.chal .lab{background:#fff;color:var(--ink);border:3px solid var(--ink)}
+.wrow .q{font-size:34px;font-weight:700;line-height:1.25}
+.wrow .ra{margin-top:8px}
+.wrow .ra-txt{font-size:31px}
+.step{transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.steps .step:not(.shown){opacity:0;visibility:hidden;transform:translateY(10px)}
+.steps .step-a:not(.shown){opacity:0;visibility:hidden}
+.step-a{display:block;margin-top:8px;font-size:31px;font-weight:700;background:var(--cream2);border-left:8px solid var(--yellow);border-radius:14px;padding:6px 20px;transition:opacity .3s}
+.walk-tools{position:absolute;right:110px;top:64px;display:flex;gap:14px}
+
+/* ===========================================
+   22 · NVIDIA
+   =========================================== */
+.nv{display:grid;grid-template-columns:1fr 620px;gap:60px;height:calc(100% - 110px)}
+.nv-txt p{font-size:33px;line-height:1.45;margin-bottom:16px;font-weight:500}
+.nv-txt p:first-child{font-size:36px;font-weight:700}
+.nv-qs{margin-top:20px;background:var(--cream);border-radius:26px;padding:22px 30px}
+.nv-qs h3{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dk);margin-bottom:8px}
+.nv-qs ol{padding-left:40px;font-size:32px;font-weight:700;display:grid;gap:4px}
+.nv-media{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:20px}
+.nv-logo{grid-column:1/3;background:#fff;border:2px solid var(--line2);border-radius:26px;height:120px;display:grid;place-items:center;padding:20px}
+.nv-logo img{height:76px;width:auto}
+.nv-jh{grid-row:2/4;display:flex;flex-direction:column;gap:8px}
+.nv-jh .pic{flex:1}
+.nv-media .pic{border-radius:26px}
+
+/* ===========================================
+   23 · HIRING CHALLENGE
+   =========================================== */
+.prof{padding:30px 36px;display:grid;grid-template-columns:190px 1fr;gap:30px}
+.prof .pic{width:190px;height:190px;border-radius:50%;border:6px solid var(--yellow)}
+.prof h3{font-size:46px;font-weight:800;line-height:1.1}
+.prof .role{font-size:30px;font-weight:700;color:var(--gold-dk);margin:6px 0 14px}
+.prof ul{list-style:none;display:grid;gap:8px;grid-column:1/3}
+.prof li{font-size:30px;font-weight:500;padding-left:34px;position:relative}
+.prof li::before{content:"";position:absolute;left:0;top:.42em;width:16px;height:16px;border-radius:50%;background:var(--yellow)}
+.prof li.lim::before{background:var(--line)}
+.plab{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dk)}
+.prof .stock{font-size:22px;color:var(--mute);margin-top:4px}
+
+/* ===========================================
+   24 / 25 · TIMERS & THINKING
+   =========================================== */
+.timer{display:flex;align-items:center;gap:16px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 12px 10px 34px}
+.timer .clk{font-size:56px;font-weight:800;font-variant-numeric:tabular-nums;min-width:3.2em;color:var(--yellow)}
+.timer.end .clk{color:#fff}
+.timer.end{background:var(--bad)}
+.timer button{background:#fff;color:var(--ink);border-radius:999px;font-weight:800;font-size:24px;padding:12px 22px}
+.timer button:hover{background:var(--yellow)}
+.think{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}
+.tb{padding:26px 30px;display:flex;flex-direction:column;gap:12px}
+.tb .lab{align-self:flex-start}
+.tb p{font-size:34px;font-weight:700;line-height:1.25}
+.tb textarea{flex:1;min-height:150px;border:3px solid var(--line);border-radius:20px;padding:14px 18px;font-size:30px;resize:none;background:var(--cream)}
+.tb textarea:focus{outline:none;border-color:var(--gold)}
+.tb.dec{background:var(--cream)}
+.tb.dec textarea{background:#fff}
+.disc-qs{list-style:none;display:grid;gap:20px;counter-reset:q}
+.disc-qs li{counter-increment:q;display:grid;grid-template-columns:72px 1fr;gap:22px;align-items:center;font-size:38px;font-weight:700;line-height:1.25}
+.disc-qs li::before{content:counter(q);width:72px;height:72px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:36px}
+.lang{padding:30px 34px;background:var(--cream)}
+.lang h3{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dk);margin-bottom:16px}
+.lang .pill{display:block;background:#fff;border:3px solid var(--line);border-radius:999px;padding:12px 28px;font-size:32px;font-weight:600;margin-bottom:12px}
+.lang .pill b{font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-right:12px;font-weight:800}
+
+/* ===========================================
+   26 · PLOT TWISTS
+   =========================================== */
+.twists{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:30px;height:640px}
+.tw{position:relative;border-radius:36px;cursor:pointer;text-align:left;perspective:1600px}
+.tw-in{position:absolute;inset:0;transition:transform .6s var(--ease);transform-style:preserve-3d}
+.tw.open .tw-in{transform:rotateY(180deg)}
+.tw-f,.tw-b{position:absolute;inset:0;border-radius:36px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:46px 50px;display:flex;flex-direction:column;gap:22px}
+.tw-f{background:var(--ink);color:#fff;justify-content:center;align-items:flex-start;background-image:repeating-linear-gradient(-45deg,transparent 0 38px,rgba(246,204,22,.06) 38px 76px)}
+.tw-f .stamp{border:5px solid var(--yellow);color:var(--yellow);font-weight:800;font-size:40px;letter-spacing:.16em;padding:8px 26px;border-radius:14px;transform:rotate(-4deg)}
+.tw-f h3{font-size:60px;font-weight:800;margin-top:20px}
+.tw-f p{font-size:32px;color:#C3C6C5;font-weight:600}
+.tw-f svg{width:70px;height:70px}
+.tw-b{background:#fff;border:4px solid var(--ink);transform:rotateY(180deg)}
+.tw-b .tag{align-self:flex-start}
+.tw-b .info{font-size:42px;font-weight:700;line-height:1.3}
+.tw-b .ask{margin-top:auto;background:var(--yellow);border-radius:24px;padding:20px 28px;font-size:38px;font-weight:800}
+.tw-b .t-only{margin-top:6px}
+@media (prefers-reduced-motion:reduce){.tw-in{transition:none}}
+
+/* ===========================================
+   27 / 28 · REFLECTION & HOMEWORK
+   =========================================== */
+.big-q{font-size:96px;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:24px 0 50px;max-width:1450px}
+.big-q em{font-style:normal;color:var(--gold)}
+.stems{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;max-width:1500px}
+.stem{background:#fff;border:3px solid var(--line);border-radius:999px;padding:24px 44px;font-size:44px;font-weight:700;text-align:left;transition:border-color .2s,background .2s}
+.stem:hover{border-color:var(--ink)}
+.stem.pick{background:var(--yellow);border-color:var(--yellow)}
+.hw-card{padding:50px 60px;display:grid;grid-template-columns:120px 1fr;gap:40px;align-items:center;max-width:1500px;margin-top:40px}
+.hw-card svg{width:110px;height:110px}
+.hw-card h3{font-size:54px;font-weight:800;line-height:1.15}
+.hw-card p{font-size:36px;color:var(--ink2);margin-top:12px;font-weight:500}
+.hw-foot{position:absolute;left:110px;right:110px;bottom:60px;display:flex;align-items:flex-end;justify-content:space-between}
+.hw-foot img{height:88px;width:auto}
+
+/* ===========================================
+   CONTROL BAR (outside the stage)
+   =========================================== */
+.bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar-h);background:var(--ink);color:#fff;display:flex;align-items:center;gap:6px;padding:0 12px;z-index:50;font-size:15px}
+.bar button{color:#fff;padding:8px 13px;border-radius:10px;font-weight:700;font-size:15px;white-space:nowrap}
+.bar button:hover{background:rgba(255,255,255,.12)}
+.bar button.on{background:var(--yellow);color:var(--ink)}
+.bar .count{font-variant-numeric:tabular-nums;font-weight:700;min-width:4.6em;text-align:center}
+.bar .name{opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:8px}
+.bar .sp{flex:1}
+.bar #clock{font-variant-numeric:tabular-nums}
+.prog{position:fixed;left:0;bottom:var(--bar-h);height:5px;background:var(--yellow);z-index:51;transition:width .25s}
+#notes{position:fixed;right:0;top:0;bottom:var(--bar-h);width:min(480px,94vw);background:#fff;border-left:4px solid var(--ink);box-shadow:-12px 0 30px rgba(0,0,0,.14);padding:24px 26px;overflow:auto;transform:translateX(105%);transition:transform .25s var(--ease);z-index:60;font-size:16px;line-height:1.5}
+#notes.open{transform:none}
+#notes h3{font-size:19px;margin-bottom:6px}
+#notes .time{display:inline-block;background:var(--yellow);border-radius:999px;padding:2px 12px;font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:12px}
+#notes p,#notes li{margin-bottom:8px}
+#notes ul,#notes ol{padding-left:20px}
+#notes .key{background:var(--ok-l);border-radius:10px;padding:8px 12px}
+#notes .help{margin-top:18px;border-top:2px solid var(--line2);padding-top:10px;color:var(--mute);font-size:14px}
+.tmode{position:fixed;top:10px;left:12px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;z-index:55;letter-spacing:.1em;display:none}
+body.teacher .tmode{display:block}
+@media (max-width:700px){.bar .name,.bar #clock{display:none}.bar button{padding:8px 8px}}
+</style>
+</head>
+<body>
+<div class="tmode">TEACHER MODE</div>
+
+<div class="deck-viewport" id="viewport">
+<div class="deck-stage" id="stage">
+
+<!-- =========================================================
+     1 · TITLE
+     ========================================================= -->
+<section class="slide cover" data-title="Title">
+  <div class="cover-grid">
+    <div class="cover-l">
+      <img class="logo" src="assets/logo-ise-lockup.png" alt="ISE — I Study English">
+      <span class="tag rise">Critical thinking</span>
+      <h1 class="cover-t rise d1">Is It Better to Be a <em>Generalist</em> or a <em>Specialist</em>?</h1>
+      <p class="cover-s rise d2">Should you know many things or become an expert in one thing?</p>
+      <div class="cover-meta rise d3"><span class="chip">60 minutes</span><span class="chip">Intermediate 1–2</span><span class="chip">Reading &amp; Speaking</span></div>
+      <img class="sticker" src="assets/khang-05-thinking.png" alt="" style="left:96px;bottom:40px;height:160px">
+    </div>
+    <div class="cover-r">
+      <div class="lbl"><span>Many things</span></div>
+      <div class="pic" data-alt="Café owner"><img data-u="photo-1771784969433-970ccd2078ce" alt="A café worker preparing a drink behind a counter"></div>
+      <div class="vs">or</div>
+      <div class="pic" data-alt="Surgeon"><img data-u="photo-1759393233349-d9ab7786f238" alt="A surgeon preparing for an operation"></div>
+      <div class="lbl" style="justify-content:flex-end"><span>One thing</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2–7 · VOTE SLIDES are generated from VOTES in the script below -->
+<template id="tpl-votes"></template>
+
+<!-- =========================================================
+     8 · READING
+     ========================================================= -->
+<section class="slide" data-title="Reading">
+  <div class="read-head">
+    <div>
+      <div class="hdr" style="margin-bottom:14px"><span class="tag">Reading</span><span class="chip">Underline the six highlighted words</span></div>
+      <h2 class="ttl">Why Hospitals Need More Generalist Doctors and Specialist Nurses</h2>
+    </div>
+    <div class="pic" data-alt="Nurse with an elderly patient"><img data-u="photo-1765896387387-0538bc9f997e" alt="A nurse smiling with an elderly patient"></div>
+  </div>
+  <div class="read-cols">
+    <p>Modern medicine helps people live longer. However, as people get older, they are more likely to develop several health problems at the same time. This creates new challenges for hospitals.</p>
+    <p>Traditionally, a <span class="hl">specialist</span> doctor focused on one area of medicine, such as heart disease. Their <span class="hl">expertise</span> is extremely valuable when a patient needs a particular treatment.</p>
+    <p>However, an older patient may have diabetes, heart disease and other illnesses at the same time. In this situation, a <span class="hl">generalist</span> doctor can use their broad medical knowledge to understand the patient's overall health. Their <span class="hl">versatility</span> allows them to manage different health problems.</p>
+    <p>Nurses also have an important role. With additional training, specialist nurses can perform certain medical procedures and help patients manage long-term illnesses. This requires <span class="hl">adaptability</span>, as healthcare professionals need to adjust to changing responsibilities.</p>
+    <p>Effective <span class="hl">collaboration</span> between doctors and nurses can help hospitals provide better-organized care.</p>
+    <p>The author argues that hospitals need more generalist doctors and more nurses trained for specialized responsibilities. The goal is to build a healthcare team with the right combination of broad knowledge and deep expertise.</p>
+  </div>
+  <div class="src-line">Source: Adapted from Don Campbell (2014), <a href="https://theconversation.com/why-hospitals-need-more-generalist-doctors-and-specialist-nurses-18899" target="_blank" rel="noopener">The Conversation</a>. Classroom adaptation; target words added for learning.</div>
+</section>
+
+<!-- =========================================================
+     9 · READING COMPREHENSION
+     ========================================================= -->
+<section class="slide" data-title="Reading comprehension">
+  <div class="hdr"><span class="tag">Reading</span><h2 class="ttl" style="font-size:64px">Check your understanding</h2></div>
+  <div class="cq">
+    <div class="row"><span class="disc">1</span><div><p class="q">Why are hospitals facing new challenges?</p><div class="ra"><button class="ra-btn">Answer</button><span class="ra-txt">Older patients often have multiple illnesses.</span></div></div></div>
+    <div class="row"><span class="disc">2</span><div><p class="q">Why are generalist doctors useful?</p><div class="ra"><button class="ra-btn">Answer</button><span class="ra-txt">They can consider different illnesses and overall patient health.</span></div></div></div>
+    <div class="row"><span class="disc">3</span><div><p class="q">How can specialist nurses help?</p><div class="ra"><button class="ra-btn">Answer</button><span class="ra-txt">With additional training, they can perform certain procedures and manage long-term illnesses.</span></div></div></div>
+    <div class="row"><span class="disc">4</span><div><p class="q">Does the author suggest removing all specialist doctors?</p><div class="ra"><button class="ra-btn">Answer</button><span class="ra-txt">No. The author suggests changing the balance of professional roles.</span></div></div></div>
+  </div>
+  <div class="band ink discuss"><span class="tag" style="font-size:22px">Discuss</span><span>Why might a <b>specialist</b> not always be the best person to manage a patient with several illnesses?</span></div>
+</section>
+
+<!-- 10–15 · VOCABULARY SLIDES are generated from VOCAB in the script below -->
+<template id="tpl-vocab"></template>
+
+<!-- =========================================================
+     16 · VOCABULARY EXERCISE (word magnets)
+     ========================================================= -->
+<section class="slide" data-title="Vocabulary practice">
+  <div class="hdr"><span class="tag">Vocabulary practice</span></div>
+  <h2 class="ttl" style="font-size:60px;margin-bottom:10px">Choose the correct word</h2>
+  <p class="lead" style="font-size:30px">Click a magnet, then click a gap. Click a filled gap to take the word back.</p>
+  <div class="mag-tools"><span class="score" id="magScore"></span><button class="btn y" id="magCheck">Check answers</button><button class="btn ghost" id="magReset">Reset</button></div>
+  <div class="bank" id="bank"></div>
+  <div class="gaps" id="gaps"></div>
+</section>
+
+<!-- =========================================================
+     17 · THINKING FRAMEWORK
+     ========================================================= -->
+<section class="slide" data-title="Thinking framework">
+  <div class="hdr"><span class="tag">Critical thinking framework</span></div>
+  <h2 class="ttl">Good decisions depend on the <em>situation</em>.</h2>
+  <p class="lead" style="margin-top:14px">Ask yourself:</p>
+  <div class="fw">
+    <div class="card fw-card rise">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1E201F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v14"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg></div>
+      <h3>DEPTH</h3><p>Does this task require deep expertise?</p>
+    </div>
+    <div class="fw-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#B08C06" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg></div>
+    <div class="card fw-card rise d1">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1E201F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="m7 8-4 4 4 4"/><path d="m17 8 4 4-4 4"/></svg></div>
+      <h3>BREADTH</h3><p>Would broad knowledge create more value?</p>
+    </div>
+    <div class="fw-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#B08C06" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg></div>
+    <div class="card fw-card c3 rise d2">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1E201F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#1E201F"/></svg></div>
+      <h3>CONTEXT</h3><p>Which approach best fits this specific situation?</p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     18 · CAFÉ SCENARIO
+     ========================================================= -->
+<section class="slide" data-title="Café scenario">
+  <div class="hdr"><span class="tag">Example 1 · Teacher model</span></div>
+  <div class="scn">
+    <div><h2 class="ttl" style="font-size:72px;margin-bottom:16px">Opening a small café</h2>
+      <p>You are opening a small café. You have a <span class="hl">limited budget</span> and can only hire <span class="hl">one employee</span>.</p></div>
+    <div class="pic" data-alt="Small café"><img data-u="photo-1762907340502-28fc3fe32ecd" alt="A modern café seating area"></div>
+  </div>
+  <div class="cands">
+    <div class="card cand">
+      <div class="pic" data-alt="Barista"><img data-u="photo-1532713107108-dfb5d8d2fc42" alt="A barista pouring latte art"></div>
+      <div><div class="lab">Candidate A · Specialist</div><h3>Professional barista</h3>
+        <ul><li>Ten years of experience</li><li>Excellent coffee-making skills</li><li class="lim">Limited experience in other business activities</li></ul></div>
+    </div>
+    <div class="card cand b">
+      <div class="pic" data-alt="Café employee"><img data-u="photo-1778790508237-3c6cb00f152a" alt="A café employee serving a customer at the counter"></div>
+      <div><div class="lab">Candidate B · Generalist</div><h3>Versatile employee</h3>
+        <ul><li>Can prepare basic drinks</li><li>Can serve customers</li><li>Can manage inventory and run social media</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     19 · CAFÉ FRAMEWORK (step-by-step reveal)
+     ========================================================= -->
+<section class="slide" data-title="Café framework">
+  <div class="hdr"><span class="tag">Example 1 · Café</span></div>
+  <div class="walk-tools"><button class="btn y" data-step-next>Reveal next ▸</button><button class="btn ghost" data-step-reset>Reset</button></div>
+  <h2 class="ttl" style="font-size:56px;margin-bottom:16px">Depth → Breadth → Context</h2>
+  <div class="walk steps">
+    <div class="wrow step"><span class="lab">DEPTH</span><div><p class="q">Do we need advanced coffee-making expertise?</p><span class="step-a step">Valuable, but not necessarily the only priority.</span></div></div>
+    <div class="wrow step"><span class="lab">BREADTH</span><div><p class="q">What other responsibilities must the employee handle?</p><span class="step-a step">Customer service, inventory and marketing.</span></div></div>
+    <div class="wrow step"><span class="lab">CONTEXT</span><div><p class="q">What do we know about the business?</p><span class="step-a step">Small business with a limited budget.</span></div></div>
+    <div class="wrow dec step"><span class="lab">DECISION</span><div><p class="q">Candidate B is likely more suitable.</p></div></div>
+    <div class="wrow chal step"><span class="lab">CHALLENGE</span><div><p class="q">What if the café aims to win an international coffee-making competition?</p><span class="step-a step">Candidate A becomes more valuable.</span></div></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     20 · HOSPITAL SCENARIO
+     ========================================================= -->
+<section class="slide" data-title="Hospital scenario">
+  <div class="hdr"><span class="tag">Example 2 · Your turn</span></div>
+  <div class="scn">
+    <div><h2 class="ttl" style="font-size:72px;margin-bottom:16px">Hiring for a hospital</h2>
+      <p>A hospital receives many <span class="hl">elderly patients</span> with several health conditions. It has funding for <span class="hl">one additional doctor</span>.</p></div>
+    <div class="pic" data-alt="Hospital"><img data-u="photo-1519494026892-80bbd2d6fd0d" alt="A hospital reception area"></div>
+  </div>
+  <div class="cands">
+    <div class="card cand">
+      <div class="pic" data-alt="Cardiologist"><img data-u="photo-1505751172876-fa1923c5c528" alt="A stethoscope"></div>
+      <div><div class="lab">Candidate A · Specialist</div><h3>Cardiologist</h3>
+        <ul><li>Advanced expertise in heart disease</li></ul></div>
+    </div>
+    <div class="card cand b">
+      <div class="pic" data-alt="General physician"><img data-u="photo-1758691462321-9b6c98c40f7e" alt="A doctor talking with an elderly patient"></div>
+      <div><div class="lab">Candidate B · Generalist</div><h3>General physician</h3>
+        <ul><li>Experienced in managing multiple illnesses</li><li>Coordinates medical care</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     21 · HOSPITAL FRAMEWORK (students answer first)
+     ========================================================= -->
+<section class="slide" data-title="Hospital framework">
+  <div class="hdr"><span class="tag">Example 2 · Hospital</span><span class="chip">Answer first, then reveal</span></div>
+  <h2 class="ttl" style="font-size:56px;margin-bottom:16px">Depth → Breadth → Context</h2>
+  <div class="walk">
+    <div class="wrow"><span class="lab">DEPTH</span><div><p class="q">Does this task require deep expertise?</p><div class="ra"><button class="ra-btn">Reasoning</button><span class="ra-txt">Complex heart problems require specialized expertise.</span></div></div></div>
+    <div class="wrow"><span class="lab">BREADTH</span><div><p class="q">Would broad knowledge create more value?</p><div class="ra"><button class="ra-btn">Reasoning</button><span class="ra-txt">Patients with multiple illnesses benefit from broad medical knowledge.</span></div></div></div>
+    <div class="wrow"><span class="lab">CONTEXT</span><div><p class="q">Which approach best fits this specific situation?</p><div class="ra"><button class="ra-btn">Reasoning</button><span class="ra-txt">The hospital needs someone to manage patients with several conditions.</span></div></div></div>
+    <div class="wrow dec"><span class="lab">DECISION</span><div><p class="q">Who would you hire?</p><div class="ra"><button class="ra-btn">Reasoning</button><span class="ra-txt">Candidate B may be more suitable.</span></div></div></div>
+    <div class="wrow chal"><span class="lab">CHALLENGE</span><div><div class="ra" style="margin-top:0"><button class="ra-btn">Show challenge</button><span class="ra-txt" style="background:#fff;border-left-color:var(--ink)">What if the hospital already has enough general physicians but lacks heart specialists?</span></div><div class="ra"><button class="ra-btn">Expected</button><span class="ra-txt">Candidate A may become more suitable.</span></div></div></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     22 · MEET NVIDIA
+     ========================================================= -->
+<section class="slide" data-title="Meet NVIDIA">
+  <div class="hdr"><span class="tag">Final challenge</span><h2 class="ttl" style="font-size:64px">Meet NVIDIA</h2></div>
+  <div class="nv">
+    <div class="nv-txt">
+      <p>NVIDIA is an American technology company co-founded by Jensen Huang in 1993.</p>
+      <p>The company first became known for developing computer graphics technology for video games. It later expanded into artificial intelligence, scientific computing and other advanced technologies.</p>
+      <p>Today, NVIDIA develops powerful computer chips and computing systems that support AI applications.</p>
+      <p>Its work requires both advanced technical knowledge and <span class="hl">collaboration</span> across different areas of business.</p>
+      <div class="nv-qs"><h3>Quick questions</h3><ol><li>What was NVIDIA originally known for?</li><li>What technologies does NVIDIA develop today?</li><li>What kinds of professionals might NVIDIA need?</li></ol></div>
+    </div>
+    <div class="nv-media">
+      <div class="nv-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Nvidia_logo.svg" alt="NVIDIA logo" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'NVIDIA',style:'font-size:60px;letter-spacing:.06em'}))"></div>
+      <div class="nv-jh">
+        <div class="pic" data-alt="Jensen Huang"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c4/Jensen_Huang_%28cropped%29.jpg" alt="Jensen Huang" style="object-position:50% 20%"></div>
+        <span class="credit"><b style="color:var(--ink)">Jensen Huang</b>, co-founder · Photo: Prime Minister's Office (India), GODL-India, via Wikimedia Commons</span>
+      </div>
+      <div class="pic" data-alt="Graphics card"><img data-u="photo-1778621962156-f9b3d255fb5f" alt="A graphics card"></div>
+      <div class="pic" data-alt="Data centre"><img data-u="photo-1584169417032-d34e8d805e8b" alt="A data centre with server racks"></div>
+    </div>
+  </div>
+  <div class="src-line" style="bottom:30px">Source: <a href="https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/" target="_blank" rel="noopener">NVIDIA corporate timeline</a>. Adapted for intermediate learners.</div>
+</section>
+
+<!-- =========================================================
+     23 · THE HIRING CHALLENGE
+     ========================================================= -->
+<section class="slide" data-title="The hiring challenge">
+  <div class="hdr"><span class="tag">Final challenge</span><span class="chip fict">Fictional scenario &amp; candidates</span></div>
+  <h2 class="ttl" style="font-size:66px">One vacancy. Two candidates.</h2>
+  <p class="lead" style="font-size:33px;margin-top:12px;color:var(--ink)">NVIDIA is developing a new AI product for small businesses. The product needs to be <b>technically reliable</b>, <b>easy for customers to use</b> and <b>commercially successful</b>. The project team can hire only one additional employee. Jensen Huang wants your recommendation.</p>
+  <div class="cands" style="margin-top:28px">
+    <div class="card prof">
+      <div class="pic" data-alt="Alex"><img data-u="photo-1507003211169-0a1dd7228f2d" alt="Illustrative portrait for Alex Chen (stock photo)"></div>
+      <div><div class="plab">Candidate A · Fictional</div><h3>Alex Chen</h3><div class="role">AI Engineering Specialist</div><div class="stock">Illustrative stock photo</div></div>
+      <ul><li>10 years of AI engineering experience</li><li>Master's degree in computer science</li><li>Expertise in developing AI models</li><li>Strong technical problem-solving skills</li><li class="lim">Limited marketing and management experience</li></ul>
+    </div>
+    <div class="card prof" style="background:var(--cream)">
+      <div class="pic" data-alt="Sarah"><img data-u="photo-1573496359142-b8d87734a5a2" alt="Illustrative portrait for Sarah Nguyen (stock photo)"></div>
+      <div><div class="plab">Candidate B · Fictional</div><h3>Sarah Nguyen</h3><div class="role">Product Management Generalist</div><div class="stock">Illustrative stock photo</div></div>
+      <ul><li>10 years of technology industry experience</li><li>Knowledge of marketing, sales and product development</li><li>Strong communication and collaboration skills</li><li>High versatility and adaptability</li><li class="lim">Limited advanced programming expertise</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     24 · INDIVIDUAL THINKING TIME (4-minute timer)
+     ========================================================= -->
+<section class="slide" data-title="Individual thinking">
+  <div class="hdr"><span class="tag">Think alone · 4 minutes</span><div class="right"><div class="timer" data-timer="240"><span class="clk">4:00</span><button data-t="go">Start</button><button data-t="reset">Reset</button></div></div></div>
+  <h2 class="ttl" style="font-size:60px">Who would you hire? Plan your reasons.</h2>
+  <div class="think">
+    <div class="card tb"><span class="tag ink">Depth</span><p>What advanced knowledge does the project require?</p><textarea aria-label="Depth notes" placeholder="Optional notes…"></textarea></div>
+    <div class="card tb"><span class="tag ink">Breadth</span><p>Would knowledge across different areas create value?</p><textarea aria-label="Breadth notes" placeholder="Optional notes…"></textarea></div>
+    <div class="card tb"><span class="tag ink">Context</span><p>What information do you need before deciding?</p><textarea aria-label="Context notes" placeholder="Optional notes…"></textarea></div>
+    <div class="card tb dec"><span class="tag">Decision</span><p>Who would you hire and why?</p><textarea aria-label="Decision notes" placeholder="I would hire … because …"></textarea></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     25 · HIRING COMMITTEE DISCUSSION (5-minute timer)
+     ========================================================= -->
+<section class="slide" data-title="Hiring committee">
+  <div class="hdr"><span class="tag">Hiring committee · 5 minutes</span><div class="right"><div class="timer" data-timer="300"><span class="clk">5:00</span><button data-t="go">Start</button><button data-t="reset">Reset</button></div></div></div>
+  <h2 class="ttl" style="font-size:60px;margin-bottom:34px">Agree on one recommendation.</h2>
+  <div style="display:grid;grid-template-columns:1fr 760px;gap:50px">
+    <ol class="disc-qs">
+      <li>Which employee should the company hire?</li>
+      <li>What risks come with each choice?</li>
+      <li>How might the company's decision change as it grows?</li>
+      <li>Is there a situation where both candidates are equally valuable?</li>
+    </ol>
+    <div class="card lang">
+      <h3>Useful language</h3>
+      <span class="pill"><b>Recommend</b>Given the situation, I would recommend…</span>
+      <span class="pill"><b>Explain</b>This role requires expertise in…</span>
+      <span class="pill"><b>Compare</b>While Candidate A…, Candidate B…</span>
+      <span class="pill"><b>Challenge</b>What evidence supports your decision?</span>
+      <span class="pill" style="margin-bottom:0"><b>Qualify</b>It depends on whether…</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     26 · PLOT TWISTS
+     ========================================================= -->
+<section class="slide" data-title="Plot twists">
+  <div class="hdr"><span class="tag">New information</span><span class="chip">Two different scenarios · not one after the other</span></div>
+  <h2 class="ttl" style="font-size:64px">Confidential updates from management</h2>
+  <div class="twists">
+    <button class="tw" aria-label="Reveal new information 1">
+      <div class="tw-in">
+        <div class="tw-f"><span class="stamp">CONFIDENTIAL</span><h3>New information 1</h3><p>Click to reveal</p></div>
+        <div class="tw-b"><span class="tag">Scenario 1</span>
+          <p class="info">The project team already has 12 experienced AI engineers. However, nobody understands customer needs or knows how to launch the product successfully.</p>
+          <span class="tkey t-only">Teacher: favors Candidate B</span>
+          <p class="ask">Would you change your recommendation? Why?</p></div>
+      </div>
+    </button>
+    <button class="tw" aria-label="Reveal new information 2">
+      <div class="tw-in">
+        <div class="tw-f"><span class="stamp">CONFIDENTIAL</span><h3>New information 2</h3><p>Click to reveal</p></div>
+        <div class="tw-b"><span class="tag">Scenario 2</span>
+          <p class="info">The team has experienced product managers, but the AI system has a serious technical problem that existing employees cannot solve.</p>
+          <span class="tkey t-only">Teacher: favors Candidate A</span>
+          <p class="ask">Would you change your recommendation? Why?</p></div>
+      </div>
+    </button>
+  </div>
+  <img class="sticker" src="assets/khang-11-surprised.png" alt="" style="right:110px;top:40px;height:130px">
+</section>
+
+<!-- =========================================================
+     27 · REFLECTION
+     ========================================================= -->
+<section class="slide cover" data-title="Reflection">
+  <div class="hdr"><span class="tag">Reflection · exit ticket</span></div>
+  <h2 class="big-q">Is It Better to Be a <em>Generalist</em> or a <em>Specialist</em>?</h2>
+  <p class="lead" style="margin:-20px 0 34px;font-size:36px">Complete <b>one</b> sentence and give a reason.</p>
+  <div class="stems" id="stems">
+    <button class="stem">Today I realized that…</button>
+    <button class="stem">Expertise is important because…</button>
+    <button class="stem">A successful professional should…</button>
+    <button class="stem">My opinion changed when…</button>
+  </div>
+  <img class="sticker" src="assets/khang-05-thinking.png" alt="" style="right:120px;bottom:70px;height:170px">
+</section>
+
+<!-- =========================================================
+     28 · HOMEWORK
+     ========================================================= -->
+<section class="slide" data-title="Homework">
+  <div class="hdr"><span class="tag">Homework</span></div>
+  <h2 class="ttl">See you next time!</h2>
+  <div class="card hw-card">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#B08C06" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+    <div><h3>Complete the Vocabulary in Context exercise on worksheet page 2.</h3><p>Use five of the six words in the vocabulary box.</p></div>
+  </div>
+  <div class="tkey t-only" style="margin-top:30px;max-width:1500px">Answer key: specialist · generalist · expertise · adaptability · collaboration — versatility is the unused distractor.</div>
+  <div class="hw-foot"><span class="credit">Photos: Unsplash · Jensen Huang photo via Wikimedia Commons · Reading adapted from Don Campbell (2014), The Conversation</span><img src="assets/logo-ise-lockup.png" alt="ISE"></div>
+</section>
+
+</div>
+</div>
+
+<!-- =========================================================
+     CONTROL BAR + NOTES (outside the 16:9 stage)
+     ========================================================= -->
+<div class="prog" id="prog"></div>
+<nav class="bar" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide">◀ Prev</button>
+  <span class="count" id="count"></span>
+  <button id="next" aria-label="Next slide">Next ▶</button>
+  <span class="name" id="name"></span>
+  <span class="sp"></span>
+  <button id="clock" title="Lesson clock — click to start or pause">Lesson 0:00</button>
+  <button id="tBtn" title="Teacher mode: show answer keys on slides (T)">Teacher</button>
+  <button id="nBtn" title="Teacher notes (N)">Notes</button>
+  <button id="fBtn" title="Fullscreen (F)">Fullscreen</button>
+</nav>
+<aside id="notes" aria-label="Teacher notes"></aside>
+
+<script>
+/* ===========================================
+   HELPERS
+   =========================================== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const IMG=(id,w=1400)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function say(t){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const SPEAK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+
+/* ===========================================
+   2–7 · VOTE SLIDES (data)
+   =========================================== */
+const VOTES=[
+  {q:'Your laptop stops working.',a:'Someone who can fix many household devices.',b:'A computer repair expert.',img:'photo-1788025487883-c59e1f8edcaa',alt:'An open laptop being repaired',s:'B'},
+  {q:'You are opening a small café.',a:'Someone who can cook, serve customers and manage social media.',b:'A professional barista with ten years of experience.',img:'photo-1766375886894-b79421e14375',alt:'A small café storefront',s:'A'},
+  {q:'You need a wedding photographer.',a:'A photographer who works across many types of photography.',b:'A photographer specializing in weddings.',img:'photo-1769635177236-116c95222fab',alt:'A photographer taking photos of a couple',s:'B'},
+  {q:'You need heart surgery.',a:'A doctor who treats many illnesses.',b:'An experienced heart surgeon.',img:'photo-1640876777002-badf6aee5bcc',alt:'Doctors in an operating room',s:'B'},
+  {q:'You are preparing for IELTS.',a:'An English teacher who teaches many different courses.',b:'An IELTS specialist.',img:'photo-1580894732444-8ecded7900cd',alt:'A teacher at a whiteboard',s:'B'},
+  {q:'You are launching a new business.',a:'Someone who understands marketing, finance and operations.',b:'A digital advertising expert.',img:'photo-1557804506-669a67965ba0',alt:'A small team meeting around laptops',s:'A'}
+];
+$('#tpl-votes').outerHTML=VOTES.map((v,i)=>`
+<section class="slide" data-title="Warm-up ${i+1}" data-vote="${i}">
+  <div class="vote-top">
+    <div><div class="hdr" style="margin:0"><span class="tag">Warm-up · Raise your hand</span><span class="chip">Situation ${i+1} / 6</span><span class="tkey t-only" style="padding:6px 18px;font-size:24px">Suggested: ${v.s}</span></div>
+      <h2 class="vote-q rise">${esc(v.q)}</h2></div>
+    <div class="pic" data-alt="${esc(v.alt)}"><img data-u="${v.img}" alt="${esc(v.alt)}"></div>
+  </div>
+  <div class="vote-cards">
+    <div class="card vc a rise d1"><div class="who"><span class="disc">A</span><div><b>Candidate A</b><small>Generalist</small></div></div><p class="desc">${esc(v.a)}</p>
+      <div class="tally"><span class="hand">Hands</span><button aria-label="Remove a vote for A" data-d="-1">−</button><span class="n">0</span><button aria-label="Add a vote for A" data-d="1">+</button></div></div>
+    <div class="card vc b rise d2"><div class="who"><span class="disc ink">B</span><div><b>Candidate B</b><small>Specialist</small></div></div><p class="desc">${esc(v.b)}</p>
+      <div class="tally"><span class="hand">Hands</span><button aria-label="Remove a vote for B" data-d="-1">−</button><span class="n">0</span><button aria-label="Add a vote for B" data-d="1">+</button></div></div>
+  </div>
+  <div class="band vote-band"><span>Why would you choose this person?</span><span style="font-size:30px;font-weight:600">Explain in one sentence.</span></div>
+</section>`).join('');
+
+/* ===========================================
+   10–15 · VOCABULARY SLIDES (data)
+   =========================================== */
+const VOCAB=[
+  {w:'generalist',ipa:'/ˈdʒenərəlɪst/',cls:'noun',st:['<b>gen</b>','er','al','ist'],img:'photo-1758691462858-f1286e5daf40',alt:'A doctor talking with an elderly patient',
+   ex:'A <span class="hl">generalist</span> doctor considers a patient\'s overall health.',ck:'Collocations',col:['a medical generalist','become a generalist'],
+   m:'Someone with knowledge in many different areas.',vi:'người hiểu biết nhiều lĩnh vực',ccq:'Does this person know about only one subject?',ca:'No.'},
+  {w:'specialist',ipa:'/ˈspeʃəlɪst/',cls:'noun',st:['<b>spe</b>','cial','ist'],img:'photo-1769072610024-5b8a50f05c73',alt:'A surgeon in an operating room',
+   ex:'A heart <span class="hl">specialist</span> treats patients with heart problems.',ck:'Collocations',col:['a medical specialist','consult a specialist'],
+   m:'Someone with deep knowledge in one particular area.',vi:'chuyên gia (trong một lĩnh vực)',ccq:'Does this person focus on a particular field?',ca:'Yes.'},
+  {w:'expertise',ipa:'/ˌekspɜːˈtiːz/',cls:'uncountable noun',st:['ex','per','<b>tise</b>'],img:'photo-1770836037350-00139eb5df96',alt:'Surgeons working under bright operating lights',
+   ex:'Heart surgery requires medical <span class="hl">expertise</span>.',ck:'Collocations',col:['technical expertise','expertise in something'],
+   m:'Advanced knowledge or skill in a subject.',vi:'chuyên môn sâu',ccq:'Is basic knowledge enough to be considered expertise?',ca:'No.'},
+  {w:'versatility',ipa:'/ˌvɜːsəˈtɪləti/',cls:'noun',st:['ver','sa','<b>til</b>','i','ty'],img:'photo-1778790508237-3c6cb00f152a',alt:'A café employee serving a customer',
+   ex:'Her <span class="hl">versatility</span> allows her to serve customers and manage the café\'s finances.',ck:'Word family',col:['versatile (adj)'],
+   m:'The ability to adapt to different tasks or situations.',vi:'sự đa năng',ccq:'Can she perform different kinds of tasks?',ca:'Yes.'},
+  {w:'collaboration',ipa:'/kəˌlæbəˈreɪʃən/',cls:'noun',st:['col','lab','o','<b>ra</b>','tion'],img:'photo-1758575514475-2a84975db58e',alt:'A group of nurses standing together',
+   ex:'<span class="hl">Collaboration</span> between doctors and nurses improves patient care.',ck:'Word family · collocation',col:['collaborate (v)','effective collaboration'],
+   m:'Working together with others to achieve a goal.',vi:'sự hợp tác',ccq:'Do they work alone or together?',ca:'Together.'},
+  {w:'adaptability',ipa:'/əˌdæptəˈbɪləti/',cls:'noun',st:['a','dapt','a','<b>bil</b>','i','ty'],img:'photo-1691139601099-932c01ec198b',alt:'Two healthcare workers in scrubs',
+   ex:'<span class="hl">Adaptability</span> helps nurses adjust to new responsibilities.',ck:'Word family',col:['adaptable (adj)','adapt (v)'],
+   m:'The ability to adjust successfully to new situations.',vi:'khả năng thích nghi',ccq:'Can this person adjust when circumstances change?',ca:'Yes.',cmp:true}
+];
+$('#tpl-vocab').outerHTML=VOCAB.map((v,i)=>`
+<section class="slide" data-title="Vocabulary: ${v.w}" data-voc="${i}">
+  <div class="voc">
+    <div class="voc-pic"><div class="pic" data-alt="${esc(v.alt)}"><img data-u="${v.img}" alt="${esc(v.alt)}"></div>
+      ${v.cmp?`<button class="btn y cmp-btn" data-cmp>Versatility vs adaptability</button>
+      <div class="cmp"><h3>Versatility vs adaptability</h3>
+        <table><tr><th>Versatility</th><th>Adaptability</th></tr>
+        <tr><td>Doing different kinds of things</td><td>Adjusting when something changes</td></tr>
+        <tr><td>A worker can cook, serve and manage finances.</td><td>A worker learns to use a new ordering system.</td></tr>
+        <tr><td><b>Variety of abilities</b></td><td><b>Response to change</b></td></tr></table></div>`:''}
+    </div>
+    <div class="voc-r">
+      <div class="hdr" style="margin:0"><span class="tag">Vocabulary ${i+1} / 6</span></div>
+      <h2 class="voc-word rise">${v.w}</h2>
+      <div class="voc-pron"><span class="stress">${v.st.join(' · ')}</span><span class="ipa">${v.ipa}</span><span class="chip">${v.cls}</span><button class="listen" data-say="${v.w}">${SPEAK}Listen</button></div>
+      <div class="voc-ex"><small>From the reading</small>${v.ex}</div>
+      <div class="voc-col"><span class="k">${v.ck}</span>${v.col.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+      <button class="mean"><span class="q">What does it mean? Guess first, then click.</span><span class="a">${v.m}<small>Tiếng Việt: ${v.vi}</small></span></button>
+      <div class="ccq"><p class="q"><span>CCQ</span>${v.ccq}</p><div class="ra"><button class="ra-btn">Answer</button><span class="ra-txt">${v.ca}</span></div></div>
+    </div>
+  </div>
+</section>`).join('');
+
+/* ===========================================
+   TEACHER NOTES (one per slide, in order)
+   =========================================== */
+const voteNote=(i)=>`<h3>Warm-up · Situation ${i+1}</h3><span class="time">≈ 55 s</span>
+<ol><li>Read the situation aloud. Count "3, 2, 1 — hands up for A… hands up for B." Students stay seated.</li><li>Use the + / − buttons to record the hands if useful.</li><li>Ask one student from each side: <i>"Why would you choose this person?"</i> One sentence each.</li></ol>
+<p class="key">Suggested: <b>${VOTES[i].s}</b> — accept justified alternatives.</p>
+${i===5?`<p><b>Transition questions:</b> "Did you choose the same type of person every time?" · "Why might a specialist be better in one situation but a generalist be better in another?" · "Let's look at how hospitals deal with this question."</p>`:''}`;
+const vocNote=(i)=>`<h3>Vocabulary ${i+1} / 6 · ${VOCAB[i].w}</h3><span class="time">≈ 1 min 40 s · 10 min for slides 10–15</span>
+<ol><li>Read the example from the reading. Ask: "What do you think it means?"</li><li>Let students predict, then click the <b>meaning</b> box.</li><li>Model pronunciation (or <b>Listen</b>). Choral, then 2 individuals. Stress: ${VOCAB[i].st.join('·').replace(/<\/?b>/g,m=>m==='<b>'?'<u>':'</u>')}.</li><li>Ask the CCQ, then reveal.</li></ol>
+<p class="key">CCQ: ${VOCAB[i].ccq} — ${VOCAB[i].ca}</p>
+${VOCAB[i].cmp?`<p><b>Clarify versatility vs adaptability:</b> click the yellow button on the photo. Versatility = variety of abilities (cook, serve, manage finances). Adaptability = response to change (learning a new ordering system). Ask: "A new system arrives — which word?" (adaptability).</p>`:''}`;
+const NOTES=[
+`<h3>1 · Title</h3><span class="time">≈ 30 s · 6 min total for slides 1–7</span><p>Read the question and subtitle. Briefly introduce the two ideas without teaching full vocabulary:</p><ul><li><b>Generalist:</b> someone who knows about many different areas.</li><li><b>Specialist:</b> someone who knows a lot about one particular area.</li></ul><p>"Raise your hand to vote for Candidate A or B. Explain your choice in one sentence."</p>`,
+...VOTES.map((_,i)=>voteNote(i)),
+`<h3>8 · Reading</h3><span class="time">≈ 5 min · 8 min total for slides 8–9</span><p>Give students <b>two minutes</b> to read independently and underline the six highlighted words. Do <b>not</b> define them yet.</p><p>Then a quick gist check: "Does the author want more generalist doctors or more specialist doctors?" (More generalist doctors and more nurses trained for specialized responsibilities.)</p><p>Note: classroom adaptation of a 2014 article — not current medical advice.</p>`,
+`<h3>9 · Reading comprehension</h3><span class="time">≈ 3 min</span><p>Students answer in pairs/orally first, then click <b>Answer</b>.</p><p class="key">1. Older patients often have multiple illnesses. · 2. They can consider different illnesses and overall patient health. · 3. With extra training they can perform certain procedures and manage long-term illnesses. · 4. No — change the balance of professional roles.</p><p><b>Discussion:</b> let students discuss before giving any model idea (e.g. a specialist may focus on one organ and miss how illnesses interact).</p><p><b>Transition:</b> "The article uses six important words. Let's look at what each one means."</p>`,
+...VOCAB.map((_,i)=>vocNote(i)),
+`<h3>16 · Vocabulary practice</h3><span class="time">4 min</span><p>Students say the answer first; one student clicks a magnet then a gap. Each word is used once. Click <b>Check answers</b> at the end.</p><p class="key">1 generalist · 2 specialist · 3 expertise · 4 versatility · 5 collaboration · 6 adaptability</p>`,
+`<h3>17 · Thinking framework</h3><span class="time">≈ 2 min · 12 min total for slides 17–21</span><p>This framework comes from the worksheet. It helps students move beyond personal preference.</p><p>Read each question; students repeat the three labels: <b>Depth → Breadth → Context</b>.</p><p>Flow: café = <b>teacher modelling</b>, hospital = <b>guided practice</b>, NVIDIA = <b>independent practice</b>.</p>`,
+`<h3>18 · Café scenario</h3><span class="time">≈ 1.5 min</span><p>Read the scenario. Quick poll: "Who would you hire right now?" Don't discuss yet — "Let's think step by step."</p>`,
+`<h3>19 · Café framework (teacher model)</h3><span class="time">≈ 3 min</span><p>Click <b>Reveal next</b> to show each question, pause for 1–2 ideas, then reveal the suggested answer.</p><p><b>Model answer:</b> "I would hire Candidate B because a small café needs an employee with versatility. Although Candidate A has greater expertise in coffee-making, Candidate B can handle more responsibilities."</p><p class="key">Challenge → Candidate A becomes more valuable because the business now prioritizes specialist expertise.</p>`,
+`<h3>20 · Hospital scenario</h3><span class="time">≈ 1.5 min</span><p>Read the scenario. Link back to the reading: "Remember the article?" This time students lead the reasoning.</p>`,
+`<h3>21 · Hospital framework (guided)</h3><span class="time">≈ 4 min</span><p>Students answer each question <b>before</b> you click <b>Reasoning</b>.</p><p class="key">Decision: Candidate B may be more suitable. Challenge (enough general physicians, no heart specialists) → Candidate A may become more suitable.</p><p><b>Key takeaway:</b> the same organization may need different professionals depending on its existing workforce, goals and challenges.</p>`,
+`<h3>22 · Meet NVIDIA</h3><span class="time">≈ 1.5 min · 16 min total for slides 22–26</span><p>Students read silently (or you read aloud). Ask the three quick questions.</p><p class="key">1. Computer graphics technology for video games. · 2. Powerful computer chips and computing systems that support AI. · 3. Open — engineers, product managers, marketing, sales…</p><p>Stick to the slide text: don't add facts about NVIDIA or Jensen Huang.</p>`,
+`<h3>23 · The hiring challenge</h3><span class="time">≈ 1.5 min</span><p>Read the brief. Stress the three needs: technically reliable · easy to use · commercially successful.</p><p>Point out that the scenario and both candidates are <b>fictional</b> (portraits are stock photos).</p>`,
+`<h3>24 · Individual thinking time</h3><span class="time">4 min</span><p>Start the timer. Quiet thinking. Students write on paper or in the boxes (optional).</p><p><b>Do not give a model answer.</b> The aim is to see if students can transfer the framework independently.</p>`,
+`<h3>25 · Hiring committee</h3><span class="time">5 min</span><p>Start the timer. Each student presents their recommendation (≈ 45 s), then the group works toward one decision.</p><p>Encourage students to challenge each other's assumptions using the useful language. Extra phrase for the next slide: <i>"Based on this new information, I would…"</i></p>`,
+`<h3>26 · Plot twists</h3><span class="time">4 min</span><p>These are <b>two independent alternative scenarios</b>, not consecutive events. Reveal one, discuss, then the other.</p><p class="key">Card 1 favors Candidate B. Card 2 favors Candidate A.</p><p>Require students to explain <b>why</b> — how the new context changes the importance of depth vs breadth.</p>`,
+`<h3>27 · Reflection</h3><span class="time">4 min</span><p>Each learner completes <b>one</b> statement and gives a reason. Click a stem to highlight the one a student chooses.</p><p><b>Assess reasoning separately from English:</b></p><ul><li>Vocabulary — uses at least two target words appropriately</li><li>Critical thinking — considers depth, breadth and context</li><li>Reasoning flexibility — can revise a decision when circumstances change</li><li>Communication — clear recommendation with supporting reasons</li></ul>`,
+`<h3>28 · Homework</h3><span class="time">end of lesson</span><p>Worksheet page 2 — Vocabulary in Context.</p><p class="key">specialist · generalist · expertise · adaptability · collaboration — <b>versatility</b> is the unused distractor.</p><p>Press <b>T</b> (Teacher) to show the key on the slide.</p>`
+];
+const HELP=`<p class="help">Keys: ← → or Space to move · F fullscreen · N notes · T teacher mode (answer keys on slides) · Home / End</p>`;
+
+/* ===========================================
+   DECK: scaling + navigation
+   =========================================== */
+const stage=$('#stage'),vp=$('#viewport');
+function fit(){const w=vp.clientWidth,h=vp.clientHeight,s=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*s)/2}px,${(h-1080*s)/2}px) scale(${s})`}
+window.addEventListener('resize',fit);
+const slides=$$('.slide');let cur=0;
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');
+  $('#count').textContent=`${cur+1} / ${slides.length}`;
+  $('#name').textContent=slides[cur].dataset.title||'';
+  $('#prog').style.width=((cur+1)/slides.length*100)+'%';
+  $('#notes').innerHTML=(NOTES[cur]||'')+HELP;
+  store.set('ise-ct-gs-slide',cur);
+}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#tBtn').onclick=()=>{const on=document.body.classList.toggle('teacher');$('#tBtn').classList.toggle('on',on)};
+$('#nBtn').onclick=()=>{const on=$('#notes').classList.toggle('open');$('#nBtn').classList.toggle('on',on)};
+$('#fBtn').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+document.addEventListener('fullscreenchange',()=>{$('#fBtn').classList.toggle('on',!!document.fullscreenElement);setTimeout(fit,50)});
+document.addEventListener('keydown',e=>{
+  const tg=e.target instanceof Element?e.target:document.body;
+  if(tg.matches('textarea,input'))return;
+  const k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!tg.matches('button'))){e.preventDefault();go(cur+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
+  else if(k==='t'||k==='T')$('#tBtn').click();
+  else if(k==='n'||k==='N')$('#nBtn').click();
+  else if(k==='f'||k==='F')$('#fBtn').click();
+  else if(k==='Escape'&&$('#notes').classList.contains('open'))$('#nBtn').click();
+});
+/* swipe on touch screens */
+let tx=null;vp.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+vp.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));tx=null});
+
+/* lesson clock (elapsed) */
+let lcSec=0,lcRun=null;
+$('#clock').onclick=()=>{if(lcRun){clearInterval(lcRun);lcRun=null;$('#clock').classList.remove('on');return}
+  $('#clock').classList.add('on');lcRun=setInterval(()=>{lcSec++;$('#clock').textContent='Lesson '+fmt(lcSec)},1000)};
+
+/* ===========================================
+   PHOTOS: load + offline fallback
+   =========================================== */
+$$('img[data-u]').forEach(im=>{im.src=IMG(im.dataset.u)});
+$$('.pic img').forEach(im=>{const off=()=>im.closest('.pic').classList.add('off');im.addEventListener('error',off);if(im.complete&&im.naturalWidth===0&&im.src)off()});
+
+/* ===========================================
+   GENERIC INTERACTIONS
+   =========================================== */
+document.addEventListener('click',e=>{
+  const ra=e.target.closest('.ra-btn');
+  if(ra){const box=ra.closest('.ra');const o=box.classList.toggle('open');if(!box.dataset.lbl)box.dataset.lbl=ra.textContent;ra.textContent=o?'Hide':box.dataset.lbl}
+  const m=e.target.closest('.mean');if(m)m.classList.toggle('open');
+  const sp=e.target.closest('[data-say]');if(sp)say(sp.dataset.say);
+  const cm=e.target.closest('[data-cmp]');if(cm){const c=cm.parentElement.querySelector('.cmp');const s=c.classList.toggle('show');cm.textContent=s?'Back to photo':'Versatility vs adaptability'}
+  const t=e.target.closest('.tally button');if(t){const n=t.parentElement.querySelector('.n');n.textContent=Math.max(0,Math.min(9,+n.textContent+ +t.dataset.d))}
+  const tw=e.target.closest('.tw');if(tw)tw.classList.toggle('open');
+  const st=e.target.closest('.stem');if(st)st.classList.toggle('pick');
+});
+
+/* step-by-step reveal (slide 19) */
+$$('[data-step-next]').forEach(b=>{const sl=b.closest('.slide');const items=$$('.step',sl);
+  b.onclick=()=>{const n=items.find(x=>!x.classList.contains('shown'));if(n)n.classList.add('shown');b.disabled=!items.find(x=>!x.classList.contains('shown'))};
+  $('[data-step-reset]',sl).onclick=()=>{items.forEach(x=>x.classList.remove('shown'));b.disabled=false}});
+
+/* ===========================================
+   16 · WORD MAGNETS
+   =========================================== */
+const MAG=[
+  ['A small business needs a ',' who understands different areas of business.','generalist'],
+  ['For heart surgery, you should consult a ','.','specialist'],
+  ['Building advanced computer chips requires technical ','.','expertise'],
+  ['Her ',' allows her to work in sales, marketing and customer service.','versatility'],
+  ['Good ',' between departments helps a company achieve its goals.','collaboration'],
+  ['Employees need ',' when their company introduces new technology.','adaptability']];
+const BANK=['generalist','specialist','expertise','versatility','collaboration','adaptability'];
+let sel=null;
+function magBuild(){
+  $('#bank').innerHTML='';$('#gaps').innerHTML='';$('#magScore').textContent='';sel=null;
+  BANK.forEach(w=>{const b=document.createElement('button');b.className='mag';b.textContent=w;b.dataset.w=w;
+    b.onclick=()=>{sel=sel===w?null:w;$$('.mag').forEach(x=>x.classList.toggle('sel',x.dataset.w===sel));$$('.blank').forEach(x=>x.classList.toggle('ready',!!sel&&!x.textContent))};$('#bank').append(b)});
+  MAG.forEach(([a,z,ans],i)=>{const r=document.createElement('div');r.className='gap-row';
+    r.innerHTML=`<span class="n">${i+1}</span><p>${a}<button class="blank" data-ans="${ans}" aria-label="Gap ${i+1}"></button>${z}</p>`;$('#gaps').append(r)});
+  $$('.blank').forEach(g=>g.onclick=()=>{
+    g.classList.remove('ok','no');$('#magScore').textContent='';
+    if(g.textContent){const w=g.textContent;g.textContent='';$(`.mag[data-w="${w}"]`).classList.remove('used')}
+    else if(sel){g.textContent=sel;$(`.mag[data-w="${sel}"]`).classList.add('used');sel=null;$$('.mag').forEach(x=>x.classList.remove('sel'))}
+    $$('.blank').forEach(x=>x.classList.toggle('ready',!!sel&&!x.textContent))});
+}
+$('#magCheck').onclick=()=>{let s=0;$$('.blank').forEach(g=>{g.classList.remove('ready');if(!g.textContent)return;const ok=g.textContent===g.dataset.ans;g.classList.add(ok?'ok':'no');if(ok)s++});$('#magScore').textContent=`${s} / 6`};
+$('#magReset').onclick=magBuild;magBuild();
+
+/* ===========================================
+   24 / 25 · COUNTDOWN TIMERS
+   =========================================== */
+$$('[data-timer]').forEach(t=>{
+  const total=+t.dataset.timer,clk=$('.clk',t),go_=$('[data-t="go"]',t);let left=total,run=null;
+  const show=()=>{clk.textContent=left>0?fmt(left):"Time's up";t.classList.toggle('end',left<=0)};
+  const stop=()=>{clearInterval(run);run=null;go_.textContent=left>0&&left<total?'Resume':'Start'};
+  go_.onclick=()=>{if(run){stop();go_.textContent='Resume';return}if(left<=0)return;go_.textContent='Pause';run=setInterval(()=>{left--;show();if(left<=0)stop()},1000)};
+  $('[data-t="reset"]',t).onclick=()=>{clearInterval(run);run=null;left=total;go_.textContent='Start';show()};show()});
+
+/* ===========================================
+   START
+   =========================================== */
+fit();
+go(+(store.get('ise-ct-gs-slide')||0)||0);
+</script>
+</body>
+</html>
