@@ -34,6 +34,8 @@ Lessons today:
 `communication/intermediate/kb/extra-04` (Communicating with caution & impact),
 `communication/intermediate/vocabulary-workshop/lesson-17` (The impact of social media),
 `communication/pre-intermediate/grammar-workshop/lesson-39` (Relative clauses 3),
+`communication/intermediate/grammar-workshop/process-paragraphs-04` (Process paragraphs),
+`communication/elementary/kb/unit-01` (Spell it right!),
 `communication/elementary/kb/unit-07` (How was your trip to Florida?),
 `communication/intermediate/kb/critical-thinking-01` (Generalist or specialist?),
 `ielts/boost/reading/zone-06` (Writer's opinion & inference),

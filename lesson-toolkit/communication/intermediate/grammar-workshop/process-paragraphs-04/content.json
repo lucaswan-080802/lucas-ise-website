@@ -1,0 +1,81 @@
+{
+  "lesson": {
+    "number": "P4",
+    "title": "Process *paragraphs*",
+    "subtitle": "How-To University: write instructions people can follow",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "rank", "truefalse", "complete", "unjumble", "quiz", "speaking"],
+  "settings": {
+    "flashcards": { "mixed": true },
+    "truefalse": { "instruction": "Is this instruction right or wrong?", "trueLabel": "Right", "falseLabel": "Wrong" },
+    "complete": { "extraWords": ["Because", "During"] },
+    "speaking": { "seconds": 60, "record": true }
+  },
+
+  "vocab": [
+    { "word": "topic sentence", "meaning_vi": "câu chủ đề", "definition_en": "The first sentence. It names the process.", "example": "There are several steps to making iced matcha." },
+    { "word": "first", "meaning_vi": "đầu tiên", "definition_en": "Introduces the first step. Use a comma after it.", "example": "First, open the camera app." },
+    { "word": "to begin with", "meaning_vi": "để bắt đầu", "definition_en": "Another way to introduce the first step.", "example": "To begin with, check your passport." },
+    { "word": "next", "meaning_vi": "tiếp theo", "definition_en": "Introduces a middle step.", "example": "Next, choose a trending sound." },
+    { "word": "after that", "meaning_vi": "sau đó", "definition_en": "Introduces a later step.", "example": "After that, edit the clips." },
+    { "word": "finally", "meaning_vi": "cuối cùng", "definition_en": "Introduces the last step.", "example": "Finally, post the video online." },
+    { "word": "imperative", "meaning_vi": "câu mệnh lệnh", "definition_en": "A base verb that tells the reader what to do. No subject, no to, no -ing.", "example": "Edit the clips and add captions." },
+    { "word": "concluding sentence", "meaning_vi": "câu kết", "definition_en": "The last sentence. It tells the reader the result of the steps.", "example": "By following these steps, you can make a great Reel." },
+    { "word": "chronological order", "meaning_vi": "thứ tự thời gian", "definition_en": "The order in which things happen.", "example": "Write the steps in chronological order." }
+  ],
+
+  "ranking": [
+    { "prompt": "How to make iced matcha", "itemsInCorrectOrder": ["Mix the matcha powder with a little hot water.", "Fill a glass with ice.", "Pour cold milk over the ice.", "Add the matcha slowly.", "Stir and enjoy your drink."] },
+    { "prompt": "How to buy concert tickets", "itemsInCorrectOrder": ["Create an account on the ticket website.", "Wait for the sale to open.", "Choose your seats.", "Pay for the tickets.", "Save the e-ticket on your phone."] },
+    { "prompt": "How to make a great Reel", "itemsInCorrectOrder": ["Plan a short idea.", "Film the clips in good light.", "Edit the clips and add captions.", "Write a short description.", "Post the Reel."] }
+  ],
+
+  "statements": [
+    { "text": "First, open the camera app.", "isTrue": true, "explanation": "Sequence word + comma + imperative." },
+    { "text": "Editing the clips and add captions.", "isTrue": false, "explanation": "Use the base verb: *Edit* the clips and add captions." },
+    { "text": "You should to choose a trending sound.", "isTrue": false, "explanation": "Modal + base verb: you should *choose*." },
+    { "text": "Before you post the video, check the caption.", "isTrue": true, "explanation": "Before + subject + verb, then the imperative." },
+    { "text": "Before post the video, check the caption.", "isTrue": false, "explanation": "Say *Before you post* or *Before posting*." },
+    { "text": "If the light is bad, move near a window.", "isTrue": true, "explanation": "If + present simple, imperative." },
+    { "text": "If the light will be bad, move near a window.", "isTrue": false, "explanation": "After *if*, use the present simple: *If the light is bad*." },
+    { "text": "There have several steps to making a good video.", "isTrue": false, "explanation": "*There are* several steps." },
+    { "text": "After recording the video, edit the clips.", "isTrue": true, "explanation": "After + -ing is correct." },
+    { "text": "Finally, publish your video.", "isTrue": true, "explanation": "Finally + comma + imperative." }
+  ],
+
+  "sentences": [
+    { "full": "First, choose a topic that your audience will like.", "gapWord": "First" },
+    { "full": "Next, select a suitable sound.", "gapWord": "Next" },
+    { "full": "After that, edit the clips and add captions.", "gapWord": "After that" },
+    { "full": "Finally, write a short description and publish your video.", "gapWord": "Finally" },
+    { "full": "If your flight is late, call the airline.", "gapWord": "If" },
+    { "full": "By following these steps, you can make a great video.", "gapWord": "By following" }
+  ],
+
+  "questions": [
+    { "prompt": "Which sentence is the best topic sentence?", "options": ["There are several steps to making iced matcha.", "Pour the milk over the ice.", "Matcha is green.", "Finally, stir your drink."], "answer": 0, "explanation": "A topic sentence names the process." },
+    { "prompt": "Which instruction uses the imperative correctly?", "options": ["Recording your video.", "Record your video.", "To record your video.", "You recording your video."], "answer": 1, "explanation": "Imperative = base verb: *Record*." },
+    { "prompt": "___ you leave home, check that you have your passport.", "options": ["Before", "Finally", "Next", "Because"], "answer": "Before", "explanation": "*Before* + subject + verb joins two instructions." },
+    { "prompt": "When you are ready ___ your ticket, enter your card number.", "options": ["for buy", "to buy", "buying", "buy"], "answer": "to buy", "explanation": "ready + to-infinitive." },
+    { "prompt": "Which is the best concluding sentence?", "options": ["First, open the app.", "By following these steps, you can buy tickets easily.", "Tickets are expensive.", "Next, choose your seats."], "answer": 1, "explanation": "A conclusion tells the reader the result of the steps." },
+    { "prompt": "You may not ___ the file automatically.", "options": ["to save", "saving", "save", "saved"], "answer": "save", "explanation": "Modal (may, should, must) + base verb." },
+    { "prompt": "Which word introduces the LAST step?", "options": ["Next", "Then", "Finally", "To begin with"], "answer": "Finally" },
+    { "prompt": "Combine: Call the airline. Do this if your flight is canceled.", "options": ["If your flight is canceled, call the airline.", "Call the airline, your flight is canceled.", "If your flight canceled call the airline.", "Calling the airline if canceled."], "answer": 0, "explanation": "If + present simple (passive here), imperative. No idea is lost." }
+  ],
+
+  "speakingPrompts": [
+    "Explain *how to make a great Reel* in four steps.",
+    "Tell a friend *how to buy concert tickets* online.",
+    "Explain *how to make your favourite drink*.",
+    "What should you do *before a trip*? Give three steps.",
+    "Explain *how to find the best price* for something.",
+    "Explain *how to write a good paragraph*.",
+    "Tell a beginner *how to cook a simple dish*. Use first, next, then and finally.",
+    "What should you do *if your flight is canceled*?"
+  ]
+}

@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1 · Spell It Right!</title>
+<!-- Fonts are embedded below (works offline). Edit _build/index.src.html, then run _build/build.py. -->
+<style>
+/*@FONTS@*/
+/* ================= TOKENS (ISE classroom palette: no blue) ================= */
+:root{
+  --bg:#FFFBEA; --card:#FFFFFF; --ink:#1E201F; --ink2:#454847; --mute:#5E6160; --line:#DCDEDD; --line2:#EAECEB;
+  --gold:#7A5F00; --gold2:#B08C06; --yellow:#F6CC16; --cream:#FEF6DA; --sand:#F4F5F5;
+  --ok:#2E7D4F; --ok-l:#E4F3E8; --bad:#D2483B; --bad-l:#FBEDEB;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow:hidden;font-size:clamp(15px,1.3vw,21px);line-height:1.45}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+svg.ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ================= DECK ================= */
+.slide{display:none;position:absolute;inset:0 0 58px 0;padding:clamp(18px,3vh,36px) clamp(16px,4.5vw,72px);overflow:auto;flex-direction:column;gap:clamp(10px,1.8vh,18px)}
+.slide.on{display:flex;animation:in .25s cubic-bezier(.16,.84,.44,1)}
+.slide>*{flex-shrink:0}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}*{transition:none!important;animation:none!important}}
+h1{font-size:clamp(40px,6vw,96px);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,2.8vw,46px);line-height:1.12;font-weight:800}
+h3{font-size:clamp(17px,1.45vw,23px);font-weight:700}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head .time{margin-left:auto;color:var(--mute);font-weight:700;font-size:.85em;white-space:nowrap}
+.src{display:inline-block;font-size:.6em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.src.tb{background:var(--ink);color:var(--yellow)}
+.src.tc{background:var(--cream);color:var(--ink);border:1.5px dashed var(--gold2)}
+.card{background:var(--card);border:2px solid var(--line2);border-radius:22px;padding:clamp(12px,1.6vw,24px);box-shadow:0 10px 26px rgba(30,32,31,.06)}
+.card.tc-box{border:2px dashed var(--gold2);box-shadow:none}
+.card>.src{margin-bottom:8px}
+.row{display:flex;gap:clamp(12px,1.6vw,24px);flex-wrap:wrap}
+.grow{flex:1 1 300px;min-width:0}
+.btn{background:var(--ink);color:#fff;font-weight:700;padding:9px 16px;border-radius:12px;font-size:.88em;transition:background .15s}
+.btn:hover{background:var(--ink2)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--cream)}
+.btn.on,.btn.ghost.on{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.btn.sm{padding:6px 11px;font-size:.78em;border-radius:10px}
+.btn:disabled{opacity:.4;cursor:default}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mute)}
+.lead{font-size:1.05em;font-weight:600;color:var(--ink2)}
+.vi{font-style:italic;color:var(--mute);font-weight:500}
+.hl{background:var(--yellow);padding:0 .2em;border-radius:.2em;font-weight:800}
+.band{background:var(--yellow);border-radius:20px;padding:12px 22px;font-weight:700;font-size:1.12em;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.band .big{font-size:1.5em;font-weight:800}
+.lab{font-size:.7em;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.trackbox{display:flex;gap:12px;align-items:center;background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:10px 16px;font-weight:600;color:var(--ink2)}
+.trackbox svg{width:1.6em;height:1.6em;color:var(--gold2)}
+.disc{width:44px;height:44px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-weight:800;flex:none}
+
+/* teacher-only */
+body:not(.teacher) .t{display:none!important}
+.ans{display:none;color:var(--ok);font-weight:700}
+.ans.show{display:block}
+
+/* ================= 1 · TITLE ================= */
+.title-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(18px,3vw,48px);align-items:center;flex:1}
+.logo{height:clamp(44px,5.5vw,84px);width:auto;display:block;margin-bottom:clamp(14px,3vh,34px)}
+.kicker{display:inline-block;background:var(--yellow);border-radius:999px;padding:6px 16px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.8em;margin-bottom:16px}
+h1 .gold{color:var(--gold2)}
+.goal{margin-top:clamp(16px,3vh,30px);background:var(--card);border:2px solid var(--line2);border-radius:24px;padding:16px 22px;display:flex;gap:16px;align-items:center;font-size:clamp(20px,2.1vw,34px);font-weight:700;width:fit-content;box-shadow:0 12px 30px rgba(30,32,31,.08)}
+.goal .disc{width:clamp(44px,4vw,64px);height:clamp(44px,4vw,64px)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:clamp(16px,3vh,28px)}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.8em;font-weight:600;color:var(--mute)}
+.title-art{position:relative;background:var(--yellow);border-radius:36px;min-height:clamp(280px,52vh,560px);display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.6vh,18px);padding:clamp(18px,2.4vw,40px)}
+.spell-card{background:#fff;border-radius:22px;padding:12px 18px;font-weight:800;font-size:clamp(20px,2.2vw,36px);display:flex;align-items:center;gap:14px;box-shadow:0 10px 24px rgba(30,32,31,.1)}
+.spell-card.ink{background:var(--ink);color:var(--yellow)}
+.spell-card small{display:block;font-size:.45em;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:800}
+.spell-card.ink small{color:#cfcfcf}
+.sticker{position:absolute;right:-10px;bottom:-24px;height:clamp(120px,15vw,200px);filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none}
+
+/* ================= 2 · STICKY BALL ================= */
+.sb{display:grid;grid-template-columns:1fr minmax(240px,300px);gap:clamp(12px,1.8vw,26px);flex:1;min-height:0}
+.az{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(6px,.8vw,12px);align-content:start;min-height:0}
+.tile{aspect-ratio:1/1;border-radius:clamp(12px,1.2vw,20px);background:#fff;border:3px solid var(--ink);font-size:clamp(30px,4.2vw,72px);font-weight:800;display:grid;place-items:center;position:relative;transition:transform .12s,background .2s,box-shadow .2s;max-height:16vh}
+.tile:hover{transform:translateY(-2px)}
+.tile.hit{background:var(--yellow);box-shadow:0 0 0 5px var(--gold2)}
+.tile.glow{background:var(--ink);color:var(--yellow);box-shadow:0 0 0 6px var(--yellow)}
+body.teacher .tile.pair::after{content:"";position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--gold2)}
+.teams{display:grid;gap:12px;align-content:start}
+.team{border-radius:20px;padding:12px 14px;display:grid;gap:8px}
+.team.t1{background:var(--ink);color:#fff}
+.team.t2{background:#fff;border:2.5px solid var(--ink)}
+.team .nm{display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.team .pts{font-size:clamp(40px,4.2vw,68px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.team.t1 .pts{color:var(--yellow)}
+.team .pm{display:flex;gap:6px}
+.team .pm button{width:44px;height:40px;border-radius:10px;font-weight:800;font-size:1.1em;background:var(--yellow);color:var(--ink)}
+.team.t2 .pm button{background:var(--sand)}
+.turns{display:flex;gap:6px;flex-wrap:wrap}
+.turns button{width:30px;height:30px;border-radius:50%;border:2px solid currentColor;font-size:.75em;font-weight:800;opacity:.75}
+.turns button.on{background:var(--yellow);color:var(--ink);border-color:var(--yellow);opacity:1}
+.call{background:var(--cream);border:2px dashed var(--gold2);border-radius:16px;padding:10px 14px;display:grid;gap:6px}
+.call .cl{font-size:clamp(28px,3vw,48px);font-weight:800;line-height:1}
+.call .cp{font-size:.8em;color:var(--mute);font-weight:600}
+.pairs6{display:flex;gap:8px;flex-wrap:wrap}
+.pairs6 span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-weight:800}
+
+/* ================= 3 · LISTEN & CHOOSE ================= */
+.lc{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,1.2vw,18px)}
+.lcq{background:#fff;border:2px solid var(--line2);border-radius:22px;padding:12px 10px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 10px 26px rgba(30,32,31,.06)}
+.lcq .disc{width:clamp(36px,3vw,52px);height:clamp(36px,3vw,52px)}
+.lcq .ch{display:grid;gap:8px;width:100%}
+.lcq button{border:3px solid var(--ink);border-radius:16px;background:#fff;font-size:clamp(34px,4vw,68px);font-weight:800;line-height:1.2;padding:4px 0}
+.lcq button.pick{background:var(--yellow);border-color:var(--gold2);box-shadow:0 0 0 4px var(--yellow)}
+.lcq.verified button.pick{background:var(--ok-l);border-color:var(--ok);box-shadow:none}
+.ipa{font-size:.8em;color:var(--mute);font-weight:600}
+
+/* ================= 4 · NAME OR SOUND ================= */
+.ns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px)}
+.ns-col{border-radius:28px;padding:clamp(14px,2vw,28px);display:grid;gap:12px;align-content:start}
+.ns-col.nm{background:var(--ink);color:#fff}
+.ns-col.sd{background:#fff;border:3px solid var(--ink)}
+.ns-col h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:clamp(20px,2vw,32px)}
+.ns-col h3 span{font-size:.55em;letter-spacing:.1em;text-transform:uppercase;font-weight:800;opacity:.75}
+.ns-col.nm .vi{color:#cfcfcf}
+.ns-row{display:flex;align-items:center;gap:16px;border-radius:18px;padding:8px 14px;font-size:clamp(26px,3vw,50px);font-weight:800;transition:background .2s}
+.ns-col.nm .ns-row{background:rgba(255,255,255,.07)}
+.ns-col.sd .ns-row{background:var(--sand)}
+.ns-row .p{color:var(--gold2);font-weight:700}
+.ns-col.nm .ns-row .p{color:var(--yellow)}
+.ns-row .w b{background:var(--yellow);color:var(--ink);border-radius:.15em;padding:0 .08em}
+.ns-row.cur{box-shadow:0 0 0 4px var(--yellow)}
+.ccqbox{display:grid;gap:8px}
+.ccqbox div{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:700}
+
+/* ================= 5 · SORT ================= */
+.pool{display:flex;gap:clamp(8px,1vw,14px);flex-wrap:wrap;min-height:clamp(64px,7vw,110px);align-items:center;background:#fff;border:2px dashed var(--line);border-radius:22px;padding:10px 14px}
+.lt{width:clamp(56px,6vw,100px);height:clamp(56px,6vw,100px);border-radius:18px;background:#fff;border:3px solid var(--ink);font-size:clamp(30px,3.6vw,60px);font-weight:800;display:grid;place-items:center;cursor:grab;user-select:none;transition:transform .12s,box-shadow .15s,background .2s}
+.lt.sel{background:var(--yellow);box-shadow:0 0 0 5px var(--gold2);transform:translateY(-3px)}
+.lt.ok{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}
+.lt.no{background:var(--bad-l);border-color:var(--bad);color:var(--bad)}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,22px);flex:1;min-height:clamp(180px,30vh,360px)}
+.bin{border-radius:26px;border:3px solid var(--ink);background:var(--cream);display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px;text-align:center;transition:box-shadow .15s,background .15s}
+.bin.over{background:var(--yellow);box-shadow:0 0 0 5px var(--gold2)}
+.bin .snd{font-size:clamp(34px,3.6vw,60px);font-weight:800;line-height:1.1}
+.bin .ex{font-size:.8em;color:var(--mute);font-weight:600}
+.bin .in{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.sortfb{font-weight:800;min-height:1.4em}
+.sortfb.ok{color:var(--ok)}.sortfb.no{color:var(--bad)}
+
+/* ================= 6 · SPELL YOUR NAME ================= */
+.s6{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(12px,1.6vw,24px);align-items:start}
+.s6>div{display:grid;gap:clamp(10px,1.6vh,16px)}
+.build{display:grid;gap:12px}
+.bline{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(6px,.8vw,12px);font-size:clamp(20px,2.1vw,36px);font-weight:800}
+.bline .st{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:2px 14px;transition:opacity .25s,background .2s}
+.bline .st.last{background:var(--yellow);border-color:var(--yellow)}
+.bline .ar{color:var(--gold2)}
+.bline .hide{opacity:.08}
+.ns-mini{display:grid;grid-template-columns:auto auto;gap:4px 18px;font-size:1.1em;font-weight:700;width:fit-content}
+.ns-mini b{font-weight:800}
+.mine{display:grid;gap:10px}
+.mine input{border:2.5px solid var(--line);border-radius:14px;padding:8px 14px;font-size:1.1em;font-weight:700;width:min(100%,420px);background:#fff}
+.mine input:focus{border-color:var(--gold2);outline:none}
+.ltrs{display:flex;gap:clamp(5px,.6vw,10px);flex-wrap:wrap;min-height:clamp(56px,5vw,84px)}
+.ltrs .lc1{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:clamp(40px,3.6vw,64px);padding:5px 6px;border-radius:14px;background:var(--ink);color:var(--yellow);font-size:clamp(22px,2.3vw,40px);font-weight:800;line-height:1}
+.ltrs .lc1 i{font-style:normal;font-size:.36em;color:#e8e8e8;font-weight:600;margin-top:6px}
+.ltrs .lc1.conf{background:var(--yellow);color:var(--ink)}
+.ltrs .lc1.conf i{color:var(--ink2)}
+.ltrs .sp{width:clamp(10px,1vw,18px)}
+.pairs5{display:flex;gap:8px;flex-wrap:wrap}
+.pairs5 span{background:var(--yellow);border-radius:12px;padding:5px 13px;font-weight:800}
+.rtimer{font-size:clamp(28px,3vw,46px);font-weight:800;font-variant-numeric:tabular-nums}
+.rtimer.end{color:var(--bad)}
+
+/* ================= 7 · LISTEN & WRITE ================= */
+.wtbl{width:100%;border-collapse:separate;border-spacing:0 10px}
+.wtbl th{text-align:left;font-size:.75em;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:0 12px}
+.wtbl td{background:#fff;padding:10px 12px;border-top:2px solid var(--line2);border-bottom:2px solid var(--line2)}
+.wtbl td:first-child{border-left:2px solid var(--line2);border-radius:18px 0 0 18px;width:80px}
+.wtbl td:last-child{border-right:2px solid var(--line2);border-radius:0 18px 18px 0}
+.wtbl input{width:100%;border:0;border-bottom:4px solid var(--ink);font-size:clamp(22px,2.4vw,40px);font-weight:800;padding:2px 6px;background:transparent;text-transform:uppercase;letter-spacing:.06em}
+.wtbl input:focus{outline:none;border-bottom-color:var(--gold2)}
+.gloss{display:flex;gap:18px;flex-wrap:wrap;font-weight:700}
+
+/* ================= 8 / 11 · DIALOGUES ================= */
+.dlg-wrap{display:grid;grid-template-columns:1fr minmax(260px,360px);gap:clamp(12px,2vw,28px);align-items:start}
+.dlg{display:grid;gap:clamp(6px,1vh,10px)}
+.dlg[hidden]{display:none}
+.yourtag{display:inline-block;margin-bottom:6px}
+.yourtag[hidden]{display:none}
+.turn{display:flex;align-items:center;gap:10px;max-width:88%;transition:opacity .2s}
+.turn.b{margin-left:auto;flex-direction:row-reverse}
+.who{font-weight:800;font-size:.72em;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--yellow);white-space:nowrap;flex:none}
+.turn.b .who{background:var(--yellow);color:var(--ink)}
+.bub{border-radius:20px 20px 20px 4px;padding:6px 16px;font-size:clamp(18px,1.75vw,30px);line-height:1.3;background:#fff;border:2.5px solid var(--ink);font-weight:600;cursor:pointer;transition:box-shadow .2s}
+.turn.b .bub{border-radius:20px 20px 4px 20px;background:var(--cream);border-color:var(--gold2)}
+.dlg.step .turn{opacity:.3}
+.dlg.step .turn.cur{opacity:1}
+.turn.cur .bub{box-shadow:0 0 0 4px var(--yellow)}
+.dlg.hidden .bub{color:transparent;background:repeating-linear-gradient(90deg,var(--line) 0 70%,transparent 70% 100%);background-size:1.2em 3px;background-repeat:repeat-x;background-position:0 80%;user-select:none}
+.side{display:grid;gap:12px}
+.side h4{font-size:.72em;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.fld{display:grid;gap:4px;font-weight:700;font-size:.9em}
+.fld input{border:2px solid var(--line);border-radius:12px;padding:7px 12px;background:#fff;font-weight:700;width:100%}
+.fld input:focus{border-color:var(--gold2);outline:none}
+.yours{display:grid;gap:5px;font-weight:600;font-size:.95em}
+.yours b{font-weight:800}
+.drill{display:flex;gap:8px;flex-wrap:wrap}
+.drill button{display:flex;flex-direction:column;align-items:center;border:2.5px solid var(--ink);border-radius:14px;padding:4px 12px;background:#fff;font-weight:800;font-size:1.4em;line-height:1.1;min-width:64px}
+.drill button i{font-style:normal;font-size:.5em;color:var(--mute);font-weight:600}
+.drill button.on{background:var(--yellow);border-color:var(--gold2)}
+.phrases{display:flex;flex-wrap:wrap;gap:8px}
+.phrases span{background:var(--yellow);border-radius:12px;padding:5px 12px;font-weight:700}
+
+/* ================= 9 · DETECTIVE ================= */
+.idcards{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,20px)}
+.idc{border-radius:24px;border:3px solid var(--ink);background:var(--ink);color:var(--yellow);min-height:clamp(100px,15vh,180px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:12px;transition:background .2s}
+.idc .L{font-size:clamp(38px,4vw,66px);font-weight:800;line-height:1}
+.idc .s{font-size:.75em;color:#d8d8d8;font-weight:600}
+.idc.open{background:#fff;color:var(--ink);align-items:flex-start;text-align:left}
+.idc.open .hd{background:var(--yellow);border-radius:999px;padding:2px 12px;font-weight:800;font-size:.8em}
+.idc.open .nm{font-size:clamp(22px,2.2vw,36px);font-weight:800;line-height:1.1}
+.idc.open .em{font-size:clamp(15px,1.3vw,22px);font-weight:700;color:var(--ink2);word-break:break-all}
+.rec{width:100%;border-collapse:collapse}
+.rec th{text-align:left;font-size:.7em;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:4px 6px}
+.rec td{padding:4px 6px}
+.rec td:first-child{font-weight:800;width:3em}
+.rec input{width:100%;border:0;border-bottom:3px solid var(--ink);background:transparent;font-weight:700;font-size:1.05em;padding:3px 4px}
+.rec input:focus{outline:none;border-bottom-color:var(--gold2)}
+.rb{display:grid;gap:8px}
+.rb-out{font-size:clamp(20px,2vw,32px);font-weight:800;background:var(--cream);border-radius:14px;padding:8px 14px;min-height:1.8em;word-break:break-word}
+.rb-out .w{color:var(--gold2)}
+.pp{display:flex;gap:6px;flex-wrap:wrap}
+.pp div{display:flex;align-items:center;gap:4px;background:var(--sand);border-radius:12px;padding:3px 4px 3px 8px;font-weight:800;font-size:.9em}
+.pp b{min-width:1.4em;text-align:center;font-size:1.2em}
+.pp button{width:26px;height:26px;border-radius:8px;background:#fff;border:1.5px solid var(--line);font-weight:800}
+
+/* ================= 10 · CLUBS ================= */
+.clubs{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,24px)}
+.club{border-radius:28px;border:3px solid var(--ink);background:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;padding:clamp(16px,2.4vw,34px) 12px;text-align:center;transition:transform .15s,background .2s,box-shadow .2s}
+.club:hover{transform:translateY(-3px)}
+.club svg{width:clamp(56px,6vw,100px);height:clamp(56px,6vw,100px);stroke-width:1.6}
+.club .cn{font-size:clamp(22px,2.4vw,40px);font-weight:800}
+.club.pick{background:var(--yellow);border-color:var(--gold2);box-shadow:0 0 0 5px var(--yellow)}
+.mycard{display:grid;grid-template-columns:repeat(3,auto);gap:10px 28px;font-size:1.15em;font-weight:700;align-items:end}
+.mycard span{display:inline-block;min-width:8em;border-bottom:4px solid var(--ink);height:1.2em}
+
+/* ================= 11 · MEMBER CARD ================= */
+.mcard{background:#fff;border:3px solid var(--ink);border-radius:24px;overflow:hidden}
+.mcard .top{background:var(--yellow);padding:8px 16px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.mcard .body{padding:10px 16px;display:grid;gap:8px}
+.mcard .cl{display:flex;gap:6px;flex-wrap:wrap}
+.mcard .cl button{border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:700;font-size:.85em;background:#fff}
+.mcard .cl button.on{background:var(--yellow);border-color:var(--gold2)}
+
+/* ================= 12 · EXIT ================= */
+.sc3{display:grid;gap:12px}
+.sc3 button{display:flex;gap:16px;align-items:center;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:12px 18px;font-size:clamp(19px,1.9vw,30px);font-weight:700;transition:background .2s}
+.sc3 button .bx{width:clamp(36px,3vw,50px);height:clamp(36px,3vw,50px);border-radius:12px;border:3px solid var(--ink);display:grid;place-items:center;flex:none;font-weight:800}
+.sc3 button.on{background:var(--ok-l);border-color:var(--ok)}
+.sc3 button.on .bx{background:var(--ok);border-color:var(--ok);color:#fff}
+.sccount{font-weight:800;font-size:1.1em}
+.obs-wrap{overflow-x:auto}
+.obs{width:100%;border-collapse:collapse;font-size:.85em}
+.obs th,.obs td{padding:4px 5px;border-bottom:1px solid var(--line);text-align:center}
+.obs th:first-child,.obs td:first-child{text-align:left}
+.obs th{font-size:.85em}
+.obs button{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);font-weight:800;color:var(--ok)}
+.obs button.on{background:var(--ok-l);border-color:var(--ok)}
+.hw{list-style:none;display:grid;gap:8px}
+.hw li{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border-radius:12px;padding:8px 12px;font-weight:600}
+.hw .src{margin-left:auto;flex:none}
+.crown{position:absolute;right:clamp(16px,4vw,60px);top:clamp(10px,2vh,24px);height:clamp(80px,9vw,140px);filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none}
+
+/* ================= BAR & NOTES ================= */
+.bar{position:fixed;left:0;right:0;bottom:0;height:58px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:6px;padding:0 12px;z-index:20}
+.bar button{color:#fff;padding:7px 11px;border-radius:9px;font-weight:700;font-size:.82em}
+.bar button:hover{background:rgba(255,255,255,.12)}
+.bar .on{background:var(--yellow)!important;color:var(--ink)!important}
+.bar .count{font-variant-numeric:tabular-nums;font-weight:700;min-width:4.4em;text-align:center;font-size:.85em}
+.bar .sp{flex:1}
+.bar .ttl{font-size:.8em;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tm{font-variant-numeric:tabular-nums;min-width:5.2em}
+#tm.end{background:var(--bad)!important}
+.prog{position:fixed;left:0;bottom:58px;height:6px;background:var(--yellow);z-index:21;transition:width .25s}
+#notes{position:fixed;right:0;top:0;bottom:58px;width:min(480px,92vw);background:#fff;border-left:3px solid var(--ink);box-shadow:-10px 0 30px rgba(0,0,0,.12);padding:22px;overflow:auto;transform:translateX(105%);transition:transform .25s;z-index:30;font-size:.84em}
+#notes.open{transform:none}
+#notes h3{margin-bottom:8px}
+#notes p,#notes li{margin-bottom:8px}
+#notes ul,#notes ol{padding-left:18px}
+#notes .key{background:var(--ok-l);border-radius:10px;padding:8px 10px}
+#notes .warn{background:var(--bad-l);border-radius:10px;padding:8px 10px}
+#notes .as{background:var(--cream);border-radius:10px;padding:8px 10px}
+.tmode{position:fixed;top:8px;left:50%;transform:translateX(-50%);background:var(--yellow);color:var(--ink);font-weight:800;font-size:.7em;padding:4px 10px;border-radius:999px;z-index:25;letter-spacing:.08em;display:none}
+body.teacher .tmode{display:block}
+
+/* ================= SMALL SCREENS ================= */
+@media (max-width:900px){
+  .title-wrap,.sb,.ns,.dlg-wrap,.s6{grid-template-columns:1fr}
+  .az{grid-template-columns:repeat(7,1fr)}
+  .lc{grid-template-columns:repeat(3,1fr)}
+  .idcards,.clubs{grid-template-columns:1fr 1fr}
+  .bins{grid-template-columns:1fr}
+  .mycard{grid-template-columns:1fr}
+  .turn{max-width:94%}
+  .sticker{display:none}
+  .bar .ttl{display:none}
+  .bar button{padding:7px 8px}
+}
+@media (max-width:600px){
+  .az{grid-template-columns:repeat(5,1fr)}
+  .lc{grid-template-columns:1fr 1fr}
+  .bar{gap:0;padding:0 4px}
+  .bar button{padding:6px 7px}
+  .bar .count{min-width:3.4em}
+  #tmReset{display:none}
+}
+</style>
+</head>
+<body>
+<div class="tmode">TEACHER MODE</div>
+
+<!-- ============ 1 · TITLE ============ -->
+<section class="slide" data-min="0" data-n="0" aria-label="Title">
+  <div class="title-wrap">
+    <div>
+      <img class="logo" src="@IMG:logo-ise-lockup.png@" alt="ISE · I Study English">
+      <span class="kicker">Unit 1 · Knowledge Basic</span>
+      <h1>Spell It <span class="gold">Right!</span></h1>
+      <div class="goal"><span class="disc">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+        <span>I can spell my <span class="hl">name</span> and <span class="hl">email</span>.</span></div>
+      <div class="meta"><span class="chip">Elementary A1</span><span class="chip">60 minutes</span><span class="chip">10 students</span></div>
+    </div>
+    <div class="title-art" aria-hidden="true">
+      <div class="spell-card"><span><small>Name</small>Mai</span></div>
+      <div class="spell-card ink"><span><small>Spelling</small>M-A-I</span></div>
+      <div class="spell-card"><span><small>Email</small>linh.run@abc.com</span></div>
+      <img class="sticker" src="@IMG:khang-01-go-khang.png@" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · STICKY BALL ============ -->
+<section class="slide" data-min="7" data-n="1" aria-label="Sticky Ball Challenge">
+  <div class="head"><h2>Sticky Ball Challenge</h2><span class="src tc">Teacher-created</span><span class="time">7 min</span></div>
+  <p class="lead">Listen to the letter. Throw the ball at it! (Or point.)</p>
+  <div class="sb">
+    <div class="az" id="az" aria-label="A to Z target grid"></div>
+    <div class="teams">
+      <div class="team t1"><div class="nm">Team 1 <span class="pm"><button data-team="0" data-d="-1" aria-label="Team 1 minus one">−</button><button data-team="0" data-d="1" aria-label="Team 1 plus one">+</button></span></div>
+        <div class="pts" id="pts0">0</div><div class="turns" data-tt="0"></div></div>
+      <div class="team t2"><div class="nm">Team 2 <span class="pm"><button data-team="1" data-d="-1" aria-label="Team 2 minus one">−</button><button data-team="1" data-d="1" aria-label="Team 2 plus one">+</button></span></div>
+        <div class="pts" id="pts1">0</div><div class="turns" data-tt="1"></div></div>
+      <div class="call t"><span class="lab">Teacher · next call</span><span class="cl" id="callL">–</span><span class="cp" id="callP">Press “Next call”.</span>
+        <div class="tools"><button class="btn sm" id="callNext">Next call</button></div></div>
+      <div class="tools">
+        <button class="btn ghost sm" id="sayMode" title="Final round: a letter lights up and students say its name">Final round: say it</button>
+        <button class="btn ghost sm" id="sbReset">Reset scores</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · LISTEN AND CHOOSE ============ -->
+<section class="slide" data-min="3" data-n="2" aria-label="Listen and choose">
+  <div class="head"><h2>Listen and choose</h2><span class="src tb">Textbook · p. 1 · Activity 01</span><span class="time">3 min</span></div>
+  <p class="lead">Listen to Track 1. Circle the letter you hear. <span class="vi">Nghe và khoanh chữ cái nghe được.</span></p>
+  <div class="trackbox"><svg class="ic" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+    Play <b>Track 1</b> from the textbook audio. This page has no sound.</div>
+  <div class="lc" id="lc"></div>
+  <div class="tools"><button class="btn ghost sm" id="lcClear">Clear choices</button>
+    <button class="btn ghost sm t" id="lcVerify" title="Mark the class's choices as checked against Track 1">Mark as checked with Track 1</button></div>
+</section>
+
+<!-- ============ 4 · NAME OR SOUND ============ -->
+<section class="slide" data-min="3" data-n="3" aria-label="Letter name or sound">
+  <div class="head"><h2>Name or sound?</h2><span class="src tb">Textbook · p. 1 · Activity 02</span><span class="time">3 min</span></div>
+  <div class="ns">
+    <div class="ns-col nm">
+      <h3>Letter name <span>for spelling</span></h3>
+      <p>Say the full name of the letter. <span class="vi">Đọc đủ tên chữ cái.</span></p>
+      <div class="ns-row" data-r="0"><span>M</span><span class="p">/em/</span></div>
+      <div class="ns-row" data-r="1"><span>L</span><span class="p">/el/</span></div>
+      <div class="ns-row" data-r="2"><span>H</span><span class="p">/eɪtʃ/</span></div>
+    </div>
+    <div class="ns-col sd">
+      <h3>Letter sound <span>in a word</span></h3>
+      <p>Say only the sound. <span class="vi">Chỉ đọc âm, nối liền ngay với âm phía sau.</span></p>
+      <div class="ns-row" data-r="0"><span class="w"><b>M</b>ai</span><span class="p">/m/</span></div>
+      <div class="ns-row" data-r="1"><span class="w"><b>L</b>inh</span><span class="p">/l/</span></div>
+      <div class="ns-row" data-r="2"><span class="w"><b>H</b>oa</span><span class="p">/h/</span></div>
+    </div>
+  </div>
+  <div class="band"><span class="big">Spelling = letter names.</span> Mai → /em/ · /eɪ/ · /aɪ/</div>
+  <div class="card ccqbox">
+    <div>When you spell your name, do you say /em/ or /m/? <button class="btn sm ghost" data-reveal="c41">Answer</button><span class="ans" id="c41">/em/ (the letter name)</span></div>
+  </div>
+</section>
+
+<!-- ============ 5 · SORT THE LETTERS ============ -->
+<section class="slide" data-min="2" data-n="4" aria-label="Sort the letters">
+  <div class="head"><h2>Sort the letters</h2><span class="src tb">Textbook · p. 1 · Activity 02</span><span class="time">2 min</span></div>
+  <p class="lead">Say the letters. Put them in groups by their vowel sound. <span class="vi">Xếp theo nguyên âm trong tên chữ.</span> <span class="muted">Click a letter, then a group (or drag).</span></p>
+  <div class="pool" id="pool" aria-label="Letters to sort"></div>
+  <div class="bins" id="bins">
+    <div class="bin" data-b="ei" tabindex="0" role="button" aria-label="Group /eɪ/"><span class="snd">/eɪ/</span><div class="in"></div></div>
+    <div class="bin" data-b="ii" tabindex="0" role="button" aria-label="Group /iː/"><span class="snd">/iː/</span><div class="in"></div></div>
+    <div class="bin" data-b="e" tabindex="0" role="button" aria-label="Group /e/"><span class="snd">/e/</span><div class="in"></div></div>
+  </div>
+  <div class="tools"><button class="btn sm" id="sortCheck">Check</button><button class="btn ghost sm" id="sortShow">Show answers</button><button class="btn ghost sm" id="sortReset">Reset</button>
+    <span class="sortfb" id="sortFb" aria-live="polite"></span>
+    <span class="muted" style="margin-left:auto">Then listen to Track 2 and check.</span></div>
+</section>
+
+<!-- ============ 6 · SPELL YOUR NAME ============ -->
+<section class="slide" data-min="7" data-n="5" aria-label="Spell your name">
+  <div class="head"><h2>Spell your name</h2><span class="src tb">Textbook · p. 1</span><span class="time">7 min</span></div>
+  <div class="s6">
+  <div>
+  <div class="card build">
+    <span class="lab">Build the phrase · <span class="vi" style="text-transform:none;letter-spacing:0">Đọc nối từ tên đến câu.</span></span>
+    <div class="bline" id="bl0"><span class="st">Mai</span><span class="ar">→</span><span class="st">M-A-I</span><span class="ar">→</span><span class="st last">My name is Mai. That’s M-A-I.</span></div>
+    <div class="bline" id="bl1"><span class="st">Linh</span><span class="ar">→</span><span class="st">L-I-N-H</span><span class="ar">→</span><span class="st last">I’m Linh. That’s L-I-N-H.</span></div>
+    <div class="tools"><button class="btn sm" id="blNext">Next step ▸</button><button class="btn ghost sm" id="blAll">Show all</button></div>
+  </div>
+  <div class="card">
+    <span class="src tb">Textbook · p. 1</span>
+    <p style="font-weight:600">A says the name or spells it. B says “name” or “spelling”. Swap roles.</p>
+    <div class="ns-mini" style="margin-top:8px"><b>Mai</b><span>M-A-I</span><b>Linh</b><span>L-I-N-H</span><b>Hoa</b><span>H-O-A</span></div>
+  </div>
+  </div>
+  <div class="card tc-box mine">
+    <span class="src tc">Teacher-created · Speed pairs</span>
+    <div class="pairs5"><span>Pair 1</span><span>Pair 2</span><span>Pair 3</span><span>Pair 4</span><span>Pair 5</span></div>
+    <div class="tools"><span class="rtimer" id="spT">1:00</span><button class="btn sm" id="spGo">Start</button><button class="btn ghost sm" id="spRe">Reset</button><span class="muted">60 s, then swap.</span></div>
+    <label class="fld">Type a real name to see its letter names<input id="myName" placeholder="e.g. Nguyen" autocomplete="off" maxlength="24"></label>
+    <div class="ltrs" id="myLtrs" aria-live="polite"></div>
+  </div>
+  </div>
+</section>
+
+<!-- ============ 7 · WELCOME DESK LISTENING ============ -->
+<section class="slide" data-min="4" data-n="6" aria-label="Listen and write the name">
+  <div class="head"><h2>At the welcome desk: listen and write</h2><span class="src tb">Textbook · p. 2 · Activity 03</span><span class="time">4 min</span></div>
+  <p class="lead">Listen to Track 3. Three new people sign in. Write the first name and last name.</p>
+  <div class="trackbox"><svg class="ic" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
+    Play <b>Track 3</b> from the textbook audio. Listen twice: write, compare, then check.</div>
+  <table class="wtbl" aria-label="Names from Track 3">
+    <thead><tr><th>Person</th><th>First name</th><th>Last name</th></tr></thead>
+    <tbody>
+      <tr><td><span class="disc">1</span></td><td><input aria-label="Person 1 first name" autocomplete="off"></td><td><input aria-label="Person 1 last name" autocomplete="off"></td></tr>
+      <tr><td><span class="disc">2</span></td><td><input aria-label="Person 2 first name" autocomplete="off"></td><td><input aria-label="Person 2 last name" autocomplete="off"></td></tr>
+      <tr><td><span class="disc">3</span></td><td><input aria-label="Person 3 first name" autocomplete="off"></td><td><input aria-label="Person 3 last name" autocomplete="off"></td></tr>
+    </tbody>
+  </table>
+  <div class="row" style="align-items:center">
+    <div class="gloss">first name <span class="vi">(tên)</span> · last name <span class="vi">(họ)</span> · spell <span class="vi">(đánh vần)</span></div>
+    <div class="tools" style="margin-left:auto"><button class="btn ghost sm" id="wClear">Clear</button></div>
+  </div>
+</section>
+
+<!-- ============ 8 · WELCOME DESK DIALOGUE ============ -->
+<section class="slide" data-min="6" data-n="7" aria-label="Read it back">
+  <div class="head"><h2>Read it back</h2><span class="src tb">Textbook · p. 2 · Activity 04</span><span class="time">6 min</span></div>
+  <p class="lead">Practise the exchange. Use your own name. Swap roles.</p>
+  <div class="dlg-wrap">
+    <div><span class="src tc yourtag" id="yTag" hidden>Your version · textbook names replaced</span>
+    <div class="dlg" id="d1" aria-label="Dialogue: Staff and Mai"></div><div class="dlg" id="d1y" hidden aria-label="Dialogue with your names"></div>
+    <div class="tools" style="margin-top:10px"><button class="btn sm ghost" data-step="d1">Next line ▸</button><button class="btn sm ghost" data-stepoff="d1">All lines</button><button class="btn sm ghost" data-hide="d1">Hide text</button></div></div>
+    <div class="side">
+      <div class="card tc-box">
+        <span class="src tc">Teacher-created · Your turn</span>
+        <div class="row" style="gap:8px"><label class="fld grow" style="flex-basis:110px">First name<input id="yF" placeholder="Mai" autocomplete="off" maxlength="20"></label><label class="fld grow" style="flex-basis:110px">Last name<input id="yL" placeholder="Nguyen" autocomplete="off" maxlength="20"></label></div>
+        <div class="tools" style="margin-top:8px"><button class="btn sm ghost" id="yTog">Show with these names</button></div>
+      </div>
+      <div class="card tc-box">
+        <span class="src tc">Teacher-created · Pronunciation station</span>
+        <div class="drill" id="drill"></div>
+        <div class="phrases" style="margin-top:8px"><span>Can you spell that, please?</span><span>Can you say that again, please?</span><span>Thank you.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 · NAME CARD DETECTIVE ============ -->
+<section class="slide" data-min="11" data-n="8" aria-label="Name card detective">
+  <div class="head"><h2>Name Card Detective</h2><span class="src tb">Textbook · p. 2 · Activity 05</span><span class="time">11 min</span></div>
+  <p class="lead"><b>A</b> chooses one card and keeps it covered. <b>B</b> asks for the name and email, writes them and reads them back. Swap roles.</p>
+  <div class="idcards" id="idcards"></div>
+  <div class="band"><span class="big">@ = at</span><span class="big">. = dot</span><span>Missed a letter? “Can you say that again, please?”</span></div>
+  <div class="row">
+    <div class="card grow">
+      <div class="tools" style="justify-content:space-between"><span class="lab">B writes · partner record</span><span class="tools"><button class="btn sm ghost on" data-round="1">Round 1</button><button class="btn sm ghost" data-round="2">Round 2</button></span></div>
+      <table class="rec"><thead><tr><th>Card</th><th>First name</th><th>Last name</th><th>Email</th></tr></thead>
+        <tbody><tr><td>1</td><td><input aria-label="Card 1 first name"></td><td><input aria-label="Card 1 last name"></td><td><input aria-label="Card 1 email"></td></tr>
+        <tr><td>2</td><td><input aria-label="Card 2 first name"></td><td><input aria-label="Card 2 last name"></td><td><input aria-label="Card 2 email"></td></tr></tbody></table>
+      <p class="muted" id="roundTxt" style="margin-top:6px;font-size:.88em">Round 1: use the four cards.</p>
+    </div>
+    <div class="card tc-box grow rb">
+      <span class="src tc">Teacher-created · Read-back helper</span>
+      <label class="fld">Type an email<input id="rbIn" placeholder="quang.dao@abc.com" autocomplete="off" maxlength="60"></label>
+      <div class="rb-out" id="rbOut" aria-live="polite"></div>
+      <div class="tools"><span class="lab">Pair points</span><div class="pp" id="pp"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · CHOOSE YOUR CLUB ============ -->
+<section class="slide" data-min="3" data-n="9" aria-label="Choose your club">
+  <div class="head"><h2>Join a hobby club: choose your club</h2><span class="src tb">Textbook · p. 3 · Activity 06</span><span class="time">3 min</span></div>
+  <p class="lead">Choose a club. Then choose the name you want on your member card: your first name or a nickname. Keep it covered.</p>
+  <div class="clubs" id="clubs">
+    <button class="club" data-c="running club"><svg class="ic" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></svg><span class="cn">running club</span></button>
+    <button class="club" data-c="book club"><svg class="ic" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="cn">book club</span></button>
+    <button class="club" data-c="photo club"><svg class="ic" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span class="cn">photo club</span></button>
+    <button class="club" data-c="cooking club"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></svg><span class="cn">cooking club</span></button>
+  </div>
+  <div class="row">
+    <div class="card grow">
+      <span class="lab">Your club name</span>
+      <p style="font-size:1.15em;font-weight:700;margin-top:4px">your first name · a nickname · your own email</p>
+      <p class="gloss" style="margin-top:6px">nickname <span class="vi">(biệt danh)</span> · member card <span class="vi">(thẻ thành viên)</span></p>
+    </div>
+    <div class="card grow">
+      <span class="lab">My card (write on paper)</span>
+      <div class="mycard" style="margin-top:8px"><div>Club <span></span></div><div>Name <span></span></div><div>Email <span style="min-width:11em"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 · HOBBY CLUB REGISTRATION ============ -->
+<section class="slide" data-min="10" data-n="10" aria-label="Spell it for a member card">
+  <div class="head"><h2>Spell it for a member card</h2><span class="src tb">Textbook · p. 3 · Activities 07–08</span><span class="time">10 min</span></div>
+  <p class="lead"><b>A</b> says a name and an email. <b>B</b> writes them and reads them back. <b>A</b> checks. Swap roles.</p>
+  <div class="dlg-wrap">
+    <div>
+      <div class="dlg" id="d2" aria-label="Dialogue: A and B"></div>
+      <div class="tools" style="margin-top:10px"><button class="btn sm ghost" data-step="d2">Next line ▸</button><button class="btn sm ghost" data-stepoff="d2">All lines</button><button class="btn sm ghost" data-hide="d2">Challenge: hide dialogue</button></div>
+      <div class="card" style="margin-top:12px"><span class="lab">08 · Say it again</span>
+        <p style="font-weight:600">Choose one letter your partner missed or one you want to practise. Say the letter, then spell your name and email again. Ask your partner to write the final card.</p></div>
+    </div>
+    <div class="side">
+      <div class="mcard">
+        <div class="top"><span>Member card</span><span style="font-size:.75em;font-weight:700">Staff writes · New member spells</span></div>
+        <div class="body">
+          <div class="fld">Club<div class="cl" id="mcClub"><button>running</button><button>book</button><button>photo</button><button>cooking</button></div></div>
+          <label class="fld">Name<input id="mcName" autocomplete="off" maxlength="24"></label>
+          <label class="fld">Email<input id="mcMail" autocomplete="off" maxlength="60"></label>
+          <div class="tools"><button class="btn sm" id="mcRead">Read it back</button><button class="btn sm ghost" id="mcClear">Clear</button></div>
+          <div class="rb-out" id="mcOut" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 · EXIT TICKET ============ -->
+<section class="slide" data-min="4" data-n="11" aria-label="Exit ticket" style="position:absolute">
+  <img class="crown" src="@IMG:khang-10-crown.png@" alt="">
+  <div class="head"><h2>Exit ticket</h2><span class="src tc">Teacher-created</span><span class="time">4 min</span></div>
+  <p class="lead">Can you do these three things? Tell the teacher or a partner.</p>
+  <div class="row">
+    <div class="grow" style="flex-basis:420px">
+      <div class="sc3" id="sc3">
+        <button aria-pressed="false"><span class="bx"></span><span>I can say and spell my first name.</span></button>
+        <button aria-pressed="false"><span class="bx"></span><span>I can spell an email address using <span class="hl">at</span> and <span class="hl">dot</span>.</span></button>
+        <button aria-pressed="false"><span class="bx"></span><span>I can ask: “Can you say that again, please?”</span></button>
+      </div>
+      <p class="sccount" id="scCount" style="margin-top:10px">0 / 3 self-checks completed</p>
+    </div>
+    <div class="grow" style="display:grid;gap:12px;align-content:start">
+      <div class="card t">
+        <div class="tools" style="justify-content:space-between"><span class="lab">Teacher observation</span><button class="btn sm ghost" id="obsReset">Reset</button></div>
+        <div class="obs-wrap"><table class="obs" id="obs"><thead><tr><th></th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px">Homework</h3>
+        <ul class="hw">
+          <li>Finish the page 2 second-round name and email practice. <span class="src tb">Textbook</span></li>
+          <li>Ask two people at home to spell their names. Write the answers. <span class="src tc">Teacher-created</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="prog" id="prog"></div>
+<nav class="bar" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide">◀</button>
+  <span class="count" id="count"></span>
+  <button id="next" aria-label="Next slide">▶</button>
+  <span class="ttl">Unit 1 · Spell It Right!</span>
+  <span class="sp"></span>
+  <button id="tm" title="Start or pause the stage timer">0:00</button>
+  <button id="tmReset" title="Reset timer" aria-label="Reset stage timer">↺</button>
+  <button id="tBtn" title="Teacher mode (T)">T</button>
+  <button id="nBtn" title="Teacher notes (N)">Notes</button>
+  <button id="fBtn" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button>
+</nav>
+<aside id="notes" aria-label="Teacher notes"></aside>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+
+/* Letter names (British English) — teacher reference, not from audio */
+const LN={A:'eɪ',B:'biː',C:'siː',D:'diː',E:'iː',F:'ef',G:'dʒiː',H:'eɪtʃ',I:'aɪ',J:'dʒeɪ',K:'keɪ',L:'el',M:'em',N:'en',O:'əʊ',P:'piː',Q:'kjuː',R:'ɑː',S:'es',T:'tiː',U:'juː',V:'viː',W:'ˈdʌbəljuː',X:'eks',Y:'waɪ',Z:'zed'};
+const PAIRS=[['E','I'],['G','J'],['A','R'],['M','N'],['B','V'],['Y','I']];
+const CONF=new Set(PAIRS.flat());
+/* strip Vietnamese diacritics for spelling: Nguyễn -> NGUYEN */
+const plain=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D');
+/* email -> spoken read-back, matching the textbook model: L-I-N-H dot R-U-N at abc dot com */
+function readBack(mail){
+  mail=plain(mail.trim());if(!mail)return '';
+  const spellPart=p=>p.split('').map(c=>/[a-z]/i.test(c)?c.toUpperCase():c==='_'?'underscore':c==='-'?'dash':c).join('-');
+  const at=mail.indexOf('@');
+  const local=at<0?mail:mail.slice(0,at), dom=at<0?'':mail.slice(at+1);
+  const W=w=>`<span class="w">${w}</span>`;
+  let out=local.split('.').map(spellPart).join(` ${W('dot')} `);
+  if(at>=0)out+=` ${W('at')} `+dom.toLowerCase().split('.').join(` ${W('dot')} `);
+  return out;
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ================= TEACHER NOTES ================= */
+const NOTES=[
+`<h3>1 · Title (0')</h3><p>Show while students sit down; it is part of the warm-up time, not a separate stage.</p><p><b>Say:</b> "Today's goal: I can spell my name and email." Point at Mai → M-A-I → email.</p><p class="as"><b>Lesson plan (60'):</b> Sticky ball 7 · Listen 3 · Name/sound 3 · Sort 2 · Spell your name 7 · Listen &amp; write 4 · Read it back 6 · Detective 11 · Choose club 3 · Registration 10 · Exit 4 = <b>60</b>.</p>`,
+`<h3>2 · Sticky Ball Challenge (0–7')</h3><p class="as"><b>TEACHER-CREATED</b> warm-up.</p><ol><li>Two teams of 5. Teacher says a letter name: "Listen! Find the letter G. Ready? Throw!"</li><li>One student per team throws. Correct letter = click <b>+</b>. Mark each thrower's turn dot so <b>all 10 play</b>.</li><li>Use the six contrasts: <b>E/I · G/J · A/R · M/N · B/V · Y/I</b>. In T mode the call card picks one for you and dots mark contrast letters.</li><li><b>Final round:</b> press "Final round: say it". A letter lights up; students say its name.</li></ol><p>Do not animate the throw. Students may <b>point</b> or place a magnet instead of throwing.</p><p><b>CCQ:</b> "Is this B or V?" (point at a tile).</p><p class="as"><b>Check:</b> every student identifies at least one spoken letter independently.</p><p><b>Bridge:</b> "Great! You know the letters. But can you spell your name using them?"</p>`,
+`<h3>3 · Listen and choose (7–10')</h3><p>Textbook p. 1, Activity 01. Play <b>Track 1</b> (external audio). Students circle in the book; one volunteer clicks the class's choice. Pair-check, then play again.</p><p class="warn"><b>No answer key:</b> the audio and its key are not in the PDF. Confirm against the recording or the teacher's book before pressing "Mark as checked".</p><p><b>Letter-name reference</b> (not the key): E /iː/ · I /aɪ/ · G /dʒiː/ · J /dʒeɪ/ · A /eɪ/ · R /ɑː/ · M /em/ · N /en/ · B /biː/ · V /viː/ · Y /waɪ/.</p><p class="as"><b>Check:</b> most of the class picks the same letter on the first listen for at least 4 of 6 items.</p>`,
+`<h3>4 · Name or sound? (10–13')</h3><p>Textbook p. 1, Activity 02. Click a row to highlight the pair (M ↔ Mai).</p><ul><li>Model <b>M /em/</b> → <b>Mai /m/</b>. Students repeat both.</li><li>Same for L /el/ – Linh /l/, H /eɪtʃ/ – Hoa /h/.</li></ul><p><b>CCQs:</b> "When spelling your name, do you say /em/ or /m/?" → /em/. "Is /h/ a letter name or a sound?" → a sound. "Do we use names or sounds to spell?" → names.</p><p class="key">Names are used for spelling.</p>`,
+`<h3>5 · Sort the letters (13–15')</h3><p>Textbook p. 1. Students say <b>M A G L H E F J B</b> in pairs, then a volunteer sorts on screen (click letter → click group, or drag). Check with <b>Track 2</b> if available.</p><p class="key"><b>Key:</b> /eɪ/ A H J · /iː/ G E B · /e/ M L F</p><p>Model each group; class repeats: "A, H, J — /eɪ/".</p><p class="as"><b>Check:</b> students self-correct G and J (both have a /dʒ/ start but different vowels).</p>`,
+`<h3>6 · Spell your name (15–22')</h3><ol><li><b>Build the phrase</b> (textbook): press "Next step" to show Mai → M-A-I → My name is Mai. That's M-A-I. Then Linh. Choral, then individual.</li><li><b>Name or spelling?</b> (textbook): A says "Mai" or "M-A-I"; B says "name" or "spelling".</li><li><b>Speed pairs</b> (TEACHER-CREATED): five pairs. A says a name, B spells it, A checks. Start the 60 s timer; swap. Then real names.</li></ol><p>Type a student's real name in the box: yellow tiles mark the confusable letters (E I G J A R M N B V Y).</p><p><b>Extra challenge:</b> spell your full name with no written support.</p><p class="as"><b>Check:</b> each student spells their own first name with letter names, pausing between letters.</p>`,
+`<h3>7 · Listen and write (22–26')</h3><p>Textbook p. 2, Activity 03. Play <b>Track 3</b> (external). Students write first and last names for three people, compare in pairs, listen again.</p><p class="warn"><b>No transcript or answers here:</b> they are not in the PDF. Use the recording or teacher's book. The table is blank for the class to fill.</p><p><b>CCQ:</b> "Nguyen: first name or last name?" → last name (họ).</p><p><b>If short of time:</b> set Track 3 as homework with the audio and move on.</p>`,
+`<h3>8 · Read it back (26–32')</h3><p>Textbook p. 2, Activity 04 (verbatim). Model with a strong student. "Next line" steps through; "Hide text" for a memory round.</p><ul><li>Five pairs practise; then swap Mai / Nguyen for their real names (the "Your turn" box builds the version with their names).</li><li><b>Pronunciation station</b> (TEACHER-CREATED): click a letter to drill it. Focus <b>B/V, G/J, E/I</b>. Pause between letters; read the spelling back.</li></ul><p><b>CCQs:</b> "Why does Staff say M-A-I again?" → to check. "What do you say if you miss a letter?" → Can you say that again, please?</p><p class="as"><b>Check:</b> Staff reads back the spelling correctly before "Thank you."</p>`,
+`<h3>9 · Name Card Detective (32–43')</h3><p>Textbook p. 2, Activity 05. Teach <b>@ = at</b>, <b>. = dot</b> first: "quang dot dao at abc dot com".</p><ol><li>Give each pair the printed cards. A keeps one covered; B asks, writes, reads back.</li><li><b>Round 1</b>: cards. <b>Round 2</b>: swap roles, a different card. Textbook second round: real name and work email, or a made-up one.</li><li>Reveal a card on screen <b>only to check</b> after B has written it (click to flip).</li></ol><p><b>Scoring:</b> 1 point per card with first name, last name and email all correct. Accuracy, not speed.</p><p class="key"><b>Cards:</b> A Quang Dao quang.dao@abc.com · B Giang Le giang.le@abc.com · C Khanh Vo khanh.vo@abc.com · D Yen Bui yen.bui@abc.com</p><p class="as"><b>Check:</b> B's written email matches the card exactly, including dots.</p>`,
+`<h3>10 · Choose your club (43–46')</h3><p>Textbook p. 3, Activity 06. Students secretly choose a club, a name (first name or nickname) and an email. A fictional email is fine. They fill "My card" on paper and keep it covered.</p><p><b>CCQs:</b> "Is a nickname your real name?" → not always. "Can your email be made up?" → yes.</p>`,
+`<h3>11 · Spell it for a member card (46–56')</h3><p>Textbook p. 3, Activities 07–08. <b>Protect these 10 minutes</b>: this is the evidence for the objective.</p><ol><li>Model the dialogue (verbatim) with a student. Five pairs: Staff writes, New member spells.</li><li>Staff reads back; New member corrects; swap roles.</li><li><b>Challenge:</b> "hide dialogue" and finish without the model.</li><li>Activity 08: each student re-spells one missed letter, then name and email again; partner writes the final card.</li></ol><p>The member card on screen: type what a pair says, press <b>Read it back</b> to model "L-I-N-H dot R-U-N at abc dot com".</p><p class="as"><b>Observe:</b> (1) spells name accurately, (2) says at/dot in an email, (3) asks for repetition when needed. Collect final cards.</p>`,
+`<h3>12 · Exit ticket (56–60')</h3><p>Each student tells you (or a partner) their name and spelling, then an email. Tick the observation grid (T mode). Students tick their own three self-checks.</p><p class="as"><b>Criteria:</b> Name = letter names, no sounds, no missing letters. Email = at/dot used, read back correctly. Again? = uses "Can you say that again, please?"</p><p><b>Homework:</b> finish the textbook's page 2 second-round practice; ask two people at home to spell their names and write them down.</p>`
+];
+
+/* ================= DECK ================= */
+const slides=$$('.slide'); let cur=0;
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  slides[cur].classList.remove('on'); cur=i; slides[cur].classList.add('on');
+  $('#count').textContent=`${cur+1} / ${slides.length}`;
+  $('#prog').style.width=((cur+1)/slides.length*100)+'%';
+  $('#notes').innerHTML=NOTES[slides[cur].dataset.n]||'';
+  slides[cur].scrollTop=0;
+  store.set('u1-slide',cur); timerLoad();
+}
+$('#prev').onclick=()=>go(cur-1); $('#next').onclick=()=>go(cur+1);
+$('#tBtn').onclick=()=>{document.body.classList.toggle('teacher');$('#tBtn').classList.toggle('on')};
+$('#nBtn').onclick=()=>{$('#notes').classList.toggle('open');$('#nBtn').classList.toggle('on')};
+$('#fBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea'))return;
+  const k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();go(cur+1)}
+  else if(k===' '&&!e.target.matches('button,[role=button]')){e.preventDefault();go(cur+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0); else if(k==='End')go(slides.length-1);
+  else if(k==='t'||k==='T')$('#tBtn').click();
+  else if(k==='n'||k==='N')$('#nBtn').click();
+  else if(k==='f'||k==='F')$('#fBtn').click();
+  else if(k==='Escape'&&$('#notes').classList.contains('open'))$('#nBtn').click();
+});
+
+/* stage timer (counts down this slide's minutes) */
+let tLeft=0,tRun=null;
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function timerShow(){$('#tm').textContent=fmt(tLeft);$('#tm').classList.toggle('end',tLeft===0&&$('#tm').dataset.started==='1')}
+function timerStop(){clearInterval(tRun);tRun=null;$('#tm').classList.remove('on')}
+function timerLoad(){timerStop();tLeft=(+slides[cur].dataset.min||0)*60;$('#tm').dataset.started='0';timerShow()}
+$('#tm').onclick=()=>{if(tRun){timerStop();return}if(tLeft<=0)return;$('#tm').dataset.started='1';$('#tm').classList.add('on');
+  tRun=setInterval(()=>{tLeft--;timerShow();if(tLeft<=0)timerStop()},1000)};
+$('#tmReset').onclick=timerLoad;
+
+/* generic reveal */
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-reveal]');
+  if(r){const a=document.getElementById(r.dataset.reveal);const s=a.classList.toggle('show');r.textContent=s?'Hide':'Answer';r.classList.toggle('on',s)}
+});
+
+/* ================= 2 · STICKY BALL ================= */
+const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+AZ.forEach(L=>{const b=el('button','tile'+(CONF.has(L)?' pair':''),L);b.dataset.l=L;b.setAttribute('aria-label','Letter '+L);
+  b.onclick=()=>{b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('hit'),1600)};$('#az').append(b)});
+const score=[0,0];
+const paintScore=()=>{$('#pts0').textContent=score[0];$('#pts1').textContent=score[1]};
+$$('.team .pm button').forEach(b=>b.onclick=()=>{const t=+b.dataset.team;score[t]=Math.max(0,score[t]+(+b.dataset.d));paintScore()});
+$$('.turns').forEach(box=>{for(let i=1;i<=5;i++){const d=el('button','',String(i));d.setAttribute('aria-label',`Team ${+box.dataset.tt+1} player ${i} has had a turn`);d.setAttribute('aria-pressed','false');
+  d.onclick=()=>{const on=d.classList.toggle('on');d.setAttribute('aria-pressed',on)};box.append(d)}});
+let callBag=[];
+$('#callNext').onclick=()=>{if(!callBag.length)callBag=shuffle(PAIRS.flatMap(p=>p.map(l=>[l,p])));const [l,p]=callBag.pop();
+  $('#callL').textContent=`${l}  /${LN[l]}/`;$('#callP').textContent=`Contrast: ${p[0]} / ${p[1]}`};
+let sayBag=[];
+$('#sayMode').onclick=()=>{$$('.tile').forEach(t=>t.classList.remove('glow'));
+  if(!sayBag.length)sayBag=shuffle([...CONF]);const l=sayBag.pop();$(`.tile[data-l="${l}"]`).classList.add('glow');$('#sayMode').classList.add('on');$('#sayMode').textContent='Next letter: say it'};
+$('#sbReset').onclick=()=>{score[0]=score[1]=0;paintScore();$$('.turns button').forEach(d=>{d.classList.remove('on');d.setAttribute('aria-pressed','false')});
+  $$('.tile').forEach(t=>t.classList.remove('glow','hit'));$('#sayMode').classList.remove('on');$('#sayMode').textContent='Final round: say it';$('#callL').textContent='–';$('#callP').textContent='Press “Next call”.'};
+
+/* ================= 3 · LISTEN AND CHOOSE ================= */
+PAIRS.forEach((p,i)=>{const q=el('div','lcq');const n=el('span','disc',String(i+1));const ch=el('div','ch');
+  p.forEach(l=>{const b=el('button','',l);b.setAttribute('aria-label',`Item ${i+1}: ${l}`);b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{ch.querySelectorAll('button').forEach(x=>{x.classList.toggle('pick',x===b&&!b.classList.contains('pick')?true:false);x.setAttribute('aria-pressed',x.classList.contains('pick'))});q.classList.remove('verified')};ch.append(b)});
+  q.append(n,ch);$('#lc').append(q)});
+$('#lcClear').onclick=()=>$$('#lc button').forEach(b=>{b.classList.remove('pick');b.setAttribute('aria-pressed','false');b.closest('.lcq').classList.remove('verified')});
+$('#lcVerify').onclick=()=>$$('#lc .lcq').forEach(q=>{if(q.querySelector('.pick'))q.classList.add('verified')});
+
+/* ================= 4 · NAME OR SOUND ================= */
+$$('.ns-row').forEach(r=>{r.tabIndex=0;r.setAttribute('role','button');
+  const f=()=>{const on=!r.classList.contains('cur');$$('.ns-row').forEach(x=>x.classList.toggle('cur',on&&x.dataset.r===r.dataset.r))};
+  r.onclick=f;r.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();f()}}});
+
+/* ================= 5 · SORT ================= */
+const SORT_LETTERS='M A G L H E F J B'.split(' ');
+const SORT_KEY={A:'ei',H:'ei',J:'ei',G:'ii',E:'ii',B:'ii',M:'e',L:'e',F:'e'};
+let selLt=null;
+function sortBuild(){
+  $('#pool').innerHTML='';$$('.bin .in').forEach(b=>b.innerHTML='');$('#sortFb').textContent='';$('#sortFb').className='sortfb';selLt=null;
+  SORT_LETTERS.forEach(L=>{const t=el('div','lt',L);t.dataset.l=L;t.tabIndex=0;t.draggable=true;t.setAttribute('role','button');t.setAttribute('aria-label','Letter '+L);
+    const pick=()=>{if(selLt===t){t.classList.remove('sel');selLt=null;return}$$('.lt').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');selLt=t};
+    t.onclick=e=>{e.stopPropagation();pick()};t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};
+    t.ondragstart=e=>{e.dataTransfer.setData('text/plain',L);t.classList.add('sel');selLt=t};
+    t.ondragend=()=>t.classList.remove('sel');
+    $('#pool').append(t)});
+}
+function drop(target,t){if(!t)return;t.classList.remove('sel','ok','no');target.append(t);selLt=null;$('#sortFb').textContent=''}
+$$('.bin').forEach(b=>{const inn=b.querySelector('.in');
+  b.onclick=()=>drop(inn,selLt);b.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();drop(inn,selLt)}};
+  b.ondragover=e=>{e.preventDefault();b.classList.add('over')};b.ondragleave=()=>b.classList.remove('over');
+  b.ondrop=e=>{e.preventDefault();b.classList.remove('over');drop(inn,$(`.lt[data-l="${e.dataTransfer.getData('text/plain')}"]`))}});
+$('#pool').onclick=()=>drop($('#pool'),selLt);
+$('#pool').ondragover=e=>e.preventDefault();
+$('#pool').ondrop=e=>{e.preventDefault();drop($('#pool'),$(`.lt[data-l="${e.dataTransfer.getData('text/plain')}"]`))};
+$('#sortCheck').onclick=()=>{let ok=0,placed=0;
+  $$('.bin').forEach(b=>b.querySelectorAll('.lt').forEach(t=>{placed++;const g=SORT_KEY[t.dataset.l]===b.dataset.b;t.classList.toggle('ok',g);t.classList.toggle('no',!g);if(g)ok++}));
+  const fb=$('#sortFb');fb.className='sortfb '+(ok===9?'ok':'no');fb.textContent=ok===9?'All 9 correct!':`${ok} / 9 correct${placed<9?` · ${9-placed} still to sort`:''}`};
+$('#sortShow').onclick=()=>{$$('.lt').forEach(t=>{const b=$(`.bin[data-b="${SORT_KEY[t.dataset.l]}"] .in`);t.classList.remove('sel','no');t.classList.add('ok');b.append(t)});
+  $('#sortFb').className='sortfb ok';$('#sortFb').textContent='/eɪ/ A H J · /iː/ G E B · /e/ M L F'};
+$('#sortReset').onclick=sortBuild;sortBuild();
+
+/* ================= 6 · SPELL YOUR NAME ================= */
+let blStep=0;const blSteps=$$('#bl0 .st, #bl0 .ar, #bl1 .st, #bl1 .ar');
+const blShow=n=>{blSteps.forEach((s,i)=>s.classList.toggle('hide',i>=n));blStep=n};
+$('#blNext').onclick=()=>blShow(blStep>=blSteps.length?1:blStep+(blSteps[blStep]&&blSteps[blStep].classList.contains('ar')?2:1));
+$('#blAll').onclick=()=>blShow(blSteps.length);blShow(1);
+$('#myName').oninput=()=>{const box=$('#myLtrs');box.innerHTML='';
+  plain($('#myName').value).toUpperCase().split('').forEach(c=>{if(c===' '||c==='-'){box.append(el('span','sp'));return}if(!LN[c])return;
+    const d=el('div','lc1'+(CONF.has(c)?' conf':''),c);d.append(el('i','',`/${LN[c]}/`));box.append(d)})};
+let spSec=60,spRun=null;
+const spShow=()=>{$('#spT').textContent=fmt(spSec);$('#spT').classList.toggle('end',spSec===0)};
+const spStop=()=>{clearInterval(spRun);spRun=null;$('#spGo').textContent='Start'};
+$('#spGo').onclick=()=>{if(spRun){spStop();return}if(spSec<=0)spSec=60;$('#spGo').textContent='Pause';spRun=setInterval(()=>{spSec--;spShow();if(spSec<=0){spStop();$('#spGo').textContent='Swap · restart'}},1000);spShow()};
+$('#spRe').onclick=()=>{spStop();spSec=60;spShow()};
+
+/* ================= 7 · LISTEN & WRITE ================= */
+$('#wClear').onclick=()=>$$('.wtbl input').forEach(i=>i.value='');
+
+/* ================= DIALOGUES (verbatim textbook text) ================= */
+const D1=[['Staff',"What’s your first name, please?"],['Mai','Mai.'],['Staff','Can you spell that, please?'],['Mai','M-A-I.'],
+  ['Staff','M-A-I. And your last name?'],['Mai','Nguyen. N-G-U-Y-E-N.'],['Staff','N-G-U-Y-E-N. Thank you.']];
+const D2=[['A',"Hi, I’m Linh. That’s L-I-N-H."],['B',"L-I-N-H. What’s your email?"],['A',"It’s linh.run@abc.com."],
+  ['B','L-I-N-H dot R-U-N at abc dot com?'],['A',"Yes, that’s right."]];
+const DLG={};
+function dialogue(id,data){
+  const box=$('#'+id),A=data[0][0];let step=-1;
+  const turns=data.map(([sp,line],i)=>{const t=el('div','turn '+(sp===A?'a':'b'));t.append(el('div','who',sp));
+    const b=el('div','bub',line);b.tabIndex=0;b.setAttribute('role','button');b.onclick=()=>set(i);
+    b.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();set(i)}};t.append(b);box.append(t);return t});
+  function set(i){step=i;box.classList.add('step');turns.forEach((t,k)=>t.classList.toggle('cur',k===i))}
+  DLG[id]={next:()=>set((step+1)%turns.length),off:()=>{step=-1;box.classList.remove('step');turns.forEach(t=>t.classList.remove('cur'))}};
+}
+dialogue('d1',D1);dialogue('d2',D2);
+$$('[data-step]').forEach(b=>b.onclick=()=>DLG[b.dataset.step].next());
+$$('[data-stepoff]').forEach(b=>b.onclick=()=>DLG[b.dataset.stepoff].off());
+$$('[data-hide]').forEach(b=>b.onclick=()=>{const on=$('#'+b.dataset.hide).classList.toggle('hidden');b.classList.toggle('on',on)});
+
+/* 8 · your-turn substitution (same structure, the student's own name) */
+function yours(){const sp=s=>plain(s).toUpperCase().replace(/[^A-Z]/g,'').split('').join('-');
+  const f=$('#yF').value.trim()||'Mai',l=$('#yL').value.trim()||'Nguyen';const box=$('#d1y');box.innerHTML='';
+  [['Staff',"What’s your first name, please?"],['You',`${f}.`],['Staff','Can you spell that, please?'],['You',`${sp(f)}.`],
+   ['Staff',`${sp(f)}. And your last name?`],['You',`${l}. ${sp(l)}.`],['Staff',`${sp(l)}. Thank you.`]].forEach(([a,b])=>{
+     const t=el('div','turn '+(a==='Staff'?'a':'b'));t.append(el('div','who',a),el('div','bub',b));box.append(t)})}
+$('#yF').oninput=yours;$('#yL').oninput=yours;yours();
+$('#yTog').onclick=()=>{const on=$('#d1y').hidden;$('#d1y').hidden=!on;$('#d1').hidden=on;$('#yTag').hidden=!on;$('#yTog').classList.toggle('on',on);$('#yTog').textContent=on?'Back to the textbook':'Show with these names'};
+['B','V','G','J','E','I'].forEach(L=>{const b=el('button','',L);b.append(el('i','',`/${LN[L]}/`));b.onclick=()=>{$$('#drill button').forEach(x=>x.classList.toggle('on',x===b&&!x.classList.contains('on')))};$('#drill').append(b)});
+
+/* ================= 9 · DETECTIVE ================= */
+const CARDS=[['A','Quang Dao','quang.dao@abc.com'],['B','Giang Le','giang.le@abc.com'],['C','Khanh Vo','khanh.vo@abc.com'],['D','Yen Bui','yen.bui@abc.com']];
+CARDS.forEach(([L,n,m])=>{const b=el('button','idc');b.setAttribute('aria-label',`Card ${L}, hidden`);
+  const paint=()=>{b.innerHTML='';if(b.classList.contains('open')){b.append(el('span','hd','Card '+L),el('span','nm',n),el('span','em',m));b.setAttribute('aria-label',`Card ${L}: ${n}, ${m}`)}
+    else{b.append(el('span','L',L),el('span','s','Teacher: click to check'));b.setAttribute('aria-label',`Card ${L}, hidden`)}};
+  b.onclick=()=>{b.classList.toggle('open');paint()};paint();$('#idcards').append(b)});
+$$('[data-round]').forEach(b=>b.onclick=()=>{$$('[data-round]').forEach(x=>x.classList.toggle('on',x===b));
+  $('#roundTxt').textContent=b.dataset.round==='1'?'Round 1: use the four cards.':'Round 2: swap roles. Spell your real name and work email, or make up a new one.';
+  $$('.rec input').forEach(i=>i.value='');$$('.idc').forEach(c=>{if(c.classList.contains('open'))c.click()})});
+$('#rbIn').oninput=()=>{$('#rbOut').innerHTML=readBack($('#rbIn').value)};
+const pp=[0,0,0,0,0];
+pp.forEach((_,i)=>{const d=el('div');d.append('P'+(i+1));const v=el('b','','0');const m=el('button','','−'),p=el('button','','+');
+  m.setAttribute('aria-label',`Pair ${i+1} minus one`);p.setAttribute('aria-label',`Pair ${i+1} plus one`);
+  m.onclick=()=>{pp[i]=Math.max(0,pp[i]-1);v.textContent=pp[i]};p.onclick=()=>{pp[i]++;v.textContent=pp[i]};d.append(m,v,p);$('#pp').append(d)});
+
+/* ================= 10 · CLUBS ================= */
+$$('.club').forEach(c=>{c.setAttribute('aria-pressed','false');c.onclick=()=>{const on=!c.classList.contains('pick');$$('.club').forEach(x=>{x.classList.remove('pick');x.setAttribute('aria-pressed','false')});c.classList.toggle('pick',on);c.setAttribute('aria-pressed',on)}});
+
+/* ================= 11 · MEMBER CARD ================= */
+$$('#mcClub button').forEach(b=>b.onclick=()=>{const on=!b.classList.contains('on');$$('#mcClub button').forEach(x=>x.classList.remove('on'));b.classList.toggle('on',on)});
+$('#mcRead').onclick=()=>{const n=plain($('#mcName').value).toUpperCase().replace(/[^A-Z]/g,'').split('').join('-');const m=readBack($('#mcMail').value);
+  $('#mcOut').innerHTML=[n,m].filter(Boolean).join(' · ')+(n||m?'?':'')};
+$('#mcClear').onclick=()=>{$('#mcName').value='';$('#mcMail').value='';$('#mcOut').innerHTML='';$$('#mcClub button').forEach(x=>x.classList.remove('on'))};
+
+/* ================= 12 · EXIT ================= */
+const scPaint=()=>{const n=$$('#sc3 button.on').length;$('#scCount').textContent=`${n} / 3 self-checks completed`};
+$$('#sc3 button').forEach(b=>b.onclick=()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);b.querySelector('.bx').textContent=on?'✓':'';scPaint()});
+for(let i=1;i<=10;i++)$('#obs thead tr').append(el('th','','S'+i));
+[['Name','spells first name'],['Email','at / dot'],['Again?','asks for repetition']].forEach(([c,t])=>{const tr=el('tr');const h=el('td');h.innerHTML=`<b>${c}</b><br><span class="muted" style="font-size:.8em">${t}</span>`;tr.append(h);
+  for(let i=1;i<=10;i++){const d=el('td');const b=el('button');b.setAttribute('aria-label',`Student ${i}: ${c}`);b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{const on=b.classList.toggle('on');b.textContent=on?'✓':'';b.setAttribute('aria-pressed',on)};d.append(b);tr.append(d)}
+  $('#obs tbody').append(tr)});
+$('#obsReset').onclick=()=>$$('#obs button').forEach(b=>{b.classList.remove('on');b.textContent='';b.setAttribute('aria-pressed','false')});
+
+/* ---- start ---- */
+$$('.slide').forEach(s=>s.classList.remove('on'));
+cur=0;slides[0].classList.add('on');go(+(store.get('u1-slide')||0)||0);
+</script>
+</body>
+</html>

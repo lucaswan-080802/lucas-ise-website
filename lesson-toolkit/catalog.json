@@ -142,6 +142,12 @@
     ],
     "communication/elementary/kb": [
       {
+        "folder": "unit-01",
+        "number": "U1",
+        "title": "Spell it right!",
+        "subtitle": "Letter names and sounds: spell your name and email"
+      },
+      {
         "folder": "unit-07",
         "number": "U7",
         "title": "How was your trip to Florida?",
@@ -208,6 +214,14 @@
         "number": "L6",
         "title": "Micro-decoding & number accuracy",
         "subtitle": "Teen vs -ty numbers, final consonants and form completion"
+      }
+    ],
+    "communication/intermediate/grammar-workshop": [
+      {
+        "folder": "process-paragraphs-04",
+        "number": "P4",
+        "title": "Process paragraphs",
+        "subtitle": "How-To University: write instructions people can follow"
       }
     ]
   }

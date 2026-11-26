@@ -1,0 +1,63 @@
+{
+  "lesson": {
+    "number": "U1",
+    "title": "Spell it *right*!",
+    "subtitle": "Letter names and letter sounds: spell your name and email",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "sorting", "quiz", "unjumble", "complete", "speaking"],
+  "settings": {
+    "flashcards": { "mixed": true },
+    "complete": { "extraWords": ["say", "write", "left"] },
+    "speaking": { "seconds": 60 }
+  },
+  "vocab": [
+    { "word": "first name", "meaning_vi": "tên", "definition_en": "Your own name, not your family name.", "example": "What's your first name, please? Mai." },
+    { "word": "last name", "meaning_vi": "họ", "definition_en": "Your family name.", "example": "And your last name? Nguyen." },
+    { "word": "spell", "meaning_vi": "đánh vần", "definition_en": "Say the letters of a word one by one.", "example": "Can you spell that, please? M-A-I." },
+    { "word": "nickname", "meaning_vi": "biệt danh", "definition_en": "A short or friendly name that people call you.", "example": "Choose your first name or a nickname for your member card." },
+    { "word": "member card", "meaning_vi": "thẻ thành viên", "definition_en": "A card with your name and email when you join a club.", "example": "B writes your name and email on the member card." },
+    { "word": "at", "meaning_vi": "a còng (@)", "definition_en": "How we say @ in an email address.", "example": "linh.run@abc.com: L-I-N-H dot R-U-N at abc dot com." },
+    { "word": "dot", "meaning_vi": "chấm (.)", "definition_en": "How we say . in an email address.", "example": "quang.dao@abc.com: quang dot dao at abc dot com." }
+  ],
+  "sorting": [
+    {
+      "prompt": "Which vowel sound is in the letter name?",
+      "groups": { "/eɪ/": ["A", "H", "J"], "/iː/": ["G", "E", "B"], "/e/": ["M", "L", "F"] }
+    },
+    {
+      "prompt": "Letter name (for spelling) or letter sound (in a word)?",
+      "groups": { "letter name": ["M /em/", "L /el/", "H /eɪtʃ/"], "letter sound": ["Mai /m/", "Linh /l/", "Hoa /h/"] }
+    }
+  ],
+  "questions": [
+    { "prompt": "When you spell your name, you say the letter ___.", "options": ["names", "sounds"], "answer": "names", "explanation": "Spelling uses letter *names*: M /em/, not /m/." },
+    { "prompt": "Mai Nguyen: *Nguyen* is her ___.", "options": ["last name", "first name", "nickname", "email"], "answer": "last name", "explanation": "Nguyen is the family name = *last name* (họ)." },
+    { "prompt": "Staff: Can you ___ that, please? Mai: M-A-I.", "options": ["spell", "say", "write", "read"], "answer": "spell", "explanation": "M-A-I = letters one by one, so *spell*." },
+    { "prompt": "In an email, how do you say *@*?", "options": ["at", "dot", "and", "add"], "answer": "at", "explanation": "@ = *at*." },
+    { "prompt": "In an email, how do you say *.*?", "options": ["dot", "at", "point", "stop"], "answer": "dot", "explanation": ". = *dot*." },
+    { "prompt": "Which is giang.le@abc.com?", "options": ["G-I-A-N-G dot L-E at abc dot com", "J-I-A-N-G dot L-E at abc dot com", "G-I-A-N-G at L-E dot abc dot com", "G-I-A-N-G dot L-I at abc dot com"], "answer": 0, "explanation": "G /dʒiː/ not J /dʒeɪ/; E /iː/ not I /aɪ/." },
+    { "prompt": "You missed a letter. What do you say?", "options": ["Can you say that again, please?", "What's your email?", "Yes, that's right.", "Thank you."], "answer": "Can you say that again, please?", "explanation": "Ask for repetition: *Can you say that again, please?*" },
+    { "prompt": "Which letter name has the same vowel as A /eɪ/?", "options": ["J", "G", "F", "B"], "answer": "J", "explanation": "A, H and J all have /eɪ/." },
+    { "prompt": "Which letter name has the same vowel as M /em/?", "options": ["F", "E", "A", "I"], "answer": "F", "explanation": "M, L and F all have /e/." }
+  ],
+  "sentences": [
+    { "full": "What's your first name, please?", "gapWord": "first" },
+    { "full": "Can you spell that, please?", "gapWord": "spell" },
+    { "full": "And your last name?", "gapWord": "last" },
+    { "full": "What's your email?", "gapWord": "email" },
+    { "full": "Yes, that's right.", "gapWord": "right" },
+    { "full": "Can you say that again, please?", "gapWord": "again" }
+  ],
+  "speakingPrompts": [
+    "Say your first name, then spell it. My name is … That's …",
+    "Say your last name, then spell it.",
+    "Say your email. Use at and dot. Then spell it.",
+    "Spell the name of a friend or family member.",
+    "Choose a club: running, book, photo or cooking. Say your club, your name and your email for the member card."
+  ]
+}
