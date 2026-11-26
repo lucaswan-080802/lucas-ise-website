@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 24 · Books &amp; Films</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFBEA; --card:#FFFFFF; --ink:#1E201F; --ink2:#454847; --mute:#5E6160; --line:#DCDEDD;
+  --gold:#7A5F00; --gold2:#B08C06; --yellow:#F6CC16; --cream:#FEF6DA; --sand:#F4F5F5;
+  --ok:#2E7D4F; --ok-l:#E4F3E8; --bad:#D2483B; --bad-l:#FBEDEB;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;font-size:clamp(15px,1.3vw,21px);line-height:1.45}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;text-align:inherit}
+input,textarea,select{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+/* ---------- deck ---------- */
+.slide{display:none;position:absolute;inset:0 0 58px 0;padding:clamp(16px,3vh,34px) clamp(16px,4.5vw,72px);overflow:auto;flex-direction:column;gap:clamp(10px,1.8vh,18px)}
+.slide.on{display:flex;animation:in .22s ease}
+.slide>*{flex-shrink:0}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}*{transition:none!important}}
+h1{font-size:clamp(38px,5.4vw,84px);line-height:1.02;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(24px,2.6vw,42px);line-height:1.15;font-weight:800}
+h3{font-size:clamp(17px,1.45vw,23px);font-weight:700}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head .time{margin-left:auto;color:var(--mute);font-weight:600;font-size:.85em}
+.tag{display:inline-block;font-size:.7em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--yellow);border-radius:999px;padding:4px 14px}
+.src{display:inline-block;font-size:.62em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.src.tb{background:var(--ink);color:var(--yellow)}
+.src.tc{background:var(--cream);color:var(--ink);border:1.5px solid var(--yellow)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(12px,1.6vw,22px)}
+.row{display:flex;gap:clamp(12px,1.6vw,24px);flex-wrap:wrap}
+.grow{flex:1 1 300px;min-width:0}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;font-weight:700;padding:9px 16px;border-radius:12px;font-size:.88em;transition:background .15s}
+.btn:hover{background:var(--ink2)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--cream)}
+.btn.on,.btn.ghost.on{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.btn.sm{padding:6px 11px;font-size:.78em;border-radius:10px}
+.btn:disabled{opacity:.4;cursor:default}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mute)}
+.small{font-size:.78em}
+.ans{display:none;color:var(--ok);font-weight:700}
+.ans.show{display:block}
+span.ans.show{display:inline}
+.t{display:none!important}
+body.teacher .t{display:revert!important}
+.band{background:var(--yellow);border-radius:16px;padding:12px 20px;font-weight:700;font-size:1.05em}
+.hl{background:var(--yellow);border-radius:.2em;padding:0 .15em}
+.disc{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-weight:800;flex:none;font-size:.9em}
+.frame{background:var(--cream);border-radius:16px;padding:14px 20px;font-weight:600;font-size:1.08em;line-height:1.6}
+.frame .b{display:inline-block;min-width:5.5em;border-bottom:3px solid var(--ink);text-align:center;color:var(--gold);font-weight:800;padding:0 4px}
+
+/* ---------- posters (real image, text placeholder if it fails) ---------- */
+.poster{position:relative;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:var(--ink);box-shadow:0 10px 24px rgba(30,32,31,.16);display:block;width:100%}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster .ph{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center;color:#fff;background:linear-gradient(160deg,#1E201F 0%,#454847 100%)}
+.poster .ph .em{font-size:3em;line-height:1}
+.poster .ph b{color:var(--yellow);font-size:1.15em;line-height:1.15}
+.poster .ph small{font-size:.7em;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.poster.fail img{display:none}
+.poster.fail .ph{display:flex}
+.poster .cap{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(255,255,255,.94);border-radius:10px;padding:5px 10px;font-size:.78em;font-weight:700;text-align:center}
+.poster.fail .cap{display:none}
+.credit{font-size:.66em;color:var(--mute)}
+
+/* ---------- 1 title ---------- */
+.title-wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(18px,3vw,48px);align-items:center;flex:1}
+.kicker{font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-size:.85em}
+.sub{font-size:clamp(20px,2vw,32px);font-weight:600;margin-top:10px;color:var(--ink2)}
+.goals{list-style:none;margin-top:18px;display:grid;gap:10px}
+.goals li{display:flex;gap:12px;align-items:center;font-weight:600}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.8em;font-weight:600;color:var(--mute)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,20px);align-items:end}
+.trio .poster:nth-child(2){transform:translateY(-18px)}
+
+/* ---------- 2 TPR ---------- */
+.tpr-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(14px,2.4vw,36px);align-items:start}
+.steps{display:grid;gap:8px}
+.step{display:flex;gap:12px;align-items:center;font-weight:600}
+.feel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.feelb{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px;text-align:center;font-weight:800;transition:background .15s}
+.feelb .em{font-size:2.2em;display:block;line-height:1.1}
+.feelb small{display:block;font-weight:700;color:var(--gold);min-height:1.4em;visibility:hidden}
+.feelb.open{background:var(--yellow);border-color:var(--yellow)}
+.feelb.open small{visibility:visible;color:var(--ink)}
+.prompt{background:var(--ink);color:#fff;border-radius:18px;padding:18px 22px;font-size:clamp(22px,2.4vw,38px);font-weight:800;min-height:2.6em;line-height:1.2}
+.prompt span{color:var(--yellow)}
+
+/* ---------- dialogue ---------- */
+.dlg-wrap{display:grid;grid-template-columns:1fr minmax(240px,320px);gap:clamp(12px,2vw,28px);align-items:start}
+.dlg{display:grid;gap:8px}
+.turn{display:flex;flex-direction:column;max-width:84%}
+.turn.b{margin-left:auto;align-items:flex-end}
+.who{font-weight:800;font-size:.76em;padding:0 6px 1px;letter-spacing:.04em}
+.turn.a .who{color:var(--gold)}
+.bub{border-radius:18px 18px 18px 4px;padding:8px 16px;font-size:clamp(18px,1.6vw,27px);line-height:1.35;background:var(--cream);border:2px solid var(--yellow)}
+.turn.b .bub{border-radius:18px 18px 4px 18px;background:var(--ink);color:#fff;border-color:var(--ink)}
+.dlg.hl-a .turn.b,.dlg.hl-b .turn.a{opacity:.3}
+.kl{border-radius:.2em;padding:0 .1em;cursor:pointer;transition:background .2s;border-bottom:2px dotted currentColor}
+.dlg.keys .kl{background:var(--yellow);color:var(--ink);border-bottom-color:transparent}
+.kl.on{background:var(--yellow)!important;color:var(--ink)!important;outline:3px solid var(--ink)}
+.gloss{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 14px;min-height:4.2em;font-weight:600}
+.gloss b{display:block;font-size:1.1em}
+.side{display:grid;gap:12px}
+.ctl h4{font-size:.72em;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.pron{display:grid;gap:6px;font-weight:600}
+.pron span{font-weight:500;color:var(--mute)}
+
+/* ---------- Q&A ---------- */
+.qs{display:grid;gap:12px}
+.qq{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start}
+.qq p{font-weight:700;font-size:1.1em}
+.qq .ans{font-size:1.02em}
+
+/* ---------- genre cards ---------- */
+.gen-wrap{display:grid;grid-template-columns:minmax(200px,30%) 1fr;gap:clamp(16px,3vw,44px);align-items:start;flex:1}
+.gen-wrap .poster{width:min(100%,40vh)}
+.gstep{display:none}
+.gstep.show{display:block}
+.gname{font-size:clamp(40px,5.2vw,86px);font-weight:800;line-height:1;letter-spacing:-.01em}
+.gname small{display:block;font-size:.3em;font-weight:700;letter-spacing:.04em;color:var(--mute);margin-top:8px}
+.guess{font-size:clamp(28px,3.4vw,54px);font-weight:800;line-height:1.1}
+.guess span{color:var(--gold)}
+.desc{font-size:clamp(19px,1.75vw,29px);font-weight:600;line-height:1.4;border-left:6px solid var(--yellow);padding:4px 0 4px 16px}
+.feelline{font-size:clamp(20px,1.9vw,32px);font-weight:800;background:var(--yellow);display:inline-block;padding:4px 14px;border-radius:10px}
+.tcnote{font-size:.72em;color:var(--mute);font-style:italic}
+.ccq{background:#fff;border:2px dashed var(--gold2);border-radius:14px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.ccq p{font-weight:700;flex:1 1 280px}
+.ccq .ans{width:100%}
+
+/* ---------- vocabulary card (one expression per slide) ---------- */
+.voc{display:grid;grid-template-columns:minmax(180px,26%) 1fr;gap:clamp(16px,3vw,44px);align-items:start}
+.vpic{aspect-ratio:1;border-radius:22px;background:var(--cream);border:2px solid var(--yellow);display:grid;place-items:center;font-size:clamp(70px,9vw,150px);overflow:hidden;position:relative}
+.vpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vword{font-size:clamp(38px,4.8vw,78px);font-weight:800;line-height:1.02}
+.vstress{font-size:1.05em;font-weight:700;color:var(--mute);letter-spacing:.04em}
+.vstress b{color:var(--ink);background:var(--yellow);padding:0 .15em;border-radius:.2em}
+.vrows{display:grid;gap:10px;margin-top:6px}
+.vrow small{display:block;font-size:.66em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.vrow p{font-size:1.15em;font-weight:600;line-height:1.3}
+.vrow p.vi{color:var(--mute);font-weight:500;font-size:1em}
+
+/* ---------- complete the sentence ---------- */
+.bank{display:flex;flex-wrap:wrap;gap:10px}
+.tile{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 16px;font-weight:800;font-size:1.05em;transition:background .15s,opacity .15s}
+.tile.sel{background:var(--yellow);border-color:var(--yellow)}
+.tile.used{opacity:.3}
+.cs{display:grid;gap:10px}
+.csr{display:flex;align-items:center;gap:12px;font-size:1.15em;font-weight:600;flex-wrap:wrap}
+.slot{display:inline-block;min-width:8em;border-bottom:3px solid var(--ink);text-align:center;font-weight:800;color:var(--gold);padding:0 6px;border-radius:6px 6px 0 0;cursor:pointer;min-height:1.4em}
+.slot:hover{background:var(--cream)}
+.slot.ok{background:var(--ok-l);color:var(--ok);border-color:var(--ok)}
+.slot.no{background:var(--bad-l);color:var(--bad);border-color:var(--bad)}
+.oral{display:grid;gap:8px}
+.orow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:600}
+.orow .ans{margin-left:auto}
+
+/* ---------- genre challenge ---------- */
+.labels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lab{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:18px 10px;text-align:center;font-weight:800;font-size:1.25em}
+.lab .em{display:block;font-size:1.8em;line-height:1.1}
+.clue{background:var(--ink);color:#fff;border-radius:22px;padding:clamp(18px,3vh,34px) clamp(18px,2.6vw,40px);font-size:clamp(24px,2.8vw,46px);font-weight:800;line-height:1.25;min-height:4.6em;display:flex;align-items:center}
+.clue q{quotes:"“" "”"}
+.gopts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gopt{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:800;text-align:center;transition:background .15s,border-color .15s}
+.gopt:hover{border-color:var(--ink)}
+.gopt.ok{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}
+.gopt.no{background:var(--bad-l);border-color:var(--bad);color:var(--bad)}
+.fb{font-weight:800;min-height:1.5em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.score{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pl{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;font-weight:700}
+.pl b{font-size:1.3em;min-width:1.4em;text-align:center}
+.cd{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.3em;background:var(--ink);color:#fff;border-radius:999px;padding:4px 16px;min-width:3.4em;text-align:center}
+.cd.run{background:var(--yellow);color:var(--ink)}
+.cd.end{background:var(--bad)}
+
+/* ---------- books ---------- */
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,24px)}
+.book{display:grid;gap:8px;align-content:start;text-align:left}
+.book .poster{width:min(100%,17vh);margin:0 auto}
+.book .cat{font-weight:800;font-size:1.05em;text-align:center;background:var(--sand);border-radius:10px;padding:4px 8px}
+.book .cat .q{color:var(--mute)}
+.book .def{font-size:.85em;font-weight:600;text-align:center;min-height:2.6em;visibility:hidden}
+.book.open .cat{background:var(--yellow)}
+.book.open .def{visibility:visible}
+.book .tit{font-size:.75em;color:var(--mute);text-align:center;font-weight:600}
+.auto{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.auto div{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 14px;font-weight:600}
+.auto b{display:block;font-size:1.1em}
+
+/* ---------- movie night ---------- */
+.choose{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,22px)}
+.pick{display:grid;gap:6px;border-radius:18px;padding:8px;border:3px solid transparent;transition:border-color .15s,background .15s}
+.pick .poster{width:min(100%,25vh);margin:0 auto}
+.pick b{text-align:center;font-size:1em;line-height:1.2}
+.pick span{text-align:center;font-size:.8em;color:var(--mute);font-weight:600}
+.pick.sel{border-color:var(--ink);background:var(--yellow)}
+.pick.sel span{color:var(--ink)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{border-radius:18px;padding:16px 20px;border:2px solid var(--ink);background:#fff;min-height:9em;position:relative}
+.role h3{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.role p{font-weight:600;font-size:1.08em}
+.role.hide p{filter:blur(9px);user-select:none}
+.role.hide::after{content:"Hidden — tap Show card";position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);background:var(--ink);color:#fff;font-weight:800;font-size:.8em;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.role.a{background:var(--cream);border-color:var(--gold2)}
+.lang{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-weight:600}
+.lang li{list-style:none;padding-left:1.1em;position:relative}
+.lang li::before{content:"›";position:absolute;left:0;color:var(--gold2);font-weight:800}
+.decide{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center}
+.decide input,.decide select{border:0;border-bottom:3px solid var(--ink);background:var(--cream);border-radius:8px 8px 0 0;padding:4px 10px;font-weight:600;width:100%}
+
+/* ---------- exit ---------- */
+.self{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tog{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 16px 6px 8px;font-weight:700}
+.tog i{width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;transition:background .15s}
+.tog i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.tog.on{background:var(--ok-l);border-color:var(--ok)}
+.tog.on i{background:var(--ok)}
+.tog.on i::after{transform:translateX(18px)}
+.hw{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hw .card{display:grid;gap:6px;align-content:start}
+.hw b{font-size:1.2em}
+.home-link{display:inline-flex;align-items:center;gap:10px;font-weight:800;background:var(--ink);color:#fff;border-radius:999px;padding:12px 26px;text-decoration:none;align-self:flex-start}
+
+/* ---------- presenter bar ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;height:58px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:4px;padding:0 10px;z-index:20}
+.bar button{padding:8px 12px;border-radius:10px;font-weight:700;font-size:.85em;color:#fff}
+.bar button:hover{background:rgba(255,255,255,.12)}
+.bar .on{background:var(--yellow)!important;color:var(--ink)!important}
+.bar .count{font-variant-numeric:tabular-nums;font-weight:700;min-width:4.4em;text-align:center;font-size:.85em}
+.bar .sp{flex:1}
+.bar .ttl{font-size:.8em;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tm{font-variant-numeric:tabular-nums;min-width:5.6em}
+#tm.end{background:var(--bad)!important}
+.prog{position:fixed;left:0;bottom:58px;height:5px;background:var(--yellow);z-index:21;transition:width .25s}
+#notes{position:fixed;right:0;top:0;bottom:58px;width:min(460px,92vw);background:#fff;border-left:3px solid var(--ink);box-shadow:-10px 0 30px rgba(0,0,0,.12);padding:22px;overflow:auto;transform:translateX(105%);transition:transform .25s;z-index:30;font-size:.86em}
+#notes.open{transform:none}
+#notes h3{margin-bottom:8px}
+#notes p,#notes li{margin-bottom:8px}
+#notes ul,#notes ol{padding-left:18px}
+#notes .key{background:var(--ok-l);border-radius:10px;padding:8px 10px}
+#notes .help{font-size:.85em;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.tmode{position:fixed;bottom:72px;right:14px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:.7em;padding:4px 10px;border-radius:999px;z-index:25;letter-spacing:.08em;display:none}
+body.teacher .tmode{display:block}
+
+/* print: genre labels only */
+#printLabels{display:none}
+@media print{
+  body{overflow:visible;background:#fff}
+  body.print-labels .slide,body.print-labels .bar,body.print-labels .prog,body.print-labels #notes,body.print-labels .tmode{display:none!important}
+  body.print-labels #printLabels{display:block}
+  #printLabels div{height:48vh;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid #1E201F;border-radius:24px;margin:1vh 0;font:800 64pt "Be Vietnam Pro",sans-serif;break-inside:avoid}
+  #printLabels div span{font-size:80pt}
+}
+
+@media (max-width:900px){
+  .title-wrap,.tpr-wrap,.dlg-wrap,.gen-wrap,.voc{grid-template-columns:1fr}
+  .gen-wrap .poster{width:min(100%,30vh)}
+  .vpic{max-width:220px}
+  .books,.choose{grid-template-columns:repeat(2,1fr)}
+  .roles,.auto,.lang,.hw{grid-template-columns:1fr}
+  .labels,.gopts{grid-template-columns:1fr 1fr}
+  .turn{max-width:94%}
+  .bar .ttl{display:none}
+  .bar button{padding:7px 8px}
+}
+@media (max-width:600px){
+  .bar{gap:0;padding:0 4px}
+  .bar button{padding:6px 6px}
+  .bar .count{min-width:3.4em}
+  #tm{min-width:0}
+  #tmReset{display:none}
+  .feel{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="tmode">TEACHER MODE</div>
+
+<!-- 1 · TITLE -->
+<section class="slide" data-sec="60" aria-label="Books and Films">
+  <div class="title-wrap">
+    <div>
+      <div class="kicker">Pre-intermediate · Vocabulary workshop · Lesson 24</div>
+      <h1 style="margin-top:10px">BOOKS &amp;<br>FILMS</h1>
+      <p class="sub">“What’s your favourite movie?”</p>
+      <ul class="goals">
+        <li><span class="disc">1</span>Name different kinds of films</li>
+        <li><span class="disc">2</span>Say what you like and why</li>
+        <li><span class="disc">3</span>Recommend a film to a friend</li>
+      </ul>
+      <div class="meta"><span class="chip">60 minutes</span><span class="chip">2 students</span><span class="chip">Films + a little about books</span></div>
+    </div>
+    <div>
+      <div class="trio">
+        <div class="poster" data-film="homealone"></div>
+        <div class="poster" data-film="titanic"></div>
+        <div class="poster" data-film="jurassic"></div>
+      </div>
+      <p class="credit" style="margin-top:12px">Film posters: Wikipedia (shown for classroom discussion).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · TPR -->
+<section class="slide" data-sec="300" aria-label="TPR: Guess the Movie">
+  <div class="head"><span class="tag">Warm-up · TPR</span><h2>Guess the movie!</h2><span class="time">6 min</span></div>
+  <div class="tpr-wrap">
+    <div style="display:grid;gap:14px">
+      <div class="trio" style="max-width:560px">
+        <div class="poster" data-film="homealone" data-cap="1"></div>
+        <div class="poster" data-film="titanic" data-cap="1"></div>
+        <div class="poster" data-film="jurassic" data-cap="1"></div>
+      </div>
+      <div class="steps card">
+        <div class="step"><span class="disc">1</span>Look at the pictures.</div>
+        <div class="step"><span class="disc">2</span>Act out one movie. Don’t speak!</div>
+        <div class="step"><span class="disc">3</span>Your partner guesses.</div>
+        <div class="step"><span class="disc">4</span>Switch roles.</div>
+      </div>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="ctl"><h4>Show me something…</h4></div>
+      <div class="prompt" id="tprPrompt">Ready? Watch me first.</div>
+      <div class="tools">
+        <button class="btn ghost" data-tp="0">😂 funny</button>
+        <button class="btn ghost" data-tp="1">😱 scary</button>
+        <button class="btn ghost" data-tp="2">😢 sad</button>
+        <button class="btn" id="tprRand">🔀 Random</button>
+      </div>
+      <div class="ctl"><h4>Feelings → kinds of film <span class="muted" style="text-transform:none;letter-spacing:0">(tap to reveal)</span></h4></div>
+      <div class="feel">
+        <button class="feelb"><span class="em">😂</span>laugh<small>→ comedy</small></button>
+        <button class="feelb"><span class="em">😱</span>frightened<small>→ horror</small></button>
+        <button class="feelb"><span class="em">😢</span>cry<small>→ sad film</small></button>
+      </div>
+      <div class="band">Films make us feel different things.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · DIALOGUE -->
+<section class="slide" data-sec="300" aria-label="Context dialogue">
+  <div class="head"><span class="tag">Read &amp; listen</span><h2>What should we watch?</h2><span class="src tc">Teacher-created dialogue</span><span class="time">7 min</span></div>
+  <div class="dlg-wrap">
+    <div class="dlg" id="dlg">
+      <div class="turn a"><span class="who">ANNA</span><div class="bub"><span class="kl" data-k="whats">What’s on</span> at the cinema tonight?</div></div>
+      <div class="turn b"><span class="who">BEN</span><div class="bub">There’s a new <span class="kl" data-k="horror">horror film</span>, but I don’t like scary movies.</div></div>
+      <div class="turn a"><span class="who">ANNA</span><div class="bub">How about <i>Spider-Man</i>? I love <span class="kl" data-k="action">action films</span>.</div></div>
+      <div class="turn b"><span class="who">BEN</span><div class="bub">I’ve already seen it. It has <span class="kl" data-k="reviews">great reviews</span>, though!</div></div>
+      <div class="turn a"><span class="who">ANNA</span><div class="bub">Then let’s watch a comedy. I <span class="kl" data-k="fancy">fancy</span> something funny.</div></div>
+      <div class="turn b"><span class="who">BEN</span><div class="bub">Good idea! We can watch <i>Home Alone</i>.</div></div>
+    </div>
+    <div class="side">
+      <div class="ctl"><h4>Read it</h4>
+        <div class="tools"><button class="btn ghost sm" id="hlA">Anna’s lines</button><button class="btn ghost sm" id="hlB">Ben’s lines</button><button class="btn sm" id="keysBtn">Show key language</button></div>
+      </div>
+      <div class="gloss" id="gloss"><span class="muted">Tap a highlighted phrase to see its meaning.</span></div>
+      <div class="ctl"><h4>Say it</h4>
+        <div class="pron">
+          <div><b>genre</b> /ˈʒɒn.rə/ <span>ZHON-ruh</span></div>
+          <div><b>reviews</b> /rɪˈvjuːz/ <span>ri-VIEWS</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · COMPREHENSION -->
+<section class="slide" data-sec="120" aria-label="Dialogue comprehension">
+  <div class="head"><span class="tag">Check</span><h2>Did you understand?</h2><span class="time">part of 7 min</span></div>
+  <div class="qs">
+    <div class="card qq"><span class="disc">1</span><div><p>What kind of film doesn’t Ben like?</p><span class="ans" id="c1">Horror films.</span></div><button class="btn ghost sm" data-reveal="c1">Show answer</button></div>
+    <div class="card qq"><span class="disc">2</span><div><p>Why does Anna suggest <i>Spider-Man</i>?</p><span class="ans" id="c2">She loves action films.</span></div><button class="btn ghost sm" data-reveal="c2">Show answer</button></div>
+    <div class="card qq"><span class="disc">3</span><div><p>Which film do they choose?</p><span class="ans" id="c3"><i>Home Alone</i> (a comedy).</span></div><button class="btn ghost sm" data-reveal="c3">Show answer</button></div>
+  </div>
+  <div class="band">Next: more kinds of films, so you can choose your own.</div>
+</section>
+
+<!-- 5–10 · GENRE CARDS (built by script) -->
+<div id="genreSlides"></div>
+
+<!-- 11–16 · EXPRESSIONS (built by script) -->
+<div id="exprSlides"></div>
+
+<!-- 17 · COMPLETE THE SENTENCE -->
+<section class="slide" data-sec="180" id="sCS" aria-label="Complete the sentence">
+  <div class="head"><span class="tag">Practice</span><h2>Complete the sentence</h2><span class="time">3 min</span></div>
+  <p class="muted small" style="margin-top:-6px">Tap a phrase, then tap a gap. Tap a filled gap to clear it.</p>
+  <div class="bank" id="csBank"></div>
+  <div class="cs card" id="csRows"></div>
+  <div class="tools"><button class="btn" id="csCheck">Check</button><button class="btn ghost" id="csReset">↺ Reset</button><button class="btn ghost t" id="csShow">Show answers</button><span id="csScore" style="font-weight:800"></span></div>
+  <div class="card">
+    <div class="tools" style="margin-bottom:8px"><span class="src tb">Textbook · Exercise 2, items 3, 4, 7</span><span class="muted small">Optional · say it out loud: which word is wrong?</span></div>
+    <div class="oral">
+      <div class="orow"><span class="disc">3</span>I enjoy science fiction because I like stories about the past.<span class="ans" id="o3">past → <b>future</b></span><button class="btn ghost sm" data-reveal="o3">Answer</button></div>
+      <div class="orow"><span class="disc">4</span>What’s happening at the cinema?<span class="ans" id="o4">happening → <b>on</b> (What’s on?)</span><button class="btn ghost sm" data-reveal="o4">Answer</button></div>
+      <div class="orow"><span class="disc">7</span>Comedies should make people frightened.<span class="ans" id="o7">frightened → <b>laugh</b></span><button class="btn ghost sm" data-reveal="o7">Answer</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 · GENRE CHALLENGE: SET-UP -->
+<section class="slide" data-sec="120" aria-label="Movie Genre Challenge: set-up">
+  <div class="head"><span class="tag">Game</span><h2>Movie Genre Challenge</h2><span class="time">9 min</span></div>
+  <p style="font-weight:600">Listen to the movie line. Point at (or walk to) the right genre. Then say why.</p>
+  <div class="labels" id="labels"></div>
+  <div class="frame">I think it’s <span class="b">a horror film</span> because <span class="b">it sounds frightening</span>.</div>
+  <div class="tools t"><button class="btn ghost" id="printBtn">🖨 Print the six genre labels</button><span class="muted small">Put them around the room before the game.</span></div>
+</section>
+
+<!-- 19 · GENRE CHALLENGE: GAME -->
+<section class="slide" data-sec="420" id="sGame" aria-label="Movie Genre Challenge: game">
+  <div class="head"><span class="tag">Game</span><h2>Guess the genre</h2><span class="src tc">Teacher-created lines</span><span class="time" id="gCount">1 / 6</span></div>
+  <div class="clue" id="gClue"></div>
+  <div class="tools"><span class="cd" id="gCd">10</span><button class="btn" id="gGo">▶ 10 seconds</button><button class="btn ghost" id="gRev">Reveal genre</button><span class="fb" id="gFb"></span></div>
+  <div class="gopts" id="gOpts"></div>
+  <div class="tools" style="justify-content:space-between">
+    <div class="score" id="gScore"></div>
+    <div class="tools"><button class="btn ghost" id="gPrev">◀ Previous</button><button class="btn" id="gNext">Next movie ▶</button></div>
+  </div>
+</section>
+
+<!-- 20 · BOOKS -->
+<section class="slide" data-sec="420" id="sBooks" aria-label="Books: a quick detour">
+  <div class="head"><span class="tag">Books</span><h2>A quick detour: what do you read?</h2><span class="time">7 min</span></div>
+  <p class="muted small" style="margin-top:-6px">Guess the kind of book first. Tap a book to check.</p>
+  <div class="books" id="books"></div>
+  <div class="row">
+    <div class="grow card" style="display:grid;gap:8px">
+      <div class="tools"><span class="src tb">Textbook · Exercise 2, item 6</span></div>
+      <p style="font-weight:600">I’ve been reading a new <s>autobiography</s> of Alfred Hitchcock by Donald Spoto. <span class="ans" id="o6" style="display:none">→ <b>biography</b></span> <button class="btn ghost sm" data-reveal="o6">Answer</button></p>
+      <div class="auto"><div><b>biography</b>another person writes about your life</div><div><b>autobiography</b>you write about your own life</div></div>
+    </div>
+    <div class="grow card" style="display:grid;gap:8px">
+      <h3>Talk about it</h3>
+      <ol style="padding-left:20px;font-weight:600;display:grid;gap:4px">
+        <li>Do you prefer fiction or true stories?</li>
+        <li>Would you rather read <i>Harry Potter</i> or watch the films?</li>
+        <li>What kind of books do you like?</li>
+      </ol>
+      <div class="frame" style="font-size:.95em">I don’t often read books, but I like <span class="b">…</span> because <span class="b">…</span>.</div>
+      <div class="tools"><span class="cd" id="bkCd">0:30</span><button class="btn sm" id="bkGo">▶ 30 seconds</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 · MOVIE NIGHT: RECOMMEND -->
+<section class="slide" data-sec="240" id="sPick" aria-label="Movie Night: choose your film">
+  <div class="head"><span class="tag">Movie night · Round 1</span><h2>Choose a film. Recommend it to your partner.</h2><span class="time">13 min</span></div>
+  <div class="choose" id="choose"></div>
+  <div class="frame" id="recFrame">I recommend <span class="b" data-f="title">…</span>. It’s <span class="b" data-f="genre">…</span>. It’s about <span class="b">…</span>. I like it because <span class="b">…</span>. I think you’ll enjoy it.</div>
+</section>
+
+<!-- 22 · DIFFERENT PREFERENCES -->
+<section class="slide" data-sec="540" id="sRoles" aria-label="Different preferences">
+  <div class="head"><span class="tag">Movie night · Rounds 2–3</span><h2>Agree on ONE film</h2><span class="time">5 min + 4 min</span></div>
+  <div class="roles">
+    <div class="role a hide" id="roleA"><h3><span class="disc">A</span>Student A <button class="btn ghost sm" data-role="roleA" style="margin-left:auto">Show card</button></h3><p>You want an entertaining film. You don’t like complicated stories or sad endings. You prefer comedies.</p></div>
+    <div class="role hide" id="roleB"><h3><span class="disc">B</span>Student B <button class="btn ghost sm" data-role="roleB" style="margin-left:auto">Show card</button></h3><p>You love big stars, exciting stories and films that get good reviews. You don’t like boring films.</p></div>
+  </div>
+  <div class="row">
+    <div class="grow card">
+      <h3 style="margin-bottom:8px">Useful language</h3>
+      <ul class="lang">
+        <li>What do you fancy watching?</li><li>How about watching …?</li>
+        <li>I’m not interested in …</li><li>I prefer … because …</li>
+        <li>That sounds good, but …</li><li>Let’s watch … instead.</li>
+      </ul>
+    </div>
+    <div class="grow card">
+      <h3 style="margin-bottom:8px">Our decision</h3>
+      <div class="decide">
+        <span>We’re watching</span><select id="decFilm"><option value="">choose a film…</option></select>
+        <span>Reason 1</span><input id="decR1" placeholder="because …">
+        <span>Reason 2</span><input id="decR2" placeholder="and …">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 · EXIT TICKET -->
+<section class="slide" data-sec="240" aria-label="Exit ticket">
+  <div class="head"><span class="tag">Exit ticket</span><h2>On your own</h2><span class="time">4 min</span></div>
+  <div class="qs">
+    <div class="card qq"><span class="disc">1</span><div><p>Name three genres.</p><span class="ans" id="e1">e.g. comedy, horror, action, science fiction, romantic drama, animation</span></div><button class="btn ghost sm t" data-reveal="e1">Answer</button></div>
+    <div class="card qq"><span class="disc">2</span><div><p>What’s the difference between an <b>actor</b> and a <b>director</b>?</p><span class="ans" id="e2">An actor is in the film. The director tells the actors what to do.</span></div><button class="btn ghost sm t" data-reveal="e2">Answer</button></div>
+    <div class="card qq"><span class="disc">3</span><div><p>Complete: “I fancy <span class="hl">______</span> this weekend because <span class="hl">______</span>.”</p><span class="ans" id="e3">e.g. I fancy watching a comedy this weekend because I want to laugh.</span></div><button class="btn ghost sm t" data-reveal="e3">Example</button></div>
+  </div>
+  <div class="card self">
+    <b>I can recommend a film and explain why.</b>
+    <button class="tog" aria-pressed="false"><i></i>Student 1</button>
+    <button class="tog" aria-pressed="false"><i></i>Student 2</button>
+  </div>
+</section>
+
+<!-- 24 · HOMEWORK -->
+<section class="slide" data-sec="0" aria-label="Homework">
+  <div class="head"><span class="tag">Homework</span><h2>Practise at home</h2></div>
+  <p style="font-weight:600">Use your textbook page <i>Books and films</i> (English Vocabulary in Use).</p>
+  <div class="hw">
+    <div class="card"><span class="src tb">Exercise 3</span><b>Word families</b><span class="muted">Complete each sentence with the right form of the word.</span></div>
+    <div class="card"><span class="src tb">Exercise 4</span><b>The cinema dialogue</b><span class="muted">Complete the dialogue.</span></div>
+    <div class="card"><span class="src tb">Exercise 5</span><b>Over to you</b><span class="muted">Answer the questions. Compare with a partner.</span></div>
+  </div>
+  <div class="band">“I don’t fancy horror films. Let’s watch something funny instead.”</div>
+  <a class="home-link" href="./" id="homeLink" hidden>Practice at home ›</a>
+</section>
+
+<div id="printLabels"></div>
+
+<div class="prog" id="prog"></div>
+<nav class="bar" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide">◀</button>
+  <span class="count" id="count"></span>
+  <button id="next" aria-label="Next slide">▶</button>
+  <span class="ttl">Lesson 24 · Books &amp; Films</span>
+  <span class="sp"></span>
+  <button id="tm" title="Start or pause the stage timer">⏱ 0:00</button>
+  <button id="tmReset" title="Reset timer" aria-label="Reset stage timer">↺</button>
+  <button id="tBtn" title="Teacher mode (T)">T</button>
+  <button id="nBtn" title="Teacher notes (N)">Notes</button>
+  <button id="fBtn" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button>
+</nav>
+<aside id="notes" aria-label="Teacher notes"></aside>
+
+<script>
+const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const store={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+
+/* ================= CONTENT ================= */
+const W='https://upload.wikimedia.org/wikipedia/';
+const FILMS={
+  homealone:{t:'Home Alone',img:W+'en/7/76/Home_alone_poster.jpg',em:'🏠',g:'Comedy'},
+  titanic:{t:'Titanic',img:W+'en/1/18/Titanic_%281997_film%29_poster.png',em:'🚢',g:'Romantic drama'},
+  jurassic:{t:'Jurassic Park',img:W+'en/e/e7/Jurassic_Park_poster.jpg',em:'🦖',g:'Adventure'},
+  conjuring:{t:'The Conjuring',img:W+'en/8/8c/The_Conjuring_poster.jpg',em:'👻',g:'Horror'},
+  spiderman:{t:'Spider-Man: No Way Home',img:W+'en/0/00/Spider-Man_No_Way_Home_poster.jpg',em:'🕷️',g:'Action'},
+  interstellar:{t:'Interstellar',img:W+'en/b/bc/Interstellar_film_poster.jpg',em:'🚀',g:'Science fiction'},
+  insideout:{t:'Inside Out',img:W+'en/0/0a/Inside_Out_%282015_film%29_poster.jpg',em:'😊',g:'Animation'},
+  hp:{t:'Harry Potter and the Philosopher’s Stone',img:W+'en/6/6b/Harry_Potter_and_the_Philosopher%27s_Stone_Book_Cover.jpg',em:'⚡',g:'Novel'},
+  jobs:{t:'Steve Jobs by Walter Isaacson',img:W+'en/e/e4/Steve_Jobs_by_Walter_Isaacson.jpg',em:'🍎',g:'Biography'},
+  dune:{t:'Dune',img:W+'commons/thumb/b/be/Dune_by_Frank_Herbert_first_edition_cover.jpg/330px-Dune_by_Frank_Herbert_first_edition_cover.jpg',em:'🏜️',g:'Science fiction'},
+  milk:{t:'Milk and Honey',img:W+'en/1/13/Milk_and_Honey_%28poetry_collection%29.jpg',em:'🌸',g:'Poetry'}
+};
+const GENRES=[
+  {k:'comedy',film:'homealone',name:'Comedy',stress:'<b>COM</b>·e·dy',vi:'phim hài',em:'😂',desc:'A little boy is alone at home, and two thieves make a very big mistake.',feel:'It makes me laugh.',ccq:'Does a comedy make you laugh or cry?',a:'Laugh.'},
+  {k:'horror',film:'conjuring',name:'Horror',stress:'<b>HOR</b>·ror',vi:'phim kinh dị',em:'😱',desc:'There is something strange in this house. Did you hear that noise?',feel:'It’s frightening!',ccq:'Do you feel happy or frightened?',a:'Frightened.'},
+  {k:'romantic',film:'titanic',name:'Romantic drama',stress:'ro·<b>MAN</b>·tic <b>DRA</b>·ma',vi:'phim tình cảm, chính kịch lãng mạn',em:'💔',desc:'They fall in love on a beautiful ship, but their story ends sadly.',feel:'It’s romantic and emotional.',ccq:'Is it about love? Is it usually funny?',a:'Yes, it’s about love. No, it’s usually serious and emotional.'},
+  {k:'action',film:'spiderman',name:'Action',stress:'<b>AC</b>·tion',vi:'phim hành động',em:'💥',desc:'Our hero must fight powerful enemies to save his friends.',feel:'It’s exciting and full of action.',ccq:'Is there a lot of talking or a lot of fighting and running?',a:'Fighting and running.'},
+  {k:'scifi',film:'interstellar',name:'Science fiction',stress:'sci·ence <b>FIC</b>·tion',vi:'phim khoa học viễn tưởng',em:'🚀',desc:'A team travels through space to find a new home for humans.',feel:'It’s about space and the future.',ccq:'Is it about the past or the future?',a:'The future (space, science, technology).'},
+  {k:'animation',film:'insideout',name:'Animation',stress:'an·i·<b>MA</b>·tion',vi:'phim hoạt hình',em:'🎨',desc:'Joy, Sadness and other feelings help a girl understand her life.',feel:'It’s an animated film about emotions.',ccq:'Are the characters real actors or drawings?',a:'Drawings (or computer pictures).'}
+];
+const EXPR=[
+  {w:'horror film',slug:'horror-film',em:'👻',stress:'<b>HOR</b>·ror film',mean:'a scary film',vi:'phim kinh dị',ex:'I don’t like horror films.',form:'noun · a horror film / horror films',ccq:'Is a horror film scary or funny?',a:'Scary.'},
+  {w:'good reviews',slug:'good-reviews',em:'📰',stress:'good re·<b>VIEWS</b>',mean:'positive opinions about a film (in a newspaper, magazine or online)',vi:'được đánh giá tốt',ex:'It got good reviews.',form:'get / have good reviews · a reviewer writes reviews',ccq:'A film gets good reviews. Do people like it?',a:'Yes.'},
+  {w:'a big star',slug:'big-star',em:'🌟',stress:'a big <b>STAR</b>',mean:'a famous actor',vi:'ngôi sao lớn, diễn viên nổi tiếng',ex:'It has a big star.',form:'noun · a big star · star in a film',ccq:'Is every actor a big star?',a:'No. Only very famous actors.'},
+  {w:'complicated',slug:'complicated',em:'🧩',stress:'<b>COM</b>·pli·ca·ted',mean:'difficult to understand',vi:'phức tạp, khó hiểu',ex:'The story is complicated.',form:'adjective · The story is complicated. · a complicated film',ccq:'Is a complicated story easy to understand?',a:'No.'},
+  {w:'what’s on',slug:'whats-on',em:'🎟️',stress:'what’s <b>ON</b>',mean:'what films are showing at the cinema now',vi:'đang chiếu phim gì',ex:'What’s on tonight?',form:'What’s on (at the cinema / tonight)?',ccq:'Are we asking about old films or films showing now?',a:'Films showing now.'},
+  {w:'fancy seeing',slug:'fancy-seeing',em:'🍿',stress:'<b>FAN</b>·cy <b>SEE</b>·ing',mean:'want to see (informal)',vi:'muốn xem (thân mật)',ex:'I fancy seeing a comedy.',form:'fancy + -ing · fancy + noun (I fancy a comedy.)',ccq:'Is “fancy” formal or informal? Do I want to see the comedy?',a:'Informal. Yes, I want to.'}
+];
+const CS={bank:['complicated','What’s on','good reviews','fancy seeing'],rows:[['I don’t like this film. The story is too ','.'],['',' at the cinema tonight?'],['This film got ','. I want to watch it.'],['I ',' a comedy this weekend.']],key:['complicated','What’s on','good reviews','fancy seeing']};
+const GAME=[
+  ['A strange creature is living in the house. Don’t open that door!','horror'],
+  ['The spaceship is leaving Earth. We have to find another planet.','scifi'],
+  ['The two people fall in love, but they can’t be together.','romantic'],
+  ['The superhero must stop the villain before midnight.','action'],
+  ['The little boy has a funny plan to stop the thieves.','comedy'],
+  ['The characters are colourful drawings, and one of them is called Joy.','animation']
+];
+const BOOKS=[
+  {film:'hp',cat:'Novel',def:'a long fictional story'},
+  {film:'jobs',cat:'Biography',def:'a book about someone’s life, written by another person'},
+  {film:'dune',cat:'Science fiction',def:'an imagined story about science, technology or the future'},
+  {film:'milk',cat:'Poetry',def:'creative writing, often in short lines'}
+];
+const NIGHT=[['insideout','Animation / comedy-drama','an animated film'],['interstellar','Science fiction / drama','a science fiction film'],['homealone','Comedy','a comedy'],['spiderman','Action / superhero','an action film']];
+
+/* ================= POSTERS ================= */
+function poster(box){
+  const f=FILMS[box.dataset.film];
+  box.innerHTML=`<img alt="${f.t}" loading="lazy" referrerpolicy="no-referrer"><span class="ph"><span class="em">${f.em}</span><b>${f.t}</b><small>poster</small></span>${box.dataset.cap?`<span class="cap">${f.t}</span>`:''}`;
+  const im=$('img',box); im.onerror=()=>box.classList.add('fail'); im.src=f.img;
+}
+
+/* ================= BUILD GENRE + EXPRESSION SLIDES ================= */
+GENRES.forEach((g,i)=>{
+  const f=FILMS[g.film], s=el('section','slide');
+  s.dataset.sec=i===5?120:60; s.dataset.genre=i; s.setAttribute('aria-label','Genre: '+g.name);
+  s.innerHTML=`<div class="head"><span class="tag">Film genres · ${i+1} of 6</span><h2>What kind of film is it?</h2><span class="time">7 min for all six</span></div>
+  <div class="gen-wrap">
+    <div class="poster" data-film="${g.film}"></div>
+    <div style="display:grid;gap:14px;align-content:start">
+      <div class="guess"><span>${f.t}</span><br>Is it funny, scary, romantic or exciting?</div>
+      <div class="tools"><button class="btn" data-g="1">1 · Reveal genre</button><button class="btn ghost" data-g="2">2 · Show example</button><button class="btn ghost" data-g="3">3 · Would you watch it?</button><button class="btn ghost sm" data-say="${g.name}">🔊 Listen</button></div>
+      <div class="gstep" data-s="1"><div class="gname">${g.em} ${g.name}<small>${g.stress} · <span lang="vi">${g.vi}</span></small></div></div>
+      <div class="gstep" data-s="2"><p class="desc">“${g.desc}”</p><p style="margin-top:10px"><span class="feelline">${g.feel}</span></p><p class="tcnote" style="margin-top:6px">Teacher-created description, not a quote from the film.</p></div>
+      <div class="gstep" data-s="3"><div class="band">Would you watch it? Why? / Why not?</div></div>
+      <div class="ccq t"><p>CCQ: ${g.ccq}</p><button class="btn ghost sm" data-reveal="gq${i}">Answer</button><span class="ans" id="gq${i}">${g.a}</span></div>
+    </div>
+  </div>`;
+  $('#genreSlides').before(s);
+});
+$('#genreSlides').remove();
+EXPR.forEach((x,i)=>{
+  const s=el('section','slide'); s.dataset.sec=40; s.dataset.expr=i; s.setAttribute('aria-label','Expression: '+x.w);
+  s.innerHTML=`<div class="head"><span class="tag">Useful expressions · ${i+1} of 6</span><span class="src tb">From the textbook · Films</span><span class="src tc">Teacher-created example</span><span class="time">4 min for all six</span></div>
+  <div class="voc">
+    <div class="vpic"><span>${x.em}</span><img alt="" src="img/${x.slug}.jpg" onerror="this.remove()"></div>
+    <div>
+      <div class="tools" style="gap:16px"><div class="vword">${x.w}</div><button class="btn ghost sm" data-say="${x.w.replace('’',"'")}">🔊 Listen</button></div>
+      <div class="vstress">${x.stress}</div>
+      <div class="vrows">
+        <div class="vrow"><small>Meaning</small><p>${x.mean}</p><p class="vi" lang="vi">${x.vi}</p></div>
+        <div class="vrow"><small>Example</small><p>“${x.ex}”</p></div>
+        <div class="vrow"><small>Form</small><p class="vi">${x.form}</p></div>
+      </div>
+      <div class="ccq" style="margin-top:12px"><p>${x.ccq}</p><button class="btn ghost sm" data-reveal="xq${i}">Answer</button><span class="ans" id="xq${i}">${x.a}</span></div>
+    </div>
+  </div>`;
+  $('#exprSlides').before(s);
+});
+$('#exprSlides').remove();
+
+/* fill the other poster slots */
+const BOX=$('#books');
+BOOKS.forEach((b,i)=>{const d=el('button','book');d.innerHTML=`<div class="poster" data-film="${b.film}"></div><div class="cat"><span class="q">?</span></div><div class="def">${b.def}</div><div class="tit">${FILMS[b.film].t}</div>`;
+  d.onclick=()=>{const o=d.classList.toggle('open');$('.cat',d).innerHTML=o?b.cat:'<span class="q">?</span>'};BOX.append(d)});
+NIGHT.forEach(([k,g,a])=>{const d=el('button','pick');d.innerHTML=`<div class="poster" data-film="${k}"></div><b>${FILMS[k].t}</b><span>${g}</span>`;
+  d.onclick=()=>{$$('.pick').forEach(p=>p.classList.toggle('sel',p===d));$('[data-f=title]').textContent=FILMS[k].t;$('[data-f=genre]').textContent=a};$('#choose').append(d);
+  $('#decFilm').append(new Option(FILMS[k].t,k))});
+$$('.poster[data-film]').forEach(poster);
+
+/* ================= NOTES ================= */
+const N={
+title:`<h3>1 · Books &amp; Films (0–1')</h3><p>Point at the posters: <b>“Do you know these films? What’s your favourite movie?”</b> Quick answers, no correction.</p><p>Read the three goals. Main goal: by the end, recommend a film to a partner.</p>`,
+tpr:`<h3>2 · Guess the Movie! (1–6')</h3><ol><li>Model first: act out one of the three films. Students guess.</li><li>Each student chooses a film and acts it out without speaking; partner guesses. Switch.</li><li>Tap <b>funny / scary / sad</b> to show a prompt. Model: laugh, look frightened, cry; say <i>comedy, horror, sad film</i>.</li><li>Then <b>Random</b> with no gesture: students do it alone. Seated gestures are fine.</li></ol><p>Tap the feeling cards to reveal the genre.</p><p><b>Check:</b> both students link at least two feelings to film types.</p><p><b>Bridge:</b> “Films make us feel different things. Today we learn the names of kinds of films and how to talk about them.”</p>`,
+dlg:`<h3>3 · Context dialogue (6–11')</h3><p>This is a <b>teacher-created</b> dialogue (the textbook has opinions, not a full conversation).</p><ol><li>You read Ben, Student A reads Anna (tap <b>Anna’s lines</b> to fade Ben). Swap.</li><li>Tap <b>Show key language</b>: <i>what’s on, horror film, action films, great reviews, fancy</i>. Tap a phrase for its meaning.</li><li>Drill <b>genre</b> /ˈʒɒn.rə/ and <b>reviews</b> /rɪˈvjuːz/.</li></ol>`,
+comp:`<h3>4 · Comprehension (11–13')</h3><p>Students answer first, then reveal. Check overall meaning before the vocabulary.</p><p class="key">1 Horror films · 2 She loves action films · 3 Home Alone</p><p><b>Transition:</b> “They chose a comedy. What other kinds of films are there?”</p>`,
+genre:i=>`<h3>${5+i} · Genre: ${GENRES[i].name} (${['13–14','14–15','15–16','16–17','17–18','18–20'][i]}')</h3><ol><li>Show the poster only. Ask: <b>“Is it funny, scary, romantic or exciting?”</b> Students guess.</li><li><b>1 · Reveal genre</b>, model the stress, students repeat.</li><li><b>2 · Show example</b>: read the line (teacher-created, not a film quote) and the feeling sentence.</li><li><b>3 · Would you watch it? Why?</b> Push for a reason.</li></ol><p>Teacher mode shows the CCQ.</p>${i===5?'<p><b>If students already know these genres</b>, go faster here and give the time to Movie Night.</p>':''}`,
+expr:i=>`<h3>${11+i} · ${EXPR[i].w} (${['20–21','21–21','21–22','22–23','23–23','23–24'][i]}')</h3><p>About 40 seconds each. Elicit the meaning before you show it, model the stress (🔊), read the example, then ask the CCQ before revealing.</p><p>Quick stress: <i>re-VIEWS, COM-pli-ca-ted, FAN-cy</i>.</p><p>Picture: put <code>img/${EXPR[i].slug}.jpg</code> next to the deck to replace the icon.</p>`,
+cs:`<h3>17 · Complete the sentence (24–27')</h3><p>Students tap a phrase, then a gap. <b>Check</b> marks each gap.</p><p class="key">1 complicated · 2 What’s on · 3 good reviews · 4 fancy seeing</p><p><b>Optional oral check (Exercise 2, items 3, 4, 7):</b> students find the wrong word.</p><p class="key">3 past → future · 4 happening → on · 7 frightened → laugh</p><p><b>Transition:</b> “Now, no list. Can you remember the genres?”</p>`,
+gset:`<h3>18 · Movie Genre Challenge: set-up (27–29')</h3><p>Put the six genre labels around the room (teacher mode → <b>Print</b>). Students stand.</p><p>Rule: listen to the line, walk to (or point at) the genre, then say a full sentence: <b>“I think it’s … because …”</b></p>`,
+game:`<h3>19 · Guess the genre (29–36')</h3><p>Read the line. Tap <b>▶ 10 seconds</b>. Students move/point, say a film title and give a reason. Tap the genre a student chose, or <b>Reveal genre</b>. Give points with + on the scoreboard.</p><p class="key">1 Horror · 2 Science fiction · 3 Romantic drama · 4 Action · 5 Comedy · 6 Animation</p><p><b>Success:</b> each student gets at least four genres and two good reasons. If accuracy is low, show the labels slide again and do a second round.</p>`,
+books:`<h3>20 · Books: a quick detour (36–43')</h3><p>Show the four covers. Students guess the kind of book, then tap to check.</p><ul><li>Is <i>Steve Jobs</i> a novel or a biography? Why?</li><li>Would you rather read <i>Harry Potter</i> or watch the films?</li><li>Do you prefer fiction or true stories?</li></ul><p><b>Exercise 2, item 6:</b> autobiography → <b>biography</b> (Donald Spoto wrote about Hitchcock’s life).</p><p>Finish: each student speaks for 30 seconds with the frame.</p><p><b>Transition:</b> “Now you can talk about what you like. Let’s use it to choose a film.”</p>`,
+pick:`<h3>21 · Movie Night, Round 1 (43–47')</h3><p>Scenario: a movie night together; you must agree on ONE film.</p><p>Each student chooses a film (tap a poster to fill the frame) and recommends it with the frame. Partner asks one question.</p>`,
+roles:`<h3>22 · Movie Night, Rounds 2–3 (47–56')</h3><p><b>Round 2 (5'):</b> each student reads only their own card (Show card / hide again). They negotiate with the useful language.</p><p><b>Round 3 (4'):</b> agree on ONE film; fill in <b>Our decision</b> with two reasons and present it.</p><p>Observe without interrupting. Then one strength and one improvement point for each learner.</p><p><b>Assessment:</b> correct genre · 3+ target expressions · a reason for the preference · responds to the partner’s suggestion.</p>`,
+exit:`<h3>23 · Exit ticket (56–60')</h3><p>Ask each learner alone. Teacher mode shows the answers.</p><p class="key">2 An actor is in the film; the director tells the actors what to do.</p><p>Self-assessment: “Can I recommend a film and explain why?” Toggle for each student.</p>`,
+hw:`<h3>24 · Homework</h3><p>Textbook page: <b>Exercise 3</b> (word families), <b>Exercise 4</b> (cinema dialogue), <b>Exercise 5</b> (Over to you). Students use the book; the exercises are not copied here.</p><p>Online: the lesson hub has flash cards, complete the sentence, a quiz and speaking cards.</p>`
+};
+const KEYS=['title','tpr','dlg','comp',0,1,2,3,4,5,'x0','x1','x2','x3','x4','x5','cs','gset','game','books','pick','roles','exit','hw'];
+const HELP='<p class="help">← → or Space: slides · T: teacher mode · N: notes · F: full screen · 1/2/3: genre steps</p>';
+function noteFor(i){const k=KEYS[i];if(typeof k==='number')return N.genre(k);if(/^x/.test(k))return N.expr(+k.slice(1));return N[k]||''}
+
+/* ================= DECK ================= */
+const slides=$$('.slide'); let cur=0;
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  slides[cur].classList.remove('on'); cur=i; slides[cur].classList.add('on');
+  $('#count').textContent=`${cur+1} / ${slides.length}`;
+  $('#prog').style.width=((cur+1)/slides.length*100)+'%';
+  $('#notes').innerHTML=noteFor(cur)+HELP;
+  slides[cur].scrollTop=0; store.set('l24-slide',cur); timerLoad();
+}
+$('#prev').onclick=()=>go(cur-1); $('#next').onclick=()=>go(cur+1);
+$('#tBtn').onclick=()=>{document.body.classList.toggle('teacher');$('#tBtn').classList.toggle('on')};
+$('#nBtn').onclick=()=>{$('#notes').classList.toggle('open');$('#nBtn').classList.toggle('on')};
+$('#fBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented||e.target.matches('input,textarea,select'))return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;
+  if(k==='t'||k==='T'){$('#tBtn').click();return}
+  if(k==='n'||k==='N'){$('#nBtn').click();return}
+  if(k==='f'||k==='F'){$('#fBtn').click();return}
+  if(k==='Escape'){if($('#notes').classList.contains('open'))$('#nBtn').click();return}
+  if(/^[123]$/.test(k)){const b=$(`[data-g="${k}"]`,slides[cur]);if(b){b.click();return}}
+  if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();go(cur+1)}
+  else if(k===' '&&!e.target.matches('button,[role=button]')){e.preventDefault();go(cur+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0); else if(k==='End')go(slides.length-1);
+});
+let tLeft=0,tRun=null;
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function timerShow(){$('#tm').textContent='⏱ '+fmt(tLeft);$('#tm').classList.toggle('end',tLeft===0&&$('#tm').dataset.started==='1')}
+function timerStop(){clearInterval(tRun);tRun=null;$('#tm').classList.remove('on')}
+function timerLoad(){timerStop();tLeft=+slides[cur].dataset.sec||0;$('#tm').dataset.started='0';timerShow()}
+$('#tm').onclick=()=>{if(tRun){timerStop();return}if(tLeft<=0)return;$('#tm').dataset.started='1';$('#tm').classList.add('on');tRun=setInterval(()=>{tLeft--;timerShow();if(tLeft<=0)timerStop()},1000)};
+$('#tmReset').onclick=timerLoad;
+
+/* generic: reveal answers, listen, genre steps */
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-reveal]');
+  if(r){const a=document.getElementById(r.dataset.reveal);const s=!a.classList.contains('show');a.classList.toggle('show',s);a.style.display='';if(!r.dataset.label)r.dataset.label=r.textContent;r.textContent=s?'Hide':r.dataset.label;r.classList.toggle('on',s);return}
+  const sp=e.target.closest('[data-say]'); if(sp){speak(sp.dataset.say);return}
+  const g=e.target.closest('[data-g]');
+  if(g){const s=g.closest('.slide'),n=+g.dataset.g;const st=$(`.gstep[data-s="${n}"]`,s);const on=!st.classList.contains('show');st.classList.toggle('show',on);g.classList.toggle('on',on)}
+});
+
+/* 2 · TPR prompts + feelings */
+const TP=['Show me something <span>funny</span>!','Show me something <span>scary</span>!','Show me something <span>sad</span>!'];
+let lastTp=-1;
+function tp(i){lastTp=i;$('#tprPrompt').innerHTML=TP[i];$$('[data-tp]').forEach(b=>b.classList.toggle('on',+b.dataset.tp===i))}
+$$('[data-tp]').forEach(b=>b.onclick=()=>tp(+b.dataset.tp));
+$('#tprRand').onclick=()=>{let i;do{i=Math.random()*3|0}while(i===lastTp);tp(i)};
+$$('.feelb').forEach(b=>b.onclick=()=>b.classList.toggle('open'));
+
+/* 3 · dialogue */
+const GL={whats:['what’s on','what films are showing at the cinema now'],horror:['horror film','a film that makes people frightened'],action:['action films','exciting films with fights, chases and heroes'],reviews:['great reviews','very good opinions about a film in newspapers, magazines or online'],fancy:['fancy','want (informal): I fancy something funny = I want to watch something funny']};
+$$('.kl').forEach(k=>{k.tabIndex=0;k.setAttribute('role','button');const act=()=>{$$('.kl').forEach(x=>x.classList.toggle('on',x===k));const [w,m]=GL[k.dataset.k];$('#gloss').innerHTML=`<b>${w}</b>${m}`};k.onclick=act;k.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();act()}}});
+$('#keysBtn').onclick=()=>{const on=$('#dlg').classList.toggle('keys');$('#keysBtn').classList.toggle('on',on)};
+$('#hlA').onclick=()=>{const d=$('#dlg');d.classList.remove('hl-b');const on=d.classList.toggle('hl-a');$('#hlA').classList.toggle('on',on);$('#hlB').classList.remove('on')};
+$('#hlB').onclick=()=>{const d=$('#dlg');d.classList.remove('hl-a');const on=d.classList.toggle('hl-b');$('#hlB').classList.toggle('on',on);$('#hlA').classList.remove('on')};
+
+/* 17 · complete the sentence */
+(function(){
+  let sel=null;
+  function build(){
+    $('#csBank').innerHTML='';$('#csRows').innerHTML='';$('#csScore').textContent='';sel=null;
+    shuffle(CS.bank).forEach(w=>{const t=el('button','tile');t.textContent=w;t.onclick=()=>{if(t.classList.contains('used'))return;sel=sel===t?null:t;$$('.tile').forEach(x=>x.classList.toggle('sel',x===sel))};$('#csBank').append(t)});
+    CS.rows.forEach(([a,b],i)=>{const r=el('div','csr');r.innerHTML=`<span class="disc">${i+1}</span><span>${a}<span class="slot" data-i="${i}" tabindex="0" role="button" aria-label="Gap ${i+1}"></span>${b}</span>`;$('#csRows').append(r)});
+    $$('#csRows .slot').forEach(s=>s.onclick=()=>{
+      s.classList.remove('ok','no');
+      if(s.textContent){const w=s.textContent;s.textContent='';const t=$$('.tile').find(x=>x.textContent===w);if(t)t.classList.remove('used');if(!sel)return}
+      if(!sel)return;s.textContent=sel.textContent;sel.classList.add('used');sel.classList.remove('sel');sel=null});
+  }
+  $('#csCheck').onclick=()=>{let n=0;$$('#csRows .slot').forEach(s=>{if(!s.textContent){s.classList.remove('ok','no');return}const ok=s.textContent===CS.key[+s.dataset.i];s.classList.toggle('ok',ok);s.classList.toggle('no',!ok);if(ok)n++});$('#csScore').textContent=`${n} / 4`};
+  $('#csReset').onclick=build;
+  $('#csShow').onclick=()=>{build();$$('#csRows .slot').forEach(s=>{s.textContent=CS.key[+s.dataset.i];s.classList.add('ok')});$$('.tile').forEach(t=>t.classList.add('used'))};
+  build();
+})();
+
+/* 18 · labels (screen + print) */
+GENRES.forEach(g=>{$('#labels').append(el('div','lab',`<span class="em">${g.em}</span>${g.name}`));$('#printLabels').append(el('div','',`<span>${g.em}</span>${g.name}`))});
+$('#printBtn').onclick=()=>{document.body.classList.add('print-labels');print();setTimeout(()=>document.body.classList.remove('print-labels'),500)};
+addEventListener('afterprint',()=>document.body.classList.remove('print-labels'));
+
+/* 19 · game */
+(function(){
+  let i=0,cdT=null,left=10;const pts=[0,0];const done=new Set();
+  const byK=Object.fromEntries(GENRES.map(g=>[g.k,g]));
+  GENRES.forEach(g=>{const b=el('button','gopt',`${g.em} ${g.name}`);b.dataset.k=g.k;b.onclick=()=>pick(b);$('#gOpts').append(b)});
+  ['Student 1','Student 2'].forEach((n,j)=>{const p=el('div','pl',`${n} <b>0</b>`);const m=el('button','btn ghost sm','−'),a=el('button','btn sm','+');m.onclick=()=>{pts[j]=Math.max(0,pts[j]-1);sc()};a.onclick=()=>{pts[j]++;sc()};p.append(m,a);$('#gScore').append(p)});
+  function sc(){$$('#gScore .pl b').forEach((b,j)=>b.textContent=pts[j]);store.set('l24-pts',pts.join(','))}
+  const saved=(store.get('l24-pts')||'').split(',');if(saved.length===2){pts[0]=+saved[0]||0;pts[1]=+saved[1]||0}sc();
+  function stop(){clearInterval(cdT);cdT=null;$('#gCd').classList.remove('run')}
+  function show(n){stop();i=(n+GAME.length)%GAME.length;left=10;$('#gCd').textContent=left;$('#gCd').classList.remove('end');
+    $('#gClue').innerHTML=`<q>${GAME[i][0]}</q>`;$('#gCount').textContent=`${i+1} / ${GAME.length}`;$('#gFb').textContent='';$('#gFb').className='fb';
+    $$('.gopt').forEach(b=>b.classList.remove('ok','no'))}
+  function reveal(){stop();const g=byK[GAME[i][1]];$$('.gopt').forEach(b=>b.classList.toggle('ok',b.dataset.k===g.k));$('#gFb').textContent=`It’s ${/^[AEIOU]/.test(g.name)?'an':'a'} ${g.name.toLowerCase()} film${g.k==='scifi'?' (sci-fi)':''}!`;$('#gFb').className='fb ok'}
+  function pick(b){const ok=b.dataset.k===GAME[i][1];if(ok)reveal();else{b.classList.add('no');$('#gFb').textContent='Not quite. Try again!';$('#gFb').className='fb no'}}
+  $('#gGo').onclick=()=>{if(cdT){stop();return}if(left<=0){left=10;$('#gCd').classList.remove('end')}$('#gCd').classList.add('run');cdT=setInterval(()=>{left--;$('#gCd').textContent=left;if(left<=0){stop();$('#gCd').classList.add('end')}},1000)};
+  $('#gRev').onclick=reveal;$('#gNext').onclick=()=>show(i+1);$('#gPrev').onclick=()=>show(i-1);
+  show(0);
+})();
+
+/* 20 · 30-second speaking timer */
+(function(){let t=null,l=30;const d=$('#bkCd');
+  $('#bkGo').onclick=()=>{if(t){clearInterval(t);t=null;d.classList.remove('run');return}if(l<=0){l=30;d.classList.remove('end')}d.classList.add('run');t=setInterval(()=>{l--;d.textContent=fmt(l);if(l<=0){clearInterval(t);t=null;d.classList.remove('run');d.classList.add('end')}},1000)};
+})();
+
+/* 22 · role cards: only one open at a time */
+$$('[data-role]').forEach(b=>b.onclick=()=>{const me=$('#'+b.dataset.role),open=me.classList.contains('hide');
+  $$('.role').forEach(r=>{r.classList.add('hide');$('[data-role]',r).textContent='Show card';$('[data-role]',r).classList.remove('on')});
+  if(open){me.classList.remove('hide');b.textContent='Hide card';b.classList.add('on')}});
+
+/* 23 · self-assessment */
+$$('.tog').forEach(t=>t.onclick=()=>{const on=t.classList.toggle('on');t.setAttribute('aria-pressed',on)});
+
+/* hub link when opened from the lesson hub */
+if(/slides\.html$/.test(location.pathname))$('#homeLink').hidden=false;
+
+go(Math.min(+store.get('l24-slide')||0,slides.length-1));
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "lesson": {
+    "number": "24",
+    "title": "Books & *films*",
+    "subtitle": "Film genres, preferences and recommending a film",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "complete", "quiz", "speaking"],
+  "settings": {
+    "flashcards": { "mixed": true },
+    "complete": { "extraWords": ["happening", "frightened"] },
+    "speaking": { "seconds": 60, "record": true }
+  },
+
+  "vocab": [
+    { "word": "comedy", "meaning_vi": "phim hài", "definition_en": "A funny film that makes people laugh.", "example": "Home Alone is a comedy. It makes me laugh." },
+    { "word": "horror film", "meaning_vi": "phim kinh dị", "definition_en": "A scary film that makes people frightened.", "example": "I don't like horror films." },
+    { "word": "romantic drama", "meaning_vi": "phim tình cảm", "definition_en": "A serious film about love.", "example": "Titanic is a romantic drama." },
+    { "word": "action film", "meaning_vi": "phim hành động", "definition_en": "An exciting film with fights, chases and heroes.", "example": "Spider-Man is an action film." },
+    { "word": "science fiction", "meaning_vi": "khoa học viễn tưởng", "definition_en": "Stories about the future, space or science.", "example": "Interstellar is a science fiction film." },
+    { "word": "animation", "meaning_vi": "phim hoạt hình", "definition_en": "A film made with drawings or computer pictures.", "example": "Inside Out is an animation about emotions." },
+    { "word": "good reviews", "meaning_vi": "được đánh giá tốt", "definition_en": "Positive opinions about a film.", "example": "It got good reviews." },
+    { "word": "a big star", "meaning_vi": "ngôi sao lớn", "definition_en": "A famous actor.", "example": "It has a big star." },
+    { "word": "complicated", "meaning_vi": "phức tạp, khó hiểu", "definition_en": "Difficult to understand.", "example": "The story is complicated." },
+    { "word": "what's on", "meaning_vi": "đang chiếu phim gì", "definition_en": "What films are showing at the cinema now.", "example": "What's on tonight?" },
+    { "word": "fancy seeing", "meaning_vi": "muốn xem (thân mật)", "definition_en": "Want to see (informal).", "example": "I fancy seeing a comedy." },
+    { "word": "actor", "meaning_vi": "diễn viên", "definition_en": "A person who is in films.", "example": "He's my favourite actor." },
+    { "word": "director", "meaning_vi": "đạo diễn", "definition_en": "The person who tells the actors what to do.", "example": "Spielberg is a famous director." },
+    { "word": "novel", "meaning_vi": "tiểu thuyết", "definition_en": "A long fictional story.", "example": "Harry Potter is a novel." },
+    { "word": "biography", "meaning_vi": "tiểu sử", "definition_en": "A book about someone's life, written by another person.", "example": "I'm reading a biography of Steve Jobs." },
+    { "word": "poetry", "meaning_vi": "thơ ca", "definition_en": "Creative writing, often in short lines.", "example": "She reads a lot of poetry." }
+  ],
+
+  "sentences": [
+    { "full": "I don't like this film. The story is too complicated.", "gapWord": "complicated" },
+    { "full": "What's on at the cinema tonight?", "gapWord": "What's on" },
+    { "full": "This film got good reviews. I want to watch it.", "gapWord": "good reviews" },
+    { "full": "I fancy seeing a comedy this weekend.", "gapWord": "fancy seeing" },
+    { "full": "Comedies should make people laugh.", "gapWord": "laugh" },
+    { "full": "Science fiction is about the future.", "gapWord": "future" }
+  ],
+
+  "questions": [
+    { "prompt": "\"A strange creature is living in the house. Don't open that door!\" What kind of film is it?", "options": ["comedy", "horror film", "animation", "romantic drama"], "answer": "horror film", "explanation": "It sounds frightening, so it's a *horror film*." },
+    { "prompt": "\"The spaceship is leaving Earth. We have to find another planet.\" What kind of film is it?", "options": ["action film", "comedy", "science fiction", "horror film"], "answer": "science fiction", "explanation": "Space and the future: *science fiction*." },
+    { "prompt": "\"The two people fall in love, but they can't be together.\" What kind of film is it?", "options": ["romantic drama", "animation", "action film", "comedy"], "answer": "romantic drama", "explanation": "A serious story about love: *romantic drama*." },
+    { "prompt": "\"The superhero must stop the villain before midnight.\" What kind of film is it?", "options": ["horror film", "action film", "science fiction", "romantic drama"], "answer": "action film", "explanation": "Heroes, fights, excitement: an *action film*." },
+    { "prompt": "\"The little boy has a funny plan to stop the thieves.\" What kind of film is it?", "options": ["comedy", "horror film", "romantic drama", "science fiction"], "answer": "comedy", "explanation": "It's funny, so it's a *comedy*." },
+    { "prompt": "\"The characters are colourful drawings, and one of them is called Joy.\" What kind of film is it?", "options": ["action film", "animation", "comedy", "horror film"], "answer": "animation", "explanation": "Drawings or computer pictures: *animation*." },
+    { "prompt": "Who tells the actors what to do?", "options": ["the star", "the reviewer", "the director", "the author"], "answer": "the director", "explanation": "The *director* tells the actors what to do. The *actors* are in the film." },
+    { "prompt": "Donald Spoto wrote a book about Alfred Hitchcock's life. It's ___.", "options": ["an autobiography", "a biography", "a novel", "poetry"], "answer": "a biography", "explanation": "Another person wrote it, so it's a *biography*. You write your own *autobiography*." }
+  ],
+
+  "speakingPrompts": [
+    "What's your favourite *film*? What kind of film is it?",
+    "Recommend a film to a friend. *I recommend … because …*",
+    "Do you like *horror films*? Why or why not?",
+    "Who is your favourite *actor*? What films is he or she in?",
+    "How do you decide *what's on* and what to watch?",
+    "Do you read *reviews* before you watch a film?",
+    "Do you prefer *fiction* or true stories? Why?",
+    "What do you *fancy* watching this weekend?"
+  ]
+}

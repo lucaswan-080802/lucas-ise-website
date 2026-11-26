@@ -13,6 +13,7 @@ no build step, no framework, nothing to install to use it.
 | [`Extra 4 - Communicating with Caution/`](<Extra 4 - Communicating with Caution/>) | Class deck for Intermediate 1 · KB Extra 4 (diplomatic language and a budget negotiation), same layout. Works offline. |
 | [`Unit 8 - What Did You Do Last Night/`](<Unit 8 - What Did You Do Last Night/>) | Class deck for Elementary · KB Unit 8 (past simple: last night and last weekend). One `index.html`, no build step; copy it to `lesson-toolkit/communication/elementary/kb/unit-08/slides.html` after editing. |
 | [`Lesson 02 - Where Can I Put This/`](<Lesson 02 - Where Can I Put This/>) | Class deck for Pre-intermediate · KB Lesson 02 (furniture, prepositions, Interior Designer floor-plan task, post-class practice mode). One `index.html`; copy it to `lesson-toolkit/communication/pre-intermediate/kb/lesson-02/slides.html` after editing. |
+| [`Lesson 24 - Books and Films/`](<Lesson 24 - Books and Films/>) | Class deck for Pre-intermediate · Vocabulary workshop Lesson 24 (film genres, recommending a film, book types). One `index.html`; copy it to `lesson-toolkit/communication/pre-intermediate/vocabulary-workshop/lesson-24/slides.html` after editing. Posters load from Wikipedia (text placeholder offline); optional pictures for the six expressions go in `img/<slug>.jpg`. |
 | `.github/workflows/pages.yml` | Publishes `lesson-toolkit/` to GitHub Pages on every push to `main`. |
 
 How to add lessons, the `content.json` format, keyboard keys and settings are in
@@ -28,6 +29,7 @@ How to add lessons, the `content.json` format, keyboard keys and settings are in
 | E4 · Communicating with caution & impact | Communication › Intermediate › KB |
 | U8 · What did you do last night? | Communication › Elementary › KB |
 | 02 · Where can I put this? | Communication › Pre-intermediate › KB |
+| 24 · Books & films | Communication › Pre-intermediate › Vocabulary workshop |
 | 14 · Clothing & fashion | IELTS › Build › Speaking |
 
 ## Put it online
