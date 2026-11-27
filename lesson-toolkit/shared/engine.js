@@ -229,6 +229,12 @@
         h('span', { class: 'act-text' }, h('strong', null, data.slidesTitle || 'Lesson slides'),
           h('small', null, data.slidesNote || 'The slides from class · swipe or use the arrows')),
         h('span', { class: 'go', 'aria-hidden': 'true' }, '›')),
+      // optional extra pages in the lesson folder: "links": [{ "href", "title", "note" }]
+      (data.links || []).map(function (l) {
+        return h('a', { class: 'slides-link', href: l.href },
+          h('span', { class: 'act-text' }, h('strong', null, l.title), l.note && h('small', null, l.note)),
+          h('span', { class: 'go', 'aria-hidden': 'true' }, '›'));
+      }),
       data.practiceTitle && h('p', { class: 'eyebrow menu-head' }, data.practiceTitle),
       h('ol', { class: 'act-list' }, available().map(function (a, i) {
         return h('li', null, h('a', { class: 'act card', href: '#' + a.id },

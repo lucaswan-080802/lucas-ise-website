@@ -40,7 +40,8 @@ Lessons today:
 `communication/intermediate/kb/critical-thinking-01` (Generalist or specialist?),
 `ielts/boost/reading/zone-06` (Writer's opinion & inference),
 `ielts/boost/listening/lab-06` (Micro-decoding & number accuracy),
-`ielts/basic/writing/lesson-02` (Word forms) and
+`ielts/basic/writing/lesson-02` (Word forms),
+`ielts/basic/writing/lesson-03` (Subject–verb agreement) and
 `ielts/basic/reading/lesson-05` (Summary completion).
 
 ## Make a new lesson
@@ -78,6 +79,7 @@ To add a level or class, add it to `catalog.json`, then make the folder with a c
 | `speakingPrompts` | `[string]` | Speaking cards |
 | `reading` | `[{ title, level?, source?, passage: [paragraph], multipleChoice: [{ prompt, options[], answer, evidence }], vocabMatch: [{ word, meaning, evidence }], shortAnswer: [{ prompt, model, evidence? }], selfCheck: [string] }]`. `evidence` is an exact phrase from the passage; it gets highlighted. Part C is self-assessed against `model` (nothing is graded automatically). | Reading comprehension |
 | `slides` | optional file name of the lesson slides in the lesson folder, e.g. `"slides.html"`. Shows a "Lesson slides" button on the menu. `slidesTitle` and `slidesNote` change its text; `practiceTitle` adds a heading above the activities (Lesson 09: "Classroom lesson" / "Practice at home"). | menu |
+| `links` | optional extra pages in the lesson folder, shown as big buttons under the slides button: `[{ href, title, note? }]` (IELTS Basic Writing lesson 03 links its `practice.html` workbook). | menu |
 | `activities` | optional `["quiz", "flashcards", …]` to choose which activities appear and in what order | menu |
 | `settings` | optional, per activity (see below) | |
 

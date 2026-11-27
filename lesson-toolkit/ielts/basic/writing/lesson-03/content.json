@@ -1,0 +1,235 @@
+{
+  "lesson": {
+    "number": "03",
+    "title": "Subject–verb *agreement*",
+    "subtitle": "Find the subject, choose the verb, then build simple and compound sentences",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "links": [
+    {
+      "href": "practice.html",
+      "title": "Practice workbook",
+      "note": "5 activities · 25 points · Sentence Builder, FANBOYS, unjumble"
+    }
+  ],
+  "practiceTitle": "Quick games",
+  "activities": [
+    "quiz",
+    "truefalse",
+    "openbox",
+    "unjumble"
+  ],
+  "settings": {
+    "openbox": {
+      "uses": "boxQuestions"
+    },
+    "truefalse": {
+      "instruction": "Is the verb right or wrong?",
+      "trueLabel": "Right",
+      "falseLabel": "Wrong"
+    }
+  },
+  "questions": [
+    {
+      "prompt": "Each of the students ___ a laptop.",
+      "options": [
+        "has",
+        "have"
+      ],
+      "answer": "has",
+      "explanation": "*Each of* → singular."
+    },
+    {
+      "prompt": "The quality of these apartments ___ excellent.",
+      "options": [
+        "is",
+        "are"
+      ],
+      "answer": "is",
+      "explanation": "Subject = *the quality*. Cross out \"of these apartments\"."
+    },
+    {
+      "prompt": "Neither the manager nor the employees ___ available.",
+      "options": [
+        "is",
+        "are"
+      ],
+      "answer": "are",
+      "explanation": "Neither…nor → the *nearer* subject, \"the employees\"."
+    },
+    {
+      "prompt": "Studying abroad ___ expensive.",
+      "options": [
+        "is",
+        "are"
+      ],
+      "answer": "is",
+      "explanation": "A gerund subject is one activity → *singular*."
+    },
+    {
+      "prompt": "Some of the information online ___ wrong.",
+      "options": [
+        "is",
+        "are"
+      ],
+      "answer": "is",
+      "explanation": "Some of + *uncountable* noun → singular."
+    },
+    {
+      "prompt": "Some of the students in my class ___ part-time.",
+      "options": [
+        "work",
+        "works"
+      ],
+      "answer": "work",
+      "explanation": "Some of + *plural* noun → plural."
+    },
+    {
+      "prompt": "The government, together with private companies, ___ jobs.",
+      "options": [
+        "create",
+        "creates"
+      ],
+      "answer": "creates",
+      "explanation": "*Together with* doesn't add a subject → agrees with \"the government\"."
+    },
+    {
+      "prompt": "The number of people living in cities ___ increasing.",
+      "options": [
+        "is",
+        "are"
+      ],
+      "answer": "is",
+      "explanation": "*The number* (one figure) → singular."
+    }
+  ],
+  "statements": [
+    {
+      "text": "Everyone in my family have a smartphone.",
+      "isTrue": false,
+      "explanation": "*Everyone* is singular → has."
+    },
+    {
+      "text": "Living in large cities has several benefits.",
+      "isTrue": true,
+      "explanation": "Gerund subject → *singular*."
+    },
+    {
+      "text": "The cost of living are increasing.",
+      "isTrue": false,
+      "explanation": "Subject = *the cost* → is."
+    },
+    {
+      "text": "Mary and John usually play together.",
+      "isTrue": true,
+      "explanation": "A *and* B → plural."
+    },
+    {
+      "text": "Either the boy or the girls walks in the evening.",
+      "isTrue": false,
+      "explanation": "Nearer subject = *the girls* → walk."
+    },
+    {
+      "text": "Houses are spacious, but apartments are more affordable.",
+      "isTrue": true,
+      "explanation": "Two clauses, two agreements, comma + *but*."
+    },
+    {
+      "text": "Many young graduates prefers working for large companies.",
+      "isTrue": false,
+      "explanation": "*Graduates* is plural → prefer."
+    },
+    {
+      "text": "Each of the rooms has a window.",
+      "isTrue": true,
+      "explanation": "*Each of* → singular."
+    }
+  ],
+  "boxQuestions": [
+    {
+      "prompt": "Housing is expensive, ___ many people rent apartments.",
+      "options": [
+        "so",
+        "but",
+        "or"
+      ],
+      "answer": "so",
+      "explanation": "Result → *so*."
+    },
+    {
+      "prompt": "Social media is useful, ___ it can be distracting.",
+      "options": [
+        "and",
+        "but",
+        "so"
+      ],
+      "answer": "but",
+      "explanation": "Contrast → *but*."
+    },
+    {
+      "prompt": "Students can study online, ___ they can attend classes.",
+      "options": [
+        "yet",
+        "so",
+        "or"
+      ],
+      "answer": "or",
+      "explanation": "Choice → *or*."
+    },
+    {
+      "prompt": "The city is crowded, ___ many people enjoy living there.",
+      "options": [
+        "yet",
+        "so",
+        "or"
+      ],
+      "answer": "yet",
+      "explanation": "Surprising contrast → *yet*."
+    },
+    {
+      "prompt": "Technology saves time, ___ it improves productivity.",
+      "options": [
+        "or",
+        "and",
+        "yet"
+      ],
+      "answer": "and",
+      "explanation": "Addition → *and*."
+    },
+    {
+      "prompt": "The cost of living ___ increasing, so many people ___ more carefully.",
+      "options": [
+        "are / budgets",
+        "is / budget",
+        "is / budgets"
+      ],
+      "answer": "is / budget",
+      "explanation": "The cost → *is*; many people → *budget*."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "Housing is expensive, so many people rent apartments.",
+      "gapWord": "so"
+    },
+    {
+      "full": "Houses are spacious, but apartments are often more affordable.",
+      "gapWord": "but"
+    },
+    {
+      "full": "Public transport is cheap, so many students use it.",
+      "gapWord": "so"
+    },
+    {
+      "full": "The apartment is small, yet it feels comfortable.",
+      "gapWord": "yet"
+    },
+    {
+      "full": "Many apartments have swimming pools, and these facilities help residents relax.",
+      "gapWord": "and"
+    }
+  ]
+}

@@ -1,0 +1,1308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subject–Verb Agreement</title>
+<meta name="description" content="ISE English · IELTS Writing B1 · Lesson 3: Subject–Verb Agreement. 120-minute interactive slide deck.">
+<style>
+/* === FONTS: local Be Vietnam Pro first, bundled offline copy second === */
+@font-face{font-family:"ISE Sans";font-weight:500;font-display:swap;src:local("Be Vietnam Pro Medium"),local("BeVietnamPro-Medium"),url(assets/fonts/BeVietnamPro-Medium.ttf) format("truetype")}
+@font-face{font-family:"ISE Sans";font-weight:700;font-display:swap;src:local("Be Vietnam Pro Bold"),local("BeVietnamPro-Bold"),url(assets/fonts/BeVietnamPro-Bold.ttf) format("truetype")}
+@font-face{font-family:"ISE Sans";font-weight:800;font-display:swap;src:local("Be Vietnam Pro ExtraBold"),local("BeVietnamPro-ExtraBold"),url(assets/fonts/BeVietnamPro-ExtraBold.ttf) format("truetype")}
+
+/* === TOKENS (ISE Classroom palette, no blue) === */
+:root{
+  --ink:#1E201F;--body:#454847;--muted:#7A7C7B;--line:#EAECEB;--line2:#DCDEDD;--panel:#F4F5F5;
+  --y:#F6CC16;--y-soft:#FCEBA3;--y-tint:#FEF6DA;--cream:#FFFBEA;--gold:#B08C06;
+  --ok:#3E9C5E;--ok-bg:#EDF7F0;--bad:#D2483B;--bad-bg:#FBEDEB;--warn:#E38A1F;
+  --font:"Be Vietnam Pro","ISE Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.16,.84,.44,1);
+  --stage-bg:#EAECEB;--slide-bg:#fff;
+  --bar-h:64px;
+}
+
+/* === FIXED 16:9 STAGE: MANDATORY BASE STYLES (viewport-base.css) === */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck-controls,.bar,.notes-panel{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* === BASE === */
+*{box-sizing:border-box}
+body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.slide{transition:opacity .28s var(--ease)}
+.slide.active .frame>*{animation:rise .42s var(--ease) both}
+.slide.active .frame>*:nth-child(2){animation-delay:.06s}
+.slide.active .frame>*:nth-child(3){animation-delay:.12s}
+.slide.active .frame>*:nth-child(4){animation-delay:.18s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.tnotes{display:none}
+
+/* === SLIDE FRAME === */
+.frame{position:absolute;inset:0;padding:60px 110px 70px;display:flex;flex-direction:column}
+.head>div:first-child{flex:1}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:34px}
+.tag{display:inline-block;background:var(--y);padding:10px 26px;border-radius:999px;font-size:26px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.tag.ghost{background:var(--panel)}
+.title{font-size:78px;font-weight:800;letter-spacing:-.02em;line-height:1.06;margin:18px 0 0}
+.title em{font-style:normal;color:var(--gold)}
+.sub{font-size:36px;color:var(--body);margin:12px 0 0;line-height:1.35;font-weight:500}
+.chips{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:26px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:10px 20px;border-radius:999px;border:3px solid var(--line2);background:#fff;white-space:nowrap}
+.pgno{position:absolute;right:56px;bottom:28px;font-size:24px;font-weight:700;color:var(--muted)}
+.grow{flex:1;min-height:0}
+.card{background:#fff;border:2px solid var(--line);border-radius:36px;box-shadow:0 12px 30px rgba(30,32,31,.08);padding:34px 42px}
+.card.tint{background:var(--y-tint);border-color:var(--y-soft);box-shadow:none}
+.card.grey{background:var(--panel);border-color:var(--panel);box-shadow:none}
+.band{background:var(--y);border-radius:30px;padding:28px 44px;font-size:40px;font-weight:700;line-height:1.3}
+.band.ink{background:var(--ink);color:#fff}
+.lbl{font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.disc{flex:none;width:76px;height:76px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:36px;font-weight:800}
+.disc.sm{width:60px;height:60px;font-size:28px}
+.row{display:flex;gap:32px}
+.col{display:flex;flex-direction:column;gap:24px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+p{margin:0}
+ul.clean{list-style:none;margin:0;padding:0}
+.hl{background:var(--y);padding:0 .2em;border-radius:.2em}
+.sticker{position:absolute;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none}
+
+/* === BUTTONS === */
+.btn{cursor:pointer;font-size:28px;font-weight:700;padding:12px 28px;border-radius:999px;border:3px solid var(--ink);background:#fff;line-height:1.2;white-space:nowrap;transition:background .2s,transform .12s}
+.btn:hover{background:var(--y-tint)}
+.btn:active{transform:scale(.98)}
+.btn[aria-pressed="true"]{background:var(--y);border-color:var(--y)}
+.btn.sm{font-size:24px;padding:8px 20px;border-width:2px}
+.btn.ghost{border-color:var(--line2)}
+
+/* === REVEAL SYSTEM ===
+   [data-reveal="k"] button toggles .shown on [data-when~="k"] (hidden until shown)
+   and [data-mark~="k"] (always visible; styling changes) inside the closest .rv */
+[data-when]{visibility:hidden;opacity:0;transition:opacity .25s var(--ease)}
+[data-when].shown,.answer-mode [data-when]{visibility:visible;opacity:1}
+/* revealed answers must not bleed through onto other slides */
+@media screen{.slide:not(.active) [data-when]{visibility:hidden!important}}
+.s,.v{border-radius:.25em;transition:box-shadow .25s,background .25s}
+.v{padding:0 .12em}
+[data-mark].shown .s,.answer-mode [data-mark] .s{box-shadow:inset 0 -.38em 0 var(--y)}
+[data-mark].shown .v,.answer-mode [data-mark] .v{box-shadow:0 0 0 4px var(--ink);border-radius:999px}
+[data-mark].shown .err,.answer-mode [data-mark] .err{background:var(--bad-bg);color:var(--bad);box-shadow:inset 0 -6px 0 var(--bad)}
+[data-mark].shown .x,.answer-mode [data-mark] .x{text-decoration:line-through 5px var(--muted);color:var(--muted)}
+.okw{color:var(--ok);font-weight:800}
+.legend{display:flex;gap:18px;align-items:center;font-size:26px;font-weight:700;color:var(--body)}
+.legend .s{box-shadow:inset 0 -.38em 0 var(--y)}
+.legend .v{box-shadow:0 0 0 3px var(--ink);border-radius:999px}
+
+/* fill-in blank */
+.blank{display:inline-block;min-width:210px;border-bottom:6px solid var(--ink);text-align:center;margin:0 .15em;line-height:1.1;vertical-align:baseline}
+.blank .ans{color:var(--gold);font-weight:800}
+.hint{color:var(--muted);font-weight:500}
+
+/* === WARM-UP / TRUE-FALSE ITEMS === */
+.tf{display:grid;grid-template-columns:76px 1fr 380px;gap:30px;align-items:center;padding:24px 34px}
+.tf .sent{font-size:46px;font-weight:700;line-height:1.25}
+.tf .fix{font-size:30px;color:var(--body);margin-top:10px;font-weight:500}
+.verdict{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.badge{display:inline-flex;align-items:center;gap:12px;font-size:32px;font-weight:800;padding:10px 24px;border-radius:999px}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.no{background:var(--bad-bg);color:var(--bad)}
+.badge i{font-style:normal;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;font-size:28px}
+.badge.ok i{background:var(--ok)}.badge.no i{background:var(--bad)}
+
+/* === EXERCISE ITEMS === */
+.items{display:flex;flex-direction:column}
+.item{display:grid;grid-template-columns:76px 1fr auto;gap:28px;align-items:start;padding:20px 0;border-bottom:2px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .disc{margin-top:-6px}
+.item .q{font-size:42px;font-weight:600;line-height:1.35}
+.item .why{font-size:29px;color:var(--body);margin-top:8px;font-weight:500;line-height:1.35}
+.item .why b{color:var(--ink)}
+
+/* === MFU === */
+.mfu{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:28px}
+.mfu .card{padding:30px 36px}
+.mfu p,.mfu li{font-size:32px;line-height:1.4;font-weight:500}
+.mfu li{margin-bottom:12px}
+.mfu li:last-child{margin-bottom:0}
+.formula{font-size:32px;font-weight:800;background:var(--panel);border-radius:22px;padding:16px 22px;margin-bottom:16px;line-height:1.35}
+.ccq{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:26px 36px}
+.ccq .q{font-size:36px;font-weight:700}
+.ccq .a{font-size:32px;font-weight:700;color:var(--ok)}
+.rule-no{font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* === QUIZ (understanding check) === */
+.quiz{padding:30px 40px}
+.quiz .q{font-size:46px;font-weight:700;display:flex;align-items:center;gap:26px;line-height:1.25}
+.opts{display:flex;gap:22px;margin:24px 0 0 102px}
+.opt{cursor:pointer;min-width:220px;font-size:40px;font-weight:800;padding:16px 36px;border-radius:26px;border:3px solid var(--line2);background:#fff;transition:all .2s}
+.opt:hover:not([aria-disabled="true"]){border-color:var(--ink);background:var(--y-tint)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.opt[aria-disabled="true"]:not(.right):not(.wrong){opacity:.45}
+.answer-mode .opt[data-correct]{outline:4px dashed var(--ok);outline-offset:4px}
+.fb{font-size:30px;font-weight:600;margin:18px 0 0 102px;min-height:40px;color:var(--body)}
+.fb b.ok{color:var(--ok)}.fb b.no{color:var(--bad)}
+.scoreline{display:flex;align-items:center;gap:20px;font-size:30px;font-weight:800}
+.scoreline .pill{background:var(--panel);padding:10px 24px;border-radius:999px}
+
+/* === GRAMMAR DETECTIVE === */
+.det{display:grid;grid-template-columns:1fr 430px;gap:34px;flex:1;min-height:0}
+.case{padding:28px 38px;display:flex;flex-direction:column;gap:14px}
+.case .top{display:flex;justify-content:space-between;align-items:center}
+.case .sent{font-size:44px;font-weight:700;line-height:1.3}
+.case .btns{display:flex;gap:14px}
+.case .out{font-size:30px;font-weight:600;line-height:1.35;color:var(--body);min-height:40px}
+.case .out b{color:var(--ink)}
+.theme{font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--panel);padding:8px 18px;border-radius:999px}
+.board{padding:28px 30px;display:flex;flex-direction:column;gap:14px}
+.board h3{margin:0;font-size:30px;font-weight:800}
+.team{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;align-items:center;font-size:28px;font-weight:700;padding:10px 0;border-bottom:2px solid var(--line)}
+.team .pts{font-size:40px;font-weight:800;min-width:64px;text-align:center}
+.team .btn{padding:4px 16px;font-size:26px;border-width:2px}
+.ptsrule{font-size:24px;color:var(--body);font-weight:600;line-height:1.4}
+
+/* === WRITING / TIMER / CHECKLIST === */
+.pattern{display:grid;grid-template-columns:76px 1fr;gap:24px;align-items:start;padding:22px 32px}
+.pattern .f{font-size:30px;font-weight:800;letter-spacing:.02em}
+.pattern .e{font-size:34px;font-weight:600;margin-top:6px;line-height:1.35}
+.timer{display:flex;align-items:center;gap:18px}
+.timer .t{font-size:64px;font-weight:800;font-variant-numeric:tabular-nums;min-width:200px}
+.timer.done .t{color:var(--bad)}
+.check{display:flex;flex-direction:column;gap:6px}
+.check label{display:flex;gap:20px;align-items:center;font-size:31px;font-weight:600;padding:8px 0;cursor:pointer;line-height:1.3}
+.check input{width:40px;height:40px;accent-color:var(--ink);flex:none}
+.vocab li{font-size:31px;font-weight:600;padding:10px 0;border-bottom:2px solid var(--line);line-height:1.3}
+.vocab li:last-child{border-bottom:0}
+.src{max-width:440px;text-align:right;line-height:1.4;font-size:22px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+
+/* === WORKSHOP 1: patterns, evolution, builder === */
+.pat5{display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:center;padding:18px 36px}
+.pat5 .pf{font-size:32px;font-weight:800;background:var(--y);border-radius:999px;padding:8px 22px;text-align:center}
+.pat5 p{font-size:48px;font-weight:700}
+.o{border-radius:.25em;transition:box-shadow .25s}
+[data-mark].shown .o,.answer-mode [data-mark] .o{box-shadow:inset 0 -.38em 0 var(--line2)}
+.lvl{display:grid;grid-template-columns:330px 1fr;gap:26px;align-items:center;padding:16px 34px}
+.lvl .lv,.cmp .lv{font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.lvl p{font-size:42px;font-weight:600;line-height:1.25}
+.sx{box-shadow:inset 0 -.38em 0 var(--y);border-radius:.2em}
+.vx{box-shadow:0 0 0 4px var(--ink);border-radius:999px;padding:0 .12em}
+.new{color:var(--gold)}
+.magnets,.buildline{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.buildline{min-height:120px;border:4px dashed var(--line2);border-radius:28px;padding:18px 22px;background:var(--panel)}
+.buildline:empty::before{content:"…";font-size:40px;color:var(--muted)}
+.mag{cursor:pointer;font-size:38px;font-weight:700;padding:12px 26px;border-radius:18px;border:3px solid var(--ink);background:#fff;box-shadow:0 6px 0 var(--ink);transition:transform .12s}
+.mag:hover{background:var(--y-tint)}.mag:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.buildline .mag{background:var(--y);border-color:var(--ink)}
+.bfb{font-size:30px;font-weight:700;flex:1}
+.bfb.ok{color:var(--ok)}.bfb.no{color:var(--bad)}
+
+/* === WORKSHOP 2: clauses (green = clause 1, ISE gold = clause 2; no blue per ISE palette) === */
+.cl1,.cl2{border-radius:.2em;padding:0 .08em;transition:background .25s,box-shadow .25s}
+.on1,[data-mark].shown .cl1,.answer-mode [data-mark] .cl1{background:var(--ok-bg);box-shadow:inset 0 -6px 0 var(--ok)}
+.on2,[data-mark].shown .cl2,.answer-mode [data-mark] .cl2{background:var(--y-tint);box-shadow:inset 0 -6px 0 var(--gold)}
+.cj{background:var(--ink);color:#fff;border-radius:999px;padding:0 .35em;font-weight:800}
+.cmp{display:grid;grid-template-columns:330px 1fr;gap:26px;align-items:center;padding:18px 34px}
+.cmp p{font-size:40px;font-weight:600;line-height:1.35}
+.qa{display:grid;grid-template-columns:1fr 520px;gap:20px;padding:6px 0;font-size:30px;font-weight:600}
+.qa span{color:var(--ok);font-weight:800}
+.fan{flex-direction:row;gap:60px;align-items:stretch}
+.fan>.col{flex:1}
+.letter{width:400px;flex:none;background:var(--y);border-radius:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.letter.grey{background:var(--panel)}
+.letter b{font-size:300px;line-height:.9;font-weight:800}
+.letter span{font-size:64px;font-weight:800}
+.letter em{font-style:normal;margin-top:24px;font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:#fff;border-radius:999px;padding:8px 22px}
+.fan .formula{font-size:34px;margin:0}
+.fan .formula .cj{font-size:30px}
+.ex{padding:24px 36px}.ex p{font-size:42px;font-weight:600;line-height:1.4}
+.note{font-size:31px;font-weight:600;line-height:1.4;padding:22px 34px}
+.err-row{display:grid;grid-template-columns:250px 1fr auto;gap:26px;align-items:center;padding:18px 32px}
+.err-row .chip{text-align:center}
+.err-row .bad{font-size:36px;font-weight:700;color:var(--bad)}
+.err-row .good{font-size:36px;font-weight:700;color:var(--ok);margin-top:6px}
+.mrow{display:grid;grid-template-columns:60px 1fr auto auto;gap:20px;align-items:center;padding:12px 0;border-bottom:2px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mrow p{font-size:33px;font-weight:600}
+.ans2{font-size:28px;font-weight:800;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:6px 18px}
+.quiz.compact{padding:22px 34px}
+.quiz.compact .q{font-size:38px;gap:20px}
+.quiz.compact .opts{margin:16px 0 0 80px;gap:16px}
+.quiz.compact .opt{font-size:32px;padding:10px 28px;min-width:160px;border-radius:20px}
+.quiz.compact .fb{margin:10px 0 0 80px;font-size:26px;min-height:34px}
+.item.tr{padding:14px 0;grid-template-columns:60px 1fr auto}
+.item.tr .disc{margin-top:0}
+.item.tr .q{font-size:36px}
+.item.tr .q.vi{line-height:1.4}
+.ins{display:inline-block;font-size:24px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--y-tint);color:var(--gold);border-radius:999px;padding:4px 16px;vertical-align:middle;margin-left:10px}
+.item.tr .why{font-size:32px;color:var(--ok);font-weight:600}
+.item.tr .why b{color:var(--ok);font-weight:800}
+
+/* === PRINTABLE CUT-UP CARDS (Find your other half) === */
+#printCards{display:none}
+@media print{
+  body.print-cards{width:auto!important;height:auto!important;overflow:visible!important}
+  body.print-cards .deck-viewport,body.print-cards .bar,body.print-cards .notes-panel,body.print-cards dialog{display:none!important}
+  body.print-cards #printCards{display:block!important;font-family:var(--font)}
+  #printCards h1{font-size:16pt;margin:0 0 4mm}
+  #printCards p{font-size:10pt;margin:0 0 6mm}
+  #printCards .grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+  #printCards .c{border:1.5px dashed #555;border-radius:4mm;padding:9mm 6mm;font-size:17pt;font-weight:700;min-height:38mm;display:flex;align-items:center;justify-content:center;text-align:center;break-inside:avoid}
+  #printCards .c small{display:block;font-size:9pt;color:#777;margin-bottom:2mm}
+}
+
+/* === COVER === */
+.cover{background:var(--cream)}
+.cover .panel{position:absolute;right:0;top:0;bottom:0;width:640px;background:var(--y);padding:120px 70px;display:flex;flex-direction:column;gap:22px}
+.cover .panel .card{padding:24px 32px;box-shadow:none;border:0}
+.cover .panel .card b{display:block;font-size:26px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.cover .panel .card span{font-size:34px;font-weight:700}
+.obj li{display:flex;gap:20px;align-items:center;font-size:32px;font-weight:600;margin-bottom:14px}
+.obj li .disc{width:52px;height:52px;font-size:24px}
+
+/* === BOTTOM BAR (outside stage) === */
+.bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar-h);background:#fff;border-top:1px solid var(--line2);display:flex;align-items:center;gap:10px;padding:0 14px;z-index:20;font-size:15px}
+.bar button{cursor:pointer;border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.bar button:hover{background:var(--y-tint)}
+.bar button[aria-pressed="true"]{background:var(--y);border-color:var(--y)}
+.bar .nav{font-size:18px;padding:5px 14px}
+.bar .count{font-weight:800;min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
+.bar .stage{font-weight:700;color:var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.timeline{flex:1;display:flex;gap:3px;height:12px;min-width:120px}
+.timeline span{position:relative;background:var(--line);border-radius:6px;overflow:hidden}
+.timeline span i{position:absolute;inset:0;width:0;background:var(--y);transition:width .3s var(--ease)}
+.timeline span.past i{width:100%;background:var(--gold)}
+.bar .clock{font-variant-numeric:tabular-nums}
+.bar kbd{font-family:inherit;font-size:11px;color:var(--muted);margin-left:4px}
+@media (max-width:900px){.bar .stage,.bar kbd,.bar .opt-lg{display:none}.bar{gap:6px;padding:0 8px;overflow-x:auto}.bar button{padding:6px 10px;flex:none}}
+@media (max-width:600px){.timeline{display:none}.bar .count{min-width:48px}}
+
+/* === TEACHER NOTES PANEL (outside stage) === */
+.notes-panel{position:fixed;left:0;right:0;bottom:var(--bar-h);height:0;overflow:auto;background:var(--ink);color:#fff;z-index:19;transition:height .25s var(--ease)}
+.notes-open .notes-panel{height:min(240px,38vh)}
+.notes-panel .in{padding:16px 22px;font-size:16px;line-height:1.55;max-width:1100px}
+.notes-panel h2{margin:0 0 6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--y)}
+.notes-panel ul{margin:6px 0 0;padding-left:20px}
+.notes-panel b{color:var(--y-soft)}
+
+/* === SLIDE LIST DIALOG === */
+dialog{border:0;border-radius:20px;padding:0;max-width:min(760px,94vw);width:100%;max-height:84vh;box-shadow:0 20px 60px rgba(30,32,31,.3)}
+dialog::backdrop{background:rgba(30,32,31,.45)}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
+dialog h2{margin:0;font-size:18px}
+dialog ol{list-style:none;margin:0;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:auto;max-height:calc(84vh - 70px)}
+dialog li button{width:100%;text-align:left;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;font-size:14px;font-weight:600}
+dialog li button:hover,dialog li button[aria-current="true"]{background:var(--y-tint);border-color:var(--y)}
+dialog li small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+dialog .keys{padding:4px 22px 16px;font-size:13px;color:var(--body)}
+@media (max-width:600px){dialog ol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="deck-viewport" id="viewport">
+<main class="deck-stage" id="stage" aria-roledescription="slide deck">
+
+<!-- ============ 1. TITLE ============ -->
+<section class="slide cover" data-stage="0" aria-label="Title and objectives">
+  <div class="frame" style="padding-right:760px">
+    <img src="assets/logo-ise-lockup.png" alt="I Study English" style="height:92px;width:auto;align-self:flex-start">
+    <div style="margin-top:40px"><span class="tag">IELTS Writing · Grammar · B1</span></div>
+    <h1 class="title" style="font-size:124px;line-height:1.0;margin-top:26px">SUBJECT–<em>VERB</em><br>AGREEMENT</h1>
+    <p class="sub" style="font-size:42px;margin-top:20px">Who controls the verb?</p>
+    <div style="margin-top:42px">
+      <p class="lbl">Today you will</p>
+      <ul class="clean obj">
+        <li><span class="disc">1</span>find the subject and the main verb</li>
+        <li><span class="disc">2</span>choose singular or plural verbs with 7 rules</li>
+        <li><span class="disc">3</span>fix agreement errors in IELTS sentences</li>
+        <li><span class="disc">4</span>expand simple sentences, keeping agreement</li>
+        <li><span class="disc">5</span>join ideas with FANBOYS in compound sentences</li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="card"><b>Lesson</b><span>Lesson 3 · Worksheet pp. 17–20</span></div>
+    <div class="card"><b>Time</b><span>120 minutes</span></div>
+    <div class="card"><b>Worksheet focus</b><span>Ex. 3 + 6 · 2 sentence workshops</span></div>
+    <div class="card"><b>Success</b><span>8/10 in the grammar check</span></div>
+  </div>
+  <img class="sticker" src="assets/khang-01-go-khang.png" alt="" style="right:80px;bottom:60px;height:200px">
+  <aside class="tnotes"><h2>Before class</h2><ul><li>Hand out the worksheet (pp. 17–20). Students won't need the Articles pages today.</li><li>Read the five objectives aloud. Ask: "Which one sounds hardest?" Then move on quickly. The warm-up starts the 5-minute clock; click ⏱ in the bar to run the lesson clock.</li><li>Keys: ←/→ move · <b>A</b> reveal all on this slide · <b>R</b> reset slide · <b>K</b> answer-key mode · <b>N</b> notes · <b>G</b> slide list.</li></ul></aside>
+</section>
+
+<!-- ============ 2. WARM-UP 1 ============ -->
+<section class="slide" data-stage="0" aria-label="Warm-up: Stand up if 1 to 3">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Warm-up · Stand up if…</span><h2 class="title">Stand up if it's <em>correct</em>.</h2><p class="sub">Stay seated if it's wrong. Then tell your partner why.</p></div></div>
+    <div class="col">
+      <div class="card tf rv"><span class="disc">1</span><div><p class="sent">My friends likes playing badminton.</p><p class="fix" data-when="a">Correct form: My friends <span class="okw">like</span>… (friends = plural)</p></div><div class="verdict"><span class="badge no" data-when="a"><i>✗</i>Wrong</span><button class="btn" data-reveal="a">Reveal</button></div></div>
+      <div class="card tf rv"><span class="disc">2</span><div><p class="sent">Everyone has a smartphone.</p><p class="fix" data-when="a">"Everyone" is grammatically singular → has.</p></div><div class="verdict"><span class="badge ok" data-when="a"><i>✓</i>Correct</span><button class="btn" data-reveal="a">Reveal</button></div></div>
+      <div class="card tf rv"><span class="disc">3</span><div><p class="sent">The students in my class are friendly.</p><p class="fix" data-when="a">The subject is "students", not "class" → are.</p></div><div class="verdict"><span class="badge ok" data-when="a"><i>✓</i>Correct</span><button class="btn" data-reveal="a">Reveal</button></div></div>
+    </div>
+  </div>
+  <div class="pgno">2</div>
+  <aside class="tnotes"><h2>Warm-up · 0–5'</h2><ul><li>Say: "Stand up if you think the sentence is correct. Stay seated if it's wrong." Read each sentence twice.</li><li>After each vote, pairs explain their choice for 20 seconds. <b>Do not teach the rule yet</b>. Just reveal.</li><li>Students who stay seated for #3 often think "class" is the subject. Note this for the discovery stage.</li></ul></aside>
+</section>
+
+<!-- ============ 3. WARM-UP 2 ============ -->
+<section class="slide" data-stage="0" aria-label="Warm-up: Stand up if 4 to 6">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Warm-up · Stand up if…</span><h2 class="title">Stand up if it's <em>correct</em>.</h2></div></div>
+    <div class="col">
+      <div class="card tf rv"><span class="disc">4</span><div><p class="sent">Swimming are good for your health.</p><p class="fix" data-when="a">Correct form: Swimming <span class="okw">is</span>… (one activity)</p></div><div class="verdict"><span class="badge no" data-when="a"><i>✗</i>Wrong</span><button class="btn" data-reveal="a">Reveal</button></div></div>
+      <div class="card tf rv"><span class="disc">5</span><div><p class="sent">The price of these products is high.</p><p class="fix" data-when="a">The subject is "price", not "products" → is.</p></div><div class="verdict"><span class="badge ok" data-when="a"><i>✓</i>Correct</span><button class="btn" data-reveal="a">Reveal</button></div></div>
+      <div class="card tf rv"><span class="disc">6</span><div><p class="sent">Neither my teacher nor my classmates is here.</p><p class="fix" data-when="a">Correct form: …nor my classmates <span class="okw">are</span> here. (nearest subject)</p></div><div class="verdict"><span class="badge no" data-when="a"><i>✗</i>Wrong</span><button class="btn" data-reveal="a">Reveal</button></div></div>
+    </div>
+    <div class="band ink" style="margin-top:30px;font-size:38px">Some sentences are easy. Others have words that trick us. <span style="color:var(--y)">How do we know which verb is correct?</span></div>
+  </div>
+  <div class="pgno">3</div>
+  <aside class="tnotes"><h2>Warm-up · 0–5'</h2><ul><li>#6 is the hardest. Let students disagree and don't settle it now. You will come back to it on slide 11.</li><li>Read the transition question aloud and move straight to discovery.</li></ul></aside>
+</section>
+
+<!-- ============ 4. DISCOVERY 1: singular / plural ============ -->
+<section class="slide" data-stage="1" aria-label="Discovery: singular and plural">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Discovery · Who controls the verb?</span><h2 class="title">One or <em>many</em>?</h2></div>
+      <div class="legend"><span class="s">subject</span><span class="v">verb</span></div></div>
+    <div class="row" style="gap:18px;margin-bottom:34px">
+      <span class="chip">1 Underline the subject</span><span class="chip">2 Circle the verb</span><span class="chip">3 Singular or plural?</span><span class="chip">4 Why does the verb change?</span>
+    </div>
+    <div class="rv col" style="gap:28px">
+      <div class="card" data-mark="a"><p style="font-size:68px;font-weight:700">The <span class="s">student</span> <span class="v">likes</span> English.</p></div>
+      <div class="card" data-mark="a"><p style="font-size:68px;font-weight:700">The <span class="s">students</span> <span class="v">like</span> English.</p></div>
+      <div class="row" style="align-items:center"><button class="btn" data-reveal="a">Mark subject + verb</button><button class="btn" data-reveal="b">Why?</button></div>
+      <div class="band" data-when="b">One student → <b>likes</b> (+s). Many students → <b>like</b> (no s). <br>The subject decides the verb form.</div>
+    </div>
+  </div>
+  <img class="sticker" src="assets/khang-05-thinking.png" alt="" style="right:90px;top:250px;height:180px">
+  <div class="pgno">4</div>
+  <aside class="tnotes"><h2>Discovery · 5–15' (≈3 min per slide)</h2><ul><li>Pairs do steps 1–4 on paper first. Then click <b>Mark subject + verb</b>.</li><li>Elicit the rule from students before clicking <b>Why?</b> Ask: "What changed in the subject? What changed in the verb?"</li><li>Drill orally: "people work → a person …?" (works).</li></ul></aside>
+</section>
+
+<!-- ============ 5. DISCOVERY 2: subject identification ============ -->
+<section class="slide" data-stage="1" aria-label="Discovery: find the subject">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Discovery · Who controls the verb?</span><h2 class="title">Find the <em>real</em> subject.</h2></div>
+      <div class="legend"><span class="s">subject</span><span class="v">verb</span></div></div>
+    <div class="g2 rv" style="align-items:start">
+      <div class="col">
+        <div class="card" data-mark="a"><p style="font-size:54px;font-weight:700"><span class="s">Everyone</span> <span class="v">has</span> a problem.</p></div>
+        <div class="card" data-mark="a"><p style="font-size:54px;font-weight:700">My <span class="s">friends</span> <span class="v">have</span> problems.</p></div>
+        <div class="card" data-mark="a"><p style="font-size:54px;font-weight:700"><span class="s">Playing games online</span> <span class="v">is</span> popular.</p></div>
+        <button class="btn" data-reveal="a" style="align-self:flex-start">Mark subject + verb</button>
+      </div>
+      <div class="card tint col" style="gap:20px">
+        <p class="lbl">Check questions</p>
+        <div><p style="font-size:34px;font-weight:700">Does "everyone" refer to many people?</p><p class="okw" style="font-size:32px" data-when="c1">Yes, in meaning.</p></div>
+        <div><p style="font-size:34px;font-weight:700">Is "everyone" grammatically singular?</p><p class="okw" style="font-size:32px" data-when="c1">Yes → <b>has</b>, like he / she.</p></div>
+        <div><p style="font-size:34px;font-weight:700">In sentence 3, what is the subject: "games" or "Playing games online"?</p><p class="okw" style="font-size:32px" data-when="c1">The whole activity → one thing → <b>is</b>.</p></div>
+        <button class="btn" data-reveal="c1" style="align-self:flex-start">Show answers</button>
+      </div>
+    </div>
+  </div>
+  <div class="pgno">5</div>
+  <aside class="tnotes"><h2>Discovery · ≈3 min</h2><ul><li>Ask the CCQs <b>before</b> revealing. Contrast meaning (many people) with grammar (singular).</li><li>Sentence 3 introduces gerund subjects. Underline the whole phrase, not just "games".</li></ul></aside>
+</section>
+
+<!-- ============ 6. DISCOVERY 3: misleading nearby nouns ============ -->
+<section class="slide" data-stage="1" aria-label="Discovery: misleading nearby nouns">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Discovery · Who controls the verb?</span><h2 class="title">Don't trust the <em>nearest</em> noun.</h2></div>
+      <div class="legend"><span class="s">subject</span><span class="v">verb</span></div></div>
+    <div class="col rv" style="gap:26px">
+      <div class="card" data-mark="a"><p style="font-size:62px;font-weight:700">The <span class="s">price</span> <span class="x">of the houses</span> <span class="v">is</span> high.</p></div>
+      <div class="card" data-mark="a"><p style="font-size:62px;font-weight:700">The <span class="s">houses</span> <span class="v">are</span> expensive.</p></div>
+      <div class="card tint ccq"><span class="disc sm">?</span><p class="q">In "the price of the houses", which word is the main subject?</p><span class="a" data-when="b">price → is</span></div>
+      <div class="row"><button class="btn" data-reveal="a">Mark + cross out</button><button class="btn" data-reveal="b">Answer</button><button class="btn" data-reveal="c">Our discovery</button></div>
+      <div class="band" data-when="c">The verb agrees with the <b>grammatical subject</b>, not always the noun closest to it. <span style="font-weight:500">(Either…or / neither…nor are special: see Rule 5.)</span></div>
+    </div>
+  </div>
+  <div class="pgno">6</div>
+  <aside class="tnotes"><h2>Discovery · ≈3 min</h2><ul><li>"Mark + cross out" greys out "of the houses". Teach the strategy: <b>cross out the of-phrase, then read the sentence again.</b></li><li>Have a student read the discovery sentence aloud. It's the core idea of the lesson.</li></ul></aside>
+</section>
+
+<!-- ============ 7. MFU Rule 1 ============ -->
+<section class="slide" data-stage="2" aria-label="Rule 1: singular and plural">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Meaning · Form · Use</span><h2 class="title"><span class="rule-no" style="display:block;font-size:30px">Rule 1</span>Singular vs <em>plural</em></h2></div></div>
+    <div class="mfu">
+      <div class="card"><p class="lbl">Meaning</p><ul class="clean"><li>One thing → singular verb.</li><li>More than one → plural verb.</li><li><b>Uncountable</b> nouns (water, information, furniture) are singular.</li></ul></div>
+      <div class="card"><p class="lbl">Form</p><p class="formula">singular / uncountable + V-s · is · has · does</p><p class="formula">plural + V · are · have · do</p><p>The student <span class="hl">studies</span>. / The students <span class="hl">study</span>.<br>Pollution <span class="hl">affects</span> cities.</p></div>
+      <div class="card"><p class="lbl">Use in IELTS</p><ul class="clean"><li>General facts in Task 2:</li><li>Technology <span class="hl">changes</span> the way we work.</li><li>People <span class="hl">spend</span> more time online.</li></ul></div>
+    </div>
+    <div class="card tint ccq rv" style="margin-top:28px"><span class="disc sm">?</span><p class="q">"Information": one thing or many? So, information <u>is</u> or <u>are</u>?</p><span class="a" data-when="a">One (uncountable) → is</span><span></span><span></span><button class="btn" data-reveal="a" style="justify-self:end">Answer</button></div>
+  </div>
+  <div class="pgno">7</div>
+  <aside class="tnotes"><h2>MFU · 15–35' (≈2–3 min per rule, then the check)</h2><ul><li>Keep it quick: Meaning → Form → one IELTS example. Students copy the two formula lines.</li><li>Common error: missing -s. Drill "people work → a person works", "children play → a child plays".</li><li>Remind: "people" is plural (people are), "information/advice/furniture" are singular.</li></ul></aside>
+</section>
+
+<!-- ============ 8. MFU Rule 2 ============ -->
+<section class="slide" data-stage="2" aria-label="Rule 2: everyone and each">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Meaning · Form · Use</span><h2 class="title"><span class="rule-no" style="display:block;font-size:30px">Rule 2</span>Everyone · each · <em>every</em></h2></div></div>
+    <div class="mfu">
+      <div class="card"><p class="lbl">Meaning</p><ul class="clean"><li>Everyone, someone, nobody, each, every…</li><li>Many people in <b>meaning</b>, but ONE in <b>grammar</b>.</li></ul></div>
+      <div class="card"><p class="lbl">Form</p><p class="formula">everyone / nobody + singular verb</p><p class="formula">each (of the + plural noun) + singular verb</p><p>Everyone <span class="hl">has</span> a phone.<br>Each of the rooms <span class="hl">has</span> a window.</p></div>
+      <div class="card"><p class="lbl">Use in IELTS</p><ul class="clean"><li>Every country <span class="hl">faces</span> this problem.</li><li>Nobody <span class="hl">wants</span> to live near a factory.</li><li><b>But:</b> both (of) → plural.</li></ul></div>
+    </div>
+    <div class="card tint ccq rv" style="margin-top:28px"><span class="disc sm">?</span><p class="q">"Each of the students": who is the subject: "each" or "students"?</p><span class="a" data-when="a">each → singular</span><span></span><span></span><button class="btn" data-reveal="a" style="justify-self:end">Answer</button></div>
+  </div>
+  <div class="pgno">8</div>
+  <aside class="tnotes"><h2>MFU · Rule 2</h2><ul><li>Point at the whole class: "Everyone <b>is</b> here." Many people, but singular verb, like "he is".</li><li>Contrast: "Both of the students <b>are</b> here." Both = two = plural.</li></ul></aside>
+</section>
+
+<!-- ============ 9. MFU Rule 3 ============ -->
+<section class="slide" data-stage="2" aria-label="Rule 3: compound subjects with and">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Meaning · Form · Use</span><h2 class="title"><span class="rule-no" style="display:block;font-size:30px">Rule 3</span>A <em>and</em> B</h2></div></div>
+    <div class="mfu">
+      <div class="card"><p class="lbl">Meaning</p><ul class="clean"><li>A + B = two subjects = plural.</li><li><b>Along with / together with / as well as</b> do NOT add a subject.</li></ul></div>
+      <div class="card"><p class="lbl">Form</p><p class="formula">A and B + plural verb</p><p class="formula">A, along with B, + verb agrees with A</p><p>Tom and Anna <span class="hl">are</span> friends.<br>The teacher, along with her students, <span class="hl">is</span> excited.</p></div>
+      <div class="card"><p class="lbl">Use in IELTS</p><ul class="clean"><li>Cars and motorbikes <span class="hl">cause</span> traffic jams.</li><li>Parents and teachers <span class="hl">have</span> a duty to…</li></ul></div>
+    </div>
+    <div class="card tint ccq rv" style="margin-top:28px"><span class="disc sm">?</span><p class="q">"The teacher, along with her students": how many subjects control the verb?</p><span class="a" data-when="a">One: the teacher → is</span><span></span><span></span><button class="btn" data-reveal="a" style="justify-self:end">Answer</button></div>
+  </div>
+  <div class="pgno">9</div>
+  <aside class="tnotes"><h2>MFU · Rule 3</h2><ul><li>Hold up two pens: "This pen and that pen <b>are</b> black." Then one pen "along with" a pencil: "This pen, along with the pencil, <b>is</b> mine."</li><li>Tip for writing: the commas around "along with…" are a signal to ignore the phrase.</li></ul></aside>
+</section>
+
+<!-- ============ 10. MFU Rule 4 ============ -->
+<section class="slide" data-stage="2" aria-label="Rule 4: distracting phrases with of">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Meaning · Form · Use</span><h2 class="title"><span class="rule-no" style="display:block;font-size:30px">Rule 4</span>Ignore the <em>of</em>-phrase</h2></div></div>
+    <div class="mfu">
+      <div class="card"><p class="lbl">Meaning</p><ul class="clean"><li>Words between the subject and the verb do not change the subject.</li><li>Cross them out!</li></ul></div>
+      <div class="card"><p class="lbl">Form</p><p class="formula">The + noun + of / in / on … + verb agrees with the FIRST noun</p><p>The box <span class="x" style="text-decoration:line-through 4px var(--muted);color:var(--muted)">of apples</span> <span class="hl">is</span>…<br>The cost <span style="text-decoration:line-through 4px var(--muted);color:var(--muted)">of living</span> <span class="hl">is</span> increasing.</p></div>
+      <div class="card"><p class="lbl">Use in IELTS</p><ul class="clean"><li>The number of / the quality of / the impact of + <b>singular verb</b></li><li><b>But:</b> <i>A</i> number of people <span class="hl">are</span>… (= many)</li></ul></div>
+    </div>
+    <div class="card tint ccq rv" style="margin-top:28px"><span class="disc sm">?</span><p class="q">"The impact of violent games ___ concerning." Which noun controls the verb?</p><span class="a" data-when="a">impact → is</span><span></span><span></span><button class="btn" data-reveal="a" style="justify-self:end">Answer</button></div>
+  </div>
+  <div class="pgno">10</div>
+  <aside class="tnotes"><h2>MFU · Rule 4</h2><ul><li>This is the #1 IELTS error. Model crossing out on the board.</li><li>"The number of" = a statistic (singular). "A number of" = many (plural). Keep it to one example; don't overload.</li><li>Warn: quantifiers (some/most/all + of) work the <b>opposite</b> way: Rule 6.</li></ul></aside>
+</section>
+
+<!-- ============ 11. MFU Rule 5 ============ -->
+<section class="slide" data-stage="2" aria-label="Rule 5: either or, neither nor">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Meaning · Form · Use</span><h2 class="title"><span class="rule-no" style="display:block;font-size:30px">Rule 5</span>Either…or · <em>Neither…nor</em></h2></div></div>
+    <div class="mfu">
+      <div class="card"><p class="lbl">Meaning</p><ul class="clean"><li><b>Either A or B</b>: one of the two.</li><li><b>Neither A nor B</b>: not A and not B.</li></ul></div>
+      <div class="card"><p class="lbl">Form</p><p class="formula">Either / Neither A or / nor B + verb agrees with B (the nearer subject)</p><p>Neither the students nor the teacher <span class="hl">is</span>…<br>Neither the teacher nor the students <span class="hl">are</span>…</p></div>
+      <div class="card"><p class="lbl">Use in IELTS</p><ul class="clean"><li>Put the plural subject <b>second</b>. It sounds more natural.</li><li>Neither the government nor citizens <span class="hl">are</span> doing enough.</li></ul></div>
+    </div>
+    <div class="card tint ccq rv" style="margin-top:28px"><span class="disc sm">?</span><p class="q">Back to warm-up #6: "Neither my teacher nor my classmates ___ here."</p><span class="a" data-when="a">classmates is nearer → are</span><span></span><span></span><button class="btn" data-reveal="a" style="justify-self:end">Answer</button></div>
+  </div>
+  <div class="pgno">11</div>
+  <aside class="tnotes"><h2>MFU · Rule 5</h2><ul><li>Gesture: point to the noun right before the verb: "This one decides."</li><li>Close the loop on warm-up #6. Ask the students who stayed seated to explain.</li></ul></aside>
+</section>
+
+<!-- ============ 12. MFU Rules 6 + 7 ============ -->
+<section class="slide" data-stage="2" aria-label="Rules 6 and 7: quantifiers with of and gerund subjects">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Meaning · Form · Use</span><h2 class="title">Quantifiers with <em>of</em> · Gerund subjects</h2></div></div>
+    <div class="g2" style="flex:1;min-height:0">
+      <div class="card col" style="gap:16px"><p class="rule-no">Rule 6 · all / some / most / half / none + of</p>
+        <p class="formula" style="margin:0">Quantifier + of + noun → verb agrees with the noun <u>after</u> of</p>
+        <p style="font-size:32px;font-weight:600;line-height:1.4">Some of the <b>water</b> <span class="hl">is</span> clean. <span class="hint">(uncountable)</span><br>Some of the <b>students</b> <span class="hl">are</span> absent. <span class="hint">(plural)</span><br>Half of the <b>population</b> <span class="hl">lives</span> in cities.</p>
+        <p style="font-size:30px;color:var(--body);font-weight:600">Opposite of Rule 4! But <b>each of / one of</b> → always singular.</p>
+      </div>
+      <div class="card col" style="gap:16px"><p class="rule-no">Rule 7 · Gerund (V-ing) subjects</p>
+        <p class="formula" style="margin:0">V-ing (+ words) = one activity → singular verb</p>
+        <p style="font-size:32px;font-weight:600;line-height:1.4">Swimming <span class="hl">is</span> fun.<br>Reading books <span class="hl">is</span> useful.<br>Studying abroad <span class="hl">costs</span> a lot.</p>
+        <p style="font-size:30px;color:var(--body);font-weight:600">IELTS: start a sentence with an activity to sound academic.</p>
+      </div>
+    </div>
+    <div class="card tint ccq rv" style="margin-top:26px"><span class="disc sm">?</span><p class="q">"Reading books": how many activities? "Most of the money": countable?</p><span class="a" data-when="a">One → is · No → is</span><span></span><span></span><button class="btn" data-reveal="a" style="justify-self:end">Answer</button></div>
+  </div>
+  <div class="pgno">12</div>
+  <aside class="tnotes"><h2>MFU · Rules 6–7</h2><ul><li>Ask: "After <i>some of</i>, is the noun countable plural or uncountable?" Countable plural → plural verb; uncountable → singular.</li><li>Gerund subject: underline the <b>whole phrase</b> (Reading books), not just "books".</li></ul></aside>
+</section>
+
+<!-- ============ 13. CHECK 1 ============ -->
+<section class="slide" data-stage="2" aria-label="Understanding check questions 1 and 2">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Understanding check</span><h2 class="title">Choose the correct verb.</h2></div>
+      <div class="scoreline"><span class="pill" data-score="cfu">0/4 answered · 0 correct</span></div></div>
+    <div class="col" style="gap:30px">
+      <div class="card quiz" data-group="cfu" data-why="'Each' is the subject → singular. 'Of the students' is extra information."><p class="q"><span class="disc">1</span><span>Each of the students <span class="blank"><span class="fill"></span></span> a notebook.</span></p><div class="opts" role="group" aria-label="Question 1 options"><button class="opt" data-correct>has</button><button class="opt">have</button></div><p class="fb" aria-live="polite"></p></div>
+      <div class="card quiz" data-group="cfu" data-why="The subject is 'quality'. Cross out 'of these products'."><p class="q"><span class="disc">2</span><span>The quality of these products <span class="blank"><span class="fill"></span></span> excellent.</span></p><div class="opts" role="group" aria-label="Question 2 options"><button class="opt" data-correct>is</button><button class="opt">are</button></div><p class="fb" aria-live="polite"></p></div>
+    </div>
+  </div>
+  <div class="pgno">13</div>
+  <aside class="tnotes"><h2>Check · 4 questions across slides 13–14</h2><ul><li>Students show the answer on fingers (1 = first option, 2 = second) <b>before</b> anyone clicks. Then a volunteer clicks.</li><li>If fewer than 3/4 of the class is right, go back to the matching rule slide.</li></ul></aside>
+</section>
+
+<!-- ============ 14. CHECK 2 ============ -->
+<section class="slide" data-stage="2" aria-label="Understanding check questions 3 and 4">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Understanding check</span><h2 class="title">Choose the correct verb.</h2></div>
+      <div class="scoreline"><span class="pill" data-score="cfu">0/4 answered · 0 correct</span><button class="btn sm" data-quiz-reset="cfu">Try again</button></div></div>
+    <div class="col" style="gap:30px">
+      <div class="card quiz" data-group="cfu" data-why="Neither…nor: the verb agrees with the nearer subject, 'the employees' (plural)."><p class="q"><span class="disc">3</span><span>Neither the manager nor the employees <span class="blank"><span class="fill"></span></span> available.</span></p><div class="opts" role="group" aria-label="Question 3 options"><button class="opt">is</button><button class="opt" data-correct>are</button></div><p class="fb" aria-live="polite"></p></div>
+      <div class="card quiz" data-group="cfu" data-why="'Studying abroad' is a gerund subject: one activity → singular."><p class="q"><span class="disc">4</span><span>Studying abroad <span class="blank"><span class="fill"></span></span> expensive.</span></p><div class="opts" role="group" aria-label="Question 4 options"><button class="opt" data-correct>is</button><button class="opt">are</button></div><p class="fb" aria-live="polite"></p></div>
+    </div>
+  </div>
+  <img class="sticker" src="assets/khang-04-fighting.png" alt="" style="right:90px;bottom:60px;height:170px">
+  <div class="pgno">14</div>
+  <aside class="tnotes"><h2>Check</h2><ul><li>"Try again" clears all four questions (slides 13–14).</li><li>Q3 is the most-missed. Point to "employees" right before the verb.</li></ul></aside>
+</section>
+
+<!-- ============ 15. EX 3 (1–4) ============ -->
+<section class="slide" data-stage="3" aria-label="Worksheet Exercise 3, questions 1 to 4">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Worksheet · Exercise 3 · p. 17</span><h2 class="title">Complete with the verb in brackets.</h2><p class="sub">Highlight the subject in every sentence first.</p></div>
+      <div class="chips"><button class="btn sm ghost" data-reveal-slide>Reveal all</button></div></div>
+    <div class="items">
+      <div class="item rv"><span class="disc">1</span><div><p class="q">Everyone <span class="hint">(have)</span> <span class="blank"><span class="ans" data-when="a">has</span></span> done his or her homework.</p><p class="why" data-when="a"><b>Everyone</b> = indefinite pronoun → singular.</p></div><button class="btn" data-reveal="a">Show</button></div>
+      <div class="item rv"><span class="disc">2</span><div><p class="q">Each of the students <span class="hint">(be)</span> <span class="blank"><span class="ans" data-when="a">is</span></span> responsible for doing his or her work.</p><p class="why" data-when="a">The subject is <b>each</b>; "of the students" is extra.</p></div><button class="btn" data-reveal="a">Show</button></div>
+      <div class="item rv"><span class="disc">3</span><div><p class="q">Either my father or my brothers <span class="hint">(be)</span> <span class="blank"><span class="ans" data-when="a">are</span></span> going to sell the car.</p><p class="why" data-when="a">Either…or → nearer subject <b>my brothers</b> (plural).</p></div><button class="btn" data-reveal="a">Show</button></div>
+      <div class="item rv"><span class="disc">4</span><div><p class="q">Neither my sisters nor my mother <span class="hint">(be)</span> <span class="blank"><span class="ans" data-when="a">is</span></span> going to sell the house.</p><p class="why" data-when="a">Neither…nor → nearer subject <b>my mother</b> (singular).</p></div><button class="btn" data-reveal="a">Show</button></div>
+    </div>
+  </div>
+  <div class="pgno">15</div>
+  <aside class="tnotes"><h2>Controlled practice · 35–50'</h2><ul><li>5 min: students complete all 10 on the worksheet individually and highlight each subject.</li><li>5 min: compare with a partner and explain three difficult items.</li><li>5 min: feedback here. Spend most time on <b>3, 4, 8, 9, 10</b> (nearest subject).</li><li>Key: 1 has · 2 is · 3 are · 4 is · 5 need · 6 play · 7 have · 8 is · 9 walks · 10 walk.</li></ul></aside>
+</section>
+
+<!-- ============ 16. EX 3 (5–7) ============ -->
+<section class="slide" data-stage="3" aria-label="Worksheet Exercise 3, questions 5 to 7">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Worksheet · Exercise 3 · p. 17</span><h2 class="title">Complete with the verb in brackets.</h2></div>
+      <div class="chips"><button class="btn sm ghost" data-reveal-slide>Reveal all</button></div></div>
+    <div class="items">
+      <div class="item rv"><span class="disc">5</span><div><p class="q">The samples on the tray in the lab <span class="hint">(need)</span> <span class="blank"><span class="ans" data-when="a">need</span></span> testing.</p><p class="why" data-when="a">Subject = <b>samples</b>. "On the tray in the lab" is a distracting phrase. Cross it out.</p></div><button class="btn" data-reveal="a">Show</button></div>
+      <div class="item rv"><span class="disc">6</span><div><p class="q">Mary and John usually <span class="hint">(play)</span> <span class="blank"><span class="ans" data-when="a">play</span></span> together.</p><p class="why" data-when="a"><b>A and B</b> → two people → plural.</p></div><button class="btn" data-reveal="a">Show</button></div>
+      <div class="item rv"><span class="disc">7</span><div><p class="q">Both of the dogs <span class="hint">(have)</span> <span class="blank"><span class="ans" data-when="a">have</span></span> collars.</p><p class="why" data-when="a"><b>Both</b> = two → plural (compare: <i>each of</i> → singular).</p></div><button class="btn" data-reveal="a">Show</button></div>
+    </div>
+  </div>
+  <div class="pgno">16</div>
+  <aside class="tnotes"><h2>Controlled practice</h2><ul><li>#5: ask "Do the samples need testing, or does the lab?" Then cross out the prepositional phrases.</li><li>#7: contrast with Exercise 3 #2 (each of → is).</li></ul></aside>
+</section>
+
+<!-- ============ 17. EX 3 (8–10) ============ -->
+<section class="slide" data-stage="3" aria-label="Worksheet Exercise 3, questions 8 to 10">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Worksheet · Exercise 3 · p. 17</span><h2 class="title">Complete with the verb in brackets.</h2></div>
+      <div class="chips"><button class="btn sm ghost" data-reveal-slide>Reveal all</button></div></div>
+    <div class="items">
+      <div class="item rv"><span class="disc">8</span><div><p class="q">Neither the dogs nor the cat <span class="hint">(be)</span> <span class="blank"><span class="ans" data-when="a">is</span></span> very hungry.</p><p class="why" data-when="a">Nearer subject = <b>the cat</b> (singular).</p></div><button class="btn" data-reveal="a">Show</button></div>
+      <div class="item rv"><span class="disc">9</span><div><p class="q">Either the girls or the boy <span class="hint">(walk)</span> <span class="blank"><span class="ans" data-when="a">walks</span></span> in the evening.</p><p class="why" data-when="a">Nearer subject = <b>the boy</b> → walks.</p></div><button class="btn" data-reveal="a">Show</button></div>
+      <div class="item rv"><span class="disc">10</span><div><p class="q">Either the boy or the girls <span class="hint">(walk)</span> <span class="blank"><span class="ans" data-when="a">walk</span></span> in the evening.</p><p class="why" data-when="a">Nearer subject = <b>the girls</b> → walk.</p></div><button class="btn" data-reveal="a">Show</button></div>
+    </div>
+    <div class="card tint ccq rv" style="margin-top:22px"><span class="disc sm">?</span><p class="q">Why does #9 use <i>walks</i> but #10 use <i>walk</i>?</p><span class="a" data-when="a">The verb agrees with the nearer subject.</span><span></span><span></span><button class="btn" data-reveal="a" style="justify-self:end">Answer</button></div>
+  </div>
+  <div class="pgno">17</div>
+  <aside class="tnotes"><h2>Controlled practice · check</h2><ul><li>Ask the CFU question to a weaker student first, then a stronger one to rephrase.</li><li>Quick count: "Hands up if you got 8 or more." This is the lesson's success criterion.</li></ul></aside>
+</section>
+
+<!-- ============ 18. DETECTIVE: cities ============ -->
+<section class="slide" data-stage="4" aria-label="Grammar Detective: cities">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Grammar Detective · 1/4</span><h2 class="title">Find it. Fix it. <em>Explain it.</em></h2></div>
+      <div class="chips"><span class="chip">+1 spot</span><span class="chip">+1 fix</span><span class="chip">+1 explain</span></div></div>
+    <div class="det">
+      <div class="col" style="gap:26px">
+        <div class="card case rv"><div class="top"><span class="theme">Cities</span><div class="btns"><button class="btn sm" data-reveal="s">1 Spot</button><button class="btn sm" data-reveal="f">2 Fix</button><button class="btn sm" data-reveal="e">3 Explain</button></div></div>
+          <p class="sent" data-mark="s">Living in large cities <span class="err">have</span> several benefits.</p>
+          <p class="out" data-when="f">Fix: Living in large cities <span class="okw">has</span> several benefits.</p>
+          <p class="out" data-when="e"><b>Rule 7:</b> a gerund subject ("Living in large cities") is one activity → singular.</p></div>
+        <div class="card case rv"><div class="top"><span class="theme">Cities</span><div class="btns"><button class="btn sm" data-reveal="s">1 Spot</button><button class="btn sm" data-reveal="f">2 Fix</button><button class="btn sm" data-reveal="e">3 Explain</button></div></div>
+          <p class="sent" data-mark="s">The number of people moving to cities <span class="err">are</span> increasing.</p>
+          <p class="out" data-when="f">Fix: The number of people moving to cities <span class="okw">is</span> increasing.</p>
+          <p class="out" data-when="e"><b>Rule 4:</b> the subject is "the number" (one figure). Cross out "of people moving to cities".</p></div>
+      </div>
+      <div class="card board scoreboard" aria-label="Team scores"></div>
+    </div>
+  </div>
+  <div class="pgno">18</div>
+  <aside class="tnotes"><h2>Grammar Detective · 50–65' (≈3–4 min per slide)</h2><ul><li>Groups of 3–4. Give 45 seconds per sentence; groups write the error, the fix and the rule on paper.</li><li>Click <b>Spot / Fix / Explain</b> one at a time; award points on the scoreboard (+1 each). Scores carry over to slides 19–21.</li><li><b>Support:</b> for weaker groups, underline the two possible subjects on the board. <b>Stretch:</b> ask "Why is the closest noun misleading here?"</li></ul></aside>
+</section>
+
+<!-- ============ 19. DETECTIVE: technology ============ -->
+<section class="slide" data-stage="4" aria-label="Grammar Detective: technology">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Grammar Detective · 2/4</span><h2 class="title">Find it. Fix it. <em>Explain it.</em></h2></div>
+      <div class="chips"><span class="chip">+1 spot</span><span class="chip">+1 fix</span><span class="chip">+1 explain</span></div></div>
+    <div class="det">
+      <div class="col" style="gap:26px">
+        <div class="card case rv"><div class="top"><span class="theme">Technology</span><div class="btns"><button class="btn sm" data-reveal="s">1 Spot</button><button class="btn sm" data-reveal="f">2 Fix</button><button class="btn sm" data-reveal="e">3 Explain</button></div></div>
+          <p class="sent" data-mark="s">Everyone in my family <span class="err">have</span> a smartphone.</p>
+          <p class="out" data-when="f">Fix: Everyone in my family <span class="okw">has</span> a smartphone.</p>
+          <p class="out" data-when="e"><b>Rule 2:</b> "everyone" is singular. "In my family" doesn't change it.</p></div>
+        <div class="card case rv"><div class="top"><span class="theme">Technology</span><div class="btns"><button class="btn sm" data-reveal="s">1 Spot</button><button class="btn sm" data-reveal="f">2 Fix</button><button class="btn sm" data-reveal="e">3 Explain</button></div></div>
+          <p class="sent" data-mark="s">Some of the information on social media <span class="err">are</span> misleading.</p>
+          <p class="out" data-when="f">Fix: Some of the information on social media <span class="okw">is</span> misleading.</p>
+          <p class="out" data-when="e"><b>Rule 6:</b> some of + <b>uncountable</b> noun (information) → singular.</p></div>
+      </div>
+      <div class="card board scoreboard" aria-label="Team scores"></div>
+    </div>
+  </div>
+  <div class="pgno">19</div>
+  <aside class="tnotes"><h2>Grammar Detective · Technology</h2><ul><li>Ask: "Can we say <i>two informations</i>?" No → uncountable → singular.</li></ul></aside>
+</section>
+
+<!-- ============ 20. DETECTIVE: education ============ -->
+<section class="slide" data-stage="4" aria-label="Grammar Detective: education">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Grammar Detective · 3/4</span><h2 class="title">Find it. Fix it. <em>Explain it.</em></h2></div>
+      <div class="chips"><span class="chip">+1 spot</span><span class="chip">+1 fix</span><span class="chip">+1 explain</span></div></div>
+    <div class="det">
+      <div class="col" style="gap:26px">
+        <div class="card case rv"><div class="top"><span class="theme">Education</span><div class="btns"><button class="btn sm" data-reveal="s">1 Spot</button><button class="btn sm" data-reveal="f">2 Fix</button><button class="btn sm" data-reveal="e">3 Explain</button></div></div>
+          <p class="sent" data-mark="s">The quality of public schools <span class="err">depend</span> on funding.</p>
+          <p class="out" data-when="f">Fix: The quality of public schools <span class="okw">depends</span> on funding.</p>
+          <p class="out" data-when="e"><b>Rule 4:</b> the subject is "quality" (singular), not "schools".</p></div>
+        <div class="card case rv"><div class="top"><span class="theme">Education</span><div class="btns"><button class="btn sm" data-reveal="s">1 Spot</button><button class="btn sm" data-reveal="f">2 Fix</button><button class="btn sm" data-reveal="e">3 Explain</button></div></div>
+          <p class="sent" data-mark="s">Neither the students nor the teacher <span class="err">are</span> happy with the new timetable.</p>
+          <p class="out" data-when="f">Fix: Neither the students nor the teacher <span class="okw">is</span> happy with the new timetable.</p>
+          <p class="out" data-when="e"><b>Rule 5:</b> neither…nor → nearer subject "the teacher" (singular).</p></div>
+      </div>
+      <div class="card board scoreboard" aria-label="Team scores"></div>
+    </div>
+  </div>
+  <div class="pgno">20</div>
+  <aside class="tnotes"><h2>Grammar Detective · Education</h2><ul><li>Stretch question: "How could you rewrite #2 so the plural sounds natural?" → Neither the teacher nor the students <b>are</b> happy…</li></ul></aside>
+</section>
+
+<!-- ============ 21. DETECTIVE: employment ============ -->
+<section class="slide" data-stage="4" aria-label="Grammar Detective: employment">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Grammar Detective · 4/4</span><h2 class="title">Find it. Fix it. <em>Explain it.</em></h2></div>
+      <div class="chips"><span class="chip">+1 spot</span><span class="chip">+1 fix</span><span class="chip">+1 explain</span></div></div>
+    <div class="det">
+      <div class="col" style="gap:26px">
+        <div class="card case rv"><div class="top"><span class="theme">Employment</span><div class="btns"><button class="btn sm" data-reveal="s">1 Spot</button><button class="btn sm" data-reveal="f">2 Fix</button><button class="btn sm" data-reveal="e">3 Explain</button></div></div>
+          <p class="sent" data-mark="s">Many young graduates <span class="err">prefers</span> working for large companies.</p>
+          <p class="out" data-when="f">Fix: Many young graduates <span class="okw">prefer</span> working for large companies.</p>
+          <p class="out" data-when="e"><b>Rule 1:</b> "graduates" is plural → no -s on the verb.</p></div>
+        <div class="card case rv"><div class="top"><span class="theme">Employment</span><div class="btns"><button class="btn sm" data-reveal="s">1 Spot</button><button class="btn sm" data-reveal="f">2 Fix</button><button class="btn sm" data-reveal="e">3 Explain</button></div></div>
+          <p class="sent" data-mark="s">The government, together with private companies, <span class="err">play</span> an important role in creating jobs.</p>
+          <p class="out" data-when="f">Fix: The government, together with private companies, <span class="okw">plays</span> an important role…</p>
+          <p class="out" data-when="e"><b>Rule 3:</b> "together with" does not add a subject → agrees with "the government".</p></div>
+      </div>
+      <div class="card board scoreboard" aria-label="Team scores"></div>
+    </div>
+  </div>
+  <div class="pgno">21</div>
+  <aside class="tnotes"><h2>Grammar Detective · Employment</h2><ul><li>Compare with "The government <b>and</b> private companies <b>play</b>…" (Rule 3). Same nouns, different verb.</li><li>Announce the winning team. Max = 24 points.</li></ul></aside>
+</section>
+
+<!-- ============ 22. WORKSHOP 1: simple sentence patterns ============ -->
+<section class="slide" data-stage="5" aria-label="Workshop 1: simple sentence patterns">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Workshop 1 · Simple sentences</span><h2 class="title">One clause. <em>Five</em> patterns.</h2><p class="sub">A simple sentence has <b>one independent clause</b>, however long it is.</p></div>
+      <span class="src">Newly authored · not from the worksheet</span></div>
+    <div class="col rv" style="gap:14px">
+      <div class="card pat5" data-mark="a"><span class="pf">S + V</span><p><span class="s">Technology</span> <span class="v">develops</span>.</p></div>
+      <div class="card pat5" data-mark="a"><span class="pf">S + V + O</span><p><span class="s">Technology</span> <span class="v">creates</span> <span class="o">opportunities</span>.</p></div>
+      <div class="card pat5" data-mark="a"><span class="pf">S + V + C</span><p><span class="s">Technology</span> <span class="v">is</span> <span class="o">useful</span>.</p></div>
+      <div class="card pat5" data-mark="a"><span class="pf">S + V + A</span><p><span class="s">People</span> <span class="v">work</span> <span class="o">from home</span>.</p></div>
+      <div class="card pat5" data-mark="a"><span class="pf">S + V + O + A</span><p><span class="s">People</span> <span class="v">use</span> <span class="o">technology</span> <span class="o">at work</span>.</p></div>
+      <div class="row" style="align-items:center;gap:26px;margin-top:6px"><button class="btn" data-reveal="a">Mark S · V · O/C/A</button><p style="font-size:26px;color:var(--body);font-weight:600">S subject · V verb · O object · C complement · A adverbial (where, when, how, why)</p></div>
+    </div>
+  </div>
+  <div class="pgno">22</div>
+  <aside class="tnotes"><h2>Workshop 1 · 65–80' · MFU (5 min)</h2><ul><li>Say: "Adding information does <b>not</b> make a sentence compound." One subject–verb core = one clause.</li><li>Point out the agreement in each: Technology <b>develops</b> / People <b>work</b>.</li><li>Ask students for one more example of S + V + O + A about their city.</li></ul></aside>
+</section>
+
+<!-- ============ 23. WORKSHOP 1: sentence evolution ============ -->
+<section class="slide" data-stage="5" aria-label="Workshop 1: sentence evolution in five levels">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Workshop 1 · Sentence evolution</span><h2 class="title">Grow the sentence. Keep <em>one</em> clause.</h2></div>
+      <div class="legend"><span class="s">subject</span><span class="v">verb</span></div></div>
+    <div class="col rv" style="gap:14px">
+      <div class="card lvl shown-always"><span class="lv">Level 1 · S + V</span><p><span class="sx">Students</span> <span class="vx">study</span>.</p></div>
+      <div class="card lvl" data-when="l2"><span class="lv">Level 2 · + object</span><p><span class="sx">Students</span> <span class="vx">study</span> <b class="new">English</b>.</p></div>
+      <div class="card lvl" data-when="l3"><span class="lv">Level 3 · expand the subject</span><p><span class="sx"><b class="new">Many university</b> students</span> <span class="vx">study</span> English.</p></div>
+      <div class="card lvl" data-when="l4"><span class="lv">Level 4 · + time</span><p><span class="sx">Many university students</span> <span class="vx">study</span> English <b class="new">every day</b>.</p></div>
+      <div class="card lvl" data-when="l5"><span class="lv">Level 5 · + purpose</span><p><span class="sx">Many university students</span> <span class="vx">study</span> English every day <b class="new">to improve their career prospects</b>.</p></div>
+    </div>
+    <div class="row" style="margin-top:20px;align-items:center;gap:16px">
+      <button class="btn" data-step="l2,l3,l4,l5">Next level</button>
+      <div class="card tint ccq rv" style="flex:1;padding:16px 28px;grid-template-columns:1fr auto auto"><p class="q" style="font-size:30px">How many clauses? Still simple? Does <i>study</i> change?</p><span class="a" data-when="a" style="font-size:30px">One · Yes · No</span><button class="btn sm" data-reveal="a">Answer</button></div>
+    </div>
+  </div>
+  <div class="pgno">23</div>
+  <aside class="tnotes"><h2>Workshop 1 · Evolution (5 min)</h2><ul><li>Click <b>Next level</b> one level at a time. Before each click, students predict what information comes next.</li><li>CCQs: How many independent clauses? → One. Still a simple sentence? → Yes. Does more information change <i>students → study</i>? → No.</li></ul></aside>
+</section>
+
+<!-- ============ 24. WORKSHOP 1: Sentence Builder ============ -->
+<section class="slide" data-stage="5" aria-label="Workshop 1: Sentence Builder">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Workshop 1 · Sentence Builder</span><h2 class="title">Build it. <em>Then</em> make it plural.</h2></div>
+      <div class="scoreline"><span class="pill" id="bNum">1 / 4</span><button class="btn sm ghost" id="bPrev" aria-label="Previous challenge">←</button><button class="btn sm ghost" id="bNext" aria-label="Next challenge">→</button></div></div>
+    <div class="card tint" style="padding:22px 36px;display:flex;justify-content:space-between;align-items:center"><p style="font-size:44px;font-weight:800" id="bBase"></p><span class="theme" id="bTheme"></span></div>
+    <p class="lbl" style="margin:24px 0 10px">Tap the magnets. One of them is a trap.</p>
+    <div class="magnets" id="bTray" role="group" aria-label="Word magnets"></div>
+    <p class="lbl" style="margin:22px 0 10px">Your sentence (tap a magnet to remove it)</p>
+    <div class="buildline" id="bLine" role="group" aria-label="Your sentence"></div>
+    <div class="row" style="margin-top:20px;align-items:center;gap:16px"><button class="btn" id="bCheck" style="background:var(--y);border-color:var(--y)">Check</button><button class="btn ghost" id="bReset">Reset</button><button class="btn ghost" id="bShow">Show answer</button><p class="bfb" id="bFb" aria-live="polite"></p></div>
+    <div class="band" id="bPlural" style="margin-top:18px;font-size:32px;padding:20px 36px;visibility:hidden"></div>
+  </div>
+  <div class="pgno">24</div>
+  <aside class="tnotes"><h2>Workshop 1 · Sentence Builder (5 min)</h2><ul><li>Students build the sentence on paper first; a volunteer taps the magnets. Each set has one trap with the wrong verb form.</li><li>After a correct check, the plural task appears: students change the subject and adjust the verb orally (e.g. <i>An efficient public transport system <b>reduces</b></i> → <i>Efficient public transport systems <b>reduce</b></i>).</li><li>Answers: 1 An international student studies English in the library every evening. 2 An efficient public transport system reduces air pollution in big cities. 3 The new apartment in the city centre has a modern gym for residents. 4 A young office worker exercises at the gym every morning to stay healthy.</li></ul></aside>
+</section>
+
+<!-- ============ 25. WORKSHOP 2: discovery ============ -->
+<section class="slide" data-stage="6" aria-label="Workshop 2: simple, compound predicate, compound sentence">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Workshop 2 · Compound sentences</span><h2 class="title">Spot the <em>difference</em>.</h2></div>
+      <div class="legend"><span class="cl1 on1">clause 1</span><span class="cl2 on2">clause 2</span></div></div>
+    <div class="col rv" style="gap:20px">
+      <div class="card cmp" data-mark="a"><span class="lv">Simple sentence</span><p><span class="cl1">Many people use social media every day.</span></p></div>
+      <div class="card cmp" data-mark="a"><span class="lv">Simple sentence · two verbs</span><p><span class="cl1">Many people use social media and share photos.</span></p></div>
+      <div class="card cmp" data-mark="a"><span class="lv">Compound sentence</span><p><span class="cl1">Many people use social media</span>, <span class="cj">but</span> <span class="cl2">some users prefer face-to-face communication.</span></p></div>
+      <div class="card tint" style="padding:22px 36px">
+        <div class="qa"><p>Can both parts of sentence 3 stand alone?</p><span data-when="q">Yes → two independent clauses</span></div>
+        <div class="qa"><p>Can "share photos" stand alone with its own subject?</p><span data-when="q">No → no new subject</span></div>
+        <div class="qa"><p>Does <i>and</i> always make a compound sentence?</p><span data-when="q">No → only with a 2nd subject + verb</span></div>
+      </div>
+      <div class="row"><button class="btn" data-reveal="a">Colour the clauses</button><button class="btn" data-reveal="q">Answers</button></div>
+    </div>
+  </div>
+  <div class="pgno">25</div>
+  <aside class="tnotes"><h2>Workshop 2 · 80–100' · Discovery (3 min)</h2><ul><li>Students compare in pairs first. Then colour the clauses: green = clause 1, gold = clause 2.</li><li>Key idea: <b>compound = two subject–verb cores</b>. Each clause keeps its own agreement.</li></ul></aside>
+</section>
+
+<!-- ============ 26–32. FANBOYS: one slide each ============ -->
+<section class="slide" data-stage="6" aria-label="FANBOYS: for">
+  <div class="frame fan">
+    <div class="letter grey"><b>F</b><span>for</span><em>Recognise</em></div>
+    <div class="col" style="gap:22px">
+      <div><span class="tag">FANBOYS · 1/7</span><h2 class="title">FOR = <em>because</em> (reason)</h2></div>
+      <p class="formula">Clause 1 + <span class="cj">, for</span> + clause 2 (the reason)</p>
+      <div class="card ex"><p><span class="cl1 on1">People need public transport</span>, <span class="cj">for</span> <span class="cl2 on2">private cars are expensive.</span></p></div>
+      <div class="card ex"><p><span class="cl1 on1">Many families move to the suburbs</span>, <span class="cj">for</span> <span class="cl2 on2">houses there are cheaper.</span></p></div>
+      <div class="card grey note">Formal and old-fashioned. Understand it when you read; in your own writing, use <b>because</b>.</div>
+    </div>
+  </div>
+  <div class="pgno">26</div>
+  <aside class="tnotes"><h2>FANBOYS · ≈1 min each</h2><ul><li>FOR is for <b>recognition</b> only. Check: "What does <i>for</i> mean here?" → because.</li><li>Agreement: cars <b>are</b>, houses <b>are</b>. Each clause has its own subject.</li></ul></aside>
+</section>
+
+<section class="slide" data-stage="6" aria-label="FANBOYS: and">
+  <div class="frame fan">
+    <div class="letter"><b>A</b><span>and</span><em>Use it</em></div>
+    <div class="col rv" style="gap:22px">
+      <div><span class="tag">FANBOYS · 2/7</span><h2 class="title">AND = <em>addition</em></h2></div>
+      <p class="formula">Clause 1 + <span class="cj">, and</span> + clause 2 (one more idea)</p>
+      <div class="card ex"><p><span class="cl1 on1">Technology saves time</span>, <span class="cj">and</span> <span class="cl2 on2">it improves productivity.</span></p></div>
+      <div class="card ex"><p><span class="cl1 on1">The apartment has a gym</span>, <span class="cj">and</span> <span class="cl2 on2">the rent includes electricity.</span></p></div>
+      <div class="card tint ccq" style="grid-template-columns:1fr auto auto"><p class="q">Finish it: Exercise improves physical health, and…</p><span class="a" data-when="a">it reduces stress.</span><button class="btn sm" data-reveal="a">Sample</button></div>
+    </div>
+  </div>
+  <div class="pgno">27</div>
+  <aside class="tnotes"><h2>AND · Use it</h2><ul><li>Ask 2–3 students to finish the prompt. Check the second clause has its own subject (<i>it</i>) and agreeing verb (<i>reduces</i>).</li></ul></aside>
+</section>
+
+<section class="slide" data-stage="6" aria-label="FANBOYS: nor">
+  <div class="frame fan">
+    <div class="letter grey"><b>N</b><span>nor</span><em>Recognise</em></div>
+    <div class="col" style="gap:22px">
+      <div><span class="tag">FANBOYS · 3/7</span><h2 class="title">NOR = <em>and not</em></h2></div>
+      <p class="formula">Negative clause + <span class="cj">, nor</span> + auxiliary + subject + verb</p>
+      <div class="card ex"><p><span class="cl1 on1">He does not exercise</span>, <span class="cj">nor</span> <span class="cl2 on2">does he eat healthily.</span></p></div>
+      <div class="card ex"><p><span class="cl1 on1">The apartment does not have a balcony</span>, <span class="cj">nor</span> <span class="cl2 on2">is it close to a park.</span></p></div>
+      <div class="card grey note">Word order changes after <i>nor</i> (does he / is it). Recognise it; for now, write <b>"and … not"</b>.</div>
+    </div>
+  </div>
+  <div class="pgno">28</div>
+  <aside class="tnotes"><h2>NOR · Recognise</h2><ul><li>Don't drill the inversion. Just show that <i>nor</i> = "and not", and the auxiliary still agrees: <b>does</b> he, <b>is</b> it.</li></ul></aside>
+</section>
+
+<section class="slide" data-stage="6" aria-label="FANBOYS: but">
+  <div class="frame fan">
+    <div class="letter"><b>B</b><span>but</span><em>Use it</em></div>
+    <div class="col rv" style="gap:22px">
+      <div><span class="tag">FANBOYS · 4/7</span><h2 class="title">BUT = <em>contrast</em></h2></div>
+      <p class="formula">Clause 1 + <span class="cj">, but</span> + clause 2 (the opposite side)</p>
+      <div class="card ex"><p><span class="cl1 on1">Social media is useful</span>, <span class="cj">but</span> <span class="cl2 on2">it can be distracting.</span></p></div>
+      <div class="card ex"><p><span class="cl1 on1">Houses are spacious</span>, <span class="cj">but</span> <span class="cl2 on2">they are expensive to maintain.</span></p></div>
+      <div class="card tint ccq" style="grid-template-columns:1fr auto auto"><p class="q">Finish it: Living in the city centre is convenient, but…</p><span class="a" data-when="a">it is noisy at night.</span><button class="btn sm" data-reveal="a">Sample</button></div>
+    </div>
+  </div>
+  <div class="pgno">29</div>
+  <aside class="tnotes"><h2>BUT · Use it</h2><ul><li>IELTS use: showing two sides in a discussion essay.</li><li>Note the gerund subject in the prompt: <i>Living in the city centre <b>is</b></i>.</li></ul></aside>
+</section>
+
+<section class="slide" data-stage="6" aria-label="FANBOYS: or">
+  <div class="frame fan">
+    <div class="letter"><b>O</b><span>or</span><em>Use it</em></div>
+    <div class="col rv" style="gap:22px">
+      <div><span class="tag">FANBOYS · 5/7</span><h2 class="title">OR = <em>choice</em></h2></div>
+      <p class="formula">Clause 1 + <span class="cj">, or</span> + clause 2 (another option)</p>
+      <div class="card ex"><p><span class="cl1 on1">Students can study online</span>, <span class="cj">or</span> <span class="cl2 on2">they can attend classes.</span></p></div>
+      <div class="card ex"><p><span class="cl1 on1">Young people can rent an apartment</span>, <span class="cj">or</span> <span class="cl2 on2">they can live with their parents.</span></p></div>
+      <div class="card tint ccq" style="grid-template-columns:1fr auto auto"><p class="q">Finish it: Workers can drive to the office, or…</p><span class="a" data-when="a">they can take the metro.</span><button class="btn sm" data-reveal="a">Sample</button></div>
+    </div>
+  </div>
+  <div class="pgno">30</div>
+  <aside class="tnotes"><h2>OR · Use it</h2><ul><li>Point out modal verbs (can) never take -s, so the agreement risk is low here. Good confidence builder.</li></ul></aside>
+</section>
+
+<section class="slide" data-stage="6" aria-label="FANBOYS: yet">
+  <div class="frame fan">
+    <div class="letter"><b>Y</b><span>yet</span><em>Use it</em></div>
+    <div class="col rv" style="gap:22px">
+      <div><span class="tag">FANBOYS · 6/7</span><h2 class="title">YET = <em>surprising</em> contrast</h2></div>
+      <p class="formula">Clause 1 + <span class="cj">, yet</span> + clause 2 (unexpected result)</p>
+      <div class="card ex"><p><span class="cl1 on1">The city is crowded</span>, <span class="cj">yet</span> <span class="cl2 on2">many people enjoy living there.</span></p></div>
+      <div class="card ex"><p><span class="cl1 on1">The apartment is small</span>, <span class="cj">yet</span> <span class="cl2 on2">it feels comfortable.</span></p></div>
+      <div class="card tint ccq" style="grid-template-columns:1fr auto auto"><p class="q">But or yet? Which one sounds more surprising?</p><span class="a" data-when="a">yet → "surprisingly"</span><button class="btn sm" data-reveal="a">Answer</button></div>
+    </div>
+  </div>
+  <div class="pgno">31</div>
+  <aside class="tnotes"><h2>YET · Use it</h2><ul><li>Yet ≈ but + surprise. Useful for a band 6 feel in Task 2.</li></ul></aside>
+</section>
+
+<section class="slide" data-stage="6" aria-label="FANBOYS: so">
+  <div class="frame fan">
+    <div class="letter"><b>S</b><span>so</span><em>Use it</em></div>
+    <div class="col rv" style="gap:22px">
+      <div><span class="tag">FANBOYS · 7/7</span><h2 class="title">SO = <em>result</em></h2></div>
+      <p class="formula">Clause 1 (cause) + <span class="cj">, so</span> + clause 2 (result)</p>
+      <div class="card ex"><p><span class="cl1 on1">Housing is expensive</span>, <span class="cj">so</span> <span class="cl2 on2">many people rent apartments.</span></p></div>
+      <div class="card ex"><p><span class="cl1 on1">The bus is cheap</span>, <span class="cj">so</span> <span class="cl2 on2">many students use it every day.</span></p></div>
+      <div class="card tint ccq" style="grid-template-columns:1fr auto auto"><p class="q">Finish it: Rent in the city centre is high, so…</p><span class="a" data-when="a">many workers live in the suburbs.</span><button class="btn sm" data-reveal="a">Sample</button></div>
+    </div>
+  </div>
+  <div class="pgno">32</div>
+  <aside class="tnotes"><h2>SO · Use it</h2><ul><li>Housing (uncountable) <b>is</b> → people (plural) <b>rent</b>. Two clauses, two agreements.</li></ul></aside>
+</section>
+
+<!-- ============ 33. COMMAS + COMMON ERRORS ============ -->
+<section class="slide" data-stage="6" aria-label="Commas and common errors: comma splices and fragments">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Workshop 2 · Punctuation</span><h2 class="title">Comma <em>before</em> FANBOYS.</h2></div>
+      <div class="chips"><button class="btn sm ghost" data-reveal-slide>Reveal all</button></div></div>
+    <div class="band" style="font-size:36px;margin-bottom:22px">Independent clause<b>,</b> + FANBOYS + independent clause. <span style="font-weight:500">No new subject? → no comma: <i>Many people use social media and share photos.</i></span></div>
+    <div class="col" style="gap:16px">
+      <div class="card err-row rv"><span class="chip">Comma splice</span><div><p class="bad">✗ Housing is expensive, many people rent apartments.</p><p class="good" data-when="a">✓ Housing is expensive<b>, so</b> many people rent apartments.</p></div><button class="btn sm" data-reveal="a">Fix</button></div>
+      <div class="card err-row rv"><span class="chip">Fragment</span><div><p class="bad">✗ Exercise improves health. And reduces stress.</p><p class="good" data-when="a">✓ Exercise improves health<b>, and it</b> reduces stress.</p></div><button class="btn sm" data-reveal="a">Fix</button></div>
+      <div class="card err-row rv"><span class="chip">Fragment</span><div><p class="bad">✗ Many young people in big cities.</p><p class="good" data-when="a">✓ Many young people in big cities <b>rent</b> apartments. (add a verb)</p></div><button class="btn sm" data-reveal="a">Fix</button></div>
+      <div class="card err-row rv"><span class="chip">Missing comma</span><div><p class="bad">✗ Public transport is cheap so many students use it.</p><p class="good" data-when="a">✓ Public transport is cheap<b>,</b> so many students use it.</p></div><button class="btn sm" data-reveal="a">Fix</button></div>
+    </div>
+  </div>
+  <div class="pgno">33</div>
+  <aside class="tnotes"><h2>Commas + errors (3 min)</h2><ul><li>Comma splice = two clauses joined by a comma only. Fix with a FANBOYS word or a full stop.</li><li>Fragment = no subject or no verb. Ask: "Who reduces stress?" "What do the young people do?"</li></ul></aside>
+</section>
+
+<!-- ============ 34. FIND YOUR OTHER HALF ============ -->
+<section class="slide" data-stage="6" aria-label="Find your other half: clause matching">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Workshop 2 · Find your other half</span><h2 class="title">Match. Join with <em>FANBOYS</em>.</h2></div>
+      <div class="chips"><button class="btn sm ghost" id="printBtn">Print cut-up cards</button><button class="btn sm ghost" data-reveal-slide>Reveal all</button></div></div>
+    <div class="g2" style="gap:28px">
+      <div class="card col" style="gap:4px"><p class="lbl">Clause A</p>
+        <div class="mrow rv"><span class="disc sm">1</span><p>Many people work from home.</p><span class="ans2" data-when="a">B · so</span><button class="btn sm" data-reveal="a">?</button></div>
+        <div class="mrow rv"><span class="disc sm">2</span><p>Social media connects people.</p><span class="ans2" data-when="a">A · but</span><button class="btn sm" data-reveal="a">?</button></div>
+        <div class="mrow rv"><span class="disc sm">3</span><p>Housing is expensive.</p><span class="ans2" data-when="a">D · so</span><button class="btn sm" data-reveal="a">?</button></div>
+        <div class="mrow rv"><span class="disc sm">4</span><p>Students can take online courses.</p><span class="ans2" data-when="a">C · or</span><button class="btn sm" data-reveal="a">?</button></div>
+        <div class="mrow rv"><span class="disc sm">5</span><p>Regular exercise improves physical health.</p><span class="ans2" data-when="a">E · and</span><button class="btn sm" data-reveal="a">?</button></div>
+        <div class="mrow rv"><span class="disc sm">6</span><p>Electric vehicles are expensive.</p><span class="ans2" data-when="a">F · yet</span><button class="btn sm" data-reveal="a">?</button></div>
+      </div>
+      <div class="card col" style="gap:4px"><p class="lbl">Clause B</p>
+        <div class="mrow"><span class="disc sm">A</span><p>It can also cause distractions.</p></div>
+        <div class="mrow"><span class="disc sm">B</span><p>They need a reliable internet connection.</p></div>
+        <div class="mrow"><span class="disc sm">C</span><p>They can attend traditional classes.</p></div>
+        <div class="mrow"><span class="disc sm">D</span><p>Many young adults live with their parents.</p></div>
+        <div class="mrow"><span class="disc sm">E</span><p>It reduces stress.</p></div>
+        <div class="mrow"><span class="disc sm">F</span><p>Many consumers are interested in them.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pgno">34</div>
+  <aside class="tnotes"><h2>Find your other half (5 min)</h2><ul><li>Before class: click <b>Print cut-up cards</b> (prints 12 cards on one A4 page). Give each student one card.</li><li>Students walk around, find their partner clause, choose a conjunction, and read the full sentence aloud with the comma.</li><li>Key: 1–B so · 2–A but · 3–D so · 4–C or · 5–E and · 6–F yet. Ask pairs to explain the relationship (result / contrast / choice…).</li></ul></aside>
+</section>
+
+<!-- ============ 35–36. FANBOYS CHALLENGE ============ -->
+<section class="slide" data-stage="6" aria-label="FANBOYS challenge questions 1 to 3">
+  <div class="frame">
+    <div class="head"><div><span class="tag">FANBOYS challenge · 1/2</span><h2 class="title">Choose the best answer.</h2></div>
+      <div class="scoreline"><span class="pill" data-score="fan">0/6 answered · 0 correct</span></div></div>
+    <div class="col" style="gap:20px">
+      <div class="card quiz compact" data-group="fan" data-why="Contrast: convenient (positive) vs prefer traditional classrooms → but."><p class="q"><span class="disc sm">1</span><span>Online learning is convenient, <span class="blank"><span class="fill"></span></span> some students prefer traditional classrooms.</span></p><div class="opts"><button class="opt">and</button><button class="opt" data-correct>but</button><button class="opt">so</button></div><p class="fb" aria-live="polite"></p></div>
+      <div class="card quiz compact" data-group="fan" data-why="Result: it is affordable, so people use it."><p class="q"><span class="disc sm">2</span><span>Public transport is affordable, <span class="blank"><span class="fill"></span></span> many people use it every day.</span></p><div class="opts"><button class="opt">or</button><button class="opt">yet</button><button class="opt" data-correct>so</button></div><p class="fb" aria-live="polite"></p></div>
+      <div class="card quiz compact" data-group="fan" data-why="Addition: a second benefit → and."><p class="q"><span class="disc sm">3</span><span>Exercise improves physical health, <span class="blank"><span class="fill"></span></span> it reduces stress.</span></p><div class="opts"><button class="opt" data-correct>and</button><button class="opt">but</button><button class="opt">or</button></div><p class="fb" aria-live="polite"></p></div>
+    </div>
+  </div>
+  <div class="pgno">35</div>
+  <aside class="tnotes"><h2>FANBOYS challenge (4 min, slides 35–36)</h2><ul><li>Teams hold up A / B / C cards (or fingers) before a volunteer clicks.</li><li>Q6 checks agreement in <b>both</b> clauses.</li></ul></aside>
+</section>
+
+<section class="slide" data-stage="6" aria-label="FANBOYS challenge questions 4 to 6">
+  <div class="frame">
+    <div class="head"><div><span class="tag">FANBOYS challenge · 2/2</span><h2 class="title">Choose the best answer.</h2></div>
+      <div class="scoreline"><span class="pill" data-score="fan">0/6 answered · 0 correct</span><button class="btn sm" data-quiz-reset="fan">Restart</button></div></div>
+    <div class="col" style="gap:20px">
+      <div class="card quiz compact" data-group="fan" data-why="Choice between two options → or."><p class="q"><span class="disc sm">4</span><span>Students can study independently, <span class="blank"><span class="fill"></span></span> they can join a study group.</span></p><div class="opts"><button class="opt">so</button><button class="opt" data-correct>or</button><button class="opt">yet</button></div><p class="fb" aria-live="polite"></p></div>
+      <div class="card quiz compact" data-group="fan" data-why="Unexpected contrast: small, but surprisingly enough space → yet."><p class="q"><span class="disc sm">5</span><span>The apartment is small, <span class="blank"><span class="fill"></span></span> it has enough space for a young couple.</span></p><div class="opts"><button class="opt" data-correct>yet</button><button class="opt">so</button><button class="opt">or</button></div><p class="fb" aria-live="polite"></p></div>
+      <div class="card quiz compact" data-group="fan" data-why="'The cost' (singular) → is; 'many people' (plural) → budget."><p class="q"><span class="disc sm">6</span><span>The cost of living <span class="blank" style="min-width:120px"><span class="fill"></span></span> increasing, so many people <span class="blank" style="min-width:140px"><span class="fill"></span></span> more carefully.</span></p><div class="opts"><button class="opt">are / budgets</button><button class="opt" data-correct>is / budget</button><button class="opt">is / budgets</button></div><p class="fb" aria-live="polite"></p></div>
+    </div>
+  </div>
+  <div class="pgno">36</div>
+  <aside class="tnotes"><h2>FANBOYS challenge</h2><ul><li>"Restart" clears all six questions.</li><li>If a team chooses "is / budgets", ask: "Who budgets? One person or many people?"</li></ul></aside>
+</section>
+
+<!-- ============ 37. APPLICATION: vocabulary ============ -->
+<section class="slide" data-stage="7" aria-label="Final application: housing vocabulary">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Final application · Housing</span><h2 class="title">Words you can <em>use</em></h2></div>
+      <span class="src">From worksheet Ex. 6 + sample, pp. 19–20</span></div>
+    <div class="g3" style="grid-template-columns:1fr 1fr 0.85fr">
+      <div class="card"><p class="lbl">Apartments</p><ul class="clean vocab"><li>amenities like a gym or a pool</li><li>located in central areas</li><li>close to shops and restaurants</li><li>more affordable</li><li>lower utilities and maintenance costs</li></ul></div>
+      <div class="card"><p class="lbl">Houses</p><ul class="clean vocab"><li>spacious house · extra rooms</li><li>outdoor areas / amenities</li><li>private living environment</li><li>storage / basement space</li><li>parking / gardening spaces</li><li>decorate according to your taste</li></ul></div>
+      <div class="card tint"><p class="lbl">Verb check</p><ul class="clean vocab"><li>An apartment <b>offers</b><br>Apartments <b>offer</b></li><li>A house <b>gives</b> you…<br>Houses <b>give</b> you…</li><li>It <b>suits</b> your lifestyle.</li><li>It <b>provides</b> a sense of stability.</li></ul></div>
+    </div>
+  </div>
+  <div class="pgno">37</div>
+  <aside class="tnotes"><h2>Final application · 100–115' (1 min here)</h2><ul><li>Keep this slide in mind as a word bank; students can look back at it during the next two activities.</li><li>Point out that worksheet phrases like "gives you a sense of independence" already carry an -s. Ask: "What's the subject?"</li></ul></aside>
+</section>
+
+<!-- ============ 38. APPLICATION: transformation ============ -->
+<section class="slide" data-stage="7" aria-label="Final application: sentence transformation">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Final application · A</span><h2 class="title">Transform the sentence.</h2></div>
+      <div class="chips"><button class="btn sm ghost" data-reveal-slide>Reveal all</button></div></div>
+    <div class="items">
+      <div class="item tr rv"><span class="disc sm">1</span><div><p class="q">Apartments are convenient. <span class="ins">Expand the subject + add location</span></p><p class="why" data-when="a">Many modern apartments <b>are</b> convenient for people living in large cities.</p></div><button class="btn sm" data-reveal="a">Show</button></div>
+      <div class="item tr rv"><span class="disc sm">2</span><div><p class="q">Houses provide privacy. <span class="ins">Expand the object</span></p><p class="why" data-when="a">Houses <b>provide</b> more privacy and personal living space.</p></div><button class="btn sm" data-reveal="a">Show</button></div>
+      <div class="item tr rv"><span class="disc sm">3</span><div><p class="q">Houses are spacious. Apartments are affordable. <span class="ins">Combine: BUT</span></p><p class="why" data-when="a">Houses <b>are</b> spacious, but apartments <b>are</b> often more affordable.</p></div><button class="btn sm" data-reveal="a">Show</button></div>
+      <div class="item tr rv"><span class="disc sm">4</span><div><p class="q">Housing is expensive. People rent apartments. <span class="ins">Combine: SO</span></p><p class="why" data-when="a">Housing <b>is</b> expensive, so many young people <b>rent</b> apartments.</p></div><button class="btn sm" data-reveal="a">Show</button></div>
+      <div class="item tr rv"><span class="disc sm">5</span><div><p class="q">Apartments have gyms. Apartments have swimming pools. <span class="ins">One simple sentence</span></p><p class="why" data-when="a">Apartments <b>have</b> gyms and swimming pools. (one clause, no comma)</p></div><button class="btn sm" data-reveal="a">Show</button></div>
+    </div>
+  </div>
+  <div class="pgno">38</div>
+  <aside class="tnotes"><h2>Activity A · 7 min</h2><ul><li>Individual writing (4 min), then pairs check that every clause has a subject and an agreeing verb (3 min).</li><li>#5 is a trap: combining shared-subject ideas makes a <b>simple</b> sentence with a compound object, not a compound sentence.</li></ul></aside>
+</section>
+
+<!-- ============ 39. APPLICATION: translation ============ -->
+<section class="slide" data-stage="7" aria-label="Final application: Vietnamese to English translation">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Final application · B</span><h2 class="title">Translate into English.</h2></div>
+      <div class="chips"><button class="btn sm ghost" data-reveal-slide>Reveal all</button></div></div>
+    <div class="items">
+      <div class="item tr rv"><span class="disc sm">1</span><div><p class="q vi">Sống trong căn hộ mang lại nhiều lợi ích cho người trẻ. <span class="ins">Gerund subject</span></p><p class="why" data-when="a">Living in an apartment <b>provides</b> many benefits for young people.</p></div><button class="btn sm" data-reveal="a">Show</button></div>
+      <div class="item tr rv"><span class="disc sm">2</span><div><p class="q vi">Chi phí sinh hoạt ở các thành phố lớn đang tăng. <span class="ins">Subject + of</span></p><p class="why" data-when="a">The cost of living in large cities <b>is</b> increasing.</p></div><button class="btn sm" data-reveal="a">Show</button></div>
+      <div class="item tr rv"><span class="disc sm">3</span><div><p class="q vi">Nhà riêng có nhiều không gian hơn, nhưng căn hộ thường tiện lợi hơn. <span class="ins">BUT</span></p><p class="why" data-when="a">Houses <b>offer</b> more space, but apartments <b>are</b> often more convenient.</p></div><button class="btn sm" data-reveal="a">Show</button></div>
+      <div class="item tr rv"><span class="disc sm">4</span><div><p class="q vi">Giá nhà cao, vì vậy nhiều người trẻ chọn thuê căn hộ. <span class="ins">SO</span></p><p class="why" data-when="a">Housing prices <b>are</b> high, so many young people <b>choose</b> to rent apartments.</p></div><button class="btn sm" data-reveal="a">Show</button></div>
+      <div class="item tr rv"><span class="disc sm">5</span><div><p class="q vi">Nhiều căn hộ có hồ bơi, và những tiện ích này giúp cư dân thư giãn. <span class="ins">AND</span></p><p class="why" data-when="a">Many apartments <b>have</b> swimming pools, and these facilities <b>help</b> residents relax.</p></div><button class="btn sm" data-reveal="a">Show</button></div>
+    </div>
+  </div>
+  <div class="pgno">39</div>
+  <aside class="tnotes"><h2>Activity B · 7 min</h2><ul><li>Pairs translate; one student writes, the other checks the subject–verb pairs. Reveal one by one.</li><li>Watch #2: Vietnamese has no verb ending, so students often write "The cost … are increasing". Cross out "of living in large cities".</li><li>Accept other good versions (e.g. "Living in an apartment brings…").</li></ul></aside>
+</section>
+
+<!-- ============ 40. EXIT TICKET ============ -->
+<section class="slide" data-stage="8" aria-label="Exit ticket">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Exit ticket · no notes</span><h2 class="title">Four quick <em>tasks</em>.</h2></div>
+      <div class="chips"><button class="btn sm ghost" data-reveal-slide>Reveal all</button></div></div>
+    <div class="items">
+      <div class="item rv"><span class="disc">1</span><div><p class="q">The quality of these apartments <span class="hint">(be)</span> <span class="blank"><span class="ans" data-when="a">is</span></span> excellent.</p><p class="why" data-when="a">Subject = <b>the quality</b>. Cross out "of these apartments".</p></div><button class="btn" data-reveal="a">Show</button></div>
+      <div class="item rv"><span class="disc">2</span><div><p class="q">Expand: <i>People use technology.</i></p><p class="why" data-when="a">e.g. Many older people <b>use</b> technology every day to stay in touch with their families.</p></div><button class="btn" data-reveal="a">Show</button></div>
+      <div class="item rv"><span class="disc">3</span><div><p class="q">Combine with SO: <i>Public transport is cheap. Many students use it.</i></p><p class="why" data-when="a">Public transport is cheap<b>, so</b> many students use it.</p></div><button class="btn" data-reveal="a">Show</button></div>
+      <div class="item rv"><span class="disc">4</span><div><p class="q">Mark the subject and verb in each clause of #3.</p><p class="why" data-mark="a" style="font-size:36px;font-weight:700;color:var(--ink)"><span class="s">Public transport</span> <span class="v">is</span> cheap, so <span class="s">many students</span> <span class="v">use</span> it.</p></div><button class="btn" data-reveal="a">Show</button></div>
+    </div>
+  </div>
+  <div class="pgno">40</div>
+  <aside class="tnotes"><h2>Exit ticket · 115–120'</h2><ul><li>Students write on paper, no notes. Collect before revealing.</li><li>Record who needs support with: <b>of-phrases</b> (1), <b>sentence expansion</b> (2), <b>comma + FANBOYS</b> (3), <b>finding subjects in two clauses</b> (4).</li></ul></aside>
+</section>
+
+<!-- ============ 41. SUMMARY + HOMEWORK ============ -->
+<section class="slide cover" data-stage="8" aria-label="Lesson summary and homework">
+  <div class="frame">
+    <div class="head"><div><span class="tag">Summary + homework</span><h2 class="title">Find the subject. <em>Then</em> choose the verb.</h2></div></div>
+    <div class="g2" style="grid-template-columns:1fr 1.1fr;flex:1;min-height:0">
+      <div class="card"><p class="lbl">Remember</p>
+        <ul class="clean obj">
+          <li><span class="disc">1</span>The … of … → first noun</li>
+          <li><span class="disc">2</span>Everyone / each / V-ing → singular</li>
+          <li><span class="disc">3</span>Either / neither → nearer subject</li>
+          <li><span class="disc">4</span>Some / most of → noun after <i>of</i></li>
+          <li><span class="disc">5</span>Simple = one clause, any length</li>
+          <li><span class="disc">6</span>Clause<b>,</b> FANBOYS clause</li>
+          <li><span class="disc">7</span>Every clause: its own agreement</li>
+        </ul></div>
+      <div class="card"><p class="lbl">Homework</p>
+        <ul class="clean vocab" style="font-size:29px">
+          <li><b>Exercise 5</b>: paragraphs 2, 3, 6, 7 (pp. 18–19)</li>
+          <li><b>Exercise 4</b>: the video-game paragraphs (p. 18)</li>
+          <li><b>Exercise 6</b>: 120–150 words, apartment vs house, with 3+ expanded simple and 3+ compound sentences</li>
+          <li><b>Online practice</b>: Sentence Builder, FANBOYS quiz, unjumble + agreement review<br><a href="practice.html" style="color:var(--ink);font-weight:800">practice.html →</a></li>
+        </ul></div>
+    </div>
+  </div>
+  <img class="sticker" src="assets/khang-16-heart.png" alt="" style="right:80px;top:40px;height:150px">
+  <div class="pgno">41</div>
+  <aside class="tnotes"><h2>Close + homework keys</h2><ul><li><b>Ex 5 · Para 2:</b> has · have · does · is · is · have · are. <b>Para 3:</b> have · is · comes · run · sell · deal · are. <b>Para 6:</b> takes · is · has. <b>Para 7:</b> is · are · is · is.</li><li><b>Ex 4:</b> are · has attracted · can be · are outweighed · are · are transported · are allowed · are · foster · are. The passives (are outweighed / transported / allowed) need <i>be</i> + V3; <i>be</i> agrees with the plural subject. Give this as a scaffold.</li><li>Homework feedback: separate <b>agreement</b> errors from tense and sentence-structure errors.</li><li>Next lesson: articles (Exercises 1–2). Complex sentences come later.</li></ul></aside>
+</section>
+
+</main>
+</div>
+
+<!-- Teacher notes (outside the stage, never shown to students unless toggled) -->
+<section class="notes-panel" id="notes" aria-label="Teacher notes" tabindex="-1"><div class="in" id="notesIn"></div></section>
+
+<!-- Bottom bar -->
+<nav class="bar" aria-label="Deck controls">
+  <button class="nav" id="prev" aria-label="Previous slide">←</button>
+  <span class="count" id="count" aria-hidden="true">1 / 30</span>
+  <button class="nav" id="next" aria-label="Next slide">→</button>
+  <span class="stage" id="stageName"></span>
+  <div class="timeline" id="timeline" aria-hidden="true"></div>
+  <button id="clock" class="clock opt-lg" title="Lesson clock: click to start or pause">⏱ 0:00</button>
+  <button id="revealBtn" title="Reveal or hide all answers on this slide">Reveal<kbd>A</kbd></button>
+  <button id="resetBtn" title="Reset this slide">Reset<kbd>R</kbd></button>
+  <button id="keyBtn" aria-pressed="false" title="Answer-key mode: show every answer on every slide">Key<kbd>K</kbd></button>
+  <button id="notesBtn" aria-pressed="false" aria-controls="notes" title="Teacher notes">Notes<kbd>N</kbd></button>
+  <button id="listBtn" title="All slides">Slides<kbd>G</kbd></button>
+</nav>
+<p class="sr" aria-live="polite" id="live"></p>
+
+<!-- Printable cards: only shown when "Print cut-up cards" is used -->
+<section id="printCards" aria-hidden="true">
+  <h1>Find your other half · Lesson 3</h1>
+  <p>Cut along the dashed lines. Give one card to each student. Find the matching clause, choose and, but, or, so or yet, and read the full sentence aloud.</p>
+  <div class="grid">
+    <div class="c">Many people work from home.</div><div class="c">It can also cause distractions.</div>
+    <div class="c">Social media connects people.</div><div class="c">They need a reliable internet connection.</div>
+    <div class="c">Housing is expensive.</div><div class="c">They can attend traditional classes.</div>
+    <div class="c">Students can take online courses.</div><div class="c">Many young adults live with their parents.</div>
+    <div class="c">Regular exercise improves physical health.</div><div class="c">It reduces stress.</div>
+    <div class="c">Electric vehicles are expensive.</div><div class="c">Many consumers are interested in them.</div>
+  </div>
+</section>
+
+<dialog id="list" aria-labelledby="listTitle">
+  <div class="dh"><h2 id="listTitle">Slides</h2><button class="btn sm" id="listClose" style="font-size:14px">Close</button></div>
+  <ol id="listOl"></ol>
+  <p class="keys">← → / Space / PgUp PgDn move · Home / End · A reveal slide · R reset slide · K answer key · N notes · G this list</p>
+</dialog>
+
+<script>
+/* === LESSON STAGES (minutes add up to 120) === */
+const STAGES=[
+  {name:'Warm-up',from:0,min:5},{name:'Discovery',from:5,min:10},{name:'Meaning–Form–Use',from:15,min:20},
+  {name:'Worksheet Ex. 3',from:35,min:15},{name:'Grammar Detective',from:50,min:15},{name:'Simple sentences',from:65,min:15},
+  {name:'Compound + FANBOYS',from:80,min:20},{name:'Final application',from:100,min:15},{name:'Exit ticket',from:115,min:5}];
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const slides=$$('.slide'), stage=$('#stage'), vp=$('#viewport'), body=document.body;
+let cur=0;
+
+/* === FIT STAGE TO WINDOW (uniform scale, never reflow) === */
+function fit(){
+  const bar=$('.bar').offsetHeight, notes=body.classList.contains('notes-open')?$('#notes').offsetHeight:0;
+  const W=innerWidth, H=Math.max(100,innerHeight-bar-notes);
+  vp.style.bottom=(bar+notes)+'px';
+  const s=Math.min(W/1920,H/1080);
+  stage.style.transform=`translate(${(W-1920*s)/2}px,${(H-1080*s)/2}px) scale(${s})`;
+}
+addEventListener('resize',fit);
+$('#notes').addEventListener('transitionend',fit);
+
+/* === TIMELINE (one segment per stage, width = minutes) === */
+const tl=$('#timeline');
+STAGES.forEach(st=>{const sp=document.createElement('span');sp.style.flex=st.min;sp.title=`${st.name} · ${st.from}–${st.from+st.min}'`;sp.innerHTML='<i></i>';tl.appendChild(sp)});
+
+/* === NAVIGATION === */
+function go(i,focus){
+  i=Math.max(0,Math.min(slides.length-1,i)); cur=i;
+  slides.forEach((s,k)=>{const on=k===i;s.classList.toggle('active',on);s.setAttribute('aria-hidden',!on)});
+  const s=slides[i], st=+s.dataset.stage, S=STAGES[st];
+  $('#count').textContent=`${i+1} / ${slides.length}`;
+  $('#stageName').textContent=`${S.name} · ${S.from}–${S.from+S.min}'`;
+  const inStage=slides.filter(x=>+x.dataset.stage===st), pos=inStage.indexOf(s);
+  $$('span',tl).forEach((sp,k)=>{sp.classList.toggle('past',k<st);sp.firstChild.style.width=k===st?((pos+1)/inStage.length*100)+'%':''});
+  const n=$('.tnotes',s); $('#notesIn').innerHTML=`<h2>Slide ${i+1} · ${s.getAttribute('aria-label')}</h2>`+(n?n.innerHTML:'<p>No notes.</p>');
+  $('#live').textContent=`Slide ${i+1} of ${slides.length}: ${s.getAttribute('aria-label')}`;
+  history.replaceState(null,'','#'+(i+1));
+  if(focus) s.focus?.();
+}
+$('#prev').onclick=()=>go(cur-1); $('#next').onclick=()=>go(cur+1);
+
+/* === REVEAL SYSTEM === */
+function setPart(scope,key,on){
+  $$(`[data-when~="${key}"],[data-mark~="${key}"]`,scope).forEach(el=>el.classList.toggle('shown',on));
+  $$(`[data-reveal="${key}"]`,scope).forEach(b=>b.setAttribute('aria-pressed',on));
+}
+function revealSlide(s,force){
+  const parts=$$('[data-when],[data-mark]',s);
+  const on=force!==undefined?force:parts.some(p=>!p.classList.contains('shown'));
+  parts.forEach(p=>p.classList.toggle('shown',on));
+  $$('[data-reveal]',s).forEach(b=>b.setAttribute('aria-pressed',on));
+}
+function resetSlide(s){
+  revealSlide(s,false);
+  $$('.quiz',s).forEach(resetQuiz); updateScore('cfu');
+  $$('input[type=checkbox]',s).forEach(c=>c.checked=false);
+  $$('.timer',s).forEach(t=>timerReset(t));
+  if($('#bTray',s))bRender();
+  $$('[data-step]',s).forEach(b=>b.textContent='Next level');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-reveal]');
+  if(b){const sc=b.closest('.rv')||b.closest('.slide');setPart(sc,b.dataset.reveal,b.getAttribute('aria-pressed')!=='true');return}
+  const r=e.target.closest('[data-reveal-slide]'); if(r){revealSlide(r.closest('.slide'));return}
+  const o=e.target.closest('.opt'); if(o){answer(o);return}
+  const q=e.target.closest('[data-quiz-reset]'); if(q){$$(`.quiz[data-group="${q.dataset.quizReset}"]`).forEach(resetQuiz);updateScore(q.dataset.quizReset);return}
+  const t=e.target.closest('[data-timer]'); if(t){const tm=t.closest('.timer');t.dataset.timer==='toggle'?timerToggle(tm):timerReset(tm)}
+});
+$('#revealBtn').onclick=()=>revealSlide(slides[cur]);
+$('#resetBtn').onclick=()=>resetSlide(slides[cur]);
+function toggleKey(){const on=body.classList.toggle('answer-mode');$('#keyBtn').setAttribute('aria-pressed',on)}
+$('#keyBtn').onclick=toggleKey;
+function toggleNotes(){const on=body.classList.toggle('notes-open');$('#notesBtn').setAttribute('aria-pressed',on);setTimeout(fit,260);fit()}
+$('#notesBtn').onclick=toggleNotes;
+
+/* === QUIZ (understanding check, scored across slides 13–14) === */
+function answer(o){
+  if(o.getAttribute('aria-disabled')==='true')return;
+  const q=o.closest('.quiz'), right=o.hasAttribute('data-correct'), c=$('[data-correct]',q);
+  q.dataset.done=right?'right':'wrong';
+  o.classList.add(right?'right':'wrong'); c.classList.add('right');
+  $$('.opt',q).forEach(b=>b.setAttribute('aria-disabled','true'));
+  const parts=c.textContent.split(' / '); $$('.fill',q).forEach((f,k)=>f.textContent=parts[k]||parts[0]);
+  $('.fb',q).innerHTML=(right?'<b class="ok">✓ Correct.</b> ':`<b class="no">✗ Not quite: it's "${c.textContent}".</b> `)+q.dataset.why;
+  updateScore(q.dataset.group);
+}
+function resetQuiz(q){delete q.dataset.done;$$('.opt',q).forEach(b=>{b.classList.remove('right','wrong');b.removeAttribute('aria-disabled')});$$('.fill',q).forEach(f=>f.textContent='');$('.fb',q).textContent=''}
+function updateScore(g){
+  const qs=$$(`.quiz[data-group="${g}"]`), done=qs.filter(q=>q.dataset.done).length, ok=qs.filter(q=>q.dataset.done==='right').length;
+  $$(`[data-score="${g}"]`).forEach(el=>el.textContent=`${done}/${qs.length} answered · ${ok} correct`);
+}
+
+/* === TEAM SCOREBOARD (shared across Grammar Detective slides) === */
+const teams=[0,0,0,0];
+function renderBoards(){
+  $$('.scoreboard').forEach(b=>{
+    b.innerHTML='<h3>Team scores</h3>'+teams.map((p,k)=>`<div class="team"><span>Team ${k+1}</span><button class="btn" data-team="${k}" data-d="-1" aria-label="Team ${k+1} minus 1">−</button><span class="pts" aria-live="polite">${p}</span><button class="btn" data-team="${k}" data-d="1" aria-label="Team ${k+1} plus 1">+</button></div>`).join('')
+      +'<p class="ptsrule">1 point each for spotting, fixing and explaining. Max 24.</p><button class="btn sm ghost" data-team-reset style="align-self:flex-start">Reset scores</button>';
+  });
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-team]'); if(t){const k=+t.dataset.team;teams[k]=Math.max(0,teams[k]+ +t.dataset.d);renderBoards();$(`[data-team="${k}"][data-d="${t.dataset.d}"]`,slides[cur])?.focus()}
+  if(e.target.closest('[data-team-reset]')){teams.fill(0);renderBoards()}
+});
+renderBoards();
+
+/* === COUNTDOWN TIMERS === */
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function timerToggle(t){
+  const btn=$('[data-timer=toggle]',t);
+  if(t._iv){clearInterval(t._iv);t._iv=null;btn.textContent='Start';return}
+  if(t._left===undefined||t._left<=0)t._left=+t.dataset.sec;
+  btn.textContent='Pause';
+  t._iv=setInterval(()=>{t._left--;$('.t',t).textContent=fmt(Math.max(0,t._left));if(t._left<=0){clearInterval(t._iv);t._iv=null;t.classList.add('done');btn.textContent='Start';$('.t',t).textContent='Time!'}},1000);
+}
+function timerReset(t){clearInterval(t._iv);t._iv=null;t._left=+t.dataset.sec;t.classList.remove('done');$('.t',t).textContent=fmt(t._left);$('[data-timer=toggle]',t).textContent='Start'}
+
+/* === LESSON CLOCK (bottom bar) === */
+let clk=0,clkIv=null;
+$('#clock').onclick=()=>{if(clkIv){clearInterval(clkIv);clkIv=null}else clkIv=setInterval(()=>{clk++;$('#clock').textContent='⏱ '+fmt(clk)},1000)};
+
+/* === STEP REVEAL (sentence evolution: one level per click) === */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-step]'); if(!b)return;
+  const sl=b.closest('.slide'), next=b.dataset.step.split(',').find(k=>!$(`[data-when="${k}"]`,sl).classList.contains('shown'));
+  if(next)$(`[data-when="${next}"]`,sl).classList.add('shown');
+  else $$('[data-when^="l"]',sl).forEach(x=>x.classList.remove('shown'));
+  b.textContent=b.dataset.step.split(',').every(k=>$(`[data-when="${k}"]`,sl).classList.contains('shown'))?'Start again':'Next level';
+});
+
+/* === SENTENCE BUILDER (4 challenges; one trap magnet each) === */
+const BUILDS=[
+  {theme:'Education',base:'A student studies.',mags:['English','every evening','study','An international student','in the library','studies'],trap:'study',
+   ok:['An international student studies English in the library every evening','An international student studies English every evening in the library'],
+   plural:'International students <b>study</b> English in the library every evening.'},
+  {theme:'Transport',base:'The system reduces pollution.',mags:['in big cities','reduce','air pollution','An efficient public transport system','reduces'],trap:'reduce',
+   ok:['An efficient public transport system reduces air pollution in big cities'],
+   plural:'Efficient public transport systems <b>reduce</b> air pollution in big cities.'},
+  {theme:'Housing',base:'The apartment has a gym.',mags:['a modern gym','have','for residents','The new apartment','has','in the city centre'],trap:'have',
+   ok:['The new apartment in the city centre has a modern gym for residents'],
+   plural:'The new apartments in the city centre <b>have</b> modern gyms for residents.'},
+  {theme:'Health',base:'A worker exercises.',mags:['to stay healthy','exercise','A young office worker','every morning','at the gym','exercises'],trap:'exercise',
+   ok:['A young office worker exercises at the gym every morning to stay healthy','A young office worker exercises every morning at the gym to stay healthy'],
+   plural:'Young office workers <b>exercise</b> at the gym every morning to stay healthy.'}];
+let bi=0;
+const bTray=$('#bTray'),bLine=$('#bLine'),bFb=$('#bFb'),bPl=$('#bPlural');
+function magBtn(t){const m=document.createElement('button');m.className='mag';m.textContent=t;return m}
+function bRender(){
+  const B=BUILDS[bi]; $('#bNum').textContent=`${bi+1} / ${BUILDS.length}`; $('#bBase').textContent=B.base; $('#bTheme').textContent=B.theme;
+  bTray.innerHTML='';bLine.innerHTML='';B.mags.forEach(t=>bTray.appendChild(magBtn(t)));
+  bFb.textContent='';bFb.className='bfb';bPl.style.visibility='hidden';
+  bPl.innerHTML='<b>Now make the subject plural:</b> <button class="btn sm" id="bPlBtn" style="margin-left:14px">Show</button> <span id="bPlAns" style="visibility:hidden">'+B.plural+'</span>';
+}
+[bTray,bLine].forEach(box=>box.addEventListener('click',e=>{const m=e.target.closest('.mag');if(!m)return;(box===bTray?bLine:bTray).appendChild(m);bFb.textContent='';m.focus()}));
+const norm=s=>s.toLowerCase().replace(/[.\s]+/g,' ').trim();
+$('#bCheck').onclick=()=>{
+  const B=BUILDS[bi], words=$$('.mag',bLine).map(m=>m.textContent), got=norm(words.join(' '));
+  if(!words.length){bFb.className='bfb no';bFb.textContent='Tap some magnets first.';return}
+  if(words.includes(B.trap)){bFb.className='bfb no';bFb.textContent=`Trap! "${B.trap}" doesn't agree with a singular subject.`;return}
+  if(B.ok.some(a=>norm(a)===got)){bFb.className='bfb ok';bFb.textContent='✓ Correct: one clause, subject + verb agree.';bPl.style.visibility='visible';return}
+  const need=B.mags.filter(m=>m!==B.trap);
+  bFb.className='bfb no';bFb.textContent=need.every(m=>words.includes(m))?'Right words. Check the order: S + V + O + place + time + purpose.':'Use every magnet except the trap.';
+};
+$('#bReset').onclick=bRender;
+$('#bShow').onclick=()=>{const B=BUILDS[bi];bTray.innerHTML='';bLine.innerHTML='';
+  // rebuild the line in model-answer order from the magnet list
+  const ans=norm(B.ok[0]);B.mags.filter(m=>m!==B.trap).sort((x,y)=>ans.indexOf(norm(x))-ans.indexOf(norm(y))).forEach(t=>bLine.appendChild(magBtn(t)));
+  bTray.appendChild(magBtn(B.trap));bFb.className='bfb ok';bFb.textContent='Model answer shown.';bPl.style.visibility='visible'};
+bPl.addEventListener('click',e=>{if(e.target.id==='bPlBtn'){const a=$('#bPlAns');const on=a.style.visibility!=='visible';a.style.visibility=on?'visible':'hidden';e.target.textContent=on?'Hide':'Show'}});
+$('#bPrev').onclick=()=>{bi=(bi+BUILDS.length-1)%BUILDS.length;bRender()};
+$('#bNext').onclick=()=>{bi=(bi+1)%BUILDS.length;bRender()};
+bRender();
+
+/* === PRINT CUT-UP CARDS === */
+$('#printBtn').onclick=()=>{body.classList.add('print-cards');print()};
+addEventListener('afterprint',()=>body.classList.remove('print-cards'));
+
+/* === SLIDE LIST === */
+const dlg=$('#list');
+slides.forEach((s,k)=>{const li=document.createElement('li');li.innerHTML=`<button data-go="${k}"><small>${k+1} · ${STAGES[+s.dataset.stage].name}</small>${s.getAttribute('aria-label')}</button>`;$('#listOl').appendChild(li)});
+function openList(){$$('[data-go]').forEach(b=>b.setAttribute('aria-current',+b.dataset.go===cur));dlg.showModal();$(`[data-go="${cur}"]`).focus()}
+$('#listBtn').onclick=openList; $('#listClose').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){dlg.close();go(+b.dataset.go)}else if(e.target===dlg)dlg.close()});
+
+/* === KEYBOARD === */
+document.addEventListener('keydown',e=>{
+  if(dlg.open||e.metaKey||e.ctrlKey||e.altKey)return;
+  const tag=e.target.tagName, interactive=/BUTTON|INPUT|TEXTAREA|SELECT|A/.test(tag);
+  if(/INPUT|TEXTAREA/.test(tag)&&e.target.type!=='checkbox')return;
+  const k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!interactive&&!e.shiftKey)){e.preventDefault();go(cur+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'||(k===' '&&!interactive&&e.shiftKey)){e.preventDefault();go(cur-1)}
+  else if(k==='Home'){go(0)} else if(k==='End'){go(slides.length-1)}
+  else if(k==='a'||k==='A'){revealSlide(slides[cur])}
+  else if(k==='r'||k==='R'){resetSlide(slides[cur])}
+  else if(k==='k'||k==='K'){toggleKey()}
+  else if(k==='n'||k==='N'){toggleNotes()}
+  else if(k==='g'||k==='G'){e.preventDefault();openList()}
+});
+
+/* === SWIPE (touch) === */
+let sx=null;
+vp.addEventListener('touchstart',e=>{sx=e.target.closest('button,input,label,a')?null:e.touches[0].clientX},{passive:true});
+vp.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));sx=null});
+
+/* === START === */
+go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1)); fit();
+</script>
+</body>
+</html>
