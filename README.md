@@ -33,7 +33,8 @@ How to add lessons, the `content.json` format, keyboard keys and settings are in
 | U8 · What did you do last night? | Communication › Elementary › KB |
 | 02 · Where can I put this? | Communication › Pre-intermediate › KB |
 | 24 · Books & films | Communication › Pre-intermediate › Vocabulary workshop |
-| P4 · Process paragraphs | Communication › Intermediate › Grammar workshop |
+| P4 · Process paragraphs | Communication › Intermediate › Advanced grammar for writing |
+| CT · Generalist or specialist? | Communication › Intermediate › Critical thinking |
 | 14 · Clothing & fashion | IELTS › Build › Speaking |
 
 ## Put it online

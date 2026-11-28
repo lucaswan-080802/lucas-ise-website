@@ -30,6 +30,9 @@
     var course = cat.courses.find(function (c) { return c.id === parts[0]; });
     var level = course && course.levels.find(function (l) { return l.id === parts[1]; });
     var folder = course && course.folders.find(function (f) { return f.id === parts[2]; });
+    // a level can rename its classes: "folderTitles": { "vocabulary-workshop": "Critical thinking" }
+    function named(f) { var t = level && level.folderTitles && level.folderTitles[f.id]; return t ? Object.assign({}, f, { title: t }) : f; }
+    if (folder) folder = named(folder);
     var known = [true, !!course, !!level, !!folder][parts.length];
     if (parts.length > 3 || !known) return notFound();
 
@@ -57,7 +60,7 @@
     } else if (parts.length === 2) {
       tag = course.title + ' · ' + level.title; title = ['Choose your ', h('span', { class: 'hl' }, 'class')];
       lead = level.note;
-      items = course.folders.map(function (f) {
+      items = course.folders.map(named).map(function (f) {
         var n = count(path + '/' + f.id);
         return { href: link(path + '/' + f.id), disc: f.title.charAt(0), title: f.title, small: n ? plural(n, 'lesson') : 'Coming soon', empty: !n };
       });

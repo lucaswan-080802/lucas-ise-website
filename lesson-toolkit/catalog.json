@@ -15,11 +15,19 @@
         },
         {
           "id": "intermediate",
-          "title": "Intermediate"
+          "title": "Intermediate",
+          "folderTitles": {
+            "vocabulary-workshop": "Critical thinking",
+            "grammar-workshop": "Advanced grammar for writing"
+          }
         },
         {
           "id": "upper-intermediate",
-          "title": "Upper-intermediate"
+          "title": "Upper-intermediate",
+          "folderTitles": {
+            "vocabulary-workshop": "Critical thinking",
+            "grammar-workshop": "Advanced grammar for writing"
+          }
         }
       ],
       "folders": [
@@ -118,12 +126,6 @@
         "number": "E4",
         "title": "Communicating with caution & impact",
         "subtitle": "Diplomatic language, emphasis and negotiation"
-      },
-      {
-        "folder": "critical-thinking-01",
-        "number": "CT",
-        "title": "Generalist or specialist?",
-        "subtitle": "Critical thinking: depth, breadth and context"
       }
     ],
     "communication/pre-intermediate/kb": [
@@ -166,6 +168,12 @@
         "number": "17",
         "title": "The impact of social media",
         "subtitle": "Influencers, misinformation and evidence"
+      },
+      {
+        "folder": "critical-thinking-01",
+        "number": "CT",
+        "title": "Generalist or specialist?",
+        "subtitle": "Critical thinking: depth, breadth and context"
       }
     ],
     "communication/pre-intermediate/grammar-workshop": [

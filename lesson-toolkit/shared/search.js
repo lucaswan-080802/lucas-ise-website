@@ -34,6 +34,7 @@
         var p = key.split('/'), course = cat.courses.find(function (c) { return c.id === p[0]; }) || {};
         var level = (course.levels || []).find(function (l) { return l.id === p[1]; }) || {};
         var folder = (course.folders || []).find(function (f) { return f.id === p[2]; }) || {};
+        if (level.folderTitles && level.folderTitles[p[2]]) folder = { title: level.folderTitles[p[2]] };
         cat.lessons[key].forEach(function (l) {
           if (!l.title || !level.title) console.warn('[search] lesson missing a title or level:', key, l.folder);
           var item = {

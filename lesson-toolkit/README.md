@@ -37,7 +37,7 @@ Lessons today:
 `communication/intermediate/grammar-workshop/process-paragraphs-04` (Process paragraphs),
 `communication/elementary/kb/unit-01` (Spell it right!),
 `communication/elementary/kb/unit-07` (How was your trip to Florida?),
-`communication/intermediate/kb/critical-thinking-01` (Generalist or specialist?),
+`communication/intermediate/vocabulary-workshop/critical-thinking-01` (Generalist or specialist?),
 `ielts/boost/reading/zone-06` (Writer's opinion & inference),
 `ielts/boost/listening/lab-06` (Micro-decoding & number accuracy),
 `ielts/basic/writing/lesson-02` (Word forms),
@@ -61,6 +61,9 @@ Lessons today:
 5. Share the lesson link, or one activity directly: `…/lesson-10/#quiz`.
 
 To move a lesson to another class, move its folder and its line in `catalog.json`.
+A level can give a class its own name without changing its folder: add
+`"folderTitles": { "vocabulary-workshop": "Critical thinking", "grammar-workshop": "Advanced grammar for writing" }`
+to that level in `catalog.json` (Intermediate and Upper-intermediate do this).
 To add a level or class, add it to `catalog.json`, then make the folder with a copy of any menu page's
 `index.html` (for example `communication/elementary/kb/index.html`, which works at that depth).
 
