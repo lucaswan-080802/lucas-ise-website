@@ -1067,7 +1067,7 @@ function svg(name,sw){return '<svg class="ico" viewBox="0 0 24 24"'+(sw?' style=
 /* ===========================================
    PHOTO CREDITS (filled from CREDITS.md; shown small on each photo)
    =========================================== */
-var CREDIT = {};
+var CREDIT = {"corner-beach": "FrogsLegs71 · CC BY-SA 3.0", "corner-mountain": "Andre Hospers · CC BY 4.0", "corner-city": "Mstyslav Chernov · CC BY-SA 3.0", "corner-staycation": "Shixart1985 · CC BY 2.0", "go-on-a-trip": "Wilfredor · CC BY-SA 4.0", "sample-local-food": "Borsiemiau Normen 663 · CC BY-SA 4.0", "enjoy-beautiful-scenery": "Taewangkorea · CC BY-SA 4.0", "kick-back-and-relax": "jacobharrisau · CC BY-SA 2.0", "explore-hidden-gems": "David McKelvey from Brisbane, Australia · CC BY 2.0", "live-like-a-local": "Gonzo Gooner · CC BY 3.0", "take-a-break": "Shixart1985 · CC BY 2.0", "go-sightseeing": "David McKelvey from Brisbane, Australia · CC BY 2.0", "visit-tourist-attractions": ". Ray in Manila · CC BY 2.0", "cue-holiday": "Peter Addor from underway; mailnly Switzerland, Italy and Sri Lanka, world · CC BY 2.0", "cue-food": "Dragfyre · CC BY-SA 3.0", "event-food": "avlxyz · CC BY-SA 2.0"};
 
 /* ===========================================
    CONTENT
@@ -1153,7 +1153,8 @@ function $$(sel,root){return [].slice.call((root||document).querySelectorAll(sel
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 function photo(slug){
   var c=CREDIT[slug];
-  return '<img src="img/'+slug+'.jpg" alt="" onerror="this.remove()">'+(c?'<span class="credit">Photo: '+esc(c)+'</span>':'');
+  var p='img/'+slug+'.jpg';
+  return '<img src="'+((window.EMBED&&EMBED[p])||p)+'" alt="" onerror="this.remove()">'+(c?'<span class="credit">Photo: '+esc(c)+'</span>':'');
 }
 
 /* Photo boxes placed by attribute */

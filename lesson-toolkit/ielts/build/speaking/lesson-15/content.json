@@ -1,0 +1,216 @@
+{
+  "lesson": {
+    "number": "15",
+    "title": "Holidays & *time expressions*",
+    "subtitle": "Parts 1 & 2: how often, when, and in what order",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "complete",
+    "sorting",
+    "quiz",
+    "rank",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "speaking": {
+      "seconds": 120,
+      "record": true
+    }
+  },
+  "vocab": [
+    {
+      "word": "go on a trip",
+      "meaning_vi": "đi du lịch",
+      "definition_en": "Travel somewhere for a short period.",
+      "example": "Last summer, I went on a trip with my closest friends.",
+      "alt": ["went on a trip", "going on a trip"]
+    },
+    {
+      "word": "sample local food",
+      "meaning_vi": "thưởng thức ẩm thực địa phương",
+      "definition_en": "Try food that is typical of a particular region.",
+      "example": "Whenever I visit a new city, I love sampling local food.",
+      "alt": ["sampling local food", "sampled local food"]
+    },
+    {
+      "word": "enjoy beautiful scenery",
+      "meaning_vi": "thưởng ngoạn phong cảnh",
+      "definition_en": "Appreciate beautiful natural views.",
+      "example": "Early in the morning, we enjoyed the beautiful scenery.",
+      "alt": ["enjoy the beautiful scenery", "enjoyed the beautiful scenery"]
+    },
+    {
+      "word": "kick back and relax",
+      "meaning_vi": "thư giãn, nghỉ ngơi",
+      "definition_en": "Rest and stop worrying about responsibilities (informal).",
+      "example": "After a long week at work, I just want to kick back and relax."
+    },
+    {
+      "word": "explore hidden gems",
+      "meaning_vi": "khám phá những địa điểm đẹp ít người biết",
+      "definition_en": "Discover wonderful places that are not widely known.",
+      "example": "The following day, we explored some hidden gems in Hoi An.",
+      "alt": ["explored hidden gems", "explore some hidden gems"]
+    },
+    {
+      "word": "live like a local",
+      "meaning_vi": "trải nghiệm cuộc sống như người bản địa",
+      "definition_en": "Experience everyday life as local residents do.",
+      "example": "Whenever I travel abroad, I try to live like a local.",
+      "alt": ["live like locals"]
+    },
+    {
+      "word": "plan a holiday in advance",
+      "meaning_vi": "lên kế hoạch du lịch trước",
+      "definition_en": "Organise a holiday before it takes place.",
+      "example": "I usually plan my holidays in advance to get cheaper flights.",
+      "alt": ["plan my holiday in advance", "planned our holiday in advance"]
+    },
+    {
+      "word": "take a break",
+      "meaning_vi": "tạm nghỉ ngơi",
+      "definition_en": "Stop working or studying temporarily to rest.",
+      "example": "Two months ago, I decided to take a break from studying.",
+      "alt": ["took a break"]
+    },
+    {
+      "word": "go sightseeing",
+      "meaning_vi": "đi tham quan",
+      "definition_en": "Visit interesting or famous places as a tourist.",
+      "example": "After we had checked in, we went sightseeing.",
+      "alt": ["went sightseeing"]
+    },
+    {
+      "word": "visit tourist attractions",
+      "meaning_vi": "tham quan các địa điểm du lịch",
+      "definition_en": "Visit popular places that attract travellers.",
+      "example": "On our last day, we visited several famous tourist attractions.",
+      "alt": ["visited tourist attractions"]
+    }
+  ],
+  "sentences": [
+    { "full": "Last summer, I went on a trip with my closest friends.", "gapWord": "went on a trip" },
+    { "full": "Whenever I visit a new city, I love sampling local food.", "gapWord": "sampling local food" },
+    { "full": "Early in the morning, we enjoyed the beautiful scenery.", "gapWord": "enjoyed the beautiful scenery" },
+    { "full": "After a long week at work, I just want to kick back and relax.", "gapWord": "kick back and relax" },
+    { "full": "The following day, we explored some hidden gems in Hoi An.", "gapWord": "explored some hidden gems" },
+    { "full": "Whenever I travel abroad, I try to live like a local.", "gapWord": "live like a local" },
+    { "full": "I usually plan my holidays in advance to get cheaper flights.", "gapWord": "plan my holidays in advance" },
+    { "full": "Two months ago, I decided to take a break from studying.", "gapWord": "take a break" },
+    { "full": "After we had checked in, we went sightseeing.", "gapWord": "went sightseeing" },
+    { "full": "On our last day, we visited several famous tourist attractions.", "gapWord": "visited several famous tourist attractions" }
+  ],
+  "sorting": [
+    {
+      "prompt": "Which group does each expression belong to?",
+      "groups": {
+        "Preparation": ["plan a holiday in advance", "go on a trip"],
+        "Exploration": ["sample local food", "explore hidden gems", "live like a local", "go sightseeing", "visit tourist attractions"],
+        "Relaxation": ["kick back and relax", "take a break", "enjoy beautiful scenery"]
+      }
+    },
+    {
+      "prompt": "What does each time expression show?",
+      "groups": {
+        "How often (habits)": ["usually", "often", "every summer", "once a year", "whenever I travel"],
+        "When (past time)": ["last year", "two months ago", "during Tet", "a few years ago", "on our last day"],
+        "In what order (sequence)": ["at first", "after that", "the following day", "eventually", "finally"]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "I ___ go on holiday with my family during Tet.",
+      "options": ["usually", "yesterday", "after that"],
+      "answer": "usually",
+      "explanation": "A habit needs a frequency word: *usually* + present simple."
+    },
+    {
+      "prompt": "We visited Hue ___.",
+      "options": ["every day", "last summer", "usually"],
+      "answer": "last summer",
+      "explanation": "*visited* is past simple, so we need a past time: *last summer*."
+    },
+    {
+      "prompt": "After we ___ at the hotel, we went sightseeing.",
+      "options": ["had checked in", "have checked in", "will check in"],
+      "answer": "had checked in",
+      "explanation": "The earlier past action uses the past perfect: *had* + past participle."
+    },
+    {
+      "prompt": "We explored the old town. ___, we tried some local food.",
+      "options": ["Once a year", "After that", "Usually"],
+      "answer": "After that",
+      "explanation": "*After that* shows the next event in a story."
+    },
+    {
+      "prompt": "___ back, I think it was one of my best holidays.",
+      "options": ["Looking", "Looked", "Looks"],
+      "answer": "Looking",
+      "explanation": "*Looking back, …* is a fixed phrase to start your reflection in Part 2."
+    },
+    {
+      "prompt": "Which sentence is correct?",
+      "options": ["We went sightseeing in Hue.", "We went sightseeing the Imperial City.", "We sightseeing in Hue.", "We visited sightseeing in Hue."],
+      "answer": "We went sightseeing in Hue.",
+      "explanation": "*go sightseeing* has no object: go sightseeing *in* a city, or *visit* a place."
+    },
+    {
+      "prompt": "Which word goes with *a break*? I decided to ___ a break from studying.",
+      "options": ["take", "make", "do", "have done"],
+      "answer": "take",
+      "explanation": "The collocation is *take a break (from + work / studying)*."
+    },
+    {
+      "prompt": "Where do you usually go on holiday? Choose the best Part 1 answer (Answer → Detail → Time).",
+      "options": [
+        "Da Lat.",
+        "I usually go somewhere peaceful like Da Lat. After a stressful period at work, I just want to kick back and relax and enjoy the beautiful scenery.",
+        "Last year I go to Da Lat and I eat many food.",
+        "This is a very interesting question. There are many places in Vietnam."
+      ],
+      "answer": 1,
+      "explanation": "It gives a direct *answer*, a *detail* and a *time* reference."
+    }
+  ],
+  "ranking": [
+    {
+      "prompt": "Put the holiday story in order.",
+      "itemsInCorrectOrder": [
+        "Before leaving, we had planned our holiday in advance.",
+        "On the first day, we went sightseeing and visited tourist attractions.",
+        "After that, we sampled local food: cao lầu and mì Quảng.",
+        "The following day, we explored some hidden gems by bicycle.",
+        "In the late afternoon, we kicked back and relaxed in a café."
+      ]
+    },
+    {
+      "prompt": "Put the Part 2 story in the right order of parts.",
+      "itemsInCorrectOrder": [
+        "Introduction: I'd like to talk about a holiday I had in Hoi An.",
+        "Context: It was last summer, and I went with two close friends.",
+        "Events: At first, we went sightseeing. After that, we sampled local food.",
+        "Memorable moment: To my surprise, we found a quiet café in the rain.",
+        "Reflection: Looking back, it was memorable because we never had to rush."
+      ]
+    }
+  ],
+  "speakingPrompts": [
+    "Part 1 · How do you celebrate holidays? (Answer → Detail → Time, about 30 seconds)",
+    "Part 1 · Where do you usually go on holiday? (about 30 seconds)",
+    "Part 1 · Do you prefer to travel alone or with family? (about 30 seconds)",
+    "Part 1 · What kind of activities do you enjoy on holiday? (about 30 seconds)",
+    "Part 1 · How do you plan your holidays? (about 30 seconds)",
+    "Part 2 · Describe a memorable holiday you had. Say where you went, who you travelled with, what you did there, and explain what made this holiday special.",
+    "Part 2 · Describe a time when you tried new food on a holiday. Say what the food was, how you felt about it, what made it special, and whether you would eat it again."
+  ]
+}
