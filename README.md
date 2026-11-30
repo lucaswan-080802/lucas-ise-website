@@ -16,6 +16,7 @@ no build step, no framework, nothing to install to use it.
 | [`Lesson 02 - Where Can I Put This/`](<Lesson 02 - Where Can I Put This/>) | Class deck for Pre-intermediate · KB Lesson 02 (furniture, prepositions, Interior Designer floor-plan task, post-class practice mode). One `index.html`; copy it to `lesson-toolkit/communication/pre-intermediate/kb/lesson-02/slides.html` after editing. |
 | [`Lesson 24 - Books and Films/`](<Lesson 24 - Books and Films/>) | Class deck for Pre-intermediate · Vocabulary workshop Lesson 24 (film genres, recommending a film, book types). One `index.html`; copy it to `lesson-toolkit/communication/pre-intermediate/vocabulary-workshop/lesson-24/slides.html` after editing. Posters load from Wikipedia (text placeholder offline); optional pictures for the six expressions go in `img/<slug>.jpg`. |
 | [`Process Paragraphs 4 - How-To University/`](<Process Paragraphs 4 - How-To University/>) | Class deck for Advanced Writing · Process paragraphs 4 (B1, 5 students): “How-To University” theme, textbook Activities 13–15 and the Test Prep homework. One `index.html`, works offline (no images; font falls back to the system font). Copy it to `lesson-toolkit/communication/intermediate/grammar-workshop/process-paragraphs-04/slides.html` after editing. |
+| [`Lesson 15 - Holidays/`](<Lesson 15 - Holidays/>) | IELTS Speaking deck for Lesson 15 (Parts 1 & 2, 120 min, 34 slides): 10 holiday expressions, time expressions, After + past perfect, Answer → Detail → Time, a five-part Part 2 story. One `index.html`, no build step; photos in `img/` (credits in `CREDITS.md`). Teacher notes: N; presenter window: P; 120-minute lesson map: M. |
 | `.github/workflows/pages.yml` | Publishes `lesson-toolkit/` to GitHub Pages on every push to `main`. |
 
 How to add lessons, the `content.json` format, keyboard keys and settings are in
@@ -36,6 +37,7 @@ How to add lessons, the `content.json` format, keyboard keys and settings are in
 | P4 · Process paragraphs | Communication › Intermediate › Advanced grammar for writing |
 | CT · Generalist or specialist? | Communication › Intermediate › Critical thinking |
 | 14 · Clothing & fashion | IELTS › Build › Speaking |
+| 15 · Holidays (deck only, not yet in the hub) | IELTS › Build › Speaking |
 
 ## Put it online
 

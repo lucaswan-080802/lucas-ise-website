@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 15 — Holidays</title>
+<!-- ISE English · IELTS Speaking · Lesson 15: Holidays (Parts 1 & 2) · 120 min · max 4 students · B1–B2.
+     Based on ISE IELTS Speaking Lesson 15 (pp. 85–90). Not official IELTS material.
+     EDITING: slide text is plain HTML below; the 10 vocabulary cards are built from the VOC list in the script.
+     Photos: img/<slug>.jpg (credits in CREDITS.md). A missing photo falls back to a line icon.
+     Keys: ← → Space slides · 1–9 reveal/tap · T timer · R reset slide · N notes · P presenter window · M lesson map · F full screen -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   ISE TOKENS (no blue: ink + ISE yellow only)
+   =========================================== */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-300:#FBE27A; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-800:#2C2E2D; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE (viewport-base)
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .deck-controls,.progress,.notes,.map{display:none!important}
+  .rv{opacity:1!important;transform:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* ===========================================
+   SHARED COMPONENTS (1920×1080)
+   =========================================== */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,[contenteditable]:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.35)}
+.fr{position:absolute;inset:0;padding:60px 110px 64px;display:flex;flex-direction:column;gap:30px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.head .t{margin-top:16px}
+.tags{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.chip{display:inline-block;font-size:26px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-700);background:#fff;border:3px solid var(--gray-100);border-radius:999px;padding:6px 22px}
+.t{font-size:88px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:44px;line-height:1.35;color:var(--gray-700);font-weight:500}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:36px;box-shadow:var(--shadow-card)}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--ise-yellow);color:var(--gray-900);display:grid;place-items:center;font-size:44px;font-weight:800;flex:none}
+.disc.sm{width:64px;height:64px;font-size:32px}
+.disc.ink{background:var(--gray-900);color:#fff}
+.band{background:var(--ise-yellow);border-radius:30px;font-size:42px;font-weight:600;padding:26px 44px;line-height:1.25;display:flex;align-items:center;gap:24px}
+.band svg{width:52px;height:52px;flex:none}
+.pill{display:inline-flex;align-items:center;font-size:36px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:12px 32px}
+.hl{background:var(--ise-yellow);padding:0 .2em;border-radius:.2em}
+.tx{font-weight:800;color:var(--yellow-700);border-bottom:5px dashed var(--yellow-700)}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none;height:170px}
+.grow{flex:1;min-height:0}
+.ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ph{position:relative;overflow:hidden}
+.ph>svg.ico{width:34%;height:34%;opacity:.85}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;max-height:none;z-index:1}
+.credit{position:absolute;right:14px;bottom:12px;z-index:2;font-size:15px;font-weight:600;color:#fff;background:rgba(30,32,31,.55);border-radius:999px;padding:3px 12px;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph:not(:has(img)) .credit{display:none}
+
+/* Entrance: modest rise + stagger */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+
+/* Buttons on slides */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:28px;font-weight:700;background:#fff;color:var(--gray-900);border:3px solid var(--gray-200);border-radius:999px;padding:12px 30px;transition:background .2s,border-color .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:32px;height:32px}
+.btn.dark{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.yel,.btn.open{background:var(--ise-yellow);border-color:var(--ise-yellow);color:var(--gray-900)}
+.btn.sm{font-size:24px;padding:8px 22px}
+
+/* Timer pill: tap (or T) to start/pause; R resets */
+.timer{display:inline-flex;align-items:center;gap:14px;font-size:44px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:12px 34px 12px 26px;font-variant-numeric:tabular-nums;transition:background .2s;flex:none}
+.timer svg{width:42px;height:42px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+
+/* Tap-to-reveal answer line */
+.ans{visibility:hidden;color:var(--yellow-700);font-weight:800}
+.open>.ans,.open .ans{visibility:visible}
+.hint{font-size:22px;font-weight:700;color:var(--gray-500);letter-spacing:.04em}
+.open .hint{display:none}
+
+/* ===========================================
+   01 COVER + OBJECTIVES
+   =========================================== */
+.cover{background:var(--yellow-50)}
+.cover .logo{position:absolute;left:110px;top:70px;height:96px}
+.title-block{position:absolute;left:110px;top:250px;width:1000px}
+.cover .title{font-size:150px;line-height:1;font-weight:800;letter-spacing:-.02em;margin:34px 0 30px;text-transform:uppercase}
+.cover .title em{font-style:normal;color:var(--yellow-700);display:block;font-size:76px;letter-spacing:-.01em;margin-top:14px}
+.cover .sub{font-size:46px;font-weight:500;color:var(--gray-700);line-height:1.3}
+.obj{position:absolute;right:0;top:0;bottom:0;width:760px;background:var(--ise-yellow);padding:90px 70px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.obj h3{font-size:30px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.obj .card{display:flex;align-items:center;gap:26px;padding:24px 30px;border:0;font-size:36px;font-weight:700;line-height:1.22}
+.obj .card .disc{width:70px;height:70px;font-size:34px;background:var(--gray-900);color:#fff}
+
+/* ===========================================
+   02–03 HOLIDAY CORNERS
+   =========================================== */
+.corners{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;flex:1;min-height:0}
+.corner{display:flex;flex-direction:column;overflow:hidden;padding:0;transition:transform .2s var(--ease-out),border-color .25s,box-shadow .25s}
+.corner:hover{transform:translateY(-4px)}
+.corner .pic{flex:1;min-height:0;background:var(--yellow-100);display:grid;place-items:center}
+.corner .foot{display:flex;align-items:center;gap:18px;padding:20px 24px}
+.corner .foot b{font-size:42px;font-weight:800;line-height:1}
+.votes{position:absolute;top:18px;right:18px;z-index:3;display:flex;gap:8px;background:rgba(255,255,255,.92);border-radius:999px;padding:8px 12px}
+.votes i{width:24px;height:24px;border-radius:50%;background:var(--gray-200)}
+.corner{position:relative}
+.votes i.on{background:var(--gray-900)}
+.corner.voted{border-color:var(--ise-yellow);border-width:4px}
+.qs{display:flex;flex-direction:column;gap:22px}
+.qline{display:flex;align-items:center;gap:30px;padding:24px 36px;font-size:48px;font-weight:700;line-height:1.2}
+.starters{display:flex;gap:20px;flex-wrap:wrap}
+
+/* ===========================================
+   04–13 VOCABULARY CARDS
+   =========================================== */
+.voc-grid{position:absolute;inset:60px 110px 64px;display:grid;grid-template-columns:720px 1fr;gap:70px}
+.art{display:flex;flex-direction:column;gap:22px;min-height:0}
+.pic{flex:1;min-height:0;border-radius:36px;background:var(--yellow-100);display:grid;place-items:center;color:var(--gray-900);box-shadow:0 14px 30px rgba(30,32,31,.12)}
+.np{display:flex;flex-direction:column;gap:12px}
+.np-top{display:flex;justify-content:space-between;font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.np-bar{height:12px;border-radius:999px;background:var(--gray-100);overflow:hidden}
+.np-bar i{display:block;height:100%;background:var(--ise-yellow);border-radius:999px}
+.vbody{display:flex;flex-direction:column;gap:26px;min-width:0;justify-content:center}
+.vw{font-size:96px;font-weight:800;line-height:1.04;letter-spacing:-.025em}
+.vipa{display:flex;align-items:center;gap:24px;font-size:38px;font-weight:500;color:var(--gray-600)}
+.vmean{font-size:48px;font-weight:700;line-height:1.25}
+.vex{background:var(--yellow-50);border-radius:28px;padding:26px 36px;font-size:42px;font-weight:600;line-height:1.4}
+.vex mark{background:var(--ise-yellow);color:inherit;border-radius:.2em;padding:0 .12em}
+.vform{font-size:30px;font-weight:600;color:var(--gray-700)}
+.vform b{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-right:14px}
+.key{display:flex;gap:30px;font-size:24px;font-weight:700;color:var(--gray-600)}
+.key span{display:inline-flex;align-items:center;gap:10px}
+.key .k1{width:34px;height:20px;background:var(--ise-yellow);border-radius:5px}
+.key .k2{width:34px;height:0;border-bottom:5px dashed var(--yellow-700)}
+
+/* ===========================================
+   14–15 SORT THE EXPRESSIONS
+   =========================================== */
+.bank{display:flex;flex-wrap:wrap;gap:16px;min-height:86px;padding:16px 22px;border:3px dashed var(--gray-200);border-radius:30px}
+.bank:empty::before{content:"All sorted!";font-size:30px;font-weight:700;color:var(--gray-500);padding:10px}
+.vchip{font-size:32px;font-weight:700;background:var(--ise-yellow);border-radius:999px;padding:10px 28px;transition:transform .15s,background .2s;white-space:nowrap}
+.vchip:hover{transform:translateY(-2px)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;flex:1;min-height:0}
+.colx{display:flex;flex-direction:column;gap:14px;padding:26px 28px;min-height:0}
+.colx h3{display:flex;align-items:center;gap:16px;font-size:36px;font-weight:800}
+.colx h3 svg{width:46px;height:46px;flex:none}
+.colx .drop{display:flex;flex-direction:column;align-items:flex-start;gap:12px;flex:1}
+.colx .drop .vchip{background:var(--yellow-100)}
+.colx .li{font-size:36px;font-weight:700;padding:12px 0;border-bottom:2px solid var(--gray-100);width:100%}
+.colx .li:last-child{border-bottom:0}
+
+/* ===========================================
+   16 STICKY BALL CHALLENGE
+   =========================================== */
+.sb{display:grid;grid-template-columns:1fr 560px;gap:50px;flex:1;min-height:0}
+.reels{display:flex;flex-direction:column;gap:24px;min-height:0}
+.reelrow{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;min-height:0}
+.reel{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:34px 40px;background:var(--gray-800);border-radius:36px;color:#fff}
+.reel small{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-200)}
+.reel b{font-size:66px;line-height:1.08;font-weight:800;color:var(--ise-yellow);transition:opacity .15s}
+.reel.spin b{opacity:.25}
+.rounds{display:flex;flex-direction:column;gap:14px}
+.round{display:flex;align-items:center;gap:22px;padding:16px 26px;font-size:32px;font-weight:700;border-radius:28px;background:var(--gray-800);color:var(--gray-200);border:3px solid transparent;transition:border-color .2s,color .2s}
+.round.open{border-color:var(--ise-yellow);color:#fff}
+.round .disc{width:54px;height:54px;font-size:28px}
+.scorebox{display:flex;flex-direction:column;gap:16px;padding:30px 34px;background:var(--gray-800);border-radius:36px}
+.scorebox h3{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-200)}
+.pts{display:flex;gap:12px;flex-wrap:wrap}
+.pts span{font-size:24px;font-weight:700;background:var(--gray-900);border-radius:999px;padding:6px 18px;color:var(--gray-200)}
+.pts span b{color:var(--ise-yellow)}
+.player{display:flex;align-items:center;gap:16px;padding:6px 0}
+.player [contenteditable]{flex:1;font-size:40px;font-weight:700;color:#fff;border-bottom:3px solid #3a3c3b;padding:2px 6px;min-width:0}
+.player .num{font-size:56px;font-weight:800;color:var(--ise-yellow);min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
+.player button{width:66px;height:66px;border-radius:50%;background:var(--gray-900);color:#fff;font-size:34px;font-weight:800;display:grid;place-items:center;text-align:center}
+.player button.plus{background:var(--ise-yellow);color:var(--gray-900)}
+
+/* ===========================================
+   DARK SLIDES (game moments)
+   =========================================== */
+.slide.ink{--slide-bg:var(--gray-900);background:var(--gray-900);color:#fff}
+.ink .t{color:#fff}
+.ink .t em{color:var(--ise-yellow)}
+.ink .lead{color:var(--gray-200)}
+.ink .btn{background:var(--gray-800);border-color:#3a3c3b;color:#fff}
+.ink .btn.yel{background:var(--ise-yellow);border-color:var(--ise-yellow);color:var(--gray-900)}
+
+/* ===========================================
+   17–19 TIME EXPRESSIONS
+   =========================================== */
+.te{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;min-height:0}
+.te-chips{display:flex;flex-wrap:wrap;gap:18px;align-content:flex-start}
+.te-chips .pill{font-size:42px;font-weight:700;border-color:var(--ise-yellow);background:var(--yellow-50)}
+.exs{display:flex;flex-direction:column;gap:22px;justify-content:center}
+.ex{padding:28px 36px;font-size:42px;font-weight:600;line-height:1.35}
+.ex b{background:var(--ise-yellow);border-radius:.2em;padding:0 .15em;font-weight:700}
+.tense{font-size:30px;font-weight:700;color:var(--gray-700);display:flex;align-items:center;gap:16px}
+.tense span{background:var(--gray-900);color:#fff;border-radius:12px;padding:6px 18px;font-size:26px;letter-spacing:.06em;text-transform:uppercase}
+.your{display:flex;align-items:center;gap:22px;font-size:38px;font-weight:700;padding:22px 34px;border:3px solid var(--gray-200);border-radius:30px}
+.your .lab{font-size:22px;font-weight:800;letter-spacing:.12em;background:var(--gray-900);color:#fff;border-radius:10px;padding:4px 12px;text-transform:uppercase;flex:none}
+.flow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.flow .pill{font-size:40px;font-weight:800;border-color:var(--ise-yellow);background:var(--yellow-50)}
+.flow svg{width:40px;height:40px;color:var(--yellow-700)}
+
+/* ===========================================
+   20–21 AFTER + PAST SIMPLE / PAST PERFECT
+   =========================================== */
+.tl{position:relative;height:250px;margin:6px 20px 0}
+.tl .line{position:absolute;left:0;right:60px;top:118px;height:8px;background:var(--gray-900);border-radius:4px}
+.tl .line::after{content:"";position:absolute;right:-26px;top:-14px;border:18px solid transparent;border-left:28px solid var(--gray-900)}
+.ev{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;gap:12px;width:420px;margin-left:-210px}
+.ev .dot{width:64px;height:64px;border-radius:50%;background:var(--ise-yellow);border:8px solid var(--gray-900);margin-top:90px;order:2}
+.ev .lbl{order:1;position:absolute;top:0;font-size:38px;font-weight:800;white-space:nowrap}
+.ev .sm{order:3;font-size:28px;font-weight:700;color:var(--gray-600);text-transform:uppercase;letter-spacing:.1em}
+.ev.now .dot{background:#fff}
+.pat{display:grid;grid-template-columns:400px 1fr;gap:30px;align-items:center;padding:24px 36px}
+.pat .form{font-size:30px;font-weight:800;line-height:1.3}
+.pat .form span{display:block;font-size:24px;font-weight:700;color:var(--gray-600);letter-spacing:.06em;text-transform:uppercase}
+.pat p{font-size:46px;font-weight:600;line-height:1.3}
+.pat p b{background:var(--ise-yellow);border-radius:.2em;padding:0 .15em}
+.pat p u{text-decoration:none;border-bottom:6px solid var(--gray-900)}
+.rw{display:flex;flex-direction:column;gap:14px;padding:30px 40px;width:100%}
+.rw .q{display:flex;align-items:center;gap:26px;font-size:44px;font-weight:600}
+.rw .ans{font-size:46px;padding-left:110px;line-height:1.3}
+.rw.open{border-color:var(--ise-yellow)}
+.rw .ans b{background:var(--ise-yellow);color:var(--gray-900);border-radius:.2em;padding:0 .15em}
+
+/* ===========================================
+   22–25 PART 1
+   =========================================== */
+.adt{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;flex:1;min-height:0}
+.adt .card{display:flex;flex-direction:column;gap:18px;padding:40px 44px}
+.adt .big{font-size:150px;font-weight:800;line-height:.9;color:var(--yellow-700)}
+.adt h3{font-size:54px;font-weight:800}
+.adt p{font-size:38px;font-weight:600;color:var(--gray-700);line-height:1.3}
+.adt .pill{font-size:32px;margin-top:auto;align-self:flex-start}
+.qbig{font-size:60px;font-weight:800;line-height:1.15;display:flex;gap:28px;align-items:center}
+.model{font-size:64px;font-weight:600;line-height:1.7;padding:50px 64px;flex:1;display:flex;flex-wrap:wrap;align-content:center;gap:0 .28em}
+.seg-a,.seg-d,.seg-t{transition:background .25s,box-shadow .25s,border-color .25s;border-radius:.25em}
+.show-a .seg-a{text-decoration:underline;text-decoration-thickness:7px;text-underline-offset:12px}
+.show-d .seg-d{box-shadow:0 0 0 5px var(--gray-900);padding:0 .15em;border-radius:1em}
+.show-t .seg-t{background:var(--ise-yellow);padding:0 .1em}
+.toggles{display:flex;gap:18px;flex-wrap:wrap}
+.toggles .btn{font-size:32px}
+.toggles .btn b{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--gray-900);color:#fff;font-size:28px}
+.q5{display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center}
+.q5 .card{display:flex;align-items:center;gap:30px;padding:20px 34px;font-size:46px;font-weight:700}
+.notes-eg{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:32px;font-weight:700;color:var(--gray-700)}
+.notes-eg .lab{font-size:22px;font-weight:800;letter-spacing:.12em;background:var(--gray-900);color:#fff;border-radius:10px;padding:4px 12px;text-transform:uppercase}
+.notes-eg svg{width:30px;height:30px;color:var(--yellow-700)}
+.si{display:grid;grid-template-columns:1fr 720px;gap:50px;flex:1;min-height:0}
+.steps{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.stp{display:flex;align-items:center;gap:28px;font-size:40px;font-weight:700;line-height:1.25;padding:22px 32px}
+.stp small{display:block;font-size:28px;font-weight:600;color:var(--gray-600);margin-top:4px}
+.check{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:36px 40px}
+.check h3{font-size:28px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.ck{display:flex;align-items:center;gap:24px;font-size:38px;font-weight:700;padding:16px 22px;border-radius:24px;border:3px solid var(--gray-100);transition:border-color .2s,background .2s;width:100%}
+.ck .box{width:58px;height:58px;border-radius:16px;border:4px solid var(--gray-200);display:grid;place-items:center;flex:none;transition:background .2s,border-color .2s}
+.ck .box svg{width:40px;height:40px;opacity:0;color:#fff}
+.ck.open{border-color:var(--green);background:var(--green-50)}
+.ck.open .box{background:var(--green);border-color:var(--green)}
+.ck.open .box svg{opacity:1}
+.ck small{display:block;font-size:26px;font-weight:600;color:var(--gray-600)}
+
+/* ===========================================
+   26–28 PART 2 STORY
+   =========================================== */
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;position:relative;margin-top:10px}
+.five::before{content:"";position:absolute;left:8%;right:8%;top:42px;height:6px;background:var(--gray-200);border-radius:3px}
+.part{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.part .disc{position:relative;z-index:1;box-shadow:0 0 0 10px #fff}
+.part h3{font-size:42px;font-weight:800;line-height:1.1}
+.part p{font-size:34px;font-weight:600;color:var(--gray-700);line-height:1.3}
+.part .say{margin-top:14px;background:var(--yellow-50);border-radius:24px;padding:18px 22px;font-size:30px;font-weight:700;line-height:1.3;width:100%}
+.part .say i{display:block;font-style:normal;font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow-700);margin-bottom:6px}
+.evs{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;flex:1;min-height:0}
+.evc{position:relative;display:flex;flex-direction:column;overflow:hidden;padding:0;transition:border-color .2s,transform .2s var(--ease-out)}
+.evc:hover{transform:translateY(-4px)}
+.evc .pic{flex:none;height:300px;border-radius:0;box-shadow:none}
+.evc .txt{padding:24px 26px;font-size:36px;font-weight:700;line-height:1.3;flex:1}
+.evc .ord{position:absolute;top:18px;left:18px;z-index:3;width:84px;height:84px;border-radius:50%;background:#fff;border:4px dashed var(--gray-200);display:grid;place-items:center;font-size:46px;font-weight:800}
+.evc.has .ord{background:var(--ise-yellow);border:0}
+.evc.has{border-color:var(--ise-yellow);border-width:4px}
+.evc .let{position:absolute;top:18px;right:18px;z-index:3;font-size:26px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:12px;padding:4px 14px}
+.story{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
+.story .card{display:flex;align-items:center;gap:28px;padding:18px 32px;font-size:40px;font-weight:600;line-height:1.3}
+.story .card b{background:var(--ise-yellow);border-radius:.2em;padding:0 .15em}
+
+/* ===========================================
+   29–33 CUE CARDS, NOTES, TIMER, UPGRADE
+   =========================================== */
+.cue-grid{display:grid;grid-template-columns:640px 1fr;gap:60px;flex:1;min-height:0}
+.cue-grid .pic{border-radius:36px}
+.cuecard{position:relative;padding:50px 60px;display:flex;flex-direction:column;gap:20px;border:4px solid var(--gray-900);border-radius:36px;box-shadow:14px 14px 0 var(--ise-yellow)}
+.cuecard .lab{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.cuecard h2{font-size:62px;font-weight:800;line-height:1.12}
+.cuecard .ys{font-size:32px;font-weight:700;color:var(--gray-600);margin-top:8px}
+.cuecard ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.cuecard li{font-size:42px;font-weight:600;display:flex;gap:20px;align-items:center}
+.cuecard li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--ise-yellow);flex:none}
+.meta{display:flex;gap:18px;flex-wrap:wrap}
+.meta span{display:inline-flex;align-items:center;gap:12px;font-size:30px;font-weight:700;background:var(--gray-50);border-radius:999px;padding:10px 26px}
+.meta svg{width:34px;height:34px}
+.tpl{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:24px;flex:1;min-height:0}
+.box6{display:flex;flex-direction:column;gap:10px;padding:26px 32px;position:relative}
+.box6 h3{display:flex;align-items:center;gap:18px;font-size:38px;font-weight:800}
+.box6 h3 .disc{width:56px;height:56px;font-size:28px}
+.box6 p{font-size:28px;font-weight:600;color:var(--gray-600)}
+.box6 .lines{flex:1;background:repeating-linear-gradient(transparent 0 50px,var(--gray-100) 50px 53px);margin-top:4px}
+.box6 [contenteditable]{flex:1;font-size:32px;font-weight:700;line-height:53px;color:var(--gray-900);outline:none}
+.sw-wrap{display:grid;grid-template-columns:1fr 760px;gap:50px;flex:1;min-height:0}
+.sw{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:44px 50px;background:var(--gray-900);color:#fff;border-radius:36px;cursor:pointer;text-align:left}
+.sw .lab{font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-200)}
+.sw .clock{font-size:200px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sw .bar{position:relative;height:40px;border-radius:999px;background:var(--gray-800);overflow:hidden}
+.sw .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff;border-radius:999px;transition:width .3s linear}
+.sw .zone{position:absolute;left:75%;right:0;top:0;bottom:0;background:rgba(246,204,22,.35)}
+.sw .marks{display:flex;justify-content:space-between;font-size:26px;font-weight:700;color:var(--gray-200);position:relative;height:34px}
+.sw .marks span{position:absolute;transform:translateX(-50%)}
+.sw .status{font-size:38px;font-weight:800;color:var(--ise-yellow);min-height:46px}
+.sw.good .bar i{background:var(--ise-yellow)}
+.sw.over .bar i{background:var(--red)}
+.sw.over .status{color:#ff8a80}
+.rub{display:flex;flex-direction:column;gap:14px;padding:30px 36px}
+.rub h3{font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.rub .ck{font-size:34px;padding:14px 20px}
+.rub .ck .box{width:52px;height:52px}
+.sw2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.sw2 div{background:var(--yellow-50);border-radius:22px;padding:16px 22px;font-size:30px;font-weight:700}
+.sw2 div span{display:block;font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow-700)}
+.up{display:flex;flex-direction:column;gap:22px;flex:1;justify-content:center}
+.uprow{display:grid;grid-template-columns:1fr 80px 1fr;gap:20px;align-items:stretch}
+.uprow .before,.uprow .after{padding:26px 34px;font-size:40px;font-weight:600;line-height:1.35;border-radius:32px}
+.uprow .before{background:var(--gray-50);border:3px dashed var(--gray-200)}
+.uprow .after{border:3px solid var(--gray-200);background:#fff;text-align:left;display:flex;flex-direction:column;gap:6px}
+.uprow .after .ans{font-weight:700;color:var(--gray-900)}
+.uprow .after.open{border-color:var(--ise-yellow);background:var(--yellow-50)}
+.uprow .arrow{display:grid;place-items:center;color:var(--yellow-700)}
+.uprow .arrow svg{width:64px;height:64px}
+.uprow small{font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500)}
+.tools{display:flex;gap:16px;flex-wrap:wrap}
+.tools span{font-size:30px;font-weight:700;background:var(--ise-yellow);border-radius:999px;padding:10px 26px}
+.hwl{display:flex;flex-direction:column;gap:14px}
+.hwl .it{display:flex;align-items:center;gap:20px;font-size:32px;font-weight:700;line-height:1.25}
+.hwl .it .disc{width:52px;height:52px;font-size:26px}
+.exit{display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;min-height:0}
+.exit .card{display:flex;flex-direction:column;gap:20px;padding:40px 44px}
+.exit h3{display:flex;align-items:center;gap:22px;font-size:46px;font-weight:800;line-height:1.15}
+.exit p{font-size:36px;font-weight:600;color:var(--gray-700);line-height:1.35}
+.cans{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.cans .ck{font-size:32px;padding:12px 18px}
+.cans .ck .box{width:48px;height:48px}
+
+/* ===========================================
+   PRESENTER CHROME (outside the slide)
+   =========================================== */
+.deck-controls{display:flex;align-items:center;gap:10px;background:rgba(30,32,31,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:14px;letter-spacing:.06em}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.notes,.map{position:fixed;left:20px;bottom:76px;max-width:660px;max-height:72vh;overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:16px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002;white-space:pre-line}
+.notes b,.map b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+.map{white-space:normal;left:auto;right:20px}
+.map table{border-collapse:collapse;width:100%;font-size:15px}
+.map td,.map th{padding:5px 8px;border-bottom:1px solid var(--gray-100);text-align:left}
+.map th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500)}
+.map tr.cur td{background:var(--yellow-100);font-weight:700}
+.map tfoot td{font-weight:800;border-bottom:0}
+.help{font-size:13px;color:var(--gray-500);margin-top:10px;white-space:normal}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<!-- ===================== 01 · COVER + OBJECTIVES ===================== -->
+<section class="slide cover" data-label="Holidays · Today's objectives" data-stage="1" data-notes="STAGE 1 WARM-UP · 0–2 min (stage total 10 min: slides 1–3)
+Welcome the class (max 4 students, B1–B2). Read the title: Lesson 15, Holidays. Point at the yellow panel.
+Say: By the end of today you will tell a clear 2-minute holiday story. Read the four objectives quickly; students do not need to copy them.
+Success criteria (keep for the exit ticket): each student answers three Part 1 questions and gives one Part 2 long turn with at least four time expressions.
+ICQ: How long is a Part 2 answer? (1.5–2 minutes)
+Press M at any time for the 120-minute lesson map. Press P to open a presenter window with these notes on your own screen.
+Transition: Before we start, imagine you have three days off…">
+  <img class="logo rv d1" src="assets/logo-ise-lockup.png" alt="I Study English">
+  <div class="title-block">
+    <div class="tags rv d1"><span class="tag">IELTS Speaking · Lesson 15</span><span class="chip">Parts 1 &amp; 2</span></div>
+    <h1 class="title rv d2">Holidays<em>&amp; time expressions</em></h1>
+    <p class="sub rv d3">Talk about your holidays clearly: how often, when, and in what order.</p>
+  </div>
+  <div class="obj">
+    <h3 class="rv d2">Today you will…</h3>
+    <div class="card rv d2"><span class="disc">1</span>Use 10 holiday expressions</div>
+    <div class="card rv d3"><span class="disc">2</span>Talk about habits, past events and sequences</div>
+    <div class="card rv d4"><span class="disc">3</span>Answer Part 1: Answer → Detail → Time</div>
+    <div class="card rv d5"><span class="disc">4</span>Tell a 1.5–2 minute Part 2 story</div>
+  </div>
+  <img class="sticker" style="left:110px;bottom:60px" src="assets/khang-01-go-khang.png" alt="">
+</section>
+
+<!-- ===================== 02 · HOLIDAY CORNERS: CHOOSE ===================== -->
+<section class="slide" id="s-corners" data-label="Holiday Corners · Stand & choose" data-notes="STAGE 1 WARM-UP · 2–5 min
+Before class: put a sign in each corner of the room (Beach / Mountains / City / Staycation), or use the four cards on screen.
+Teacher script: Imagine you have three days off and everything is already paid for. Which holiday would you choose? Stand up and move to the corner that represents your choice.
+ICQs: Do you choose one holiday or two? (one) Do you stay in your seat? (no, you move)
+Tap a card once per student who chooses it (dots show the votes; tap a 5th time to clear). R resets the slide.
+Pre-teach only if needed: staycation = a holiday at home or in your own city.
+If everyone chooses the same corner, ask one student to defend a different corner.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Warm-up</span><span class="chip">Holiday Corners</span></div>
+      <h2 class="t rv d2">Three days off. <em>Where do you go?</em></h2></div>
+    </div>
+    <p class="lead rv d2" style="margin-top:-10px">Everything is already paid for. Choose one holiday and move to that corner.</p>
+    <div class="corners" data-corners></div>
+  </div>
+</section>
+
+<!-- ===================== 03 · HOLIDAY CORNERS: TELL US ===================== -->
+<section class="slide" id="s-corners2" data-label="Holiday Corners · Tell us why" data-notes="STAGE 1 WARM-UP · 5–10 min
+Ask each student the three questions (tap each question to highlight it, or press 1–3):
+1) Why would you choose this holiday?  2) How often do you go on this kind of holiday?  3) When was the last time you went on a trip?
+Challenge (point at the yellow band): every answer needs ONE reason and ONE time expression.
+Elicit and board any time expressions you hear (usually, every summer, last year, two months ago, during Tet…). Do not correct grammar yet: just collect language for Stage 3.
+Sample answer: I'd choose the beach because I love swimming. I usually go to Vung Tau once a year, and the last time I went on a trip was during Tet.
+Transition: Now that we've talked about holiday preferences, let's learn some expressions to make your answers more natural.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Warm-up</span><span class="chip">Holiday Corners</span></div>
+      <h2 class="t rv d2">Tell us <em>why</em></h2></div>
+    </div>
+    <div class="qs">
+      <button class="card qline tap rv d2"><span class="disc">1</span>Why would you choose this holiday?</button>
+      <button class="card qline tap rv d3"><span class="disc">2</span>How often do you go on this kind of holiday?</button>
+      <button class="card qline tap rv d4"><span class="disc">3</span>When was the last time you went on a trip?</button>
+    </div>
+    <div class="band rv d5"><span data-icon="star"></span><span><b>Challenge:</b> give one reason <b>+</b> one time expression.</span></div>
+    <div class="starters rv d6">
+      <span class="pill">I'd choose… because…</span><span class="pill">I usually… once a year.</span><span class="pill">The last time was…</span>
+    </div>
+  </div>
+  <img class="sticker" style="right:110px;bottom:56px;height:190px" src="assets/khang-15-camera.png" alt="">
+</section>
+
+<!-- ===================== 04–13 · VOCABULARY (built from VOC) ===================== -->
+<template id="voc-anchor"></template>
+
+<!-- ===================== 14 · SORT THE EXPRESSIONS ===================== -->
+<section class="slide" id="s-sort" data-label="Sort the expressions" data-notes="STAGE 2 VOCABULARY · 18–21 min
+Task: sort the 10 expressions into three groups: Preparation, Exploration, Relaxation.
+On screen: tap an expression to move it: bank → Preparation → Exploration → Relaxation → bank. Students can come up and tap, or tell you where to put it. R resets.
+Paper option: give each pair a set of 10 cut-up cards.
+ICQs: How many groups? (three) Can an expression go in two groups? (yes, if you can explain why)
+Monitor and ask: Why did you put ‘take a break’ there?
+Answer key on the next slide. Accept reasonable alternatives if students justify them, e.g. ‘go on a trip’ in Exploration, or ‘enjoy beautiful scenery’ in Exploration.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Practice</span><span class="chip">Vocabulary</span></div>
+      <h2 class="t rv d2">Sort the <em>expressions</em></h2></div>
+      <div class="actions rv d2"><span class="hint" style="font-size:26px">Tap an expression to move it</span></div>
+    </div>
+    <div class="bank rv d3" data-bank></div>
+    <div class="cols rv d4">
+      <div class="card colx"><h3><span data-icon="calendar"></span>Preparation</h3><div class="drop" data-col="1"></div></div>
+      <div class="card colx"><h3><span data-icon="map"></span>Exploration</h3><div class="drop" data-col="2"></div></div>
+      <div class="card colx"><h3><span data-icon="sun"></span>Relaxation</h3><div class="drop" data-col="3"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 15 · SORT: ANSWERS ===================== -->
+<section class="slide" data-label="Answers · Sort the expressions" data-notes="STAGE 2 VOCABULARY · 21–22 min (answer reveal)
+Students compare with their own sort. Ask: Did anyone put an expression in a different group? Why?
+Accept alternatives that are justified (e.g. go on a trip = Exploration; enjoy beautiful scenery = Exploration).
+Quick drill: say a group name, students call out the expressions without looking.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Answers</span><span class="chip">Vocabulary</span></div>
+      <h2 class="t rv d2">Check your <em>groups</em></h2></div>
+    </div>
+    <div class="cols">
+      <div class="card colx rv d2"><h3><span data-icon="calendar"></span>Preparation</h3><div class="li">plan a holiday in advance</div><div class="li">go on a trip</div></div>
+      <div class="card colx rv d3"><h3><span data-icon="map"></span>Exploration</h3><div class="li">sample local food</div><div class="li">explore hidden gems</div><div class="li">live like a local</div><div class="li">go sightseeing</div><div class="li">visit tourist attractions</div></div>
+      <div class="card colx rv d4"><h3><span data-icon="sun"></span>Relaxation</h3><div class="li">kick back and relax</div><div class="li">take a break</div><div class="li">enjoy beautiful scenery</div></div>
+    </div>
+    <div class="band rv d5"><span data-icon="check"></span>A different group is OK if you can explain why.</div>
+  </div>
+</section>
+
+<!-- ===================== 16 · STICKY BALL ===================== -->
+<section class="slide ink" id="s-ball" data-label="Sticky Ball challenge" data-notes="STAGE 2 VOCABULARY · 22–30 min
+Materials: one sticky ball; the 10 expressions on paper cards on the whiteboard. Students throw the ball at the board; the expression it hits is their vocabulary. Or press SPIN on screen for a random pair.
+SPIN gives a vocabulary item + a random time expression. The student has 10 seconds (tap the timer or press T) to make a meaningful sentence.
+Rounds (tap a round to highlight it): 1) make a sentence; 2) add a detail with because / so; 3) turn it into a follow-up question for a partner.
+Scoring (keep score with the + / − buttons; tap a name to type it): 1 point correct vocabulary, 1 point appropriate time expression, 1 point grammatical accuracy.
+Example: Vocabulary ‘sample local food’ + ‘last summer’ → I sampled local food in Da Nang last summer. Round 3: Have you ever sampled local food while travelling?
+Watch for tense: past time expression → past simple; habit expression → present simple.
+ICQs: How long do you have? (10 seconds) How many points can you get? (three)
+Last minute (quick check): ball away, lists hidden. Each student says two expressions from memory.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Speaking challenge</span><span class="chip" style="background:transparent;color:var(--gray-200);border-color:#3a3c3b">Sticky Ball</span></div>
+      <h2 class="t rv d2">Throw, spin, <em>speak!</em></h2></div>
+      <div class="actions rv d2"><button class="timer" data-sec="10"><span data-icon="timer"></span><span>0:10</span></button></div>
+    </div>
+    <div class="sb">
+      <div class="reels rv d3">
+        <div class="reelrow">
+          <div class="reel" data-reel="v"><small>Vocabulary</small><b>Sample local food</b></div>
+          <div class="reel" data-reel="t"><small>Time expression</small><b>Last summer</b></div>
+        </div>
+        <div class="actions"><button class="btn yel" data-do="spin"><span data-icon="shuffle"></span>Spin</button><span class="lead" style="font-size:32px">Make a meaningful sentence in 10 seconds.</span></div>
+        <div class="rounds">
+          <button class="round tap"><span class="disc">1</span>Make a sentence.</button>
+          <button class="round tap"><span class="disc">2</span>Add a detail: because… / so…</button>
+          <button class="round tap"><span class="disc">3</span>Ask a partner a follow-up question.</button>
+        </div>
+      </div>
+      <div class="scorebox rv d4">
+        <h3>Score</h3>
+        <div class="pts"><span><b>+1</b> vocabulary</span><span><b>+1</b> time expression</span><span><b>+1</b> grammar</span></div>
+        <div data-players></div>
+      </div>
+    </div>
+  </div>
+  <img class="sticker" style="right:150px;bottom:90px;height:170px" src="assets/khang-04-fighting.png" alt="">
+</section>
+
+<!-- ===================== 17 · HABITS ===================== -->
+<section class="slide" data-label="Time expressions · Habits" data-notes="STAGE 3 LANGUAGE FOCUS · 30–32 min (stage total 15 min: slides 17–21)
+Guided discovery first: before showing the examples, ask: Which of these words tell us how often? (all of them). Do we use them for one event or for a habit? (a habit)
+Point at the tense label: habits → present simple.
+Elicit position: usually / often / normally go before the main verb; every summer / once a year usually go at the end; whenever + clause can start the sentence.
+CCQ: ‘I usually travel in summer.’ Is this about one trip or many trips? (many: a habit)
+Your turn: each student answers ‘How often do you go on a trip?’ with one expression from the slide.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Language focus · 1 / 3</span><span class="chip">How often?</span></div>
+      <h2 class="t rv d2">Habits &amp; <em>frequency</em></h2></div>
+      <div class="tense rv d2"><span>+ present simple</span></div>
+    </div>
+    <div class="te">
+      <div class="te-chips rv d3"><span class="pill">usually</span><span class="pill">often</span><span class="pill">normally</span><span class="pill">every summer</span><span class="pill">once a year</span><span class="pill">whenever I travel</span></div>
+      <div class="exs">
+        <div class="card ex rv d3">I <b>usually</b> travel during the summer.</div>
+        <div class="card ex rv d4"><b>Whenever</b> I visit a new city, I love sampling local food.</div>
+        <div class="card ex rv d5">We visit Da Lat <b>once or twice a year</b>.</div>
+      </div>
+    </div>
+    <div class="your rv d6"><span class="lab">Your turn</span>How often do you go on a trip?</div>
+  </div>
+</section>
+
+<!-- ===================== 18 · PAST REFERENCES ===================== -->
+<section class="slide" data-label="Time expressions · Past references" data-notes="STAGE 3 LANGUAGE FOCUS · 32–34 min
+Ask: Do these expressions describe a habit or a finished time in the past? (a finished time) → past simple.
+CCQ: ‘I went to Da Lat last year.’ Is the trip finished? (yes) Can we say ‘I go to Da Lat last year’? (no: past time needs past simple)
+Point out ‘ago’ comes after the time: two months ago (NOT ago two months).
+Your turn: each student answers ‘When did you last go on a trip?’ Push for a full sentence with a past time expression.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Language focus · 2 / 3</span><span class="chip">When?</span></div>
+      <h2 class="t rv d2">Past-time <em>references</em></h2></div>
+      <div class="tense rv d2"><span>+ past simple</span></div>
+    </div>
+    <div class="te">
+      <div class="te-chips rv d3"><span class="pill">last year</span><span class="pill">last summer</span><span class="pill">two months ago</span><span class="pill">a few years ago</span><span class="pill">during Tet</span><span class="pill">on our last day</span></div>
+      <div class="exs">
+        <div class="card ex rv d3">I went to Da Lat <b>last year</b>.</div>
+        <div class="card ex rv d4"><b>Two months ago</b>, I decided to take a break from studying.</div>
+        <div class="card ex rv d5"><b>On our last day</b>, we visited several tourist attractions.</div>
+      </div>
+    </div>
+    <div class="your rv d6"><span class="lab">Your turn</span>When did you last go on a trip?</div>
+  </div>
+</section>
+
+<!-- ===================== 19 · SEQUENCES ===================== -->
+<section class="slide" data-label="Time expressions · Sequences" data-notes="STAGE 3 LANGUAGE FOCUS · 34–37 min
+Ask: Which expressions show the ORDER of events? Read the flow left to right: at first → after that → the following day → eventually → finally.
+Point out ‘once’ here means ‘as soon as’ (Once we arrived, we… = immediately after we arrived).
+‘Eventually’ = in the end, after a long time or some problems. ‘Finally’ = the last thing in a list or story.
+Key message (yellow band): time expressions make the story clear. Do not start every sentence with one.
+Your turn: in pairs, students tell the first three things they did on their last trip using three sequence expressions (30 seconds each).">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Language focus · 3 / 3</span><span class="chip">In what order?</span></div>
+      <h2 class="t rv d2">Sequencing <em>a story</em></h2></div>
+    </div>
+    <div class="flow rv d3">
+      <span class="pill">At first</span><span data-icon="arrow"></span><span class="pill">After that</span><span data-icon="arrow"></span><span class="pill">The following day</span><span data-icon="arrow"></span><span class="pill">Eventually</span><span data-icon="arrow"></span><span class="pill">Finally</span>
+    </div>
+    <div class="te" style="grid-template-columns:1fr 1fr 1fr;gap:26px;flex:none">
+      <div class="card ex rv d4"><b>At first</b>, we checked into a small hotel near the beach.</div>
+      <div class="card ex rv d5"><b>Once</b> we arrived, we went to the beach.</div>
+      <div class="card ex rv d6"><b>Finally</b>, we returned home feeling refreshed.</div>
+    </div>
+    <div class="band rv d6"><span data-icon="bulb"></span>Use them to make the order clear, not in every sentence.</div>
+    <div class="grow"></div>
+    <div class="your rv d6"><span class="lab">Your turn</span>Your last trip: the first three things you did.</div>
+  </div>
+</section>
+
+<!-- ===================== 20 · AFTER: TIMELINE ===================== -->
+<section class="slide" data-label="After + past simple / past perfect" data-notes="STAGE 3 LANGUAGE FOCUS · 37–42 min
+Draw attention to the timeline: two finished actions in the past. Which happened first? (check in) Which happened second? (go sightseeing)
+Read both sentences. Ask: Are both correct? (yes) What is the difference? (the past perfect makes the earlier, completed action extra clear; with ‘after’ the order is already clear, so the past simple is also fine.)
+Form: had + past participle (checked, booked, tried, visited, been). Drill: had checked in /hæd tʃekt ɪn/, contracted: we'd checked in.
+CCQs: ‘After we had checked in, we went sightseeing.’ Did they go sightseeing before checking in? (no) Which verb is the earlier action? (had checked in)
+Source link: the worksheet's grammar section (Past Perfect, p. 86) and speaking technique (Using ‘after’, p. 87).
+Students do not need the past perfect in every sentence: use it for the earlier event when the order matters.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Grammar</span><span class="chip">Using “after”</span></div>
+      <h2 class="t rv d2">After + <em>past simple / past perfect</em></h2></div>
+    </div>
+    <div class="tl rv d3">
+      <div class="line"></div>
+      <div class="ev" style="left:22%"><span class="lbl">check in</span><span class="dot"></span><span class="sm">1st</span></div>
+      <div class="ev" style="left:58%"><span class="lbl">go sightseeing</span><span class="dot"></span><span class="sm">2nd</span></div>
+      <div class="ev now" style="left:92%"><span class="lbl">now</span><span class="dot"></span><span class="sm">&nbsp;</span></div>
+    </div>
+    <div class="card pat rv d4"><div class="form">After + past simple,<span>past simple</span></div><p><b>After</b> we <u>checked in</u>, we went sightseeing.</p></div>
+    <div class="card pat rv d5"><div class="form">After + past perfect,<span>past simple</span></div><p><b>After</b> we <u>had checked in</u>, we went sightseeing.</p></div>
+    <div class="band rv d6"><span data-icon="bulb"></span><span>Both are correct. <b>had + past participle</b> makes the earlier action extra clear.</span></div>
+  </div>
+</section>
+
+<!-- ===================== 21 · AFTER: REWRITE (REVEAL) ===================== -->
+<section class="slide" id="s-rewrite" data-label="Rewrite with After · answers" data-notes="STAGE 3 LANGUAGE FOCUS · 42–45 min (reveal exercise)
+Students rewrite each pair of sentences as ONE sentence starting with After + past perfect. Give 1 minute; they write in notebooks.
+ICQs: Which word do you start with? (After) Which verb form for the first action? (had + past participle)
+Tap a sentence (or press 1, 2) to reveal the answer.
+Answer key:
+1) After we had booked the resort, we packed our bags.
+2) After I had tried the seafood, I wanted to learn the recipe.
+Also accept the past simple version (After we booked the resort, we packed our bags) and the clause in second position (We packed our bags after we had booked the resort).
+Stretch (fast finishers): make one sentence about your own last holiday with After I had…, I…
+Homework link: workbook Exercises 4–5 (pp. 86–87).">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Practice</span><span class="chip">Grammar</span></div>
+      <h2 class="t rv d2">Rewrite with <em>After</em></h2></div>
+      <span class="hint rv d2" style="font-size:26px">Tap to check</span>
+    </div>
+    <p class="lead rv d2" style="margin-top:-6px">Make one sentence. Start with <b>After</b> + past perfect.</p>
+    <button class="card rw tap rv d3"><span class="q"><span class="disc">1</span>We booked the resort. Then we packed our bags.</span><span class="ans"><b>After</b> we had booked the resort, we packed our bags.</span></button>
+    <button class="card rw tap rv d4"><span class="q"><span class="disc">2</span>I tried seafood. Then I wanted to learn the recipe.</span><span class="ans"><b>After</b> I had tried the seafood, I wanted to learn the recipe.</span></button>
+    <div class="your rv d5"><span class="lab">Your turn</span>After I had…, I… (your last holiday)</div>
+  </div>
+  <img class="sticker" style="right:300px;top:40px;height:150px" src="assets/khang-03-question.png" alt="">
+</section>
+
+<!-- ===================== 22 · PART 1: ADT ===================== -->
+<section class="slide" data-label="Part 1 · Answer → Detail → Time" data-notes="STAGE 4 PART 1 FRAMEWORK · 45–48 min (stage total 15 min: slides 22–24)
+Explain: Part 1 answers should be short but not too short: 2–4 sentences, about 20–30 seconds.
+A = answer the question directly in the first sentence. D = add one reason or example. T = add how often or when.
+CCQs: Should your first sentence answer the question? (yes) Is ‘Yes.’ a good Part 1 answer? (no: too short) Do you need a long story in Part 1? (no: that's Part 2)
+Weak answer to contrast: Q: Where do you usually go on holiday? A: Da Lat. → Ask: What's missing? (detail, time)">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">IELTS Part 1</span><span class="chip">Framework</span></div>
+      <h2 class="t rv d2">Answer → Detail → <em>Time</em></h2></div>
+    </div>
+    <div class="adt">
+      <div class="card rv d2"><div class="big">A</div><h3>Answer</h3><p>Respond directly.</p><span class="pill">I usually…</span></div>
+      <div class="card rv d3"><div class="big">D</div><h3>Detail</h3><p>Give a reason or an example.</p><span class="pill">because… / I love…</span></div>
+      <div class="card rv d4"><div class="big">T</div><h3>Time</h3><p>Add frequency or a time reference.</p><span class="pill">every year / during Tet</span></div>
+    </div>
+    <div class="band rv d5"><span data-icon="timer"></span>2–4 sentences · about 20–30 seconds</div>
+  </div>
+</section>
+
+<!-- ===================== 23 · PART 1: ANNOTATED EXAMPLE ===================== -->
+<section class="slide" id="s-annot" data-label="Part 1 · Annotated example" data-notes="STAGE 4 PART 1 FRAMEWORK · 48–52 min
+Read the answer aloud with natural stress. Students find: the direct answer (underline), the detail (circle), the time reference (highlight). Give 30 seconds; they say or write the words.
+Reveal with the buttons or keys 1 (Answer), 2 (Detail), 3 (Time).
+Key: A = I usually go somewhere peaceful like Da Lat. D = I just want to kick back and relax and enjoy the beautiful scenery. T = usually; After a stressful period at work.
+Point out: two vocabulary items from today (kick back and relax; enjoy the beautiful scenery) and ‘After’ used for time.
+Guided practice (if time): How do you usually celebrate public holidays? Students say A–D–T with prompts: I usually… / I enjoy… because… / Every year / During Tet / After…">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">IELTS Part 1</span><span class="chip">Example</span></div>
+      <h2 class="qbig rv d2"><span class="disc ink" style="width:76px;height:76px;font-size:36px">Q</span>Where do you usually go on holiday?</h2></div>
+    </div>
+    <div class="card model rv d3" data-model>
+      <span class="seg-a">I <span class="seg-t">usually</span> go somewhere peaceful like Da Lat.</span>
+      <span class="seg-t">After a stressful period at work,</span>
+      <span class="seg-d">I just want to kick back and relax and enjoy the beautiful scenery.</span>
+    </div>
+    <div class="toggles rv d4">
+      <button class="btn tap" data-seg="a"><b>A</b>Underline the answer</button>
+      <button class="btn tap" data-seg="d"><b>D</b>Circle the detail</button>
+      <button class="btn tap" data-seg="t"><b>T</b>Highlight the time</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 24 · PART 1: FIVE QUESTIONS ===================== -->
+<section class="slide" data-label="Part 1 · Five questions" data-notes="STAGE 4 PART 1 FRAMEWORK · 52–60 min
+Questions from the worksheet (p. 88). Students write KEYWORDS only for A, D and T for each question (about 1 minute per question; 5 minutes in total). Then each student says one answer to the group (20–30 seconds).
+Point at the worksheet's example notes on screen: notes are short phrases with arrows, not sentences.
+ICQs: Do you write full sentences? (no, keywords) How long is each answer? (20–30 seconds)
+Sample answers (teacher only; do not show):
+1) I usually go on a trip to take a break from work. After I have spent time with my family, we visit famous places and try local food. It's a great way to enjoy the holiday. (worksheet example, p. 88)
+2) I usually go somewhere peaceful like Da Lat. After a stressful period at work, I just want to kick back and relax and enjoy the beautiful scenery.
+3) I definitely prefer travelling with my family. We always plan our holidays in advance together, and last summer we had a great time on a trip to Phu Quoc. Travelling alone sounds exciting, but I'd miss sharing the experience. (teacher-written)
+4) Whenever I travel, I enjoy sampling local food and exploring hidden gems. I don't really like crowded tourist attractions because I prefer to live like a local.
+5) I normally plan my holidays in advance, usually about a month before travelling. I also make a list of places where I can go sightseeing.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">IELTS Part 1</span><span class="chip">Plan your answers</span></div>
+      <h2 class="t rv d2">Five <em>Part 1</em> questions</h2></div>
+    </div>
+    <div class="q5">
+      <div class="card rv d2"><span class="disc sm">1</span>How do you celebrate holidays?</div>
+      <div class="card rv d3"><span class="disc sm">2</span>Where do you usually go on holiday?</div>
+      <div class="card rv d3"><span class="disc sm">3</span>Do you prefer to travel alone or with family?</div>
+      <div class="card rv d4"><span class="disc sm">4</span>What kind of activities do you enjoy on holiday?</div>
+      <div class="card rv d4"><span class="disc sm">5</span>How do you plan your holidays?</div>
+    </div>
+    <div class="notes-eg rv d5"><span class="lab">Keywords only</span>go on a trip<span data-icon="arrow"></span>spend time with family<span data-icon="arrow"></span>visit famous places<span data-icon="arrow"></span>try local food</div>
+  </div>
+</section>
+
+<!-- ===================== 25 · SPEED INTERVIEWS ===================== -->
+<section class="slide" id="s-speed" data-label="Speed interviews + peer checklist" data-notes="STAGE 5 PART 1 PRACTICE · 60–75 min (15 min)
+Set-up (4 students): two pairs, A interviews B. Interviewer asks 2–3 of the five questions (any order); candidate answers in 20–30 seconds each.
+Timer: 3:00 per round (tap or T). When it rings: swap roles. After both have answered, change partners. Plan: 4 rounds × 3 min = 12 min, + 3 min group feedback.
+The interviewer uses the checklist (tap items on screen to model it once, then students tick on paper or fingers).
+ICQs: Who asks the questions? (the interviewer) How long is each answer? (20–30 seconds) What do you do when the timer rings? (swap)
+Teacher: monitor. Write down two strong answers and two common errors (anonymous) for Stage 8 Upgrade an answer.
+Odd number (3 students): teacher is the interviewer for one student; or make a group of 3 with an observer.
+Feedback (last 3 min): each interviewer tells their partner one ✓ from the checklist and one thing to add.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">IELTS Part 1</span><span class="chip">Speed interviews</span></div>
+      <h2 class="t rv d2">Interview <em>&amp; swap</em></h2></div>
+      <div class="actions rv d2"><button class="timer" data-sec="180"><span data-icon="timer"></span><span>3:00</span></button></div>
+    </div>
+    <div class="si">
+      <div class="steps">
+        <div class="card stp rv d2"><span class="disc">1</span><div>Work in pairs.<small>Interviewer and candidate</small></div></div>
+        <div class="card stp rv d3"><span class="disc">2</span><div>Ask 2–3 of the five questions.<small>Candidate: 20–30 seconds per answer</small></div></div>
+        <div class="card stp rv d4"><span class="disc">3</span><div>Timer rings: swap roles.<small>Then change partners</small></div></div>
+      </div>
+      <div class="card check rv d3">
+        <h3>Interviewer checklist</h3>
+        <button class="ck tap"><span class="box" data-icon="check"></span>Direct answer?</button>
+        <button class="ck tap"><span class="box" data-icon="check"></span>Supporting detail?</button>
+        <button class="ck tap"><span class="box" data-icon="check"></span>Time expression?</button>
+        <button class="ck tap"><span class="box" data-icon="check"></span>Natural delivery?</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 26 · PART 2: FIVE-PART TIMELINE ===================== -->
+<section class="slide" data-label="Part 2 · Five-part story" data-notes="STAGE 6 PART 2 FRAMEWORK · 75–80 min (stage total 15 min: slides 26–28)
+Explain: Part 2 is ONE connected story (1.5–2 minutes), not five separate Part 1 answers.
+Walk through the five parts left to right. Students repeat each starter phrase chorally.
+Worksheet link (pp. 88–89): Introduction = ‘be straight to the point’ (Now I will talk about…); Context = when/where/how/why (If I'm not mistaken / As I can recall, it was about … ago when I…); Main points = At first… After that… Finally / At the end of the day; Feelings = It was a…
+Story shapes from the worksheet: ☺ and ☺ and ☺; ☹ and ☹ but ☺; ☺ but ☹ but ☺. A small problem (☹) makes the story more memorable.
+CCQs: Is Part 2 a list of answers or one story? (one story) Where do you explain why it was special? (Reflection, at the end)">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">IELTS Part 2</span><span class="chip">Framework</span></div>
+      <h2 class="t rv d2">Tell it as <em>one story</em></h2></div>
+      <div class="meta rv d2"><span><span data-icon="timer" style="display:inline-block;width:34px;height:34px"></span>1.5–2 minutes</span></div>
+    </div>
+    <div class="five">
+      <div class="part rv d2"><span class="disc">1</span><h3>Introduction</h3><p>Which holiday?</p><div class="say"><i>Say</i>I'd like to talk about a holiday I had…</div></div>
+      <div class="part rv d3"><span class="disc">2</span><h3>Context</h3><p>When, where and who with?</p><div class="say"><i>Say</i>It was about two years ago when…</div></div>
+      <div class="part rv d4"><span class="disc">3</span><h3>Events</h3><p>What happened first, next, finally?</p><div class="say"><i>Say</i>At first, we… After that…</div></div>
+      <div class="part rv d5"><span class="disc">4</span><h3>Memorable moment</h3><p>Surprising, fun or difficult?</p><div class="say"><i>Say</i>To my surprise… / Unfortunately…</div></div>
+      <div class="part rv d6"><span class="disc">5</span><h3>Reflection</h3><p>Why was it special?</p><div class="say"><i>Say</i>Looking back, it was memorable because…</div></div>
+    </div>
+    <div class="grow"></div>
+    <div class="band rv d6"><span data-icon="star"></span><span><b>Story shape:</b> good → <b>but</b> a problem → <b>but</b> a happy ending. A small problem makes it memorable.</span></div>
+  </div>
+</section>
+
+<!-- ===================== 27 · STORY SEQUENCING ===================== -->
+<section class="slide" id="s-seq" data-label="Put the story in order" data-notes="STAGE 6 PART 2 FRAMEWORK · 80–86 min
+1) Teacher models the story ONCE, books closed (about 2 minutes). Model answer (teacher reads or tells naturally):
+I'd like to talk about a holiday I had in Hoi An last summer. My friends and I decided to go on a trip because we wanted to take a break from studying. Before leaving, we had planned our holiday in advance, so everything went quite smoothly. On the first day, we went sightseeing and visited several tourist attractions. After that, we sampled local food, including cao lau and mi Quang. The following day, instead of following our original itinerary, we decided to explore some hidden gems. We rented bicycles, visited small villages and tried to live like locals. In the late afternoon, we found a peaceful café where we could kick back and relax while enjoying the beautiful scenery. Looking back, what made the holiday special was the freedom to explore new places without rushing. I'd definitely love to go back someday.
+2) Students put the five event cards in order (tap cards in order: 1, 2, 3…; tap a numbered card to remove its number; R resets).
+ICQs: How many events? (five) Do you order them by importance or by time? (by time)
+Answer key: C (planned in advance) → E (sightseeing) → A (local food) → B (hidden gems) → D (café). Next slide shows the time expressions.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">IELTS Part 2</span><span class="chip">Listen &amp; order</span></div>
+      <h2 class="t rv d2">Put the story <em>in order</em></h2></div>
+      <span class="hint rv d2" style="font-size:26px">Tap the cards in order</span>
+    </div>
+    <p class="lead rv d2" style="margin-top:-6px">Listen to the teacher's holiday in Hoi An. What happened first?</p>
+    <div class="evs" data-events></div>
+  </div>
+</section>
+
+<!-- ===================== 28 · STORY: ANSWERS ===================== -->
+<section class="slide" data-label="Answers · The story in order" data-notes="STAGE 6 PART 2 FRAMEWORK · 86–90 min (answer reveal)
+Check the order: C, E, A, B, D.
+Ask students to find the time expressions (highlighted): Before leaving, On the first day, After that, The following day, In the late afternoon, Looking back.
+Ask: Which sentence uses the past perfect? (we had planned) Why? (it happened before the trip started)
+Ask: Which part of the five-part framework is ‘Looking back…’? (Reflection)
+Students retell the story in pairs from the highlighted expressions only (1 minute each), then move to the cue card.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Answers</span><span class="chip">Story order</span></div>
+      <h2 class="t rv d2">The story <em>in order</em></h2></div>
+    </div>
+    <div class="story">
+      <div class="card rv d2"><span class="disc sm">1</span><span><b>Before leaving</b>, we had planned our holiday in advance.</span></div>
+      <div class="card rv d3"><span class="disc sm">2</span><span><b>On the first day</b>, we went sightseeing and visited tourist attractions.</span></div>
+      <div class="card rv d3"><span class="disc sm">3</span><span><b>After that</b>, we sampled local food: cao lầu and mì Quảng.</span></div>
+      <div class="card rv d4"><span class="disc sm">4</span><span><b>The following day</b>, we explored some hidden gems by bicycle.</span></div>
+      <div class="card rv d4"><span class="disc sm">5</span><span><b>In the late afternoon</b>, we kicked back and relaxed in a café.</span></div>
+    </div>
+    <div class="band rv d5"><span data-icon="heart"></span><span><b>Looking back</b>, what made it special was the freedom to explore without rushing.</span></div>
+  </div>
+</section>
+
+<!-- ===================== 29 · CUE CARD 1 ===================== -->
+<section class="slide" data-label="Cue card · A memorable holiday" data-notes="STAGE 7 PART 2 PRACTICE · 90–92 min (stage total 20 min: slides 29–31)
+Explain the task, requirements and feedback criteria (2 min). Cue card from the worksheet (p. 89).
+Requirements: 1 minute to prepare (notes only), then speak for 1.5–2 minutes. Cover all four points. Use at least four time expressions and some of today's vocabulary.
+ICQs: How long do you prepare? (1 minute) Can you write full sentences? (no, keywords) How long do you speak? (1.5–2 minutes) How many time expressions? (at least four)
+Differentiation: B1 students use the six-box template on the next slide as prompts. B2 students include a complication or unexpected moment and explain how it affected the experience.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">IELTS Part 2</span><span class="chip">Cue card 1</span></div></div>
+      <div class="meta rv d1"><span><span data-icon="pencil" style="display:inline-block;width:34px;height:34px"></span>1 min to prepare</span><span><span data-icon="mic" style="display:inline-block;width:34px;height:34px"></span>Speak 1.5–2 min</span></div>
+    </div>
+    <div class="cue-grid">
+      <div class="pic ph rv d2" data-photo="cue-holiday" data-ico="sun"></div>
+      <div class="cuecard rv d3">
+        <span class="lab">Describe</span>
+        <h2>Describe a memorable holiday you had.</h2>
+        <span class="ys">You should say:</span>
+        <ul><li>where you went</li><li>who you travelled with</li><li>what you did there</li><li>and explain what made this holiday special</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 30 · ONE-MINUTE NOTES ===================== -->
+<section class="slide" id="s-notes" data-label="1-minute notes" data-notes="STAGE 7 PART 2 PRACTICE · 92–93 min
+Start the 1:00 timer (tap or T). All students prepare at the same time, silently, keywords only.
+The six boxes follow the story order: Location → Companions → First event → Next event → Memorable moment → Reflection.
+You can type a demo in the boxes (click a box) if students need an example: e.g. Hoi An, last summer / 2 friends / sightseeing, cao lau / hidden gems by bike / café in the rain / no rushing.
+ICQ: Keywords or sentences? (keywords)">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">IELTS Part 2</span><span class="chip">Keywords only</span></div>
+      <h2 class="t rv d2">One minute: <em>make notes</em></h2></div>
+      <div class="actions rv d2"><button class="timer" data-sec="60"><span data-icon="timer"></span><span>1:00</span></button></div>
+    </div>
+    <div class="tpl">
+      <div class="card box6 rv d2"><h3><span class="disc">1</span>Location</h3><p>Where? When?</p><div contenteditable="true" spellcheck="false" class="lines"></div></div>
+      <div class="card box6 rv d3"><h3><span class="disc">2</span>Companions</h3><p>Who with? Why go?</p><div contenteditable="true" spellcheck="false" class="lines"></div></div>
+      <div class="card box6 rv d3"><h3><span class="disc">3</span>First event</h3><p>At first…</p><div contenteditable="true" spellcheck="false" class="lines"></div></div>
+      <div class="card box6 rv d4"><h3><span class="disc">4</span>Next event</h3><p>After that…</p><div contenteditable="true" spellcheck="false" class="lines"></div></div>
+      <div class="card box6 rv d4"><h3><span class="disc">5</span>Memorable moment</h3><p>To my surprise…</p><div contenteditable="true" spellcheck="false" class="lines"></div></div>
+      <div class="card box6 rv d5"><h3><span class="disc">6</span>Reflection</h3><p>Looking back…</p><div contenteditable="true" spellcheck="false" class="lines"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 31 · TIMER + PEER FEEDBACK ===================== -->
+<section class="slide" id="s-talk" data-label="Speak! Timer + peer feedback" data-notes="STAGE 7 PART 2 PRACTICE · 93–110 min (17 min)
+Tap the big clock (or T) to start; it counts up. Yellow zone = 1:30–2:00 (good length). It turns red after 2:00: stop the speaker politely. R resets for the next speaker.
+93–101 (8 min): two pairs practise at the same time. Each speaker 2 min, then the listener gives feedback with the rubric (tap items to model). Swap.
+101–109 (8 min): each of the four students gives their long turn to the whole group (90–120 seconds). Brief teacher feedback after each: one strength, one fix.
+109–110 (1 min): individual reflection: What will you do differently next time?
+Rubric = the four boxes on the right + One star (something good) / One wish (something to improve).
+ICQs: How long should you speak? (1.5–2 minutes) What does the listener do? (checks the rubric, then gives one star and one wish)
+Collect two anonymous sentences for the next slide (Upgrade an answer).">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">IELTS Part 2</span><span class="chip">Long turn</span></div>
+      <h2 class="t rv d2">Speak for <em>1.5–2 minutes</em></h2></div>
+    </div>
+    <div class="sw-wrap">
+      <button class="sw rv d2" data-stopwatch>
+        <span class="lab">Speaking time · tap to start</span>
+        <span class="clock">0:00</span>
+        <span class="bar"><span class="zone"></span><i></i></span>
+        <span class="marks"><span style="left:0;transform:none">0:00</span><span style="left:50%">1:00</span><span style="left:75%">1:30</span><span style="left:100%;transform:translateX(-100%)">2:00</span></span>
+        <span class="status"></span>
+      </button>
+      <div class="card rub rv d3">
+        <h3>Peer feedback</h3>
+        <button class="ck tap"><span class="box" data-icon="check"></span><span>Clear story<small>intro → events → reflection</small></span></button>
+        <button class="ck tap"><span class="box" data-icon="check"></span><span>4+ time expressions<small>at first, after that, …</small></span></button>
+        <button class="ck tap"><span class="box" data-icon="check"></span><span>Holiday expressions<small>used naturally</small></span></button>
+        <button class="ck tap"><span class="box" data-icon="check"></span><span>Kept going<small>1.5–2 minutes</small></span></button>
+        <div class="sw2"><div><span>One star</span>You did well…</div><div><span>One wish</span>Next time…</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 32 · UPGRADE AN ANSWER ===================== -->
+<section class="slide" id="s-upgrade" data-label="Upgrade an answer" data-notes="STAGE 8 FEEDBACK & EXIT · 110–114 min (stage total 10 min: slides 32–34)
+Replace the two grey sentences with two anonymous sentences you collected during practice (click the grey box and type). Keep them anonymous.
+Students work together to improve each one: add a natural collocation, a time expression, or more accurate grammar. Then tap the right-hand box (or press 1, 2) to show your upgrade. If you typed new sentences, click into the right-hand box and type your own upgrade before class sees it, or just elicit it orally.
+Default example sentences (teacher-written, typical B1 errors):
+1) Last year I go to Da Lat and I eat many food. → Last year, I went to Da Lat and sampled lots of local food.
+2) After I check in hotel, I go to see famous place. → After we had checked in at the hotel, we went sightseeing.
+Focus on accuracy AND naturalness: count quality, not the number of expressions.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Feedback</span><span class="chip">Upgrade an answer</span></div>
+      <h2 class="t rv d2">Make it <em>better</em></h2></div>
+    </div>
+    <div class="tools rv d2"><span>+ collocation</span><span>+ time expression</span><span>+ accurate tense</span></div>
+    <div class="up">
+      <div class="uprow rv d3"><div class="before" contenteditable="true" spellcheck="false">Last year I go to Da Lat and I eat many food.</div><div class="arrow" data-icon="arrow"></div><button class="after tap"><small>Upgrade</small><span class="ans" contenteditable="true" spellcheck="false">Last year, I went to Da Lat and sampled lots of local food.</span><span class="hint">Tap to show</span></button></div>
+      <div class="uprow rv d4"><div class="before" contenteditable="true" spellcheck="false">After I check in hotel, I go to see famous place.</div><div class="arrow" data-icon="arrow"></div><button class="after tap"><small>Upgrade</small><span class="ans" contenteditable="true" spellcheck="false">After we had checked in at the hotel, we went sightseeing.</span><span class="hint">Tap to show</span></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 33 · HOMEWORK: CUE CARD 2 ===================== -->
+<section class="slide" data-label="Homework · Cue card 2" data-notes="STAGE 8 FEEDBACK & EXIT · 114–115 min
+Homework (show, do not practise now). Cue card 2 is from the worksheet (p. 89).
+Task 1: Record a 1.5–2 minute answer to cue card 2 on your phone. Use at least four sequencing expressions. Listen back and check pauses, verb tenses and repetition. Send it before next class.
+Task 2: Workbook Exercise 2 (p. 86) + write five personal sentences with today's expressions.
+Task 3: Workbook Exercises 4–5 (pp. 86–87): past perfect.
+Task 4 (optional): record answers to three Part 1 holiday questions (20–30 seconds each), one time expression per answer.
+Sample answer for your reference only (teacher-written): I'd like to talk about the time I tried cao lau in Hoi An last summer. It's a noodle dish that you can only really find there. At first, I wasn't sure about it because it looked quite plain, but after I had tasted the smoky pork and the chewy noodles, I loved it. What made it special was that we ate it at a tiny local stall, so it felt like we were living like locals. I'd definitely eat it again, and I've even tried to cook it at home.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Homework</span><span class="chip">Cue card 2</span></div></div>
+      <div class="meta rv d1"><span><span data-icon="mic" style="display:inline-block;width:34px;height:34px"></span>Record 1.5–2 min</span></div>
+    </div>
+    <div class="cue-grid" style="grid-template-columns:520px 1fr">
+      <div style="display:flex;flex-direction:column;gap:26px;min-height:0">
+        <div class="pic ph rv d2" data-photo="cue-food" data-ico="food"></div>
+        <div class="hwl rv d4">
+          <div class="it"><span class="disc">1</span>Use 4+ sequencing expressions</div>
+          <div class="it"><span class="disc">2</span>Workbook: Ex. 2, 4 and 5</div>
+        </div>
+      </div>
+      <div class="cuecard rv d3">
+        <span class="lab">Describe</span>
+        <h2>Describe a time when you tried new food on a holiday.</h2>
+        <span class="ys">You should say:</span>
+        <ul><li>what the food was</li><li>how you felt about it</li><li>what made it special</li><li>whether you would eat it again</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 34 · EXIT TICKET ===================== -->
+<section class="slide" id="s-exit" data-label="Exit ticket" data-notes="STAGE 8 FEEDBACK & EXIT · 115–120 min
+Each student, one at a time (about 1 minute each):
+1) Answer an unfamiliar Part 1 question: Which public holidays do you like? (the worksheet's warm-up question). Listen for Answer → Detail → Time.
+2) A 30-second mini-story: the last time you took a break. At least three time expressions. Start the 0:30 timer (tap or T).
+Check against the success criteria: Are the expressions accurate and natural, not just counted? Did the order of events stay clear?
+Then students tick the four I can… statements honestly (tap on screen as a group, or show fingers 0–4).
+Sample (Q1): I really like Tet because my whole family gets together. We usually go back to my hometown, and last year we also went on a short trip to Vung Tau after we had visited our relatives.
+Close: thank students; remind them of the homework recording.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Exit ticket</span><span class="chip">Show what you can do</span></div>
+      <h2 class="t rv d2">Before you <em>go</em></h2></div>
+      <div class="actions rv d2"><button class="timer" data-sec="30"><span data-icon="timer"></span><span>0:30</span></button></div>
+    </div>
+    <div class="exit">
+      <div style="display:flex;flex-direction:column;gap:26px">
+        <div class="card rv d2" style="padding:34px 40px;gap:18px;display:flex;flex-direction:column;justify-content:center;flex:1"><h3><span class="disc">1</span>Which public holidays do you like?</h3><p>Answer → Detail → Time</p></div>
+        <div class="card rv d3" style="padding:34px 40px;gap:18px;display:flex;flex-direction:column;justify-content:center;flex:1"><h3><span class="disc">2</span>30 seconds: the last time you took a break</h3><p>Use at least <b>three</b> time expressions.</p></div>
+      </div>
+      <div class="card cans rv d4" style="padding:34px 40px">
+        <h3 style="font-size:28px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)">I can…</h3>
+        <button class="ck tap"><span class="box" data-icon="check"></span>use 7+ holiday expressions</button>
+        <button class="ck tap"><span class="box" data-icon="check"></span>say how often, when and in what order</button>
+        <button class="ck tap"><span class="box" data-icon="check"></span>answer Part 1 with A → D → T</button>
+        <button class="ck tap"><span class="box" data-icon="check"></span>tell a 1.5–2 minute holiday story</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<!-- Presenter chrome -->
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 34</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="notesBtn" aria-label="Toggle teacher notes">NOTES</button>
+  <button class="nb" id="mapBtn" aria-label="Toggle lesson map">MAP</button>
+  <button class="nb" id="presBtn" aria-label="Open presenter window">PRESENTER</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle">Notes</b><div id="notesText"></div><div class="help">← → or Space: slides · 1–9: tap/reveal · T: timer · R: reset slide · N: notes · M: lesson map · P: presenter window · F: full screen</div></div>
+<div class="map" id="map" hidden><b>Lesson map · 120 minutes</b><div id="mapBody"></div></div>
+
+<script>
+/* ===========================================
+   ICONS (line drawings, work offline)
+   =========================================== */
+var ICON = {
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
+  umbrella:'<path d="M22 12a10 10 0 0 0-20 0z"/><path d="M12 12v7a2 2 0 0 0 4 0M12 2v1"/>',
+  mountain:'<path d="M8 3l4 8 5-5 5 15H2z"/>',
+  city:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+  sofa:'<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0z"/><path d="M4 18v2M20 18v2"/>',
+  plane:'<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+  food:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>',
+  coffee:'<path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/>',
+  gem:'<path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3L8 9l4 13 4-13-3-6M2 9h20"/>',
+  home:'<path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+  landmark:'<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/>',
+  map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+  bike:'<circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM12 17.5V14l-3-3 4-3 2 3h2"/>',
+  timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+  sound:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6M19.5 6a8 8 0 0 1 0 12"/>',
+  star:'<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/>',
+  heart:'<path d="M12 20.5s-8-4.7-8-10.7A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.8c0 6-8 10.7-8 10.7z"/>',
+  bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
+  arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+  shuffle:'<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="M18 2l4 4-4 4M2 6h1.9c1.5 0 2.9.9 3.6 2.2M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8M18 14l4 4-4 4"/>',
+  pencil:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
+  mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'
+};
+function svg(name,sw){return '<svg class="ico" viewBox="0 0 24 24"'+(sw?' style="stroke-width:'+sw+'"':'')+' aria-hidden="true">'+(ICON[name]||'')+'</svg>'}
+
+/* ===========================================
+   PHOTO CREDITS (filled from CREDITS.md; shown small on each photo)
+   =========================================== */
+var CREDIT = {};
+
+/* ===========================================
+   CONTENT
+   =========================================== */
+var CORNERS = [
+  {n:'Beach',slug:'corner-beach',i:'umbrella'},{n:'Mountains',slug:'corner-mountain',i:'mountain'},
+  {n:'City',slug:'corner-city',i:'city'},{n:'Staycation',slug:'corner-staycation',i:'sofa'}
+];
+var CATS = ['Preparation','Exploration','Relaxation'];
+
+/* One slide per expression. [brackets] = the expression, {braces} = time expression in the example.
+   ccq / vi / el go to the teacher notes only. */
+var VOC = [
+  {w:'go on a trip',slug:'go-on-a-trip',cat:0,i:'plane',ipa:'/ɡəʊ ɒn ə trɪp/',
+   mean:'Travel somewhere for a short period.',ex:'{Last summer}, I [went on a trip] with my closest friends.',form:'go on a trip to + place · go on a day trip',
+   vi:'đi du lịch',el:'Show the photo. Ask: Are they moving house or travelling for a short time? → go on a trip.',
+   ccq:'Is a trip a long time living in another place? → No, a short period of travel. | Do you come back home after a trip? → Yes.'},
+  {w:'sample local food',slug:'sample-local-food',cat:1,i:'food',ipa:'/ˈsɑːmpəl ˈləʊkəl fuːd/',
+   mean:'Try food that is typical of a particular region.',ex:'{Whenever} I visit a new city, I love [sampling local food].',form:'sample + food / dishes · (also: try local food)',
+   vi:'thưởng thức ẩm thực địa phương',el:'What food do tourists try in Hoi An? (cao lau). Elicit: try → a more natural word for travelling: sample.',
+   ccq:'When you sample food, do you eat a big meal or taste it to see what it is like? → Taste it / try it. | Is local food from your home city or from the place you visit? → The place you visit.'},
+  {w:'enjoy beautiful scenery',slug:'enjoy-beautiful-scenery',cat:2,i:'mountain',ipa:'/ɪnˈdʒɔɪ ˈbjuːtɪfəl ˈsiːnəri/',
+   mean:'Appreciate beautiful natural views.',ex:'{Early in the morning}, we [enjoyed the beautiful scenery].',form:'enjoy the (beautiful) scenery · scenery is uncountable',
+   vi:'thưởng ngoạn phong cảnh',el:'Show Ha Long Bay. What can you see? (sea, islands, sky) All of this together = scenery.',
+   ccq:'Is scenery mostly shops and buildings or natural views? → Natural views. | Can we say ‘sceneries’? → No, scenery is uncountable.'},
+  {w:'kick back and relax',slug:'kick-back-and-relax',cat:2,i:'coffee',ipa:'/kɪk bæk ənd rɪˈlæks/',
+   mean:'Rest and stop worrying about responsibilities.',ex:'{After a long week at work}, I just want to [kick back and relax].',form:'informal · just want to kick back and relax',
+   vi:'thư giãn, nghỉ ngơi',el:'Mime putting your feet up after work. How do I feel? Busy or relaxed? → kick back and relax.',
+   ccq:'Are you working or resting? → Resting. | Is it formal or informal? → Informal: good for speaking, not for an essay.'},
+  {w:'explore hidden gems',slug:'explore-hidden-gems',cat:1,i:'gem',ipa:'/ɪkˈsplɔː ˈhɪdən dʒemz/',
+   mean:'Discover wonderful places that are not widely known.',ex:'{The following day}, we [explored some hidden gems] in Hoi An.',form:'explore / discover hidden gems · a real hidden gem',
+   vi:'khám phá những địa điểm đẹp ít người biết',el:'A gem is a beautiful stone. Hidden = not easy to see. So a hidden gem is…? A great place that few people know.',
+   ccq:'Do many tourists know about hidden gems? → No. | Are hidden gems good places? → Yes, wonderful. | Contrast: tourist attractions are famous; hidden gems are not.'},
+  {w:'live like a local',slug:'live-like-a-local',cat:1,i:'home',ipa:'/lɪv laɪk ə ˈləʊkəl/',
+   mean:'Experience everyday life as local residents do.',ex:'{Whenever} I travel abroad, I try to [live like a local].',form:'try to live like a local · live like locals',
+   vi:'trải nghiệm cuộc sống như người bản địa',el:'If you eat at a street stall, shop at the market and ride a motorbike in Hanoi, you are living like…? → a local.',
+   ccq:'If you only eat in tourist restaurants, are you living like a local? → No. | Do you do what people who live there do? → Yes.'},
+  {w:'plan a holiday in advance',slug:'plan-a-holiday-in-advance',cat:0,i:'calendar',ipa:'/plæn ə ˈhɒlədeɪ ɪn ədˈvɑːns/',
+   mean:'Organise a holiday before it takes place.',ex:'I {usually} [plan my holidays in advance] to get cheaper flights.',form:'plan + noun + in advance · book in advance',
+   vi:'lên kế hoạch du lịch trước',el:'When do you book flights for Tet: one month before or one day before? Why? (cheaper, easier) → in advance.',
+   ccq:'Do you plan before or after the holiday starts? → Before. | Is it at the last minute? → No, early.'},
+  {w:'take a break',slug:'take-a-break',cat:2,i:'coffee',ipa:'/teɪk ə breɪk/',
+   mean:'Stop working or studying temporarily to rest.',ex:'{Two months ago}, I decided to [take a break] from studying.',form:'take a break from + noun / -ing (work, studying)',
+   vi:'tạm nghỉ ngơi',el:'After 2 hours of studying IELTS, what do you need? → a break. Elicit the verb: TAKE a break (not make/do).',
+   ccq:'Do you stop studying forever? → No, for a short time. | Which preposition: a break ___ work? → from.'},
+  {w:'go sightseeing',slug:'go-sightseeing',cat:1,i:'camera',ipa:'/ɡəʊ ˈsaɪtsiːɪŋ/',
+   mean:'Visit interesting or famous places as a tourist.',ex:'{After we had checked in}, we [went sightseeing].',form:'go sightseeing (in + city) · NOT go sightseeing + place',
+   vi:'đi tham quan',el:'Point at the photo: tourists with cameras walking around a famous place. What are they doing? → going sightseeing.',
+   ccq:'Can we say ‘go sightseeing the museum’? → No: go sightseeing in Hue / visit the museum. | Are you a tourist when you go sightseeing? → Yes.'},
+  {w:'visit tourist attractions',slug:'visit-tourist-attractions',cat:1,i:'landmark',ipa:'/ˈvɪzɪt ˈtʊərɪst əˈtrækʃənz/',
+   mean:'Visit popular places that attract travellers.',ex:'{On our last day}, we [visited several famous tourist attractions].',form:'visit / see a tourist attraction · a popular attraction',
+   vi:'tham quan các địa điểm du lịch',el:'Show the Golden Bridge. Is it quiet and unknown? (no!) It attracts many tourists → a tourist attraction.',
+   ccq:'Are tourist attractions usually quiet and unknown? → No, popular. | Is a hidden gem a tourist attraction? → Not usually.'}
+];
+
+var TIMES = ['usually','every summer','once a year','whenever I travel','last summer','two months ago','during Tet','a few years ago','at first','after that','the following day','finally','on our last day','after I had…'];
+
+var EVENTS = [
+  {l:'A',t:'We sampled local food: cao lầu and mì Quảng.',slug:'event-food',i:'food'},
+  {l:'B',t:'We explored some hidden gems by bicycle.',slug:'explore-hidden-gems',i:'bike'},
+  {l:'C',t:'We planned our holiday in advance.',slug:'plan-a-holiday-in-advance',i:'calendar'},
+  {l:'D',t:'We kicked back and relaxed in a café.',slug:'kick-back-and-relax',i:'coffee'},
+  {l:'E',t:'We went sightseeing and visited tourist attractions.',slug:'visit-tourist-attractions',i:'camera'}
+];
+
+/* Lesson map: 8 stages, minutes sum to exactly 120 */
+var STAGES = [
+  {n:'1. Warm-up: Holiday Corners',m:10,s:'1–3'},
+  {n:'2. Vocabulary: 10 expressions, sort, Sticky Ball',m:20,s:'4–16'},
+  {n:'3. Language focus: time expressions + After',m:15,s:'17–21'},
+  {n:'4. Part 1 framework: Answer → Detail → Time',m:15,s:'22–24'},
+  {n:'5. Part 1 practice: speed interviews',m:15,s:'25'},
+  {n:'6. Part 2 framework: five-part story',m:15,s:'26–28'},
+  {n:'7. Part 2 practice: cue card + long turns',m:20,s:'29–31'},
+  {n:'8. Feedback, homework & exit ticket',m:10,s:'32–34'}
+];
+
+/* ===========================================
+   BUILD
+   =========================================== */
+function $(sel,root){return (root||document).querySelector(sel)}
+function $$(sel,root){return [].slice.call((root||document).querySelectorAll(sel))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function photo(slug){
+  var c=CREDIT[slug];
+  return '<img src="img/'+slug+'.jpg" alt="" onerror="this.remove()">'+(c?'<span class="credit">Photo: '+esc(c)+'</span>':'');
+}
+
+/* Photo boxes placed by attribute */
+$$('[data-photo]').forEach(function(e){e.innerHTML=svg(e.dataset.ico,1.2)+photo(e.dataset.photo)});
+
+/* 02: corners */
+$('[data-corners]').innerHTML=CORNERS.map(function(c,n){
+  return '<button class="card corner rv d'+(n+2)+'"><div class="pic ph" style="border-radius:0;box-shadow:none">'+svg(c.i,1.2)+photo(c.slug)+'</div>'+
+    '<div class="foot"><span class="disc sm">'+(n+1)+'</span><b>'+c.n+'</b><span class="votes"><i></i><i></i><i></i><i></i></span></div></button>';
+}).join('');
+
+/* 04–13: vocabulary slides */
+(function(){
+  var anchor=$('#voc-anchor'),html='',start=10;
+  VOC.forEach(function(v,n){
+    var no=('0'+(n+1)).slice(-2);
+    var ex=esc(v.ex).replace(/\[(.+?)\]/,'<mark>$1</mark>').replace(/\{(.+?)\}/,'<span class="tx">$1</span>');
+    var a=start+Math.round(n*0.8),b=start+Math.round((n+1)*0.8);
+    var notes='STAGE 2 VOCABULARY · about 45 seconds each ('+a+'–'+b+' min; slides 4–13 = 8 min in total)\n'+
+      'Elicit: '+v.el+'\n'+
+      'Model + drill '+v.ipa+': class twice, then each student once (the Listen button plays a computer voice).\n'+
+      'CCQs: '+v.ccq.replace(/ \| /g,'\n      ')+'\n'+
+      'Point at the example: the yellow part is the expression; the underlined part is the time expression.\n'+
+      'Vietnamese (only if needed): '+v.vi+'\n'+
+      'Personalise: one student makes their own sentence with a time expression.\n'+
+      'Photo: img/'+v.slug+'.jpg';
+    html+='<section class="slide voc" data-label="Vocabulary '+(n+1)+' · '+esc(v.w)+'" data-notes="'+esc(notes)+'">'+
+      '<div class="voc-grid">'+
+        '<div class="art rv d1"><div class="pic ph">'+svg(v.i,1.2)+photo(v.slug)+'</div>'+
+          '<div class="np"><div class="np-top"><span>'+CATS[v.cat]+'</span><span>'+no+' / 10</span></div><div class="np-bar"><i style="width:'+((n+1)*10)+'%"></i></div></div></div>'+
+        '<div class="vbody">'+
+          '<div class="tags rv d1"><span class="tag">Vocabulary '+no+'</span></div>'+
+          '<h2 class="vw rv d2">'+esc(v.w)+'</h2>'+
+          '<div class="vipa rv d2"><span>'+esc(v.ipa)+'</span><button class="btn sm" data-say="'+esc(v.w)+'">'+svg('sound',2.2)+'Listen</button></div>'+
+          '<p class="vmean rv d3">'+esc(v.mean)+'</p>'+
+          '<div class="vex rv d4">“'+ex+'”</div>'+
+          '<p class="vform rv d4"><b>Use it</b>'+esc(v.form)+'</p>'+
+          '<div class="key rv d5"><span><i class="k1"></i>expression</span><span><i class="k2"></i>time expression</span></div>'+
+        '</div>'+
+      '</div></section>';
+  });
+  anchor.insertAdjacentHTML('afterend',html);anchor.remove();
+})();
+
+/* 14: sort board chips (shuffled order, fixed so the teacher knows it) */
+(function(){
+  var order=[3,6,1,9,0,7,4,2,8,5];
+  $('[data-bank]').innerHTML=order.map(function(i){return '<button class="vchip" data-w="'+i+'">'+esc(VOC[i].w)+'</button>'}).join('');
+})();
+
+/* 16: player score rows */
+$('[data-players]').innerHTML=['Student A','Student B','Student C','Student D'].map(function(p){
+  return '<div class="player"><span contenteditable="true" spellcheck="false">'+p+'</span><button data-d="-1" aria-label="minus">−</button><span class="num">0</span><button class="plus" data-d="1" aria-label="plus">+</button></div>';
+}).join('');
+
+/* 27: event cards */
+$('[data-events]').innerHTML=EVENTS.map(function(e,n){
+  return '<button class="card evc rv d'+(n+2)+'" data-l="'+e.l+'"><span class="ord"></span><span class="let">'+e.l+'</span><div class="pic ph">'+svg(e.i,1.2)+photo(e.slug)+'</div><div class="txt">'+esc(e.t)+'</div></button>';
+}).join('');
+
+/* Icons placed by attribute */
+$$('[data-icon]').forEach(function(e){e.innerHTML=svg(e.dataset.icon,e.dataset.icon==='timer'?2.4:(e.dataset.icon==='check'?3:1.8))});
+
+/* ===========================================
+   STAGE SCALING: fit 1920×1080 to the window
+   =========================================== */
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){
+    var s=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')';
+  }
+  addEventListener('resize',fit);fit();
+})();
+
+/* ===========================================
+   SLIDE WIDGETS
+   =========================================== */
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function onReset(s,fn){s.addEventListener('deck-reset',fn)}
+
+$$('[data-say]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();speak(b.dataset.say)})});
+
+/* 02: corner votes (0–4, then back to 0) */
+(function(){
+  var s=$('#s-corners'),cards=$$('.corner',s);
+  function set(c,n){c.dataset.v=n;$$('.votes i',c).forEach(function(d,k){d.classList.toggle('on',k<n)});c.classList.toggle('voted',n>0)}
+  cards.forEach(function(c){set(c,0);c.onclick=function(){set(c,(+c.dataset.v+1)%5)}});
+  onReset(s,function(){cards.forEach(function(c){set(c,0)})});
+})();
+
+/* 14: tap a chip to move it bank → 1 → 2 → 3 → bank */
+(function(){
+  var s=$('#s-sort'),bank=$('[data-bank]',s),cols=[bank].concat($$('[data-col]',s));
+  var orig=$$('.vchip',bank);
+  orig.forEach(function(c){c.dataset.pos=0;c.onclick=function(){var p=(+c.dataset.pos+1)%4;c.dataset.pos=p;cols[p].appendChild(c)}});
+  onReset(s,function(){orig.forEach(function(c){c.dataset.pos=0;bank.appendChild(c)})});
+})();
+
+/* 16: spin + score */
+(function(){
+  var s=$('#s-ball'),rv=$('[data-reel=v]',s),rt=$('[data-reel=t]',s),lastV=-1;
+  function cap(x){return x.charAt(0).toUpperCase()+x.slice(1)}
+  $('[data-do=spin]',s).onclick=function(){
+    var v;do{v=Math.floor(Math.random()*VOC.length)}while(v===lastV);lastV=v;
+    var t=TIMES[Math.floor(Math.random()*TIMES.length)];
+    rv.classList.add('spin');rt.classList.add('spin');
+    setTimeout(function(){$('b',rv).textContent=cap(VOC[v].w);$('b',rt).textContent=cap(t);rv.classList.remove('spin');rt.classList.remove('spin');
+      var tm=$('.timer',s);tm.reset();},220);
+  };
+  $$('.player',s).forEach(function(p){
+    var num=$('.num',p);
+    $$('button',p).forEach(function(b){b.onclick=function(){num.textContent=Math.max(0,+num.textContent+(+b.dataset.d))}});
+  });
+  onReset(s,function(){$$('.num',s).forEach(function(n){n.textContent=0})});
+})();
+
+/* 23: A / D / T annotation toggles */
+(function(){
+  var s=$('#s-annot'),m=$('[data-model]',s);
+  $$('[data-seg]',s).forEach(function(b){b.addEventListener('deck-toggle',function(){m.classList.toggle('show-'+b.dataset.seg,b.classList.contains('open'))})});
+})();
+
+/* 27: tap cards in order to number them */
+(function(){
+  var s=$('#s-seq'),cards=$$('.evc',s);
+  function renum(){var list=cards.filter(function(c){return c.dataset.o}).sort(function(a,b){return a.dataset.o-b.dataset.o});
+    list.forEach(function(c,k){c.dataset.o=k+1;$('.ord',c).textContent=k+1})}
+  cards.forEach(function(c){c.onclick=function(){
+    if(c.dataset.o){delete c.dataset.o;c.classList.remove('has');$('.ord',c).textContent='';renum()}
+    else{c.dataset.o=cards.filter(function(x){return x.dataset.o}).length+1;c.classList.add('has');$('.ord',c).textContent=c.dataset.o}
+  }});
+  onReset(s,function(){cards.forEach(function(c){delete c.dataset.o;c.classList.remove('has');$('.ord',c).textContent=''})});
+})();
+
+/* 31: count-up speaking stopwatch (good zone 1:30–2:00) */
+(function(){
+  var s=$('#s-talk'),w=$('[data-stopwatch]',s),clock=$('.clock',w),bar=$('.bar i',w),st=$('.status',w),lab=$('.lab',w),t=0,iv=null;
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  function draw(){clock.textContent=fmt(t);bar.style.width=Math.min(100,t/120*100)+'%';
+    w.classList.toggle('good',t>=90&&t<=120);w.classList.toggle('over',t>120);
+    st.textContent=t>120?'Time! Finish your sentence.':(t>=90?'Good length: finish your story.':'')}
+  w.toggle=function(){if(iv){clearInterval(iv);iv=null;lab.textContent='Paused · tap to continue';return}
+    lab.textContent='Speaking time · tap to pause';iv=setInterval(function(){t++;draw()},1000)};
+  w.reset=function(){clearInterval(iv);iv=null;t=0;lab.textContent='Speaking time · tap to start';draw()};
+  w.addEventListener('click',w.toggle);
+  onReset(s,w.reset);w.reset();
+})();
+
+/* Editable boxes: don't let typing trigger slide keys */
+$$('[contenteditable]').forEach(function(e){e.addEventListener('keydown',function(ev){ev.stopPropagation()});e.addEventListener('click',function(ev){ev.stopPropagation()})});
+
+/* ===========================================
+   DECK ENGINE: navigation, reveals, timers, notes, map, presenter
+   =========================================== */
+(function(){
+  var slides=$$('.slide'),cur=0;
+  var count=$('#count'),progress=$('#progress');
+  var notes=$('#notes'),notesText=$('#notesText'),notesTitle=$('#notesTitle'),map=$('#map'),pw=null;
+
+  /* Lesson map table */
+  function stageOf(i){var n=i+1;for(var k=0;k<STAGES.length;k++){var r=STAGES[k].s.split('–'),a=+r[0],b=+(r[1]||r[0]);if(n>=a&&n<=b)return k}return -1}
+  function mapHTML(){
+    var acc=0,cs=stageOf(cur);
+    return '<table><thead><tr><th>Stage</th><th>Slides</th><th>Min</th><th>Clock</th></tr></thead><tbody>'+STAGES.map(function(x,k){
+      var from=acc;acc+=x.m;return '<tr'+(k===cs?' class="cur"':'')+'><td>'+x.n+'</td><td>'+x.s+'</td><td>'+x.m+'</td><td>'+from+'–'+acc+'</td></tr>';
+    }).join('')+'</tbody><tfoot><tr><td>Total</td><td>1–'+slides.length+'</td><td>'+acc+'</td><td>0–'+acc+'</td></tr></tfoot></table>';
+  }
+
+  function presRender(){
+    if(!pw||pw.closed)return;
+    var s=slides[cur],nx=slides[cur+1];
+    pw.document.body.innerHTML='<style>body{font-family:"Be Vietnam Pro",system-ui,sans-serif;margin:24px;color:#1E201F;background:#FFFBEA}h1{font-size:22px;margin:0 0 4px}.nx{color:#5E6160;font-size:15px;margin-bottom:14px}pre{white-space:pre-wrap;font:16px/1.55 inherit;background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 6px 18px rgba(30,32,31,.08)}button{font:700 15px inherit;border:0;border-radius:999px;padding:10px 20px;margin-right:8px;background:#F6CC16;cursor:pointer}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}td,th{padding:4px 8px;border-bottom:1px solid #EAECEB;text-align:left}tr.cur td{background:#FEF6DA;font-weight:700}</style>'+
+      '<button id="pp">‹ Prev</button><button id="pn">Next ›</button><h1 style="margin-top:14px">'+(cur+1)+' / '+slides.length+' · '+esc(s.dataset.label||'')+'</h1>'+
+      '<div class="nx">Next: '+(nx?esc(nx.dataset.label||''):'(end)')+'</div><pre>'+esc(s.dataset.notes||'')+'</pre>'+mapHTML();
+    pw.document.getElementById('pp').onclick=function(){show(cur-1)};
+    pw.document.getElementById('pn').onclick=function(){show(cur+1)};
+  }
+  function openPres(){pw=window.open('','l15presenter','width=760,height=900');if(pw){pw.document.title='Presenter · Lesson 15';presRender()}}
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    slides[cur].classList.remove('active','visible');
+    $$('.timer.run',slides[cur]).forEach(function(t){t.toggle()});
+    cur=i;
+    var s=slides[cur];
+    s.classList.add('active');
+    void s.offsetWidth; setTimeout(function(){if(slides[cur]===s)s.classList.add('visible')},30);
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    notesTitle.textContent=(cur+1)+' · '+(s.dataset.label||'');
+    notesText.textContent=s.dataset.notes||'';
+    $('#mapBody').innerHTML=mapHTML();
+    presRender();
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+
+  /* Reveal toggles: any .tap */
+  function toggle(el,force){
+    var open=typeof force==='boolean'?force:!el.classList.contains('open');
+    el.classList.toggle('open',open);
+    el.setAttribute('aria-pressed',open);
+    el.dispatchEvent(new Event('deck-toggle'));
+  }
+  $$('.tap').forEach(function(el){
+    el.setAttribute('aria-pressed','false');
+    el.addEventListener('click',function(e){if(e.target.isContentEditable&&el.classList.contains('open'))return;toggle(el)});
+  });
+
+  /* Countdown timers */
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  $$('.timer').forEach(function(t){
+    t.label=t.lastElementChild;
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){
+        t.left--;t.label.textContent=fmt(t.left);
+        if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done')}
+      },1000);
+    };
+    t.reset();
+    t.addEventListener('click',t.toggle);
+  });
+
+  function resetSlide(s){
+    $$('.tap',s).forEach(function(el){toggle(el,false)});
+    $$('.timer',s).forEach(function(t){t.reset()});
+    s.dispatchEvent(new Event('deck-reset'));
+  }
+
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key,s=slides[cur];
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=$$('.tap',s)[+k-1];if(t)toggle(t)}
+    else if(k==='r'||k==='R')resetSlide(s);
+    else if(k==='t'||k==='T'){var tm=$('.timer',s)||$('[data-stopwatch]',s);if(tm)tm.toggle()}
+    else if(k==='n'||k==='N')notes.hidden=!notes.hidden;
+    else if(k==='m'||k==='M')map.hidden=!map.hidden;
+    else if(k==='p'||k==='P')openPres();
+    else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  });
+
+  $('#prev').onclick=function(){show(cur-1)};
+  $('#next').onclick=function(){show(cur+1)};
+  $('#notesBtn').onclick=function(){notes.hidden=!notes.hidden};
+  $('#mapBtn').onclick=function(){map.hidden=!map.hidden};
+  $('#presBtn').onclick=openPres;
+
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,a,[contenteditable]')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+
+  var controls=$('#controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);wake();
+
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(start>0?start-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>
