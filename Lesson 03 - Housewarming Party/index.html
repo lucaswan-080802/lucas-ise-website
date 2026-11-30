@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 03 — It's a Housewarming Party!</title>
+<!-- ISE Knowledge Basic · Pre Get Up To Speed 1 · Lesson 03 · 60 min · 1–4 adult learners (pre-intermediate).
+     Labels: "Original textbook" = wording copied exactly from the book. "Teacher-created" = added by the teacher.
+     Keys: ← → Space slides · 1–9 reveal · T timer · R reset slide · N notes · F full screen. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   TOKENS: warm apartment palette (no blue)
+   cream · muted pink · sage · soft orange · charcoal
+   =========================================== */
+:root{
+  --cream:#FBF6EE; --cream-2:#F3EADC; --line:#E8DECF;
+  --pink:#D99A9B; --pink-50:#F9EAE8; --pink-100:#F2D4D2; --pink-700:#9A5257;
+  --sage:#9DB398; --sage-50:#ECF1E8; --sage-100:#D7E3D2; --sage-700:#54704E;
+  --orange:#EFA067; --orange-50:#FDEFE3; --orange-100:#F9DCC3; --orange-700:#B05E27;
+  --char:#2B2928; --char-800:#3A3735; --char-700:#4C4846; --char-500:#7D7673; --char-300:#BBB2AC;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow:0 14px 34px rgba(43,41,40,.09);
+  --stage-bg:#2B2928; --slide-bg:var(--cream);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE (viewport-base)
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .deck-controls,.progress,.notes{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* ===========================================
+   SHARED COMPONENTS (1920×1080)
+   =========================================== */
+.slide{font-family:var(--font-core);color:var(--char)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(43,41,40,.3)}
+.fr{position:absolute;inset:0;padding:54px 100px 124px;display:flex;flex-direction:column;gap:26px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.head .t{margin-top:12px}
+.tags{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tag{display:inline-block;font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--char);color:#fff;border-radius:999px;padding:8px 24px}
+.t{font-size:78px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.t em{font-style:normal;color:var(--pink-700)}
+.card{background:#fff;border:2px solid var(--line);border-radius:34px;box-shadow:var(--shadow)}
+.disc{width:76px;height:76px;border-radius:50%;background:var(--char);color:#fff;display:grid;place-items:center;font-size:38px;font-weight:800;flex:none}
+.disc.sm{width:60px;height:60px;font-size:30px}
+.band{border-radius:30px;font-size:40px;font-weight:600;padding:24px 40px;line-height:1.3;background:var(--orange-50)}
+.hl{background:var(--orange-100);padding:0 .15em;border-radius:.2em}
+.blank{display:inline-block;width:200px;border-bottom:5px solid var(--char);margin:0 8px;vertical-align:-2px}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(43,41,40,.16));pointer-events:none;height:150px}
+.ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ph{position:relative;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;max-height:none}
+
+/* Source labels: original textbook vs teacher-created */
+.src{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:7px 20px 7px 16px;white-space:nowrap}
+.src svg{width:26px;height:26px}
+.src.orig{background:var(--pink-100);color:var(--pink-700)}
+.src.tc{background:#fff;color:var(--char-700);border:3px dashed var(--char-300);padding:4px 18px 4px 14px}
+
+/* Entrance: modest rise + stagger */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+
+/* Buttons */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:28px;font-weight:700;background:#fff;color:var(--char);border:3px solid var(--line);border-radius:999px;padding:12px 30px;transition:background .2s,border-color .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:30px;height:30px}
+.btn.dark{background:var(--char);border-color:var(--char);color:#fff}
+.btn.pink,.btn.open{background:var(--pink);border-color:var(--pink);color:var(--char)}
+.btn.sm{font-size:24px;padding:8px 22px}
+
+/* Timer pill: tap (or T) to start/pause; R resets */
+.timer{display:inline-flex;align-items:center;gap:12px;font-size:40px;font-weight:800;background:var(--char);color:#fff;border-radius:999px;padding:10px 30px 10px 22px;font-variant-numeric:tabular-nums;transition:background .2s;flex:none}
+.timer svg{width:38px;height:38px}
+.timer.run{background:var(--sage);color:var(--char)}
+.timer.done{background:var(--orange-700);color:#fff}
+
+/* Q + revealed answer */
+.qa{display:flex;flex-direction:column;gap:6px;padding:22px 32px;width:100%;transition:border-color .3s}
+.qa .q{display:flex;align-items:center;gap:22px;font-size:38px;font-weight:700;line-height:1.2}
+.qa .a{font-size:34px;font-weight:700;color:var(--sage-700);padding-left:98px;min-height:1.3em;visibility:hidden;line-height:1.3}
+.qa.open{border-color:var(--sage)}
+.qa.open .a{visibility:visible}
+.qa:not(.open) .a::before{content:""}
+
+/* ===========================================
+   FOOTER: instruction + stage + lesson clock
+   =========================================== */
+.foot{position:absolute;left:100px;right:100px;bottom:34px;height:62px;display:flex;align-items:center;gap:26px;z-index:4}
+.foot .do{flex:1;display:flex;align-items:center;gap:16px;font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--char-700);min-width:0}
+.foot .do b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--orange);color:var(--char);flex:none}
+.foot .do b svg{width:26px;height:26px}
+.foot .stage{font-size:22px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--char-500);white-space:nowrap}
+.clock{width:240px;height:12px;border-radius:999px;background:var(--cream-2);position:relative;overflow:hidden;flex:none}
+.clock i{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--sage)}
+.clock s{position:absolute;top:0;bottom:0;left:0;background:var(--sage-100)}
+.foot .min{font-size:24px;font-weight:800;color:var(--char);font-variant-numeric:tabular-nums;white-space:nowrap}
+.foot .num{font-size:24px;font-weight:800;color:#fff;background:var(--char);border-radius:999px;padding:6px 18px;font-variant-numeric:tabular-nums}
+
+/* ===========================================
+   01 COVER
+   =========================================== */
+.cover .logo{position:absolute;left:100px;top:60px;height:88px}
+.cover .left{position:absolute;left:100px;top:168px;width:900px;display:flex;flex-direction:column;gap:24px}
+.cover .foot{display:none}
+.cover .title{font-size:106px;line-height:1.0;font-weight:800;letter-spacing:-.03em}
+.cover .title em{font-style:normal;color:var(--pink-700)}
+.cover .ask{display:flex;gap:22px;align-items:center;background:#fff;border-radius:30px;padding:24px 32px;font-size:40px;font-weight:700;line-height:1.25;box-shadow:var(--shadow)}
+.cover .ask .disc{background:var(--orange);color:var(--char)}
+.obj{display:flex;flex-direction:column;gap:12px}
+.obj h3{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--char-500)}
+.obj p{display:flex;gap:16px;align-items:center;font-size:30px;font-weight:600;color:var(--char-700)}
+.obj p i{width:34px;height:34px;flex:none;color:var(--sage-700)}
+.cover .shot{position:absolute;right:100px;top:90px;width:760px;height:830px}
+.cover .shot::before{content:"";position:absolute;inset:-34px 40px 40px -34px;background:var(--pink-100);border-radius:48px}
+.cover .shot .ph{position:absolute;inset:0;border-radius:40px;box-shadow:0 20px 44px rgba(43,41,40,.2)}
+.cover .bubble{position:absolute;left:-90px;bottom:120px;background:var(--sage);color:var(--char);font-size:36px;font-weight:800;padding:20px 32px;border-radius:30px 30px 30px 6px;box-shadow:var(--shadow);z-index:2}
+.legend{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ===========================================
+   02 TPR
+   =========================================== */
+.cmds{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;flex:1;min-height:0}
+.cmd{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:22px;padding:34px 22px 28px;transition:transform .3s var(--ease-out),border-color .3s,background .3s,opacity .3s}
+.cmd .art{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;flex:none}
+.cmd .art svg{width:96px;height:96px}
+.cmd .n{font-size:22px;font-weight:800;letter-spacing:.12em;color:var(--char-500)}
+.cmd p{font-size:44px;font-weight:800;line-height:1.12}
+.cmd small{display:block;font-size:24px;font-weight:600;color:var(--char-500);line-height:1.3;margin-top:auto}
+.cmd:not(.open) p,.cmd:not(.open) small{visibility:hidden}
+.cmd:not(.open){opacity:.5}
+.cmd.open{border-color:var(--orange)}
+.cmd.call{transform:translateY(-14px) scale(1.04);border-color:var(--char);border-width:4px;background:var(--orange-50)}
+.tpr-bar{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.rounds{display:flex;gap:14px}
+.rounds span{font-size:28px;font-weight:700;background:#fff;border:3px solid var(--line);border-radius:999px;padding:10px 26px}
+.rounds span b{color:var(--orange-700)}
+
+/* ===========================================
+   03 MEET THE CHARACTERS
+   =========================================== */
+.meet{display:grid;grid-template-columns:640px 1fr;gap:50px;flex:1;min-height:0}
+.meet .ph{border-radius:36px;box-shadow:var(--shadow)}
+.meet .ph figcaption{position:absolute;left:22px;bottom:22px;background:rgba(255,255,255,.95);border-radius:999px;padding:8px 24px;font-size:26px;font-weight:800;z-index:2;display:flex;gap:10px;align-items:center}
+.meet .ph figcaption svg{width:30px;height:30px}
+.meet-r{display:flex;flex-direction:column;gap:26px;min-height:0}
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;flex:1;min-height:0}
+.person{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+.person .av{width:210px;height:210px}
+.person b{font-size:46px;font-weight:800;line-height:1}
+.person span{font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:6px 20px}
+.ctx{font-size:40px;font-weight:600;line-height:1.3;background:#fff;border-radius:30px;padding:24px 36px;box-shadow:var(--shadow)}
+.predict{display:flex;align-items:center;gap:22px;background:var(--orange-50);border-radius:30px;padding:22px 34px;font-size:42px;font-weight:800}
+.predict .disc{background:var(--orange);color:var(--char)}
+
+/* ===========================================
+   04 DIALOGUE
+   =========================================== */
+.dlg{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center;min-height:0}
+.ln{display:flex;align-items:center;gap:18px}
+.ln.r{flex-direction:row-reverse}
+.ln .av{width:66px;height:66px;flex:none}
+.ln .nm{width:120px;font-size:28px;font-weight:800;flex:none}
+.ln.r .nm{text-align:right}
+.bub{font-size:35px;font-weight:600;padding:11px 30px;border-radius:30px;line-height:1.3;position:relative;max-width:1380px}
+.ln.jane .bub{background:var(--pink-50);border:3px solid var(--pink-100);border-top-left-radius:8px}
+.ln.emily .bub{background:var(--orange-50);border:3px solid var(--orange-100);border-top-left-radius:8px}
+.ln.alex .bub{background:var(--sage-50);border:3px solid var(--sage-100);border-top-right-radius:8px}
+.ln.jane .nm{color:var(--pink-700)}.ln.emily .nm{color:var(--orange-700)}.ln.alex .nm{color:var(--sage-700)}
+
+/* ===========================================
+   05 COMPREHENSION + NOTICING
+   =========================================== */
+.cn{display:grid;grid-template-columns:1fr 760px;gap:44px;flex:1;min-height:0}
+.cn .col{display:flex;flex-direction:column;gap:16px;justify-content:flex-start}
+.col h3{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--char-500);display:flex;align-items:center;gap:14px}
+.notice{display:flex;flex-direction:column;gap:4px;padding:14px 26px;border-left:14px solid var(--c,var(--orange));transition:background .3s}
+.notice .lab{font-size:28px;font-weight:800;color:var(--char)}
+.notice .ph2{font-size:29px;font-weight:700;font-style:italic;line-height:1.3;visibility:hidden}
+.notice.open{background:var(--bg,var(--orange-50))}
+.notice.open .ph2{visibility:visible}
+.notice .hint{display:none}
+.notice.open .hint{display:none}
+
+/* ===========================================
+   06 FUNCTIONAL PHRASES (matching)
+   =========================================== */
+.bank{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.bank .fn{display:inline-flex;align-items:center;gap:12px;font-size:30px;font-weight:700;background:#fff;border:3px solid var(--line);border-radius:999px;padding:8px 26px 8px 10px}
+.bank .fn i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--char);color:#fff;font-size:24px;font-weight:800}
+.match{display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center;min-height:0}
+.mrow{display:flex;align-items:center;gap:26px;padding:16px 30px 16px 18px;transition:border-color .3s}
+.mrow .disc{background:var(--cream-2);color:var(--char)}
+.mrow p{flex:1;font-size:42px;font-weight:700;line-height:1.2}
+.mrow .fn-a{font-size:30px;font-weight:800;border-radius:999px;padding:10px 26px;visibility:hidden;white-space:nowrap}
+.mrow.open .fn-a{visibility:visible}
+.mrow.open{border-color:var(--sage)}
+.mrow:not(.open) .fn-a{visibility:hidden}
+
+/* ===========================================
+   07 SAY THE RIGHT THING (flashcards)
+   =========================================== */
+.flash{display:grid;grid-template-columns:560px 1fr;gap:0;flex:1;min-height:0;overflow:hidden;padding:0}
+.flash .side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:var(--orange-50);transition:background .3s}
+.flash .side .big{width:250px;height:250px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow)}
+.flash .side .big svg{width:140px;height:140px}
+.flash .side .of{font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--char-700)}
+.dots{display:flex;gap:12px}
+.dots i{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--char-300)}
+.dots i.on{background:var(--char);border-color:var(--char)}
+.flash .main{display:flex;flex-direction:column;justify-content:center;gap:30px;padding:46px 60px}
+.flash .sit{font-size:68px;font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.flash .say{display:flex;flex-direction:column;gap:10px;border:3px dashed var(--char-300);border-radius:30px;padding:24px 32px;min-height:170px;justify-content:center;transition:border-color .3s,background .3s}
+.flash .say .lab{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--char-500)}
+.flash .say p{font-size:44px;font-weight:700;color:var(--sage-700);line-height:1.25;display:none}
+.flash .say .hint{font-size:32px;font-weight:600;color:var(--char-500)}
+.flash .say.open{border-style:solid;border-color:var(--sage);background:var(--sage-50)}
+.flash .say.open p{display:block}
+.flash .say.open .hint{display:none}
+
+/* ===========================================
+   08 PRONUNCIATION
+   =========================================== */
+.pron{display:flex;flex-direction:column;gap:22px;flex:1;justify-content:center;min-height:0}
+.prow{display:flex;flex-direction:column;gap:14px;padding:26px 40px;transition:border-color .3s}
+.prow .line{display:flex;align-items:center;gap:30px}
+.prow .s{flex:1;font-size:60px;line-height:1.15;font-weight:400;color:var(--char-500);letter-spacing:-.01em}
+.prow .s b{font-weight:800;color:var(--char)}
+.prow .s b.main{color:var(--pink-700);text-decoration:underline;text-decoration-thickness:7px;text-underline-offset:10px;text-decoration-color:var(--pink)}
+.tone{width:150px;height:80px;flex:none;color:var(--orange-700)}
+.tone svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.chain{display:none;align-items:center;gap:14px;flex-wrap:wrap}
+.prow.open .chain{display:flex}
+.prow.open{border-color:var(--orange)}
+.chain span{font-size:30px;font-weight:700;background:var(--orange-50);border-radius:999px;padding:6px 22px}
+.chain em{font-style:normal;font-size:28px;color:var(--char-300);font-weight:800}
+.pkey{display:flex;gap:30px;align-items:center;font-size:26px;font-weight:700;color:var(--char-700)}
+.pkey span{display:inline-flex;align-items:center;gap:10px}
+.pkey b.main{color:var(--pink-700);text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:6px;text-decoration-color:var(--pink)}
+
+/* ===========================================
+   09 STORYBOARD
+   =========================================== */
+.sb{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;min-height:0}
+.panel{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.panel .pic{flex:1;min-height:0;background:#fff;position:relative}
+.panel .pic img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain;max-width:none;max-height:none}
+.panel .rib{position:absolute;left:0;top:18px;z-index:2;font-size:26px;font-weight:800;color:#fff;padding:8px 28px 8px 22px;border-radius:0 999px 999px 0}
+.panel .task{padding:14px 28px 4px;font-size:28px;font-weight:700;line-height:1.25;border-top:2px solid var(--line)}
+.panel .eg{margin:8px 20px 16px;padding:10px 20px;border-radius:22px;border:3px dashed var(--char-300);font-size:25px;font-weight:600;line-height:1.35;transition:border-color .3s,background .3s}
+.panel .eg .lab{font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--char-500)}
+.panel .eg p{display:none;color:var(--char)}
+.panel .eg p b{color:var(--sage-700)}
+.panel .eg.open{border-style:solid;border-color:var(--sage);background:var(--sage-50)}
+.panel .eg.open p{display:block}
+
+/* ===========================================
+   10 GRAMMAR DISCOVERY
+   =========================================== */
+.gd{display:grid;grid-template-columns:780px 1fr;gap:44px;flex:1;min-height:0}
+.ex{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.ex p{font-size:42px;font-weight:600;background:#fff;border-radius:26px;padding:14px 32px;box-shadow:var(--shadow);border:2px solid var(--line)}
+.ex p b{color:var(--orange-700);font-weight:800}
+.ex p u{text-decoration:none;transition:background .3s;border-radius:.2em;padding:0 .08em}
+#s-gram.subj .ex p u{background:var(--sage-100)}
+.gd-r{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.ask-band{display:flex;gap:20px;align-items:center;font-size:42px;font-weight:800;background:var(--orange-50);border-radius:30px;padding:22px 34px;line-height:1.2}
+.ask-band .disc{background:var(--orange);color:var(--char)}
+.rule{padding:24px 30px;display:flex;flex-direction:column;gap:14px;transition:border-color .3s}
+.rule .lab{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--char-500)}
+.rule .body{display:none;flex-direction:column;gap:12px}
+.rule.open{border-color:var(--sage)}
+.rule.open .body{display:flex}
+.rule .hint{font-size:26px;font-weight:700;color:var(--char-300)}
+.rule.open .hint{display:none}
+.rrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rrow>span{border-radius:22px;padding:14px 24px;font-size:36px;font-weight:800;line-height:1.2}
+.rrow>span small{display:block;font-size:30px;font-weight:600;color:var(--char-700)}
+.rrow .base{background:var(--sage-50)}
+.rrow .es{background:var(--orange-50)}
+.rrow .es b{color:var(--orange-700)}
+.qf{font-size:38px;font-weight:700;line-height:1.35}
+.qf b{color:var(--orange-700)}
+
+/* ===========================================
+   11 SENTENCE BUILDING
+   =========================================== */
+.sbld{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:16px 26px;flex:1;min-height:0}
+.sent{display:flex;align-items:center;gap:22px;padding:14px 28px 14px 18px;font-size:35px;font-weight:600;line-height:1.3;transition:border-color .3s}
+.sent .disc{width:58px;height:58px;font-size:28px;background:var(--cream-2);color:var(--char)}
+.gap{display:inline-block;min-width:170px;text-align:center;border-bottom:5px solid var(--char);margin:0 6px;padding:0 6px;line-height:1.1}
+.gap i{font-style:normal;font-weight:800;color:var(--sage-700);visibility:hidden}
+.sent.open .gap i{visibility:visible}
+.sent.open{border-color:var(--sage)}
+.sent .v{color:var(--char-500)}
+
+/* ===========================================
+   12 ASK AND ANSWER
+   =========================================== */
+.aa{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:24px 30px;flex:1;min-height:0}
+.aq{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:28px 36px;transition:border-color .3s}
+.aq .q{display:flex;align-items:center;gap:22px;font-size:44px;font-weight:800;line-height:1.15}
+.aq .q .ic{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--sage-50);color:var(--sage-700)}
+.aq .q .ic svg{width:42px;height:42px}
+.aq .a{font-size:32px;font-weight:600;font-style:italic;color:var(--char-700);line-height:1.3;padding-left:98px;visibility:hidden}
+.aq.open{border-color:var(--sage)}
+.aq.open .a{visibility:visible}
+
+/* ===========================================
+   13 LISTENING
+   =========================================== */
+.lis{display:grid;grid-template-columns:1fr 520px;gap:40px;flex:1;min-height:0}
+.tf{display:flex;flex-direction:column;gap:22px;justify-content:center}
+.tfrow{display:flex;align-items:center;gap:24px;padding:28px 28px 28px 22px}
+.tfrow p{flex:1;font-size:46px;font-weight:700;line-height:1.2}
+.tfrow .disc{width:60px;height:60px;font-size:28px;background:var(--cream-2);color:var(--char)}
+.tfb{display:flex;gap:10px}
+.tfb button{font-size:32px;font-weight:800;border:3px solid var(--line);border-radius:999px;padding:10px 28px;background:#fff;color:var(--char-500);transition:background .2s,border-color .2s,color .2s}
+.tfb button.sel{background:var(--char);border-color:var(--char);color:#fff}
+.lis-side{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.audio{padding:30px 34px;display:flex;flex-direction:column;gap:16px}
+.audio .ic{width:96px;height:96px;border-radius:50%;background:var(--pink-100);color:var(--pink-700);display:grid;place-items:center}
+.audio .ic svg{width:54px;height:54px}
+.audio p{font-size:32px;font-weight:600;line-height:1.35;color:var(--char-700)}
+.audio p b{color:var(--char)}
+.planb{display:none;flex:1;min-height:0;grid-template-columns:1fr 1fr;gap:30px}
+#s-lis.alt .lis{display:none}
+#s-lis.alt .planb{display:grid}
+.planb .card{padding:36px 40px;display:flex;flex-direction:column;gap:18px}
+.planb h3{font-size:44px;font-weight:800;line-height:1.15}
+.planb p{font-size:32px;font-weight:600;line-height:1.35;color:var(--char-700)}
+.planb .warn{font-size:26px;font-weight:700;background:var(--pink-50);color:var(--pink-700);border-radius:20px;padding:14px 22px}
+
+/* ===========================================
+   14 FINAL CHALLENGE
+   =========================================== */
+.fc{display:grid;grid-template-columns:700px 1fr;gap:44px;flex:1;min-height:0}
+.fc .ph{border-radius:36px;box-shadow:var(--shadow)}
+.fc .ph .scn{position:absolute;left:22px;right:22px;bottom:22px;z-index:2;background:rgba(255,255,255,.95);border-radius:26px;padding:18px 26px;font-size:30px;font-weight:700;line-height:1.3}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:28px;min-height:0;flex:1}
+.role{padding:30px 34px;display:flex;flex-direction:column;gap:14px;border-top:16px solid var(--c)}
+.role h3{font-size:50px;font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:16px}
+.role h3 i{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--c2)}
+.role h3 i svg{width:36px;height:36px}
+.role li{list-style:none;display:flex;gap:14px;align-items:flex-start;font-size:33px;font-weight:600;line-height:1.25}
+.role li svg{width:34px;height:34px;flex:none;margin-top:3px;color:var(--c2)}
+
+/* ===========================================
+   15 SECRET MISSIONS
+   =========================================== */
+.mis{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;flex:1;min-height:0}
+.mcard{position:relative;perspective:1600px;padding:0;border:0;background:none;box-shadow:none}
+.mcard .in{position:absolute;inset:0;transition:transform .5s var(--ease-out);transform-style:preserve-3d}
+.mcard.open .in{transform:rotateY(180deg)}
+.mcard .face{position:absolute;inset:0;border-radius:34px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:30px;text-align:center;box-shadow:var(--shadow)}
+.mcard .back{background:var(--char);color:#fff;background-image:radial-gradient(circle at 20% 20%,rgba(255,255,255,.07) 0 12%,transparent 13%),radial-gradient(circle at 80% 70%,rgba(255,255,255,.06) 0 16%,transparent 17%)}
+.mcard .back .lk{width:120px;height:120px;border-radius:50%;background:var(--orange);color:var(--char);display:grid;place-items:center}
+.mcard .back .lk svg{width:64px;height:64px}
+.mcard .back b{font-size:54px;font-weight:800}
+.mcard .back span{font-size:24px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--char-300)}
+.mcard .front{transform:rotateY(180deg);background:#fff;border:4px solid var(--c);justify-content:flex-start;padding-top:40px}
+.mcard .front .who{font-size:28px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--bg);color:var(--c2);border-radius:999px;padding:8px 26px}
+.mcard .front .av{width:150px;height:150px}
+.mcard .front p{font-size:36px;font-weight:700;line-height:1.3}
+.mis-bar{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.crit{display:flex;gap:14px;flex-wrap:wrap}
+.crit span{display:inline-flex;align-items:center;gap:10px;font-size:25px;font-weight:700;background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 22px}
+.crit span svg{width:28px;height:28px;color:var(--sage-700)}
+.round{font-size:28px;font-weight:800;background:var(--sage-50);border-radius:999px;padding:10px 26px;display:inline-flex;gap:12px;align-items:center}
+.round b{color:var(--sage-700)}
+
+/* ===========================================
+   16 EXIT TICKET
+   =========================================== */
+.xt{display:grid;grid-template-columns:1fr 720px;gap:40px;flex:1;min-height:0}
+.xt-l{display:flex;flex-direction:column;gap:16px;min-height:0}
+.xp{display:flex;align-items:center;gap:24px;padding:18px 28px 18px 18px}
+.xp .disc{width:62px;height:62px;font-size:30px}
+.xp p{font-size:36px;font-weight:700;line-height:1.2}
+.xp p small{display:block;font-size:26px;font-weight:600;color:var(--char-500);font-style:italic;margin-top:4px}
+.self{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.chk{display:flex;align-items:center;gap:14px;font-size:27px;font-weight:700;background:#fff;border:3px solid var(--line);border-radius:22px;padding:12px 18px;transition:background .2s,border-color .2s}
+.chk i{width:40px;height:40px;border-radius:12px;border:3px solid var(--char-300);display:grid;place-items:center;flex:none;color:transparent;background:#fff}
+.chk i svg{width:28px;height:28px}
+.chk.open{background:var(--sage-50);border-color:var(--sage)}
+.chk.open i{background:var(--sage-700);border-color:var(--sage-700);color:#fff}
+.fb{padding:24px 28px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.fb h3{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--char-500);display:flex;justify-content:space-between;align-items:center}
+.fb h3 span{font-size:20px;letter-spacing:.04em;text-transform:none;color:var(--char-300)}
+.fbrow{display:grid;grid-template-columns:190px 1fr;gap:6px 14px;align-items:start;border-top:2px solid var(--line);padding-top:12px;flex:1;min-height:0}
+.fbrow .nm{grid-row:span 2;font-size:26px;white-space:nowrap;overflow:hidden;font-weight:800;outline:none;border-radius:12px;padding:6px 8px;background:var(--cream)}
+.fbrow .f{font-size:24px;font-weight:600;line-height:1.3;outline:none;border-radius:12px;padding:6px 12px;min-height:40px;display:flex;gap:10px}
+.fbrow .f::before{font-weight:800;flex:none}
+.fbrow .plus{background:var(--sage-50)}
+.fbrow .plus::before{content:"+";color:var(--sage-700)}
+.fbrow .fix{background:var(--orange-50)}
+.fbrow .fix::before{content:"→";color:var(--orange-700)}
+[contenteditable]:focus{box-shadow:0 0 0 3px var(--char-300)}
+
+/* ===========================================
+   17 HOMEWORK
+   =========================================== */
+.hw{display:grid;grid-template-columns:1fr 1fr;gap:36px;flex:1;min-height:0}
+.hw .card{padding:32px 38px;display:flex;flex-direction:column;gap:16px}
+.hw h3{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--char-500)}
+.hw .big{font-size:42px;font-weight:800;line-height:1.2}
+.hw .it{display:flex;align-items:center;gap:20px;font-size:32px;font-weight:700;line-height:1.25}
+.hw .it .disc{width:56px;height:56px;font-size:26px}
+.hw .it small{display:block;font-size:24px;font-weight:600;color:var(--char-500)}
+.hw a.btn{text-decoration:none;align-self:flex-start}
+
+/* ===========================================
+   PRESENTER CHROME (outside the slide)
+   =========================================== */
+.deck-controls{display:flex;align-items:center;gap:10px;background:rgba(43,41,40,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:14px;letter-spacing:.06em}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--orange);z-index:1001;transition:width .3s var(--ease-out)}
+.notes{position:fixed;left:20px;bottom:76px;max-width:640px;max-height:72vh;overflow:auto;background:#fff;color:var(--char);font-family:var(--font-core);font-size:17px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002;white-space:pre-line}
+.notes b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--char-500);margin-bottom:6px}
+.help{font-size:13px;color:var(--char-500);margin-top:10px;white-space:normal}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<!-- ===================== 01 · COVER ===================== -->
+<section class="slide cover" data-label="Welcome to my housewarming party!" data-stage="Stage 1 · Warm-up" data-min="0-1" data-do="Look at the photo. What do people do at a housewarming party?"
+data-notes="0–1 min · WHOLE CLASS
+Greet students as if they are guests arriving at your party: Hi! Come in, come in!
+Point at the photo. Ask: What do people usually do at a housewarming party?
+Expected answers: eat and drink, talk, look around the new home, bring a gift, meet new people, play games.
+Concept check: A housewarming party is for a new home (not a birthday or a wedding).
+Take one idea from every student. No correction yet.
+Show the two labels: pink = exact words from the book; dashed = teacher-created.
+Transition: Let's start the party! Stand up, please.">
+  <img class="logo rv d1" src="assets/logo-ise-lockup.png" alt="I Study English">
+  <div class="left">
+    <div class="tags rv d1"><span class="tag">Lesson 03</span><span class="src tc">Knowledge Basic · 60 min</span></div>
+    <h1 class="title rv d2">It's a <em>housewarming</em> party!</h1>
+    <div class="ask rv d3"><span class="disc">?</span>What do people usually do at a housewarming party?</div>
+    <div class="obj rv d4">
+      <h3>Today you will</h3>
+      <p><i data-icon="check"></i>make small talk as a host or a guest</p>
+      <p><i data-icon="check"></i>offer drinks, give compliments, ask follow-up questions</p>
+      <p><i data-icon="check"></i>ask and answer with the simple present</p>
+    </div>
+    <div class="legend rv d5"><span class="src orig" data-iconl="book">Original textbook</span><span class="src tc" data-iconl="pen">Teacher-created</span></div>
+  </div>
+  <div class="shot rv d3">
+    <figure class="ph"><img src="img/cover-party.jpg" alt="Friends talking and laughing in a kitchen at a party"></figure>
+    <div class="bubble">Come in, please!</div>
+  </div>
+</section>
+
+<!-- ===================== 02 · TPR ===================== -->
+<section class="slide" id="s-tpr" data-label="TPR: Welcome to my party!" data-stage="Stage 1 · Warm-up" data-min="1-6" data-do="Listen and do the action."
+data-notes="1–6 min · TPR · WHOLE CLASS
+Set up: the classroom door is the entrance to your new apartment. Choose one wall as the window.
+ROUND 1 (model, 2 min): reveal one command at a time (tap or 1–5). Say it and DO the action; students copy.
+1 Come in, please! → walk towards the party area (seated: beckon with the hand)
+2 Have a seat! → sit down (seated: sit up straight, hands on knees)
+3 Would you like a drink? → mime taking a glass and say Yes, please! / Thank you!
+4 Look at the view! → point at the window and say Wow!
+5 Thank you for coming! → wave or shake hands in the air
+ROUND 2 (3 min): press Random command. Say it WITHOUT gestures. Speed up. Then let one student give the commands.
+Quick check: can each student respond correctly to at least four commands?
+Seated alternatives are under every card: never force anyone to stand.
+Bridge: Great! Now, what do we actually SAY when guests arrive?">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Warm-up · TPR</span><span class="src tc" data-iconl="pen">Teacher-created</span></div><h2 class="t rv d2">Welcome to <em>my party!</em></h2></div>
+      <button class="timer rv d1" data-sec="300" aria-label="5-minute timer"><span data-icon="timer" style="display:inline-flex;width:38px;height:38px"></span><span>5:00</span></button>
+    </div>
+    <div class="cmds rv d3">
+      <button class="card cmd tap"><span class="n">1</span><span class="art" style="background:var(--pink-50);color:var(--pink-700)" data-icon="door"></span><p>Come in, please!</p><small>Seated: beckon with your hand</small></button>
+      <button class="card cmd tap"><span class="n">2</span><span class="art" style="background:var(--sage-50);color:var(--sage-700)" data-icon="sofa"></span><p>Have a seat!</p><small>Seated: sit up straight</small></button>
+      <button class="card cmd tap"><span class="n">3</span><span class="art" style="background:var(--orange-50);color:var(--orange-700)" data-icon="glass"></span><p>Would you like a drink?</p><small>Mime a glass: “Yes, please!”</small></button>
+      <button class="card cmd tap"><span class="n">4</span><span class="art" style="background:var(--pink-50);color:var(--pink-700)" data-icon="view"></span><p>Look at the view!</p><small>Point at the window: “Wow!”</small></button>
+      <button class="card cmd tap"><span class="n">5</span><span class="art" style="background:var(--sage-50);color:var(--sage-700)" data-icon="hand"></span><p>Thank you for coming!</p><small>Wave or shake hands in the air</small></button>
+    </div>
+    <div class="tpr-bar rv d4">
+      <div class="rounds"><span><b>Round 1</b> · Watch and copy</span><span><b>Round 2</b> · Listen and do</span></div>
+      <div class="actions"><button class="btn dark" data-do="rand"><span data-icon="shuffle" style="display:inline-flex;width:30px;height:30px"></span>Random command</button><button class="btn" data-do="all">Show all</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 · MEET THE CHARACTERS ===================== -->
+<section class="slide" data-label="Meet Alex, Jane and Emily" data-stage="Stage 2 · Dialogue" data-min="6-8" data-do="Predict: what might they say to each other?"
+data-notes="6–8 min · SET THE SCENE
+Say: Alex has moved into a new apartment. Jane and Emily are visiting.
+Ask: Who is the host? (Alex) Who are the guests? (Jane and Emily)
+Prediction: What might they say to each other? Take 1–2 ideas per student.
+Expected: Thank you for inviting us. / Your home is nice. / Would you like a drink? / Why did you move?
+Write two or three predictions on the board; check them after reading the dialogue.
+Characters are teacher illustrations based on the names in the textbook dialogue.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Context</span><span class="src tc" data-iconl="pen">Teacher-created scene</span></div><h2 class="t rv d2">Meet Alex, <em>Jane and Emily</em></h2></div>
+    </div>
+    <div class="meet">
+      <figure class="ph rv d2"><img src="img/apartment-living.jpg" alt="A bright modern living room with wooden furniture"><figcaption><span data-icon="home" style="display:inline-flex"></span>Alex's new apartment</figcaption></figure>
+      <div class="meet-r">
+        <div class="cast rv d3">
+          <div class="card person"><span class="av" data-av="alex"></span><b>Alex</b><span style="background:var(--sage-50);color:var(--sage-700)">Host</span></div>
+          <div class="card person"><span class="av" data-av="jane"></span><b>Jane</b><span style="background:var(--pink-50);color:var(--pink-700)">Guest</span></div>
+          <div class="card person"><span class="av" data-av="emily"></span><b>Emily</b><span style="background:var(--orange-50);color:var(--orange-700)">Guest</span></div>
+        </div>
+        <p class="ctx rv d4">Alex has moved into a new apartment. Jane and Emily are visiting.</p>
+        <div class="predict rv d5"><span class="disc">?</span>What might they say to each other?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 · ORIGINAL DIALOGUE ===================== -->
+<section class="slide" data-label="Original dialogue" data-stage="Stage 2 · Dialogue" data-min="8-14" data-do="Read in roles. Then swap roles and read again."
+data-notes="8–14 min · READING IN ROLES
+Source: Pre Get Up To Speed 1, Lesson 03, page 23, Section 4. Wording is exactly as in the book: do not add or change lines.
+1) Read it once yourself (or play the book audio if you have it). Check the predictions from the last slide.
+2) Assign roles:
+4 students: Alex, Jane, Emily + 1 observer who listens for the drink offer and the compliments; rotate for the second reading.
+3 students: one role each; swap.
+2 students: you read Alex; they read Jane and Emily; swap.
+1 student: you read two roles; the student reads the third; swap.
+3) Second reading: rotate roles. Encourage eye contact: read, look up, say.
+Pronunciation watch: impressed /ɪmˈprest/, favorite, actually.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Dialogue</span><span class="src orig" data-iconl="book">Original textbook · p.23 · Section 4</span></div><h2 class="t rv d2">At Alex's <em>housewarming party</em></h2></div>
+      <button class="timer rv d1" data-sec="360" aria-label="6-minute timer"><span data-icon="timer" style="display:inline-flex;width:38px;height:38px"></span><span>6:00</span></button>
+    </div>
+    <div class="dlg rv d3">
+      <div class="ln jane"><span class="av" data-av="jane"></span><span class="nm">Jane</span><p class="bub">Thank you for inviting us to your housewarming party, Alex.</p></div>
+      <div class="ln emily"><span class="av" data-av="emily"></span><span class="nm">Emily</span><p class="bub">Your new home is lovely, and everything looks so modern.</p></div>
+      <div class="ln alex r"><span class="av" data-av="alex"></span><span class="nm">Alex</span><p class="bub">I’m just happy you came. Would you like a drink?</p></div>
+      <div class="ln jane"><span class="av" data-av="jane"></span><span class="nm">Jane</span><p class="bub">Just some water, please.</p></div>
+      <div class="ln emily"><span class="av" data-av="emily"></span><span class="nm">Emily</span><p class="bub">I’m impressed by the view.</p></div>
+      <div class="ln alex r"><span class="av" data-av="alex"></span><span class="nm">Alex</span><p class="bub">Yes, it’s my favorite part, too.</p></div>
+      <div class="ln jane"><span class="av" data-av="jane"></span><span class="nm">Jane</span><p class="bub">Could you tell me more about why you moved?</p></div>
+      <div class="ln alex r"><span class="av" data-av="alex"></span><span class="nm">Alex</span><p class="bub">Well, I’m actually closer to my work now.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 · COMPREHENSION + NOTICING ===================== -->
+<section class="slide" data-label="Comprehension and noticing" data-stage="Stage 2 · Dialogue" data-min="14-16" data-do="Answer the questions. Then find the phrase for each job."
+data-notes="14–16 min · COMPREHENSION + NOTICING
+Questions 1–3 are the textbook's comprehension questions (p.23); answers are the teacher's key. Tap or press 1–3 to reveal.
+1 Where are they? → At Alex's housewarming party.
+2 Why did Alex move? → To be closer to work.
+3 What does Emily think of the apartment? → She thinks it is lovely and modern and likes the view.
+Note: Why did Alex move? is past simple. Keep it, but don't teach the past here; today's practice uses the present simple.
+Noticing (press 4–7): students find each phrase in the dialogue BEFORE you reveal it. Each student finds one.
+4 Thanking → Thank you for inviting us…
+5 Offering a drink → Would you like a drink?
+6 Complimenting the home → Your new home is lovely… / I'm impressed by the view.
+7 Asking about the move → Could you tell me more about why you moved?
+Bridge: Now you know what people say. Let's practise choosing the right expression.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Dialogue</span><span class="src orig" data-iconl="book">Questions · p.23</span><span class="src tc" data-iconl="pen">Answer key + noticing</span></div><h2 class="t rv d2">Check and <em>notice</em></h2></div>
+    </div>
+    <div class="cn">
+      <div class="col">
+        <h3 class="rv d2">Comprehension</h3>
+        <button class="card qa tap rv d2"><span class="q"><span class="disc sm">1</span>Where are they?</span><span class="a">At Alex's housewarming party.</span></button>
+        <button class="card qa tap rv d3"><span class="q"><span class="disc sm">2</span>Why did Alex move?</span><span class="a">To be closer to work.</span></button>
+        <button class="card qa tap rv d4"><span class="q"><span class="disc sm">3</span>What does Emily think of the apartment?</span><span class="a">She thinks it is lovely and modern and likes the view.</span></button>
+      </div>
+      <div class="col">
+        <h3 class="rv d2">Find the phrase</h3>
+        <button class="card notice tap rv d3" style="--c:var(--pink);--bg:var(--pink-50)"><span class="lab">Thanking the host</span><span class="ph2">“Thank you for inviting us…”</span><span class="hint">Tap to check</span></button>
+        <button class="card notice tap rv d3" style="--c:var(--orange);--bg:var(--orange-50)"><span class="lab">Offering a drink</span><span class="ph2">“Would you like a drink?”</span><span class="hint">Tap to check</span></button>
+        <button class="card notice tap rv d4" style="--c:var(--sage);--bg:var(--sage-50)"><span class="lab">Complimenting the home</span><span class="ph2">“Your new home is lovely…” · “I’m impressed by the view.”</span><span class="hint">Tap to check</span></button>
+        <button class="card notice tap rv d5" style="--c:var(--char-500);--bg:var(--cream-2)"><span class="lab">Asking about the move</span><span class="ph2">“Could you tell me more about why you moved?”</span><span class="hint">Tap to check</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 · FUNCTIONAL PHRASES ===================== -->
+<section class="slide" data-label="Functional phrases" data-stage="Stage 3 · Functional language" data-min="16-20" data-do="Match each phrase with its job: “A is number …”"
+data-notes="16–20 min · MATCHING (pairs, or student + teacher)
+Students match phrases A–E with functions 1–5 and say: A is number 3, because… Discuss first, then reveal (tap or keys 1–5).
+Key: A Thank you for inviting us → Thanking (1). B Would you like a drink? → Offering (3). C Your new home is lovely → Complimenting (5). D I'm impressed by the view → Expressing admiration (2). E Could you tell me more about why you moved? → Requesting details (4).
+CCQs:
+Is Would you like…? an offer or an order? → An offer.
+Is I'm impressed by… positive or negative? → Positive.
+Do we say Could you tell me more… to be polite or rude? → Polite.
+Drill each phrase chorally once, then individually.
+Phrases come from the textbook dialogue; the matching task is teacher-created.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Functional language</span><span class="src tc" data-iconl="pen">Teacher-created task · phrases from p.23</span></div><h2 class="t rv d2">What's the <em>job</em> of each phrase?</h2></div>
+    </div>
+    <div class="bank rv d2">
+      <span class="fn"><i>1</i>thanking</span><span class="fn"><i>2</i>expressing admiration</span><span class="fn"><i>3</i>offering</span><span class="fn"><i>4</i>requesting details</span><span class="fn"><i>5</i>complimenting</span>
+    </div>
+    <div class="match">
+      <button class="card mrow tap rv d2"><span class="disc">A</span><p>Thank you for inviting us.</p><span class="fn-a" style="background:var(--pink-50);color:var(--pink-700)">1 · Thanking</span></button>
+      <button class="card mrow tap rv d3"><span class="disc">B</span><p>Would you like a drink?</p><span class="fn-a" style="background:var(--orange-50);color:var(--orange-700)">3 · Offering</span></button>
+      <button class="card mrow tap rv d3"><span class="disc">C</span><p>Your new home is lovely.</p><span class="fn-a" style="background:var(--sage-50);color:var(--sage-700)">5 · Complimenting</span></button>
+      <button class="card mrow tap rv d4"><span class="disc">D</span><p>I'm impressed by the view.</p><span class="fn-a" style="background:var(--pink-50);color:var(--pink-700)">2 · Expressing admiration</span></button>
+      <button class="card mrow tap rv d5"><span class="disc">E</span><p>Could you tell me more about why you moved?</p><span class="fn-a" style="background:var(--cream-2);color:var(--char)">4 · Requesting details</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 · SAY THE RIGHT THING ===================== -->
+<section class="slide" id="s-flash" data-label="Say the right thing!" data-stage="Stage 3 · Functional language" data-min="20-24" data-do="Read the situation. Say a phrase out loud, then check."
+data-notes="20–24 min · SITUATION FLASHCARDS (retrieval, no reading)
+Go back to slide 6? No: students answer from memory.
+For each card: read the situation, students say a phrase, THEN press Reveal (or 1). Next ▶ / ◀ Back change the card.
+Possible answers:
+1 A guest arrives → Come in, please! / Thank you for coming! (guest: Thank you for inviting us.)
+2 A guest looks thirsty → Would you like a drink? (reply: Just some water, please.)
+3 You like someone's apartment → Your new home is lovely. / Everything looks so modern.
+4 You admire a beautiful view → I'm impressed by the view.
+5 You want to know why someone moved → Could you tell me more about why you moved?
+Accept any polite, appropriate phrase. Push for a reply too: each student says the phrase, the next student responds.
+1 student: you give the situation, they answer; then swap.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Functional language</span><span class="src tc" data-iconl="pen">Teacher-created</span></div><h2 class="t rv d2">Say the <em>right thing!</em></h2></div>
+      <div class="actions rv d1" style="margin-bottom:10px"><button class="btn" data-do="fprev">◀ Back</button><button class="btn dark" data-do="fnext">Next ▶</button></div>
+    </div>
+    <div class="card flash rv d3">
+      <div class="side"><span class="big" data-fic></span><span class="of" data-fof>Situation 1 of 5</span><span class="dots" data-fdots></span></div>
+      <div class="main">
+        <p class="sit" data-fsit></p>
+        <button class="say tap"><span class="lab">You can say</span><span class="hint">Say it first… then tap to check.</span><p data-fans></p></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 · PRONUNCIATION ===================== -->
+<section class="slide" data-label="Pronunciation station" data-stage="Stage 4 · Pronunciation + role-play" data-min="24-26" data-do="Listen, repeat from the end (backchain), then practise in pairs."
+data-notes="24–26 min · PRONUNCIATION
+Bold = stressed words. Pink underline = the main stress. Arrows = intonation.
+1) Model each sentence twice. Exaggerate the stress and a warm, friendly voice.
+2) Tap a sentence (or 1–3) to show the backchain. Students repeat each chunk after you, from the END: drink? → a drink? → like a drink? → Would you like a drink?
+3) Pairs: A says the sentence, B checks the stress and the arrow. Swap.
+Intonation: polite offers and requests (Would you…? Could you…?) usually rise at the end ↗. A statement / compliment falls ↘.
+Watch: Would you → /wʊdʒə/ in fast speech; lovely = LOVE-ly (2 syllables).">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Pronunciation</span><span class="src tc" data-iconl="pen">Teacher-created</span></div><h2 class="t rv d2">Pronunciation <em>station</em></h2></div>
+      <div class="pkey rv d1" style="margin-bottom:14px"><span><b style="color:var(--char)">bold</b> = stressed</span><span><b class="main">underline</b> = main stress</span></div>
+    </div>
+    <div class="pron">
+      <button class="card prow tap rv d2"><span class="line"><span class="s">Would you <b>like</b> a <b class="main">drink</b>?</span><span class="tone" data-tone="up"></span></span><span class="chain"><span>drink?</span><em>→</em><span>a drink?</span><em>→</em><span>like a drink?</span><em>→</em><span>Would you like a drink?</span></span></button>
+      <button class="card prow tap rv d3"><span class="line"><span class="s">Your <b>new</b> <b>home</b> is <b class="main">love</b>ly.</span><span class="tone" data-tone="down"></span></span><span class="chain"><span>lovely.</span><em>→</em><span>is lovely.</span><em>→</em><span>new home is lovely.</span><em>→</em><span>Your new home is lovely.</span></span></button>
+      <button class="card prow tap rv d4"><span class="line"><span class="s">Could you <b>tell</b> me <b>more</b> about <b>why</b> you <b class="main">moved</b>?</span><span class="tone" data-tone="up"></span></span><span class="chain"><span>moved?</span><em>→</em><span>why you moved?</span><em>→</em><span>more about why you moved?</span><em>→</em><span>Could you tell me more about why you moved?</span></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09 · STORYBOARD ===================== -->
+<section class="slide" data-label="Guided storyboard role-play" data-stage="Stage 4 · Pronunciation + role-play" data-min="26-31" data-do="Fill the empty speech bubbles out loud. Swap host and guest."
+data-notes="26–31 min · GUIDED ROLE-PLAY (pairs)
+Source: Pre Get Up To Speed 1, p.23, Section 5 Story Board (Look at the situation and complete the conversation). Pictures are from the book.
+Situation 01 (2 min): the host says We're so happy you came to our party. Would you like anything? Students fill the empty bubbles: one guest thanks the host, one answers the offer, then adds a follow-up.
+Situation 02 (2 min): the guest says Your apartment is beautiful! It has such a lovely night view! The host responds and adds one detail.
+Rotate host and guest after each situation (1 min). Don't write a full script: speak.
+Example answers (tap or 1–2) are teacher-created; accept any appropriate answer.
+1 student: you play the other characters.
+Bridge: You can talk politely now. Next: describing homes and everyday life accurately.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Role-play</span><span class="src orig" data-iconl="book">Original textbook · p.23 · Section 5</span></div><h2 class="t rv d2">Complete the <em>conversation</em></h2></div>
+      <button class="timer rv d1" data-sec="120" aria-label="2-minute timer"><span data-icon="timer" style="display:inline-flex;width:38px;height:38px"></span><span>2:00</span></button>
+    </div>
+    <div class="sb">
+      <div class="card panel rv d2">
+        <div class="pic"><span class="rib" style="background:var(--pink-700)">Situation.01</span><img src="img/storyboard-1.png" alt="Textbook cartoon: a host at a housewarming party offers guests something; two speech bubbles are empty"></div>
+        <p class="task">Welcome guests and offer refreshments.</p>
+        <button class="eg tap"><span class="lab">Example answers · teacher-created</span><p><b>Guest 1:</b> Thank you for inviting us! Your place is great. <b>Guest 2:</b> Just some juice, please. Is this your new sofa?</p></button>
+      </div>
+      <div class="card panel rv d3">
+        <div class="pic"><span class="rib" style="background:var(--sage-700)">Situation.02</span><img src="img/storyboard-2.png" alt="Textbook cartoon: a guest compliments the apartment's night view through a big window"></div>
+        <p class="task">Compliment the apartment and discuss the view.</p>
+        <button class="eg tap"><span class="lab">Example answer · teacher-created</span><p><b>Host:</b> Thank you! It's my favorite part, too. I watch the city lights every evening.</p></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10 · GRAMMAR DISCOVERY ===================== -->
+<section class="slide" id="s-gram" data-label="Grammar discovery" data-stage="Stage 5 · Simple present" data-min="31-35" data-do="Look at the verbs. Which subjects take -s?"
+data-notes="31–35 min · GUIDED DISCOVERY
+Examples are from the textbook Grammar Note (p.22). Verbs in orange.
+1) Ask: Which subjects take a verb ending in -s? Students look first. Press Subjects to highlight them.
+Elicit: Why looks and seems, but not likes after I? → apartment / room / place / mother = he, she, it.
+2) Reveal the rule (tap or 1).
+3) Reveal the question forms (tap or 2). Model: Where do you live? → I live near my office. Does she live near here? → Yes, she does. / No, she doesn't.
+Keep it short (grammar for speaking, not a lecture). Common errors: She live…, Does she lives…?
+The question forms are teacher-created examples.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Grammar</span><span class="src orig" data-iconl="book">Examples · Grammar Note p.22</span></div><h2 class="t rv d2">How do we describe <em>our homes?</em></h2></div>
+      <button class="btn rv d1" data-do="subj" style="margin-bottom:10px">Subjects</button>
+    </div>
+    <div class="gd">
+      <div class="ex rv d2">
+        <p><u>I</u> <b>like</b> the view.</p>
+        <p><u>Your new apartment</u> <b>looks</b> nice.</p>
+        <p><u>The room</u> <b>seems</b> huge!</p>
+        <p><u>The place</u> <b>feels</b> modern.</p>
+        <p><u>My mother</u> <b>lives</b> near here.</p>
+      </div>
+      <div class="gd-r">
+        <div class="ask-band rv d3"><span class="disc">?</span>Which subjects take a verb ending in -s?</div>
+        <button class="card rule tap rv d4"><span class="lab">Rule</span><span class="hint">Think first… then tap.</span><span class="body"><span class="rrow"><span class="base">I / You / We / They<small>+ base verb: like, live</small></span><span class="es">He / She / It<small>+ verb-<b>s</b>/<b>es</b>: like<b>s</b>, go<b>es</b></small></span></span></span></button>
+        <button class="card rule tap rv d5"><span class="lab">Questions <span class="src tc" style="font-size:18px;margin-left:10px;letter-spacing:.04em">Teacher-created</span></span><span class="hint">Tap to show question forms.</span><span class="body"><span class="qf">Where <b>do</b> you live?</span><span class="qf"><b>Does</b> she live near here?</span></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 11 · SENTENCE BUILDING ===================== -->
+<section class="slide" id="s-build" data-label="Sentence building" data-stage="Stage 5 · Simple present" data-min="35-42" data-do="Write in your book. Compare with a partner. Check."
+data-notes="35–42 min · TEXTBOOK EXERCISE p.22, Section 3
+1) Students write the answers in the book (4 min). Fast finishers: say each sentence about their own home.
+2) Compare in pairs (1 min). 3) Check (2 min): tap a sentence (or 1–8) to reveal, or Show all.
+Answer key: 1 feels 2 drive 3 goes 4 looks 5 likes 6 seem 7 move 8 looks
+Ask why for 3 (go → goes: -es after o) and 6 (You → no -s).
+Quick oral check (if time): Where do you live? What do you like about your home? Does your neighborhood have a park?">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Grammar</span><span class="src orig" data-iconl="book">Original textbook · p.22 · Section 3</span></div><h2 class="t rv d2">Sentence <em>building</em></h2></div>
+      <div class="actions rv d1" style="margin-bottom:10px"><button class="btn" data-do="showall">Show all</button><button class="timer" data-sec="240" aria-label="4-minute timer"><span data-icon="timer" style="display:inline-flex;width:38px;height:38px"></span><span>4:00</span></button></div>
+    </div>
+    <div class="sbld rv d3">
+      <button class="card sent tap"><span class="disc">1</span><span>Your new apartment <span class="gap"><i>feels</i></span> <span class="v">(feel)</span> so big!</span></button>
+      <button class="card sent tap"><span class="disc">5</span><span>She really <span class="gap"><i>likes</i></span> <span class="v">(like)</span> the coffee table.</span></button>
+      <button class="card sent tap"><span class="disc">2</span><span>I <span class="gap"><i>drive</i></span> <span class="v">(drive)</span> to the office from here.</span></button>
+      <button class="card sent tap"><span class="disc">6</span><span>You <span class="gap"><i>seem</i></span> <span class="v">(seem)</span> happy with the new place.</span></button>
+      <button class="card sent tap"><span class="disc">3</span><span>My brother <span class="gap"><i>goes</i></span> <span class="v">(go)</span> to school down the street.</span></button>
+      <button class="card sent tap"><span class="disc">7</span><span>I <span class="gap"><i>move</i></span> <span class="v">(move)</span> every two years for my job.</span></button>
+      <button class="card sent tap"><span class="disc">4</span><span>The view <span class="gap"><i>looks</i></span> <span class="v">(look)</span> amazing.</span></button>
+      <button class="card sent tap"><span class="disc">8</span><span>Your home <span class="gap"><i>looks</i></span> <span class="v">(look)</span> beautiful.</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 12 · ASK AND ANSWER ===================== -->
+<section class="slide" data-label="Ask and answer" data-stage="Stage 6 · Listening + speaking" data-min="42-44" data-do="Ask your partner. Answer with a full sentence."
+data-notes="42–44 min · SPEAKING EXTENSION (teacher-created)
+Pairs ask and answer all four questions. Answers must be full present-simple sentences (I live…, not just Thu Duc).
+Tap a card (or 1–4) to show an example answer only if students are stuck.
+Extra: after each answer, the partner asks one follow-up: Why? / Do you like it? / How long does it take?
+Monitor for he/she/it -s when students report back: Linh lives in District 3. She takes the bus to work.
+1 student: you ask, then the student asks you.
+Timing note: the prompt suggested 3 + 5 minutes for slides 12–13, which would make the lesson 63 minutes. This slide is 2 minutes and the listening 3 minutes, to keep Stage 6 inside 42–47 as in the plan.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Speaking</span><span class="src tc" data-iconl="pen">Teacher-created</span></div><h2 class="t rv d2">Ask and <em>answer</em></h2></div>
+      <button class="timer rv d1" data-sec="120" aria-label="2-minute timer"><span data-icon="timer" style="display:inline-flex;width:38px;height:38px"></span><span>2:00</span></button>
+    </div>
+    <div class="aa">
+      <button class="card aq tap rv d2"><span class="q"><span class="ic" data-icon="pin"></span>Where do you live?</span><span class="a">“I live in District 3, near my office.”</span></button>
+      <button class="card aq tap rv d3"><span class="q"><span class="ic" data-icon="heart"></span>What do you like about your home?</span><span class="a">“I like the big window. My room feels bright.”</span></button>
+      <button class="card aq tap rv d4"><span class="q"><span class="ic" data-icon="tree"></span>Does your neighborhood have a park?</span><span class="a">“Yes, it does. It has a small park near the market.”</span></button>
+      <button class="card aq tap rv d5"><span class="q"><span class="ic" data-icon="bus"></span>How do you get to work?</span><span class="a">“I take the bus. It takes about 20 minutes.”</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 13 · LISTENING CHECK ===================== -->
+<section class="slide" id="s-lis" data-label="Listening check" data-stage="Stage 6 · Listening + speaking" data-min="44-47" data-do="Listen to the recording. Circle True or False."
+data-notes="44–47 min · LISTENING (textbook p.24, Section 6A)
+Play the ORIGINAL textbook recording once. Students circle True or False in the book.
+On screen: tap True or False to record what the class decided. These buttons do NOT mark answers right or wrong: this deck has no answer key because the recording and transcript were not supplied. Check the answers against the audio / teacher's book.
+Play a second time only if most students are unsure.
+NO AUDIO? Press No audio? → Plan B: students perform Alex's dialogue again (slide 4), then each student writes and asks two present-simple questions for Alex (Where do you work? Do you like your neighborhood?). Do NOT present the dialogue as the textbook's listening recording.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Listening</span><span class="src orig" data-iconl="book">Original textbook · p.24 · Section 6A</span></div><h2 class="t rv d2">Listening <em>check</em></h2></div>
+      <div class="actions rv d1" style="margin-bottom:10px"><button class="btn" data-do="planb">No audio?</button></div>
+    </div>
+    <div class="lis">
+      <div class="tf rv d2">
+        <div class="card tfrow"><span class="disc">1</span><p>The woman is moving soon.</p><span class="tfb"><button>True</button><button>False</button></span></div>
+        <div class="card tfrow"><span class="disc">2</span><p>The woman lives in a house.</p><span class="tfb"><button>True</button><button>False</button></span></div>
+        <div class="card tfrow"><span class="disc">3</span><p>The man and woman live together.</p><span class="tfb"><button>True</button><button>False</button></span></div>
+        <div class="card tfrow"><span class="disc">4</span><p>The apartment is in a good location.</p><span class="tfb"><button>True</button><button>False</button></span></div>
+      </div>
+      <div class="lis-side rv d3">
+        <div class="card audio"><span class="ic" data-icon="ear"></span><p><b>Teacher plays the textbook audio.</b></p><p>Tap True or False to show the class's answer. Check against the recording.</p></div>
+      </div>
+    </div>
+    <div class="planb">
+      <div class="card"><span class="src tc" data-iconl="pen" style="align-self:flex-start">Plan B · teacher-created</span><h3>Perform Alex's dialogue again</h3><p>New roles, no reading if you can: look up and say it.</p><button class="btn dark" data-do="go4" style="align-self:flex-start">Go to the dialogue (slide 4)</button><p class="warn">This is a speaking replacement, not the textbook's listening recording.</p></div>
+      <div class="card"><h3>Write two questions for Alex</h3><p>Use the simple present. Then ask a partner, who answers as Alex.</p><p style="font-style:italic;color:var(--char)">Where do you work?<br>Do you like your neighborhood?</p><button class="btn" data-do="planb" style="align-self:flex-start">Back to listening</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 14 · FINAL CHALLENGE ===================== -->
+<section class="slide" data-label="Final challenge: my housewarming party!" data-stage="Stage 7 · Final task" data-min="47-49" data-do="Choose a role. Plan what you will say (no full script!)."
+data-notes="47–49 min · PREPARATION (2 min)
+Scenario: You have moved into a new apartment. Tonight, you are hosting a small housewarming party!
+Read the two roles together. Students choose or you assign roles; they prepare notes only (no full script).
+Push the target language: Would you like…? / I'm impressed by… / Could you tell me more about…? Teaching priority = language in action, not verb drills.
+4 students: two host–guest pairs. 3 students: one host, two guests. 2 students: one pair. 1 student: you are the guest first, then swap.
+Next slide: secret missions add a twist.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Final task</span><span class="src tc" data-iconl="pen">Teacher-created</span></div><h2 class="t rv d2">My <em>housewarming party!</em></h2></div>
+      <button class="timer rv d1" data-sec="120" aria-label="2-minute timer"><span data-icon="timer" style="display:inline-flex;width:38px;height:38px"></span><span>2:00</span></button>
+    </div>
+    <div class="fc">
+      <figure class="ph rv d2"><img src="img/apartment-view.jpg" alt="A sunny apartment living room with a big window and a city view"><p class="scn">You have moved into a new apartment. Tonight, you are hosting a small housewarming party!</p></figure>
+      <div class="roles">
+        <div class="card role rv d3" style="--c:var(--sage);--c2:var(--sage-700);--bg:var(--sage-50)"><h3><i data-icon="home"></i>HOST</h3><ul style="display:flex;flex-direction:column;gap:14px">
+          <li><span data-icon="check" style="display:inline-flex"></span>Welcome guests</li>
+          <li><span data-icon="check" style="display:inline-flex"></span>Offer food and drinks</li>
+          <li><span data-icon="check" style="display:inline-flex"></span>Talk about your apartment</li>
+          <li><span data-icon="check" style="display:inline-flex"></span>Answer questions</li>
+          <li><span data-icon="check" style="display:inline-flex"></span>Ask questions back</li></ul></div>
+        <div class="card role rv d4" style="--c:var(--pink);--c2:var(--pink-700);--bg:var(--pink-50)"><h3><i data-icon="gift"></i>GUEST</h3><ul style="display:flex;flex-direction:column;gap:14px">
+          <li><span data-icon="check" style="display:inline-flex"></span>Thank the host</li>
+          <li><span data-icon="check" style="display:inline-flex"></span>Compliment the apartment</li>
+          <li><span data-icon="check" style="display:inline-flex"></span>Accept or decline offers</li>
+          <li><span data-icon="check" style="display:inline-flex"></span>Ask about the location and neighborhood</li>
+          <li><span data-icon="check" style="display:inline-flex"></span>Ask follow-up questions</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 15 · SECRET MISSION CARDS ===================== -->
+<section class="slide" id="s-mis" data-label="Secret mission cards" data-stage="Stage 7 · Final task" data-min="49-57" data-do="Read your card privately. Talk for 3 minutes. Swap."
+data-notes="49–57 min · ROLE-PLAY WITH SECRET MISSIONS (8 min)
+Private reveal: ask everyone except one student to look away; tap that student's card (or press 1–4) to flip it, they read it, tap again to hide. Repeat. Hide all closes every card. Reshuffle mixes the missions behind the numbers (use before each round).
+Hosts find a guest. Each pair talks for 3 minutes (timer: tap or T).
+Round 1 (3 min) → Swap roles, Reshuffle → Round 2 (3 min) → 2 min: new partners (if 4 students) and feedback.
+Success criteria (on screen): 3 functional expressions, 2 appropriate questions, 2 relevant answers, mostly accurate simple-present verbs.
+Monitor: note 2 good phrases and 2 errors per student for the exit ticket feedback. Don't interrupt.
+1 student: you are the guest, then swap. Mission texts are teacher-created.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Final task</span><span class="src tc" data-iconl="pen">Teacher-created</span></div><h2 class="t rv d2">Secret <em>missions</em></h2></div>
+      <div class="actions rv d1" style="margin-bottom:10px"><span class="round" data-round>Round <b>1</b></span><button class="btn sm" data-do="swap">Swap roles ▶</button><button class="timer" data-sec="180" aria-label="3-minute timer"><span data-icon="timer" style="display:inline-flex;width:38px;height:38px"></span><span>3:00</span></button></div>
+    </div>
+    <div class="mis rv d2" data-missions></div>
+    <div class="mis-bar rv d3">
+      <div class="crit"><span data-iconl="check">3 functional expressions</span><span data-iconl="check">2 questions</span><span data-iconl="check">2 answers</span><span data-iconl="check">Simple-present verbs</span></div>
+      <div class="actions"><button class="btn sm" data-do="hide">Hide all</button><button class="btn sm dark" data-do="shuffle"><span data-icon="shuffle" style="display:inline-flex;width:26px;height:26px"></span>Reshuffle</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 16 · EXIT TICKET ===================== -->
+<section class="slide" data-label="Exit ticket" data-stage="Stage 8 · Exit ticket" data-min="57-60" data-do="Say or write your three sentences. Then tick what you can do."
+data-notes="57–60 min · EXIT TICKET (individual)
+Each student says or writes: 1 a welcoming expression, 2 a question about someone's home, 3 a simple-present sentence with he / she / it.
+Examples: Welcome to my home! / Do you like this neighborhood? / My brother lives near here.
+Self-assessment: students tap the can-do statements they feel confident about (tap again to untick).
+Teacher feedback: type in the panel while they speak (click a box to type): + one positive observation, → one specific correction per learner. Names are editable. (Typing does not trigger slide shortcuts.)
+Close: Thank you for coming to my party!">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Exit ticket</span><span class="src tc" data-iconl="pen">Teacher-created</span></div><h2 class="t rv d2">Before you <em>leave…</em></h2></div>
+      <button class="timer rv d1" data-sec="180" aria-label="3-minute timer"><span data-icon="timer" style="display:inline-flex;width:38px;height:38px"></span><span>3:00</span></button>
+    </div>
+    <div class="xt">
+      <div class="xt-l">
+        <div class="card xp rv d2"><span class="disc">1</span><p>Welcome a guest.<small>e.g. Welcome to my home!</small></p></div>
+        <div class="card xp rv d3"><span class="disc">2</span><p>Ask a question about someone's home.<small>e.g. Do you like this neighborhood?</small></p></div>
+        <div class="card xp rv d4"><span class="disc">3</span><p>Say a sentence with he / she / it.<small>e.g. My brother lives near here.</small></p></div>
+        <div class="self rv d5">
+          <button class="chk tap"><i data-icon="check"></i>I can welcome a guest.</button>
+          <button class="chk tap"><i data-icon="check"></i>I can offer a drink.</button>
+          <button class="chk tap"><i data-icon="check"></i>I can give a compliment.</button>
+          <button class="chk tap"><i data-icon="check"></i>I can use he/she/it + -s.</button>
+        </div>
+      </div>
+      <div class="card fb rv d3">
+        <h3>Teacher feedback <span>click a box to type</span></h3>
+        <div class="fbrow"><div class="nm" contenteditable="true" spellcheck="false">Learner 1</div><div class="f plus" contenteditable="true"></div><div class="f fix" contenteditable="true"></div></div>
+        <div class="fbrow"><div class="nm" contenteditable="true" spellcheck="false">Learner 2</div><div class="f plus" contenteditable="true"></div><div class="f fix" contenteditable="true"></div></div>
+        <div class="fbrow"><div class="nm" contenteditable="true" spellcheck="false">Learner 3</div><div class="f plus" contenteditable="true"></div><div class="f fix" contenteditable="true"></div></div>
+        <div class="fbrow"><div class="nm" contenteditable="true" spellcheck="false">Learner 4</div><div class="f plus" contenteditable="true"></div><div class="f fix" contenteditable="true"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 17 · HOMEWORK ===================== -->
+<section class="slide" data-label="Homework" data-stage="After class" data-min="" data-do="Do the online practice, then write your dialogue."
+data-notes="HOMEWORK (after class)
+1) Optional online practice: practice.html in this folder (flashcards, complete the sentence, unjumble). It works on a phone.
+2) Writing: a six-line dialogue between a host and a guest, with two questions and two answers in the simple present. Students can type it on the practice page and copy it to send to you.
+3) Textbook: Section 2 Vocatree (synonyms and antonyms of large and modern) and Section 8 Situational Use (p.22 and p.25). Section 9 Fun Facts is an optional speaking extension next class.
+Next lesson sneak peek (p.25): What kind of music do you like?">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Homework</span></div><h2 class="t rv d2">After the <em>party</em></h2></div>
+    </div>
+    <div class="hw">
+      <div class="card rv d2">
+        <h3>Writing <span class="src tc" style="font-size:18px;margin-left:8px" data-iconl="pen">Teacher-created</span></h3>
+        <p class="big">Write a six-line dialogue between a host and a guest.</p>
+        <div class="it"><span class="disc">2</span><span>questions in the simple present<small>Where do you work? / Does your sister live here?</small></span></div>
+        <div class="it"><span class="disc">2</span><span>answers in the simple present<small>I work downtown. / Yes, she lives on the 5th floor.</small></span></div>
+        <h3 style="margin-top:10px">Textbook <span class="src orig" style="font-size:18px;margin-left:8px" data-iconl="book">Original textbook</span></h3>
+        <div class="it" style="font-size:28px"><span>Section 2 Vocatree (large, modern) · Section 8 Situational Use</span></div>
+      </div>
+      <div class="card rv d3">
+        <h3>Optional practice online <span class="src tc" style="font-size:18px;margin-left:8px" data-iconl="pen">Teacher-created</span></h3>
+        <div class="it"><span class="disc" style="background:var(--pink)">1</span><span>Flashcards<small>the five functional phrases</small></span></div>
+        <div class="it"><span class="disc" style="background:var(--sage)">2</span><span>Complete the sentence<small>simple-present verb forms</small></span></div>
+        <div class="it"><span class="disc" style="background:var(--orange)">3</span><span>Unjumble<small>polite questions and responses</small></span></div>
+        <a class="btn dark" href="practice.html" target="_blank" rel="noopener">Open practice page ▶</a>
+      </div>
+    </div>
+  </div>
+  <img class="sticker" src="assets/khang-02-laptop.png" alt="" style="right:100px;top:40px;height:140px">
+</section>
+
+</div>
+</div>
+
+<!-- Presenter chrome -->
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 17</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="notesBtn" aria-label="Toggle teacher notes">NOTES</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle">Notes</b><div id="notesText"></div><div class="help">← → or Space: slides · 1–9: reveal · T: timer · R: reset slide · N: notes · F: full screen</div></div>
+
+<script>
+/* ===========================================
+   ICONS (line drawings, work offline)
+   =========================================== */
+var ICON = {
+  door:'<path d="M3 21h18M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M14 12.5v.01" stroke-width="2.6"/>',
+  sofa:'<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2M20 18v2"/>',
+  glass:'<path d="M6 3h12l-1.6 16.2a2 2 0 0 1-2 1.8H9.6a2 2 0 0 1-2-1.8z"/><path d="M6.7 10h10.6"/>',
+  view:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M6 21v-6h3v6M10 21V11h4v10M15 21v-8h3v8"/><circle cx="17" cy="7" r="1.5"/>',
+  hand:'<path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.3l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/>',
+  home:'<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  heart:'<path d="M12 20.5s-8-4.7-8-10.7A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.8c0 6-8 10.7-8 10.7z"/>',
+  truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4a1 1 0 0 0-.8-.4H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+  ear:'<path d="M6 8.5a6 6 0 1 1 12 0c0 6.5-6 6.5-6 11a3.5 3.5 0 0 1-6.5 1.5"/><path d="M15 8.5a3 3 0 0 0-6 0"/>',
+  pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+  tree:'<path d="M12 22v-6"/><path d="M12 2l6 8h-3l4 6H5l4-6H6z"/>',
+  bus:'<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8" cy="14.5" r=".6" fill="currentColor"/><circle cx="16" cy="14.5" r=".6" fill="currentColor"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  shuffle:'<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+  timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  play:'<path d="M7 4l13 8-13 8z"/>'
+};
+function svg(name,sw){return '<svg class="ico" viewBox="0 0 24 24"'+(sw?' style="stroke-width:'+sw+'"':'')+' aria-hidden="true">'+(ICON[name]||'')+'</svg>'}
+
+/* ===========================================
+   CHARACTERS (teacher illustrations, flat SVG)
+   =========================================== */
+var CAST={
+  alex:{bg:'#D7E3D2',skin:'#E2B18E',hair:'#3A2A22',shirt:'#54704E',style:'short'},
+  jane:{bg:'#F2D4D2',skin:'#F0C7A6',hair:'#8A5A3B',shirt:'#9A5257',style:'long'},
+  emily:{bg:'#F9DCC3',skin:'#D9A27C',hair:'#2B2928',shirt:'#B05E27',style:'bun'}
+};
+function avatar(k){
+  var c=CAST[k],h='';
+  if(c.style==='long')h='<path d="M58 92c-4-36 14-58 42-58s46 22 42 58l6 62H52z" fill="'+c.hair+'"/>';
+  if(c.style==='bun')h='<circle cx="100" cy="36" r="18" fill="'+c.hair+'"/>';
+  var front={
+    short:'<path d="M64 84c-2-28 14-44 36-44s38 14 36 44c-6-12-18-18-36-18s-30 6-36 18z" fill="'+c.hair+'"/>',
+    long:'<path d="M64 88c0-26 14-42 36-42s36 16 36 42c-14-4-26-14-32-26-6 14-22 24-40 26z" fill="'+c.hair+'"/>',
+    bun:'<path d="M64 86c0-26 14-40 36-40s36 14 36 40c-8-10-20-16-36-16s-28 6-36 16z" fill="'+c.hair+'"/>'
+  }[c.style];
+  return '<svg viewBox="0 0 200 200" aria-hidden="true" style="width:100%;height:100%;display:block"><clipPath id="cp-'+k+Math.random().toString(36).slice(2,6)+'"></clipPath>'+
+    '<circle cx="100" cy="100" r="100" fill="'+c.bg+'"/>'+
+    '<g clip-path="circle(100px at 100px 100px)" style="clip-path:circle(100px at 100px 100px)">'+h+
+    '<path d="M38 210c0-38 26-62 62-62s62 24 62 62z" fill="'+c.shirt+'"/>'+
+    '<rect x="88" y="128" width="24" height="26" rx="10" fill="'+c.skin+'"/>'+
+    '<path d="M86 150c4 8 24 8 28 0" fill="none" stroke="'+c.skin+'" stroke-width="10" stroke-linecap="round"/>'+
+    '<ellipse cx="100" cy="98" rx="36" ry="40" fill="'+c.skin+'"/>'+front+
+    '<circle cx="87" cy="100" r="4" fill="#2B2928"/><circle cx="113" cy="100" r="4" fill="#2B2928"/>'+
+    '<path d="M89 116c6 6 16 6 22 0" fill="none" stroke="#2B2928" stroke-width="4" stroke-linecap="round"/>'+
+    '<circle cx="78" cy="112" r="6" fill="#E88C7D" opacity=".35"/><circle cx="122" cy="112" r="6" fill="#E88C7D" opacity=".35"/></g></svg>';
+}
+
+/* ===========================================
+   CONTENT DATA
+   =========================================== */
+var FLASH=[
+  {ic:'bell',bg:'var(--pink-50)',sit:'A guest arrives.',ans:'“Come in, please! Thank you for coming!”'},
+  {ic:'glass',bg:'var(--orange-50)',sit:'A guest looks thirsty.',ans:'“Would you like a drink?”'},
+  {ic:'home',bg:'var(--sage-50)',sit:'You like someone\'s apartment.',ans:'“Your new home is lovely.”'},
+  {ic:'view',bg:'var(--pink-50)',sit:'You admire a beautiful view.',ans:'“I\'m impressed by the view.”'},
+  {ic:'truck',bg:'var(--orange-50)',sit:'You want to know why someone moved.',ans:'“Could you tell me more about why you moved?”'}
+];
+var MISSIONS=[
+  {who:'Host A',av:'alex',c:'var(--sage)',c2:'var(--sage-700)',bg:'var(--sage-50)',txt:'Your home is small but has an amazing view.'},
+  {who:'Guest A',av:'jane',c:'var(--pink)',c2:'var(--pink-700)',bg:'var(--pink-50)',txt:'You are thirsty and curious about the neighborhood.'},
+  {who:'Host B',av:'alex',c:'var(--sage)',c2:'var(--sage-700)',bg:'var(--sage-50)',txt:'Your home is modern and close to your workplace.'},
+  {who:'Guest B',av:'emily',c:'var(--orange)',c2:'var(--orange-700)',bg:'var(--orange-50)',txt:'You are considering moving and want to learn about the apartment and commute.'}
+];
+
+/* ===========================================
+   BUILD
+   =========================================== */
+var $=function(s,r){return(r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* 15: mission cards */
+(function(){
+  var box=$('[data-missions]'),h='';
+  for(var i=0;i<4;i++)h+='<button class="card mcard tap" data-slot="'+i+'"><span class="in"><span class="face back"><span class="lk">'+svg('lock',2)+'</span><b>Card '+(i+1)+'</b><span>Read privately</span></span><span class="face front"></span></span></button>';
+  box.innerHTML=h;
+})();
+
+$$('[data-icon]').forEach(function(e){e.insertAdjacentHTML('beforeend',svg(e.dataset.icon,e.closest('.cmd,.big')?1.4:2))});
+$$('[data-iconl]').forEach(function(e){e.insertAdjacentHTML('afterbegin',svg(e.dataset.iconl,2.4))});
+$$('[data-av]').forEach(function(e){e.innerHTML=avatar(e.dataset.av)});
+$$('[data-tone]').forEach(function(e){
+  e.innerHTML=e.dataset.tone==='up'
+    ?'<svg viewBox="0 0 150 80"><path d="M8 62 C50 62 80 58 128 16"/><path d="M104 14h26v26"/></svg>'
+    :'<svg viewBox="0 0 150 80"><path d="M8 18 C50 18 80 22 128 64"/><path d="M104 66h26V40"/></svg>';
+});
+
+/* Footer: instruction, stage, lesson clock (0–60 min), slide number */
+(function(){
+  var all=$$('.slide');
+  all.forEach(function(s,i){
+    var m=(s.dataset.min||'').split('-'),clock='',min='';
+    if(m.length===2){
+      var a=+m[0],b=+m[1];
+      clock='<span class="clock" title="Lesson clock"><s style="width:'+(a/60*100)+'%"></s><i style="left:'+(a/60*100)+'%;width:'+((b-a)/60*100)+'%"></i></span>';
+      min=a+'–'+b+' min';
+    }
+    s.insertAdjacentHTML('beforeend','<div class="foot"><span class="do"><b>'+svg('play',2.2)+'</b><span>'+(s.dataset.do||'')+'</span></span><span class="stage">'+(s.dataset.stage||'')+'</span>'+clock+(min?'<span class="min">'+min+'</span>':'')+'<span class="num">'+(i+1)+' / '+all.length+'</span></div>');
+  });
+})();
+
+/* ===========================================
+   STAGE SCALING: fit 1920×1080 to the window
+   =========================================== */
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){
+    var s=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')';
+  }
+  addEventListener('resize',fit);fit();
+})();
+
+/* ===========================================
+   SLIDE WIDGETS
+   =========================================== */
+function onReset(s,fn){s.addEventListener('deck-reset',fn)}
+
+/* 02: random command + show all */
+(function(){
+  var s=$('#s-tpr'),cards=$$('.cmd',s),last=-1;
+  $('[data-do=rand]',s).onclick=function(){
+    var n;do{n=Math.floor(Math.random()*cards.length)}while(n===last&&cards.length>1);last=n;
+    cards.forEach(function(c,i){c.classList.toggle('call',i===n);if(i===n&&!c.classList.contains('open'))c.click()});
+  };
+  $('[data-do=all]',s).onclick=function(){cards.forEach(function(c){if(!c.classList.contains('open'))c.click()})};
+  onReset(s,function(){cards.forEach(function(c){c.classList.remove('call')});last=-1});
+})();
+
+/* 07: situation flashcards */
+(function(){
+  var s=$('#s-flash'),i=0,say=$('.say',s);
+  $('[data-fdots]',s).innerHTML=FLASH.map(function(){return'<i></i>'}).join('');
+  function set(n){
+    i=Math.max(0,Math.min(FLASH.length-1,n));var f=FLASH[i];
+    $('[data-fic]',s).innerHTML=svg(f.ic,1.4);
+    $('.side',s).style.background=f.bg;
+    $('[data-fof]',s).textContent='Situation '+(i+1)+' of '+FLASH.length;
+    $('[data-fsit]',s).textContent=f.sit;
+    $('[data-fans]',s).textContent=f.ans;
+    $$('[data-fdots] i',s).forEach(function(d,k){d.classList.toggle('on',k===i)});
+    say.classList.remove('open');say.setAttribute('aria-pressed','false');
+  }
+  $('[data-do=fnext]',s).onclick=function(){set(i+1)};
+  $('[data-do=fprev]',s).onclick=function(){set(i-1)};
+  set(0);onReset(s,function(){set(0)});
+})();
+
+/* 10: highlight subjects */
+(function(){
+  var s=$('#s-gram'),b=$('[data-do=subj]',s);
+  b.onclick=function(){s.classList.toggle('subj');b.classList.toggle('open',s.classList.contains('subj'))};
+  onReset(s,function(){s.classList.remove('subj');b.classList.remove('open')});
+})();
+
+/* 11: show all answers */
+(function(){
+  var s=$('#s-build'),b=$('[data-do=showall]',s),cards=$$('.sent',s);
+  b.onclick=function(){
+    var allOpen=cards.every(function(c){return c.classList.contains('open')});
+    cards.forEach(function(c){if(c.classList.contains('open')===allOpen)c.click()});
+    b.textContent=allOpen?'Show all':'Hide all';
+  };
+  onReset(s,function(){b.textContent='Show all'});
+})();
+
+/* 13: True / False (class answer only) + Plan B */
+(function(){
+  var s=$('#s-lis');
+  $$('.tfb',s).forEach(function(g){$$('button',g).forEach(function(b){b.onclick=function(){
+    var on=!b.classList.contains('sel');$$('button',g).forEach(function(x){x.classList.remove('sel')});if(on)b.classList.add('sel');
+  }})});
+  $$('[data-do=planb]',s).forEach(function(b){b.onclick=function(){s.classList.toggle('alt')}});
+  $('[data-do=go4]',s).onclick=function(){location.hash='#4'};
+  onReset(s,function(){s.classList.remove('alt');$$('.tfb button',s).forEach(function(x){x.classList.remove('sel')})});
+})();
+
+/* 15: secret missions (private reveal, reshuffle, rounds) */
+(function(){
+  var s=$('#s-mis'),order=[0,1,2,3],round=1;
+  function paint(){
+    $$('.mcard',s).forEach(function(c,i){
+      var m=MISSIONS[order[i]];
+      c.style.setProperty('--c',m.c);c.style.setProperty('--c2',m.c2);c.style.setProperty('--bg',m.bg);
+      $('.front',c).innerHTML='<span class="who">'+m.who+'</span><span class="av">'+avatar(m.av)+'</span><p>'+m.txt+'</p>';
+    });
+  }
+  function hide(){$$('.mcard',s).forEach(function(c){if(c.classList.contains('open'))c.click()})}
+  function shuffle(){
+    hide();
+    setTimeout(function(){
+      for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t}
+      paint();
+    },hideDelay());
+  }
+  function hideDelay(){return matchMedia('(prefers-reduced-motion:reduce)').matches?0:450}
+  /* only one card open at a time: opening one closes the others */
+  $$('.mcard',s).forEach(function(c){c.addEventListener('deck-toggle',function(){
+    if(c.classList.contains('open'))$$('.mcard',s).forEach(function(x){if(x!==c&&x.classList.contains('open'))x.click()});
+  })});
+  $('[data-do=hide]',s).onclick=hide;
+  $('[data-do=shuffle]',s).onclick=shuffle;
+  $('[data-do=swap]',s).onclick=function(){round=round>=3?1:round+1;$('[data-round] b',s).textContent=round;shuffle();var t=$('.timer',s);t.reset()};
+  paint();
+  onReset(s,function(){order=[0,1,2,3];round=1;$('[data-round] b',s).textContent=1;paint()});
+})();
+
+/* ===========================================
+   DECK ENGINE: navigation, reveals, timers, notes
+   =========================================== */
+(function(){
+  var slides=$$('.slide'),cur=0;
+  var count=$('#count'),progress=$('#progress');
+  var notes=$('#notes'),notesText=$('#notesText'),notesTitle=$('#notesTitle');
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    slides[cur].classList.remove('active','visible');
+    $$('.timer.run',slides[cur]).forEach(function(t){t.toggle()});
+    cur=i;
+    var s=slides[cur];
+    s.classList.add('active');
+    void s.offsetWidth; setTimeout(function(){if(slides[cur]===s)s.classList.add('visible')},30);
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    notesTitle.textContent=(cur+1)+' · '+(s.dataset.label||'');
+    notesText.textContent=s.dataset.notes||'';
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+
+  /* Reveal toggles: any .tap */
+  function toggle(el,force){
+    var open=typeof force==='boolean'?force:!el.classList.contains('open');
+    el.classList.toggle('open',open);
+    el.setAttribute('aria-pressed',open);
+    el.dispatchEvent(new Event('deck-toggle'));
+  }
+  $$('.tap').forEach(function(el){
+    el.setAttribute('aria-pressed','false');
+    el.addEventListener('click',function(){toggle(el)});
+  });
+
+  /* Timers */
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  $$('.timer').forEach(function(t){
+    t.label=t.lastElementChild;
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){
+        t.left--;t.label.textContent=fmt(t.left);
+        if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done')}
+      },1000);
+    };
+    t.reset();
+    t.addEventListener('click',t.toggle);
+  });
+
+  function resetSlide(s){
+    $$('.tap',s).forEach(function(el){toggle(el,false)});
+    $$('.timer',s).forEach(function(t){t.reset()});
+    s.dispatchEvent(new Event('deck-reset'));
+  }
+
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)))return;
+    var k=e.key,s=slides[cur];
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=$$('.tap',s)[+k-1];if(t)toggle(t)}
+    else if(k==='r'||k==='R')resetSlide(s);
+    else if(k==='t'||k==='T'){var tm=$('.timer',s);if(tm)tm.toggle()}
+    else if(k==='n'||k==='N')notes.hidden=!notes.hidden;
+    else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  });
+
+  $('#prev').onclick=function(){show(cur-1)};
+  $('#next').onclick=function(){show(cur+1)};
+  $('#notesBtn').onclick=function(){notes.hidden=!notes.hidden};
+
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,a,[contenteditable]')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+
+  var controls=$('#controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);wake();
+
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(start>0?start-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>
