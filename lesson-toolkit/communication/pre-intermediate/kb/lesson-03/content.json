@@ -1,0 +1,134 @@
+{
+  "lesson": {
+    "number": "03",
+    "title": "It's a *housewarming* party!",
+    "subtitle": "Offer, compliment and ask polite questions at a party",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "links": [
+    {
+      "href": "practice.html",
+      "title": "Homework workbook",
+      "note": "Flashcards, sentences and your six-line dialogue"
+    }
+  ],
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "complete",
+    "unjumble"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "complete": {
+      "extraWords": [
+        "live",
+        "look",
+        "go",
+        "feel",
+        "watch",
+        "seem"
+      ]
+    },
+    "unjumble": {
+      "uses": "jumbles"
+    }
+  },
+  "vocab": [
+    {
+      "word": "Thank you for inviting us.",
+      "meaning_vi": "Cảm ơn bạn đã mời chúng tôi.",
+      "definition_en": "Thanking the host: you arrive at your friend's new home.",
+      "example": "Hi Jane! Thank you for inviting us."
+    },
+    {
+      "word": "Would you like a drink?",
+      "meaning_vi": "Bạn có muốn uống gì không?",
+      "definition_en": "Offering: your guest looks thirsty.",
+      "example": "Would you like a drink? We have juice and tea."
+    },
+    {
+      "word": "Your new home is lovely.",
+      "meaning_vi": "Nhà mới của bạn đẹp quá.",
+      "definition_en": "Complimenting: you like your friend's new apartment.",
+      "example": "Wow, your new home is lovely."
+    },
+    {
+      "word": "I'm impressed by the view.",
+      "meaning_vi": "Mình rất ấn tượng với khung cảnh.",
+      "definition_en": "Expressing admiration: you see a beautiful view from the window.",
+      "example": "I'm impressed by the view from your balcony."
+    },
+    {
+      "word": "Could you tell me more about why you moved?",
+      "meaning_vi": "Bạn có thể kể thêm vì sao bạn chuyển nhà không?",
+      "definition_en": "Requesting details: you want to know why your friend moved.",
+      "example": "Could you tell me more about why you moved here?"
+    }
+  ],
+  "sentences": [
+    {
+      "full": "My sister lives near the park.",
+      "gapWord": "lives"
+    },
+    {
+      "full": "We like the new sofa.",
+      "gapWord": "like"
+    },
+    {
+      "full": "The kitchen looks very modern.",
+      "gapWord": "looks"
+    },
+    {
+      "full": "Alex goes to work by bus.",
+      "gapWord": "goes"
+    },
+    {
+      "full": "They have a big balcony.",
+      "gapWord": "have"
+    },
+    {
+      "full": "The living room feels warm and bright.",
+      "gapWord": "feels"
+    },
+    {
+      "full": "My neighbor watches TV every night.",
+      "gapWord": "watches"
+    },
+    {
+      "full": "Your apartment seems quiet.",
+      "gapWord": "seems"
+    }
+  ],
+  "jumbles": [
+    {
+      "full": "Would you like a drink?",
+      "gapWord": "Would"
+    },
+    {
+      "full": "Just some water, please.",
+      "gapWord": "Just"
+    },
+    {
+      "full": "Your new home is lovely.",
+      "gapWord": "Your"
+    },
+    {
+      "full": "I'm impressed by the view.",
+      "gapWord": "I'm"
+    },
+    {
+      "full": "Where do you live?",
+      "gapWord": "Where"
+    },
+    {
+      "full": "Could you tell me more about your neighborhood?",
+      "gapWord": "Could"
+    }
+  ]
+}

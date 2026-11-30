@@ -112,6 +112,12 @@
         "number": "24",
         "title": "Books & films",
         "subtitle": "Film genres, preferences and recommending a film"
+      },
+      {
+        "folder": "music",
+        "number": "M",
+        "title": "What's your music taste?",
+        "subtitle": "Genres, parts of a song and live music"
       }
     ],
     "communication/intermediate/kb": [
@@ -140,6 +146,12 @@
         "number": "02",
         "title": "Where can I put this?",
         "subtitle": "Furniture, prepositions of place and polite help"
+      },
+      {
+        "folder": "lesson-03",
+        "number": "03",
+        "title": "It's a housewarming party!",
+        "subtitle": "Offers, compliments and polite questions"
       }
     ],
     "communication/elementary/kb": [

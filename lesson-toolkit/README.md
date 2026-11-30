@@ -30,6 +30,8 @@ Lessons today:
 `communication/elementary/vocabulary-workshop/lesson-08` (Taking public transport),
 `communication/pre-intermediate/vocabulary-workshop/lesson-09` (Special events),
 `communication/pre-intermediate/vocabulary-workshop/lesson-24` (Books & films),
+`communication/pre-intermediate/vocabulary-workshop/music` (What's your music taste?),
+`communication/pre-intermediate/kb/lesson-03` (It's a housewarming party!),
 `communication/intermediate/kb/lesson-12` (Calling in sick),
 `communication/intermediate/kb/extra-04` (Communicating with caution & impact),
 `communication/intermediate/vocabulary-workshop/lesson-17` (The impact of social media),

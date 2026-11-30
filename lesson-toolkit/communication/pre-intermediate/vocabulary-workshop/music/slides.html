@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music — What's Your Music Taste?</title>
+<!-- ISE Vocabulary Workshop · Pre-intermediate · 60 min.
+     Photos: put a file in img/ with the name shown in the teacher notes (e.g. img/genre.jpg).
+     A missing photo falls back to a line icon, so the deck always works. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   ISE TOKENS (no blue: ink + ISE yellow only)
+   =========================================== */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-300:#FBE27A; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-800:#2C2E2D; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE (viewport-base)
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .deck-controls,.progress,.notes{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* ===========================================
+   SHARED COMPONENTS (1920×1080)
+   =========================================== */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.35)}
+.fr{position:absolute;inset:0;padding:60px 110px 64px;display:flex;flex-direction:column;gap:28px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.head .t{margin-top:14px}
+.tags{display:flex;gap:14px;align-items:center}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.chip{display:inline-block;font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-700);background:#fff;border:3px solid var(--gray-100);border-radius:999px;padding:6px 22px}
+.time{display:inline-flex;align-items:center;gap:10px;font-size:28px;font-weight:800;color:var(--gray-700);background:var(--gray-50);border-radius:999px;padding:10px 26px;flex:none;margin-bottom:12px}
+.time svg{width:30px;height:30px}
+.t{font-size:84px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:44px;line-height:1.35;color:var(--gray-700)}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:36px;box-shadow:var(--shadow-card)}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--ise-yellow);color:var(--gray-900);display:grid;place-items:center;font-size:44px;font-weight:800;flex:none}
+.disc.sm{width:64px;height:64px;font-size:32px}
+.band{background:var(--ise-yellow);border-radius:30px;font-size:44px;font-weight:600;padding:28px 44px;line-height:1.25}
+.pill{display:inline-block;font-size:36px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:12px 32px}
+.hl{background:var(--ise-yellow);padding:0 .2em;border-radius:.2em}
+.blank{display:inline-block;width:260px;border-bottom:6px solid var(--gray-900);margin:0 8px;vertical-align:-4px}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none;height:170px}
+.grow{flex:1;min-height:0}
+.ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.src{font-size:22px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-600);background:var(--gray-50);border-radius:999px;padding:6px 20px}
+
+/* Entrance: modest rise + stagger */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+
+/* Teacher buttons on the slide */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:28px;font-weight:700;background:#fff;color:var(--gray-900);border:3px solid var(--gray-200);border-radius:999px;padding:12px 30px;transition:background .2s,border-color .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:32px;height:32px}
+.btn.dark{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.yel,.btn.open{background:var(--ise-yellow);border-color:var(--ise-yellow);color:var(--gray-900)}
+.btn.sm{font-size:24px;padding:8px 22px}
+
+/* Progressive steps: dim until tapped (or keys 1–9) */
+.step{display:flex;align-items:center;gap:30px;padding:30px 40px;width:100%;transition:opacity .3s var(--ease-out),transform .3s var(--ease-out),border-color .3s}
+.step p{font-size:46px;font-weight:700;line-height:1.2}
+.step small{display:block;font-size:28px;font-weight:600;color:var(--gray-600);margin-top:6px}
+.slide .step:not(.open),.slide.visible .step.rv:not(.open){opacity:.28;transform:translateX(-10px)}
+.step.open{border-color:var(--ise-yellow)}
+
+/* Q + revealed answer (tap, or keys 1–9) */
+.qa{display:flex;flex-direction:column;gap:8px;padding:24px 34px;width:100%}
+.qa .q{display:flex;align-items:center;gap:24px;font-size:40px;font-weight:700;line-height:1.2}
+.qa .a{font-size:38px;font-weight:700;color:var(--yellow-700);padding-left:108px;min-height:1.3em;visibility:hidden}
+.qa.open .a{visibility:visible}
+
+/* Timer pill: tap (or T) to start/pause; R resets */
+.timer{display:inline-flex;align-items:center;gap:14px;font-size:44px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:12px 34px 12px 26px;font-variant-numeric:tabular-nums;transition:background .2s}
+.timer svg{width:42px;height:42px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+
+/* ===========================================
+   DARK SLIDES (festival / game moments)
+   =========================================== */
+.slide.ink{--slide-bg:var(--gray-900);background:var(--gray-900);color:#fff}
+.ink .t{color:#fff}
+.ink .t em{color:var(--ise-yellow)}
+.ink .time{background:var(--gray-800);color:var(--gray-200)}
+.ink .card{background:var(--gray-800);border-color:#3a3c3b;box-shadow:none;color:#fff}
+.ink .step small{color:var(--gray-200)}
+.ink .step.open{border-color:var(--ise-yellow)}
+
+/* ===========================================
+   01 COVER
+   =========================================== */
+.cover{background:var(--yellow-50)}
+.cover .logo{position:absolute;left:110px;top:70px;height:96px}
+.title-block{position:absolute;left:110px;top:250px;width:1060px}
+.cover .title{font-size:132px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:34px 0 36px;text-transform:uppercase}
+.cover .title em{font-style:normal;color:var(--yellow-700)}
+.cover .sub{font-size:52px;font-weight:500;color:var(--gray-700);line-height:1.3}
+.collage{position:absolute;right:0;top:0;bottom:0;width:680px;background:var(--ise-yellow);display:grid;grid-template-columns:270px 270px;grid-template-rows:300px 300px;gap:24px;align-content:center;justify-content:center}
+.collage figure{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 14px 30px rgba(30,32,31,.18);background:#fff;display:grid;place-items:center}
+.collage figure:nth-child(2){transform:translateY(60px)}.collage figure:nth-child(4){transform:translateY(60px)}
+.collage figure svg{width:120px;height:120px}
+.collage figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);border-radius:999px;padding:6px 18px;font-size:22px;font-weight:700;z-index:2}
+.ph{position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;max-height:none;z-index:1}
+
+/* ===========================================
+   02 DON'T STOP THE MUSIC
+   =========================================== */
+.dsm{display:grid;grid-template-columns:1fr 600px;gap:60px;flex:1;min-height:0}
+.dsm .steps{display:flex;flex-direction:column;gap:24px;justify-content:center}
+.player{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:40px;text-align:center}
+.disc-big{width:330px;height:330px;border-radius:50%;background:var(--ise-yellow);color:var(--gray-900);display:grid;place-items:center;position:relative}
+.disc-big::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:4px dashed rgba(246,204,22,.45)}
+.disc-big svg{width:150px;height:150px}
+.round{font-size:60px;font-weight:800;color:var(--ise-yellow);font-variant-numeric:tabular-nums}
+.round small{display:block;font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-200);font-weight:700}
+.say-band{background:var(--ise-yellow);color:var(--gray-900);border-radius:30px;padding:22px 40px;font-size:38px;font-weight:700;display:flex;gap:24px;align-items:center}
+.say-band span{font-weight:500}
+
+/* ===========================================
+   03 GUESS THE GENRE
+   =========================================== */
+.genres{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:26px;flex:1;min-height:0}
+.gcard{display:flex;flex-direction:column;overflow:hidden;padding:0;transition:transform .2s var(--ease-out),border-color .3s}
+.gcard:hover{transform:translateY(-4px)}
+.gpic{flex:1;min-height:0;background:var(--yellow-50);display:grid;place-items:center;color:var(--gray-900)}
+.gpic svg{width:130px;height:130px}
+.gfoot{display:flex;align-items:center;gap:20px;padding:16px 22px;min-height:96px}
+.gname{font-size:44px;font-weight:800;line-height:1}
+.gcard:not(.open) .gname{color:var(--gray-200)}
+.gcard.open{border-color:var(--ise-yellow);border-width:4px}
+.gcard.open .gpic{background:var(--ise-yellow)}
+
+/* ===========================================
+   04–05 CONTEXT DIALOGUE + CHECK
+   =========================================== */
+.dlg-grid{display:grid;grid-template-columns:1fr 470px;gap:50px;flex:1;min-height:0}
+.dlg{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.ln{display:flex;align-items:flex-start;gap:20px}
+.who{width:132px;height:66px;border-radius:33px;display:grid;place-items:center;font-size:28px;font-weight:800;flex:none}
+.ln.a .who{background:var(--ise-yellow)}.ln.b .who{background:var(--gray-900);color:#fff}
+.bub{font-size:35px;font-weight:600;padding:11px 30px;border-radius:30px;line-height:1.35}
+.ln.a .bub{background:var(--yellow-100)}.ln.b .bub{background:var(--gray-50)}
+.kl{border-radius:.2em;padding:0 .1em;transition:background .25s var(--ease-out),box-shadow .25s}
+.s-dlg.klon .kl{background:var(--ise-yellow);box-shadow:0 0 0 2px var(--ise-yellow)}
+.dlg-side{display:flex;flex-direction:column;gap:24px;justify-content:center}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.person{padding:26px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.person .av{width:150px;height:150px;border-radius:50%;display:grid;place-items:center}
+.person .av svg{width:84px;height:84px}
+.person b{font-size:36px}
+.person span{font-size:24px;font-weight:600;color:var(--gray-600)}
+.check-grid{display:flex;flex-direction:column;gap:20px;flex:1;justify-content:center}
+
+/* ===========================================
+   06–20 VOCABULARY CARDS ("now playing")
+   =========================================== */
+.voc-grid{position:absolute;inset:60px 110px 64px;display:grid;grid-template-columns:700px 1fr;gap:70px}
+.art{display:flex;flex-direction:column;gap:22px;min-height:0}
+.pic{flex:1;min-height:0;border-radius:36px;overflow:hidden;background:var(--yellow-50);display:grid;place-items:center;color:var(--gray-900);box-shadow:0 14px 30px rgba(30,32,31,.12)}
+.pic>svg{width:300px;height:300px}
+.cue{position:absolute;left:24px;bottom:24px;z-index:2;background:var(--gray-900);color:#fff;border-radius:999px;padding:10px 26px;font-size:26px;font-weight:700}
+.cue b{color:var(--ise-yellow)}
+.np{display:flex;flex-direction:column;gap:12px}
+.np-top{display:flex;justify-content:space-between;font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.np-bar{height:12px;border-radius:999px;background:var(--gray-100);overflow:hidden}
+.np-bar i{display:block;height:100%;background:var(--ise-yellow);border-radius:999px}
+.vbody{display:flex;flex-direction:column;gap:20px;min-width:0;justify-content:center}
+.vw{font-size:116px;font-weight:800;line-height:1;letter-spacing:-.025em}
+.vipa{display:flex;align-items:center;gap:24px;font-size:40px;font-weight:600;color:var(--gray-600)}
+.vmean{font-size:46px;font-weight:700;line-height:1.25}
+.vvi{font-size:32px;font-weight:500;color:var(--gray-600);margin-top:-8px}
+.vex{background:var(--yellow-50);border-radius:28px;padding:22px 34px;font-size:40px;font-weight:600;line-height:1.35}
+.vex mark{background:var(--ise-yellow);color:inherit;border-radius:.2em;padding:0 .12em}
+.vform{font-size:28px;font-weight:600;color:var(--gray-700)}
+.vform b{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-right:14px}
+.ccq{display:flex;align-items:center;gap:22px;flex-wrap:wrap;border:3px solid var(--gray-200);border-radius:28px;padding:18px 28px;width:100%;transition:border-color .3s}
+.ccq .lab{font-size:22px;font-weight:800;letter-spacing:.12em;background:var(--gray-900);color:#fff;border-radius:10px;padding:4px 12px}
+.ccq p{font-size:34px;font-weight:700;flex:1;line-height:1.25}
+.ccq .a{width:100%;font-size:34px;font-weight:800;color:var(--yellow-700);padding-left:4px;display:none}
+.ccq.open{border-color:var(--ise-yellow)}
+.ccq.open .a{display:block}
+.ccq:not(.open) .hint{font-size:22px;font-weight:700;color:var(--gray-500)}
+.ccq.open .hint{display:none}
+/* Song structure diagram (chorus / bridge) */
+.song{display:grid;grid-template-columns:repeat(3,180px);gap:22px 18px;align-items:center}
+.blk{height:110px;border-radius:24px;display:grid;place-items:center;font-size:30px;font-weight:800;background:#fff;border:3px solid var(--gray-200);color:var(--gray-600)}
+.blk.on{background:var(--ise-yellow);border-color:var(--ise-yellow);color:var(--gray-900);box-shadow:0 10px 22px rgba(176,140,6,.3)}
+.blk.ink2{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.song-wrap{display:flex;flex-direction:column;align-items:center;gap:26px}
+.song-wrap p{font-size:26px;font-weight:700;color:var(--gray-600)}
+
+/* ===========================================
+   21–23 THROW THE STICKY BALL
+   =========================================== */
+.rules{display:grid;grid-template-columns:1fr 560px;gap:56px;flex:1;min-height:0}
+.rules .steps{display:flex;flex-direction:column;gap:22px;justify-content:center}
+.score{display:flex;flex-direction:column;gap:18px;padding:36px 40px;justify-content:center}
+.score h3{font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-200)}
+.srow{display:flex;align-items:center;gap:24px;font-size:36px;font-weight:700}
+.srow .disc{width:96px;height:96px;font-size:40px}
+.board{display:grid;grid-template-columns:1fr 1.15fr 1.9fr;gap:30px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:14px;min-height:0}
+.col h3{font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ise-yellow);padding-left:6px}
+.tiles{display:grid;gap:14px;flex:1;grid-auto-rows:1fr}
+.tiles.two{grid-template-columns:1fr 1fr}
+.tile{display:flex;align-items:center;justify-content:center;text-align:center;font-size:44px;font-weight:800;line-height:1.05;background:#fff;color:var(--gray-900);border-radius:28px;padding:10px 18px;transition:background .25s,color .25s,transform .25s var(--ease-out),opacity .25s}
+.tile:hover{transform:translateY(-3px)}
+.tile.pick{background:var(--ise-yellow);transform:scale(1.04);box-shadow:0 0 0 6px rgba(246,204,22,.35)}
+.tile.used{background:var(--gray-800);color:var(--gray-500);text-decoration:line-through;text-decoration-thickness:3px}
+.board-foot{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.board-foot .note{font-size:26px;font-weight:600;color:var(--gray-200)}
+.chal{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;min-height:0}
+.chal .step{flex-direction:column;align-items:flex-start;justify-content:center;gap:20px;padding:36px 44px}
+.chal .step p{font-size:50px}
+.chal .step .eg{font-size:30px;font-weight:600;color:var(--gray-600);font-style:italic}
+
+/* ===========================================
+   24–27 SPEAKING + EXIT
+   =========================================== */
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px 30px;flex:1;min-height:0}
+.qrow{display:flex;align-items:center;gap:26px;padding:20px 30px 20px 22px;font-size:34px;font-weight:600;line-height:1.28}
+.qrow mark{background:var(--yellow-100);color:inherit;border-radius:.2em;padding:0 .1em;font-weight:800}
+.model{display:none;background:var(--yellow-50);border-radius:24px;padding:16px 30px;font-size:31px;font-weight:600;font-style:italic;line-height:1.35;color:var(--gray-700)}
+.has-model.mopen .model{display:block}
+.frames{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:20px 30px;flex:1;min-height:0}
+.frames .wide{grid-column:span 2}
+.frame{font-size:44px;font-weight:700;padding:22px 40px;line-height:1.2;display:flex;align-items:center;flex-wrap:wrap;gap:0 4px}
+.frame .g{color:var(--yellow-700)}
+.fu{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.fu .pill{font-size:48px;font-weight:700;padding:30px 44px;border-radius:40px;display:flex;align-items:center;gap:26px}
+.crit{display:flex;gap:20px;flex-wrap:wrap}
+.crit span{display:inline-flex;align-items:center;gap:12px;font-size:28px;font-weight:700;background:var(--gray-50);border-radius:999px;padding:10px 26px}
+.crit span svg{width:30px;height:30px;color:var(--green)}
+.exit{display:flex;flex-direction:column;gap:22px}
+.exit .card{display:flex;align-items:center;gap:30px;padding:28px 40px;font-size:46px;font-weight:700;line-height:1.5}
+.end{background:var(--ise-yellow)}
+.end .t{font-size:104px}
+.hw{position:absolute;right:110px;top:150px;width:860px;padding:44px 52px;display:flex;flex-direction:column;gap:20px;border:0}
+.hw h3{font-size:28px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.hw .it{font-size:40px;font-weight:700;display:flex;gap:22px;align-items:center}
+.hw .it .disc{width:58px;height:58px;font-size:28px}
+
+/* ===========================================
+   PRESENTER CHROME (outside the slide)
+   =========================================== */
+.deck-controls{display:flex;align-items:center;gap:10px;background:rgba(30,32,31,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:14px;letter-spacing:.06em}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.notes{position:fixed;left:20px;bottom:76px;max-width:620px;max-height:70vh;overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:17px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002;white-space:pre-line}
+.notes b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+.help{font-size:13px;color:var(--gray-500);margin-top:10px;white-space:normal}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<!-- ===================== 01 · COVER ===================== -->
+<section class="slide cover" data-label="What's your music taste?" data-notes="WARM-UP · 0–1 min (stage total 7 min)
+Welcome students. Point at the four pictures: What can you see? (musicians, headphones, a concert, albums)
+Ask the big question: What kind of music do you listen to? Take quick one-word answers. No correction yet.
+3 students: everyone answers. 10 students: take 4–5 answers, then a show of hands: Who likes pop? rock?
+Transition: Let's play a game with music. Get the ball!">
+  <img class="logo rv d1" src="assets/logo-ise-lockup.png" alt="I Study English">
+  <div class="title-block">
+    <div class="tags rv d1"><span class="tag">Vocabulary workshop</span><span class="chip">Pre-intermediate</span></div>
+    <h1 class="title rv d2">What's your music <em>taste?</em></h1>
+    <p class="sub rv d3">What kind of music do you listen to?</p>
+  </div>
+  <div class="collage" data-collage></div>
+  <img class="sticker" src="assets/khang-01-go-khang.png" alt="" style="left:96px;bottom:60px">
+</section>
+
+<!-- ===================== 02 · DON'T STOP THE MUSIC ===================== -->
+<section class="slide ink" id="s-dsm" data-label="Don't Stop the Music!" data-notes="WARM-UP · 1–3 min. Materials: soft ball, speaker, 8 short clips (5–8 seconds each). Never autoplay: you play the music yourself.
+Tap each step (or press 1, 2, 3) as you explain it. Then DEMONSTRATE one round: play a clip, pass the ball, stop, guess.
+Script: Pass the ball while the music is playing. When the music stops, hold the ball and guess the genre! Bonus point if you say whether you like it.
+Use the round counter (◀ ▶) to track clips 1–8. Keep everyone playing: no elimination.
+3 students: 2–3 turns each. 10 students: the others give thumbs up / down so nobody is passive. A student who prefers not to catch can pass or point.
+Suggested clips (choose your own): Rock – Queen; Ballad – Adele; EDM – Avicii; Pop – Taylor Swift; Country – Dolly Parton; Rap – Eminem; Classical – Beethoven; Lo-fi – a lo-fi study beat.">
+  <div class="fr">
+    <div class="head">
+      <div><span class="tag rv d1">Warm-up</span><h2 class="t rv d2">Don't stop <em>the music!</em></h2></div>
+      <span class="time rv d1" data-time="7 min"></span>
+    </div>
+    <div class="dsm">
+      <div class="steps">
+        <button class="card step tap rv d2"><span class="disc">1</span><div><p>Pass the ball while the music plays.</p></div></button>
+        <button class="card step tap rv d3"><span class="disc">2</span><div><p>When the music stops, guess the genre.</p></div></button>
+        <button class="card step tap rv d4"><span class="disc">3</span><div><p>Say whether you like it.</p><small>Bonus point!</small></div></button>
+        <div class="say-band rv d5">I like rock music. <span>/</span> I don't really like EDM.</div>
+      </div>
+      <div class="card player rv d3">
+        <div class="disc-big" data-icon="disc"></div>
+        <div class="round" data-round><small>Clip</small><span>1 / 8</span></div>
+        <div class="actions"><button class="btn sm" data-do="rprev">◀ Back</button><button class="btn yel sm" data-do="rnext">Next clip ▶</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 · GUESS THE GENRE ===================== -->
+<section class="slide" id="s-genre" data-label="Guess the genre" data-notes="WARM-UP · 3–7 min. Card numbers follow your clip order (1 Rock, 2 Ballad, 3 EDM, 4 Pop, 5 Country, 6 Rap, 7 Classical, 8 Lo-fi) – change the order of your clips to match, or tap any card.
+After each guess, tap the card (or press 1–8) to reveal the name. Ask: Do you like this genre? Why / why not?
+Recycle: these genres are NOT new target words; we use them again for genre on slide 7.
+Quick check: can students name at least five genres?
+Photos (optional): img/genre-rock.jpg, genre-ballad.jpg, genre-edm.jpg, genre-pop.jpg, genre-country.jpg, genre-rap.jpg, genre-classical.jpg, genre-lofi.jpg.
+Bridge: We can recognise different kinds of music. But how can we explain WHY we like a song?">
+  <div class="fr">
+    <div class="head">
+      <div><span class="tag rv d1">Warm-up</span><h2 class="t rv d2">Guess the <em>genre</em></h2></div>
+      <span class="time rv d1">Tap to reveal · Do you like it?</span>
+    </div>
+    <div class="genres" data-genres></div>
+  </div>
+  </section>
+
+<!-- ===================== 04 · CONTEXT DIALOGUE ===================== -->
+<section class="slide s-dlg" id="s-dlg" data-label="Two friends, two musical tastes" data-notes="CONTEXT · 7–10 min (stage total 6 min). Teacher-created dialogue (not from the textbook).
+1) Read it once yourself, or ask two students to perform it (Alex and Jamie). Gist first: Do Alex and Jamie like the same music? (No.)
+2) Press Key language (or K) to highlight the target words. Students say them after you.
+Noticing: taste in music, catchy melody, meaningful lyrics, rhythm, live performance, concert, audience, album, singles.
+3 students: two read, one listens and answers the gist question; swap. 10 students: everyone reads in pairs at the same time.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Context</span><span class="src">Teacher-created dialogue</span></div><h2 class="t rv d2">Two friends, two <em>musical tastes</em></h2></div>
+      <span class="time rv d1" data-time="6 min"></span>
+    </div>
+    <div class="dlg-grid">
+      <div class="dlg rv d3">
+        <div class="ln a"><span class="who">Alex</span><p class="bub">What's your <span class="kl">taste in music</span>?</p></div>
+        <div class="ln b"><span class="who">Jamie</span><p class="bub">I mostly listen to pop and R&amp;B. I love songs with a <span class="kl">catchy melody</span> and meaningful <span class="kl">lyrics</span>.</p></div>
+        <div class="ln a"><span class="who">Alex</span><p class="bub">Nice! I'm more into rock. I love the <span class="kl">rhythm</span>, especially during a <span class="kl">live performance</span>.</p></div>
+        <div class="ln b"><span class="who">Jamie</span><p class="bub">Do you have a favourite artist?</p></div>
+        <div class="ln a"><span class="who">Alex</span><p class="bub">Coldplay! I love their <span class="kl">concerts</span>. The <span class="kl">audience</span> always sings along.</p></div>
+        <div class="ln b"><span class="who">Jamie</span><p class="bub">Cool! Did you listen to their latest <span class="kl">album</span>?</p></div>
+        <div class="ln a"><span class="who">Alex</span><p class="bub">Yes! But I think their earlier <span class="kl">singles</span> are better.</p></div>
+      </div>
+      <div class="dlg-side rv d4">
+        <div class="people">
+          <div class="card person"><span class="av" style="background:var(--ise-yellow)" data-icon="guitar"></span><b>Alex</b><span>Who likes rock?</span></div>
+          <div class="card person"><span class="av" style="background:var(--gray-900);color:#fff" data-icon="headphones"></span><b>Jamie</b><span>Who likes pop?</span></div>
+        </div>
+        <button class="btn dark" data-do="kl" style="justify-content:center">Key language</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 · CHECK YOUR UNDERSTANDING ===================== -->
+<section class="slide" id="s-check" data-label="Check your understanding" data-notes="CONTEXT · 10–13 min. Students answer from memory first, then check the dialogue (go back one slide if needed).
+Tap each question (or press 1–4) to reveal the answer.
+Answer key: 1 Pop and R&B. 2 Rock. 3 A catchy melody and meaningful lyrics. 4 The earlier singles.
+3 students: one question each, then the last one together. 10 students: pairs agree, then nominate.
+Transition: We know what Alex and Jamie like. Now we need the words to describe OUR music.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Context</span><span class="src">Teacher-created questions</span></div><h2 class="t rv d2">Check your <em>understanding</em></h2></div>
+    </div>
+    <div class="check-grid">
+      <button class="card qa tap rv d2"><span class="q"><span class="disc">1</span>What music does Jamie like?</span><span class="a">Pop and R&amp;B.</span></button>
+      <button class="card qa tap rv d3"><span class="q"><span class="disc">2</span>What music does Alex prefer?</span><span class="a">Rock.</span></button>
+      <button class="card qa tap rv d4"><span class="q"><span class="disc">3</span>What does Jamie like about songs?</span><span class="a">A catchy melody and meaningful lyrics.</span></button>
+      <button class="card qa tap rv d5"><span class="q"><span class="disc">4</span>Does Alex prefer the earlier singles or the latest album?</span><span class="a">The earlier singles.</span></button>
+    </div>
+  </div>
+  <img class="sticker" src="assets/khang-05-thinking.png" alt="" style="right:110px;top:40px;height:150px">
+</section>
+
+<!-- 06–20 · VOCABULARY: one slide per word, built from VOC in the script below -->
+<template id="voc-anchor"></template>
+
+<!-- ===================== 21 · THROW THE STICKY BALL ===================== -->
+<section class="slide ink" id="s-rules" data-label="Throw the Sticky Ball!" data-notes="GAME · 29–30 min (stage total 10 min). Materials: one sticky ball, 15 word cards on the whiteboard in three groups (Music taste / Parts of a song / Music experiences).
+Tap each rule (or press 1–3). DEMONSTRATE: throw at lyrics and say: I love the lyrics of this song because they tell a beautiful story. Score yourself out loud: meaning 1 + sentence 1 + reason +1 = 3.
+Safety: underarm throw at an empty part of the board, never towards classmates. A student can point at a card instead of throwing.
+3 students: play individually. 10 students: two teams of five, but every student must take a turn.">
+  <div class="fr">
+    <div class="head">
+      <div><span class="tag rv d1">Game</span><h2 class="t rv d2">Throw the <em>sticky ball!</em></h2></div>
+      <span class="time rv d1" data-time="10 min"></span>
+    </div>
+    <div class="rules">
+      <div class="steps">
+        <button class="card step tap rv d2"><span class="disc">1</span><div><p>Throw at a vocabulary word.</p><small>Or point at a card.</small></div></button>
+        <button class="card step tap rv d3"><span class="disc">2</span><div><p>Say a complete sentence using it.</p><small>You have 5 seconds to think.</small></div></button>
+        <button class="card step tap rv d4"><span class="disc">3</span><div><p>Add a personal detail.</p><small>Bonus point!</small></div></button>
+      </div>
+      <div class="card score rv d4">
+        <h3>Scoring</h3>
+        <div class="srow"><span class="disc">1</span>Correct meaning</div>
+        <div class="srow"><span class="disc">1</span>Complete sentence</div>
+        <div class="srow"><span class="disc" style="background:#fff">+1</span>Personal detail or reason</div>
+      </div>
+    </div>
+  </div>
+  <img class="sticker" src="assets/khang-04-fighting.png" alt="" style="right:110px;bottom:40px;height:150px">
+</section>
+
+<!-- ===================== 22 · VOCABULARY TARGET BOARD ===================== -->
+<section class="slide ink" id="s-board" data-label="Vocabulary target board" data-notes="GAME · 30–36 min. The real game is on the whiteboard: the sticky ball hits the paper cards there. This slide is the matching reference grid.
+When the ball lands, tap that word here: it turns yellow (current word). Tap it again to mark it used (crossed out). Tap once more to clear.
+Random word: picks an unused word for a student who points instead of throwing.
+Timer (or T): 5 seconds to think. Another student asks one follow-up question if there is time (Why? When?).
+Aim: every student makes at least three sentences. Keep score on the whiteboard.">
+  <div class="fr">
+    <div class="head">
+      <div><span class="tag rv d1">Game</span><h2 class="t rv d2">Vocabulary <em>target board</em></h2></div>
+      <button class="timer rv d1" data-sec="5" aria-label="5-second timer"><span data-icon="timer" style="display:inline-flex;width:42px;height:42px"></span><span>0:05</span></button>
+    </div>
+    <div class="board rv d3" data-board></div>
+    <div class="board-foot rv d4">
+      <span class="note">Tap a word: yellow = now · again = used · again = clear</span>
+      <div class="actions"><button class="btn yel" data-do="random">Random word</button><button class="btn" data-do="clear">Clear board</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 23 · BONUS CHALLENGES ===================== -->
+<section class="slide" id="s-chal" data-label="Bonus challenges" data-notes="GAME · 36–39 min. After about six normal throws, add these challenges. Reveal them one at a time: tap a card or press 1–4.
+Example answers (only if students are stuck):
+1 Pop is my favourite genre because the lyrics are easy to understand.
+2 I didn't go to a concert last year. / I've never been to a concert.
+3 Have you listened to Coldplay's latest album?
+4 I saw a live performance of Den Vau last summer. It was amazing!
+Every learner must finish the game with at least three original sentences. A pointed word choice is fine instead of a throw.
+Transition: You've made sentences about music. Now find out what your classmates actually listen to.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Game</span><span class="src">Teacher-created challenges</span></div><h2 class="t rv d2">Bonus <em>challenges</em></h2></div>
+      <span class="time rv d1">+1 point each</span>
+    </div>
+    <div class="chal">
+      <button class="card step tap rv d2"><span class="disc">1</span><p>Use <span class="hl">genre</span> and <span class="hl">lyrics</span> in the same sentence.</p></button>
+      <button class="card step tap rv d3"><span class="disc">2</span><p>Make a negative sentence with <span class="hl">concert</span>.</p></button>
+      <button class="card step tap rv d4"><span class="disc">3</span><p>Ask someone about an <span class="hl">album</span>.</p></button>
+      <button class="card step tap rv d5"><span class="disc">4</span><p>Describe a past experience using <span class="hl">live performance</span>.</p></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 24 · MUSIC INTERVIEW ===================== -->
+<section class="slide has-model" id="s-int" data-label="Music interview" data-notes="SPEAKING · 39–47 min (stage total 17 min; protect this time!). Questions adapted from the textbook's Over to you section; keep them on screen the whole time.
+Model first (press Model answer): I'm really into pop music, especially songs with catchy melodies. I pay more attention to the rhythm than the lyrics because I love dancing.
+Rules: answer with at least TWO sentences, use because, and the partner asks one follow-up: Why? Which song? When was that?
+3 students: one pair interviews, the third listens and prepares one follow-up question. Rotate every 2 minutes (timer: tap or T).
+10 students: five pairs at the same time; change partners after questions 1–3.
+Monitor: note two common errors for delayed correction. Don't interrupt.">
+  <div class="fr">
+    <div class="head">
+      <div><span class="tag rv d1">Speaking</span><h2 class="t rv d2">Music <em>interview</em></h2></div>
+      <div class="actions rv d1" style="margin-bottom:10px"><button class="btn" data-do="model">Model answer</button><button class="timer" data-sec="120" aria-label="2-minute timer"><span data-icon="timer" style="display:inline-flex;width:42px;height:42px"></span><span>2:00</span></button></div>
+    </div>
+    <p class="model">“I'm really into pop music, especially songs with catchy melodies. I pay more attention to the rhythm than the lyrics because I love dancing.”</p>
+    <div class="qgrid rv d3">
+      <div class="card qrow"><span class="disc sm">1</span><span>What music <mark>genres</mark> do you usually listen to? Is your <mark>taste in music</mark> different from your parents'?</span></div>
+      <div class="card qrow"><span class="disc sm">2</span><span>Who is your favourite singer or band? Why do you admire them?</span></div>
+      <div class="card qrow"><span class="disc sm">3</span><span>Do you prefer songs with a <mark>catchy melody</mark>, a strong <mark>rhythm</mark>, or meaningful <mark>lyrics</mark>?</span></div>
+      <div class="card qrow"><span class="disc sm">4</span><span>What was the last <mark>single</mark> or <mark>album</mark> you listened to?</span></div>
+      <div class="card qrow"><span class="disc sm">5</span><span>Have you ever attended a live <mark>concert</mark>? What was the <mark>audience</mark> like?</span></div>
+      <div class="card qrow"><span class="disc sm">6</span><span>Do you think <mark>live performances</mark> are better than <mark>recorded</mark> music? Why?</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 25 · MUSIC FAN CHALLENGE ===================== -->
+<section class="slide" id="s-fan" data-label="Music Fan Challenge" data-notes="SPEAKING · 47–54 min. Task: introduce your favourite singer or band and convince the others to listen.
+1) Preparation 2 minutes (press 2:00 and start the timer). Students make notes, not full sentences.
+2) Each student talks for about 1 minute (press 1:00 for each speaker). They must use at least FOUR target words.
+3) Listeners ask questions (next slide) and vote for the artist they want to discover.
+3 students: everyone presents (3 × 1 min + questions). 10 students: groups of 3–4 present inside their group at the same time; each group sends one speaker to the whole class.
+Assess: right vocabulary, complete sentences, reasons with because, answers to follow-up questions.">
+  <div class="fr">
+    <div class="head">
+      <div><span class="tag rv d1">Speaking</span><h2 class="t rv d2">Convince us to listen to your <em>favourite artist!</em></h2></div>
+    </div>
+    <div class="frames rv d3">
+      <div class="card frame"><span>My favourite artist is <span class="blank"></span></span></div>
+      <div class="card frame"><span>They usually make <span class="blank" style="width:160px"></span> music.</span></div>
+      <div class="card frame"><span>I admire them because <span class="blank" style="width:200px"></span></span></div>
+      <div class="card frame"><span>My favourite song is <span class="blank"></span></span></div>
+      <div class="card frame wide"><span>I love its <span class="g">melody / rhythm / lyrics</span> because <span class="blank" style="width:420px"></span></span></div>
+      <div class="card frame wide"><span>I recommend this artist because <span class="blank" style="width:600px"></span></span></div>
+    </div>
+    <div class="actions rv d4" style="justify-content:space-between">
+      <div class="actions"><span class="chip">Use 4+ target words</span><span class="chip">Prepare 2 min</span><span class="chip">Talk 1 min</span></div>
+      <div class="actions" data-presets><button class="btn sm open" data-sec="120">Prepare 2:00</button><button class="btn sm" data-sec="60">Talk 1:00</button><button class="timer" data-sec="120" aria-label="Timer"><span data-icon="timer" style="display:inline-flex;width:42px;height:42px"></span><span>2:00</span></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 26 · FOLLOW-UP QUESTIONS ===================== -->
+<section class="slide" id="s-fu" data-label="Follow-up questions + vote" data-notes="SPEAKING · 54–56 min. Keep this slide up while students present: listeners ask at least one of these questions after each speaker.
+After all presentations, vote: Which artist would you like to listen to next, and why? (Students may not vote for their own artist.)
+Feedback (brief, delayed): praise two good uses of target words, then correct two recurring errors on the board. Focus on vocabulary, complete sentences and clarity.">
+  <div class="fr">
+    <div class="head">
+      <div><span class="tag rv d1">Speaking</span><h2 class="t rv d2">Ask a <em>follow-up question</em></h2></div>
+    </div>
+    <div class="fu">
+      <div class="pill rv d2"><span class="disc sm">?</span>Why do you like them?</div>
+      <div class="pill rv d3"><span class="disc sm">?</span>What's your favourite song?</div>
+      <div class="pill rv d4"><span class="disc sm">?</span>Have you seen them perform live?</div>
+      <div class="pill rv d5"><span class="disc sm">?</span>What makes their music special?</div>
+    </div>
+    <div class="band rv d5" style="margin-top:10px"><b>Vote:</b> Which artist would you like to listen to next, and why?</div>
+    <div class="crit rv d6"><span data-iconl="check">Target vocabulary</span><span data-iconl="check">Complete sentences</span><span data-iconl="check">Clear reasons</span></div>
+  </div>
+  <img class="sticker" src="assets/khang-12-you-can.png" alt="" style="right:110px;top:40px;height:150px">
+</section>
+
+<!-- ===================== 27 · EXIT TICKET ===================== -->
+<section class="slide" id="s-exit" data-label="Exit ticket: My Music Identity" data-notes="EXIT TICKET · 56–60 min. Each student completes the three sentences (orally or on paper). Collect short individual answers.
+Check: correct meaning of the new word, a reason with because, and real personal preferences.
+Success: students used 6–8 of the 15 words today and asked at least two questions.
+If students struggle: show the frames again and focus on six core words: taste in music, genre, melody, rhythm, lyrics, concert.
+Finish with the question in the yellow band: everyone recommends one song in one sentence.">
+  <div class="fr">
+    <div class="head">
+      <div><span class="tag rv d1">Exit ticket</span><h2 class="t rv d2">My music <em>identity</em></h2></div>
+      <button class="timer rv d1" data-sec="240" aria-label="4-minute timer" style="margin-bottom:10px"><span data-icon="timer" style="display:inline-flex;width:42px;height:42px"></span><span>4:00</span></button>
+    </div>
+    <div class="exit">
+      <div class="card rv d2"><span class="disc">1</span><span>My favourite music genre is <span class="blank" style="width:420px"></span></span></div>
+      <div class="card rv d3"><span class="disc">2</span><span>I love songs with <span class="blank" style="width:300px"></span> because <span class="blank" style="width:300px"></span></span></div>
+      <div class="card rv d4"><span class="disc">3</span><span>One new word I learned today is <span class="blank" style="width:200px"></span> and it means <span class="blank" style="width:240px"></span></span></div>
+    </div>
+    <div class="band rv d5" style="font-size:52px;font-weight:800;text-align:center">Can you recommend one song to a friend?</div>
+  </div>
+  <img class="sticker" src="assets/khang-16-heart.png" alt="" style="right:110px;bottom:28px;height:120px">
+</section>
+
+<!-- ===================== 28 · HOMEWORK (optional) ===================== -->
+<section class="slide end" data-label="Homework (optional)" data-notes="HOMEWORK (optional, after the 60 minutes). Students record a 45–60-second spoken review of a song they love, on their phone, and send it to you before next class.
+Extra written practice: textbook Music page, Exercises 1–3 (match the words, complete the sentences, find the pairs).
+Thank the class.">
+  <img src="assets/logo-ise-lockup.png" alt="I Study English" style="position:absolute;left:110px;top:70px;height:90px">
+  <div style="position:absolute;left:110px;top:250px;width:820px;display:flex;flex-direction:column;gap:30px">
+    <span class="tag rv d1" style="background:#fff;align-self:flex-start">Homework · optional</span>
+    <h2 class="t rv d2">Review a song <em style="color:var(--gray-900);text-decoration:underline;text-decoration-thickness:10px;text-underline-offset:14px">you love</em></h2>
+    <p class="lead rv d3" style="color:var(--gray-900)">Record a <b>45–60-second</b> spoken review on your phone.</p>
+  </div>
+  <div class="card hw rv d3">
+    <h3>Include</h3>
+    <div class="it"><span class="disc">1</span>The genre</div>
+    <div class="it"><span class="disc">2</span>The melody and the rhythm</div>
+    <div class="it"><span class="disc">3</span>The lyrics</div>
+    <div class="it"><span class="disc">4</span>Your recommendation: why listen?</div>
+    <h3 style="margin-top:14px">Extra practice</h3>
+    <div class="it" style="font-size:34px;font-weight:600">Textbook · Music · Exercises 1–3</div>
+  </div>
+  <img class="sticker" src="assets/khang-02-laptop.png" alt="" style="left:110px;bottom:60px">
+</section>
+
+</div>
+</div>
+
+<!-- Presenter chrome -->
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 28</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="notesBtn" aria-label="Toggle teacher notes">NOTES</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle">Notes</b><div id="notesText"></div><div class="help">← → or Space: slides · 1–9: reveal · T: timer · K: key language · R: reset slide · N: notes · F: full screen</div></div>
+
+<script>
+/* ===========================================
+   ICONS (simple line drawings, work offline)
+   =========================================== */
+var ICON = {
+  note:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  single:'<path d="M11 18V3l7 3"/><circle cx="8" cy="18" r="3"/>',
+  headphones:'<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+  grid:'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
+  sparkle:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  wave:'<path d="M2 12c1.5-5 3.5-5 5 0s3.5 5 5 0 3.5-5 5 0 3.5 5 5 0"/>',
+  drum:'<ellipse cx="12" cy="9" rx="9" ry="3.2"/><path d="M3 9v7c0 1.8 4 3.2 9 3.2s9-1.4 9-3.2V9M7 11.8v7M17 11.8v7M12 12.2v7M5 2l6 6M19 2l-6 6"/>',
+  lyrics:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7 8h10M7 12h6"/>',
+  repeat:'<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',
+  bridge:'<path d="M2 18h20M2 13c4-6 16-6 20 0M6 18v-7.5M12 18v-9.6M18 18v-7.5"/>',
+  mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/>',
+  ticket:'<path d="M3 9a3 3 0 0 0 0 6v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a3 3 0 0 0 0-6V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 11v2M13 17v2"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  heart:'<path d="M12 20.5s-8-4.7-8-10.7A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.8c0 6-8 10.7-8 10.7z"/>',
+  disc:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12A5.5 5.5 0 0 1 12 6.5"/>',
+  rec:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4.5" fill="currentColor"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  star:'<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/>',
+  hat:'<path d="M2 15.5c3 2.5 17 2.5 20 0"/><path d="M5.5 16c0-5.5 1.8-10 4-10 1 0 1.6 1 2.5 1s1.5-1 2.5-1c2.2 0 4 4.5 4 10"/><path d="M6 12.5c3 1.2 9 1.2 12 0"/>',
+  piano:'<rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M7 4v16M12 4v16M17 4v16"/><path d="M5.5 4v8h3V4M15.5 4v8h3V4" fill="currentColor"/>',
+  coffee:'<path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v2M10 2v2M14 2v2"/>',
+  guitar:'<path d="M20 2l2 2-6.5 6.5M15 6l3 3"/><path d="M13.3 10.7a3.3 3.3 0 0 0-4.6-.3c-.9.8-1 2.1-2.4 2.5-1.6.4-3.1 1.1-3.7 2.6-.8 2 .3 4.4 2.3 5.4 1.5.8 3.5.4 4.6-.8.9-1 1.1-2.4 2.3-3 1.3-.6 2.6-.6 3-2a3.3 3.3 0 0 0-1.5-4.4z"/><circle cx="9" cy="15" r="1.5"/>',
+  timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+  sound:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6M19.5 6a8 8 0 0 1 0 12"/>'
+};
+function svg(name,sw){return '<svg class="ico" viewBox="0 0 24 24"'+(sw?' style="stroke-width:'+sw+'"':'')+' aria-hidden="true">'+(ICON[name]||'')+'</svg>'}
+
+/* ===========================================
+   CONTENT
+   =========================================== */
+var GENRES = [
+  {n:'Rock',slug:'rock',i:'bolt'},{n:'Ballad',slug:'ballad',i:'heart'},{n:'EDM',slug:'edm',i:'sliders'},{n:'Pop',slug:'pop',i:'star'},
+  {n:'Country',slug:'country',i:'hat'},{n:'Rap',slug:'rap',i:'mic'},{n:'Classical',slug:'classical',i:'piano'},{n:'Lo-fi',slug:'lofi',i:'coffee'}
+];
+var COLLAGE = [{c:'Musicians',slug:'cover-musicians',i:'guitar'},{c:'Headphones',slug:'cover-headphones',i:'headphones'},{c:'Concerts',slug:'cover-concert',i:'ticket'},{c:'Albums',slug:'cover-albums',i:'disc'}];
+var CATS = ['Music taste','Parts of a song','Music experiences'];
+
+/* One vocabulary slide per item. [brackets] = highlighted in the example. */
+var VOC = [
+  {w:'taste in music',slug:'taste-in-music',cat:0,pos:'noun phrase',ipa:'/ˌteɪst ɪn ˈmjuːzɪk/',i:'headphones',
+   mean:'The kinds of music you like.',vi:'gu âm nhạc',ex:'My [taste in music] is different from my parents\'.',
+   form:'my / your taste in music · have different tastes',ccq:'Can people have different tastes in music?',a:'Yes.',
+   el:'Do you and your parents like the same music? Elicit: No, we have different… → taste in music.'},
+  {w:'genre',slug:'genre',cat:0,pos:'noun',ipa:'/ˈʒɑːnrə/',i:'grid',
+   mean:'A category or style of music.',vi:'thể loại (nhạc)',ex:'Rock is my favourite music [genre].',
+   form:'a music genre · What genre is it?',ccq:'Is EDM a genre or a musical instrument?',a:'A genre.',
+   el:'Point back to the warm-up: Rock, pop, EDM, rap… What do we call these? EMPHASISE pronunciation: the first sound is /ʒ/ as in “measure”, not “gen-re”. Drill 3 times.'},
+  {w:'catchy',slug:'catchy',cat:0,pos:'adjective',ipa:'/ˈkætʃi/',i:'sparkle',
+   mean:'Easy to remember.',vi:'bắt tai, dễ nhớ',ex:'This song is so [catchy]! I can\'t stop singing it.',
+   form:'a catchy song / chorus / melody',ccq:'Is a catchy song easy to remember?',a:'Yes.',
+   el:'Which song is stuck in your head this week? Why can\'t you forget it?'},
+  {w:'melody',slug:'melody',cat:1,pos:'noun',ipa:'/ˈmelədi/',i:'wave',cue:'Teacher hums a familiar melody',
+   mean:'The main sequence of musical notes in a song.',vi:'giai điệu',ex:'This ballad has a beautiful [melody].',
+   form:'a beautiful / simple melody · hum a melody',ccq:'Can you hum a melody without words?',a:'Yes. A melody is the notes, not the words.',
+   el:'Hum a familiar melody (e.g. Happy Birthday). Ask: What song is it? You heard the notes, no words: that is the melody.'},
+  {w:'rhythm',slug:'rhythm',cat:1,pos:'noun',ipa:'/ˈrɪðəm/',i:'drum',cue:'Clap a repeating beat together',
+   mean:'A pattern of musical beats.',vi:'nhịp điệu',ex:'The [rhythm] makes me want to dance.',
+   form:'a strong / fast / slow rhythm',ccq:'Can you clap the rhythm of a song?',a:'Yes.',
+   el:'Clap a repeating beat; students copy, then speed it up. EMPHASISE pronunciation: two syllables, voiced “th” /ð/: RHY-thm. Drill.'},
+  {w:'lyrics',slug:'lyrics',cat:1,pos:'plural noun',ipa:'/ˈlɪrɪks/',i:'lyrics',
+   mean:'The words of a song.',vi:'lời bài hát',ex:'I love the meaningful [lyrics].',
+   form:'the lyrics are … (plural) · sad / meaningful lyrics',ccq:'Are lyrics the words or the beats?',a:'The words.',
+   el:'Show the lyrics screen on a music app if you can. Note the plural: the lyrics ARE beautiful.'},
+  {w:'chorus',slug:'chorus',cat:1,pos:'noun',ipa:'/ˈkɔːrəs/',i:'repeat',song:'chorus',
+   mean:'A repeated main section of a song.',vi:'điệp khúc',ex:'The [chorus] is my favourite part.',
+   form:'sing the chorus · a catchy chorus',ccq:'Do we hear the chorus only once?',a:'No. It repeats many times.',
+   el:'Point at the diagram: how many times do we hear the chorus? (three). Which part do you sing along to? “ch” is /k/: CHO-rus.'},
+  {w:'bridge',slug:'bridge',cat:1,pos:'noun',ipa:'/brɪdʒ/',i:'bridge',song:'bridge',
+   mean:'A section that sounds different from the verse and chorus.',vi:'đoạn chuyển (bridge)',ex:'The [bridge] gives the song a different feeling.',
+   form:'the bridge → the final chorus',ccq:'Does the bridge sound the same as the chorus?',a:'No. It sounds different.',
+   el:'Read the diagram in order: verse → chorus → verse → chorus → BRIDGE → chorus. The bridge comes once, near the end, before the final chorus.'},
+  {w:'live performance',slug:'live-performance',cat:2,pos:'noun phrase',ipa:'/ˌlaɪv pərˈfɔːrməns/',i:'mic',
+   mean:'Music played in front of people in real time.',vi:'buổi biểu diễn trực tiếp',ex:'I love watching [live performances].',
+   form:'watch a live performance · perform live',ccq:'Is a live performance recorded earlier?',a:'No. It happens now, in front of people.',
+   el:'Contrast: listening on Spotify vs watching the singer on stage. Pronunciation: live (adjective) rhymes with five.'},
+  {w:'concert',slug:'concert',cat:2,pos:'noun',ipa:'/ˈkɑːnsərt/',i:'ticket',
+   mean:'An event where musicians perform.',vi:'buổi hòa nhạc, concert',ex:'I went to a [concert] last month.',
+   form:'go to a concert · at a concert',ccq:'Is a concert an event or a song?',a:'An event.',
+   el:'Have you ever been to a concert? Who did you see? Stress: CON-cert.'},
+  {w:'audience',slug:'audience',cat:2,pos:'collective noun',ipa:'/ˈɔːdiəns/',i:'users',
+   mean:'People watching or listening to a performance.',vi:'khán giả',ex:'The [audience] sang along.',
+   form:'a big audience · the audience sang / clapped / cheered',ccq:'Are the audience performing or watching?',a:'Watching (and listening).',
+   el:'Point at the people, not the stage. EMPHASISE pronunciation: three syllables, AU-di-ence. Drill.'},
+  {w:'fandom',slug:'fandom',cat:2,pos:'noun',ipa:'/ˈfændəm/',i:'heart',
+   mean:'A community of fans of an artist or group.',vi:'cộng đồng người hâm mộ',ex:'Their [fandom] is very active online.',
+   form:'a big / active fandom · be part of a fandom',ccq:'Is a fandom one fan or a community of fans?',a:'A community of fans.',
+   el:'Do you know any fandom names? (e.g. ARMY for BTS, Swifties for Taylor Swift, BLINK for BLACKPINK). Are you part of a fandom?'},
+  {w:'album',slug:'album',cat:2,pos:'noun',ipa:'/ˈælbəm/',i:'disc',
+   mean:'A collection of songs released together.',vi:'album',ex:'My favourite singer released a new [album].',
+   form:'release a new album · the latest album',ccq:'Is an album one song or a collection?',a:'A collection of songs.',
+   el:'Hold up a phone with an album open: how many songs? Then contrast with single on the next slide.'},
+  {w:'single',slug:'single',cat:2,pos:'noun',ipa:'/ˈsɪŋɡl/',i:'single',
+   mean:'A song released separately.',vi:'đĩa đơn',ex:'Their new [single] is very popular.',
+   form:'a new / hit single · release a single',ccq:'Is a single an individual song or an entire collection?',a:'An individual song.',
+   el:'Contrast with album: one song vs a collection. What was the last single you listened to?'},
+  {w:'record',slug:'record',cat:2,pos:'verb',ipa:'/rɪˈkɔːrd/',i:'rec',
+   mean:'To capture music or sound for later listening.',vi:'thu âm',ex:'They [recorded] the song in a studio.',
+   form:'record a song / an album · in a studio',ccq:'Do you record a song before or after people listen to it?',a:'Before.',
+   el:'EMPHASISE stress: the verb is re-CORD /rɪˈkɔːrd/; the noun is RE-cord /ˈrekərd/. Optional extension only: release / come out: “Their album comes out on Friday.”'}
+];
+
+/* ===========================================
+   BUILD: cover collage, genre cards, vocab slides, board
+   =========================================== */
+function $(sel,root){return (root||document).querySelector(sel)}
+function $$(sel,root){return [].slice.call((root||document).querySelectorAll(sel))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function photo(slug){return '<img src="img/'+slug+'.jpg" alt="" onerror="this.remove()">'}
+
+$('[data-collage]').innerHTML=COLLAGE.map(function(c,n){
+  return '<figure class="ph rv d'+(n+2)+'">'+svg(c.i,1.4)+photo(c.slug)+'<figcaption>'+c.c+'</figcaption></figure>';
+}).join('');
+
+$('[data-genres]').innerHTML=GENRES.map(function(g,n){
+  return '<button class="card gcard tap rv d'+(n%4+2)+'"><div class="gpic ph">'+svg(g.i,1.3)+photo('genre-'+g.slug)+'</div>'+
+    '<div class="gfoot"><span class="disc sm">'+(n+1)+'</span><span class="gname">'+(n<0?'':'?')+'</span></div></button>';
+}).join('');
+$$('#s-genre .gcard').forEach(function(b,n){b.dataset.name=GENRES[n].n});
+
+function songDiagram(kind){
+  var parts=['Verse','Chorus','Verse','Chorus','Bridge','Chorus'];
+  return '<div class="song-wrap"><div class="song">'+parts.map(function(p){
+    var cls=kind==='chorus'?(p==='Chorus'?' on':''):(p==='Bridge'?' on':(p==='Chorus'?' ink2':''));
+    return '<div class="blk'+cls+'">'+p+'</div>';
+  }).join('')+'</div><p>'+(kind==='chorus'?'The chorus repeats.':'The bridge comes once, before the final chorus.')+'</p></div>';
+}
+
+(function(){
+  var anchor=$('#voc-anchor'),html='';
+  VOC.forEach(function(v,n){
+    var no=('0'+(n+1)).slice(-2),slideNo=n+6;
+    var ex=esc(v.ex).replace(/\[(.+?)\]/,'<mark>$1</mark>');
+    var notes='VOCABULARY '+(n+1)+'/15 · about 1 minute (stage total 16 min: keep it brisk).\n'+
+      '1) Elicit: '+v.el+'\n'+
+      '2) Model '+v.ipa+'; class repeats twice, then 2–3 individuals.\n'+
+      '3) CCQ (tap the box or press 1): '+v.ccq+' → '+v.a+'\n'+
+      '4) One student makes a short example of their own.\n'+
+      '3 students: everyone gives an example. 10 students: nominate 2–3, others say theirs to a partner.\n'+
+      (v.song?'':'Photo (optional): img/'+v.slug+'.jpg');
+    var art=v.song?songDiagram(v.song):svg(v.i,1.2)+photo(v.slug);
+    html+='<section class="slide voc" data-label="Vocabulary '+(n+1)+' · '+esc(v.w)+'" data-notes="'+esc(notes)+'">'+
+      '<div class="voc-grid">'+
+        '<div class="art rv d1"><div class="pic ph">'+art+(v.cue?'<span class="cue"><b>Try it:</b> '+esc(v.cue)+'</span>':'')+'</div>'+
+          '<div class="np"><div class="np-top"><span>'+CATS[v.cat]+'</span><span>'+no+' / 15</span></div><div class="np-bar"><i style="width:'+((n+1)/15*100).toFixed(1)+'%"></i></div></div></div>'+
+        '<div class="vbody">'+
+          '<div class="tags rv d1"><span class="tag">Vocabulary</span><span class="chip">'+esc(v.pos)+'</span></div>'+
+          '<h2 class="vw rv d2">'+esc(v.w)+'</h2>'+
+          '<div class="vipa rv d2"><span>'+esc(v.ipa)+'</span><button class="btn sm" data-say="'+esc(v.w)+'">'+svg('sound',2.2)+'Listen</button></div>'+
+          '<p class="vmean rv d3">'+esc(v.mean)+'</p>'+
+          '<p class="vvi rv d3">'+esc(v.vi)+'</p>'+
+          '<div class="vex rv d4">“'+ex+'”</div>'+
+          '<p class="vform rv d4"><b>Use it</b>'+esc(v.form)+'</p>'+
+          '<button class="ccq tap rv d5"><span class="lab">CCQ</span><p>'+esc(v.ccq)+'</p><span class="hint">Tap for answer</span><span class="a">'+esc(v.a)+'</span></button>'+
+        '</div>'+
+      '</div></section>';
+  });
+  anchor.insertAdjacentHTML('afterend',html);anchor.remove();
+})();
+
+(function(){
+  var cols=[0,1,2].map(function(c){return VOC.filter(function(v){return v.cat===c})});
+  $('[data-board]').innerHTML=cols.map(function(list,c){
+    return '<div class="col"><h3>'+CATS[c]+'</h3><div class="tiles'+(c===2?' two':'')+'">'+
+      list.map(function(v){return '<button class="tile" data-w="'+esc(v.w)+'">'+esc(v.w)+'</button>'}).join('')+'</div></div>';
+  }).join('');
+})();
+
+/* Icons placed by attribute */
+$$('[data-icon]').forEach(function(e){e.innerHTML=svg(e.dataset.icon,e.dataset.icon==='timer'?2.4:1.4)});
+$$('[data-iconl]').forEach(function(e){e.insertAdjacentHTML('afterbegin',svg(e.dataset.iconl,3))});
+$$('[data-time]').forEach(function(e){e.innerHTML=svg('timer',2.4)+e.dataset.time});
+
+/* ===========================================
+   STAGE SCALING: fit 1920×1080 to the window
+   =========================================== */
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){
+    var s=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')';
+  }
+  addEventListener('resize',fit);fit();
+})();
+
+/* ===========================================
+   SLIDE WIDGETS
+   =========================================== */
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function onReset(s,fn){s.addEventListener('deck-reset',fn)}
+
+/* Listen buttons: pronunciation only (never music, never autoplay) */
+$$('[data-say]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();speak(b.dataset.say)})});
+
+/* 02: clip counter */
+(function(){
+  var s=$('#s-dsm'),r=1,out=$('[data-round] span',s);
+  function set(n){r=Math.max(1,Math.min(8,n));out.textContent=r+' / 8'}
+  $('[data-do=rnext]',s).onclick=function(){set(r+1)};
+  $('[data-do=rprev]',s).onclick=function(){set(r-1)};
+  onReset(s,function(){set(1)});
+})();
+
+/* 03: genre names appear when a card opens */
+$$('#s-genre .gcard').forEach(function(b){
+  b.addEventListener('deck-toggle',function(){$('.gname',b).textContent=b.classList.contains('open')?b.dataset.name:'?'});
+});
+
+/* 04: key language highlight */
+(function(){
+  var s=$('#s-dlg'),b=$('[data-do=kl]',s);
+  b.onclick=function(){s.classList.toggle('klon');b.classList.toggle('open',s.classList.contains('klon'))};
+  onReset(s,function(){s.classList.remove('klon');b.classList.remove('open')});
+})();
+
+/* 22: target board (now → used → clear), random unused word */
+(function(){
+  var s=$('#s-board'),tiles=$$('.tile',s);
+  tiles.forEach(function(t){t.onclick=function(){
+    if(t.classList.contains('pick')){t.classList.remove('pick');t.classList.add('used')}
+    else if(t.classList.contains('used')){t.classList.remove('used')}
+    else{tiles.forEach(function(x){if(x.classList.contains('pick')){x.classList.remove('pick');x.classList.add('used')}});t.classList.add('pick')}
+  }});
+  $('[data-do=random]',s).onclick=function(){
+    tiles.forEach(function(x){if(x.classList.contains('pick')){x.classList.remove('pick');x.classList.add('used')}});
+    var left=tiles.filter(function(x){return!x.classList.contains('used')});
+    if(left.length)left[Math.floor(Math.random()*left.length)].classList.add('pick');
+  };
+  function clear(){tiles.forEach(function(x){x.classList.remove('pick','used')})}
+  $('[data-do=clear]',s).onclick=clear;onReset(s,clear);
+})();
+
+/* 24: model answer */
+(function(){
+  var s=$('#s-int'),b=$('[data-do=model]',s);
+  b.onclick=function(){s.classList.toggle('mopen');b.classList.toggle('open',s.classList.contains('mopen'))};
+  onReset(s,function(){s.classList.remove('mopen');b.classList.remove('open')});
+})();
+
+/* 25: timer presets */
+(function(){
+  var s=$('#s-fan'),t=$('.timer',s),bs=$$('[data-presets] .btn',s);
+  bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.toggle('open',x===b)});t.dataset.sec=b.dataset.sec;t.reset()}});
+  onReset(s,function(){bs.forEach(function(x,n){x.classList.toggle('open',n===0)});t.dataset.sec=120;t.reset()});
+})();
+
+/* ===========================================
+   DECK ENGINE: navigation, reveals, timers, notes
+   =========================================== */
+(function(){
+  var slides=$$('.slide'),cur=0;
+  var count=$('#count'),progress=$('#progress');
+  var notes=$('#notes'),notesText=$('#notesText'),notesTitle=$('#notesTitle');
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    slides[cur].classList.remove('active','visible');
+    $$('.timer.run',slides[cur]).forEach(function(t){t.toggle()});
+    cur=i;
+    var s=slides[cur];
+    s.classList.add('active');
+    void s.offsetWidth; setTimeout(function(){if(slides[cur]===s)s.classList.add('visible')},30);
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    notesTitle.textContent=(cur+1)+' · '+(s.dataset.label||'');
+    notesText.textContent=s.dataset.notes||'';
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+
+  /* Reveal toggles: any .tap */
+  function toggle(el,force){
+    var open=typeof force==='boolean'?force:!el.classList.contains('open');
+    el.classList.toggle('open',open);
+    el.setAttribute('aria-pressed',open);
+    el.dispatchEvent(new Event('deck-toggle'));
+  }
+  $$('.tap').forEach(function(el){
+    el.setAttribute('aria-pressed','false');
+    el.addEventListener('click',function(){toggle(el)});
+  });
+
+  /* Timers */
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  $$('.timer').forEach(function(t){
+    t.label=t.lastElementChild;
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){
+        t.left--;t.label.textContent=fmt(t.left);
+        if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done')}
+      },1000);
+    };
+    t.reset();
+    t.addEventListener('click',t.toggle);
+  });
+
+  function resetSlide(s){
+    $$('.tap',s).forEach(function(el){toggle(el,false)});
+    $$('.timer',s).forEach(function(t){t.reset()});
+    s.dispatchEvent(new Event('deck-reset'));
+  }
+
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key,s=slides[cur];
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=$$('.tap',s)[+k-1];if(t)toggle(t)}
+    else if(k==='r'||k==='R')resetSlide(s);
+    else if(k==='t'||k==='T'){var tm=$('.timer',s);if(tm)tm.toggle()}
+    else if(k==='k'||k==='K'){var kb=$('[data-do=kl]',s);if(kb)kb.click()}
+    else if(k==='n'||k==='N')notes.hidden=!notes.hidden;
+    else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  });
+
+  $('#prev').onclick=function(){show(cur-1)};
+  $('#next').onclick=function(){show(cur+1)};
+  $('#notesBtn').onclick=function(){notes.hidden=!notes.hidden};
+
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,a')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+
+  var controls=$('#controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);wake();
+
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(start>0?start-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>

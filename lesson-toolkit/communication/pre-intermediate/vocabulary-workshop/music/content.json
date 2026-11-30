@@ -1,0 +1,192 @@
+{
+  "lesson": {
+    "number": "M",
+    "title": "What's your *music* taste?",
+    "subtitle": "Genres, parts of a song and live music",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "matchup",
+    "complete",
+    "unjumble"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    }
+  },
+  "vocab": [
+    {
+      "word": "taste in music",
+      "meaning_vi": "gu âm nhạc",
+      "definition_en": "The kinds of music you like.",
+      "example": "My taste in music is different from my parents'.",
+      "image": "img/taste-in-music.jpg"
+    },
+    {
+      "word": "genre",
+      "meaning_vi": "thể loại (nhạc)",
+      "definition_en": "A category or style of music.",
+      "example": "Rock is my favourite music genre.",
+      "image": "img/genre.jpg"
+    },
+    {
+      "word": "catchy",
+      "meaning_vi": "bắt tai, dễ nhớ",
+      "definition_en": "Easy to remember.",
+      "example": "This song is so catchy! I can't stop singing it.",
+      "image": "img/catchy.jpg"
+    },
+    {
+      "word": "melody",
+      "meaning_vi": "giai điệu",
+      "definition_en": "The main sequence of musical notes in a song.",
+      "example": "This ballad has a beautiful melody.",
+      "image": "img/melody.jpg"
+    },
+    {
+      "word": "rhythm",
+      "meaning_vi": "nhịp điệu",
+      "definition_en": "A pattern of musical beats.",
+      "example": "The rhythm makes me want to dance.",
+      "image": "img/rhythm.jpg"
+    },
+    {
+      "word": "lyrics",
+      "meaning_vi": "lời bài hát",
+      "definition_en": "The words of a song.",
+      "example": "I love the meaningful lyrics.",
+      "image": "img/lyrics.jpg"
+    },
+    {
+      "word": "chorus",
+      "meaning_vi": "điệp khúc",
+      "definition_en": "A repeated main section of a song.",
+      "example": "The chorus is my favourite part.",
+      "image": "img/chorus.jpg"
+    },
+    {
+      "word": "bridge",
+      "meaning_vi": "đoạn chuyển (bridge)",
+      "definition_en": "A section that sounds different from the verse and chorus.",
+      "example": "The bridge gives the song a different feeling.",
+      "image": "img/bridge.jpg"
+    },
+    {
+      "word": "live performance",
+      "meaning_vi": "buổi biểu diễn trực tiếp",
+      "definition_en": "Music played in front of people in real time.",
+      "example": "I love watching live performances.",
+      "image": "img/live-performance.jpg"
+    },
+    {
+      "word": "concert",
+      "meaning_vi": "buổi hòa nhạc, concert",
+      "definition_en": "An event where musicians perform.",
+      "example": "I went to a concert last month.",
+      "image": "img/concert.jpg"
+    },
+    {
+      "word": "audience",
+      "meaning_vi": "khán giả",
+      "definition_en": "People watching or listening to a performance.",
+      "example": "The audience sang along.",
+      "image": "img/audience.jpg"
+    },
+    {
+      "word": "fandom",
+      "meaning_vi": "cộng đồng người hâm mộ",
+      "definition_en": "A community of fans of an artist or group.",
+      "example": "Their fandom is very active online.",
+      "image": "img/fandom.jpg"
+    },
+    {
+      "word": "album",
+      "meaning_vi": "album",
+      "definition_en": "A collection of songs released together.",
+      "example": "My favourite singer released a new album.",
+      "image": "img/album.jpg"
+    },
+    {
+      "word": "single",
+      "meaning_vi": "đĩa đơn",
+      "definition_en": "A song released separately.",
+      "example": "Their new single is very popular.",
+      "image": "img/single.jpg"
+    },
+    {
+      "word": "record",
+      "meaning_vi": "thu âm",
+      "definition_en": "To capture music or sound for later listening.",
+      "example": "They recorded the song in a studio.",
+      "image": "img/record.jpg"
+    }
+  ],
+  "sentences": [
+    {
+      "full": "My taste in music is different from my parents'.",
+      "gapWord": "taste in music"
+    },
+    {
+      "full": "Rock is my favourite music genre.",
+      "gapWord": "genre"
+    },
+    {
+      "full": "This song is so catchy! I can't stop singing it.",
+      "gapWord": "catchy"
+    },
+    {
+      "full": "This ballad has a beautiful melody.",
+      "gapWord": "melody"
+    },
+    {
+      "full": "The rhythm makes me want to dance.",
+      "gapWord": "rhythm"
+    },
+    {
+      "full": "I love the meaningful lyrics.",
+      "gapWord": "lyrics"
+    },
+    {
+      "full": "The chorus is my favourite part.",
+      "gapWord": "chorus"
+    },
+    {
+      "full": "The bridge gives the song a different feeling.",
+      "gapWord": "bridge"
+    },
+    {
+      "full": "I love watching live performances.",
+      "gapWord": "live performances"
+    },
+    {
+      "full": "I went to a concert last month.",
+      "gapWord": "concert"
+    },
+    {
+      "full": "The audience sang along.",
+      "gapWord": "audience"
+    },
+    {
+      "full": "Their fandom is very active online.",
+      "gapWord": "fandom"
+    },
+    {
+      "full": "My favourite singer released a new album.",
+      "gapWord": "album"
+    },
+    {
+      "full": "Their new single is very popular.",
+      "gapWord": "single"
+    },
+    {
+      "full": "They recorded the song in a studio.",
+      "gapWord": "recorded"
+    }
+  ]
+}
