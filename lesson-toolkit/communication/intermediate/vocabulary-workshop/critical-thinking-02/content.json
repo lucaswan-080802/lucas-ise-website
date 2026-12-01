@@ -1,0 +1,284 @@
+{
+  "lesson": {
+    "number": "CT",
+    "title": "Should your hobby be your *main job*?",
+    "subtitle": "Decide with Passion → Practicality → Sustainability",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "matchup",
+    "reading",
+    "complete",
+    "quiz",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "matchup": {
+      "meaning": "definition_en"
+    },
+    "speaking": {
+      "seconds": 60,
+      "record": true
+    }
+  },
+  "vocab": [
+    {
+      "word": "hobby",
+      "meaning_vi": "sở thích",
+      "definition_en": "An activity someone enjoys doing in their free time.",
+      "example": "Photography is my hobby."
+    },
+    {
+      "word": "passion",
+      "meaning_vi": "niềm đam mê",
+      "definition_en": "A very strong interest or enthusiasm.",
+      "example": "I have a passion for photography."
+    },
+    {
+      "word": "fulfillment",
+      "meaning_vi": "cảm giác thỏa mãn, ý nghĩa",
+      "definition_en": "The feeling of satisfaction from achieving something meaningful.",
+      "example": "Helping others gives me fulfillment."
+    },
+    {
+      "word": "stability",
+      "meaning_vi": "sự ổn định",
+      "definition_en": "The condition of being steady and secure.",
+      "example": "A regular salary gives me financial stability."
+    },
+    {
+      "word": "income",
+      "meaning_vi": "thu nhập",
+      "definition_en": "Money earned from work or business.",
+      "example": "Freelancers may have an irregular income."
+    },
+    {
+      "word": "motivation",
+      "meaning_vi": "động lực",
+      "definition_en": "The reason or desire for doing something.",
+      "example": "My motivation is to do meaningful work."
+    }
+  ],
+  "reading": [
+    {
+      "title": "Alex's Career Dilemma",
+      "level": "B1–B2",
+      "source": "ISE Critical Thinking worksheet, Section 4",
+      "passage": [
+        "Alex has worked as an accountant for eight years. Photography has always been his favorite hobby, and recently he has started earning extra income from it. He is now considering leaving his full-time job to become a professional photographer. His family supports his passion but worries about financial stability."
+      ],
+      "multipleChoice": [
+        {
+          "prompt": "How long has Alex worked as an accountant?",
+          "options": [
+            "Eight years",
+            "Eight months",
+            "Two years",
+            "The text does not say"
+          ],
+          "answer": 0,
+          "evidence": "Alex has worked as an accountant for eight years"
+        },
+        {
+          "prompt": "What do we know about Alex's photography?",
+          "options": [
+            "He has recently started earning extra income from it.",
+            "He already earns more from it than from accounting.",
+            "He has many regular clients.",
+            "He has never been paid for it."
+          ],
+          "answer": 0,
+          "evidence": "recently he has started earning extra income from it"
+        },
+        {
+          "prompt": "How does Alex's family feel?",
+          "options": [
+            "They support his passion but worry about financial stability.",
+            "They want him to stop photography.",
+            "They are not interested in his decision.",
+            "They think he should leave his job immediately."
+          ],
+          "answer": 0,
+          "evidence": "His family supports his passion but worries about financial stability"
+        },
+        {
+          "prompt": "Does the text tell us how much Alex earns from photography?",
+          "options": [
+            "No, it gives no numbers.",
+            "Yes, enough to live on.",
+            "Yes, more than his salary.",
+            "Yes, very little."
+          ],
+          "answer": 0,
+          "evidence": "earning extra income from it"
+        }
+      ],
+      "vocabMatch": [
+        {
+          "word": "hobby",
+          "meaning": "an activity someone enjoys doing in their free time",
+          "evidence": "Photography has always been his favorite hobby"
+        },
+        {
+          "word": "income",
+          "meaning": "money earned from work or business",
+          "evidence": "earning extra income from it"
+        },
+        {
+          "word": "passion",
+          "meaning": "a very strong interest or enthusiasm",
+          "evidence": "His family supports his passion"
+        },
+        {
+          "word": "stability",
+          "meaning": "the condition of being steady and secure",
+          "evidence": "worries about financial stability"
+        }
+      ],
+      "shortAnswer": [
+        {
+          "prompt": "Alex earns extra income from photography. Is that enough evidence that he should quit his job? Why or why not?",
+          "model": "No. Extra income does not mean he can earn enough to live on. We need more information, for example how much he earns, how regular his clients are and how much he needs each month.",
+          "evidence": "recently he has started earning extra income from it"
+        }
+      ],
+      "selfCheck": [
+        "I can separate what we know about Alex from what we are only assuming.",
+        "I can use Passion, Practicality and Sustainability to give career advice."
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "full": "Photography is my hobby, so I do it at the weekend.",
+      "gapWord": "hobby"
+    },
+    {
+      "full": "She has a real passion for music and practises every day.",
+      "gapWord": "passion"
+    },
+    {
+      "full": "Teaching gives him a sense of fulfillment.",
+      "gapWord": "fulfillment"
+    },
+    {
+      "full": "A regular salary gives a family financial stability.",
+      "gapWord": "stability"
+    },
+    {
+      "full": "Selling photos online gives her some extra income.",
+      "gapWord": "income"
+    },
+    {
+      "full": "Strong motivation helps people overcome challenges.",
+      "gapWord": "motivation"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Do you usually do your *hobby* at work or in your free time?",
+      "options": [
+        "In my free time",
+        "At work"
+      ],
+      "answer": "In my free time",
+      "explanation": "A *hobby* is an activity you enjoy in your free time."
+    },
+    {
+      "prompt": "Is a *passion* a small interest or a very strong one?",
+      "options": [
+        "A very strong one",
+        "A small one"
+      ],
+      "answer": "A very strong one",
+      "explanation": "*Passion* = a very strong interest or enthusiasm."
+    },
+    {
+      "prompt": "Helping others gives me a sense of ___.",
+      "options": [
+        "fulfillment",
+        "income",
+        "stability",
+        "hobby"
+      ],
+      "answer": "fulfillment",
+      "explanation": "*Fulfillment* is the feeling of satisfaction from doing something meaningful."
+    },
+    {
+      "prompt": "Your income changes a lot every month. Do you have *stability*?",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "answer": "No",
+      "explanation": "*Stability* means being steady and secure."
+    },
+    {
+      "prompt": "Freelancers may have an irregular ___.",
+      "options": [
+        "income",
+        "motivation",
+        "passion",
+        "fulfillment"
+      ],
+      "answer": "income",
+      "explanation": "*Income* = money you earn from work or business."
+    },
+    {
+      "prompt": "Which word answers the question “Why do you do it?”",
+      "options": [
+        "motivation",
+        "stability",
+        "income",
+        "hobby"
+      ],
+      "answer": "motivation",
+      "explanation": "*Motivation* is the reason or desire for doing something."
+    },
+    {
+      "prompt": "“Can it realistically support my lifestyle?” Which part of the framework is this?",
+      "options": [
+        "Practicality",
+        "Passion",
+        "Sustainability"
+      ],
+      "answer": "Practicality",
+      "explanation": "*Practicality* asks whether the work can pay for the life you need."
+    },
+    {
+      "prompt": "“Will I still enjoy it after doing it every day?” Which part of the framework is this?",
+      "options": [
+        "Sustainability",
+        "Passion",
+        "Practicality"
+      ],
+      "answer": "Sustainability",
+      "explanation": "*Sustainability* asks whether the enjoyment will last when the hobby becomes daily work."
+    },
+    {
+      "prompt": "“I love photography, so I should quit my job.” What is the problem with this reasoning?",
+      "options": [
+        "Passion alone is not enough evidence.",
+        "Photography is not a real job.",
+        "Nobody can enjoy their job."
+      ],
+      "answer": "Passion alone is not enough evidence.",
+      "explanation": "A good decision also checks *Practicality* and *Sustainability*."
+    }
+  ],
+  "speakingPrompts": [
+    "Should your hobby be your main job? Give one reason and one example.",
+    "Describe a hobby you enjoy. Could it support your lifestyle? Use Passion, Practicality and Sustainability.",
+    "Give Alex your advice: stay, leave, or try something in between. Explain why, and say what information you still need.",
+    "Your friend enjoys baking and wants to open a bakery. Would you recommend quitting their current job? Why or why not?",
+    "Can turning a hobby into a job make people enjoy it less? Explain your opinion."
+  ]
+}
