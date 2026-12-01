@@ -37,6 +37,7 @@ Lessons today:
 `communication/intermediate/kb/extra-04` (Communicating with caution & impact),
 `communication/intermediate/vocabulary-workshop/lesson-17` (The impact of social media),
 `communication/pre-intermediate/grammar-workshop/lesson-39` (Relative clauses 3),
+`communication/pre-intermediate/grammar-workshop/verb-ing` (Verb + V-ing),
 `communication/intermediate/grammar-workshop/process-paragraphs-04` (Process paragraphs),
 `communication/intermediate/grammar-workshop/opinion-paragraphs-01` (Opinion paragraphs: Have your say!),
 `communication/elementary/kb/unit-01` (Spell it right!),

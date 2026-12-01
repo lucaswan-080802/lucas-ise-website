@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verb + V-ing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E201F;--ink2:#3a3c3b;--muted:#5f6260;--bg:#FFFDF6;--cream:#FFFBEA;--y50:#FEF6DA;--y:#F6CC16;--gold:#B08C06;--gold-d:#7a5f00;--line:#EAE3C8;
+ --ok:#2e7d4f;--ok50:#E4F3E8;--bad:#D2483B;--bad50:#FBEDEB;--or:#A84F0C;--or50:#FDEBDD;--r:18px;--font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:clamp(16px,1.35vw,24px);line-height:1.45;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold-d);outline-offset:3px}
+.deck{position:fixed;inset:0 0 64px 0}
+.slide{position:absolute;inset:0;padding:clamp(16px,3vw,48px) clamp(16px,4vw,72px);overflow-y:auto;display:none;flex-direction:column;gap:clamp(10px,1.3vw,20px)}
+.slide.on{display:flex}
+.slide>*{flex-shrink:0}
+.kicker{font-size:.7em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(34px,5vw,92px);line-height:1.04;margin:0;font-weight:800}
+h2{font-size:clamp(24px,2.6vw,48px);margin:0;line-height:1.15;font-weight:800}
+h3{margin:0 0 .3em;font-size:1.05em}
+p{margin:0 0 .5em}
+.hl{background:linear-gradient(transparent 58%,var(--y) 58%);padding:0 .1em}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(12px,1.4vw,24px)}
+.row{display:flex;gap:clamp(10px,1.3vw,20px);flex-wrap:wrap}
+.grid{display:grid;gap:clamp(10px,1.2vw,20px)}
+.btn{border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:.35em 1em;font-weight:600;font-size:.85em;min-height:44px}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.y{background:var(--y);border-color:var(--y);color:var(--ink)}
+.btn.sm{font-size:.72em;min-height:36px;padding:.2em .8em}
+.src{font-size:.62em;color:var(--muted)}
+.tag{display:inline-block;font-size:.55em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:.2em .6em;vertical-align:middle;white-space:nowrap}
+.tag.book{background:var(--y);color:var(--ink)}
+.tag.tc{background:#fff;border:1.5px solid var(--muted);color:var(--muted)}
+.tag.opt{background:var(--ink);color:#fff}
+/* grammar colour code */
+.mv{background:var(--y);border-radius:.25em;padding:0 .18em;font-weight:800;color:var(--ink)}
+.ger{background:var(--ok50);color:var(--ok);border-radius:.25em;padding:0 .18em;font-weight:800}
+.obj{background:var(--or50);color:var(--or);border-radius:.25em;padding:0 .18em;font-weight:800}
+.bad{color:var(--bad);font-weight:800;text-decoration:underline wavy var(--bad);text-underline-offset:.2em}
+.plain .mv,.plain .ger{background:none;color:inherit;font-weight:inherit;padding:0}
+.legend{display:flex;gap:.5em;flex-wrap:wrap;font-size:.66em;align-items:center}
+.legend span{padding:.1em .5em}
+.legend b{color:var(--muted);font-weight:600;margin-right:.2em}
+/* teacher-only */
+.t{display:none!important}
+body.teacher .t{display:revert!important}
+.ans{display:none;margin-top:.4em;padding:.45em .8em;border-left:5px solid var(--y);background:var(--y50);border-radius:8px;font-weight:600}
+.ans.show{display:block}
+.ansi{display:none;color:var(--ok);font-weight:800;font-size:.8em}
+.ansi.show{display:inline}
+.cmp.sm>div{font-size:1.15em}
+.tbox{border:2px dashed var(--gold);border-radius:12px;padding:.5em .9em;background:var(--y50);font-size:.8em}
+/* title */
+.title{margin:auto 0;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(16px,3vw,56px);align-items:center}
+.title .ex{display:flex;flex-direction:column;gap:.5em}
+.title .ex div{font-size:1.45em;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.35em .8em}
+/* pictures */
+.pic{border-radius:var(--r);overflow:hidden;background:var(--y50);border:1px solid var(--line);position:relative;display:grid;place-items:center}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.pic .emo{font-size:clamp(60px,8vw,140px)}
+/* TPR */
+.tpr{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(14px,2vw,36px);align-items:stretch;flex:1;min-height:0}
+.tpr .pic{min-height:38vh}
+.tpr .act{display:inline-flex;align-items:center;gap:.4em;background:var(--ink);color:#fff;border-radius:999px;padding:.25em .9em;font-weight:800;font-size:.9em;align-self:flex-start}
+.tpr .cmd{font-size:clamp(28px,3.3vw,60px);font-weight:800;line-height:1.2}
+.tpr .side{display:flex;flex-direction:column;gap:.8em;justify-content:center}
+.pips{display:flex;gap:6px}
+.pips i{width:22px;height:8px;border-radius:4px;background:var(--line)}
+.pips i.on{background:var(--y)}
+/* characters */
+.chars{grid-template-columns:repeat(4,1fr)}
+.char{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.char .pic{border:0;border-radius:0;aspect-ratio:4/3}
+.char .body{padding:.6em .8em .8em}
+.char h3{font-size:1em}
+.char ul{margin:0;padding-left:1.1em;font-size:.82em}
+.char li{margin:.15em 0}
+.qs{display:flex;gap:.5em;flex-wrap:wrap}
+.qs span{background:var(--y50);border-radius:999px;padding:.25em .9em;font-weight:700;font-size:.85em}
+/* discovery */
+.big{font-size:clamp(24px,2.7vw,50px);font-weight:700;line-height:1.5}
+.formula{display:flex;gap:.4em;align-items:center;flex-wrap:wrap;font-size:clamp(26px,3vw,56px);font-weight:800}
+.formula span{border-radius:14px;padding:.15em .55em;border:3px solid var(--ink);background:#fff}
+.formula span.mv{border-color:var(--gold)}
+.formula span.ger{border-color:var(--ok)}
+.formula span.obj{border-color:var(--or)}
+/* verb groups */
+.verbs{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.verbs .card{padding:clamp(10px,1.1vw,20px)}
+.vc{display:flex;flex-direction:column;gap:.3em}
+.vc .w{font-size:1.5em;font-weight:800;line-height:1.1}
+.vc .vi{color:var(--muted);font-size:.78em;font-style:italic}
+.vc .d{font-size:.85em}
+.vc .e{font-size:.95em;background:var(--cream);border-radius:10px;padding:.35em .6em;margin-top:auto}
+.ccq{display:flex;flex-direction:column;gap:.35em;font-size:.85em}
+.ccq .q{display:flex;gap:.6em;align-items:center;flex-wrap:wrap}
+.ccq .q>span:first-child{font-weight:700}
+.ccq .a{display:none;color:var(--ok);font-weight:800}
+.ccq .a.show{display:inline}
+.ccq button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 .8em;font-size:.85em;min-height:32px;font-weight:600}
+/* compare */
+.cmp{display:flex;flex-direction:column;gap:.5em}
+.cmp>div{font-size:1.4em;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.3em .8em;display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap;align-items:center}
+.cmp small{font-size:.55em;color:var(--muted);font-weight:600}
+/* error detective */
+.errs{grid-template-columns:1fr 1fr}
+.err{display:flex;flex-direction:column;gap:.3em;cursor:pointer;text-align:left;font-size:1.05em}
+.err .fix{display:none;font-weight:700}
+.err.show .fix{display:block}
+.err.show .wrong{text-decoration:line-through;opacity:.7}
+.err .num{font-size:.7em;color:var(--muted);font-weight:800}
+/* exercises */
+.ex1{grid-template-columns:1fr 1fr}
+.sit{display:flex;flex-direction:column;gap:.35em;font-size:.92em}
+.bub{display:flex;gap:.4em;flex-wrap:wrap;align-items:center}
+.bub span{border:2px solid var(--ink2);border-radius:16px;padding:.1em .7em;background:#fff}
+.bub span:nth-child(2){background:var(--cream)}
+.gapline{font-weight:600}
+.gp{display:inline-block;min-width:7em;border-bottom:3px solid var(--ink);text-align:center;padding:0 .3em}
+.gp.show{color:var(--ok);font-weight:800;border-color:var(--ok)}
+.gp.show::before{content:attr(data-a)}
+.wbox{display:flex;flex-wrap:wrap;gap:.3em .9em;border:2px solid var(--y);background:var(--cream);border-radius:14px;padding:.4em .9em;font-weight:700}
+.wbox s{color:var(--muted);font-weight:400}
+.ex2{display:flex;flex-direction:column;gap:.35em;font-size:.95em}
+.ex2 .it{display:flex;gap:.6em;align-items:baseline;padding:.15em .7em;background:#fff;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.ex2 .it b.n{color:var(--muted);min-width:1.4em}
+.mini{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 .7em;font-size:.7em;min-height:30px;font-weight:600;margin-left:auto;flex-shrink:0}
+/* sentence factory */
+.fac{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:clamp(10px,1.2vw,20px)}
+.col h3{font-size:.75em;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.col .cards{display:flex;flex-wrap:wrap;gap:.4em}
+.col button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:.25em .8em;font-weight:700;min-height:44px}
+.col.s button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.col.v button[aria-pressed="true"]{background:var(--y);border-color:var(--gold)}
+.col.a button[aria-pressed="true"]{background:var(--ok50);border-color:var(--ok);color:var(--ok)}
+.out{display:flex;flex-direction:column;gap:.5em;align-items:flex-start}
+.combo{font-size:1.25em;font-weight:700;display:flex;gap:.4em;align-items:center;flex-wrap:wrap}
+.combo span{border-radius:10px;padding:.15em .6em;border:2px solid var(--line);background:#fff}
+.made{font-size:clamp(24px,2.6vw,46px);font-weight:800;min-height:1.4em}
+.made.hide{visibility:hidden}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:.2em .9em;font-weight:700;min-height:40px;font-size:.8em}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.teams{display:flex;gap:.8em;flex-wrap:wrap}
+.team{display:flex;align-items:center;gap:.5em;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.3em .7em;font-weight:800}
+.team .sc{font-size:1.5em;min-width:1.5em;text-align:center;font-variant-numeric:tabular-nums}
+.team button{border:1.5px solid var(--line);background:#fff;border-radius:999px;width:36px;height:36px;font-weight:800}
+/* starters */
+.starters{grid-template-columns:repeat(3,1fr)}
+.st{display:flex;flex-direction:column;gap:.3em}
+.st .s{font-size:1.4em;font-weight:800}
+.st .tp{font-size:.75em;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.st .emo{font-size:1.6em}
+/* scenarios */
+.cases{grid-template-columns:repeat(5,1fr)}
+.case{padding:0;overflow:hidden;cursor:pointer;text-align:left;display:flex;flex-direction:column;border:3px solid var(--line)}
+.case .pic{border:0;border-radius:0;aspect-ratio:4/3}
+.case .nm{padding:.4em .6em;font-weight:800;font-size:.85em}
+.case[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px var(--y)}
+.casebox{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(10px,1.4vw,24px);align-items:start}
+.casebox .desc{font-size:1.2em;font-weight:600}
+.chips{display:flex;gap:.4em;flex-wrap:wrap}
+.tally{display:flex;gap:.4em;align-items:center;flex-wrap:wrap}
+.tally button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:800}
+.tally button[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+/* model conversation */
+.conv{display:flex;flex-direction:column;gap:.5em;max-width:1100px}
+.ln{display:flex;gap:.8em;align-items:flex-start;font-size:1.25em}
+.ln .who{flex-shrink:0;width:2em;height:2em;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--ink);color:#fff;font-size:.8em;margin-top:.15em}
+.ln.b .who{background:var(--y);color:var(--ink)}
+.ln .tx{background:#fff;border:1px solid var(--line);border-radius:16px;padding:.3em .9em}
+.ln.b .tx{background:var(--cream)}
+.conv.hidden .tx{filter:blur(10px);user-select:none}
+/* exit */
+.exit{grid-template-columns:repeat(3,1fr)}
+.exit .card{display:flex;flex-direction:column;gap:.4em}
+.exit .n{width:2em;height:2em;border-radius:50%;background:var(--y);display:grid;place-items:center;font-weight:800}
+.exit .s{font-size:1.3em;font-weight:700}
+.exit .lines{border-bottom:2px dotted var(--muted);height:1.6em}
+.check{display:grid;grid-template-columns:repeat(2,1fr);gap:.3em 1.2em;font-size:.85em}
+.check label{display:flex;gap:.5em;align-items:center}
+.check input{width:22px;height:22px;accent-color:var(--ink)}
+/* homework games */
+.tabs{display:flex;gap:.5em;flex-wrap:wrap}
+.hw{display:none}.hw.show{display:block}
+.fc{width:min(680px,100%);min-height:clamp(200px,24vw,320px);border-radius:var(--r);border:2px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1em;margin:0 auto;gap:.3em}
+.fc.back{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fc .w{font-size:clamp(46px,6vw,110px);font-weight:800;line-height:1}
+.fc .exx{color:var(--y)}
+.uj{margin-bottom:.7em}
+.uj .words,.uj .line{display:flex;flex-wrap:wrap;gap:.35em;min-height:2.4em;padding:.3em;border-radius:10px}
+.uj .line{border:2px dashed var(--muted);background:#fff}
+.uj button.wd{border:2px solid var(--line);background:#fff;border-radius:8px;padding:.15em .6em;font-weight:600;min-height:40px}
+.uj .line button.wd{border-color:var(--gold);background:var(--y50)}
+.mcq{margin-bottom:.6em}
+.opts{display:flex;gap:.5em;flex-wrap:wrap;margin-top:.3em}
+.opts button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.3em 1.1em;font-weight:700;min-height:44px}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.qfb{font-size:.85em;margin-top:.3em;display:none}
+.qfb.show{display:block}
+.score{font-size:1.2em;font-weight:800}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;height:64px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:.5em;padding:0 1em;font-size:15px;z-index:5}
+nav button{background:transparent;border:1.5px solid #555756;color:#fff;border-radius:999px;padding:.35em .9em;min-height:40px}
+nav button[aria-pressed="true"]{background:var(--y);color:var(--ink);border-color:var(--y)}
+#bar{position:fixed;left:0;bottom:64px;height:5px;background:var(--y);z-index:5;transition:width .2s}
+.dots{display:flex;gap:5px;flex:1;justify-content:center}
+.dots button{width:22px;height:8px;min-height:8px;border-radius:4px;padding:0;border:0;background:#555756}
+.dots button.on{background:var(--y)}.dots button.done{background:#a8aaa9}
+.dots button.post{outline:1px dashed #a8aaa9;outline-offset:2px}
+#count{min-width:4.5em;text-align:center}
+#timer{font-variant-numeric:tabular-nums;min-width:5.4em}
+#timer.over{background:var(--bad);border-color:var(--bad)}
+#notes{position:fixed;top:0;right:0;bottom:64px;width:min(520px,92vw);background:#fff;border-left:4px solid var(--y);box-shadow:-8px 0 30px rgba(0,0,0,.15);padding:20px 24px;overflow-y:auto;font-size:15px;z-index:6;display:none}
+#notes.open{display:block}
+#notes h2{font-size:20px}
+#notes h4{margin:.9em 0 .2em;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d)}
+#notes ul{margin:.2em 0;padding-left:1.2em}
+#notes table{border-collapse:collapse;width:100%;font-size:13px;margin-top:.4em}
+#notes td{border-bottom:1px solid var(--line);padding:.2em .3em}
+#print{display:none}
+@media (max-width:1100px){.chars,.cases{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){body{overflow:auto}.title,.tpr,.errs,.ex1,.fac,.starters,.casebox,.exit,.check{grid-template-columns:1fr!important}.chars,.cases{grid-template-columns:1fr 1fr}.dots{display:none}nav{font-size:13px;gap:.3em;padding:0 .5em}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+ body{overflow:visible;background:#fff;font-size:13pt}
+ .deck,nav,#notes,#bar{display:none!important}
+ #print{display:block}
+ #print h2{font-size:18pt;margin:0 0 6pt}
+ .pcards{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-bottom:10pt}
+ .pcards div{border:1.5pt dashed #777;padding:16pt 8pt;font-size:20pt;font-weight:800;text-align:center}
+ .pcards.s div{background:#fff}.pcards.v div{background:#F6CC16}.pcards.a div{background:#E4F3E8}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .pb{page-break-before:always}
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<!-- 1 TITLE -->
+<section class="slide" data-min="0.5" aria-label="Title">
+ <div class="title">
+  <div style="display:flex;flex-direction:column;gap:.8em">
+   <div class="kicker">ISE Grammar Workshop · Pre-intermediate · A2–B1</div>
+   <h1>Verb <span class="hl">+ V-ing</span></h1>
+   <h2 style="font-weight:400">Talk about your habits, hobbies and lifestyle.</h2>
+   <div class="legend"><b>Colour code:</b><span class="mv">main verb</span><span class="ger">V-ing</span><span class="obj">person</span><span class="bad">mistake</span></div>
+  </div>
+  <div class="ex">
+   <div>I <span class="mv">enjoy</span> <span class="ger">reading</span>.</div>
+   <div>I <span class="mv">keep</span> <span class="ger">forgetting</span> things.</div>
+   <div>I <span class="mv">suggest</span> <span class="ger">going</span> out.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 TPR -->
+<section class="slide" data-min="6" aria-label="TPR: Stand up if">
+ <div class="kicker">Warm-up · TPR · 6 minutes <span class="tag tc">Teacher-created</span></div>
+ <h2>Stand Up If…</h2>
+ <div class="tpr">
+  <div class="pic" id="tprPic"><span class="emo" id="tprEmo" aria-hidden="true"></span><img id="tprImg" alt=""></div>
+  <div class="side">
+   <span class="act" id="tprAct"></span>
+   <div class="cmd" id="tprText" aria-live="polite"></div>
+   <div class="pips" id="tprPips"></div>
+   <div class="row" style="align-items:center">
+    <button class="btn ghost" id="tprPrev">← Previous</button>
+    <button class="btn" id="tprNext">Next command →</button>
+   </div>
+   <div class="ask tbox t">Ask 2–3 learners: “Why did you stand up?” → full sentence: “Because I enjoy singing.”</div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 CONTEXT -->
+<section class="slide" data-min="4" aria-label="What kind of person are you?">
+ <div class="kicker">Context · 6 minutes <span class="tag tc">Teacher-created</span></div>
+ <h2>What Kind of Person <span class="hl">Are You?</span></h2>
+ <div class="grid chars">
+  <div class="card char"><div class="pic"><span class="emo" aria-hidden="true">🏃</span><img src="img/fitness.jpg" alt="A woman jogging outdoors" onerror="this.remove()"></div><div class="body"><h3>The Fitness Lover</h3><ul><li>I enjoy exercising.</li><li>I avoid eating junk food.</li><li>I keep setting new goals.</li></ul></div></div>
+  <div class="card char"><div class="pic"><span class="emo" aria-hidden="true">📱</span><img src="img/procrastinator.jpg" alt="A young person looking at a phone instead of working" onerror="this.remove()"></div><div class="body"><h3>The Procrastinator</h3><ul><li>I keep scrolling through social media.</li><li>I put off doing my work.</li><li>I don't fancy getting up early.</li></ul></div></div>
+  <div class="card char"><div class="pic"><span class="emo" aria-hidden="true">🎒</span><img src="img/adventurer.jpg" alt="A traveller with a backpack exploring a city" onerror="this.remove()"></div><div class="body"><h3>The Adventurer</h3><ul><li>I enjoy travelling.</li><li>I'm considering moving abroad.</li><li>I suggest trying new things.</li></ul></div></div>
+  <div class="card char"><div class="pic"><span class="emo" aria-hidden="true">🛋️</span><img src="img/homebody.jpg" alt="A person reading a book at home" onerror="this.remove()"></div><div class="body"><h3>The Homebody</h3><ul><li>I enjoy staying at home.</li><li>I don't mind cooking.</li><li>I avoid going to crowded places.</li></ul></div></div>
+ </div>
+ <div class="qs"><span>Which person is most similar to you?</span><span>Who has the healthiest habits?</span><span>Who would you like to be friends with?</span></div>
+</section>
+
+<!-- 4 DISCOVER -->
+<section class="slide" data-min="2" aria-label="Discover the pattern">
+ <div class="kicker">Guided discovery · Find the two verbs</div>
+ <h2>Discover the <span class="hl">Pattern</span></h2>
+ <p style="font-size:.9em">Underline the <b>first verb</b>. Circle the <b>second verb</b>. What form is the second verb?</p>
+ <div class="cmp plain" id="discSents">
+  <div><span>I <span class="mv">enjoy</span> <span class="ger">reading</span>.</span><span class="tag book">ISE A</span></div>
+  <div><span>She <span class="mv">suggested</span> <span class="ger">going</span> out.</span><span class="tag tc">Teacher</span></div>
+  <div><span>He <span class="mv">avoids</span> <span class="ger">eating</span> fast food.</span><span class="tag tc">Teacher</span></div>
+ </div>
+ <div class="row"><button class="btn ghost" id="discColour">Show the two verbs</button><button class="btn y" data-rev="discF">Reveal the pattern</button></div>
+ <div class="ans" id="discF" style="background:none;border:0;padding:0">
+  <div class="formula"><span>Subject</span>+<span class="mv">Verb</span>+<span class="ger">V-ing</span></div>
+  <p style="margin-top:.5em">After <b>enjoy</b>, <b>mind</b> and <b>suggest</b>, we use <b>-ing</b> (not <i>to</i> …). <span class="tag book">ISE A</span></p>
+ </div>
+</section>
+
+<!-- 5 GROUP 1 -->
+<section class="slide" data-min="1.5" aria-label="Group 1: likes and preferences">
+ <div class="kicker">Meaning · Group 1 of 5</div>
+ <h2>Likes &amp; Preferences</h2>
+ <div class="grid verbs">
+  <div class="card vc"><span class="w">enjoy</span><span class="vi">thích, tận hưởng</span><span class="d">like doing something</span><div class="e">I <span class="mv">enjoy</span> <span class="ger">reading</span>. <span class="tag book">ISE A</span></div></div>
+  <div class="card vc"><span class="w">mind</span><span class="vi">phiền, ngại</span><span class="d">not like / be unhappy about (in questions and negatives)</span><div class="e">Would you <span class="mv">mind</span> <span class="ger">closing</span> the door? <span class="tag book">ISE A</span></div></div>
+  <div class="card vc"><span class="w">fancy</span><span class="vi">muốn, thích (thân mật)</span><span class="d">want to do (informal)</span><div class="e">I don't <span class="mv">fancy</span> <span class="ger">going</span> out this evening. (= I'm not enthusiastic about it) <span class="tag book">ISE A</span></div></div>
+ </div>
+ <div class="card ccq"><h3>Check</h3>
+  <div class="q"><span>“Would you mind closing the door?” Is this a polite request?</span><button data-a>Answer</button><span class="a">Yes.</span></div>
+  <div class="q"><span>“I don't fancy going out this evening.” Do I want to go out?</span><button data-a>Answer</button><span class="a">No.</span></div>
+  <div class="q"><span>“I don't mind cooking.” <span class="tag tc">Teacher</span> Is cooking a problem for me?</span><button data-a>Answer</button><span class="a">No, it's OK for me.</span></div>
+ </div>
+</section>
+
+<!-- 6 GROUP 2 -->
+<section class="slide" data-min="1.5" aria-label="Group 2: decisions and suggestions">
+ <div class="kicker">Meaning · Group 2 of 5</div>
+ <h2>Decisions &amp; Suggestions</h2>
+ <div class="grid verbs">
+  <div class="card vc"><span class="w">suggest</span><span class="vi">gợi ý, đề nghị</span><span class="d">give an idea for what to do</span><div class="e">Chris <span class="mv">suggested</span> <span class="ger">going</span> to the cinema. <span class="tag book">ISE A</span></div></div>
+  <div class="card vc"><span class="w">recommend</span><span class="vi">khuyên, giới thiệu</span><span class="d">say something is a good idea</span><div class="e">I recommend (that) you travel by train. (= I <span class="mv">recommend</span> <span class="ger">travelling</span> …) <span class="tag book">ISE E</span></div></div>
+  <div class="card vc"><span class="w">consider</span><span class="vi">cân nhắc</span><span class="d">think about doing something</span><div class="e">Have you ever <span class="mv">considered</span> <span class="ger">going</span> to live in another country? <span class="tag book">ISE A</span></div></div>
+  <div class="card vc"><span class="w">imagine</span><span class="vi">tưởng tượng</span><span class="d">make a picture in your mind</span><div class="e">Can you <span class="mv">imagine</span> <span class="ger">living</span> without your phone? <span class="tag tc">Teacher</span></div></div>
+ </div>
+ <div class="card ccq"><h3>Check</h3>
+  <div class="q"><span>“Chris suggested going to the cinema.” Did they definitely go?</span><button data-a>Answer</button><span class="a">Not sure — it was only an idea.</span></div>
+  <div class="q"><span>“Have you ever considered going to live in another country?” Has the person decided?</span><button data-a>Answer</button><span class="a">No — they are thinking about it.</span></div>
+  <div class="q"><span>Right or wrong: “Chris suggested <span class="bad">to go</span> to the cinema.”</span><button data-a>Answer</button><span class="a">Wrong → suggested going.</span></div>
+ </div>
+</section>
+
+<!-- 7 GROUP 3 -->
+<section class="slide" data-min="1.5" aria-label="Group 3: habits and actions">
+ <div class="kicker">Meaning · Group 3 of 5</div>
+ <h2>Habits &amp; Actions</h2>
+ <div class="grid verbs">
+  <div class="card vc"><span class="w">stop</span><span class="vi">dừng, ngừng</span><span class="d">not do any more</span><div class="e">Suddenly everybody <span class="mv">stopped</span> <span class="ger">talking</span>. There was silence. <span class="tag book">ISE A</span></div></div>
+  <div class="card vc"><span class="w">finish</span><span class="vi">làm xong</span><span class="d">complete an activity</span><div class="e">I'll do the shopping when I've <span class="mv">finished</span> <span class="ger">cleaning</span> the flat. <span class="tag book">ISE A</span></div></div>
+  <div class="card vc"><span class="w">avoid</span><span class="vi">tránh</span><span class="d">try not to do</span><div class="e">He tried to <span class="mv">avoid</span> <span class="ger">answering</span> my question. <span class="tag book">ISE A</span></div></div>
+  <div class="card vc"><span class="w">keep (on)</span><span class="vi">cứ, liên tục</span><span class="d">do again and again</span><div class="e">You <span class="mv">keep</span> <span class="ger">interrupting</span> when I'm talking. <span class="tag book">ISE B</span></div></div>
+  <div class="card vc"><span class="w">risk</span><span class="vi">có nguy cơ, liều</span><span class="d">do something that may have a bad result</span><div class="e">If you drive too fast, you <span class="mv">risk</span> <span class="ger">having</span> an accident. <span class="tag tc">Teacher</span></div></div>
+ </div>
+ <div class="card ccq"><h3>Check</h3>
+  <div class="q"><span>“Everybody stopped talking.” Are they talking now?</span><button data-a>Answer</button><span class="a">No.</span></div>
+  <div class="q"><span>“You keep interrupting.” Once or many times? Is the speaker happy?</span><button data-a>Answer</button><span class="a">Many times. No — annoyed.</span></div>
+  <div class="q"><span>“He tried to avoid answering my question.” Did he answer?</span><button data-a>Answer</button><span class="a">No.</span></div>
+ </div>
+</section>
+
+<!-- 8 GROUP 4 -->
+<section class="slide" data-min="1.5" aria-label="Group 4: phrasal verbs">
+ <div class="kicker">Meaning · Group 4 of 5 <span class="tag book">ISE B</span></div>
+ <h2>Phrasal Verbs</h2>
+ <div class="grid verbs">
+  <div class="card vc"><span class="w">give up</span><span class="vi">bỏ (thói quen)</span><span class="d">(= stop)</span><div class="e">I've <span class="mv">given up</span> <span class="ger">buying</span> newspapers. I don't read them any more. <span class="tag book">ISE B</span></div></div>
+  <div class="card vc"><span class="w">put off</span><span class="vi">trì hoãn</span><span class="d">(= delay until later)</span><div class="e">You shouldn't <span class="mv">put off</span> <span class="ger">telling</span> him what happened. You need to tell him now. <span class="tag book">ISE B</span></div></div>
+  <div class="card vc"><span class="w">go on / carry on</span><span class="vi">tiếp tục</span><span class="d">(= continue)</span><div class="e">Katherine doesn't want to retire. She wants to <span class="mv">go on</span> <span class="ger">working</span>. <i>or</i> … to <span class="mv">carry on</span> <span class="ger">working</span>. <span class="tag book">ISE B</span></div></div>
+ </div>
+ <p class="src">Also: <b>keep</b> <i>or</i> <b>keep on</b> (= do something continuously or repeatedly): You keep on interrupting … <span class="tag book">ISE B</span></p>
+ <div class="card ccq"><h3>Check</h3>
+  <div class="q"><span>“I've given up buying newspapers.” Do I buy newspapers now? Did I before?</span><button data-a>Answer</button><span class="a">No. Yes.</span></div>
+  <div class="q"><span>“You shouldn't put off telling him.” Has he told him yet?</span><button data-a>Answer</button><span class="a">No — not yet.</span></div>
+  <div class="q"><span>“She wants to go on working.” Does Katherine want to stop working?</span><button data-a>Answer</button><span class="a">No.</span></div>
+ </div>
+</section>
+
+<!-- 9 GROUP 5 -->
+<section class="slide" data-min="1" aria-label="Group 5: responsibility">
+ <div class="kicker">Meaning · Group 5 of 5 · recognition</div>
+ <h2>Accepting or Rejecting Responsibility</h2>
+ <div class="grid verbs">
+  <div class="card vc"><span class="w">admit</span><span class="vi">thừa nhận</span><span class="d">say “yes, I did it” (often something wrong)</span><div class="e">They <span class="mv">admitted</span> <span class="ger">stealing</span> the money. <span class="tag book">ISE D</span></div></div>
+  <div class="card vc"><span class="w">deny</span><span class="vi">phủ nhận, chối</span><span class="d">say “no, I didn't do it”</span><div class="e">They said they were innocent. They <span class="mv">denied</span> <span class="ger">doing</span> anything wrong. <span class="tag book">ISE A</span></div></div>
+ </div>
+ <div class="card ccq"><h3>Check</h3>
+  <div class="q"><span>“They denied doing anything wrong.” Did they say “Yes, we did it”?</span><button data-a>Answer</button><span class="a">No.</span></div>
+  <div class="q"><span>“They admitted stealing the money.” Did they say they took it?</span><button data-a>Answer</button><span class="a">Yes.</span></div>
+ </div>
+ <div class="tbox t"><span class="tag opt">Optional extension</span> Not compulsory today. <b>ISE D:</b> They admitted having stolen the money. · <b>ISE E:</b> They denied (that) they had done anything wrong. (= They denied doing …)</div>
+</section>
+
+<!-- 10 FORMULA -->
+<section class="slide" data-min="1.5" aria-label="The grammar formula">
+ <div class="kicker">Form</div>
+ <h2>The Grammar Formula</h2>
+ <div class="formula"><span>Subject</span>+<span class="mv">Verb</span>+<span class="ger">V-ing</span></div>
+ <div class="cmp">
+  <div><span>I <span class="mv">enjoy</span> <span class="ger">cooking</span> dinner.</span><small>present · I</small></div>
+  <div><span>She <span class="mv">enjoys</span> <span class="ger">cooking</span> dinner.</span><small>present · she</small></div>
+  <div><span>She <span class="mv">enjoyed</span> <span class="ger">cooking</span> dinner.</span><small>past</small></div>
+ </div>
+ <div class="card ccq"><div class="q"><span>Which verb changes? Which verb stays the same?</span><button data-a>Answer</button><span class="a">The first verb changes (enjoy / enjoys / enjoyed). The V-ing stays: cooking.</span></div></div>
+</section>
+
+<!-- 11 NEGATIVE -->
+<section class="slide" data-min="1.5" aria-label="Negative V-ing">
+ <div class="kicker">Form · Negatives</div>
+ <h2>Negative V-ing</h2>
+ <div class="cmp">
+  <div><span>I <b>don't</b> <span class="mv">enjoy</span> <span class="ger">working</span>.</span><small>negative main verb</small></div>
+  <div><span>I <span class="mv">enjoy</span> <b>not</b> <span class="ger">working</span>.</span><small>negative V-ing</small></div>
+  <div><span>Would you <span class="mv">mind</span> <b>not</b> <span class="ger">smoking</span>?</span><small>negative V-ing</small></div>
+ </div>
+ <p style="font-size:.85em">ISE: When I'm on holiday, I <span class="mv">enjoy</span> <b>not</b> <span class="ger">having</span> to get up early. <span class="tag book">ISE A</span></p>
+ <div class="card ccq"><h3>What's the difference?</h3>
+  <div class="q"><span>“I don't enjoy working.” Do I like working?</span><button data-a>Answer</button><span class="a">No.</span></div>
+  <div class="q"><span>“I enjoy not working.” Do I like having time off?</span><button data-a>Answer</button><span class="a">Yes.</span></div>
+  <div class="q"><span>“Would you mind not smoking?” Do I want you to smoke?</span><button data-a>Answer</button><span class="a">No — please stop.</span></div>
+ </div>
+</section>
+
+<!-- 12 ERRORS -->
+<section class="slide" data-min="1.5" aria-label="Error detective">
+ <div class="kicker">Use · Common mistakes <span class="tag tc">Teacher-created</span></div>
+ <div class="row" style="justify-content:space-between;align-items:center"><h2>Error Detective 🔍</h2><button class="btn ghost" id="errAll">Reveal all</button></div>
+ <p style="font-size:.85em;margin:0">Each sentence has one mistake. Find it, fix it, then click to check.</p>
+ <div class="grid errs" id="errs"></div>
+</section>
+
+<!-- 13 EXTENSION -->
+<section class="slide" data-min="1" aria-label="Verb + somebody + V-ing">
+ <div class="kicker">Extension · brief <span class="tag book">ISE C</span></div>
+ <h2>Verb + Somebody + V-ing</h2>
+ <div class="formula"><span>Subject</span>+<span class="mv">Verb</span>+<span class="obj">somebody</span>+<span class="ger">V-ing</span></div>
+ <div class="cmp sm">
+  <div><span>Sorry to <span class="mv">keep</span> <span class="obj">you</span> <span class="ger">waiting</span> so long.</span><span><span class="ansi" id="w1"><b>you</b> are waiting</span> <button class="btn ghost sm" data-rev="w1">Who is waiting?</button></span></div>
+  <div><span>I can't <span class="mv">imagine</span> <span class="obj">George</span> <span class="ger">riding</span> a motorbike.</span><span><span class="ansi" id="w2"><b>George</b> is riding</span> <button class="btn ghost sm" data-rev="w2">Who is riding?</button></span></div>
+  <div><span>Did she really say that? I don't <span class="mv">remember</span> <span class="obj">her</span> <span class="ger">saying</span> that.</span><span><span class="ansi" id="w3"><b>she</b> said it</span> <button class="btn ghost sm" data-rev="w3">Who said it?</button></span></div>
+ </div>
+ <p class="src">Also ISE C: You can't stop people doing what they want.</p>
+</section>
+
+<!-- 14 EX 1 -->
+<section class="slide" data-min="4" aria-label="Textbook Exercise 1">
+ <div class="kicker">Controlled practice · 4 minutes <span class="tag book">ISE worksheet · Exercise 1 · original wording</span></div>
+ <div class="row" style="justify-content:space-between;align-items:center"><h2>Complete the sentences for each situation. Use <span class="ger">-ing</span>.</h2><button class="btn ghost" data-all="ex1">Reveal all</button></div>
+ <div class="grid ex1" id="ex1">
+  <div class="card sit" style="background:var(--cream)"><div class="bub"><b>1</b><span>What shall we do?</span><span>We could go to the zoo.</span></div><div class="gapline">She suggested <b class="ger">going to the zoo</b>.</div><span class="src">Example</span></div>
+ </div>
+</section>
+
+<!-- 15 EX 2 -->
+<section class="slide" data-min="6" aria-label="Textbook Exercise 2">
+ <div class="kicker">Controlled practice · 6 minutes <span class="tag book">ISE worksheet · Exercise 2 · items 2–5, 8–10, 12</span></div>
+ <div class="row" style="justify-content:space-between;align-items:center"><h2>Complete the sentences.</h2><button class="btn ghost" data-all="ex2">Reveal all</button></div>
+ <p style="margin:0;font-size:.85em">Choose from these verbs (in the correct form):</p>
+ <div class="wbox"><s>answer</s><span>apply</span><span>forget</span><span>interrupt</span><span>listen</span><span>live</span><span>lose</span><span>make</span><span>pay</span><span>read</span><span>travel</span><span>try</span></div>
+ <div class="ex2" id="ex2"></div>
+</section>
+
+<!-- 16 FACTORY -->
+<section class="slide" data-min="8" aria-label="Sentence factory">
+ <div class="kicker">Tactile practice · two teams · 8 minutes <span class="tag tc">Teacher-created</span></div>
+ <div class="row" style="justify-content:space-between;align-items:center">
+  <h2>Sentence Factory 🏭</h2>
+  <div class="row" style="gap:.5em"><button class="btn y" id="facRand">🎲 Randomize</button><button class="btn ghost" id="facPrint">🖨 Print cards</button></div>
+ </div>
+ <div class="fac">
+  <div class="card col s"><h3>Subjects</h3><div class="cards" data-col="s"></div></div>
+  <div class="card col v"><h3>Verbs</h3><div class="cards" data-col="v"></div></div>
+  <div class="card col a"><h3>Actions</h3><div class="cards" data-col="a"></div></div>
+ </div>
+ <div class="card out">
+  <div class="row" style="align-items:center;gap:.6em;width:100%">
+   <div class="combo" id="facCombo"></div>
+   <div class="seg" role="group" aria-label="Challenge" style="margin-left:auto"><button data-mode="pres" aria-pressed="true">Present</button><button data-mode="past" aria-pressed="false">Past</button><button data-mode="neg" aria-pressed="false">Negative</button></div>
+   <button class="btn" id="facShow">Show sentence</button>
+  </div>
+  <div class="made hide" id="facMade" aria-live="polite"></div>
+ </div>
+ <div class="row" style="align-items:center;justify-content:space-between">
+  <p class="src" style="margin:0">Model: My boss + keep + check emails → My boss <span class="mv">keeps</span> <span class="ger">checking</span> emails. · Points: agreement · V-ing form · meaning (max 3)</p>
+  <div class="teams" id="teams"></div>
+ </div>
+</section>
+
+<!-- 17 TALK -->
+<section class="slide" data-min="5" aria-label="Talk about yourself">
+ <div class="kicker">Personalisation · pairs · 5 minutes <span class="tag tc">Teacher-created</span></div>
+ <h2>Talk About <span class="hl">Yourself</span></h2>
+ <div class="grid starters">
+  <div class="card st"><span class="emo" aria-hidden="true">🎨</span><span class="tp">Hobbies</span><span class="s">I enjoy…</span></div>
+  <div class="card st"><span class="emo" aria-hidden="true">🍔</span><span class="tp">Unhealthy habits</span><span class="s">I avoid…</span></div>
+  <div class="card st"><span class="emo" aria-hidden="true">🔁</span><span class="tp">Repeated behaviour</span><span class="s">I keep…</span></div>
+  <div class="card st"><span class="emo" aria-hidden="true">⏳</span><span class="tp">Responsibilities</span><span class="s">I sometimes put off…</span></div>
+  <div class="card st"><span class="emo" aria-hidden="true">✈️</span><span class="tp">Future plans</span><span class="s">I've considered…</span></div>
+  <div class="card st"><span class="emo" aria-hidden="true">💡</span><span class="tp">Advice</span><span class="s">I'd suggest…</span></div>
+ </div>
+ <div class="qs"><b style="font-size:.85em;align-self:center">Follow-up questions:</b><span>Why?</span><span>How often?</span><span>When did you start?</span><span>Is it easy or difficult?</span></div>
+</section>
+
+<!-- 18 CHALLENGE -->
+<section class="slide" data-min="6" aria-label="The lifestyle challenge">
+ <div class="kicker">Extended production · role-play in pairs <span class="tag tc">Teacher-created</span></div>
+ <h2>The Lifestyle Challenge</h2>
+ <div class="grid cases" id="cases"></div>
+ <div class="card casebox" id="caseBox"></div>
+</section>
+
+<!-- 19 MODEL -->
+<section class="slide" data-min="3" aria-label="Model conversation">
+ <div class="kicker">Model conversation · coach and client <span class="tag tc">Teacher-created</span></div>
+ <div class="row" style="justify-content:space-between;align-items:center"><h2>Model Conversation</h2><button class="btn ghost" id="convHide">Hide the model</button></div>
+ <div class="conv" id="conv">
+  <div class="ln a"><span class="who">A</span><span class="tx">I <span class="mv">keep</span> <span class="ger">spending</span> too much money on clothes.</span></div>
+  <div class="ln b"><span class="who">B</span><span class="tx">Have you <span class="mv">considered</span> <span class="ger">making</span> a monthly budget?</span></div>
+  <div class="ln a"><span class="who">A</span><span class="tx">Yes, but I <span class="mv">enjoy</span> <span class="ger">shopping</span>.</span></div>
+  <div class="ln b"><span class="who">B</span><span class="tx">I'd <span class="mv">suggest</span> <span class="ger">avoiding</span> shopping apps.</span></div>
+  <div class="ln a"><span class="who">A</span><span class="tx">That's a good idea. I should <span class="mv">stop</span> <span class="ger">buying</span> things I don't need.</span></div>
+ </div>
+ <p class="src">A = client · B = lifestyle coach · 5 verb + V-ing structures. Hide the model while pairs practise.</p>
+</section>
+
+<!-- 20 EXIT -->
+<section class="slide" data-min="3" aria-label="Exit ticket">
+ <div class="kicker">Exit ticket · work alone · 3 minutes <span class="tag tc">Teacher-created</span></div>
+ <h2>Write Three Sentences</h2>
+ <div class="grid exit">
+  <div class="card"><span class="n">1</span><span class="s">Something you <span class="mv">enjoy</span> <span class="ger">doing</span>.</span><span class="src">I enjoy …</span><div class="lines"></div></div>
+  <div class="card"><span class="n">2</span><span class="s">Something you should <span class="mv">stop</span> <span class="ger">doing</span>.</span><span class="src">I should stop …</span><div class="lines"></div></div>
+  <div class="card"><span class="n">3</span><span class="s">Something you would <span class="mv">recommend</span> <span class="ger">doing</span>.</span><span class="src">I'd recommend …</span><div class="lines"></div></div>
+ </div>
+ <div class="card"><h3 style="font-size:.85em">Self-check ✓ <span class="src">(success = 3 out of 4)</span></h3>
+  <div class="check" id="check">
+   <label><input type="checkbox"> I used the correct V-ing form.</label>
+   <label><input type="checkbox"> I used an appropriate main verb.</label>
+   <label><input type="checkbox"> My sentences are complete and meaningful.</label>
+   <label><input type="checkbox"> I used at least three different verbs.</label>
+  </div>
+  <p class="score" id="checkScore" style="margin:.4em 0 0;font-size:.9em"></p>
+ </div>
+</section>
+
+<!-- 21 POST-CLASS -->
+<section class="slide post" data-min="0" aria-label="Practice at home">
+ <div class="kicker">After class · not timed · 10–15 minutes</div>
+ <h2>Practice at Home</h2>
+ <div class="tabs" role="group" aria-label="Choose practice">
+  <button class="btn" data-hw="fc" aria-pressed="true">1 · Flashcards</button>
+  <button class="btn ghost" data-hw="uj" aria-pressed="false">2 · Unjumble</button>
+  <button class="btn ghost" data-hw="mc" aria-pressed="false">3 · Choose the correct form</button>
+ </div>
+ <div class="hw show" data-h="fc">
+  <button class="fc" id="fcCard" aria-live="polite"></button>
+  <div class="row" style="justify-content:center;margin-top:.6em;align-items:center"><button class="btn ghost" id="fcPrev">← Previous</button><span id="fcNum" style="font-weight:700"></span><button class="btn ghost" id="fcSay">🔊 Listen</button><button class="btn" id="fcNext">Next →</button><button class="btn ghost" id="fcShuf">Shuffle</button></div>
+ </div>
+ <div class="hw" data-h="uj"><p style="font-size:.85em;margin:0 0 .4em">Tap the words in the correct order. Tap a word again to send it back.</p><div id="uj"></div><div class="row" style="align-items:center"><button class="btn y" id="ujCheck">Check</button><button class="btn ghost" id="ujRetry">Retry wrong ones</button><button class="btn ghost" id="ujReset">Reset</button><span class="score" id="ujScore"></span></div></div>
+ <div class="hw" data-h="mc"><div id="mc"></div><div class="row" style="align-items:center"><button class="btn ghost" id="mcRetry">Retry wrong ones</button><button class="btn ghost" id="mcReset">Reset &amp; shuffle</button><span class="score" id="mcScore"></span></div></div>
+ <p class="src">Homework: worksheet Exercise 2 (items 6, 7, 11), Exercise 3 (items 2–5) and Exercise 4 (items 2–6).</p>
+</section>
+
+</main>
+
+<div id="print"></div>
+<div id="bar"></div>
+<aside id="notes" aria-label="Teacher notes"></aside>
+<nav aria-label="Slide navigation">
+ <button id="prev" aria-label="Previous slide">←</button><span id="count"></span><button id="next" aria-label="Next slide">→</button>
+ <div class="dots" id="dots"></div>
+ <button id="timer" title="Start/pause stage timer">⏱</button>
+ <button id="tBtn" aria-pressed="false" title="Teacher mode (T)">Teacher</button>
+ <button id="nBtn" aria-pressed="false" title="Teacher notes (N)">Notes</button>
+ <button id="fsBtn" title="Full screen (F)">⛶</button>
+</nav>
+
+<script>
+/* ---------- data ---------- */
+const TPR=[
+ ["🧍 Stand up","🎤","img/tpr-singing.jpg","Stand up if you <u>enjoy singing</u>."],
+ ["✋ Raise your hand","📱","img/tpr-phone.jpg","Raise your hand if you <u>keep using</u> your phone at night."],
+ ["👏 Clap twice","🏋️","img/tpr-gym.jpg","Clap twice if you've <u>considered going</u> to the gym."],
+ ["🙆 Touch your head","⏰","img/tpr-alarm.jpg","Touch your head if you <u>enjoy not having</u> to get up early."],
+ ["✋ Raise your hand","🍟","img/fastfood.jpg","Raise your hand if you <u>avoid eating</u> fast food."],
+ ["🧍 Stand up","💼","img/workaholic.jpg","Stand up if you <u>don't mind working</u> at weekends."],
+ ["👏 Clap twice","🔑","","Clap twice if you <u>keep forgetting</u> things."],
+ ["✋ Raise your hand","🙅","","Raise your hand if you have <u>given up doing</u> something."]];
+const ERRS=[
+ ["I enjoy <span class='bad'>to read</span>.","I <span class='mv'>enjoy</span> <span class='ger'>reading</span>."],
+ ["She suggested <span class='bad'>to go</span> out.","She <span class='mv'>suggested</span> <span class='ger'>going</span> out."],
+ ["He avoided <span class='bad'>to answer</span>.","He <span class='mv'>avoided</span> <span class='ger'>answering</span>."],
+ ["I keep <span class='bad'>forget</span> things.","I <span class='mv'>keep</span> <span class='ger'>forgetting</span> things."],
+ ["I've finished <span class='bad'>to work</span>.","I've <span class='mv'>finished</span> <span class='ger'>working</span>."],
+ ["Would you mind <span class='bad'>to wait</span>?","Would you <span class='mv'>mind</span> <span class='ger'>waiting</span>?"]];
+/* Exercise 1 items 2–6 (ISE worksheet, verbatim) */
+const EX1=[[2,"Do you want to play tennis?","No, not really.","He didn't fancy","playing tennis"],
+ [3,"Let's go for a walk.","Good idea!","She suggested","going for a walk"],
+ [4,"You caused the accident.","No, I didn't.","He denied","causing the accident"],
+ [5,"Can you wait a few minutes?","Sure, no problem.","They didn't mind","waiting a few minutes"],
+ [6,"You didn't tell the truth.","That's right.  I didn't.","She admitted","not telling the truth"]];
+/* Exercise 2 items (ISE worksheet, verbatim) */
+const EX2=[[2,"I'm trying to concentrate.  Please stop","so much noise!","making"],
+ [3,"I enjoy","to music.","listening"],
+ [4,"I considered","for the job, but in the end I decided against it.","applying"],
+ [5,"Have you finished","the newspaper yet?","reading"],
+ [8,"My memory is getting worse.  I keep","things.","forgetting"],
+ [9,"I've put off","this bill so many times.  I really must do it today.","paying"],
+ [10,"I've given up","to learn Japanese.  I was making no progress.","trying"],
+ [12,"Would you mind not","me all the time?  Let me speak!","interrupting"]];
+const SUBJ=[["I",0],["My boss",1],["My friends",0],["My parents",0],["We",0]];
+const VERB={"enjoy":["enjoys","enjoyed"],"avoid":["avoids","avoided"],"suggest":["suggests","suggested"],"keep":["keeps","kept"],"put off":["puts off","put off"],"consider":["considers","considered"],"give up":["gives up","gave up"]};
+const ACT={"work overtime":"working overtime","eat fast food":"eating fast food","travel abroad":"travelling abroad","check emails":"checking emails","clean the house":"cleaning the house","exercise":"exercising","learn English":"learning English"};
+const CASES=[
+ ["The Workaholic","img/workaholic.jpg","💻","Alex","Alex works until 10 p.m. every day, rarely exercises and doesn't spend enough time with his family.",["stop","avoid","consider"]],
+ ["The Shopaholic","img/shopaholic.jpg","🛍️","Emma","Emma buys new clothes every week and wants to save money.",["give up","avoid","recommend"]],
+ ["The Procrastinator","img/tiktok.jpg","📱","David","David wants to improve his English but spends three hours a day watching TikTok.",["stop","suggest","put off"]],
+ ["The Unhealthy Eater","img/fastfood.jpg","🍔","Sarah","Sarah orders fast food almost every day and doesn't enjoy cooking.",["avoid","consider","recommend"]],
+ ["The Unhappy Employee","img/job.jpg","😩","Tom","Tom doesn't enjoy his job anymore and is considering a career change.",["consider","imagine","suggest"]]];
+const FC=[
+ ["enjoy","like doing something","I enjoy reading."],
+ ["avoid","try not to do something","He tried to avoid answering my question."],
+ ["consider","think about doing something","Have you ever considered going to live in another country?"],
+ ["put off","delay until later","You shouldn't put off telling him what happened."],
+ ["give up","stop doing something (a habit)","I've given up buying newspapers."],
+ ["keep","do something again and again","You keep interrupting when I'm talking."],
+ ["fancy","want to do (informal)","I don't fancy going out this evening."],
+ ["mind","not like / be unhappy about (questions, negatives)","Would you mind closing the door?"],
+ ["suggest","give an idea for what to do","Chris suggested going to the cinema."],
+ ["deny","say you did not do something","They denied doing anything wrong."],
+ ["admit","say you did something (often wrong)","They admitted stealing the money."],
+ ["recommend","say something is a good idea","I recommend travelling by train."]];
+const UJ=["I enjoy listening to music.","She suggested going out.","Would you mind waiting?","He keeps forgetting things.","I've considered working abroad.","Don't put off paying the bill."];
+const MC=[["I enjoy ___.",["reading","to read"],"reading","enjoy + V-ing."],
+ ["She suggested ___ out.",["going","to go"],"going","suggest + V-ing (not to …)."],
+ ["He keeps ___ things.",["forgetting","forget"],"forgetting","keep + V-ing."],
+ ["They denied ___ the window.",["breaking","to break"],"breaking","deny + V-ing."],
+ ["Would you mind ___?",["waiting","to wait"],"waiting","mind + V-ing."],
+ ["I've given up ___ coffee.",["drinking","to drink"],"drinking","give up + V-ing."]];
+
+/* teacher notes, one per slide (index = slide number − 1) */
+const NOTES=[
+ {t:"0–0:30'",do:["Read the title and the three examples. Students repeat.","Point at the colour code: main verb (yellow), V-ing (green), person (orange), mistake (red)."],tr:"“Let's start moving — stand up!”"},
+ {t:"0:30–6'",do:["Demonstrate commands 1 and 2 yourself, then let students respond alone.","Seated gestures are fine (thumbs up instead of standing).","After a few commands, ask 2–3 learners to explain in a full sentence: “I stood up because I enjoy singing.”"],ccq:["Command 4: Do you like getting up early on holiday? (No — you enjoy NOT having to)"],dif:"Support: model the full-sentence answer on the board. Challenge: students invent command 9 for the class.",tr:"Write <i>enjoy singing</i>, <i>avoid eating</i> and <i>keep forgetting</i> on the board. “What do these have in common?”"},
+ {t:"6–10'",do:["Read each character card; students repeat the sentences.","Pairs discuss the three questions (2').","Take quick answers from 3 students."],dif:"Support: let students point at a card and say “I'm like the Homebody.” Challenge: add one more sentence to their character.",tr:"“Look at the sentences again. What happens to the second verb?”"},
+ {t:"10–12'",do:["Students underline the first verb and circle the second verb.","Click <b>Show the two verbs</b> to check, then <b>Reveal the pattern</b>.","Elicit: Subject + Verb + V-ing."],ans:"enjoy + reading · suggested + going · avoids + eating.",ccq:["Is the second verb in the to-form or the -ing form? (-ing)"],tr:"“Let's put these verbs into groups so they're easier to remember.”"},
+ {t:"12–13:30'",do:["Read each verb card: meaning, Vietnamese, example. Choral drill the examples.","Ask the CCQs; click Answer only after students reply."],ans:"Yes · No · No, it's OK.",ccq:["mind is mostly used in questions and negatives."],dif:"Support: drill <i>Would you mind …ing?</i> as a fixed request chunk."},
+ {t:"13:30–15'",do:["Drill: Chris suggested going to the cinema.","Point out ISE E: recommend (that) you travel = recommend travelling. Keep the that-clause for recognition only."],ans:"Not sure · No · Wrong → suggested going.",ccq:["Is suggest + to-infinitive correct? (No)"]},
+ {t:"15–16:30'",do:["Mime each verb (stop: hand up; keep: rolling hands; avoid: step aside).","Ask the CCQs."],ans:"No · Many times; annoyed · No.",dif:"Challenge: students say one thing they keep doing and one thing they avoid."},
+ {t:"16:30–18'",do:["Point at the meanings in brackets (from ISE B): give up = stop, put off = delay, go on/carry on = continue.","Drill the textbook examples."],ans:"No; yes · Not yet · No.",ccq:["put off: now or later? (later)"]},
+ {t:"18–19'",do:["Recognition only: admit and deny. Use a quick role-play: “You ate my cake!” — “No, I didn't!” → He denied eating the cake.","Teacher mode shows the optional extension (perfect gerund, that-clause). Skip it if time is short."],ans:"No · Yes.",dif:"If learners struggle with Groups 1–4, skip this slide quickly."},
+ {t:"19–20:30'",do:["Point at the formula. Read the three sentences.","Ask: which verb changes?"],ans:"The first verb changes (enjoy / enjoys / enjoyed); cooking stays the same.",ccq:["Which verb changes when we talk about the past? (the first verb)"]},
+ {t:"20:30–22'",do:["Compare the three sentences. Ask students to explain the difference between negating the first verb and negating the V-ing."],ans:"don't enjoy working = I dislike work · enjoy not working = I like having no work · mind not smoking = please don't smoke.",ccq:["If I don't enjoy working, do I like working? (No)","If I enjoy not working, do I like having time off? (Yes)"]},
+ {t:"22–23:30'",do:["Pairs find and fix each mistake orally (30 s).","Click each card to reveal the correction."],ans:"reading · going · answering · forgetting · working · waiting."},
+ {t:"23:30–25'",do:["Brief extension. Read the three ISE C sentences.","Ask: who is performing the second action? Reveal each."],ans:"you · George · her.",dif:"Keep this short. It is not a main objective."},
+ {t:"25–29'",do:["Students complete items 2–6 alone (2'), then compare in pairs.","Click each line to reveal, or <b>Reveal all</b>."],ans:"2 playing tennis · 3 going for a walk · 4 causing the accident · 5 waiting a few minutes · 6 not telling the truth.",dif:"If more than half the class makes the same error, go back to the formula slide."},
+ {t:"29–35'",do:["Alone (3'), then compare in pairs (1').","Reveal one by one; ask a student to read the full sentence."],ans:"2 making · 3 listening · 4 applying · 5 reading · 8 forgetting · 9 paying · 10 trying · 12 interrupting.",dif:"Support: give the first letter. Challenge: items 6, 7, 11 now (living, travelling, losing)."},
+ {t:"35–43'",do:["Two teams of five. Print the cards (button) on three colours, or use the screen.","Each team draws one card from each set and makes a correct, meaningful sentence. They may swap one card.","Rotate the speaker every round.","Click <b>Show sentence</b> to check the form. Award points with + / −.","Challenge round: switch to Past or Negative."],ans:"Example: My boss + keep + check emails → My boss keeps checking emails.",dif:"Scoring: 1 agreement (keeps / gives up) · 1 V-ing form · 1 meaningful sentence."},
+ {t:"43–48'",do:["Students complete the six starters about themselves (2').","Pairs interview each other; ask at least two follow-up questions (3')."],dif:"Support: write answers first. Challenge: no notes, three follow-up questions."},
+ {t:"48–54'",do:["Five pairs, one case each (click a card to show it).","A = client, B = lifestyle coach. Prepare 3'.","Role-play simultaneously 3'. Tick the tally for each verb + V-ing used (target 5)."],dif:"Support: show the model conversation first (next slide). Challenge: swap roles with a new case."},
+ {t:"54–57'",do:["Show the model before prep if needed; <b>Hide the model</b> during practice.","2–3 pairs perform; give feedback on V-ing form."],ans:"keep spending · considered making · enjoy shopping · suggest avoiding · stop buying."},
+ {t:"57–60'",do:["Students write three sentences alone on paper.","Check with the 4-point list. Success = 3 out of 4."],ans:"Open answers, e.g. I enjoy cooking. I should stop staying up late. I'd recommend learning to swim."},
+ {t:"After class",do:["Share the lesson link: Flashcards → Unjumble → Choose the correct form.","Homework: Exercise 2 items 6, 7, 11; Exercise 3; Exercise 4."],ans:"<b>Ex 2:</b> 6 living · 7 travelling · 11 losing.<br><b>Ex 3:</b> 2 I don't mind you driving it. · 3 Can you imagine anybody being so stupid? · 4 We can't stop it raining. · 5 I don't want to keep you waiting.<br><b>Ex 4:</b> open answers.",tr:"Sections D and E (having done, that-clauses) are optional extensions."}];
+
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ").trim();
+
+/* generic reveals, tabs */
+document.addEventListener("click",e=>{
+ const r=e.target.closest("[data-rev]");if(r){const a=document.getElementById(r.dataset.rev);r.dataset.lbl=r.dataset.lbl||r.textContent;const on=a.classList.toggle("show");r.textContent=on?"Hide":r.dataset.lbl;return}
+ const c=e.target.closest(".ccq button[data-a]");if(c){const a=c.nextElementSibling;const on=a.classList.toggle("show");c.textContent=on?"Hide":"Answer";return}
+ const h=e.target.closest("[data-hw]");if(h){$$("[data-hw]").forEach(b=>{const on=b===h;b.setAttribute("aria-pressed",on);b.classList.toggle("ghost",!on)});$$(".hw").forEach(p=>p.classList.toggle("show",p.dataset.h===h.dataset.hw));return}
+ const all=e.target.closest("[data-all]");if(all){const gs=$$("#"+all.dataset.all+" .gp");const show=!gs.every(g=>g.classList.contains("show"));gs.forEach(g=>g.classList.toggle("show",show));all.textContent=show?"Hide all":"Reveal all";return}
+ const it=e.target.closest(".revit");if(it){$(".gp",it).classList.toggle("show");return}
+});
+
+/* TPR */
+let tp=0;$("#tprPips").innerHTML=TPR.map(()=>"<i></i>").join("");
+function tpr(){const[a,emo,img,txt]=TPR[tp];$("#tprAct").textContent=a;$("#tprText").innerHTML=txt;$("#tprEmo").textContent=emo;const im=$("#tprImg");
+ if(img){im.style.display="";im.src=img;im.onerror=()=>{im.style.display="none"}}else{im.style.display="none";im.removeAttribute("src")}
+ $$("#tprPips i").forEach((p,i)=>p.classList.toggle("on",i<=tp))}
+$("#tprNext").onclick=()=>{tp=(tp+1)%TPR.length;tpr()};$("#tprPrev").onclick=()=>{tp=(tp+TPR.length-1)%TPR.length;tpr()};tpr();
+
+/* discovery */
+$("#discColour").onclick=()=>{const on=$("#discSents").classList.toggle("plain");$("#discColour").textContent=on?"Show the two verbs":"Hide colours"};
+
+/* error detective */
+$("#errs").innerHTML=ERRS.map((x,i)=>`<button class="card err"><span class="num">${i+1} · click to check</span><span class="wrong">${x[0]}</span><span class="fix">✓ ${x[1]}</span></button>`).join("");
+$("#errs").addEventListener("click",e=>{const b=e.target.closest(".err");if(b)b.classList.toggle("show")});
+$("#errAll").onclick=()=>{const bs=$$("#errs .err");const show=!bs.every(b=>b.classList.contains("show"));bs.forEach(b=>b.classList.toggle("show",show));$("#errAll").textContent=show?"Hide all":"Reveal all"};
+
+/* exercises */
+$("#ex1").insertAdjacentHTML("beforeend",EX1.map(([n,q,a,stem,k])=>`<div class="card sit revit" role="button" tabindex="0"><div class="bub"><b>${n}</b><span>${q}</span><span>${a}</span></div><div class="gapline">${stem} <span class="gp" data-a="${k}"></span>.</div></div>`).join(""));
+$("#ex2").innerHTML=EX2.map(([n,a,b,k])=>`<div class="it revit" role="button" tabindex="0"><b class="n">${n}</b><span>${a} <span class="gp" data-a="${k}"></span> ${b}</span><span class="mini">Reveal</span></div>`).join("");
+
+/* sentence factory */
+let fS=null,fV=null,fA=null,mode="pres";const team=[0,0];
+$('[data-col="s"]').innerHTML=SUBJ.map(s=>`<button aria-pressed="false" data-v="${s[0]}">${s[0]}</button>`).join("");
+$('[data-col="v"]').innerHTML=Object.keys(VERB).map(v=>`<button aria-pressed="false" data-v="${v}">${v}</button>`).join("");
+$('[data-col="a"]').innerHTML=Object.keys(ACT).map(v=>`<button aria-pressed="false" data-v="${v}">${v}</button>`).join("");
+function facRender(){
+ [["s",fS],["v",fV],["a",fA]].forEach(([c,val])=>$$(`[data-col="${c}"] button`).forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===val)));
+ $("#facCombo").innerHTML=[fS||"?",fV||"?",fA||"?"].map(x=>`<span>${x}</span>`).join("+");
+ const m=$("#facMade");if(!(fS&&fV&&fA)){m.textContent="";m.classList.add("hide");return}
+ const third=SUBJ.find(s=>s[0]===fS)[1];const[vs,vp]=VERB[fV];let vb;
+ if(mode==="pres")vb=`<span class="mv">${third?vs:fV}</span>`;else if(mode==="past")vb=`<span class="mv">${vp}</span>`;else vb=`${third?"doesn't":"don't"} <span class="mv">${fV}</span>`;
+ m.innerHTML=`${fS} ${vb} <span class="ger">${ACT[fA]}</span>.`;
+}
+$(".fac").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;const c=b.parentElement.dataset.col;if(c==="s")fS=b.dataset.v;if(c==="v")fV=b.dataset.v;if(c==="a")fA=b.dataset.v;$("#facMade").classList.add("hide");$("#facShow").textContent="Show sentence";facRender()});
+$("#facRand").onclick=()=>{const pick=a=>a[Math.floor(Math.random()*a.length)];fS=pick(SUBJ)[0];fV=pick(Object.keys(VERB));fA=pick(Object.keys(ACT));$("#facMade").classList.add("hide");$("#facShow").textContent="Show sentence";facRender()};
+$("#facShow").onclick=()=>{if(!(fS&&fV&&fA)){$("#facCombo").innerHTML="<span>Pick one card from each column first.</span>";return}const m=$("#facMade");const h=m.classList.toggle("hide");$("#facShow").textContent=h?"Show sentence":"Hide sentence"};
+$$("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$$("[data-mode]").forEach(x=>x.setAttribute("aria-pressed",x===b));facRender()});
+function teams(){$("#teams").innerHTML=["Team A","Team B"].map((t,i)=>`<div class="team">${t}<button data-t="${i}" data-d="-1" aria-label="${t} minus one">−</button><span class="sc">${team[i]}</span><button data-t="${i}" data-d="1" aria-label="${t} plus one">+</button></div>`).join("")}
+$("#teams").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;team[+b.dataset.t]=Math.max(0,team[+b.dataset.t]+ +b.dataset.d);teams()});
+teams();facRender();
+$("#print").innerHTML=`<h2>Sentence Factory — cut-out cards</h2><p style="font-size:11pt">Print one set per team. Subjects (white) · Verbs (yellow) · Actions (green).</p>
+<div class="pcards s">${SUBJ.map(s=>`<div>${s[0]}</div>`).join("")}</div><div class="pcards v">${Object.keys(VERB).map(v=>`<div>${v}</div>`).join("")}</div><div class="pcards a">${Object.keys(ACT).map(v=>`<div>${v}</div>`).join("")}</div>
+<div class="pb"></div><h2>Lifestyle Challenge — case cards</h2>${CASES.map((c,i)=>`<p style="border:1.5pt dashed #777;padding:10pt;font-size:14pt"><b>Case ${i+1} — ${c[0]}</b><br>${c[4]}<br><i>Target: ${c[5].join(", ")}</i></p>`).join("")}`;
+$("#facPrint").onclick=()=>window.print();
+
+/* lifestyle challenge */
+let ci=0;const tallies=CASES.map(()=>0);
+$("#cases").innerHTML=CASES.map((c,i)=>`<button class="card case" aria-pressed="false" data-c="${i}"><div class="pic"><span class="emo" aria-hidden="true">${c[2]}</span><img src="${c[1]}" alt="" onerror="this.remove()"></div><span class="nm">Case ${i+1} · ${c[0]}</span></button>`).join("");
+function caseShow(){const c=CASES[ci];$$("#cases .case").forEach((b,i)=>b.setAttribute("aria-pressed",i===ci));
+ $("#caseBox").innerHTML=`<div><p class="desc">${c[4]}</p><div class="chips"><b style="font-size:.8em">Target:</b>${c[5].map(v=>`<span class="mv">${v}</span> + <span class="ger">-ing</span>`).join(" · ")}</div></div>
+ <div><p style="font-size:.85em;margin:0 0 .3em"><b>Student A:</b> ${c[3]} (the client)<br><b>Student B:</b> lifestyle coach</p><p style="font-size:.75em;margin:0 0 .2em;color:var(--muted)">Tick each verb + V-ing you hear (5 needed):</p><div class="tally">${[0,1,2,3,4].map(k=>`<button aria-pressed="${k<tallies[ci]}" data-k="${k}">${k+1}</button>`).join("")}${tallies[ci]>=5?"<b style='color:var(--ok)'>✓ Done!</b>":""}</div></div>`}
+$("#cases").addEventListener("click",e=>{const b=e.target.closest(".case");if(b){ci=+b.dataset.c;caseShow()}});
+$("#caseBox").addEventListener("click",e=>{const b=e.target.closest(".tally button");if(!b)return;const k=+b.dataset.k;tallies[ci]=tallies[ci]===k+1?k:k+1;caseShow()});
+caseShow();
+
+/* model conversation */
+$("#convHide").onclick=()=>{const h=$("#conv").classList.toggle("hidden");$("#convHide").textContent=h?"Show the model":"Hide the model"};
+
+/* exit checklist */
+$("#check").addEventListener("change",()=>{const n=$$("#check input:checked").length;$("#checkScore").textContent=n?`${n} / 4 ${n>=3?"✓ Success!":"— keep going"}`:""});
+
+/* flashcards */
+let fcOrder=FC.map((_,i)=>i),fi=0,fb=false;
+function fcShow(){const[w,m,ex]=FC[fcOrder[fi]];const c=$("#fcCard");c.classList.toggle("back",fb);
+ c.innerHTML=fb?`<span style="font-size:1.3em;font-weight:800">${w} + V-ing</span><p style="margin:.2em 0;font-size:1.15em">${m}</p><p class="exx" style="margin:0">“${ex}”</p>`:`<span class="w">${w}</span><span style="color:var(--muted);font-size:.8em">+ V-ing · tap to reveal the meaning and example</span>`;
+ $("#fcNum").textContent=`Card ${fi+1} of ${FC.length}`}
+$("#fcCard").onclick=()=>{fb=!fb;fcShow()};$("#fcNext").onclick=()=>{fi=(fi+1)%FC.length;fb=false;fcShow()};$("#fcPrev").onclick=()=>{fi=(fi+FC.length-1)%FC.length;fb=false;fcShow()};
+$("#fcSay").onclick=()=>say(FC[fcOrder[fi]][2]);$("#fcShuf").onclick=()=>{fcOrder=shuffle(fcOrder);fi=0;fb=false;fcShow()};fcShow();
+
+/* unjumble */
+function ujCard(i){const s=UJ[i];let w=s.replace(/[.?]$/,"").split(" "),o=shuffle(w);for(let t=0;t<9&&o.join(" ")===w.join(" ");t++)o=shuffle(w);
+ return `<div class="uj card" data-i="${i}"><div class="line" aria-label="Your sentence"></div><div class="words">${o.map(x=>`<button class="wd">${x}</button>`).join("")}</div><div class="qfb"></div></div>`}
+function ujBuild(){$("#uj").innerHTML=UJ.map((_,i)=>ujCard(i)).join("");$("#ujScore").textContent=""}
+$("#uj").addEventListener("click",e=>{const b=e.target.closest("button.wd");if(!b)return;const box=b.closest(".uj");if(box.dataset.ok)return;(b.parentElement.classList.contains("line")?$(".words",box):$(".line",box)).appendChild(b)});
+function ujCheck(){let sc=0;$$("#uj .uj").forEach(box=>{const i=+box.dataset.i,got=$$(".line .wd",box).map(b=>b.textContent).join(" "),want=UJ[i].replace(/[.?]$/,""),ok=norm(got)===norm(want);const f=$(".qfb",box);if(!got&&!box.dataset.ok){f.classList.remove("show");return}f.classList.add("show");
+ if(ok){box.dataset.ok=1;f.innerHTML="✅ Correct! <b>"+UJ[i]+"</b>";sc++}else f.textContent=$(".words",box).children.length?"Use all the words.":"❌ Not quite. Tap words to move them back and try again."});$("#ujScore").textContent=`Score: ${sc} / ${UJ.length}`+(sc===UJ.length?" 🎉":"")}
+$("#ujCheck").onclick=ujCheck;
+$("#ujRetry").onclick=()=>{$$("#uj .uj").forEach(box=>{if(!box.dataset.ok)box.outerHTML=ujCard(+box.dataset.i)});$("#ujScore").textContent=""};
+$("#ujReset").onclick=ujBuild;ujBuild();
+
+/* multiple choice */
+const mcState=MC.map(()=>null);
+function mcQ(i){const q=MC[i];return `<div class="card mcq" data-q="${i}"><b>${i+1}.</b> ${q[0].replace("___",'<span class="gp" style="min-width:4em"></span>')}<div class="opts">${shuffle(q[1]).map(o=>`<button>${o}</button>`).join("")}</div><div class="qfb"></div></div>`}
+function mcScore(){const done=mcState.filter(x=>x!==null).length,sc=mcState.filter(x=>x===true).length;$("#mcScore").textContent=`Score: ${sc} / ${MC.length}`+(done===MC.length&&sc===MC.length?" 🎉":"")}
+function mcBuild(){mcState.fill(null);$("#mc").innerHTML=MC.map((_,i)=>mcQ(i)).join("");$("#mcScore").textContent=""}
+$("#mc").addEventListener("click",e=>{const b=e.target.closest(".opts button");if(!b)return;const box=b.closest(".mcq"),i=+box.dataset.q;if(mcState[i]!==null)return;const q=MC[i],ok=b.textContent===q[2];mcState[i]=ok;
+ b.classList.add(ok?"right":"wrong");if(!ok)$$(".opts button",box).find(x=>x.textContent===q[2]).classList.add("right");
+ const f=$(".qfb",box);f.innerHTML=(ok?"✅ Correct! ":"❌ The answer is <b>"+q[2]+"</b>. ")+q[3];f.classList.add("show");mcScore()});
+$("#mcRetry").onclick=()=>{$$("#mc .mcq").forEach(box=>{const i=+box.dataset.q;if(mcState[i]===false){mcState[i]=null;box.outerHTML=mcQ(i)}});mcScore()};
+$("#mcReset").onclick=mcBuild;mcBuild();
+
+/* ---------- navigation, timer, notes ---------- */
+const slides=$$(".slide");let cur=0;try{cur=Math.min(+(localStorage.getItem("ving:slide")||0),slides.length-1)}catch(e){}
+$("#dots").innerHTML=slides.map((s,i)=>`<button class="${s.classList.contains("post")?"post":""}" aria-label="Go to slide ${i+1}: ${s.getAttribute("aria-label")}"></button>`).join("");
+$$("#dots button").forEach((b,i)=>b.onclick=()=>go(i));
+let left=0,tick=null;const fmt=s=>(s<0?"+":"")+Math.floor(Math.abs(s)/60)+":"+String(Math.abs(s)%60).padStart(2,"0");
+function resetTimer(){clearInterval(tick);tick=null;left=Math.round(+slides[cur].dataset.min*60);$("#timer").textContent="⏱ "+fmt(left);$("#timer").classList.remove("over")}
+$("#timer").onclick=()=>{if(tick){clearInterval(tick);tick=null;return}tick=setInterval(()=>{left--;$("#timer").textContent="⏱ "+fmt(left);$("#timer").classList.toggle("over",left<0)},1000)};
+const PLAN=[["0–6'","TPR warm-up"],["6–12'","Context"],["12–25'","Meaning–Form–Use"],["25–35'","Textbook practice"],["35–43'","Sentence Factory"],["43–57'","Talk + role-play"],["57–60'","Exit ticket"]];
+function renderNotes(){const n=NOTES[cur]||{t:"",do:[]};
+ $("#notes").innerHTML=`<h2>Slide ${cur+1} · ${slides[cur].getAttribute("aria-label")}</h2><b>${n.t}</b><h4>Instructions</h4><ul>${n.do.map(x=>`<li>${x}</li>`).join("")}</ul>${n.ans?`<h4>Answer key</h4><p>${n.ans}</p>`:""}${n.ccq&&n.ccq.length?`<h4>CCQs</h4><ul>${n.ccq.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${n.dif?`<h4>Differentiation</h4><p>${n.dif}</p>`:""}${n.tr?`<h4>Transition / notes</h4><p>${n.tr}</p>`:""}
+ <h4>Lesson timing (60')</h4><table>${PLAN.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join("")}</table>
+ <h4>Sources</h4><p class="src" style="font-size:13px">Yellow tag = ISE textbook (original wording). Outline tag = teacher-created. Sections D–E (having done, that-clauses) are optional extensions.</p>
+ <p class="src">Keys: ←/→ or Space · T teacher mode · N notes · F full screen</p>`}
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle("on",j===cur));$$("#dots button").forEach((b,j)=>{b.classList.toggle("on",j===cur);b.classList.toggle("done",j<cur)});
+ $("#count").textContent=`${cur+1} / ${slides.length}`;$("#bar").style.width=((cur+1)/slides.length*100)+"%";slides[cur].scrollTop=0;try{localStorage.setItem("ving:slide",cur)}catch(e){}renderNotes();resetTimer()}
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+$("#tBtn").onclick=()=>{const on=document.body.classList.toggle("teacher");$("#tBtn").setAttribute("aria-pressed",on)};
+$("#nBtn").onclick=()=>{const o=$("#notes").classList.toggle("open");$("#nBtn").setAttribute("aria-pressed",o)};
+const fs=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};$("#fsBtn").onclick=fs;
+document.addEventListener("keydown",e=>{
+ if(e.target.matches("input,textarea"))return;
+ if((e.key===" "||e.key==="Enter")&&e.target.closest("button,[role=button]")){if(e.target.matches("[role=button]")){e.preventDefault();e.target.click()}return}
+ const k=e.key;
+ if(k==="ArrowRight"||k==="PageDown"||k===" "){e.preventDefault();go(cur+1)}
+ else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();go(cur-1)}
+ else if(k==="Home")go(0);else if(k==="End")go(slides.length-1);
+ else if(k==="t"||k==="T")$("#tBtn").click();else if(k==="n"||k==="N")$("#nBtn").click();
+ else if(k==="f"||k==="F")fs();
+});
+go(cur);
+</script>
+</body>
+</html>

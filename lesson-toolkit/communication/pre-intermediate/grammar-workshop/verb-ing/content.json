@@ -1,0 +1,44 @@
+{
+  "lesson": {
+    "number": "V-ing",
+    "title": "Verb + *V-ing*",
+    "subtitle": "Talk about your habits, hobbies and lifestyle",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "unjumble", "quiz", "complete"],
+  "settings": { "flashcards": { "mixed": true } },
+  "vocab": [
+    { "word": "enjoy", "meaning_vi": "thích, tận hưởng", "definition_en": "Like doing something: enjoy + V-ing.", "example": "I enjoy reading." },
+    { "word": "avoid", "meaning_vi": "tránh", "definition_en": "Try not to do something: avoid + V-ing.", "example": "He tried to avoid answering my question." },
+    { "word": "consider", "meaning_vi": "cân nhắc", "definition_en": "Think about doing something: consider + V-ing.", "example": "Have you ever considered going to live in another country?" },
+    { "word": "put off", "meaning_vi": "trì hoãn", "definition_en": "Delay until later: put off + V-ing.", "example": "You shouldn't put off telling him what happened." },
+    { "word": "give up", "meaning_vi": "bỏ (thói quen)", "definition_en": "Stop doing something: give up + V-ing.", "example": "I've given up buying newspapers." },
+    { "word": "keep", "meaning_vi": "cứ, liên tục", "definition_en": "Do something again and again: keep (on) + V-ing.", "example": "You keep interrupting when I'm talking." },
+    { "word": "fancy", "meaning_vi": "muốn, thích (thân mật)", "definition_en": "Want to do (informal): fancy + V-ing.", "example": "I don't fancy going out this evening." },
+    { "word": "mind", "meaning_vi": "phiền, ngại", "definition_en": "Not like / be unhappy about, in questions and negatives: mind + V-ing.", "example": "Would you mind closing the door?" },
+    { "word": "suggest", "meaning_vi": "gợi ý, đề nghị", "definition_en": "Give an idea for what to do: suggest + V-ing.", "example": "Chris suggested going to the cinema." },
+    { "word": "deny", "meaning_vi": "phủ nhận, chối", "definition_en": "Say you did not do something: deny + V-ing.", "example": "They denied doing anything wrong." },
+    { "word": "admit", "meaning_vi": "thừa nhận", "definition_en": "Say you did something, often something wrong: admit + V-ing.", "example": "They admitted stealing the money." },
+    { "word": "recommend", "meaning_vi": "khuyên, giới thiệu", "definition_en": "Say something is a good idea: recommend + V-ing.", "example": "I recommend travelling by train." }
+  ],
+  "sentences": [
+    { "full": "I enjoy listening to music.", "gapWord": "listening" },
+    { "full": "She suggested going out.", "gapWord": "going" },
+    { "full": "Would you mind waiting?", "gapWord": "waiting" },
+    { "full": "He keeps forgetting things.", "gapWord": "forgetting" },
+    { "full": "I've considered working abroad.", "gapWord": "working" },
+    { "full": "Don't put off paying the bill.", "gapWord": "paying" }
+  ],
+  "questions": [
+    { "prompt": "I enjoy ___.", "options": ["reading", "to read"], "answer": "reading", "explanation": "enjoy + V-ing." },
+    { "prompt": "She suggested ___ out.", "options": ["going", "to go"], "answer": "going", "explanation": "suggest + V-ing (not to …)." },
+    { "prompt": "He keeps ___ things.", "options": ["forget", "forgetting"], "answer": "forgetting", "explanation": "keep + V-ing." },
+    { "prompt": "They denied ___ the window.", "options": ["breaking", "to break"], "answer": "breaking", "explanation": "deny + V-ing." },
+    { "prompt": "Would you mind ___?", "options": ["waiting", "to wait"], "answer": "waiting", "explanation": "mind + V-ing." },
+    { "prompt": "I've given up ___ coffee.", "options": ["drinking", "to drink"], "answer": "drinking", "explanation": "give up + V-ing." }
+  ]
+}
