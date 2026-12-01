@@ -1,0 +1,65 @@
+{
+  "lesson": {
+    "number": "01",
+    "title": "Introducing *people*",
+    "subtitle": "Introduce friends and colleagues, explain how you know them and start a conversation",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "matchup", "quiz", "unjumble", "complete", "speaking"],
+  "settings": {
+    "flashcards": { "mixed": true },
+    "matchup": { "meaning": "definition_en" },
+    "speaking": { "seconds": 90, "record": true }
+  },
+
+  "vocab": [
+    { "word": "I'd like you to meet…", "meaning_vi": "Anh/chị muốn giới thiệu bạn với…", "definition_en": "Introducing someone to another person.", "example": "I'd like you to meet my colleague, Anna.", "image": "img/handshake.jpg" },
+    { "word": "This is a good friend of mine.", "meaning_vi": "Đây là một người bạn thân của tôi.", "definition_en": "Introducing someone you know well.", "example": "This is a good friend of mine from university.", "image": "img/friends.jpg" },
+    { "word": "Have I introduced you to…?", "meaning_vi": "Tôi đã giới thiệu bạn với… chưa?", "definition_en": "Checking whether two people have been introduced before.", "example": "Have I introduced you to my manager, David?", "image": "img/party.jpg" },
+    { "word": "We used to…", "meaning_vi": "Chúng tôi từng…", "definition_en": "Describing a past habit or situation that is no longer true.", "example": "We used to work together.", "image": "img/classmates.jpg" },
+    { "word": "Nice to meet you.", "meaning_vi": "Rất vui được gặp bạn.", "definition_en": "Greeting someone for the first time.", "example": "Nice to meet you, Sarah!", "image": "img/greeting.jpg" },
+    { "word": "I've heard a lot about you.", "meaning_vi": "Tôi đã nghe kể nhiều về bạn.", "definition_en": "Someone has already told you about this person.", "example": "I've heard a lot about you from James.", "image": "img/cafe.jpg" },
+    { "word": "It's great to finally meet you.", "meaning_vi": "Thật vui vì cuối cùng cũng được gặp bạn.", "definition_en": "Expressing happiness about meeting someone you have wanted to meet.", "example": "It's great to finally meet you in person.", "image": "img/hug.jpg" },
+    { "word": "put a face to the name", "meaning_vi": "cuối cùng cũng biết mặt người từng nghe tên", "definition_en": "Seeing someone whose name you already know.", "example": "It's nice to finally put a face to the name.", "image": "img/videocall.jpg" },
+    { "word": "keep in touch", "meaning_vi": "giữ liên lạc", "definition_en": "Continue communicating with someone.", "example": "Let's keep in touch after the party.", "image": "img/phone.jpg" },
+    { "word": "click with someone", "meaning_vi": "hợp cạ với ai đó", "definition_en": "Quickly feel comfortable and get along with someone.", "example": "We clicked right away!", "image": "img/dinner.jpg" }
+  ],
+
+  "questions": [
+    { "prompt": "You want to introduce your colleague. What do you say?", "options": ["I'd like you to meet…", "Put a face to the name.", "Keep in touch.", "We clicked."], "answer": 0 },
+    { "prompt": "You know someone's name, but you have never seen them. Now you meet. What do you say?", "options": ["We used to…", "It's nice to finally put a face to the name.", "Have I introduced you to…?", "I'd like you to meet…"], "answer": 1 },
+    { "prompt": "You want to stay connected after meeting someone.", "options": ["Nice to meet you.", "We clicked right away.", "Let's keep in touch.", "This is a good friend of mine."], "answer": 2 },
+    { "prompt": "You immediately feel comfortable with a new friend.", "options": ["We clicked right away.", "We used to study together.", "Keep in touch.", "I've heard a lot about you."], "answer": 0 },
+    { "prompt": "You are explaining a past relationship.", "options": ["Nice to meet you.", "We used to work together.", "Let's keep in touch.", "Have I introduced you?"], "answer": 1 },
+    { "prompt": "Someone has told you many things about a person. Now you meet them.", "options": ["I'd like you to meet…", "We clicked.", "I've heard a lot about you.", "We used to…"], "answer": 2 },
+    { "prompt": "Everyone, ___ my new colleague, Emma.", "options": ["I'd like you to meet", "I've heard a lot about", "Let's keep in touch"], "answer": 0 },
+    { "prompt": "A: How do you know each other? B: ___ work at the same company.", "options": ["We've heard about", "We clicked", "We used to"], "answer": 2 },
+    { "prompt": "Which sentence is correct?", "options": ["I'd like you meet Anna.", "I'd like you to meet Anna.", "I'd like you meeting Anna.", "I like you to meet Anna."], "answer": 1, "explanation": "would like + person + to-infinitive." },
+    { "prompt": "Which sentence is correct?", "options": ["She is a good friend of me.", "She is a good friend of mine.", "She is a good friend of my.", "She is a good my friend."], "answer": 1, "explanation": "a friend of + possessive pronoun (mine, yours, his, hers)." },
+    { "prompt": "Which sentence is correct?", "options": ["We used to worked together.", "We use to working together.", "We used to work together.", "We used work together."], "answer": 2, "explanation": "used to + base verb." },
+    { "prompt": "In 'My Old Roommate', how does Sam know Randy?", "options": ["They work together.", "They were roommates in college.", "They are brothers.", "They met at the barbecue."], "answer": 1, "explanation": "this is Randy Jones, my roommate back in college." }
+  ],
+
+  "sentences": [
+    { "full": "I'd like you to meet Anna.", "gapWord": "meet" },
+    { "full": "We used to work together.", "gapWord": "used" },
+    { "full": "I've heard a lot about you.", "gapWord": "heard" },
+    { "full": "Let's keep in touch.", "gapWord": "touch" },
+    { "full": "We clicked right away.", "gapWord": "clicked" },
+    { "full": "Have I introduced you to my manager, David?", "gapWord": "introduced" },
+    { "full": "This is a good friend of mine from university.", "gapWord": "mine" }
+  ],
+
+  "speakingPrompts": [
+    "Voice recording (60–90 seconds): You are at your birthday party. Introduce *two friends* to each other. Explain both relationships, mention a *common interest*, act out the greeting and suggest *keeping in touch*. Use at least four target expressions.",
+    "Introduce your *best friend* to your *manager*. Explain how you know your friend.",
+    "Someone introduces you to a person you have *heard a lot about*. What do you say? Ask one follow-up question.",
+    "Introduce a *new colleague* to a coworker who has the same hobby.",
+    "Tell a partner about someone you *clicked with* right away. How did you meet?",
+    "Introduce an *old classmate* to your family. Say what you *used to* do together."
+  ]
+}

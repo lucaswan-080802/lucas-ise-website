@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opinion Paragraphs 1 — Have Your Say!</title>
+<!-- ISE Advanced Writing · Intermediate · Opinion paragraphs 1 · 60 min · B1 adults, up to 10 students.
+     Photos live in img/ (credits in CREDITS.md). A missing photo falls back to a line icon.
+     Keys: ← → slides · 1–9 reveal · T timer · R reset slide · N teacher notes · F full screen -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   ISE TOKENS (no blue: ink + ISE yellow only)
+   =========================================== */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-300:#FBE27A; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-800:#2C2E2D; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img{max-width:100%;max-height:100%}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .deck-controls,.progress,.notes{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* ===========================================
+   SHARED COMPONENTS (1920×1080)
+   =========================================== */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,[contenteditable]:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.35)}
+.fr{position:absolute;inset:0;padding:56px 110px 64px;display:flex;flex-direction:column;gap:26px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.head .t{margin-top:14px}
+.tags{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.chip{display:inline-block;font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-700);background:#fff;border:3px solid var(--gray-100);border-radius:999px;padding:6px 22px}
+.src{font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:6px 20px}
+.src.tb{background:var(--gray-900);color:var(--ise-yellow)}
+.src.tc{background:var(--gray-50);color:var(--gray-600)}
+.time{display:inline-flex;align-items:center;gap:10px;font-size:28px;font-weight:800;color:var(--gray-700);background:var(--gray-50);border-radius:999px;padding:10px 26px;flex:none;margin-bottom:12px}
+.time svg{width:30px;height:30px}
+.t{font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:42px;line-height:1.35;color:var(--gray-700)}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:32px;box-shadow:var(--shadow-card)}
+.disc{width:76px;height:76px;border-radius:50%;background:var(--ise-yellow);color:var(--gray-900);display:grid;place-items:center;font-size:38px;font-weight:800;flex:none}
+.disc.sm{width:58px;height:58px;font-size:28px}
+.disc.ink{background:var(--gray-900);color:#fff}
+.band{background:var(--ise-yellow);border-radius:28px;font-size:42px;font-weight:700;padding:24px 44px;line-height:1.25}
+.pill{display:inline-flex;align-items:center;gap:14px;font-size:36px;font-weight:700;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:12px 32px}
+.hl{background:var(--ise-yellow);padding:0 .15em;border-radius:.2em}
+.blank{display:inline-block;width:240px;border-bottom:5px solid var(--gray-900);margin:0 8px;vertical-align:-4px}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none;height:160px}
+.grow{flex:1;min-height:0}
+.ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.kicker{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.bad{color:var(--red);text-decoration:line-through;text-decoration-thickness:3px}
+.good{color:var(--green)}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:28px;font-weight:700;background:#fff;color:var(--gray-900);border:3px solid var(--gray-200);border-radius:999px;padding:12px 30px;transition:background .2s,border-color .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.dark{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.yel,.btn.open{background:var(--ise-yellow);border-color:var(--ise-yellow);color:var(--gray-900)}
+.btn.sm{font-size:24px;padding:8px 22px}
+
+/* Q + revealed answer (tap, or keys 1–9) */
+.qa{display:flex;flex-direction:column;gap:8px;padding:20px 30px;width:100%;transition:border-color .3s}
+.qa .q{display:flex;align-items:center;gap:22px;font-size:36px;font-weight:700;line-height:1.22}
+.qa .a{font-size:32px;font-weight:700;color:var(--yellow-700);padding-left:98px;line-height:1.3;display:none}
+.qa .a i{font-style:normal;color:var(--gray-600);font-weight:600}
+.qa.open{border-color:var(--ise-yellow)}
+.qa.open .a{display:block}
+.qa .hint{font-size:20px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500);padding-left:98px}
+.qa.open .hint{display:none}
+.qa.sm .q{font-size:29px;gap:18px}.qa.sm .disc{width:52px;height:52px;font-size:26px}
+.qa.sm .a{font-size:26px;padding-left:70px}.qa.sm .hint{padding-left:70px;font-size:18px}
+
+/* Timer pill */
+.timer{display:inline-flex;align-items:center;gap:14px;font-size:44px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:12px 34px 12px 26px;font-variant-numeric:tabular-nums;transition:background .2s}
+.timer svg{width:42px;height:42px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+
+/* Paragraph text + colour highlights (no blue) */
+.para{font-family:Georgia,"Times New Roman",serif;font-size:33px;line-height:1.62;color:var(--gray-900);text-indent:1.4em}
+.para b{font-family:var(--font-core);font-weight:800;font-size:.92em}
+.ptitle{font-family:Georgia,"Times New Roman",serif;font-size:42px;font-weight:700;text-align:center}
+.seg{border-radius:.18em;padding:.04em 0;transition:background .3s,box-shadow .3s,color .3s}
+.show-op .seg.op{background:var(--ise-yellow)}
+.show-rs .seg.rs{background:var(--green-50);box-shadow:inset 0 -5px 0 var(--green)}
+.show-ex .seg.ex{background:var(--yellow-100);box-shadow:inset 0 -5px 0 var(--yellow-700)}
+.show-ov .seg.ov{background:var(--red-50);box-shadow:inset 0 -5px 0 var(--red)}
+.show-cc .seg.cc{background:var(--gray-900);color:#fff}
+.show-cc .seg.cc b{color:var(--ise-yellow)}
+.legend{display:flex;gap:14px;flex-wrap:wrap}
+.lg{display:inline-flex;align-items:center;gap:14px;font-size:27px;font-weight:700;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:9px 26px 9px 12px;transition:border-color .3s,background .3s}
+.lg .k{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:800;background:var(--gray-100);color:var(--gray-700)}
+.lg .sw{width:34px;height:26px;border-radius:8px;flex:none}
+.sw.op{background:var(--ise-yellow)}.sw.rs{background:var(--green-50);box-shadow:inset 0 -5px 0 var(--green)}
+.sw.ex{background:var(--yellow-100);box-shadow:inset 0 -5px 0 var(--yellow-700)}.sw.ov{background:var(--red-50);box-shadow:inset 0 -5px 0 var(--red)}
+.sw.cc{background:var(--gray-900)}
+.lg.open{border-color:var(--gray-900);background:var(--yellow-50)}
+.paper{background:var(--yellow-50);border:2px solid var(--yellow-100);border-radius:28px;padding:30px 46px}
+.wtk{display:grid;grid-template-columns:1fr 1fr;gap:8px 36px;font-size:24px;line-height:1.35;color:var(--gray-700)}
+.wtk b{color:var(--gray-900)}
+.wtk-h{font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600);margin-bottom:6px}
+
+/* ===========================================
+   01 COVER
+   =========================================== */
+.cover{background:var(--yellow-50)}
+.cover .logo{position:absolute;left:110px;top:70px;height:96px}
+.title-block{position:absolute;left:110px;top:230px;width:1060px}
+.cover .title{font-size:150px;line-height:1;font-weight:800;letter-spacing:-.02em;margin:34px 0 28px;text-transform:uppercase}
+.cover .title em{font-style:normal;color:var(--yellow-700)}
+.cover .sub{font-size:52px;font-weight:700;color:var(--gray-800);line-height:1.25}
+.goal{margin-top:40px;display:flex;align-items:center;gap:22px;background:#fff;border-radius:28px;padding:22px 34px;font-size:36px;font-weight:600;box-shadow:var(--shadow-card);width:fit-content}
+.goal b{font-size:22px;letter-spacing:.12em;text-transform:uppercase;background:var(--gray-900);color:#fff;border-radius:10px;padding:6px 14px;flex:none}
+.collage{position:absolute;right:0;top:0;bottom:0;width:680px;background:var(--ise-yellow);display:grid;grid-template-columns:270px 270px;grid-template-rows:300px 300px;gap:24px;align-content:center;justify-content:center}
+.collage figure{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 14px 30px rgba(30,32,31,.18);background:#fff;display:grid;place-items:center}
+.collage figure:nth-child(2),.collage figure:nth-child(4){transform:translateY(60px)}
+.collage figure>svg{width:110px;height:110px}
+.collage figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);border-radius:999px;padding:6px 18px;font-size:22px;font-weight:700;z-index:2}
+.ph{position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;max-height:none;z-index:1}
+
+/* ===========================================
+   02 AGREE / DISAGREE
+   =========================================== */
+.ad{display:grid;grid-template-columns:360px 1fr 360px;gap:36px;flex:1;min-height:0}
+.zone{border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;transition:transform .15s}
+.zone:active{transform:scale(.98)}
+.zone b{font-size:54px;font-weight:800;letter-spacing:.02em}
+.zone .n{font-size:96px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.zone small{font-size:22px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.zone.ag{background:var(--ise-yellow)}
+.zone.dis{background:var(--gray-900);color:#fff}
+.zone svg{width:76px;height:76px}
+.stmt{display:flex;flex-direction:column;justify-content:center;gap:30px;padding:50px 60px}
+.stmt .num{font-size:28px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.stmt p{font-size:66px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+
+/* ===========================================
+   03 FOUR PARTS
+   =========================================== */
+.parts{display:grid;grid-template-columns:1fr 640px;gap:60px;flex:1;min-height:0}
+.def{font-size:50px;font-weight:700;line-height:1.3}
+.def mark{background:var(--ise-yellow);color:inherit;border-radius:.15em;padding:0 .12em}
+.pstack{display:flex;flex-direction:column;gap:18px;justify-content:center}
+.part{display:flex;align-items:center;gap:26px;padding:20px 30px;transition:border-color .3s}
+.part .lab{font-size:40px;font-weight:800;line-height:1.1}
+.part .qq{font-size:30px;font-weight:600;color:var(--yellow-700);margin-top:4px;visibility:hidden}
+.part.open{border-color:var(--ise-yellow)}
+.part.open .qq{visibility:visible}
+.pdiag{background:var(--yellow-50);border-radius:32px;padding:44px 44px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.pdiag .ln{height:30px;border-radius:10px;background:var(--gray-100)}
+.pdiag .ln.op{background:var(--ise-yellow)}
+.pdiag .ln.rs{background:var(--green-50);box-shadow:inset 0 -5px 0 var(--green)}
+.pdiag .ln.ex{background:var(--yellow-100);box-shadow:inset 0 -5px 0 var(--yellow-700)}
+.pdiag .ln.cc{background:var(--gray-900)}
+.pdiag .cap{font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600);margin-top:6px}
+
+/* ===========================================
+   04–05 READING
+   =========================================== */
+.read{display:grid;grid-template-columns:1fr 620px;gap:44px;flex:1;min-height:0}
+.read .paper{display:flex;flex-direction:column;gap:18px;justify-content:center}
+.qcol{display:flex;flex-direction:column;gap:16px;justify-content:center;min-height:0}
+.read5{display:grid;grid-template-columns:1fr 760px;gap:36px;flex:1;min-height:0}
+.read5 .para{font-size:30px}
+.read5 .lg{font-size:24px;padding:8px 14px 8px 10px;gap:10px}
+.read5 .qa.sm{padding:16px 24px}
+.read5 .qa.sm .q{font-size:25px}
+.read5 .qa.sm .a{font-size:23px}
+
+/* ===========================================
+   06–08 GRAMMAR
+   =========================================== */
+.gx{display:grid;grid-template-columns:1fr 1fr;gap:44px;flex:1;min-height:0}
+.gcol{display:flex;flex-direction:column;gap:18px;justify-content:center;min-height:0}
+.ex-s{display:flex;align-items:center;gap:24px;padding:24px 34px;font-size:40px;font-weight:700;line-height:1.25}
+.ex-s mark{background:var(--ise-yellow);color:inherit;border-radius:.15em;padding:0 .1em}
+.rule{padding:30px 40px;display:flex;flex-direction:column;gap:18px;transition:border-color .3s}
+.rule .body{display:none;flex-direction:column;gap:16px}
+.rule.open{border-color:var(--ise-yellow)}
+.rule.open .body{display:flex}
+.rule.open .hint{display:none}
+.rule .hint{font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.formula{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:36px;font-weight:800}
+.formula span{background:var(--gray-50);border-radius:14px;padding:6px 18px}
+.formula span.y{background:var(--ise-yellow)}
+.formula i{font-style:normal;color:var(--gray-500);font-weight:700}
+.wr{font-size:34px;font-weight:700;line-height:1.3;display:flex;gap:16px;align-items:baseline}
+.wr .mk{font-size:22px;font-weight:800;letter-spacing:.08em;border-radius:8px;padding:3px 12px;flex:none}
+.wr .mk.x{background:var(--red-50);color:var(--red)}.wr .mk.v{background:var(--green-50);color:var(--green)}
+.ftab{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px;font-size:36px;font-weight:800;transition:border-color .3s}
+.frow .fn{font-size:30px;font-weight:700;color:var(--yellow-700);visibility:hidden}
+.frow.open{border-color:var(--ise-yellow)}
+.frow.open .fn{visibility:visible}
+.flow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.flow .pill{font-size:34px;padding:10px 26px;background:var(--yellow-50);border-color:var(--yellow-100)}
+.flow .arr{font-size:36px;font-weight:800;color:var(--gray-500)}
+.chunks{display:flex;gap:16px;flex-wrap:wrap}
+.chunks .pill{font-size:36px}
+
+/* ===========================================
+   09 GRAMMAR DETECTIVE
+   =========================================== */
+.det{display:grid;grid-template-columns:1fr 1fr;gap:24px 30px;flex:1;min-height:0}
+.dcase{display:flex;flex-direction:column;gap:12px;padding:26px 34px;transition:border-color .3s}
+.dcase .wrong{display:flex;gap:20px;align-items:flex-start;font-size:36px;font-weight:700;line-height:1.25}
+.dcase .fix{display:none;flex-direction:column;gap:8px;padding-left:78px}
+.dcase .fix .c{font-size:33px;font-weight:800;color:var(--green);line-height:1.25}
+.dcase .fix .why{font-size:26px;font-weight:600;color:var(--gray-600);line-height:1.35}
+.dcase .fix .why b{color:var(--gray-900)}
+.dcase .hint{font-size:20px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500);padding-left:78px}
+.dcase.open{border-color:var(--ise-yellow)}
+.dcase.open .fix{display:flex}
+.dcase.open .hint{display:none}
+.dcase.open .err{background:var(--red-50);color:var(--red);border-radius:.15em;padding:0 .1em;text-decoration:line-through;text-decoration-thickness:3px}
+
+/* ===========================================
+   10 SEQUENCING
+   =========================================== */
+.seq{display:grid;grid-template-columns:300px 1fr;gap:24px;flex:1;min-height:0}
+.slots,.cards{display:grid;grid-template-rows:repeat(4,1fr);gap:18px}
+.slot{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:800;line-height:1.15;color:var(--gray-500)}
+.slot .fnl{visibility:hidden;color:var(--gray-900)}
+.s-seq.solved .slot .fnl{visibility:visible}
+.scard{display:flex;align-items:center;gap:26px;padding:16px 30px;font-size:38px;font-weight:700;line-height:1.25;touch-action:none;user-select:none;cursor:grab;transition:border-color .25s,box-shadow .25s,transform .15s}
+.scard .key{width:62px;height:62px;border-radius:16px;background:var(--gray-900);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800;flex:none}
+.scard .grip{margin-left:auto;width:34px;height:34px;color:var(--gray-500);flex:none}
+.scard.drag{cursor:grabbing;transform:scale(1.02);box-shadow:0 18px 40px rgba(30,32,31,.22);border-color:var(--gray-900);z-index:3;position:relative}
+.scard.ok{border-color:var(--green);border-width:4px}
+.scard.no{border-color:var(--red);border-width:4px}
+.seq-foot{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.seq-foot .note{font-size:24px;font-weight:600;color:var(--gray-600)}
+.seq-res{font-size:30px;font-weight:800}
+
+/* ===========================================
+   11 TOPICS
+   =========================================== */
+.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;flex:1;min-height:0}
+.topic{display:flex;flex-direction:column;overflow:hidden;padding:0;transition:transform .2s var(--ease-out),border-color .3s,box-shadow .3s}
+.topic:hover{transform:translateY(-4px)}
+.topic .tpic{flex:1;min-height:0;background:var(--yellow-50);display:grid;place-items:center}
+.topic .tpic>svg{width:120px;height:120px}
+.topic .tbody{padding:22px 26px 28px;display:flex;flex-direction:column;gap:10px;min-height:250px}
+.topic .tk{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500)}
+.topic h3{font-size:40px;font-weight:800;line-height:1.1}
+.topic p{font-size:30px;font-weight:600;line-height:1.3;color:var(--gray-700)}
+.topic.open{border:5px solid var(--gray-900);box-shadow:0 0 0 8px var(--ise-yellow)}
+.topic.open .tk{color:var(--yellow-700)}
+
+/* ===========================================
+   12 PLANNER
+   =========================================== */
+.plan{display:grid;grid-template-columns:1fr 470px;gap:40px;flex:1;min-height:0}
+.prow{display:grid;grid-template-columns:76px 290px 1fr;align-items:center;gap:22px;padding:14px 26px}
+.prow .pl{font-size:30px;font-weight:800;line-height:1.1}
+.prow .pl small{display:block;font-size:22px;font-weight:600;color:var(--gray-600);margin-top:4px}
+.fill{min-height:78px;border-radius:20px;background:var(--gray-50);padding:14px 22px;font-size:32px;font-weight:600;line-height:1.3;display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;cursor:text}
+.fill .starter{font-weight:800;color:var(--yellow-700)}
+.no-starters .fill .starter{display:none}
+.ed{flex:1;min-width:120px;outline:none}
+.ed:empty::before{content:attr(data-ph);color:var(--gray-500);font-weight:500}
+.guide{display:flex;flex-direction:column;gap:14px;padding:30px 34px;justify-content:center}
+.guide h3{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.guide .gq{display:flex;gap:16px;align-items:center;font-size:32px;font-weight:700}
+.topic-line{font-size:30px;font-weight:700;color:var(--gray-700)}
+.topic-line b{background:var(--ise-yellow);border-radius:.2em;padding:0 .2em;color:var(--gray-900)}
+
+/* ===========================================
+   13 MODEL
+   =========================================== */
+.model{display:grid;grid-template-columns:1fr 420px;gap:44px;flex:1;min-height:0}
+.model .paper{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.model .para{font-size:36px}
+.model .legend{flex-direction:column;justify-content:center}
+.model .lg{font-size:30px;padding:14px 28px 14px 14px}
+.wc{font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600);text-align:right}
+
+/* ===========================================
+   14 WRITE
+   =========================================== */
+.write{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:18px 26px;flex:1;min-height:0}
+.wf{display:flex;align-items:center;gap:22px;padding:16px 30px;font-size:34px;font-weight:700;line-height:1.2}
+.wf small{display:block;font-size:20px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500);margin-bottom:4px}
+.wf .blank{width:170px}
+
+/* ===========================================
+   15 CHECKLIST + EXIT
+   =========================================== */
+.pr{display:grid;grid-template-columns:1fr 760px;gap:40px;flex:1;min-height:0}
+.chk{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.ci{display:flex;align-items:center;gap:22px;padding:16px 28px;font-size:36px;font-weight:700;transition:border-color .25s,background .25s}
+.ci .box{width:52px;height:52px;border-radius:14px;border:4px solid var(--gray-200);display:grid;place-items:center;flex:none;color:transparent;transition:background .2s,border-color .2s,color .2s}
+.ci .box svg{width:36px;height:36px}
+.ci.open{border-color:var(--green);background:var(--green-50)}
+.ci.open .box{background:var(--green);border-color:var(--green);color:#fff}
+.chk-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;white-space:nowrap;font-size:26px;font-weight:800;color:var(--gray-700)}
+.exitc{display:flex;flex-direction:column;gap:22px;justify-content:center}
+.exitc .card{padding:30px 36px;display:flex;flex-direction:column;gap:12px}
+.exitc .card b{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.exitc .card p{font-size:40px;font-weight:700;line-height:1.3}
+
+/* ===========================================
+   HOMEWORK APPENDIX
+   =========================================== */
+.hwk{background:var(--yellow-50)}
+.hw2{display:grid;grid-template-columns:1fr 680px;gap:36px;flex:1;min-height:0}
+.hw2 .paper{background:#fff;border-color:var(--gray-100);display:flex;flex-direction:column;gap:12px;justify-content:center;padding:26px 40px}
+.hw2 .para{font-size:24px;line-height:1.55}
+.hw2 .ptitle{font-size:32px}
+.hwq{display:flex;flex-direction:column;gap:9px;justify-content:center;min-height:0}
+.hwq .card{padding:11px 20px;font-size:22px;font-weight:600;line-height:1.3;display:flex;gap:14px;align-items:center;border-radius:20px}
+.hwq .card .disc{width:38px;height:38px;font-size:19px}
+.hwq .card i{font-style:italic}
+.hwq h3{font-size:19px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.wtk.sm{font-size:18px;gap:2px 22px;line-height:1.3}
+.a5{display:grid;grid-template-columns:460px 1fr;gap:30px;flex:1;min-height:0}
+.a5 .types{display:flex;flex-direction:column;gap:10px;justify-content:center;padding:20px 26px;font-size:23px;font-weight:700;line-height:1.2}
+.a5 .types div{display:flex;gap:14px;align-items:center}
+.a5 .types .disc{width:42px;height:42px;font-size:21px}
+.a5 .sents{display:flex;flex-direction:column;gap:7px;justify-content:center;min-height:0}
+.a5 .sline{display:flex;gap:16px;align-items:center;font-size:22px;font-weight:600;line-height:1.28;background:#fff;border-radius:16px;padding:8px 18px}
+.a5 .sline .ans{width:56px;height:38px;border-bottom:4px solid var(--gray-900);display:grid;place-items:center;font-size:26px;font-weight:800;color:var(--gray-900);flex:none}
+.a5 .sline b{font-weight:800}
+
+/* ===========================================
+   PRESENTER CHROME
+   =========================================== */
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000;display:flex;align-items:center;gap:10px;background:rgba(30,32,31,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:14px;letter-spacing:.06em}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.notes{position:fixed;left:20px;bottom:76px;max-width:640px;max-height:72vh;overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:17px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002;white-space:pre-line}
+.notes b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+.help{font-size:13px;color:var(--gray-500);margin-top:10px;white-space:normal}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<!-- ===================== 01 · COVER ===================== -->
+<section class="slide cover" data-label="Have Your Say!" data-notes="TITLE · 0–1 min
+Welcome students. Point at the four pictures: office, working from home, fitness, texting. Say: Today we talk about these everyday choices, and you will WRITE your opinion.
+Read the learning goal aloud: I can explain my opinion with reasons and examples.
+Final evidence today: every student writes ONE 70–90-word opinion paragraph (clear opinion, two reasons, an example, a conclusion).
+Teacher-only: press N on any slide for timing, likely errors and answer keys. Answers on the slides start hidden.">
+  <img class="logo rv d1" src="assets/logo-ise-lockup.png" alt="I Study English">
+  <div class="title-block">
+    <div class="tags rv d1"><span class="tag">Advanced writing</span><span class="chip">Intermediate · B1</span><span class="chip">Opinion paragraphs 1</span></div>
+    <h1 class="title rv d2">Have your <em>say!</em></h1>
+    <p class="sub rv d3">Writing clear opinion paragraphs</p>
+    <div class="goal rv d4"><b>Goal</b>“I can explain my opinion with reasons and examples.”</div>
+  </div>
+  <div class="collage" data-collage></div>
+</section>
+
+<!-- ===================== 02 · AGREE OR DISAGREE ===================== -->
+<section class="slide" id="s-ad" data-label="Agree or disagree?" data-notes="WARM-UP · 1–6 min (5 min). TEACHER-CREATED statements. Signs AGREE / DISAGREE on opposite walls; students who prefer not to move hold up a response card.
+Use ◀ ▶ for the five statements. Tap AGREE or DISAGREE on screen to count the class (the counts reset for each statement).
+MODEL two rounds first: Statement 1 → walk to AGREE: I agree because working from home saves commuting time. Statement 3 → walk to DISAGREE: I disagree because texting is faster when I'm busy.
+Then independent rounds: every student gives ONE reason in a full sentence.
+Check: Can each student make a complete sentence with because? Likely error: Because it saves time. (fragment) → I agree because it saves time.
+Transition: You have opinions and reasons. How do we organise them into a clear paragraph?">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Warm-up</span><span class="src tc">Teacher-created</span></div><h2 class="t rv d2">Agree or <em>disagree?</em></h2></div>
+      <span class="time rv d1" data-time="5 min"></span>
+    </div>
+    <div class="ad rv d3">
+      <button class="zone ag" data-vote="ag" aria-label="Count one agree"><span data-icon="up"></span><b>AGREE</b><span class="n">0</span><small>Tap to count</small></button>
+      <div class="card stmt">
+        <span class="num" data-stmt-n>Statement 1 / 5</span>
+        <p data-stmt></p>
+        <div class="actions"><button class="btn sm" data-do="sprev">◀ Back</button><button class="btn yel sm" data-do="snext">Next statement ▶</button></div>
+      </div>
+      <button class="zone dis" data-vote="dis" aria-label="Count one disagree"><span data-icon="down"></span><b>DISAGREE</b><span class="n">0</span><small>Tap to count</small></button>
+    </div>
+    <div class="band rv d4" style="text-align:center">I <u>agree</u> / <u>disagree</u> because <span class="blank" style="width:420px"></span></div>
+  </div>
+</section>
+
+<!-- ===================== 03 · WHAT IS AN OPINION PARAGRAPH? ===================== -->
+<section class="slide" id="s-parts" data-label="What is an opinion paragraph?" data-notes="PRESENT · 6–8 min (2 min).
+Read the definition. Then tap each part (or press 1–4) to show its question. Ask students to say the question with you.
+CCQ: Is an opinion paragraph only facts? (No – it says what the writer believes AND why.) Does it need a reason? (Yes.)
+The coloured lines on the right are the colours we use on the next slides: yellow = opinion, green = reasons, gold = example, ink = conclusion.">
+  <div class="fr">
+    <div class="head">
+      <div><span class="tag rv d1">Structure</span><h2 class="t rv d2">What is an <em>opinion paragraph?</em></h2></div>
+      <span class="time rv d1" data-time="2 min"></span>
+    </div>
+    <div class="parts">
+      <div style="display:flex;flex-direction:column;gap:30px;justify-content:center">
+        <p class="def rv d2">An opinion paragraph presents <mark>what the writer believes</mark> and explains <mark>why</mark>.</p>
+        <div class="pstack">
+          <button class="card part tap rv d3"><span class="disc">1</span><div><div class="lab">Topic sentence</div><div class="qq">What do I believe?</div></div></button>
+          <button class="card part tap rv d3"><span class="disc">2</span><div><div class="lab">Supporting reasons</div><div class="qq">Why?</div></div></button>
+          <button class="card part tap rv d4"><span class="disc">3</span><div><div class="lab">Example</div><div class="qq">Can I give a real situation?</div></div></button>
+          <button class="card part tap rv d4"><span class="disc">4</span><div><div class="lab">Conclusion</div><div class="qq">What is my final message?</div></div></button>
+        </div>
+      </div>
+      <div class="pdiag rv d4" aria-hidden="true">
+        <div class="cap">Topic sentence</div>
+        <div class="ln op" style="width:88%;margin-left:12%"></div>
+        <div class="cap">Reasons</div>
+        <div class="ln rs"></div><div class="ln rs" style="width:92%"></div><div class="ln rs"></div>
+        <div class="cap">Example</div>
+        <div class="ln ex"></div><div class="ln ex" style="width:70%"></div>
+        <div class="cap">Conclusion</div>
+        <div class="ln cc" style="width:80%"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 · READING ===================== -->
+<section class="slide" id="s-read" data-label="Reading: Texting Versus Calling" data-notes="READING · 8–12 min (4 min). TEXTBOOK Paragraph 8.2, Activity 2 (page 3), verbatim.
+1) Pre-teach the Words to Know quickly: versus, interact, old-fashioned.
+2) Students read silently (2 min), then answer the three questions in pairs. Tap a question (or 1–3) to reveal.
+Answer key:
+1 Calling.
+2 The writer wants to hear friends' voices and interact with them; it is difficult to type while walking – speaking is much easier.
+3 Some people might say that making a phone call is old-fashioned.
+Optional pre-reading (textbook Activity 2 discussion): How many phone calls do you make each day? Do you prefer to call or text? Why?">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Reading</span><span class="src tb">Textbook · Paragraph 8.2</span></div><h2 class="t rv d2">Texting <em>versus</em> calling</h2></div>
+      <span class="time rv d1" data-time="4 min"></span>
+    </div>
+    <div class="read">
+      <div class="paper rv d3">
+        <h3 class="ptitle">Texting Versus Calling</h3>
+        <p class="para" data-para="p82"></p>
+        <div style="border-top:2px solid var(--yellow-100);padding-top:14px">
+          <div class="wtk-h">Words to know · Paragraph 8.2</div>
+          <div class="wtk"><span><b>interact:</b> (v) to communicate with someone through conversation, looks, or action</span><span><b>old-fashioned:</b> (adj) old style, not modern<br><b>versus:</b> (prep) in contrast to (also written <i>vs.</i>)</span></div>
+        </div>
+      </div>
+      <div class="qcol">
+        <button class="card qa tap rv d3"><span class="q"><span class="disc">1</span>Does the writer prefer texting or calling?</span><span class="hint">Tap to reveal</span><span class="a">Calling.</span></button>
+        <button class="card qa tap rv d4"><span class="q"><span class="disc">2</span>What are the reasons?</span><span class="hint">Tap to reveal</span><span class="a">To hear friends' voices and interact with them. <i>/</i> It is difficult to type while walking; speaking is easier.</span></button>
+        <button class="card qa tap rv d5"><span class="q"><span class="disc">3</span>What opposing opinion is mentioned?</span><span class="hint">Tap to reveal</span><span class="a">Some people say calling is old-fashioned.</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 · HIGHLIGHT THE PARAGRAPH ===================== -->
+<section class="slide" id="s-hl" data-label="Highlight the paragraph" data-notes="ANALYSIS · 12–16 min (4 min). TEXTBOOK Paragraph 8.2 + Activity 2 questions 1–4 (verbatim).
+Students find each part FIRST (pairs, pens/highlighters), THEN tap a colour (or press 1–4) to check.
+On-screen colours (ISE palette): yellow = writer's opinion · green = supporting reasons · red = opposing view · ink = conclusion. (If students use other highlighter colours on paper, that's fine – only the categories matter.)
+Activity 2 answers – tap a question (or press 5–8):
+1 The purpose of this paragraph is to express and support the writer's preference for calling rather than texting.
+2 The writer prefers calling to texting.
+3 'I prefer calling to texting', 'I prefer to call my friends', 'Without a doubt'.
+4 'Yes, some people might say that using a telephone to make a call is old-fashioned, but I do not care.'
+Q5 (two more reasons for each opinion) goes to homework with Activity 3.
+Teacher focus: opinion vs fact. Ask: Is 'Texting is certainly very common now' an opinion or a fact? (Mostly a fact the writer accepts – it shows the other side.) Signal words for opinion: I prefer, I believe, without a doubt, in my opinion.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Analysis</span><span class="src tb">Textbook · Activity 2</span></div><h2 class="t rv d2">Highlight the <em>paragraph</em></h2></div>
+      <span class="time rv d1" data-time="4 min"></span>
+    </div>
+    <div class="read5">
+      <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
+        <div class="legend rv d2" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px">
+          <button class="lg tap" data-hl="op"><span class="k">1</span><span class="sw op"></span>Opinion</button>
+          <button class="lg tap" data-hl="rs"><span class="k">2</span><span class="sw rs"></span>Reasons</button>
+          <button class="lg tap" data-hl="ov"><span class="k">3</span><span class="sw ov"></span>Opposing</button>
+          <button class="lg tap" data-hl="cc"><span class="k">4</span><span class="sw cc"></span>Conclusion</button>
+        </div>
+        <div class="paper rv d3" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">
+          <h3 class="ptitle" style="font-size:38px">Texting Versus Calling</h3>
+          <p class="para" data-para="p82"></p>
+        </div>
+      </div>
+      <div class="qcol">
+        <button class="card qa sm tap rv d3"><span class="q"><span class="disc">1</span><span>What is the purpose of this paragraph? Begin with <i>The purpose of this paragraph is to . . .</i></span></span><span class="hint">Key 5</span><span class="a">… to express and support the writer's preference for calling rather than texting.</span></button>
+        <button class="card qa sm tap rv d4"><span class="q"><span class="disc">2</span>What opinion does the writer state in the topic sentence of this paragraph?</span><span class="hint">Key 6</span><span class="a">The writer prefers calling to texting.</span></button>
+        <button class="card qa sm tap rv d5"><span class="q"><span class="disc">3</span>What phrases from the paragraph show that the writer is giving an opinion and not a fact?</span><span class="hint">Key 7</span><span class="a">“I prefer calling to texting” · “I prefer to call my friends” · “Without a doubt”</span></button>
+        <button class="card qa sm tap rv d6"><span class="q"><span class="disc">4</span>What sentence shows the other side of the issue? Underline it.</span><span class="hint">Key 8</span><span class="a">“Yes, some people might say that using a telephone to make a call is old-fashioned, but I do not care.”</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 · STATE YOUR OPINION ===================== -->
+<section class="slide" id="s-g1" data-label="Grammar: state your opinion" data-notes="GRAMMAR DISCOVERY · 16–20 min (4 min). TEACHER-CREATED examples. Guided discovery: ask first, reveal after.
+Pairs look at A and B and answer the three questions. Tap (or 1–3) to check. Then tap the pattern card (or 4).
+Answers: 1 A (I believe that…). 2 B (should + allow → a recommendation). 3 The base verb (no -s, no to, no -ing).
+CCQs: Companies should allows…? (No – should never takes -s.) He should to go? (No – no 'to'.)
+Likely errors: should + -s (should allows), should to + verb, I believe + noun phrase without a verb (I believe flexible hours good).
+Drill: students say one 'I believe that…' sentence and one '… should …' sentence about their job or daily life.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Grammar discovery</span><span class="src tc">Teacher-created</span></div><h2 class="t rv d2">State your <em>opinion</em></h2></div>
+      <span class="time rv d1" data-time="4 min"></span>
+    </div>
+    <div class="gx">
+      <div class="gcol">
+        <div class="card ex-s rv d2"><span class="disc ink">A</span><span><mark>I believe that</mark> flexible working hours are beneficial.</span></div>
+        <div class="card ex-s rv d3"><span class="disc ink">B</span><span>Companies <mark>should allow</mark> flexible working hours.</span></div>
+        <button class="card qa sm tap rv d4"><span class="q"><span class="disc">1</span>Which sentence states a belief?</span><span class="hint">Tap to reveal</span><span class="a">Sentence A</span></button>
+        <button class="card qa sm tap rv d4"><span class="q"><span class="disc">2</span>Which sentence recommends an action?</span><span class="hint">Tap to reveal</span><span class="a">Sentence B</span></button>
+        <button class="card qa sm tap rv d5"><span class="q"><span class="disc">3</span>What verb form follows <i>should</i>?</span><span class="hint">Tap to reveal</span><span class="a">The base verb: should <u>allow</u></span></button>
+      </div>
+      <button class="card rule tap rv d4" style="align-self:center">
+        <span class="kicker">The pattern</span>
+        <span class="hint">Tap (or press 4) to reveal</span>
+        <span class="body">
+          <span class="formula"><span class="y">I believe that</span><i>+</i><span>subject</span><i>+</i><span>verb</span></span>
+          <span class="formula"><span>Subject</span><i>+</i><span class="y">should</span><i>+</i><span>base verb</span></span>
+          <span style="border-top:2px solid var(--gray-100);margin:10px 0 4px"></span>
+          <span class="wr"><span class="mk x">✗</span><span>Companies should <span class="bad">allows</span> employees to work remotely.</span></span>
+          <span class="wr"><span class="mk v">✓</span><span>Companies should <span class="good">allow</span> employees to work remotely.</span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 · REASONS AND CONNECTIONS ===================== -->
+<section class="slide" id="s-g2" data-label="Grammar: reasons and connections" data-notes="GRAMMAR DISCOVERY · 20–25 min (5 min). TEACHER-CREATED examples.
+Ask: What does each yellow word do? Pairs decide, then tap the table (or 1–4).
+because = reason · and = addition · but = contrast · however = contrast between sentences.
+Point at punctuation: comma before and/but when joining two full sentences; full stop (or semicolon) before However + comma after it.
+Concept checks (tap or 5–6): 1 Can 'Because it reduces stress.' stand alone? NO – it is a fragment; it needs a main clause. 2 Can however join two independent sentences using only commas? NO – use a full stop: …convenient. However, it can be distracting.
+Likely errors: Because-fragments; comma splices (…convenient, however, it…); 'but' at the start of every sentence.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Grammar discovery</span><span class="src tc">Teacher-created</span></div><h2 class="t rv d2">Reasons and <em>connections</em></h2></div>
+      <span class="time rv d1" data-time="5 min"></span>
+    </div>
+    <div class="gx" style="grid-template-columns:1.15fr 1fr">
+      <div class="gcol">
+        <div class="card ex-s rv d2" style="font-size:34px;padding:18px 30px"><span>I support flexible working hours <mark>because</mark> they reduce stress.</span></div>
+        <div class="card ex-s rv d2" style="font-size:34px;padding:18px 30px"><span>Flexible working hours save time, <mark>and</mark> they reduce commuting costs.</span></div>
+        <div class="card ex-s rv d3" style="font-size:34px;padding:18px 30px"><span>Working from home is convenient, <mark>but</mark> it can be lonely.</span></div>
+        <div class="card ex-s rv d3" style="font-size:34px;padding:18px 30px"><span>Working from home is convenient. <mark>However,</mark> it can be distracting.</span></div>
+      </div>
+      <div class="gcol">
+        <div class="ftab rv d3">
+          <button class="card frow tap">because<span class="fn">reason</span></button>
+          <button class="card frow tap">and<span class="fn">addition</span></button>
+          <button class="card frow tap">but<span class="fn">contrast</span></button>
+          <button class="card frow tap">however<span class="fn" style="font-size:24px">contrast between sentences</span></button>
+        </div>
+        <span class="kicker rv d4" style="margin-top:8px">Quick check</span>
+        <button class="card qa sm tap rv d4"><span class="q"><span class="disc">5</span><span>Can “Because it reduces stress.” stand alone?</span></span><span class="hint">Tap to reveal</span><span class="a">No – it's only half a sentence. Add a main clause.</span></button>
+        <button class="card qa sm tap rv d5"><span class="q"><span class="disc">6</span><span>Can <i>however</i> join two independent sentences using only commas?</span></span><span class="hint">Tap to reveal</span><span class="a">No – use a full stop: … convenient. However, …</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 · ORGANIZE YOUR ARGUMENT ===================== -->
+<section class="slide" id="s-org" data-label="Organize your argument" data-notes="LANGUAGE · 25–28 min (3 min). TEACHER-CREATED chunks for the final task.
+Drill the connector order: First → Second → For example → Finally → For these reasons. Note the COMMA after each one.
+Chunks: check meaning with quick examples (work-life balance = time for work AND for family/hobbies).
+Each student completes the frame orally. Tap the model (or 1) only if they need help.
+Likely errors: improve + verb (improve work) – improve needs a noun: improve productivity / work-life balance.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Organize</span><span class="src tc">Teacher-created</span></div><h2 class="t rv d2">Organize your <em>argument</em></h2></div>
+      <span class="time rv d1" data-time="3 min"></span>
+    </div>
+    <span class="kicker rv d2">Connectors · always add a comma</span>
+    <div class="flow rv d2">
+      <span class="pill">First, …</span><span class="arr">→</span><span class="pill">Second, …</span><span class="arr">→</span><span class="pill">For example, …</span><span class="arr">→</span><span class="pill">Finally, …</span><span class="arr">→</span><span class="pill" style="background:var(--ise-yellow);border-color:var(--ise-yellow)">For these reasons, …</span>
+    </div>
+    <span class="kicker rv d3" style="margin-top:14px">Useful workplace chunks</span>
+    <div class="chunks rv d3">
+      <span class="pill">save time</span><span class="pill">reduce stress</span><span class="pill">improve productivity</span><span class="pill">work-life balance</span><span class="pill">make better decisions</span>
+    </div>
+    <div class="grow"></div>
+    <div class="band rv d4" style="font-size:46px;text-align:center">I support <span class="blank" style="width:330px"></span> because it can improve <span class="blank" style="width:330px"></span>.</div>
+    <button class="card qa sm tap rv d5"><span class="q"><span class="disc">1</span>Model answer</span><span class="hint">Tap to reveal</span><span class="a">I support flexible working hours because it can improve work-life balance.</span></button>
+  </div>
+</section>
+
+<!-- ===================== 09 · GRAMMAR DETECTIVE ===================== -->
+<section class="slide" id="s-det" data-label="Grammar detective" data-notes="CONTROLLED PRACTICE · 28–33 min (5 min). TEACHER-CREATED sentences.
+Pairs find and correct the error, and say the rule. Reveal ONE at a time: tap a card or press 1–4.
+1 should + base verb: should work (no 'to').
+2 A because-clause alone is a fragment. Add a main clause: Online meetings are useful because they save time.
+3 However between two sentences: full stop before, comma after.
+4 Two sentences joined only by a comma = comma splice. Join with because (or use a full stop).
+Accept other correct answers, e.g. 4 I support remote work. It reduces travel costs.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Practice</span><span class="src tc">Teacher-created</span></div><h2 class="t rv d2">Grammar <em>detective</em></h2></div>
+      <span class="time rv d1">Find it · Fix it · Explain it</span>
+    </div>
+    <div class="det">
+      <button class="card dcase tap rv d2">
+        <span class="wrong"><span class="disc sm">1</span><span>I think employees should <span class="err">to</span> work from home.</span></span>
+        <span class="hint">Tap to reveal</span>
+        <span class="fix"><span class="c">I think employees should work from home.</span><span class="why"><b>should + base verb</b> – no <i>to</i> after should.</span></span>
+      </button>
+      <button class="card dcase tap rv d3">
+        <span class="wrong"><span class="disc sm">2</span><span><span class="err">Because</span> online meetings save time.</span></span>
+        <span class="hint">Tap to reveal</span>
+        <span class="fix"><span class="c">Online meetings are useful because they save time.</span><span class="why"><b>Because-clause alone = fragment.</b> Add a main clause.</span></span>
+      </button>
+      <button class="card dcase tap rv d4">
+        <span class="wrong"><span class="disc sm">3</span><span>Flexible hours are convenient<span class="err">, however,</span> they are difficult to manage.</span></span>
+        <span class="hint">Tap to reveal</span>
+        <span class="fix"><span class="c">Flexible hours are convenient. However, they are difficult to manage.</span><span class="why"><b>However links two sentences:</b> full stop before, comma after.</span></span>
+      </button>
+      <button class="card dcase tap rv d5">
+        <span class="wrong"><span class="disc sm">4</span><span>I support remote work<span class="err">,</span> it reduces travel costs.</span></span>
+        <span class="hint">Tap to reveal</span>
+        <span class="fix"><span class="c">I support remote work because it reduces travel costs.</span><span class="why"><b>A comma can't join two sentences.</b> Use <i>because</i> (or a full stop).</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10 · SENTENCE SEQUENCING ===================== -->
+<section class="slide s-seq" id="s-seq" data-label="Sentence sequencing" data-notes="CONTROLLED PRACTICE · 33–38 min (5 min). TEXTBOOK Activity 5 (page 5): four of the eight sentences, original wording.
+Pairs decide the order first. A student comes to the board and drags the cards (or: Tab to a card, then ↑ ↓ to move it).
+Check order = green/red borders. Show answer (or press 1) = correct order + the function of each sentence.
+Answer: C → D → A → B (Topic sentence → Reason 1 → Reason 2 → Conclusion).
+Ask: Which sentence tells us the writer's position? (C – In my opinion) Which two give reasons? (D, A – First of all / Second) How do we recognise the conclusion? (B – Based on all of the research and results…)
+The full eight-sentence Activity 5 is on the homework slides.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Practice</span><span class="src tb">Textbook · Activity 5</span></div><h2 class="t rv d2">Put the sentences <em>in order</em></h2></div>
+      <span class="time rv d1" data-time="5 min"></span>
+    </div>
+    <div class="seq rv d3">
+      <div class="slots">
+        <div class="slot"><span class="disc">1</span><span class="fnl">Topic sentence</span></div>
+        <div class="slot"><span class="disc">2</span><span class="fnl">Reason 1</span></div>
+        <div class="slot"><span class="disc">3</span><span class="fnl">Reason 2</span></div>
+        <div class="slot"><span class="disc">4</span><span class="fnl">Conclusion</span></div>
+      </div>
+      <div class="cards" data-cards>
+        <button class="card scard" data-k="A" data-pos="2"><span class="key">A</span><span>Second, volunteering helps students’ academic performance.</span><span class="grip" data-icon="grip"></span></button>
+        <button class="card scard" data-k="B" data-pos="3"><span class="key">B</span><span>Based on all of the research and results, schools should encourage students to volunteer.</span><span class="grip" data-icon="grip"></span></button>
+        <button class="card scard" data-k="C" data-pos="0"><span class="key">C</span><span>In my opinion, all high school students should definitely volunteer in their community.</span><span class="grip" data-icon="grip"></span></button>
+        <button class="card scard" data-k="D" data-pos="1"><span class="key">D</span><span>First of all, it increases our general motivation.</span><span class="grip" data-icon="grip"></span></button>
+      </div>
+    </div>
+    <div class="seq-foot rv d4">
+      <span class="note">Drag a card · or Tab to it and press ↑ ↓</span>
+      <div class="actions"><span class="seq-res" data-res></span><button class="btn" data-do="check">Check order</button><button class="btn dark tap" data-do="solve">Show answer</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 11 · CHOOSE YOUR OPINION ===================== -->
+<section class="slide" id="s-topic" data-label="Choose your opinion" data-notes="PLAN · 38–40 min (2 min). TEACHER-CREATED topics.
+Each student chooses ONE topic for their own paragraph (individually – not one for the whole class). Ask: Which side are you on? Why?
+Tap a card (or 1–4) to show the topic you will use for your demo on the next slides; it appears on the planner and the writing slide.
+Mixed levels: weaker students choose Communication (they already read a model about it); stronger students choose Remote work or Meetings.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Your turn</span><span class="src tc">Teacher-created</span></div><h2 class="t rv d2">Choose your <em>opinion</em></h2></div>
+      <span class="time rv d1" data-time="2 min"></span>
+    </div>
+    <div class="topics rv d3" data-topics></div>
+  </div>
+</section>
+
+<!-- ===================== 12 · PLAN YOUR PARAGRAPH ===================== -->
+<section class="slide" id="s-plan" data-label="Plan your paragraph" data-notes="PLAN · 40–44 min (4 min).
+Students plan in notes, not full sentences. Click a box to type a class example on screen (typing here does not change slides). R clears the boxes.
+Hide starters: for confident students who want to use their own expressions.
+Push for a SPECIFIC example: not 'it is good' but 'I save 90 minutes a day because I don't drive to District 7'.
+Monitor: by the end, every student has an opinion and two reasons written down.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Plan</span><span class="src tc">Teacher-created</span></div><h2 class="t rv d2">Plan your <em>paragraph</em></h2><p class="topic-line" data-topic-line style="margin-top:8px"></p></div>
+      <div class="actions rv d1" style="margin-bottom:10px"><button class="btn" data-do="starters">Hide starters</button><span class="time" data-time="4 min" style="margin:0"></span></div>
+    </div>
+    <div class="plan">
+      <div style="display:flex;flex-direction:column;gap:14px;justify-content:center">
+        <div class="card prow rv d2"><span class="disc">1</span><span class="pl">My opinion<small>What do I think?</small></span><div class="fill"><span class="starter">I believe that…</span><span class="ed" contenteditable="true" data-ph="…"></span></div></div>
+        <div class="card prow rv d2"><span class="disc">2</span><span class="pl">First reason<small>Why do I think so?</small></span><div class="fill"><span class="starter">First,</span><span class="ed" contenteditable="true" data-ph="…"></span></div></div>
+        <div class="card prow rv d3"><span class="disc">3</span><span class="pl">Second reason<small>Another reason?</small></span><div class="fill"><span class="starter">Second,</span><span class="ed" contenteditable="true" data-ph="…"></span></div></div>
+        <div class="card prow rv d3"><span class="disc">4</span><span class="pl">Real-life example<small>Can I give an example?</small></span><div class="fill"><span class="starter">For example,</span><span class="ed" contenteditable="true" data-ph="…"></span></div></div>
+        <div class="card prow rv d4"><span class="disc">5</span><span class="pl">My conclusion<small>How can I conclude?</small></span><div class="fill"><span class="starter">For these reasons,</span><span class="ed" contenteditable="true" data-ph="…"></span></div></div>
+      </div>
+      <div class="card guide rv d4" style="background:var(--yellow-50);border-color:var(--yellow-100)">
+        <h3>Ask yourself</h3>
+        <div class="gq"><span class="disc sm">1</span>What do I think?</div>
+        <div class="gq"><span class="disc sm">2</span>Why do I think so?</div>
+        <div class="gq"><span class="disc sm">3</span>What is another reason?</div>
+        <div class="gq"><span class="disc sm">4</span>Can I give an example?</div>
+        <div class="gq"><span class="disc sm">5</span>How can I conclude?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 13 · MODEL PARAGRAPH ===================== -->
+<section class="slide" id="s-model" data-label="Model paragraph" data-notes="MODEL · 44–47 min (3 min). TEACHER-CREATED model (verbatim from the lesson plan).
+Students read once. Ask them to find each part, then tap (or press 1–5) to check: topic sentence (yellow), reasons (green), example (gold), opposing viewpoint (red), conclusion (ink).
+Point out: the opinion + because in sentence 1; First / Second; For example; For these reasons.
+The 'Although…' sentence is OPTIONAL enrichment – not required in their paragraph.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Model</span><span class="src tc">Teacher-created</span></div><h2 class="t rv d2">Should companies have <em>fewer meetings?</em></h2></div>
+      <span class="time rv d1" data-time="3 min"></span>
+    </div>
+    <div class="model">
+      <div class="paper rv d3">
+        <p class="para" data-para="model"></p>
+        <div class="wc" data-wc></div>
+      </div>
+      <div class="legend rv d4">
+        <button class="lg tap" data-hl="op"><span class="k">1</span><span class="sw op"></span>Topic sentence</button>
+        <button class="lg tap" data-hl="rs"><span class="k">2</span><span class="sw rs"></span>Supporting reasons</button>
+        <button class="lg tap" data-hl="ex"><span class="k">3</span><span class="sw ex"></span>Example</button>
+        <button class="lg tap" data-hl="ov"><span class="k">4</span><span class="sw ov"></span>Opposing viewpoint <small style="font-size:20px;color:var(--gray-500)">(optional)</small></button>
+        <button class="lg tap" data-hl="cc"><span class="k">5</span><span class="sw cc"></span>Conclusion</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 14 · WRITE ===================== -->
+<section class="slide" id="s-write" data-label="Your turn: write 70–90 words" data-notes="WRITING · 47–55 min (8 min – protect this time). Individual, in notebooks or on paper. Press T (or tap the timer) to start 8:00.
+Confident students can ignore the frame and use their own expressions; the challenge sentence is optional.
+Monitor and note (don't interrupt): subject–verb agreement (it reduce → it reduces), should + base verb, incomplete because-clauses, However/comma punctuation, logical order (reason before example).
+By minute 4: check every student has an opinion and two reasons. Struggling students: give them sentence 1 and accept 50–60 words in five complete sentences.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Writing</span><span class="src tc">Teacher-created frame</span></div><h2 class="t rv d2">Write <em>70–90 words</em></h2><p class="topic-line" data-topic-line style="margin-top:8px"></p></div>
+      <button class="timer rv d1" data-sec="480" aria-label="8-minute timer" style="margin-bottom:10px"><span data-icon="timer" style="display:inline-flex;width:42px;height:42px"></span><span>8:00</span></button>
+    </div>
+    <div class="write rv d3">
+      <div class="card wf"><span class="disc sm">1</span><span><small>Opinion</small>I believe that <span class="blank" style="width:120px"></span> because <span class="blank" style="width:120px"></span>.</span></div>
+      <div class="card wf"><span class="disc sm">4</span><span><small>Reason 2</small>Second, <span class="blank" style="width:420px"></span>.</span></div>
+      <div class="card wf"><span class="disc sm">2</span><span><small>Reason 1</small>First, <span class="blank" style="width:440px"></span>.</span></div>
+      <div class="card wf"><span class="disc sm">5</span><span><small>Further explanation</small>This can help <span class="blank" style="width:360px"></span>.</span></div>
+      <div class="card wf"><span class="disc sm">3</span><span><small>Example</small>For example, <span class="blank" style="width:340px"></span>.</span></div>
+      <div class="card wf"><span class="disc sm">6</span><span><small>Conclusion</small>For these reasons, I think <span class="blank" style="width:200px"></span>.</span></div>
+    </div>
+    <div class="band rv d4" style="font-size:34px;display:flex;gap:20px;align-items:center"><b style="font-size:22px;letter-spacing:.12em;text-transform:uppercase;background:var(--gray-900);color:#fff;border-radius:10px;padding:6px 14px;flex:none">Challenge</b>Although some people believe that …, I think …</div>
+  </div>
+  <img class="sticker" src="assets/khang-04-fighting.png" alt="" style="right:560px;top:40px;height:130px">
+</section>
+
+<!-- ===================== 15 · PEER REVIEW + EXIT ===================== -->
+<section class="slide" id="s-pr" data-label="Peer review and exit ticket" data-notes="PEER REVIEW + EXIT · 55–60 min (5 min).
+Students swap paragraphs. The partner checks the six criteria, underlines ONE strong sentence and suggests ONE grammar improvement. Tap the criteria (or 1–6) as you go through them with the class.
+Exit ticket: each student corrects one sentence in their OWN paragraph and tells you the grammar rule (e.g. 'should + base verb', 'However after a full stop').
+Reflection: 'One thing I can now do in writing is…' – quick round, one sentence each.
+Evidence: collect or photograph every paragraph and check the six criteria. If many students struggle with connectors or fragments, start next lesson with a 5-minute correction exercise.">
+  <div class="fr">
+    <div class="head">
+      <div><span class="tag rv d1">Check &amp; reflect</span><h2 class="t rv d2">Peer review &amp; <em>exit ticket</em></h2></div>
+      <span class="time rv d1" data-time="5 min"></span>
+    </div>
+    <div class="pr">
+      <div class="chk rv d3">
+        <button class="card ci tap"><span class="box" data-icon="check"></span>Clear opinion</button>
+        <button class="card ci tap"><span class="box" data-icon="check"></span>Two supporting reasons</button>
+        <button class="card ci tap"><span class="box" data-icon="check"></span>One relevant example</button>
+        <button class="card ci tap"><span class="box" data-icon="check"></span>Correct <i style="font-style:normal;background:var(--ise-yellow);border-radius:.2em;padding:0 .15em">should + verb</i> form</button>
+        <button class="card ci tap"><span class="box" data-icon="check"></span>Accurate sentence connectors</button>
+        <button class="card ci tap"><span class="box" data-icon="check"></span>Clear concluding sentence</button>
+        <div class="chk-foot"><span data-chk>0 of 6 criteria checked</span><span style="font-size:22px;color:var(--gray-500)">Underline 1 strong sentence · suggest 1 fix</span></div>
+      </div>
+      <div class="exitc rv d4">
+        <div class="card" style="background:var(--gray-900);border-color:var(--gray-900);color:#fff"><b style="color:var(--ise-yellow)">Exit ticket</b><p>Correct one sentence in your paragraph and explain the grammar rule.</p></div>
+        <div class="card"><b>Reflection</b><p>One thing I can now do in writing is <span class="blank" style="width:300px"></span></p></div>
+      </div>
+    </div>
+  </div>
+  <img class="sticker" src="assets/khang-12-you-can.png" alt="" style="right:110px;bottom:24px;height:120px">
+</section>
+
+<!-- ===================== 16 · HOMEWORK: OVERVIEW ===================== -->
+<section class="slide end" style="background:var(--ise-yellow)" data-label="Homework" data-notes="HOMEWORK APPENDIX (after class). The next three slides show the remaining textbook tasks verbatim. Answer keys are in the notes of each slide (teacher-only).
+Practical alternative: revise the class paragraph into a 90–110-word recommendation email to a manager or colleague (greeting, opinion, two reasons, polite closing).
+Students can also practise at home on the lesson page: flashcards, ordering, right/wrong and a quiz.">
+  <img src="assets/logo-ise-lockup.png" alt="I Study English" style="position:absolute;left:110px;top:70px;height:90px">
+  <div style="position:absolute;left:110px;top:250px;width:760px;display:flex;flex-direction:column;gap:30px">
+    <span class="tag rv d1" style="background:#fff;align-self:flex-start">Homework</span>
+    <h2 class="t rv d2" style="font-size:100px">Keep <span style="text-decoration:underline;text-decoration-thickness:10px;text-underline-offset:14px">writing</span></h2>
+    <p class="lead rv d3" style="color:var(--gray-900)">Textbook · Opinion paragraphs 1</p>
+  </div>
+  <div class="card" style="position:absolute;right:110px;top:150px;width:900px;padding:44px 52px;display:flex;flex-direction:column;gap:22px;border:0">
+    <div class="kicker">From the textbook</div>
+    <div style="display:flex;gap:22px;align-items:center;font-size:36px;font-weight:700"><span class="disc sm">1</span>Activity 1 · Driving and Cell Phones</div>
+    <div style="display:flex;gap:22px;align-items:center;font-size:36px;font-weight:700"><span class="disc sm">3</span>Activity 3 · Write the opposite opinion</div>
+    <div style="display:flex;gap:22px;align-items:center;font-size:36px;font-weight:700"><span class="disc sm">4</span>Activity 4 · An A+ for School Uniforms</div>
+    <div style="display:flex;gap:22px;align-items:center;font-size:36px;font-weight:700"><span class="disc sm">5</span>Activity 5 · All eight sentences</div>
+    <div class="kicker" style="margin-top:12px">Or, for work</div>
+    <div style="font-size:32px;font-weight:600;line-height:1.35">Turn your paragraph into a <b>90–110-word email</b> to a manager or colleague: greeting, opinion, two reasons, polite closing.</div>
+  </div>
+  <img class="sticker" src="assets/khang-02-laptop.png" alt="" style="left:110px;bottom:60px">
+</section>
+
+<!-- ===================== 17 · HOMEWORK: ACTIVITY 1 ===================== -->
+<section class="slide hwk" data-label="Homework: Activity 1" data-notes="HOMEWORK · TEXTBOOK Activity 1, Paragraph 8.1 (verbatim).
+Answer key (teacher-only):
+1 The purpose of this paragraph is to persuade readers that every country should prohibit cell phone use by drivers.
+2 Every country should prohibit cell phone use by drivers (because talking on cell phones while driving is dangerous).
+3 (a) To save lives – 9 people killed and over 1,000 injured each day in the US. (b) These drivers cause accidents that kill other people. (c) Damage to cars from these accidents costs millions of dollars.
+4 Possible answer: Some people may believe that a ban is not necessary because hands-free phones are safe / because drivers need their phones in an emergency.">
+  <div class="fr" style="gap:20px">
+    <div class="head">
+      <div><div class="tags"><span class="tag">Homework</span><span class="src tb">Textbook · Activity 1</span></div><h2 class="t" style="font-size:64px">Analyzing an <em>opinion paragraph</em></h2></div>
+    </div>
+    <div class="hw2">
+      <div class="paper">
+        <h3 class="ptitle">Driving and Cell Phones</h3>
+        <p class="para">Because talking on cell phones while driving is dangerous, every country should <b>prohibit</b> cell phone use by drivers. The most obvious reason for this <b>ban</b> is to save lives. According to the Centers for Disease Control and Prevention (CDC), each day in the United States, nine people are killed and over 1,000 are <b>injured</b> because they were talking on cell phones or texting while driving. As if the first reason is not enough, a second reason is that these drivers cause accidents that kill other people. Sometimes these drivers kill other drivers; sometimes they kill passengers or even pedestrians. These drivers do not have the right to endanger other people’s lives. Finally, even in cases where there are no injuries or deaths, <b>damage</b> to cars from these accidents costs millions of dollars. To me, prohibiting cell phones while driving is <b>common sense</b>. This ban is already in effect in more than 30 countries, including Australia, Brazil, Japan, Russia, and Turkey. Other countries should do the same. We must all be careful drivers. Talking or texting on a cell phone while driving is not safe. For the important reasons given here, I support a complete ban on all cell phone use by drivers worldwide.</p>
+      </div>
+      <div class="hwq">
+        <h3>Discuss</h3>
+        <div class="card" style="flex-direction:column;align-items:flex-start;gap:4px;font-size:21px"><span>1. Do you think that using a cell phone while driving is acceptable? Why or why not?</span><span>2. Should there be laws against the use of cell phones while driving? Why or why not?</span></div>
+        <h3>Answer</h3>
+        <div class="card"><span class="disc">1</span><span>What is the purpose of this paragraph? Begin with <i>The purpose of this paragraph is to . . .</i></span></div>
+        <div class="card"><span class="disc">2</span><span>What opinion does the writer state in the topic sentence of the paragraph?</span></div>
+        <div class="card"><span class="disc">3</span><span>What three reasons does the writer give to support this opinion?</span></div>
+        <div class="card"><span class="disc">4</span><span>What is a possible reason <i>not</i> to ban cell phone use when driving? Start with <i>Some people may believe . . . because . . .</i></span></div>
+        <div class="wtk sm"><span><b>ban:</b> (n) a stop or a block (from doing something)</span><span><b>damage:</b> (n) harm to a thing (e.g., a car)</span><span><b>common sense:</b> (n) the ability to act intelligently without special knowledge</span><span><b>injure:</b> (v) to hurt<br><b>prohibit:</b> (v) to not allow</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 18 · HOMEWORK: ACTIVITIES 3 + 4 ===================== -->
+<section class="slide hwk" data-label="Homework: Activities 3 and 4" data-notes="HOMEWORK · TEXTBOOK Activity 3 (writing) and Activity 4, Paragraph 8.3 (verbatim). Also Activity 2 Q5: two additional reasons to support each opinion.
+Activity 4 answer key (teacher-only):
+1 School uniforms should be mandatory for all students.
+2 (a) Uniforms make everyone equal. (b) Getting ready for school every morning is much faster and easier. (c) School uniforms make students work harder.
+3 Uniforms take away personal freedom (the writer answers: students still have many other ways to express themselves).
+Activity 3: check for a topic sentence with the opposite opinion (texting is better than calling) and two to three reasons.">
+  <div class="fr" style="gap:20px">
+    <div class="head">
+      <div><div class="tags"><span class="tag">Homework</span><span class="src tb">Textbook · Activities 3 &amp; 4</span></div><h2 class="t" style="font-size:64px">Write &amp; <em>analyze</em></h2></div>
+    </div>
+    <div class="card" style="padding:18px 30px;font-size:26px;font-weight:600;line-height:1.4;display:flex;gap:20px;align-items:center"><span class="disc sm">3</span><span><b>Activity 3 · Writing an opinion paragraph.</b> Write a paragraph similar to Paragraph 8.2, but with the opposite opinion (texting is better than calling). State this opinion in the topic sentence. Write two to three reasons to support this opinion.</span></div>
+    <div class="hw2">
+      <div class="paper">
+        <h3 class="ptitle">An A+ for School Uniforms</h3>
+        <p class="para">In my opinion, school uniforms should be <b>mandatory</b> for all students. First of all, uniforms make everyone equal. In this way, kids with a lot of nice things can be on the same level as those with fewer things. In addition, parents and children know that getting ready for school every morning is much faster and easier if the school requires uniforms. Many kids <b>waste time</b> choosing what to wear to school, and they or their parents are often unhappy with their final choice. When I was in school, it only took me a few minutes to get dressed in my uniform. Finally, I believe that school uniforms make students work harder. When I wore my uniform in school, I <b>concentrated</b> more and got better grades. Some people might say that uniforms take away personal <b>freedom</b>, but students still have many other ways to express themselves. For all these reasons, I believe the <b>benefits</b> of school uniforms are so strong that we should require them immediately.</p>
+      </div>
+      <div class="hwq">
+        <h3>Activity 4 · Discuss</h3>
+        <div class="card" style="flex-direction:column;align-items:flex-start;gap:4px;font-size:21px"><span>1. Have you ever worn a school uniform?</span><span>2. Do you think requiring students to wear a uniform is a good idea or a bad idea?</span></div>
+        <h3>Answer</h3>
+        <div class="card"><span class="disc">1</span><span>What is the author’s opinion about school uniforms?</span></div>
+        <div class="card"><span class="disc">2</span><span>The author gives three reasons to support the opinion. Write them here.</span></div>
+        <div class="card"><span class="disc">3</span><span>The paragraph states that some people do not think that school uniforms should be required. What is their main reason? Discuss the reason as a class.</span></div>
+        <div class="wtk sm"><span><b>benefit:</b> (n) a good result of something</span><span><b>mandatory:</b> (adj) describes something that must be done</span><span><b>concentrate:</b> (v) to think hard about something</span><span><b>waste time:</b> (phr) to not use time wisely; spend time doing unimportant things</span><span><b>freedom:</b> (n) the ability to act without restriction</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 19 · HOMEWORK: FULL ACTIVITY 5 ===================== -->
+<section class="slide hwk" id="s-a5" data-label="Homework: Activity 5" data-notes="HOMEWORK · TEXTBOOK Activity 5, all eight sentences (verbatim). Students match sentences 2–8 to their purpose.
+Answer key (teacher-only) – also revealed by Show answers (or press 1) on this slide:
+First of all, it increases our general motivation → 2
+In a recent poll… 71 percent… → 5
+Finally, students feel they are members of a larger community → 6
+A large majority of students at Western High School… → 7
+While some may claim… → 3
+In my opinion… → 1 (given)
+Second, volunteering helps students' academic performance → 4
+Based on all of the research and results… → 8">
+  <div class="fr" style="gap:20px">
+    <div class="head">
+      <div><div class="tags"><span class="tag">Homework</span><span class="src tb">Textbook · Activity 5</span></div><h2 class="t" style="font-size:64px">Sequencing <em>sentences</em></h2></div>
+      <button class="btn dark tap" data-do="a5" style="margin-bottom:10px">Show answers</button>
+    </div>
+    <p style="font-size:26px;font-weight:700;line-height:1.35">Read the eight types of sentences in a paragraph. Then read the sentences below and match them (2 to 8) to their purpose in the paragraph.</p>
+    <div class="a5">
+      <div class="card types">
+        <div><span class="disc">1</span>Opinion/Topic Sentence</div>
+        <div><span class="disc">2</span>Supporting Fact #1</div>
+        <div><span class="disc">3</span>Extra information for Supporting Fact #1</div>
+        <div><span class="disc">4</span>Supporting Fact #2</div>
+        <div><span class="disc">5</span>Extra information for Supporting Fact #2</div>
+        <div><span class="disc">6</span>Supporting Fact #3</div>
+        <div><span class="disc">7</span>Extra information for Supporting Fact #3</div>
+        <div><span class="disc">8</span>Concluding Sentence</div>
+      </div>
+      <div class="sents" data-a5></div>
+    </div>
+    <div class="wtk sm" style="grid-template-columns:repeat(3,1fr)"><span><b>claim:</b> (v) to say something is true</span><span><b>manage:</b> (v) to take care of</span><span><b>motivation:</b> (n) a strong reason to do something</span><span><b>performance:</b> (n) the action of doing or completing something</span><span><b>volunteer:</b> (v) to offer service for free</span></div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<!-- Presenter chrome -->
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 19</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="notesBtn" aria-label="Toggle teacher notes">NOTES</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle">Notes</b><div id="notesText"></div><div class="help">← → or Space: slides · 1–9: reveal · T: timer · R: reset slide · N: notes (teacher only) · F: full screen</div></div>
+
+<script>
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+/* ICONS (line drawings, work offline) */
+var ICON={
+  office:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  laptop:'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+  fitness:'<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>',
+  phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  up:'<path d="M7 11v9H4v-9zM7 11l4-8a2.5 2.5 0 0 1 2.5 2.5V9h5.2a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.4 20H7"/>',
+  down:'<path d="M17 13V4h3v9zM17 13l-4 8a2.5 2.5 0 0 1-2.5-2.5V15H5.3a2 2 0 0 1-2-2.3l1.3-7A2 2 0 0 1 6.6 4H17"/>',
+  timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+  grip:'<circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/>'
+};
+function svg(n,sw){return '<svg class="ico" viewBox="0 0 24 24"'+(sw?' style="stroke-width:'+sw+'"':'')+' aria-hidden="true">'+(ICON[n]||'')+'</svg>'}
+function photo(slug){return '<img src="img/'+slug+'.jpg" alt="" onerror="this.remove()">'}
+
+/* ===========================================
+   CONTENT
+   =========================================== */
+var COLLAGE=[
+  {slug:'meeting',icon:'office',cap:'At the office'},
+  {slug:'remote-work',icon:'laptop',cap:'Working from home'},
+  {slug:'fitness',icon:'fitness',cap:'Fitness'},
+  {slug:'texting',icon:'phone',cap:'Texting or calling?'}
+];
+var STATEMENTS=[
+  'Working from home is better than working in an office.',
+  'Employees should never answer work messages after 6 p.m.',
+  'Calling someone is better than texting.',
+  'AI tools should be allowed at work.',
+  'Everyone should exercise at least three times a week.'
+];
+/* TEXTBOOK Paragraph 8.2 (verbatim) and TEACHER-CREATED model, split into highlight segments */
+var PARAS={
+  p82:[
+    ['','Texting <b>versus</b> calling; which is better? Many of my friends try to convince me that I should text them more often, but '],
+    ['op','I prefer calling to texting.'],
+    ['',' '],
+    ['ov','Yes, some people might say that using a telephone to make a call is <b>old-fashioned</b>, but I do not care. Texting is certainly very common now because it is convenient and fast.'],
+    ['',' '],
+    ['rs','However, I prefer to call my friends because I want to hear their voices and <b>interact</b> with them. Additionally, it is difficult to type while walking. It is much easier to speak.'],
+    ['',' '],
+    ['cc','Without a doubt, calling is my preferred way of communicating.']
+  ],
+  model:[
+    ['op','In my opinion, companies should have fewer meetings because employees need more time to complete their work.'],
+    ['',' '],
+    ['rs','First, unnecessary meetings can reduce productivity.'],
+    ['',' '],
+    ['ex','For example, employees often spend hours discussing problems that could be solved through a short email.'],
+    ['',' '],
+    ['rs','Second, fewer meetings can reduce stress and help people concentrate on important tasks.'],
+    ['',' '],
+    ['ov','Although some meetings are necessary for teamwork, companies should organize them carefully.'],
+    ['',' '],
+    ['cc','For these reasons, I believe reducing unnecessary meetings can improve the working environment.']
+  ]
+};
+var TOPICS=[
+  {slug:'remote-work',icon:'laptop',k:'Topic 1',name:'Remote Work',q:'Should employees be allowed to work from home?'},
+  {slug:'meeting',icon:'office',k:'Topic 2',name:'Workplace Meetings',q:'Should companies have fewer meetings?'},
+  {slug:'fitness',icon:'fitness',k:'Topic 3',name:'Healthy Habits',q:'Is exercising at home better than going to a gym?'},
+  {slug:'texting',icon:'phone',k:'Topic 4',name:'Communication',q:'Is texting better than calling?'}
+];
+/* TEXTBOOK Activity 5 (verbatim, textbook order) */
+var A5=[
+  ['2','First of all, it increases our general <b>motivation</b>.'],
+  ['5','In a recent poll by the student government, 71 percent of students who <b>volunteered</b> were better able to <b>manage</b> their time and grades.'],
+  ['6','Finally, students feel they are members of a larger community.'],
+  ['7','A large majority of students at Western High School said that they felt they were part of something greater and could see how their efforts could truly help those around them.'],
+  ['3','While some may <b>claim</b> that students should only study during the school year, research shows that volunteering improves students’ motivation both in and out of the classroom.'],
+  ['1','In my opinion, all high school students should definitely volunteer in their community.'],
+  ['4','Second, volunteering helps students’ academic <b>performance</b>.'],
+  ['8','Based on all of the research and results, schools should encourage students to volunteer.']
+];
+
+/* ===========================================
+   BUILD
+   =========================================== */
+$('[data-collage]').innerHTML=COLLAGE.map(function(c){
+  return '<figure class="ph">'+svg(c.icon,1.4)+photo(c.slug)+'<figcaption>'+c.cap+'</figcaption></figure>';
+}).join('');
+$$('[data-para]').forEach(function(p){
+  p.innerHTML=PARAS[p.dataset.para].map(function(s){return s[0]?'<span class="seg '+s[0]+'">'+s[1]+'</span>':s[1]}).join('');
+});
+(function(){
+  var txt=PARAS.model.map(function(s){return s[1]}).join('').replace(/<[^>]+>/g,'');
+  $('[data-wc]').textContent='Teacher-created model · '+txt.trim().split(/\s+/).length+' words';
+})();
+$('[data-topics]').innerHTML=TOPICS.map(function(t,i){
+  return '<button class="card topic tap" data-i="'+i+'"><div class="tpic ph">'+svg(t.icon,1.4)+photo(t.slug)+'</div><div class="tbody"><span class="tk">'+t.k+'</span><h3>'+t.name+'</h3><p>'+t.q+'</p></div></button>';
+}).join('');
+$('[data-a5]').innerHTML=A5.map(function(a){
+  return '<div class="sline"><span class="ans">'+(a[0]==='1'?'1':'')+'</span><span>'+a[1]+'</span></div>';
+}).join('');
+$$('[data-icon]').forEach(function(e){e.innerHTML=svg(e.dataset.icon,e.dataset.icon==='check'?3:2)});
+$$('[data-time]').forEach(function(e){e.innerHTML=svg('timer',2.4)+e.dataset.time});
+
+/* STAGE SCALING */
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')'}
+  addEventListener('resize',fit);fit();
+})();
+
+function onReset(s,fn){s.addEventListener('deck-reset',fn)}
+
+/* ===========================================
+   SLIDE WIDGETS
+   =========================================== */
+/* 02: statements + agree/disagree counters */
+(function(){
+  var s=$('#s-ad'),i=0,cnt={ag:0,dis:0};
+  function paint(){$('[data-stmt]',s).textContent=STATEMENTS[i];$('[data-stmt-n]',s).textContent='Statement '+(i+1)+' / '+STATEMENTS.length;
+    $$('[data-vote]',s).forEach(function(z){$('.n',z).textContent=cnt[z.dataset.vote]})}
+  function go(n){i=Math.max(0,Math.min(STATEMENTS.length-1,n));cnt={ag:0,dis:0};paint()}
+  $('[data-do=snext]',s).onclick=function(){go(i+1)};
+  $('[data-do=sprev]',s).onclick=function(){go(i-1)};
+  $$('[data-vote]',s).forEach(function(z){z.onclick=function(){cnt[z.dataset.vote]++;paint()}});
+  onReset(s,function(){go(0)});go(0);
+})();
+
+/* 05 + 13: colour highlight toggles */
+$$('.lg[data-hl]').forEach(function(b){
+  b.addEventListener('deck-toggle',function(){b.closest('.slide').classList.toggle('show-'+b.dataset.hl,b.classList.contains('open'))});
+});
+
+/* 10: drag-and-drop / keyboard sequencing */
+(function(){
+  var s=$('#s-seq'),box=$('[data-cards]',s),res=$('[data-res]',s),solve=$('[data-do=solve]',s);
+  var START=$$('.scard',box);
+  function cards(){return $$('.scard',box)}
+  function clearMarks(){cards().forEach(function(c){c.classList.remove('ok','no')});res.textContent=''}
+  function move(c,dir){
+    var sib=dir<0?c.previousElementSibling:c.nextElementSibling;if(!sib)return;
+    if(dir<0)box.insertBefore(c,sib);else box.insertBefore(sib,c);
+    clearMarks();c.focus();
+  }
+  cards().forEach(function(c){
+    c.addEventListener('keydown',function(e){
+      if(e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();move(c,-1)}
+      else if(e.key==='ArrowDown'){e.preventDefault();e.stopPropagation();move(c,1)}
+    });
+    c.addEventListener('pointerdown',function(e){
+      if(e.button!==0)return;
+      e.preventDefault();c.classList.add('drag');clearMarks();
+      function mv(ev){
+        var y=ev.clientY;
+        cards().forEach(function(o){
+          if(o===c)return;var r=o.getBoundingClientRect(),mid=r.top+r.height/2;
+          var oBefore=c.compareDocumentPosition(o)&Node.DOCUMENT_POSITION_PRECEDING;
+          if(oBefore&&y<mid)box.insertBefore(c,o);
+          else if(!oBefore&&y>mid)box.insertBefore(o,c);
+        });
+      }
+      /* listen on the window: moving the card in the DOM would drop pointer capture */
+      function up(){c.classList.remove('drag');removeEventListener('pointermove',mv,true);removeEventListener('pointerup',up,true);removeEventListener('pointercancel',up,true)}
+      addEventListener('pointermove',mv,true);addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);
+    });
+  });
+  $('[data-do=check]',s).onclick=function(){
+    var right=0;cards().forEach(function(c,i){var ok=+c.dataset.pos===i;c.classList.toggle('ok',ok);c.classList.toggle('no',!ok);if(ok)right++});
+    res.textContent=right+' / 4 in the right place';
+  };
+  solve.addEventListener('deck-toggle',function(){
+    clearMarks();
+    if(solve.classList.contains('open')){cards().sort(function(a,b){return a.dataset.pos-b.dataset.pos}).forEach(function(c){box.appendChild(c)});s.classList.add('solved');res.textContent='C → D → A → B'}
+    else s.classList.remove('solved');
+  });
+  onReset(s,function(){START.forEach(function(c){box.appendChild(c)});clearMarks();s.classList.remove('solved')});
+})();
+
+/* 11: single topic choice → shown on 12 and 14 */
+(function(){
+  var cs=$$('#s-topic .topic');
+  function show(){
+    var o=cs.filter(function(c){return c.classList.contains('open')})[0];
+    $$('[data-topic-line]').forEach(function(l){l.innerHTML=o?'Topic: <b>'+TOPICS[+o.dataset.i].q+'</b>':''});
+  }
+  cs.forEach(function(c){c.addEventListener('deck-toggle',function(){
+    if(c.classList.contains('open'))cs.forEach(function(x){if(x!==c){x.classList.remove('open');x.setAttribute('aria-pressed','false')}});
+    show();
+  })});
+  onReset($('#s-topic'),show);
+})();
+
+/* 12: planner (hide starters, clear) */
+(function(){
+  var s=$('#s-plan'),b=$('[data-do=starters]',s);
+  b.onclick=function(){s.classList.toggle('no-starters');var on=s.classList.contains('no-starters');b.classList.toggle('open',on);b.textContent=on?'Show starters':'Hide starters'};
+  $$('.fill',s).forEach(function(f){f.addEventListener('click',function(){$('.ed',f).focus()})});
+  onReset(s,function(){$$('.ed',s).forEach(function(e){e.textContent=''});s.classList.remove('no-starters');b.classList.remove('open');b.textContent='Hide starters'});
+})();
+
+/* 15: checklist counter */
+(function(){
+  var s=$('#s-pr'),items=$$('.ci',s),out=$('[data-chk]',s);
+  function count(){out.textContent=items.filter(function(i){return i.classList.contains('open')}).length+' of 6 criteria checked'}
+  items.forEach(function(i){i.addEventListener('deck-toggle',count)});onReset(s,count);
+})();
+
+/* 19: Activity 5 answers */
+(function(){
+  var s=$('#s-a5'),b=$('[data-do=a5]',s),slots=$$('.ans',s);
+  b.addEventListener('deck-toggle',function(){var on=b.classList.contains('open');
+    slots.forEach(function(x,i){x.textContent=(on||A5[i][0]==='1')?A5[i][0]:''});b.textContent=on?'Hide answers':'Show answers'});
+})();
+
+/* ===========================================
+   DECK ENGINE: navigation, reveals, timers, notes
+   =========================================== */
+(function(){
+  var slides=$$('.slide'),cur=0;
+  var count=$('#count'),progress=$('#progress');
+  var notes=$('#notes'),notesText=$('#notesText'),notesTitle=$('#notesTitle');
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    slides[cur].classList.remove('active','visible');
+    $$('.timer.run',slides[cur]).forEach(function(t){t.toggle()});
+    cur=i;var s=slides[cur];
+    s.classList.add('active');
+    void s.offsetWidth;setTimeout(function(){if(slides[cur]===s)s.classList.add('visible')},30);
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    notesTitle.textContent=(cur+1)+' · '+(s.dataset.label||'');
+    notesText.textContent=s.dataset.notes||'';
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+  function toggle(el,force){
+    var open=typeof force==='boolean'?force:!el.classList.contains('open');
+    el.classList.toggle('open',open);el.setAttribute('aria-pressed',open);
+    el.dispatchEvent(new Event('deck-toggle'));
+  }
+  $$('.tap').forEach(function(el){el.setAttribute('aria-pressed','false');el.addEventListener('click',function(){toggle(el)})});
+
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  $$('.timer').forEach(function(t){
+    t.label=t.lastElementChild;
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){t.left--;t.label.textContent=fmt(t.left);if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done')}},1000);
+    };
+    t.reset();t.addEventListener('click',t.toggle);
+  });
+  function resetSlide(s){
+    $$('.tap',s).forEach(function(el){toggle(el,false)});
+    $$('.timer',s).forEach(function(t){t.reset()});
+    s.dispatchEvent(new Event('deck-reset'));
+  }
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))){if(e.key==='Escape')tg.blur();return}
+    var k=e.key,s=slides[cur];
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=$$('.tap',s)[+k-1];if(t)toggle(t)}
+    else if(k==='r'||k==='R')resetSlide(s);
+    else if(k==='t'||k==='T'){var tm=$('.timer',s);if(tm)tm.toggle()}
+    else if(k==='n'||k==='N')notes.hidden=!notes.hidden;
+    else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  });
+  $('#prev').onclick=function(){show(cur-1)};
+  $('#next').onclick=function(){show(cur+1)};
+  $('#notesBtn').onclick=function(){notes.hidden=!notes.hidden};
+
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,a,[contenteditable]')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+
+  var controls=$('#controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);wake();
+
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(start>0?start-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>

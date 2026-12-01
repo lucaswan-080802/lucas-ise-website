@@ -1,0 +1,84 @@
+{
+  "lesson": {
+    "number": "O1",
+    "title": "Opinion *paragraphs*",
+    "subtitle": "Have your say: give your opinion with reasons and examples",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "rank", "truefalse", "complete", "quiz", "speaking"],
+  "settings": {
+    "flashcards": { "mixed": true },
+    "truefalse": { "instruction": "Is this sentence right or wrong?", "trueLabel": "Right", "falseLabel": "Wrong" },
+    "complete": { "extraWords": ["Next", "So"] },
+    "speaking": { "seconds": 60, "record": true }
+  },
+
+  "vocab": [
+    { "word": "opinion paragraph", "meaning_vi": "đoạn văn nêu quan điểm", "definition_en": "A paragraph that says what the writer believes and explains why.", "example": "I wrote an opinion paragraph about remote work." },
+    { "word": "topic sentence", "meaning_vi": "câu chủ đề", "definition_en": "The first sentence. It gives the writer's opinion.", "example": "In my opinion, companies should have fewer meetings." },
+    { "word": "supporting reason", "meaning_vi": "lý do hỗ trợ", "definition_en": "A reason that explains why the opinion is right.", "example": "First, unnecessary meetings can reduce productivity." },
+    { "word": "concluding sentence", "meaning_vi": "câu kết", "definition_en": "The last sentence. It repeats the writer's final message.", "example": "For these reasons, I believe remote work is a good idea." },
+    { "word": "I believe that", "meaning_vi": "tôi tin rằng", "definition_en": "Introduces your opinion. Follow it with subject + verb.", "example": "I believe that flexible working hours are beneficial." },
+    { "word": "should", "meaning_vi": "nên", "definition_en": "Recommends an action. Always followed by the base verb.", "example": "Companies should allow flexible working hours." },
+    { "word": "however", "meaning_vi": "tuy nhiên", "definition_en": "Shows contrast between two sentences. Full stop before, comma after.", "example": "Working from home is convenient. However, it can be distracting." },
+    { "word": "for these reasons", "meaning_vi": "vì những lý do này", "definition_en": "Introduces the conclusion.", "example": "For these reasons, I think texting is better than calling." },
+    { "word": "interact", "meaning_vi": "tương tác", "definition_en": "To communicate with someone through conversation, looks, or action.", "example": "I want to hear my friends' voices and interact with them." },
+    { "word": "old-fashioned", "meaning_vi": "lỗi thời", "definition_en": "Old style, not modern.", "example": "Some people say calling is old-fashioned." },
+    { "word": "versus", "meaning_vi": "so với", "definition_en": "In contrast to (also written vs.).", "example": "Texting versus calling: which is better?" },
+    { "word": "work-life balance", "meaning_vi": "cân bằng công việc và cuộc sống", "definition_en": "Having enough time for work and for your personal life.", "example": "Flexible hours can improve work-life balance." }
+  ],
+
+  "ranking": [
+    { "prompt": "Should companies have fewer meetings?", "itemsInCorrectOrder": ["In my opinion, companies should have fewer meetings because employees need more time to complete their work.", "First, unnecessary meetings can reduce productivity.", "For example, employees often spend hours discussing problems that could be solved through a short email.", "Second, fewer meetings can reduce stress and help people concentrate on important tasks.", "For these reasons, I believe reducing unnecessary meetings can improve the working environment."] },
+    { "prompt": "Should students volunteer?", "itemsInCorrectOrder": ["In my opinion, all high school students should definitely volunteer in their community.", "First of all, it increases our general motivation.", "Second, volunteering helps students’ academic performance.", "Based on all of the research and results, schools should encourage students to volunteer."] },
+    { "prompt": "Is working from home better?", "itemsInCorrectOrder": ["I believe that working from home is better than working in an office.", "First, it saves commuting time.", "For example, I save ninety minutes a day because I do not drive to work.", "Second, it can reduce stress.", "For these reasons, I think companies should allow remote work."] }
+  ],
+
+  "statements": [
+    { "text": "Companies should allow employees to work remotely.", "isTrue": true, "explanation": "should + base verb." },
+    { "text": "Companies should allows employees to work remotely.", "isTrue": false, "explanation": "No -s after should: should *allow*." },
+    { "text": "I think employees should to work from home.", "isTrue": false, "explanation": "No *to* after should: should *work*." },
+    { "text": "Because online meetings save time.", "isTrue": false, "explanation": "A because-clause can't stand alone. *Online meetings are useful because they save time.*" },
+    { "text": "I support remote work because it reduces travel costs.", "isTrue": true, "explanation": "Main clause + because + clause." },
+    { "text": "Flexible hours are convenient, however, they are difficult to manage.", "isTrue": false, "explanation": "Use a full stop: *…convenient. However, they…*" },
+    { "text": "Working from home is convenient, but it can be lonely.", "isTrue": true, "explanation": "Comma + but joins two sentences." },
+    { "text": "I support remote work, it reduces travel costs.", "isTrue": false, "explanation": "A comma can't join two sentences. Use *because* or a full stop." },
+    { "text": "I believe that flexible working hours are beneficial.", "isTrue": true, "explanation": "I believe that + subject + verb." },
+    { "text": "For these reasons, I think texting is better than calling.", "isTrue": true, "explanation": "A concluding connector + comma." }
+  ],
+
+  "sentences": [
+    { "full": "I support flexible working hours because they reduce stress.", "gapWord": "because" },
+    { "full": "Working from home is convenient. However, it can be distracting.", "gapWord": "However" },
+    { "full": "First, unnecessary meetings can reduce productivity.", "gapWord": "First" },
+    { "full": "For example, employees can avoid rush-hour traffic.", "gapWord": "For example" },
+    { "full": "Flexible working hours save time, and they reduce commuting costs.", "gapWord": "and" },
+    { "full": "For these reasons, flexible working hours are a good idea.", "gapWord": "For these reasons" }
+  ],
+
+  "questions": [
+    { "prompt": "Which sentence is the best topic sentence for an opinion paragraph?", "options": ["In my opinion, companies should have fewer meetings.", "Many companies have meetings.", "Meetings are on Monday.", "For example, we met for two hours."], "answer": 0, "explanation": "A topic sentence gives the writer's opinion." },
+    { "prompt": "Companies should ___ flexible working hours.", "options": ["allows", "to allow", "allow", "allowing"], "answer": "allow", "explanation": "should + base verb." },
+    { "prompt": "Which sentence is complete?", "options": ["Because it reduces stress.", "Because online meetings save time.", "I support this idea because it saves time.", "Because of my job."], "answer": 2, "explanation": "A because-clause needs a main clause." },
+    { "prompt": "Working from home is convenient. ___, it can be distracting.", "options": ["However", "Because", "And", "For example"], "answer": "However", "explanation": "However shows contrast between two sentences." },
+    { "prompt": "Which word introduces the conclusion?", "options": ["First", "For example", "Second", "For these reasons"], "answer": "For these reasons" },
+    { "prompt": "In 'Texting Versus Calling', what does the writer prefer?", "options": ["Texting", "Calling", "Emailing", "Both equally"], "answer": "Calling", "explanation": "I prefer calling to texting." },
+    { "prompt": "Which sentence shows the other side of the issue?", "options": ["Without a doubt, calling is my preferred way of communicating.", "Yes, some people might say that using a telephone to make a call is old-fashioned, but I do not care.", "It is much easier to speak.", "Additionally, it is difficult to type while walking."], "answer": 1, "explanation": "It gives an opinion the writer does not agree with." },
+    { "prompt": "Flexible hours can improve ___.", "options": ["work-life balance", "save time", "reduce stress", "make better decisions"], "answer": "work-life balance", "explanation": "improve + noun." }
+  ],
+
+  "speakingPrompts": [
+    "Is *working from home* better than working in an office? Give two reasons.",
+    "Should employees answer *work messages after 6 p.m.*? Why or why not?",
+    "Is *calling* better than *texting*? Give an example from your life.",
+    "Should *AI tools* be allowed at work?",
+    "Should everyone *exercise* at least three times a week?",
+    "Should companies have *fewer meetings*?",
+    "Is exercising *at home* better than going to a *gym*?",
+    "Should schools *require uniforms*? Give two reasons."
+  ]
+}

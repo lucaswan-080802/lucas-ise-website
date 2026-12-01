@@ -121,6 +121,12 @@
       }
     ],
     "communication/intermediate/kb": [
+   {
+    "folder": "lesson-01",
+    "number": "01",
+    "title": "Introducing people",
+    "subtitle": "Introductions, relationships and small talk"
+   },
       {
         "folder": "lesson-12",
         "number": "12",
@@ -254,6 +260,12 @@
         "number": "P4",
         "title": "Process paragraphs",
         "subtitle": "How-To University: write instructions people can follow"
+      },
+      {
+        "folder": "opinion-paragraphs-01",
+        "number": "O1",
+        "title": "Opinion paragraphs",
+        "subtitle": "Have your say: give your opinion with reasons and examples"
       }
     ]
   }
