@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 01 — Introducing People</title>
+<!-- ISE Communication · Intermediate KB · Lesson 01 Introducing People · 60 min · B1 adults, 1–4 students.
+     Photos live in img/ (credits in CREDITS.md). A missing photo falls back to a line icon.
+     Keys: ← → slides · 1–9 reveal · T timer · R reset slide · N teacher notes · F full screen -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   ISE TOKENS (no blue: ink + ISE yellow only)
+   =========================================== */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-300:#FBE27A; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-800:#2C2E2D; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img{max-width:100%;max-height:100%}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .deck-controls,.progress,.notes{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* ===========================================
+   SHARED COMPONENTS (1920×1080)
+   =========================================== */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.35)}
+.fr{position:absolute;inset:0;padding:56px 110px 64px;display:flex;flex-direction:column;gap:26px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.head .t{margin-top:14px}
+.tags{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.chip{display:inline-block;font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-700);background:#fff;border:3px solid var(--gray-100);border-radius:999px;padding:6px 22px}
+.src{font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:6px 20px}
+.src.tb{background:var(--gray-900);color:var(--ise-yellow)}
+.src.tc{background:var(--gray-50);color:var(--gray-600)}
+.time{display:inline-flex;align-items:center;gap:10px;font-size:28px;font-weight:800;color:var(--gray-700);background:var(--gray-50);border-radius:999px;padding:10px 26px;flex:none;margin-bottom:12px}
+.time svg{width:30px;height:30px}
+.t{font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:40px;line-height:1.35;color:var(--gray-700)}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:32px;box-shadow:var(--shadow-card)}
+.disc{width:76px;height:76px;border-radius:50%;background:var(--ise-yellow);color:var(--gray-900);display:grid;place-items:center;font-size:38px;font-weight:800;flex:none}
+.disc.sm{width:58px;height:58px;font-size:28px}
+.disc.ink{background:var(--gray-900);color:#fff}
+.band{background:var(--ise-yellow);border-radius:28px;font-size:40px;font-weight:700;padding:22px 44px;line-height:1.25}
+.band.ink{background:var(--gray-900);color:#fff}
+.band.ink b{color:var(--ise-yellow)}
+.hl{background:var(--ise-yellow);padding:0 .15em;border-radius:.2em}
+.blank{display:inline-block;width:200px;border-bottom:5px solid var(--gray-900);margin:0 8px;vertical-align:-4px}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none;height:170px}
+.grow{flex:1;min-height:0}
+.ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.kicker{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.hint{font-size:20px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.ph{position:relative;overflow:hidden;background:var(--yellow-50);display:grid;place-items:center;color:var(--gray-700)}
+.ph>svg{width:120px;height:120px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;max-height:none;z-index:1}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:28px;font-weight:700;background:#fff;color:var(--gray-900);border:3px solid var(--gray-200);border-radius:999px;padding:12px 30px;transition:background .2s,border-color .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.dark{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.yel,.btn.open{background:var(--ise-yellow);border-color:var(--ise-yellow);color:var(--gray-900)}
+.btn.sm{font-size:24px;padding:8px 22px}
+.btn svg{width:28px;height:28px}
+
+/* Q + revealed answer (tap, or keys 1–9) */
+.qa{display:flex;flex-direction:column;gap:8px;padding:22px 32px;width:100%;transition:border-color .3s}
+.qa .q{display:flex;align-items:center;gap:22px;font-size:36px;font-weight:700;line-height:1.22}
+.qa .a{font-size:32px;font-weight:700;color:var(--yellow-700);padding-left:98px;line-height:1.3;display:none}
+.qa .hint{padding-left:98px}
+.qa.open{border-color:var(--ise-yellow)}
+.qa.open .a{display:block}
+.qa.open .hint{display:none}
+
+/* Timer pill */
+.timer{display:inline-flex;align-items:center;gap:14px;font-size:40px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:10px 32px 10px 24px;font-variant-numeric:tabular-nums;transition:background .2s;flex:none}
+.timer svg{width:38px;height:38px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+
+/* ===========================================
+   01 COVER
+   =========================================== */
+.cover{background:var(--yellow-50)}
+.cover .logo{position:absolute;left:110px;top:70px;height:96px}
+.title-block{position:absolute;left:110px;top:210px;width:1080px}
+.cover .title{font-size:136px;line-height:1;font-weight:800;letter-spacing:-.03em;margin:34px 0 22px}
+.cover .title em{font-style:normal;color:var(--yellow-700)}
+.cover .sub{font-size:48px;font-weight:700;color:var(--gray-800);line-height:1.25}
+.objs{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;width:1010px}
+.obj{display:flex;align-items:center;gap:18px;background:#fff;border-radius:24px;padding:18px 24px;font-size:32px;font-weight:700;box-shadow:var(--shadow-card)}
+.obj .disc{width:52px;height:52px;font-size:24px}
+.obj-h{margin-top:40px;font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.obj-h+.objs{margin-top:14px}
+.collage{position:absolute;right:0;top:0;bottom:0;width:680px;background:var(--ise-yellow);display:grid;grid-template-columns:270px 270px;grid-template-rows:300px 300px;gap:24px;align-content:center;justify-content:center}
+.collage figure{border-radius:28px;box-shadow:0 14px 30px rgba(30,32,31,.18);background:#fff}
+.collage figure:nth-child(2),.collage figure:nth-child(4){transform:translateY(60px)}
+.collage figure>svg{width:100px;height:100px}
+.collage figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);border-radius:999px;padding:6px 18px;font-size:22px;font-weight:700;z-index:2}
+
+/* ===========================================
+   02 WHO DO YOU KNOW?
+   =========================================== */
+.who{display:grid;grid-template-columns:1fr 700px;gap:36px;flex:1;min-height:0}
+.rels{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:22px;min-height:0}
+.rel{position:relative;padding:0;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,box-shadow .25s,transform .2s}
+.rel .ph{flex:1;min-height:0}
+.rel .lab{display:flex;align-items:center;gap:16px;padding:16px 24px;font-size:38px;font-weight:800}
+.rel .lab .disc{width:50px;height:50px;font-size:24px}
+.rel.pick{border:5px solid var(--gray-900)}
+.rel.ans{border:5px solid var(--gray-900);box-shadow:0 0 0 9px var(--ise-yellow)}
+.rel .badge{position:absolute;right:18px;top:18px;z-index:3;background:var(--gray-900);color:var(--ise-yellow);font-size:26px;font-weight:800;border-radius:999px;padding:8px 22px;display:none}
+.rel.ans .badge{display:block}
+.sit{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:46px 50px}
+.sit .num{font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.sit p{font-size:60px;font-weight:800;line-height:1.15;letter-spacing:-.01em;min-height:210px}
+.sit p.qn{font-size:50px}
+.sit .ansline{font-size:34px;font-weight:800;color:var(--yellow-700);min-height:44px}
+
+/* ===========================================
+   03–04 PREDICT + GIST
+   =========================================== */
+.pred{display:grid;grid-template-columns:900px 1fr;gap:44px;flex:1;min-height:0}
+.pred .ph{border-radius:32px}
+.pq{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.pq .card{display:flex;gap:24px;align-items:center;padding:26px 32px;font-size:40px;font-weight:700;line-height:1.22}
+.gist{display:grid;grid-template-columns:1fr 520px;gap:44px;flex:1;min-height:0}
+.opts{display:flex;flex-direction:column;gap:22px;justify-content:center}
+.opt{display:flex;align-items:center;gap:28px;padding:28px 36px;font-size:44px;font-weight:700;line-height:1.2;transition:border-color .25s,background .25s}
+.opt .disc{background:var(--gray-100)}
+.opt.open.ok{border:4px solid var(--green);background:var(--green-50)}
+.opt.open.ok .disc{background:var(--green);color:#fff}
+.opt.open.no{border:4px solid var(--red);background:var(--red-50)}
+.opt.open.no .disc{background:var(--red);color:#fff}
+.opt .res{margin-left:auto;font-size:26px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;display:none}
+.opt.open .res{display:block}
+.opt.ok .res{color:var(--green)}.opt.no .res{color:var(--red)}
+.listen-box{background:var(--gray-900);color:#fff;border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:40px;text-align:center}
+.listen-box svg{width:130px;height:130px;color:var(--ise-yellow)}
+.listen-box b{font-size:44px;font-weight:800}
+.listen-box span{font-size:28px;font-weight:600;color:var(--gray-200);line-height:1.35}
+
+/* ===========================================
+   05–06 DIALOGUE
+   =========================================== */
+.dlg{display:grid;grid-template-columns:1fr 520px;gap:40px;flex:1;min-height:0}
+.lines{display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:0}
+.line{display:grid;grid-template-columns:170px 1fr;gap:24px;align-items:start;padding:18px 28px;border-radius:24px;background:var(--gray-50)}
+.line.fr2{background:var(--yellow-50)}
+.spk{font-size:24px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:8px 0;text-align:center;margin-top:3px}
+.spk.sam{background:var(--gray-900);color:var(--ise-yellow)}
+.spk.frankie{background:var(--ise-yellow);color:var(--gray-900)}
+.line p{font-family:Georgia,"Times New Roman",serif;font-size:34px;line-height:1.45}
+.line p u{text-decoration:underline dotted var(--yellow-700) 4px;text-underline-offset:7px}
+.line p mark{background:transparent;transition:background .3s}
+.notice-on .line p mark{background:var(--ise-yellow);border-radius:.15em}
+.side{display:flex;flex-direction:column;gap:18px;min-height:0}
+.side .ph{border-radius:28px;flex:1;min-height:0}
+.gl{display:flex;flex-direction:column;gap:6px;padding:16px 24px;transition:border-color .3s}
+.gl .w{font-size:30px;font-weight:800}
+.gl .m{font-size:25px;font-weight:600;color:var(--gray-700);line-height:1.3;display:none}
+.gl.open{border-color:var(--ise-yellow)}
+.gl.open .m{display:block}
+.gl.open .hint{display:none}
+.gl-h{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+
+/* ===========================================
+   07–08 COMPREHENSION + NOTICE
+   =========================================== */
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px;flex:1;min-height:0;align-content:center}
+.comp .qa{padding:30px 34px}
+.notice{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;flex:1;min-height:0}
+.fn{display:flex;flex-direction:column;gap:22px;padding:40px 40px;transition:border-color .3s,background .3s}
+.fn .k{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500)}
+.fn h3{font-size:46px;font-weight:800;line-height:1.12}
+.fn .ex{margin-top:auto;font-family:Georgia,serif;font-size:40px;font-weight:700;line-height:1.3;background:var(--yellow-50);border-radius:22px;padding:26px 30px;visibility:hidden}
+.fn.open{border-color:var(--ise-yellow)}
+.fn.open .ex{visibility:visible}
+.fn .q{font-size:30px;font-weight:600;color:var(--gray-700);line-height:1.3}
+
+/* ===========================================
+   09–18 VOCABULARY CARDS
+   =========================================== */
+.vc{display:grid;grid-template-columns:700px 1fr;height:100%}
+.vc .ph{height:100%}
+.vc .ph>svg{width:180px;height:180px}
+.vc .count{position:absolute;left:36px;top:36px;z-index:3;background:rgba(255,255,255,.95);border-radius:999px;padding:10px 24px;font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.vc .use{position:absolute;left:36px;bottom:36px;z-index:3;border-radius:999px;padding:10px 24px;font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.use.core{background:var(--ise-yellow);color:var(--gray-900)}
+.use.rec{background:var(--gray-900);color:#fff}
+.vbody{padding:56px 90px 56px 70px;display:flex;flex-direction:column;gap:22px;min-height:0;justify-content:center}
+.vbody .vtop{position:absolute;left:770px;right:90px;top:56px}
+.vtop{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.expr{font-size:80px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.expr em{font-style:normal;color:var(--yellow-700)}
+.vrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.form{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:28px;font-weight:800}
+.form span{background:var(--gray-50);border-radius:12px;padding:6px 16px}
+.form span.y{background:var(--ise-yellow)}
+.form i{font-style:normal;color:var(--gray-500)}
+.vex{background:var(--yellow-50);border-radius:24px;padding:20px 30px;display:flex;flex-direction:column;gap:6px}
+.vex p{font-family:Georgia,serif;font-size:38px;font-weight:700;line-height:1.3}
+.vrev{display:flex;flex-direction:column;gap:6px;padding:16px 28px;transition:border-color .3s;border-radius:24px}
+.vrev .lbl{display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.vrev .lbl .key{font-size:18px;color:var(--gray-500);background:var(--gray-50);border-radius:8px;padding:2px 10px}
+.vrev .body{font-size:33px;font-weight:700;line-height:1.3;display:none}
+.vrev .q{font-size:33px;font-weight:700;line-height:1.3}
+.vrev .ans{font-size:32px;font-weight:800;color:var(--yellow-700);display:none}
+.vrev.open{border-color:var(--ise-yellow)}
+.vrev.open .body,.vrev.open .ans{display:block}
+.vrev.open .hint{display:none}
+.vrev.vi .body{color:var(--gray-800)}
+
+/* ===========================================
+   19–20 COMPLETE THE CONVERSATION
+   =========================================== */
+.mcq{display:flex;flex-direction:column;gap:20px;flex:1;min-height:0;justify-content:center}
+.mq{display:grid;grid-template-columns:1fr auto;gap:16px 24px;padding:26px 36px;align-items:center}
+.mq .stem{font-size:40px;font-weight:700;line-height:1.3;display:flex;gap:20px;align-items:flex-start}
+.mq .stem .disc{width:54px;height:54px;font-size:26px;margin-top:-4px}
+.mq .stem b{font-weight:800;color:var(--gray-600)}
+.mq .gap{display:inline-block;min-width:200px;border-bottom:5px solid var(--gray-900);text-align:center;color:var(--green);font-weight:800;padding:0 8px}
+.mq .ops{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap;padding-left:74px}
+.mo{font-size:32px;font-weight:700;border:3px solid var(--gray-200);border-radius:999px;padding:10px 28px;background:#fff;transition:background .2s,border-color .2s}
+.mo b{color:var(--gray-500);margin-right:8px}
+.mo.ok{background:var(--green-50);border-color:var(--green)}
+.mo.ok b{color:var(--green)}
+.mo.no{background:var(--red-50);border-color:var(--red);text-decoration:line-through;text-decoration-thickness:3px}
+.mq .show{font-size:22px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-600);border:3px solid var(--gray-100);border-radius:999px;padding:8px 20px}
+.mq .show.open{background:var(--ise-yellow);border-color:var(--ise-yellow);color:var(--gray-900)}
+.score{font-size:30px;font-weight:800;background:var(--gray-50);border-radius:999px;padding:10px 28px}
+
+/* ===========================================
+   21 PRONUNCIATION
+   =========================================== */
+.pron{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:24px 30px;flex:1;min-height:0}
+.pc{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 34px}
+.pc p{font-size:52px;font-weight:600;line-height:1.2;color:var(--gray-600)}
+.pc p b{font-weight:800;color:var(--gray-900);background:var(--ise-yellow);border-radius:.15em;padding:0 .12em}
+.pc p .w{font-size:.8em;color:var(--gray-500)}
+.pc small{display:block;font-size:28px;font-weight:700;color:var(--yellow-700);margin-top:8px}
+.say{width:76px;height:76px;border-radius:50%;background:var(--gray-900);color:#fff;display:grid;place-items:center;flex:none}
+.say svg{width:38px;height:38px}
+.say.on{background:var(--ise-yellow);color:var(--gray-900)}
+.chain{display:flex;flex-direction:column;gap:14px;padding:28px 36px}
+.chain .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cstep{font-size:40px;font-weight:800;border-radius:20px;padding:12px 28px;background:var(--gray-50);color:transparent;text-shadow:none;transition:background .3s,color .3s;position:relative}
+.cstep::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;color:var(--gray-500);font-size:34px}
+.cstep.open{background:var(--ise-yellow);color:var(--gray-900)}
+.cstep.open::after{content:none}
+.carr{font-size:38px;font-weight:800;color:var(--gray-500)}
+
+/* ===========================================
+   22 FOUR STEPS
+   =========================================== */
+.steps{display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr 60px 1fr;align-items:stretch;flex:1;min-height:0}
+.step{display:flex;flex-direction:column;gap:20px;padding:34px 30px;transition:border-color .3s}
+.step .disc{width:84px;height:84px;font-size:40px}
+.step h3{font-size:40px;font-weight:800;line-height:1.12}
+.step .spkr{font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600);background:var(--gray-50);border-radius:999px;padding:6px 16px;align-self:flex-start}
+.step .ex{margin-top:auto;font-family:Georgia,serif;font-size:33px;font-weight:700;line-height:1.35;background:var(--yellow-50);border-radius:22px;padding:24px 24px;visibility:hidden}
+.step .hint{margin-top:auto}
+.step.open{border-color:var(--ise-yellow)}
+.step.open .ex{visibility:visible}
+.step.open .hint{display:none}
+.step .ex+.hint{margin-top:0}
+.sarr{display:grid;place-items:center;color:var(--gray-500)}
+.sarr svg{width:50px;height:50px}
+
+/* ===========================================
+   23 BUILD YOUR INTRODUCTION
+   =========================================== */
+.build{display:grid;grid-template-columns:250px 470px 300px 1fr;gap:22px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0}
+.col h3{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600);margin-bottom:4px}
+.pick{font-size:27px;font-weight:700;border:3px solid var(--gray-200);border-radius:20px;padding:12px 20px;background:#fff;line-height:1.2;transition:background .2s,border-color .2s}
+.pick.sel{background:var(--ise-yellow);border-color:var(--gray-900)}
+.script{display:flex;flex-direction:column;gap:14px;justify-content:center;background:var(--yellow-50);border-radius:32px;padding:28px 32px}
+.sl{display:grid;grid-template-columns:60px 1fr;gap:16px;align-items:start}
+.sl .disc{width:54px;height:54px;font-size:26px}
+.sl p{font-size:31px;font-weight:600;line-height:1.38}
+.sl p small{display:block;font-size:19px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.sl .v{background:#fff;border-bottom:4px solid var(--gray-900);border-radius:8px 8px 0 0;padding:0 .2em;font-weight:800}
+.no-frames .sl .fx{color:transparent;background:var(--gray-200);border-radius:8px}
+.no-frames .sl .v{background:var(--gray-200);color:transparent;border-color:transparent}
+
+/* ===========================================
+   24–27 ROLE PLAYS
+   =========================================== */
+.rp{display:grid;grid-template-columns:560px minmax(0,1fr);height:100%}
+.rp .ph{height:100%}
+.rp .scen{position:absolute;left:36px;right:36px;bottom:36px;z-index:3;background:rgba(255,255,255,.96);border-radius:28px;padding:22px 28px;display:flex;flex-direction:column;gap:8px}
+.rp .scen .k{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.rp .scen h2{font-size:52px;font-weight:800;line-height:1.05}
+.rpbody{padding:52px 70px 52px 56px;display:flex;flex-direction:column;gap:20px;min-height:0;position:relative}
+.roles{display:flex;flex-direction:column;gap:16px;flex:1;min-height:0;justify-content:center}
+.role{display:grid;grid-template-columns:84px 1fr;gap:22px;align-items:center;padding:20px 30px;transition:border-color .3s}
+.role .disc{width:76px;height:76px}
+.role h3{font-size:34px;font-weight:800}
+.role h3 span{font-weight:600;color:var(--gray-600)}
+.role p{font-size:30px;font-weight:600;line-height:1.32;color:var(--gray-800);display:none;margin-top:6px}
+.role .hint{margin-top:6px}
+.role.open{border-color:var(--ise-yellow)}
+.role.open p{display:block}
+.role.open .hint{display:none}
+.mission{display:flex;align-items:center;gap:24px;background:var(--gray-900);color:#fff;border-radius:28px;padding:22px 32px}
+.mission b{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-900);background:var(--ise-yellow);border-radius:10px;padding:6px 14px;flex:none}
+.mission span{font-size:34px;font-weight:700;line-height:1.25}
+.obs{position:absolute;right:80px;top:150px;z-index:6;width:640px;background:#fff;border:3px solid var(--gray-900);border-radius:28px;box-shadow:0 24px 60px rgba(30,32,31,.28);padding:26px 30px;display:none;flex-direction:column;gap:10px}
+.obs.show{display:flex}
+.obs h3{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.ci{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:700;padding:8px 6px;border-radius:14px}
+.ci .box{width:44px;height:44px;border-radius:12px;border:4px solid var(--gray-200);display:grid;place-items:center;flex:none;color:transparent}
+.ci .box svg{width:30px;height:30px}
+.ci.on .box{background:var(--green);border-color:var(--green);color:#fff}
+.obs .foot{display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:800;color:var(--gray-700);margin-top:6px}
+
+/* ===========================================
+   28–29 EXIT + POST-CLASS
+   =========================================== */
+.exit{display:flex;flex-direction:column;gap:22px;flex:1;min-height:0;justify-content:center}
+.ch{display:grid;grid-template-columns:240px 1fr;gap:30px;align-items:center;padding:28px 36px;transition:border-color .3s}
+.ch .k{font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500)}
+.ch .k b{display:block;font-size:40px;color:var(--gray-900);letter-spacing:0;text-transform:none;margin-top:4px}
+.ch p{font-size:40px;font-weight:700;line-height:1.25}
+.ch .a{font-family:Georgia,serif;font-size:34px;font-weight:700;color:var(--yellow-700);margin-top:10px;display:none}
+.ch .hint{margin-top:10px}
+.ch.open{border-color:var(--ise-yellow)}
+.ch.open .a{display:block}
+.ch.open .hint{display:none}
+.hw{background:var(--yellow-50)}
+.hwg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:22px 28px;flex:1;min-height:0}
+.hwc{padding:24px 32px;display:flex;flex-direction:column;gap:10px}
+.hwc h3{display:flex;align-items:center;gap:16px;font-size:32px;font-weight:800}
+.hwc h3 .disc{width:50px;height:50px;font-size:24px}
+.hwc p{font-size:25px;font-weight:600;line-height:1.38;color:var(--gray-700)}
+.mt{display:grid;grid-template-columns:1fr;gap:6px;font-size:24px;font-weight:600;line-height:1.3}
+.mt div{display:flex;gap:12px;align-items:baseline}
+.mt .ar{color:var(--gray-500)}
+.mt .x{display:inline-block;min-width:150px;border-bottom:3px solid var(--gray-900)}
+.mt .x.r{min-width:0;border:0;color:var(--yellow-700);font-weight:800}
+.us{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:24px;font-weight:700}
+.us .n{font-weight:800;color:var(--gray-500);width:26px}
+.us span:not(.n){background:var(--gray-50);border:2px solid var(--gray-200);border-radius:10px;padding:2px 12px}
+.us .ans{background:none!important;border:0!important;color:var(--yellow-700);font-weight:800;font-family:Georgia,serif}
+
+/* ===========================================
+   PRESENTER CHROME
+   =========================================== */
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000;display:flex;align-items:center;gap:10px;background:rgba(30,32,31,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:14px;letter-spacing:.06em}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.notes{position:fixed;left:20px;bottom:76px;max-width:660px;max-height:72vh;overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:17px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002;white-space:pre-line}
+.notes b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+.help{font-size:13px;color:var(--gray-500);margin-top:10px;white-space:normal}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<!-- ===================== 01 · COVER ===================== -->
+<section class="slide cover" data-label="Introducing People" data-notes="TITLE · 0–1 min (inside the warm-up time)
+Welcome students. Point at the four photos: friends, colleagues, a barbecue, a café. Say: Today you will introduce people to each other – friends, colleagues, family.
+Read the four objectives aloud. Final evidence today: a 2-minute role-play using at least FOUR core expressions, explaining one relationship and asking at least one follow-up question.
+Labels on the slides: TEXTBOOK = Introducing People, Lesson 01 (pages 10–13), copied word for word. TEACHER-CREATED = supplementary material written for this lesson.
+Teacher-only: press N on any slide for timing, instructions and answer keys. Answers on the slides start hidden.">
+  <img class="logo rv d1" src="assets/logo-ise-lockup.png" alt="I Study English">
+  <div class="title-block">
+    <div class="tags rv d1"><span class="tag">Knowledge Basic</span><span class="chip">Intermediate · B1</span><span class="chip">Lesson 01</span></div>
+    <h1 class="title rv d2">Introducing <em>People</em></h1>
+    <p class="sub rv d3">Make introductions. Build connections.</p>
+    <div class="obj-h rv d4">Today you will</div>
+    <div class="objs rv d4">
+      <div class="obj"><span class="disc">1</span>Introduce someone.</div>
+      <div class="obj"><span class="disc">2</span>Explain your relationship.</div>
+      <div class="obj"><span class="disc">3</span>Respond naturally.</div>
+      <div class="obj"><span class="disc">4</span>Start a conversation.</div>
+    </div>
+  </div>
+  <div class="collage" data-collage></div>
+</section>
+
+<!-- ===================== 02 · WHO DO YOU KNOW? ===================== -->
+<section class="slide" id="s-who" data-label="Who do you know?" data-notes="WARM-UP · 0–5 min (5 min). TPR-informed. TEACHER-CREATED situations.
+Before class: put four cards (FRIEND, COLLEAGUE, FORMER CLASSMATE, ROOMMATE) in four corners. Students walk to – or point at – the right card. Students who prefer to stay seated just point at the screen.
+1) MODEL situation 1: read it aloud, walk to COLLEAGUE, say: We work for the same company, so she is my colleague.
+2) Press Shuffle to randomise situations 2–6. Read each one; students move/point. You can tap a photo card to mark where the class points. Then press Show answer (or A).
+Answer key: 1 colleague · 2 former classmate · 3 roommate · 4 friend (most likely) · 5 former colleague · 6 former roommate.
+For 5 and 6, students point to the closest card and ADD the word former.
+Speaking extension (after each answer, nominate one student): One of my colleagues is… / I used to study with… / One of my good friends is… / I met him/her when…
+3) The last screen is the transition question: How would you introduce your colleague to your best friend? Accept students' current language – this is a diagnostic. Don't correct everything yet.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Warm-up</span><span class="src tc">Teacher-created</span></div><h2 class="t rv d2">Who do <em>you know?</em></h2></div>
+      <span class="time rv d1" data-time="5 min"></span>
+    </div>
+    <div class="who rv d3">
+      <div class="rels" data-rels></div>
+      <div class="card sit">
+        <span class="num" data-sit-n>Situation 1 / 6</span>
+        <p data-sit></p>
+        <div class="ansline" data-sit-a></div>
+        <div class="actions"><button class="btn sm" data-do="back">◀ Back</button><button class="btn yel sm" data-do="next">Next ▶</button><button class="btn dark sm" data-do="answer">Show answer</button><button class="btn sm" data-do="shuffle">Shuffle</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 · PREDICT ===================== -->
+<section class="slide" id="s-pred" data-label="Predict the conversation" data-notes="PRE-LISTENING · 5–7 min (2 min). Textbook Key Conversation, page 11 (setting).
+Show the photo. Ask the three questions; students answer in pairs, then share.
+Accept any reasonable ideas. Possible answers: in a backyard / at a barbecue or tailgate party; probably not – maybe someone is new; food, sport, work, old stories, the weather.
+Pre-teach nothing yet: we want them to listen for the main idea first.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Predict</span><span class="src tb">Textbook p.11 · context</span></div><h2 class="t rv d2">Predict the <em>conversation</em></h2></div>
+      <span class="time rv d1" data-time="2 min"></span>
+    </div>
+    <div class="pred">
+      <div class="ph rv d2" data-ph="barbecue" data-icon-fb="grill"></div>
+      <div class="pq">
+        <div class="card rv d3"><span class="disc">1</span>Where are they?</div>
+        <div class="card rv d4"><span class="disc">2</span>Does everyone know each other?</div>
+        <div class="card rv d5"><span class="disc">3</span>What do people usually talk about at a barbecue party?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 · LISTEN FOR GIST ===================== -->
+<section class="slide" id="s-gist" data-label="Listen for gist" data-notes="FIRST LISTENING · 7–9 min (2 min).
+Read the original dialogue aloud (two voices if possible) or play the textbook audio if you have it. Students do NOT see the transcript during the first listening – the next slide shows it.
+Ask: What is the main purpose of the conversation? Students choose A, B or C, then tap (or press 1–3) to check.
+Answer: B – to introduce an old friend to a group of people.
+Follow-up: Who is the old friend? (Randy Jones, Sam's roommate in college.)">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Listening 1</span><span class="src tb">Textbook p.11 · audio / teacher reads</span></div><h2 class="t rv d2">Listen for the <em>main idea</em></h2></div>
+      <span class="time rv d1" data-time="2 min"></span>
+    </div>
+    <p class="lead rv d2" style="font-weight:700;color:var(--gray-900)">What is the main purpose of the conversation?</p>
+    <div class="gist">
+      <div class="opts">
+        <button class="card opt tap no rv d3"><span class="disc">A</span>To invite someone to a barbecue.<span class="res">Not quite</span></button>
+        <button class="card opt tap ok rv d4"><span class="disc">B</span>To introduce an old friend to a group of people.<span class="res">Correct</span></button>
+        <button class="card opt tap no rv d5"><span class="disc">C</span>To talk about university assignments.<span class="res">Not quite</span></button>
+      </div>
+      <div class="listen-box rv d4"><span data-icon="ear" style="width:130px;height:130px;color:var(--ise-yellow)"></span><b>Books closed</b><span>Listen first. You will read the conversation on the next slide.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 · DIALOGUE PART 1 ===================== -->
+<section class="slide" id="s-d1" data-label="My Old Roommate (1/2)" data-notes="SECOND LISTENING + READING · 9–11 min. TEXTBOOK Key Conversation 'My Old Roommate', page 11 – verbatim, not simplified.
+Read (or play) again while students follow. Then students read it aloud in pairs (Sam / Frankie); swap roles on the next slide.
+Receptive vocabulary only (tap the cards on the right, or press 1–2): linebacker, teddy bear. Students need these to understand, but you won't test them.
+Dotted underline = word in the glossary.
+Optional: press H (or the Highlight button) to highlight the introduction language for the noticing task.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Read &amp; listen</span><span class="src tb">Textbook p.11 · original</span></div><h2 class="t rv d2">My Old <em>Roommate</em> <span style="font-size:44px;color:var(--gray-500)">1 / 2</span></h2></div>
+      <span class="time rv d1" data-time="Slides 5–6 · 3 min"></span>
+    </div>
+    <div class="dlg">
+      <div class="lines rv d3">
+        <div class="line"><span class="spk sam">Sam</span><p>That food sure smells good, Frankie.</p></div>
+        <div class="line fr2"><span class="spk frankie">Frankie</span><p>Yeah, it’s coming together nicely. It should be just about ready. Hey, Sammy, who’s the <u>linebacker</u> standing next to you?</p></div>
+        <div class="line"><span class="spk sam">Sam</span><p>Who, this big <u>teddy bear</u>?</p></div>
+        <div class="line fr2"><span class="spk frankie">Frankie</span><p>Does this big teddy bear have a name?</p></div>
+        <div class="line"><span class="spk sam">Sam</span><p>Hey, everyone, <mark>let me introduce you to</mark> the guy who got me through school. Guys, this is Randy Jones, <mark>my roommate back in college</mark>.</p></div>
+      </div>
+      <div class="side rv d4">
+        <div class="ph" data-ph="grill" data-icon-fb="grill"></div>
+        <div class="gl-h">Words to understand</div>
+        <button class="card gl tap"><span class="w">linebacker</span><span class="m">A position in American football. Here: a joke about Randy’s big size.</span><span class="hint">Tap to see meaning</span></button>
+        <button class="card gl tap"><span class="w">teddy bear</span><span class="m">Here: an affectionate way to describe a big, warm, friendly person.</span><span class="hint">Tap to see meaning</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 · DIALOGUE PART 2 ===================== -->
+<section class="slide" id="s-d2" data-label="My Old Roommate (2/2)" data-notes="READING · 11–12 min. TEXTBOOK Key Conversation 'My Old Roommate', page 11 – verbatim (continued).
+Students swap roles and read again.
+Receptive vocabulary (tap or press 1–2): tight spot = a difficult situation; fix him up = in this context, give him food and drink.
+Press H to highlight the greeting.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Read &amp; listen</span><span class="src tb">Textbook p.11 · original</span></div><h2 class="t rv d2">My Old <em>Roommate</em> <span style="font-size:44px;color:var(--gray-500)">2 / 2</span></h2></div>
+      <span class="time rv d1" data-time="Slides 5–6 · 3 min"></span>
+    </div>
+    <div class="dlg">
+      <div class="lines rv d3">
+        <div class="line fr2"><span class="spk frankie">Frankie</span><p>Randy, <mark>nice to meet you</mark>. Anyone who’s a friend of Sam is a friend of ours.</p></div>
+        <div class="line"><span class="spk sam">Sam</span><p>Randy sure helped me out of a few <u>tight spots</u> back in our college days.</p></div>
+        <div class="line fr2"><span class="spk frankie">Frankie</span><p>Randy, you look like you could use a beer and a burger.</p></div>
+        <div class="line"><span class="spk sam">Sam</span><p><u>Fix him up</u>, Frankie – and Randy, let’s tell the boys a few stories from our college days.</p></div>
+      </div>
+      <div class="side rv d4">
+        <div class="ph" data-ph="friends" data-icon-fb="people"></div>
+        <div class="gl-h">Words to understand</div>
+        <button class="card gl tap"><span class="w">a tight spot</span><span class="m">A difficult situation.</span><span class="hint">Tap to see meaning</span></button>
+        <button class="card gl tap"><span class="w">fix him up</span><span class="m">Here: give him some food and drink.</span><span class="hint">Tap to see meaning</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 · COMPREHENSION ===================== -->
+<section class="slide" id="s-comp" data-label="Reading comprehension" data-notes="COMPREHENSION · 12–13 min (2 min). TEXTBOOK Questions 1–4, page 11 (verbatim).
+Students answer in pairs, then share. Tap a question (or press 1–4) to reveal the answer.
+Answer key:
+1 At an outdoor barbecue or a casual party.
+2 No – Sam has to introduce him.
+3 They are former college roommates and good friends (Randy helped Sam out of tight spots).
+4 They will probably eat, drink and share stories from their college days.
+Ask for evidence: Which line tells you? (e.g. Q2: Does this big teddy bear have a name?)">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Comprehension</span><span class="src tb">Textbook p.11 · questions</span></div><h2 class="t rv d2">What did you <em>understand?</em></h2></div>
+      <span class="time rv d1" data-time="2 min"></span>
+    </div>
+    <div class="comp">
+      <button class="card qa tap rv d2"><span class="q"><span class="disc">1</span>Where do you think this dialogue is taking place?</span><span class="a">At an outdoor barbecue or a casual party.</span><span class="hint">Tap to reveal</span></button>
+      <button class="card qa tap rv d3"><span class="q"><span class="disc">2</span>Do the other men know Randy?</span><span class="a">No. Sam has to introduce him.</span><span class="hint">Tap to reveal</span></button>
+      <button class="card qa tap rv d4"><span class="q"><span class="disc">3</span>What kind of relationship do Sam and Randy have?</span><span class="a">Former college roommates and good friends.</span><span class="hint">Tap to reveal</span></button>
+      <button class="card qa tap rv d5"><span class="q"><span class="disc">4</span>What do you think will happen now?</span><span class="a">They will probably eat, drink and share stories.</span><span class="hint">Tap to reveal</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 · NOTICE THE LANGUAGE ===================== -->
+<section class="slide" id="s-notice" data-label="Notice the language" data-notes="NOTICING · 13–15 min (2 min).
+Students look back at slides 5–6 (or their books) and underline expressions for each function. Then tap each card (or press 1–3) to reveal.
+Answer key:
+1 Introducing someone → Let me introduce you to…
+2 Explaining a relationship → my roommate back in college
+3 Greeting someone new → (Randy,) nice to meet you.
+Ask: Is 'let me introduce you to' formal or informal? (Neutral – fine with friends; at work we often say I'd like you to meet…, next slide.)
+Transition: Let's learn ten more useful expressions.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Noticing</span><span class="src tb">Textbook p.11 · dialogue</span></div><h2 class="t rv d2">Find the <em>expression</em></h2></div>
+      <span class="time rv d1" data-time="2 min"></span>
+    </div>
+    <p class="lead rv d2">Look at the dialogue again. Which words does Sam or Frankie use for…</p>
+    <div class="notice">
+      <button class="card fn tap rv d3"><span class="k">Function 1</span><h3>Introducing someone</h3><span class="q">How does Sam start the introduction?</span><span class="ex">Let me introduce you to…</span></button>
+      <button class="card fn tap rv d4"><span class="k">Function 2</span><h3>Explaining a relationship</h3><span class="q">How does Sam say how he knows Randy?</span><span class="ex">My roommate back in college.</span></button>
+      <button class="card fn tap rv d5"><span class="k">Function 3</span><h3>Greeting someone</h3><span class="q">What does Frankie say to Randy?</span><span class="ex">Nice to meet you.</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- VOCABULARY (09–18), COMPLETE THE CONVERSATION (19–20) are built from data below and inserted here -->
+<div id="slot-vocab" hidden></div>
+
+<!-- ===================== 21 · SOUND NATURAL ===================== -->
+<section class="slide" id="s-pron" data-label="Sound natural" data-notes="PRONUNCIATION · 30–33 min (3 min). TEACHER-CREATED.
+Focus on connected speech and friendly intonation, not single sounds.
+• I'd like you to MEET… – weak form of to /tə/: 'you tə meet'.
+• NICE to MEET you – rising–falling, friendly; link meet‿you ('mee-chu' in fast speech).
+• I've HEARD a LOT about you – stress the information words; 'heard‿a lot‿about‿you'.
+• Let's keep‿in TOUCH – link keep‿in ('kee-pin').
+The speaker buttons use the browser's voice (synthetic) – your own model is better; use them only as an extra.
+BACKCHAIN (tap, or press 1–4 to build): Anna → meet Anna → you to meet Anna → I'd like you to meet Anna.
+Students repeat once as a group, once individually, and once while actually introducing a classmate. Ask them to sound welcoming, not robotic: speak TO a person.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Pronunciation</span><span class="src tc">Teacher-created</span></div><h2 class="t rv d2">Sound <em>natural</em></h2></div>
+      <span class="time rv d1" data-time="3 min"></span>
+    </div>
+    <div class="pron rv d3">
+      <div class="card pc"><div><p>I’d like you <span class="w">tə</span> <b>MEET</b>…</p><small>Weak form: to → /tə/</small></div><button class="say" data-say="I'd like you to meet Anna." aria-label="Listen"></button></div>
+      <div class="card pc"><div><p><b>NICE</b> to <b>MEET</b>‿you.</p><small>Friendly intonation · meet‿you</small></div><button class="say" data-say="Nice to meet you!" aria-label="Listen"></button></div>
+      <div class="card pc"><div><p>I’ve <b>HEARD</b>‿a <b>LOT</b>‿about you.</p><small>Stress the key words</small></div><button class="say" data-say="I've heard a lot about you." aria-label="Listen"></button></div>
+      <div class="card pc"><div><p>Let’s keep‿in <b>TOUCH</b>.</p><small>Link keep‿in</small></div><button class="say" data-say="Let's keep in touch." aria-label="Listen"></button></div>
+    </div>
+    <div class="card chain rv d4">
+      <span class="kicker">Backchaining · build it from the end</span>
+      <div class="row">
+        <button class="cstep tap">Anna</button><span class="carr">→</span>
+        <button class="cstep tap">meet Anna</button><span class="carr">→</span>
+        <button class="cstep tap">you to meet Anna</button><span class="carr">→</span>
+        <button class="cstep tap">I’d like you to meet Anna.</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 22 · FOUR-STEP INTRODUCTION ===================== -->
+<section class="slide" id="s-steps" data-label="The four-step introduction" data-notes="GUIDED PRACTICE · 33–35 min (2 of 7 min for slides 22–23). TEACHER-CREATED.
+Introduce the framework. Tap each step (or press 1–4) to show the example. Elicit the example before you reveal it: What could you say here?
+1 Introduce: I'd like you to meet my friend, Lisa.
+2 Explain the relationship: We used to study together at university.
+3 Respond warmly: Nice to meet you! I've heard a lot about you.
+4 Make a connection: I think you both enjoy travelling. Where did you go on your last holiday?
+Point out WHO says each step: steps 1, 2 and 4 = the introducer; step 3 = the new person.
+Keep this framework visible during the role-play (it's also printed on the role-play slides' notes).">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Framework</span><span class="src tc">Teacher-created</span></div><h2 class="t rv d2">The four-step <em>introduction</em></h2></div>
+      <span class="time rv d1" data-time="Slides 22–23 · 7 min"></span>
+    </div>
+    <div class="steps rv d3">
+      <button class="card step tap"><span class="disc">1</span><h3>Introduce</h3><span class="spkr">Introducer</span><span class="ex">I’d like you to meet my friend, Lisa.</span><span class="hint">Tap for example</span></button>
+      <div class="sarr" data-icon="arrow"></div>
+      <button class="card step tap"><span class="disc">2</span><h3>Explain the relationship</h3><span class="spkr">Introducer</span><span class="ex">We used to study together at university.</span><span class="hint">Tap for example</span></button>
+      <div class="sarr" data-icon="arrow"></div>
+      <button class="card step tap"><span class="disc">3</span><h3>Respond warmly</h3><span class="spkr">New person</span><span class="ex">Nice to meet you! I’ve heard a lot about you.</span><span class="hint">Tap for example</span></button>
+      <div class="sarr" data-icon="arrow"></div>
+      <button class="card step tap"><span class="disc">4</span><h3>Make a connection</h3><span class="spkr">Introducer</span><span class="ex">I think you both enjoy travelling. Where did you go on your last holiday?</span><span class="hint">Tap for example</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 23 · BUILD YOUR OWN INTRODUCTION ===================== -->
+<section class="slide" id="s-build" data-label="Build your own introduction" data-notes="GUIDED SPEAKING · 35–40 min (5 min). TEACHER-CREATED substitution practice.
+Students (or you) tap one item in each column; the conversation on the right updates. Press Random for a quick new combination.
+Groups of three: A = the introducer, B = the new acquaintance, C = the guest. Rotate roles after each round. With 4 students, the 4th student observes and checks the four steps. With 1–2 students, you take a role.
+Real information or fictional identities are both fine.
+After two or three rounds press Hide frames: the sentence frames disappear and only the choices stay. Then students do it from memory, keeping only the four-step framework in mind.
+Listen for: I'd like you TO meet / a friend of MINE / we used to WORK (base verb).">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Guided speaking</span><span class="src tc">Teacher-created</span></div><h2 class="t rv d2">Build your <em>introduction</em></h2></div>
+      <div class="actions rv d1" style="margin-bottom:12px"><button class="btn sm" data-do="random">Random</button><button class="btn dark sm" data-do="frames">Hide frames</button></div>
+    </div>
+    <div class="build rv d3">
+      <div class="col" data-col="name"><h3>1 · Person</h3></div>
+      <div class="col" data-col="rel"><h3>2 · Relationship</h3></div>
+      <div class="col" data-col="int"><h3>3 · Common interest</h3></div>
+      <div class="script" data-script></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLE PLAYS (24–27) are built from data below and inserted here -->
+<div id="slot-rp" hidden></div>
+
+<!-- ===================== 28 · EXIT TICKET ===================== -->
+<section class="slide" id="s-exit" data-label="Exit ticket" data-notes="EXIT TICKET · 55–60 min (5 min). TEACHER-CREATED. Individual, oral.
+Each student answers all three challenges. Then tap (or press 1–3) to show a sample answer. Accept other natural, appropriate answers.
+Sample answers:
+1 I'd like you to meet my good friend, Anna. We used to study together.
+2 Nice to meet you! I've heard a lot about you.
+3 It was really nice meeting you. Let's keep in touch!
+Success criteria check: did each student use at least four core expressions today, explain a relationship and ask a follow-up question?
+Before they leave: show the next slide (homework).">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Exit ticket</span><span class="src tc">Teacher-created</span></div><h2 class="t rv d2">Before you <em>leave</em></h2></div>
+      <span class="time rv d1" data-time="5 min"></span>
+    </div>
+    <div class="exit">
+      <button class="card ch tap rv d2"><span class="k">Challenge 01<b>Introducing</b></span><div><p>Introduce your best friend to your manager.</p><div class="a">I’d like you to meet my good friend, Anna. We used to study together.</div><div class="hint">Tap for a sample answer</div></div></button>
+      <button class="card ch tap rv d3"><span class="k">Challenge 02<b>Responding</b></span><div><p>Someone introduces you to a person you have heard a lot about. What do you say?</p><div class="a">Nice to meet you! I’ve heard a lot about you.</div><div class="hint">Tap for a sample answer</div></div></button>
+      <button class="card ch tap rv d4"><span class="k">Challenge 03<b>Keeping in touch</b></span><div><p>You have just met someone interesting. You want to keep communicating. What do you say?</p><div class="a">It was really nice meeting you. Let’s keep in touch!</div><div class="hint">Tap for a sample answer</div></div></button>
+    </div>
+  </div>
+  <img class="sticker" src="assets/khang-12-you-can.png" alt="" style="right:60px;top:40px;height:150px" onerror="this.remove()">
+</section>
+
+<!-- ===================== 29 · POST-CLASS PRACTICE ===================== -->
+<section class="slide hw" id="s-hw" data-label="Post-class practice" data-notes="HOMEWORK · after class – NOT part of the 60 minutes. TEACHER-CREATED.
+The lesson page (Practice at home) has flashcards, situation matching, unscramble and speaking cards.
+Show answers (button) reveals the keys on screen if you go through it next lesson.
+Matching key: introduce a colleague → I'd like you to meet… · know a name but not a face → put a face to the name · stay connected → keep in touch · immediately get along → click with someone · explain a past relationship → we used to… · someone told you about a person → I've heard a lot about you.
+Unscramble key: 1 I'd like you to meet Anna. 2 We used to work together. 3 I've heard a lot about you. 4 Let's keep in touch. 5 We clicked right away.
+Voice recording (60–90 s): students send it to you before next lesson. Check: both relationships explained, a common interest, a greeting, keep in touch, at least four target expressions.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">After class</span><span class="src tc">Teacher-created</span><span class="chip">Not in the 60 minutes</span></div><h2 class="t rv d2">Practice at <em>home</em></h2></div>
+      <button class="btn sm tap rv d1" data-do="hwans" style="margin-bottom:12px">Show answers</button>
+    </div>
+    <div class="hwg rv d3">
+      <div class="card hwc"><h3><span class="disc">1</span>Flashcards</h3><p>Review all ten expressions: meaning, Vietnamese and an example. Say each one aloud.</p></div>
+      <div class="card hwc"><h3><span class="disc">4</span>Voice recording · 60–90 seconds</h3><p>You are at a birthday party. Introduce two friends to each other: explain both relationships, mention a common interest, act out the greeting and suggest keeping in touch. Use at least <b>four</b> target expressions.</p></div>
+      <div class="card hwc"><h3><span class="disc">2</span>Match the situation</h3><div class="mt" data-match></div></div>
+      <div class="card hwc"><h3><span class="disc">3</span>Unscramble the sentence</h3><div style="display:flex;flex-direction:column;gap:10px" data-unscr></div></div>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<!-- Presenter chrome -->
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 29</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="notesBtn" aria-label="Toggle teacher notes">NOTES</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle">Notes</b><div id="notesText"></div><div class="help">← → or Space: slides · 1–9: reveal · T: timer · R: reset slide · H: highlight (dialogue) · N: notes (teacher only) · F: full screen</div></div>
+
+<script>
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+
+/* ICONS (line drawings, work offline) */
+var ICON={
+  people:'<circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5"/>',
+  office:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>',
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  grill:'<path d="M4 9h16a8 8 0 0 1-16 0zM8 17l-2 4M16 17l2 4M9 5c0-1 1-1 1-2M14 5c0-1 1-1 1-2"/>',
+  hand:'<path d="M2 12l4-4 5 2 3-2 4 1 4 3M6 8l-1 7 5 4 6-3M11 10l4 4M13 9l3 3"/>',
+  cup:'<path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/>',
+  phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  video:'<rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10l6-3.5v11l-6-3.5"/>',
+  heart:'<path d="M12 20s-8-4.6-8-10.2A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.8C20 15.4 12 20 12 20z"/>',
+  shuttle:'<circle cx="7" cy="17" r="3"/><path d="M9 15l9-9M9.5 16.5l10-6M7.5 14l3-10"/>',
+  party:'<path d="M3 21l5-14 9 9zM14 3v2M19 5l-2 2M21 10h-2M11 6l1 1M17 11l1 1"/>',
+  ear:'<path d="M6 10a6 6 0 1 1 12 0c0 3-2 4-3 5.5S14 19 12 20.5 8 21 7.5 19M9.5 10a2.5 2.5 0 0 1 5 0c0 1.5-1.5 2-1.5 3.5"/>',
+  arrow:'<path d="M4 12h15M13 6l6 6-6 6"/>',
+  speaker:'<path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+  timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7"/>'
+};
+function svg(n,sw){return '<svg class="ico" viewBox="0 0 24 24"'+(sw?' style="stroke-width:'+sw+'"':'')+' aria-hidden="true">'+(ICON[n]||'')+'</svg>'}
+function photo(slug){return '<img src="img/'+slug+'.jpg" alt="" onerror="this.remove()">'}
+function ph(slug,icon){return svg(icon,1.3)+photo(slug)}
+
+/* ===========================================
+   CONTENT
+   =========================================== */
+var COLLAGE=[
+  {slug:'friends',icon:'people',cap:'Friends'},
+  {slug:'colleagues',icon:'office',cap:'Colleagues'},
+  {slug:'barbecue',icon:'grill',cap:'At a barbecue'},
+  {slug:'cafe',icon:'cup',cap:'At a café'}
+];
+var RELS=[
+  {id:'friend',name:'Friend',slug:'friends',icon:'people'},
+  {id:'colleague',name:'Colleague',slug:'colleagues',icon:'office'},
+  {id:'classmate',name:'Former classmate',slug:'classmates',icon:'cap'},
+  {id:'roommate',name:'Roommate',slug:'roommates',icon:'home'}
+];
+/* TEACHER-CREATED situations (slide 2) */
+var SITS=[
+  {t:'We work for the same company.',r:'colleague',a:'Colleague'},
+  {t:'We studied at the same university five years ago.',r:'classmate',a:'Former classmate'},
+  {t:'We share an apartment.',r:'roommate',a:'Roommate'},
+  {t:'We often hang out at weekends.',r:'friend',a:'Friend (most likely)'},
+  {t:'We worked on the same team last year.',r:'colleague',a:'Former colleague'},
+  {t:'We lived in the same room during college.',r:'roommate',a:'Former roommate'}
+];
+var FINAL_Q='How would you introduce your colleague to your best friend?';
+
+/* VOCABULARY (slides 9–18). Examples are teacher-created. core = productive use today. */
+var VOCAB=[
+  {e:'I’d like you to <em>meet</em>…',say:"I'd like you to meet my colleague, Anna.",slug:'handshake',icon:'hand',core:1,
+   form:['would like','+ person','+ to-infinitive'],m:'Introducing someone to another person.',vi:'Anh/chị muốn giới thiệu bạn với…',
+   ex:'I’d like you to meet my colleague, Anna.',ccq:'Can you use this at a business meeting?',ca:'Yes.'},
+  {e:'This is a good friend <em>of mine</em>.',say:'This is a good friend of mine from university.',slug:'friends',icon:'people',core:0,
+   form:['a friend','of','+ possessive pronoun'],m:'Introducing someone you know well.',vi:'Đây là một người bạn thân của tôi.',
+   ex:'This is a good friend of mine from university.',ccq:'Is this person a stranger?',ca:'No.'},
+  {e:'Have I <em>introduced</em> you to…?',say:'Have I introduced you to my manager, David?',slug:'party',icon:'party',core:1,
+   form:['Have','+ subject','+ past participle'],m:'Checking whether two people have been introduced before.',vi:'Tôi đã giới thiệu bạn với… chưa?',
+   ex:'Have I introduced you to my manager, David?',ccq:'Am I sure you have met before?',ca:'No.'},
+  {e:'We <em>used to</em>…',say:'We used to work together.',slug:'classmates',icon:'cap',core:0,
+   form:['used to','+ base verb'],m:'Describing a past habit or situation that is no longer true.',vi:'Chúng tôi từng…',
+   ex:'We used to work together.',ccq:'Do we necessarily work together now?',ca:'No.'},
+  {e:'Nice to <em>meet</em> you.',say:'Nice to meet you, Sarah!',slug:'greeting',icon:'hand',core:1,
+   form:['Nice','to meet','you'],m:'Greeting someone for the first time.',vi:'Rất vui được gặp bạn.',
+   ex:'Nice to meet you, Sarah!',ccq:'Is this normally used for someone you meet every day?',ca:'No.'},
+  {e:'I’ve <em>heard a lot</em> about you.',say:"I've heard a lot about you from James.",slug:'cafe',icon:'cup',core:1,
+   form:['have heard','a lot about','+ person'],m:'Someone has already told you about this person.',vi:'Tôi đã nghe kể nhiều về bạn.',
+   ex:'I’ve heard a lot about you from James.',ccq:'Must I have met this person before?',ca:'No.'},
+  {e:'It’s great to <em>finally</em> meet you.',say:"It's great to finally meet you in person.",slug:'hug',icon:'heart',core:0,
+   form:['It’s great','to + verb'],m:'Expressing happiness about meeting someone you have wanted to meet.',vi:'Thật vui vì cuối cùng cũng được gặp bạn.',
+   ex:'It’s great to finally meet you in person.',ccq:'Have I probably been expecting this meeting?',ca:'Yes.'},
+  {e:'Put a <em>face</em> to the name.',say:"It's nice to finally put a face to the name.",slug:'videocall',icon:'video',core:0,
+   form:['put a face','to the name'],m:'Seeing someone whose name you already know.',vi:'Cuối cùng cũng biết mặt người từng nghe tên.',
+   ex:'It’s nice to finally put a face to the name.',ccq:'Did I know their name before seeing them?',ca:'Yes.'},
+  {e:'Keep in <em>touch</em>.',say:"Let's keep in touch after the party.",slug:'phone',icon:'phone',core:1,
+   form:['keep in touch','with','+ person'],m:'Continue communicating with someone.',vi:'Giữ liên lạc.',
+   ex:'Let’s keep in touch after the party.',ccq:'Will we try to communicate again?',ca:'Yes.'},
+  {e:'<em>Click</em> with someone.',say:'We clicked right away!',slug:'dinner',icon:'people',core:1,
+   form:['click','with','+ person'],m:'Quickly feel comfortable and get along with someone.',vi:'Hợp cạ với ai đó.',
+   ex:'We clicked right away!',ccq:'Does talking to this person feel natural?',ca:'Yes.'}
+];
+
+/* TEACHER-CREATED gap-fill (slides 19–20). a = index of the right option. */
+var MCQ=[
+  {s:'Everyone, ___ my new colleague, Emma.',o:['I’d like you to meet','I’ve heard a lot about','Let’s keep in touch'],a:0},
+  {s:'<b>A:</b> This is my friend, Daniel.<br><b>B:</b> Hi, Daniel! ___',o:['Have I introduced you to?','Nice to meet you.','We used to.'],a:1},
+  {s:'<b>A:</b> How do you know each other?<br><b>B:</b> ___ work at the same company.',o:['We’ve heard about','We clicked','We used to'],a:2},
+  {s:'<b>A:</b> Hi, I’m Lucy. James is my brother.<br><b>B:</b> Oh, ___ from James!',o:['I’ve heard a lot about you','I’d like you to meet','I used to meet you'],a:0},
+  {s:'It was lovely meeting you. Let’s ___!',o:['put a face','keep in touch','introduce you'],a:1},
+  {s:'We met at a party and had so much in common. We ___ right away.',o:['introduced','kept in touch','clicked'],a:2}
+];
+
+/* TEACHER-CREATED builder (slide 23) */
+var NAMES=[['Anna','She','she'],['David','He','he'],['Lucy','She','she'],['James','He','he'],['Peter','He','he']];
+var RELS2=[
+  {t:'We used to study together.',who:'an old classmate of mine'},
+  {t:'We work at the same company.',who:'my colleague'},
+  {t:'We used to share an apartment.',who:'my old roommate'},
+  {t:'We met through a friend.',who:'a good friend of mine'},
+  {t:'We used to work together.',who:'a former colleague of mine'}
+];
+var INTS=[['travelling','go travelling'],['badminton','play badminton'],['cooking','cook'],['photography','take photos'],['watching films','watch films']];
+
+/* ROLE PLAYS (slides 24–27) */
+var RP=[
+  {slug:'party',icon:'party',n:1,title:'The House Party',src:'Adapted from textbook p.13 · Situation #2',tb:1,
+   a:'You are hosting a party. Introduce your university friend to your favourite colleague. Explain how you know them.',
+   b:'You are the host’s colleague. You enjoy travelling and trying new restaurants.',
+   c:'You are the host’s university friend. You recently returned from a holiday in Thailand.',
+   m:'Find a shared interest and arrange a future activity.'},
+  {slug:'office',icon:'office',n:2,title:'The First Day at Work',src:'Teacher-created',
+   a:'Introduce a new employee to an experienced colleague.',
+   b:'You are a new employee. You used to work in customer service.',
+   c:'You are an experienced colleague. You also used to work in customer service.',
+   m:'Build rapport and arrange a lunch or coffee break.'},
+  {slug:'cafe',icon:'cup',n:3,title:'The Coffee Shop Reunion',src:'Adapted from textbook p.13 · Situation #1',tb:1,
+   a:'Introduce an old classmate to your colleague.',
+   b:'You are the old classmate. You recently moved back to the city and you enjoy photography.',
+   c:'You are the colleague. You enjoy photography and exploring new places.',
+   m:'Find a connection and suggest keeping in touch.'},
+  {slug:'badminton',icon:'shuttle',n:4,title:'The Badminton Club',src:'Teacher-created',
+   a:'Introduce a new member of your badminton club to another member.',
+   b:'You are the new member. You used to play badminton at university.',
+   c:'You are a club member. You play badminton twice a week and you want a practice partner.',
+   m:'Arrange a future badminton session.'}
+];
+var OBS=['Introduces someone naturally','Explains the relationship','Greets appropriately','Finds a common interest','Asks a follow-up question','Uses target expressions'];
+
+/* POST-CLASS (slide 29) */
+var MATCH=[['Introduce a colleague','I’d like you to meet…'],['Know a name but not a face','Put a face to the name.'],['Stay connected','Keep in touch.'],['Immediately get along','Click with someone.'],['Explain a past relationship','We used to…'],['Someone told you about a person','I’ve heard a lot about you.']];
+var UNSCR=[['meet','I’d','you','like','Anna','to','I’d like you to meet Anna.'],['together','used','work','we','to','We used to work together.'],['about','heard','you','I’ve','lot','a','I’ve heard a lot about you.'],['touch','keep','let’s','in','Let’s keep in touch.'],['away','clicked','right','we','We clicked right away.']];
+
+/* ===========================================
+   BUILD SLIDES FROM DATA
+   =========================================== */
+var TIME='<span class="time" data-time="%"></span>';
+(function(){
+  var h='';
+  VOCAB.forEach(function(v,i){
+    var plain=v.e.replace(/<[^>]+>/g,'');
+    var notes='VOCABULARY · 15–25 min (about 1 min per card). Expression '+(i+1)+' of 10 – '+(v.core?'CORE: students should USE this today.':'Recognise: students should understand it; productive use is a bonus.')+
+      '\nMeaning–Form–Use: 1) Show the photo and the example. Ask: What is happening? What does it mean? 2) Elicit the meaning, THEN tap Meaning (key 1). 3) Only after the meaning is clear, tap Tiếng Việt (key 2). 4) Ask the CCQ; students answer before you tap (key 3).'+
+      '\nCCQ: '+v.ccq+' → '+v.ca+'\nForm: '+v.form.join(' ')+'\nExample is TEACHER-CREATED. Ask one student to make their own example.'+
+      (i===0?'\nCommon error: I\'d like you meet Anna → I\'d like you TO meet Anna.':'')+
+      (i===1?'\nCommon error: a good friend of me → a good friend of MINE.':'')+
+      (i===3?'\nCommon error: We used to worked together → We used to WORK together.':'')+
+      (i===4?'\nCommon error: Nice to meet with you → Nice to meet you.':'')+
+      (i===8?'\nTextbook collocation: keep in contact. Keep in touch is the more natural everyday alternative. Common error: Keep contact with me → Keep in touch with me.':'')+
+      (i===9?'\nFrom the textbook Slang & Idioms (p.15): click = to quickly get along well with someone.':'');
+    h+='<section class="slide" data-label="Vocabulary '+(i+1)+': '+esc(plain)+'" data-notes="'+esc(notes)+'"><div class="vc">'+
+      '<div class="ph" data-ph="'+v.slug+'" data-icon-fb="'+v.icon+'"><span class="count">Expression '+(i+1)+' / 10</span><span class="use '+(v.core?'core':'rec')+'">'+(v.core?'Use it today':'Recognise it')+'</span></div>'+
+      '<div class="vbody"><div class="vtop rv d1"><div class="tags"><span class="tag">Vocabulary</span><span class="src tc">Example: teacher-created</span></div>'+TIME.replace('%','10 min')+'</div>'+
+      '<h2 class="expr rv d2">'+v.e+'</h2>'+
+      '<div class="vrow rv d2"><button class="btn sm dark" data-say="'+esc(v.say)+'">'+svg('speaker',2)+'Listen</button><span class="form">'+v.form.map(function(f,j){return '<span'+(j===0?' class="y"':'')+'>'+f+'</span>'}).join('<i>·</i>')+'</span></div>'+
+      '<div class="vex rv d3"><span class="kicker">Example</span><p>'+v.ex+'</p></div>'+
+      '<button class="card vrev tap rv d4"><span class="lbl">Meaning<span class="key">1</span></span><span class="body">'+v.m+'</span><span class="hint">What does it mean? Tap after you guess</span></button>'+
+      '<button class="card vrev vi tap rv d4"><span class="lbl">Tiếng Việt<span class="key">2</span></span><span class="body">'+v.vi+'</span><span class="hint">Hidden until the meaning is clear</span></button>'+
+      '<button class="card vrev tap rv d5"><span class="lbl">Check<span class="key">3</span></span><span class="q">'+v.ccq+'</span><span class="ans">'+v.ca+'</span><span class="hint">Answer, then tap</span></button>'+
+      '</div></div></section>';
+  });
+  [0,1].forEach(function(p){
+    var qs=MCQ.slice(p*3,p*3+3);
+    var notes='CONTROLLED PRACTICE · '+(p?'27.5–30':'25–27.5')+' min. TEACHER-CREATED mini-dialogues.'+
+      '\nStudents decide alone first, then compare with a partner. Tap an option to check it (green = right, red = try again), or press 1–3 to show each answer.'+
+      '\nAnswer key (all six): 1A, 2B, 3C, 4A, 5B, 6C.'+
+      (p?'\n4 A – I\'ve heard a lot about you. 5 B – keep in touch. 6 C – clicked.\nIf time is short, do these orally and protect the role-play time.':'\n1 A – I\'d like you to meet. 2 B – Nice to meet you. 3 C – We used to.');
+    h+='<section class="slide s-mcq" data-label="Complete the conversation ('+(p+1)+'/2)" data-notes="'+esc(notes)+'"><div class="fr">'+
+      '<div class="head"><div><div class="tags rv d1"><span class="tag">Practice</span><span class="src tc">Teacher-created</span><span class="chip">Part '+(p+1)+' / 2</span></div><h2 class="t rv d2" style="white-space:nowrap">Complete the <em>conversation</em></h2></div>'+
+      '<div class="actions" style="margin-bottom:12px"><span class="score rv d1" data-score>0 / 3</span>'+TIME.replace('%','5 min')+'</div></div>'+
+      '<div class="mcq">'+qs.map(function(q,j){var n=p*3+j+1;
+        return '<div class="card mq rv d'+(j+2)+'" data-a="'+q.a+'"><div class="stem"><span class="disc">'+n+'</span><span>'+q.s.replace('___','<span class="gap" data-gap>&nbsp;</span>')+'</span></div>'+
+        '<button class="show tap">Answer</button><div class="ops">'+q.o.map(function(o,k){return '<button class="mo" data-k="'+k+'"><b>'+'ABC'[k]+'</b>'+o+'</button>'}).join('')+'</div></div>'}).join('')+
+      '</div></div></section>';
+  });
+  $('#slot-vocab').outerHTML=h;
+
+  var r='';
+  RP.forEach(function(s,i){
+    var notes='ROLE-PLAY · 40–55 min total (15 min). Scenario '+s.n+' of 4. '+(s.tb?s.src.toUpperCase()+' (situation changed for adult learners).':'TEACHER-CREATED.')+
+      (i===0?'\nPLAN: 2 min assign roles + prepare → Round 1 (this scenario, 4 min incl. observer feedback) → Round 2 (another scenario, roles rotated, 4 min) → Round 3 (no preparation, 3 min) → 2 min teacher feedback and correction. Do not try all four unless there is time.':'')+
+      '\nTap each role card (or press 1–3) to reveal it – give each student ONLY their own role. Students must talk to discover the shared interest; they should not read the cards aloud.'+
+      '\nPress T for the 4-minute timer. Use delayed error correction: note errors, correct at the end.'+
+      '\nClass size: 4 = three speakers + one observer (Observer checklist button); 3 = one role each; 2 = you play C; 1 = student is A, you switch between B and C.'+
+      '\nFour-step framework: Introduce → Explain the relationship → Respond warmly → Make a connection.'+
+      '\nWeaker learners: keep the expression bank (slides 9–18) on paper. Stronger learners: make the introduction more formal (manager) or more casual (old friend).';
+    r+='<section class="slide s-rp" data-label="Role-play '+s.n+': '+esc(s.title)+'" data-notes="'+esc(notes)+'"><div class="rp">'+
+      '<div class="ph" data-ph="'+s.slug+'" data-icon-fb="'+s.icon+'"><div class="scen"><span class="k">Scenario '+s.n+' / 4</span><h2>'+s.title+'</h2><span class="src '+(s.tb?'tb':'tc')+'" style="align-self:flex-start">'+s.src+'</span></div></div>'+
+      '<div class="rpbody"><div class="head"><div><div class="tags rv d1"><span class="tag">Role-play</span></div><h2 class="t rv d2" style="font-size:64px;white-space:nowrap">Make the <em>introduction</em></h2></div>'+
+      '<div class="actions" style="margin-bottom:12px;flex-wrap:nowrap"><button class="btn sm rv d1" data-do="obs" style="white-space:nowrap">Observer checklist</button><button class="timer rv d1" data-sec="240">'+svg('timer',2.4)+'<span>4:00</span></button></div></div>'+
+      '<div class="roles">'+
+        [['A','The introducer',s.a],['B','Guest 1',s.b],['C','Guest 2',s.c]].map(function(x,k){
+          return '<button class="card role tap rv d'+(k+2)+'"><span class="disc'+(k===0?'':' ink')+'">'+x[0]+'</span><div><h3>Role '+x[0]+' <span>· '+x[1]+'</span></h3><p>'+x[2]+'</p><div class="hint">Tap to reveal this role only</div></div></button>'}).join('')+
+      '</div><div class="mission rv d5"><b>Mission</b><span>'+s.m+'</span></div>'+
+      '<div class="obs" data-obs><h3>Observer checklist</h3>'+OBS.map(function(o){return '<button class="ci"><span class="box">'+svg('check',3)+'</span>'+o+'</button>'}).join('')+
+      '<div class="foot"><span data-obs-n>0 / 6</span><button class="btn sm" data-do="obsreset">Clear</button></div></div>'+
+      '</div></div></section>';
+  });
+  $('#slot-rp').outerHTML=r;
+})();
+
+/* fill photos, icons, times */
+$('[data-collage]').innerHTML=COLLAGE.map(function(c){return '<figure class="ph">'+ph(c.slug,c.icon)+'<figcaption>'+c.cap+'</figcaption></figure>'}).join('');
+$('[data-rels]').innerHTML=RELS.map(function(c,i){return '<button class="card rel" data-rel="'+c.id+'"><span class="badge">Answer</span><div class="ph">'+ph(c.slug,c.icon)+'</div><div class="lab"><span class="disc">'+(i+1)+'</span>'+c.name+'</div></button>'}).join('');
+$$('[data-ph]').forEach(function(e){e.insertAdjacentHTML('afterbegin',ph(e.dataset.ph,e.dataset.iconFb||'people'))});
+$$('[data-icon]').forEach(function(e){e.innerHTML=svg(e.dataset.icon,2)});
+$$('[data-time]').forEach(function(e){e.innerHTML=svg('timer',2.4)+e.dataset.time});
+$$('.say').forEach(function(b){b.innerHTML=svg('speaker',2)});
+$('[data-match]').innerHTML=MATCH.map(function(m){return '<div><span>'+m[0]+'</span><span class="ar">→</span><span class="x" data-x="'+esc(m[1])+'"></span></div>'}).join('');
+$('[data-unscr]').innerHTML=UNSCR.map(function(u,i){var w=u.slice(0,-1);return '<div class="us"><span class="n">'+(i+1)+'</span>'+w.map(function(x){return '<span>'+x+'</span>'}).join('')+'<span class="ans" hidden>'+u[u.length-1]+'</span></div>'}).join('');
+
+/* STAGE SCALING */
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')'}
+  addEventListener('resize',fit);fit();
+})();
+function onReset(s,fn){s.addEventListener('deck-reset',fn)}
+
+/* ===========================================
+   SLIDE WIDGETS
+   =========================================== */
+/* Listen buttons: browser speech (synthetic) */
+(function(){
+  var voice=null;
+  function pickVoice(){if(!window.speechSynthesis)return;var vs=speechSynthesis.getVoices();voice=vs.filter(function(v){return /en-GB/i.test(v.lang)})[0]||vs.filter(function(v){return /^en/i.test(v.lang)})[0]||null}
+  if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+  $$('[data-say]').forEach(function(b){b.addEventListener('click',function(e){
+    e.stopPropagation();if(!window.speechSynthesis)return;speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='en-GB';u.rate=.9;if(voice)u.voice=voice;
+    b.classList.add('on');u.onend=u.onerror=function(){b.classList.remove('on')};speechSynthesis.speak(u);
+  })});
+})();
+
+/* 02: situations + relationship cards */
+(function(){
+  var s=$('#s-who'),order=[0,1,2,3,4,5],i=0,shown=false;
+  var cards=$$('[data-rel]',s);
+  function paint(){
+    var fin=i>=order.length,it=fin?null:SITS[order[i]];
+    var p=$('[data-sit]',s);p.textContent=fin?FINAL_Q:it.t;p.classList.toggle('qn',fin);
+    $('[data-sit-n]',s).textContent=fin?'Your turn':'Situation '+(i+1)+' / '+order.length+(i===0?' · model':'');
+    $('[data-sit-a]',s).textContent=(!fin&&shown)?'→ '+it.a:'';
+    $('[data-do=answer]',s).style.visibility=fin?'hidden':'visible';
+    cards.forEach(function(c){c.classList.toggle('ans',!fin&&shown&&c.dataset.rel===it.r);if(!fin&&shown&&c.dataset.rel===it.r)$('.badge',c).textContent=it.a})
+  }
+  function go(n){i=Math.max(0,Math.min(order.length,n));shown=false;cards.forEach(function(c){c.classList.remove('pick')});paint()}
+  $('[data-do=next]',s).onclick=function(){go(i+1)};
+  $('[data-do=back]',s).onclick=function(){go(i-1)};
+  $('[data-do=answer]',s).onclick=function(){shown=!shown;paint()};
+  $('[data-do=shuffle]',s).onclick=function(){var r=[1,2,3,4,5];for(var k=r.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=r[k];r[k]=r[j];r[j]=t}order=[0].concat(r);go(0)};
+  cards.forEach(function(c){c.onclick=function(){var on=!c.classList.contains('pick');cards.forEach(function(x){x.classList.remove('pick')});c.classList.toggle('pick',on)}});
+  s.answer=function(){if(i<order.length){shown=!shown;paint()}};
+  onReset(s,function(){order=[0,1,2,3,4,5];go(0)});go(0);
+})();
+
+/* 05–06: highlight introduction language (H) */
+$$('#s-d1,#s-d2').forEach(function(s){s.highlight=function(){s.classList.toggle('notice-on')};onReset(s,function(){s.classList.remove('notice-on')})});
+
+/* 19–20: multiple choice with self-check */
+$$('.s-mcq').forEach(function(s){
+  var qs=$$('.mq',s),out=$('[data-score]',s);
+  function score(){out.textContent=qs.filter(function(q){return q.done}).length+' / '+qs.length+' solved'}
+  function solve(q){var a=+q.dataset.a;q.done=true;$$('.mo',q).forEach(function(o){o.classList.toggle('ok',+o.dataset.k===a)});$('[data-gap]',q).textContent=$$('.mo',q)[a].lastChild.textContent;score()}
+  function clear(q){q.done=false;$$('.mo',q).forEach(function(o){o.classList.remove('ok','no')});$('[data-gap]',q).innerHTML='&nbsp;'}
+  qs.forEach(function(q){
+    var a=+q.dataset.a,show=$('.show',q);
+    $$('.mo',q).forEach(function(o){o.onclick=function(){if(+o.dataset.k===a){solve(q);show.classList.add('open')}else o.classList.add('no')}});
+    show.addEventListener('deck-toggle',function(){if(show.classList.contains('open'))solve(q);else{clear(q);score()}});
+  });
+  onReset(s,function(){qs.forEach(clear);score()});score();
+});
+
+/* 23: build your introduction */
+(function(){
+  var s=$('#s-build'),sel={name:0,rel:0,int:0};
+  var lists={name:NAMES.map(function(n){return n[0]}),rel:RELS2.map(function(r){return r.t}),int:INTS.map(function(x){return x[0]})};
+  Object.keys(lists).forEach(function(k){
+    $('[data-col='+k+']',s).insertAdjacentHTML('beforeend',lists[k].map(function(t,i){return '<button class="pick" data-k="'+k+'" data-i="'+i+'">'+t+'</button>'}).join(''));
+  });
+  function v(t){return '<span class="v">'+t+'</span>'}
+  function f(t){return '<span class="fx">'+t+'</span>'}
+  function paint(){
+    $$('.pick',s).forEach(function(b){b.classList.toggle('sel',sel[b.dataset.k]===+b.dataset.i)});
+    var n=NAMES[sel.name],r=RELS2[sel.rel],it=INTS[sel.int];
+    $('[data-script]',s).innerHTML=
+      '<div class="sl"><span class="disc">A</span><p><small>The introducer</small>'+f('I’d like you to meet')+' '+v(n[0])+'. '+f(n[1]+' is')+' '+v(r.who)+'. '+v(r.t)+' '+f('I think you both enjoy')+' '+v(it[0])+'.</p></div>'+
+      '<div class="sl"><span class="disc ink">B</span><p><small>The new acquaintance</small>'+f('Nice to meet you! I’ve heard a lot about you. So, do you often')+' '+v(it[1])+'?</p></div>'+
+      '<div class="sl"><span class="disc ink">C</span><p><small>The guest ('+n[0]+')</small>'+f('It’s great to finally meet you. Yes, I really enjoy')+' '+v(it[0])+'. '+f('How about you?')+'</p></div>';
+  }
+  s.addEventListener('click',function(e){var b=e.target.closest('.pick');if(!b)return;sel[b.dataset.k]=+b.dataset.i;paint()});
+  $('[data-do=random]',s).onclick=function(){sel={name:Math.floor(Math.random()*5),rel:Math.floor(Math.random()*5),int:Math.floor(Math.random()*5)};paint()};
+  var fb=$('[data-do=frames]',s);
+  fb.onclick=function(){s.classList.toggle('no-frames');fb.textContent=s.classList.contains('no-frames')?'Show frames':'Hide frames'};
+  onReset(s,function(){sel={name:0,rel:0,int:0};s.classList.remove('no-frames');fb.textContent='Hide frames';paint()});
+  paint();
+})();
+
+/* 24–27: observer checklist */
+$$('.s-rp').forEach(function(s){
+  var box=$('[data-obs]',s),items=$$('.ci',box),out=$('[data-obs-n]',box);
+  function count(){out.textContent=items.filter(function(i){return i.classList.contains('on')}).length+' / 6 checked'}
+  items.forEach(function(i){i.onclick=function(){i.classList.toggle('on');count()}});
+  $('[data-do=obs]',s).onclick=function(){box.classList.toggle('show')};
+  $('[data-do=obsreset]',box).onclick=function(){items.forEach(function(i){i.classList.remove('on')});count()};
+  onReset(s,function(){items.forEach(function(i){i.classList.remove('on')});box.classList.remove('show');count()});count();
+});
+
+/* 29: homework answers */
+(function(){
+  var b=$('[data-do=hwans]');
+  b.addEventListener('deck-toggle',function(){var on=b.classList.contains('open');b.textContent=on?'Hide answers':'Show answers';
+    $$('#s-hw .x').forEach(function(x){x.textContent=on?x.dataset.x:'';x.classList.toggle('r',on)});
+    $$('#s-hw .us .ans').forEach(function(a){a.hidden=!on});});
+})();
+
+/* ===========================================
+   DECK ENGINE: navigation, reveals, timers, notes
+   =========================================== */
+(function(){
+  var slides=$$('.slide'),cur=0;
+  var count=$('#count'),progress=$('#progress');
+  var notes=$('#notes'),notesText=$('#notesText'),notesTitle=$('#notesTitle');
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    if(window.speechSynthesis)speechSynthesis.cancel();
+    slides[cur].classList.remove('active','visible');
+    $$('.timer.run',slides[cur]).forEach(function(t){t.toggle()});
+    cur=i;var s=slides[cur];
+    s.classList.add('active');
+    void s.offsetWidth;setTimeout(function(){if(slides[cur]===s)s.classList.add('visible')},30);
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    notesTitle.textContent=(cur+1)+' · '+(s.dataset.label||'');
+    notesText.textContent=s.dataset.notes||'';
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+  function toggle(el,force){
+    var open=typeof force==='boolean'?force:!el.classList.contains('open');
+    el.classList.toggle('open',open);el.setAttribute('aria-pressed',open);
+    el.dispatchEvent(new Event('deck-toggle'));
+  }
+  $$('.tap').forEach(function(el){el.setAttribute('aria-pressed','false');el.addEventListener('click',function(){toggle(el)})});
+
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  $$('.timer').forEach(function(t){
+    t.label=t.lastElementChild;
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){t.left--;t.label.textContent=fmt(t.left);if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done')}},1000);
+    };
+    t.reset();t.addEventListener('click',t.toggle);
+  });
+  function resetSlide(s){
+    $$('.tap',s).forEach(function(el){toggle(el,false)});
+    $$('.timer',s).forEach(function(t){t.reset()});
+    s.dispatchEvent(new Event('deck-reset'));
+  }
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))){if(e.key==='Escape')tg.blur();return}
+    var k=e.key,s=slides[cur];
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=$$('.tap',s)[+k-1];if(t)toggle(t)}
+    else if(k==='a'||k==='A'){if(s.answer)s.answer()}
+    else if(k==='h'||k==='H'){if(s.highlight)s.highlight()}
+    else if(k==='r'||k==='R')resetSlide(s);
+    else if(k==='t'||k==='T'){var tm=$('.timer',s);if(tm)tm.toggle()}
+    else if(k==='n'||k==='N')notes.hidden=!notes.hidden;
+    else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  });
+  $('#prev').onclick=function(){show(cur-1)};
+  $('#next').onclick=function(){show(cur+1)};
+  $('#notesBtn').onclick=function(){notes.hidden=!notes.hidden};
+
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,a')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+
+  var controls=$('#controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);wake();
+
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(start>0?start-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>

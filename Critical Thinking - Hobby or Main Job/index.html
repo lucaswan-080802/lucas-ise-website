@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Should Your Hobby Be Your Main Job? · ISE Critical Thinking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   ISE TOKENS (ISE Classroom palette — no blue)
+   =========================================== */
+:root{
+  --ink:#1E201F; --ink2:#454847; --mute:#5E6160; --line:#DCDEDD; --line2:#EAECEB; --panel:#F4F5F5;
+  --yellow:#F6CC16; --yellow-soft:#FCEBA3; --cream:#FFFBEA; --cream2:#FEF6DA; --gold:#B08C06; --gold-dk:#7A6104;
+  --ok:#3E9C5E; --ok-l:#EDF7F0; --bad:#D2483B; --bad-l:#FBEDEB;
+  --stage-bg:#E9EAE9; --slide-bg:#FFFFFF;
+  --ease:cubic-bezier(.16,.84,.44,1);
+  --bar-h:56px;
+}
+
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .bar,.prog,#notes,.tmode{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ===========================================
+   BASE
+   =========================================== */
+*{box-sizing:border-box}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.35}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+textarea{font:inherit;color:var(--ink)}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.deck-viewport{bottom:var(--bar-h)}
+
+.slide{padding:64px 110px 70px;transition:opacity .28s var(--ease)}
+.slide.cover{background:var(--cream)}
+.slide.active .rise{animation:rise .42s var(--ease) both}
+.slide.active .rise.d1{animation-delay:.06s}.slide.active .rise.d2{animation-delay:.12s}.slide.active .rise.d3{animation-delay:.18s}.slide.active .rise.d4{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* Header grammar */
+.tag{display:inline-flex;align-items:center;gap:12px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:26px;letter-spacing:.08em;text-transform:uppercase;padding:9px 22px;border-radius:999px;white-space:nowrap}
+.tag.ink{background:var(--ink);color:var(--yellow)}
+.hdr{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.hdr .right{margin-left:auto;display:flex;gap:12px;align-items:center}
+.ttl{font-size:76px;font-weight:800;line-height:1.08;letter-spacing:-.015em}
+.ttl em{font-style:normal;color:var(--gold)}
+.lead{font-size:40px;line-height:1.4;color:var(--ink2);font-weight:500}
+.hl{background:var(--yellow);padding:0 .18em;border-radius:.18em;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.chip{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 20px;font-size:28px;font-weight:700;color:var(--ink2);white-space:nowrap}
+/* "Teacher-created" marker: content that is not from the worksheet */
+.chip.tc{border-color:var(--gold);color:var(--gold-dk);background:var(--cream)}
+.chip.ws{border-color:var(--ink);color:var(--ink)}
+.chip.time{background:var(--panel);border-color:var(--panel)}
+
+.card{background:#fff;border:2px solid var(--line2);border-radius:36px;box-shadow:0 12px 30px rgba(30,32,31,.08)}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:44px;flex:none}
+.disc.ink{background:var(--ink);color:var(--yellow)}
+.band{background:var(--yellow);border-radius:30px;padding:26px 40px;font-size:44px;font-weight:700;display:flex;align-items:center;gap:24px}
+.band.ink{background:var(--ink);color:#fff}
+.band.ink b{color:var(--yellow)}
+
+/* Buttons inside slides */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-weight:700;font-size:28px;padding:14px 28px;border-radius:999px;transition:background .2s,transform .12s}
+.btn:hover{background:var(--ink2)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--ink);border:3px solid var(--ink)}
+.btn.ghost:hover{background:var(--cream2)}
+.btn.y{background:var(--yellow);color:var(--ink)}
+.btn.y:hover{background:#F9D84E}
+.btn:disabled{opacity:.35;cursor:default}
+
+/* Photos with offline fallback */
+.pic{position:relative;overflow:hidden;border-radius:30px;background:var(--cream2)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;max-width:none;max-height:none}
+.pic.off img{visibility:hidden}
+.pic.off::after{content:attr(data-alt);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;font-size:28px;font-weight:700;color:var(--gold-dk)}
+.credit{font-size:22px;color:var(--mute)}
+
+/* Click-to-reveal answer */
+.ra{display:flex;align-items:flex-start;gap:16px}
+.ra-btn{flex:none;background:#fff;border:3px solid var(--ink);border-radius:999px;font-weight:700;font-size:24px;padding:8px 20px;white-space:nowrap}
+.ra-btn:hover{background:var(--cream2)}
+.ra-txt{visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .25s var(--ease),transform .25s var(--ease);font-weight:700;background:var(--cream2);border-left:8px solid var(--yellow);border-radius:14px;padding:8px 20px}
+.ra.open .ra-txt{visibility:visible;opacity:1;transform:none}
+.ra.open .ra-btn{background:var(--yellow);border-color:var(--yellow)}
+.slide:not(.active) .ra-txt,.slide:not(.active) .step{visibility:hidden!important}
+
+/* Step-by-step reveal */
+.step{transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.steps .step:not(.shown){opacity:0;visibility:hidden;transform:translateY(10px)}
+
+/* Teacher-only */
+.t-only{display:none!important}
+body.teacher .t-only{display:flex!important}
+.tkey{background:var(--ok-l);border:3px dashed var(--ok);color:#24603A;border-radius:22px;padding:14px 24px;font-size:28px;font-weight:700;align-items:center;gap:14px}
+
+.sticker{position:absolute;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none}
+
+/* Countdown timer */
+.timer{display:flex;align-items:center;gap:16px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 12px 10px 34px}
+.timer .clk{font-size:52px;font-weight:800;font-variant-numeric:tabular-nums;min-width:3.2em;color:var(--yellow)}
+.timer.end .clk{color:#fff}
+.timer.end{background:var(--bad)}
+.timer button{background:#fff;color:var(--ink);border-radius:999px;font-weight:800;font-size:24px;padding:12px 22px}
+.timer button:hover{background:var(--yellow)}
+
+/* Sentence-starter pills (support for weaker students) */
+.pill{display:block;background:#fff;border:3px solid var(--line);border-radius:999px;padding:12px 30px;font-size:34px;font-weight:600}
+.pill b{font-weight:800}
+.help-box{background:var(--cream);border-radius:30px;padding:26px 32px}
+.help-box h3{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dk);margin-bottom:14px}
+.help-box .pill{margin-bottom:12px}
+.help-box .pill:last-child{margin-bottom:0}
+
+/* ===========================================
+   1 · COVER (split: accountant vs photographer)
+   =========================================== */
+.cover-grid{display:grid;grid-template-columns:1fr 700px;height:100%;margin:-64px -110px -70px}
+.cover-l{padding:70px 90px 70px 110px;display:flex;flex-direction:column;position:relative}
+.cover-l .logo{height:96px;width:auto;align-self:flex-start}
+.cover-l .tag{align-self:flex-start;margin-top:64px}
+.cover-t{font-size:124px;font-weight:800;line-height:1.02;letter-spacing:-.02em;margin-top:28px}
+.cover-t em{font-style:normal;color:var(--gold)}
+.cover-s{font-size:48px;font-weight:500;color:var(--ink2);margin-top:30px;line-height:1.3;max-width:1000px}
+.cover-meta{display:flex;gap:14px;margin-top:auto;padding-left:200px}
+.cover-r{background:var(--yellow);padding:64px 56px;display:flex;flex-direction:column;gap:26px;justify-content:center}
+.cover-r .pic{height:340px;border:8px solid #fff;box-shadow:0 14px 30px rgba(30,32,31,.16)}
+.cover-r .lbl{display:flex;align-items:center;font-weight:800;font-size:30px;letter-spacing:.06em;text-transform:uppercase}
+.cover-r .lbl span{background:#fff;border-radius:999px;padding:6px 20px}
+.cover-r .vs{align-self:center;background:var(--ink);color:var(--yellow);font-weight:800;font-size:34px;border-radius:999px;padding:6px 26px;margin:-10px 0}
+
+/* ===========================================
+   2 · FOUR CORNERS
+   =========================================== */
+.corners{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px}
+.corner{padding:30px 36px 30px 30px;display:grid;grid-template-columns:84px 1fr;gap:26px;align-items:start;position:relative;min-height:236px}
+.corner .who{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dk);margin-bottom:6px}
+.corner q{display:block;font-size:40px;font-weight:700;line-height:1.25;quotes:"“" "”"}
+.corner:nth-child(2),.corner:nth-child(3){background:var(--cream)}
+.tally{position:absolute;right:24px;bottom:20px;display:flex;align-items:center;gap:10px;font-weight:800}
+.tally button{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);font-size:28px;font-weight:800;line-height:1;background:#fff}
+.tally button:hover{border-color:var(--ink)}
+.tally .n{min-width:1.4em;text-align:center;font-size:36px}
+.corner-band{margin-top:30px;justify-content:space-between}
+
+/* ===========================================
+   3–8 · VOCABULARY (one slide per word)
+   =========================================== */
+.voc{display:grid;grid-template-columns:640px 1fr;gap:64px;height:946px}
+.voc-pic{position:relative;height:100%;display:flex;flex-direction:column;gap:10px}
+.voc-pic .pic{flex:1}
+.voc-r{display:flex;flex-direction:column;gap:22px;min-width:0}
+.voc-word{font-size:120px;font-weight:800;line-height:1;letter-spacing:-.02em;margin-top:6px}
+.voc-pron{display:flex;align-items:center;gap:18px;font-size:34px;white-space:nowrap}
+.voc-pron .ipa{font-weight:500;color:var(--ink2)}
+.voc-pron .stress{font-weight:600;color:var(--mute)}
+.voc-pron .stress b{color:var(--ink);font-weight:800;text-decoration:underline 5px var(--yellow);text-underline-offset:8px}
+.listen{display:inline-flex;align-items:center;gap:10px;border:3px solid var(--ink);border-radius:999px;padding:6px 20px;font-weight:700;font-size:26px;background:#fff}
+.listen:hover{background:var(--cream2)}
+.listen svg{width:28px;height:28px}
+.voc-ex{background:var(--panel);border-radius:24px;padding:20px 30px;font-size:40px;font-weight:600;line-height:1.3}
+.voc-ex small{display:block;font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.voc-col{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.voc-col .k{font-weight:800;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.voc-col .chip{color:var(--ink)}
+.mean{border:3px dashed var(--gold);border-radius:24px;padding:20px 30px;min-height:130px;display:flex;align-items:center;gap:22px;background:#fff;text-align:left;width:100%}
+.mean .q{font-size:34px;font-weight:700;color:var(--gold-dk)}
+.mean .a{display:none;font-size:38px;font-weight:700;line-height:1.3}
+.mean .a small{display:block;font-size:28px;font-weight:500;color:var(--mute);margin-top:4px}
+.mean.open{border:3px solid var(--yellow);background:var(--cream)}
+.mean.open .q{display:none}.mean.open .a{display:block}
+.ccq{display:flex;flex-direction:column;gap:12px}
+.ccq .q{font-size:34px;font-weight:700}
+.ccq .q span{display:inline-block;background:var(--ink);color:var(--yellow);font-size:22px;letter-spacing:.12em;padding:4px 14px;border-radius:999px;margin-right:14px;vertical-align:middle}
+.ccq .ra-txt{font-size:32px}
+
+/* ===========================================
+   9 · CAREER PRIORITIES (click to rank)
+   =========================================== */
+.rank{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:40px}
+.rk{padding:40px 40px 44px;display:flex;flex-direction:column;gap:26px;text-align:left;transition:border-color .2s,background .2s,transform .15s;min-height:380px}
+.rk:hover{transform:translateY(-4px)}
+.rk .ic{width:110px;height:110px;border-radius:30px;background:var(--panel);display:grid;place-items:center}
+.rk .ic svg{width:62px;height:62px}
+.rk h3{font-size:50px;font-weight:800;line-height:1.15}
+.rk .num{margin-top:auto;align-self:flex-start;font-size:28px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.rk.on{border:4px solid var(--ink);background:var(--cream)}
+.rk.on .ic{background:var(--yellow)}
+.rk.on .num{background:var(--ink);color:var(--yellow);border-radius:999px;padding:6px 22px}
+.rank-qs{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.rank-qs .band{font-size:40px}
+
+/* ===========================================
+   10 · RETRIEVAL + PHRASES
+   =========================================== */
+.rt{display:grid;grid-template-columns:1fr 640px;gap:56px;margin-top:10px}
+.gaps{display:grid;gap:26px}
+.gap-row{display:grid;grid-template-columns:64px 1fr;gap:22px;align-items:center;font-size:40px;font-weight:500}
+.gap-row .n{width:60px;height:60px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-weight:800;font-size:30px}
+.blank{display:inline-flex;min-width:240px;justify-content:center;border-bottom:6px solid var(--ink);padding:0 14px;font-weight:800;margin:0 6px;line-height:1.2;vertical-align:baseline;color:transparent;transition:background .2s,color .2s}
+.blank.open{color:#24603A;background:var(--ok-l);border-color:var(--ok)}
+.phr{display:flex;flex-direction:column;gap:12px}
+.phr .pill{font-size:32px;padding:10px 28px}
+.oral{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.oral .pill{background:var(--yellow);border-color:var(--yellow);font-size:36px;font-weight:700;border-radius:26px;padding:20px 30px}
+
+/* ===========================================
+   11 · FRAMEWORK
+   =========================================== */
+.fw{display:grid;grid-template-columns:1fr 90px 1fr 90px 1fr;align-items:stretch;margin-top:44px}
+.fw-card{padding:44px 40px;display:flex;flex-direction:column;gap:24px}
+.fw-card .ic{width:110px;height:110px;border-radius:30px;background:var(--yellow);display:grid;place-items:center}
+.fw-card .ic svg{width:64px;height:64px}
+.fw-card h3{font-size:54px;font-weight:800;letter-spacing:.03em}
+.fw-card p{font-size:44px;font-weight:600;line-height:1.3}
+.fw-card.c3{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fw-card.c3 h3{color:var(--yellow)}
+.fw-arrow{display:grid;place-items:center}
+.fw-arrow svg{width:64px;height:64px}
+
+/* ===========================================
+   12 · APPLY FRAMEWORK (worksheet table)
+   =========================================== */
+.scn{display:grid;grid-template-columns:1fr 560px;gap:50px;align-items:center}
+.scn .pic{height:250px}
+.scn p{font-size:48px;font-weight:700;line-height:1.3}
+.wtab{display:grid;gap:16px;margin-top:30px}
+.wrow{display:grid;grid-template-columns:290px 1fr;gap:30px;align-items:start;padding:20px 30px;border-radius:26px;background:var(--panel)}
+.wrow .lab{background:var(--ink);color:var(--yellow);font-weight:800;font-size:28px;letter-spacing:.08em;border-radius:999px;padding:10px 0;text-align:center}
+.wrow .q{font-size:38px;font-weight:700;line-height:1.25}
+.wrow .ra{margin-top:10px}
+.wrow .ra-txt{font-size:31px}
+
+/* ===========================================
+   13 · TWO CLAIMS
+   =========================================== */
+.claims{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px}
+.claim{padding:40px 44px;display:flex;flex-direction:column;gap:24px;position:relative;text-align:left;transition:border-color .25s,background .25s}
+.claim q{font-size:50px;font-weight:800;line-height:1.2;quotes:"“" "”"}
+.claim .verdict{display:none;font-size:32px;font-weight:700;line-height:1.3;border-radius:20px;padding:14px 22px}
+.claim .badge{position:absolute;top:-30px;right:-20px;width:78px;height:78px;border-radius:50%;display:none;place-items:center;font-size:44px;font-weight:800;color:#fff}
+.claims.open .claim .verdict{display:block}
+.claims.open .claim .badge{display:grid}
+.claims.open .claim.weak{background:var(--panel);border-color:var(--panel)}
+.claims.open .claim.weak .verdict{background:#fff;color:var(--bad)}
+.claims.open .claim.weak .badge{background:var(--bad)}
+.claims.open .claim.strong{border:6px solid var(--ok)}
+.claims.open .claim.strong .verdict{background:var(--ok-l);color:#24603A}
+.claims.open .claim.strong .badge{background:var(--ok)}
+.claim-qs{margin-top:44px;display:flex;gap:24px;align-items:center}
+.claim-qs .band{flex:1;font-size:40px}
+
+/* ===========================================
+   14 · ALEX CASE
+   =========================================== */
+.case{display:grid;grid-template-columns:1fr 600px;gap:60px;margin-top:6px}
+.case blockquote{margin:0;font-size:46px;line-height:1.45;font-weight:500;border-left:12px solid var(--yellow);padding:6px 0 6px 40px}
+.case-pics{display:grid;grid-template-rows:1fr auto 1fr;gap:14px;height:800px}
+.case-pics .pic{border:6px solid #fff;box-shadow:0 12px 30px rgba(30,32,31,.14)}
+.case-pics .vs{justify-self:center;background:var(--ink);color:var(--yellow);font-weight:800;font-size:28px;border-radius:999px;padding:4px 22px}
+.case-src{margin-top:30px;display:flex;gap:14px}
+
+/* ===========================================
+   15 · EVIDENCE OR ASSUMPTION (decision table)
+   =========================================== */
+.dt{width:100%;border-collapse:separate;border-spacing:0 14px;margin-top:-6px}
+.dt th{font-size:28px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:14px 26px;background:var(--ink);color:#fff}
+.dt th:first-child{border-radius:20px 0 0 20px;width:300px}
+.dt th:last-child{border-radius:0 20px 20px 0;color:var(--yellow)}
+.dt td{background:var(--panel);padding:18px 26px;font-size:32px;font-weight:600;line-height:1.3;vertical-align:top}
+.dt td:first-child{border-radius:20px 0 0 20px;font-weight:800;font-size:30px;letter-spacing:.06em}
+.dt td:last-child{border-radius:0 20px 20px 0;width:46%;background:var(--cream)}
+.dt td .ra-txt{font-size:30px;background:#fff}
+.dt q{quotes:"“" "”";font-style:italic}
+.big-ask{margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:var(--yellow);border-radius:30px;padding:24px 40px}
+.big-ask p{font-size:44px;font-weight:800;line-height:1.2}
+.big-ask .ra{grid-column:1/3}
+.big-ask .ra-txt{font-size:32px;background:#fff;border-left-color:var(--ink)}
+
+/* ===========================================
+   16 · THREE OPTIONS
+   =========================================== */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:22px}
+.opt{padding:30px 34px;display:flex;flex-direction:column;gap:16px;text-align:left;transition:border-color .2s,background .2s}
+.opt .top{display:flex;align-items:center;gap:20px}
+.opt h3{font-size:38px;font-weight:800;line-height:1.15}
+.opt p{font-size:32px;font-weight:500;line-height:1.3;color:var(--ink2)}
+.opt.on{border:4px solid var(--ink);background:var(--cream)}
+.stems5{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-top:30px}
+.stems5 .pill{font-size:34px}
+.stems5 .pill:last-child{grid-column:1/3;background:var(--yellow);border-color:var(--yellow)}
+.must{margin-top:24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.must .k{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dk)}
+
+/* ===========================================
+   17 · ROLES
+   =========================================== */
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px}
+.role{padding:36px 32px;display:flex;flex-direction:column;gap:18px}
+.role .ic{width:96px;height:96px;border-radius:28px;background:var(--yellow);display:grid;place-items:center}
+.role .ic svg{width:54px;height:54px}
+.role h3{font-size:40px;font-weight:800;line-height:1.1}
+.role p{font-size:30px;font-weight:500;line-height:1.3;color:var(--ink2)}
+.role:nth-child(even){background:var(--cream)}
+.checklist{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.checklist .it{display:flex;align-items:center;gap:16px;font-size:32px;font-weight:700;background:var(--panel);border-radius:22px;padding:18px 24px}
+.checklist .it svg{width:40px;height:40px;flex:none}
+
+/* ===========================================
+   18 · CHALLENGE & DEFEND
+   =========================================== */
+.cd{display:grid;grid-template-columns:1fr 600px;gap:50px;margin-top:6px}
+.cq-list{list-style:none;display:grid;gap:14px;counter-reset:q}
+.cq-list li{counter-increment:q;display:grid;grid-template-columns:64px 1fr;gap:22px;align-items:center;font-size:36px;font-weight:700;line-height:1.25}
+.cq-list li::before{content:counter(q);width:64px;height:64px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:32px}
+.cq-list li.tc-q{background:var(--ink);color:#fff;border-radius:28px;padding:16px 20px;margin-top:8px}
+.cq-list li.tc-q::before{content:"+";background:var(--yellow);color:var(--ink)}
+.cq-list li.tc-q small{display:block;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);font-weight:800}
+.runorder{display:flex;flex-direction:column;gap:12px}
+.ro{display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:center;background:var(--panel);border-radius:22px;padding:14px 22px;font-size:30px;font-weight:600}
+.ro b{font-size:30px;font-weight:800;background:#fff;border-radius:999px;text-align:center;padding:4px 0}
+
+/* ===========================================
+   19 · FEEDBACK (success criteria)
+   =========================================== */
+.crit{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}
+.cr{display:grid;grid-template-columns:96px 1fr;gap:28px;align-items:center;padding:34px 40px}
+.cr .disc{width:96px;height:96px;font-size:48px}
+.cr h3{font-size:46px;font-weight:800;line-height:1.15}
+.cr p{font-size:30px;color:var(--ink2);font-weight:500;margin-top:6px}
+
+/* ===========================================
+   20 · EXIT TICKET
+   =========================================== */
+.exit{display:grid;gap:30px;margin-top:30px;max-width:1500px}
+.ex{background:#fff;border:3px solid var(--line);border-radius:36px;padding:32px 44px}
+.ex .k{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dk)}
+.ex p{font-size:54px;font-weight:800;line-height:1.25;margin-top:8px}
+.ex p i{font-style:normal;color:var(--gold)}
+.ex .line{border-bottom:5px dotted var(--line);height:46px}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px;max-width:1500px}
+.tier{border-radius:28px;padding:22px 30px;font-size:30px;font-weight:600;line-height:1.35}
+.tier b{display:block;font-size:22px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.tier.s{background:var(--cream)}.tier.s b{color:var(--gold-dk)}
+.tier.c{background:var(--ink);color:#fff}.tier.c b{color:var(--yellow)}
+
+/* ===========================================
+   21 · HOMEWORK
+   =========================================== */
+.hw{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px}
+.hw-card{padding:40px 46px;display:flex;flex-direction:column;gap:18px}
+.hw-card svg{width:80px;height:80px}
+.hw-card h3{font-size:46px;font-weight:800;line-height:1.15}
+.hw-card p{font-size:34px;color:var(--ink2);font-weight:500;line-height:1.35}
+.hw-card .pic{height:200px;border-radius:24px}
+.hw-foot{position:absolute;left:110px;right:110px;bottom:50px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.hw-foot img{height:84px;width:auto}
+
+/* ===========================================
+   CONTROL BAR (outside the stage)
+   =========================================== */
+.bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar-h);background:var(--ink);color:#fff;display:flex;align-items:center;gap:6px;padding:0 12px;z-index:50;font-size:15px}
+.bar button{color:#fff;padding:8px 13px;border-radius:10px;font-weight:700;font-size:15px;white-space:nowrap}
+.bar button:hover{background:rgba(255,255,255,.12)}
+.bar button.on{background:var(--yellow);color:var(--ink)}
+.bar .count{font-variant-numeric:tabular-nums;font-weight:700;min-width:4.6em;text-align:center}
+.bar .name{opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:8px}
+.bar .sp{flex:1}
+.bar #clock{font-variant-numeric:tabular-nums}
+.prog{position:fixed;left:0;bottom:var(--bar-h);height:5px;background:var(--yellow);z-index:51;transition:width .25s}
+#notes{position:fixed;right:0;top:0;bottom:var(--bar-h);width:min(500px,94vw);background:#fff;border-left:4px solid var(--ink);box-shadow:-12px 0 30px rgba(0,0,0,.14);padding:24px 26px;overflow:auto;transform:translateX(105%);transition:transform .25s var(--ease);z-index:60;font-size:16px;line-height:1.5}
+#notes.open{transform:none}
+#notes h3{font-size:19px;margin-bottom:6px}
+#notes .time{display:inline-block;background:var(--yellow);border-radius:999px;padding:2px 12px;font-weight:800;font-size:13px;letter-spacing:.06em;margin-bottom:12px}
+#notes p,#notes li{margin-bottom:8px}
+#notes ul,#notes ol{padding-left:20px}
+#notes .key{background:var(--ok-l);border-radius:10px;padding:8px 12px}
+#notes .sup{background:var(--cream);border-radius:10px;padding:8px 12px}
+#notes .help{margin-top:18px;border-top:2px solid var(--line2);padding-top:10px;color:var(--mute);font-size:14px}
+.tmode{position:fixed;top:10px;left:12px;background:var(--yellow);color:var(--ink);font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;z-index:55;letter-spacing:.1em;display:none}
+body.teacher .tmode{display:block}
+@media (max-width:700px){.bar .name,.bar #clock{display:none}.bar button{padding:8px 8px}}
+</style>
+</head>
+<body>
+<div class="tmode">TEACHER MODE</div>
+
+<div class="deck-viewport" id="viewport">
+<div class="deck-stage" id="stage">
+
+<!-- =========================================================
+     1 · COVER
+     ========================================================= -->
+<section class="slide cover" data-title="Title">
+  <div class="cover-grid">
+    <div class="cover-l">
+      <img class="logo" src="assets/logo-ise-lockup.png" alt="ISE — I Study English">
+      <span class="tag rise">Critical thinking</span>
+      <h1 class="cover-t rise d1">Should Your <em>Hobby</em> Be Your Main <em>Job</em>?</h1>
+      <p class="cover-s rise d2">Follow your dreams or protect your financial future?</p>
+      <div class="cover-meta rise d3"><span class="chip">60 minutes</span><span class="chip">B1–B2</span><span class="chip">Speaking &amp; Reasoning</span></div>
+      <img class="sticker" src="assets/khang-15-camera.png" alt="" style="left:96px;bottom:40px;height:170px">
+    </div>
+    <div class="cover-r">
+      <div class="lbl"><span>Secure job</span></div>
+      <div class="pic" data-alt="Accountant at a desk"><img src="img/accountant.jpg" alt="An accountant working at a desk"></div>
+      <div class="vs">or</div>
+      <div class="pic" data-alt="Photographer on location"><img src="img/photographer.jpg" alt="A photographer working outdoors"></div>
+      <div class="lbl" style="justify-content:flex-end"><span>Your passion</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     2 · FOUR CORNERS (worksheet Section 1, verbatim quotes)
+     ========================================================= -->
+<section class="slide" data-title="Four Corners">
+  <div class="hdr"><span class="tag">Warm-up · Four corners</span><span class="chip ws">Worksheet 1</span>
+    <div class="right"><div class="timer" data-timer="120"><span class="clk">2:00</span><button data-t="go">Start</button><button data-t="reset">Reset</button></div></div></div>
+  <h2 class="ttl" style="font-size:66px">Which opinion do you agree with most?</h2>
+  <div class="corners">
+    <div class="card corner rise"><span class="disc">A</span><div><div class="who">Person A</div><q>If you love your work, you’ll never get bored.</q></div>
+      <div class="tally"><button aria-label="Remove one from A" data-d="-1">−</button><span class="n">0</span><button aria-label="Add one to A" data-d="1">+</button></div></div>
+    <div class="card corner rise d1"><span class="disc ink">B</span><div><div class="who">Person B</div><q>A hobby should stay a hobby. Turning it into a job adds too much pressure.</q></div>
+      <div class="tally"><button aria-label="Remove one from B" data-d="-1">−</button><span class="n">0</span><button aria-label="Add one to B" data-d="1">+</button></div></div>
+    <div class="card corner rise d2"><span class="disc ink">C</span><div><div class="who">Person C</div><q>It depends on whether your hobby can provide a stable income.</q></div>
+      <div class="tally"><button aria-label="Remove one from C" data-d="-1">−</button><span class="n">0</span><button aria-label="Add one to C" data-d="1">+</button></div></div>
+    <div class="card corner rise d3"><span class="disc">D</span><div><div class="who">Person D</div><q>I’d rather have a secure job and enjoy my hobby after work.</q></div>
+      <div class="tally"><button aria-label="Remove one from D" data-d="-1">−</button><span class="n">0</span><button aria-label="Add one to D" data-d="1">+</button></div></div>
+  </div>
+  <div class="band corner-band"><span>Move to your corner. Explain why.</span><span style="font-size:32px;font-weight:600">I agree with Person … because …</span></div>
+</section>
+
+<!-- 3–8 · VOCABULARY SLIDES are generated from VOCAB in the script below -->
+<template id="tpl-vocab"></template>
+
+<!-- =========================================================
+     9 · CAREER PRIORITIES
+     ========================================================= -->
+<section class="slide" data-title="Career priorities">
+  <div class="hdr"><span class="tag">Speaking · Rank</span><span class="chip tc">Teacher-created</span>
+    <div class="right"><button class="btn ghost" data-rank-reset>Reset</button></div></div>
+  <h2 class="ttl">Rank these career priorities: <em>1 → 3</em></h2>
+  <div class="rank" id="rank">
+    <button class="card rk rise"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1E201F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><h3>Doing what you love</h3><span class="num">Click to rank</span></button>
+    <button class="card rk rise d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1E201F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span><h3>Having a stable income</h3><span class="num">Click to rank</span></button>
+    <button class="card rk rise d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1E201F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></span><h3>Feeling fulfilled at work</h3><span class="num">Click to rank</span></button>
+  </div>
+  <div class="rank-qs">
+    <div class="band rise d3">Which matters most to you?</div>
+    <div class="band ink rise d4"><span>Would your priorities change if you had <b>children</b>?</span></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     10 · VOCABULARY RETRIEVAL & REASONING PHRASES
+     ========================================================= -->
+<section class="slide" data-title="Retrieval & phrases">
+  <div class="hdr"><span class="tag">Vocabulary check</span><span class="chip tc">Teacher-created</span>
+    <div class="right"><button class="btn y" data-blank-all>Show answers</button></div></div>
+  <div class="rt">
+    <div>
+      <h2 class="ttl" style="font-size:56px;margin-bottom:28px">Complete the sentences orally.</h2>
+      <div class="gaps">
+        <div class="gap-row"><span class="n">1</span><p>My main <button class="blank" aria-label="Gap 1">motivation</button> for working is supporting my family.</p></div>
+        <div class="gap-row"><span class="n">2</span><p>A monthly salary can provide financial <button class="blank" aria-label="Gap 2">stability</button>.</p></div>
+        <div class="gap-row"><span class="n">3</span><p>Helping students gives a teacher a sense of <button class="blank" aria-label="Gap 3">fulfillment</button>.</p></div>
+      </div>
+    </div>
+    <div class="help-box phr">
+      <h3>Useful phrases</h3>
+      <span class="pill"><b>earn</b> a stable income</span>
+      <span class="pill"><b>turn</b> a hobby into a career</span>
+      <span class="pill"><b>take</b> a financial risk</span>
+      <span class="pill"><b>maintain</b> financial stability</span>
+      <span class="pill"><b>make</b> a career change</span>
+    </div>
+  </div>
+  <div class="oral">
+    <span class="pill">One advantage of turning a hobby into a career is…</span>
+    <span class="pill">One financial risk is…</span>
+  </div>
+</section>
+
+<!-- =========================================================
+     11 · THE THREE-PART DECISION FRAMEWORK (worksheet Section 3)
+     ========================================================= -->
+<section class="slide" data-title="Framework">
+  <div class="hdr"><span class="tag">Critical thinking framework</span><span class="chip ws">Worksheet 3</span></div>
+  <h2 class="ttl">A good career decision requires balancing <em>dreams</em> with <em>reality</em>.</h2>
+  <p class="lead" style="margin-top:12px">Ask yourself:</p>
+  <div class="fw">
+    <div class="card fw-card rise">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1E201F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+      <h3>PASSION</h3><p>Do I truly enjoy this activity?</p>
+    </div>
+    <div class="fw-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#B08C06" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg></div>
+    <div class="card fw-card rise d1">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1E201F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></div>
+      <h3>PRACTICALITY</h3><p>Can it realistically support my lifestyle?</p>
+    </div>
+    <div class="fw-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#B08C06" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg></div>
+    <div class="card fw-card c3 rise d2">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1E201F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M12 7v5l3 2"/></svg></div>
+      <h3>SUSTAINABILITY</h3><p>Will I still enjoy it after doing it every day?</p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     12 · APPLY THE FRAMEWORK (worksheet practice table)
+     ========================================================= -->
+<section class="slide" data-title="Apply the framework">
+  <div class="hdr"><span class="tag">Practice · Pairs</span><span class="chip ws">Worksheet 3</span>
+    <div class="right"><div class="timer" data-timer="240"><span class="clk">4:00</span><button data-t="go">Start</button><button data-t="reset">Reset</button></div></div></div>
+  <div class="scn">
+    <p>Someone wants to become a <span class="hl">full-time travel photographer</span>. Complete the table.</p>
+    <div class="pic" data-alt="Travel photographer"><img src="img/travel-photographer.jpg" alt="A travel photographer taking a photo"></div>
+  </div>
+  <div class="wtab">
+    <div class="wrow"><span class="lab">PASSION</span><div><p class="q">What motivates this career choice?</p><div class="ra"><button class="ra-btn">Possible ideas</button><span class="ra-txt">Love of travel and taking photos; freedom; creativity.</span></div></div></div>
+    <div class="wrow"><span class="lab">PRACTICALITY</span><div><p class="q">What challenges might arise?</p><div class="ra"><button class="ra-btn">Possible ideas</button><span class="ra-txt">Finding paying clients; travel and equipment costs; irregular income.</span></div></div></div>
+    <div class="wrow"><span class="lab">SUSTAINABILITY</span><div><p class="q">Will this career remain enjoyable in the long term?</p><div class="ra"><button class="ra-btn">Possible ideas</button><span class="ra-txt">Maybe not: deadlines, demanding clients, time away from home.</span></div></div></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     13 · WHICH CLAIM IS STRONGER? (teacher-created)
+     ========================================================= -->
+<section class="slide" data-title="Stronger claim">
+  <div class="hdr"><span class="tag">Evaluate · Pairs</span><span class="chip tc">Teacher-created claims</span>
+    <div class="right"><div class="timer" data-timer="180"><span class="clk">3:00</span><button data-t="go">Start</button><button data-t="reset">Reset</button></div></div></div>
+  <h2 class="ttl" style="font-size:66px">Which statement is <em>stronger</em>?</h2>
+  <div class="claims" id="claims">
+    <div class="card claim weak"><span class="badge">✗</span><span class="disc">1</span>
+      <q>She loves photography, so she will definitely become successful.</q>
+      <p class="verdict">Assumption: passion alone cannot prove financial success.</p></div>
+    <div class="card claim strong"><span class="badge">✓</span><span class="disc ink">2</span>
+      <q>She should first find out whether clients are willing to pay for her photos.</q>
+      <p class="verdict">Stronger: it names the evidence she needs to collect.</p></div>
+  </div>
+  <div class="claim-qs">
+    <div class="band ink"><span>What information is <b>missing</b>?</span></div>
+    <button class="btn y" data-claims>Reveal</button>
+  </div>
+</section>
+
+<!-- =========================================================
+     14 · ALEX'S CAREER DILEMMA (worksheet Section 4, verbatim)
+     ========================================================= -->
+<section class="slide" data-title="Alex's dilemma">
+  <div class="hdr"><span class="tag">Case study</span><span class="chip ws">Worksheet 4 · original text</span>
+    <div class="right"><button class="listen" data-say-case>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Listen</button></div></div>
+  <div class="case">
+    <div>
+      <h2 class="ttl" style="font-size:70px;margin-bottom:34px">A Difficult Career Choice</h2>
+      <blockquote id="caseText">Alex has worked as an accountant for eight years. Photography has always been his favorite hobby, and recently he has started earning extra income from it. He is now considering leaving his full-time job to become a professional photographer. His family supports his passion but worries about financial stability.</blockquote>
+      <div class="case-src"><span class="chip">You are Alex’s career advisers.</span></div>
+    </div>
+    <div class="case-pics">
+      <div class="pic" data-alt="Accountant at a desk"><img src="img/accountant.jpg" alt="An accountant at a desk"></div>
+      <span class="vs">or</span>
+      <div class="pic" data-alt="Photographer on location"><img src="img/photographer.jpg" alt="A photographer working on location"></div>
+    </div>
+  </div>
+  <img class="sticker" src="assets/khang-07-confused.png" alt="" style="right:690px;top:46px;height:120px">
+</section>
+
+<!-- =========================================================
+     15 · EVIDENCE OR ASSUMPTION?
+     ========================================================= -->
+<section class="slide" data-title="Evidence or assumption?">
+  <div class="hdr"><span class="tag">Evidence or assumption?</span><span class="chip">Facts = the case text only</span></div>
+  <table class="dt">
+    <tr><th>Criterion</th><th>What do we know?</th><th>What do we still need to find out?</th></tr>
+    <tr><td>PASSION</td><td><q>Photography has always been his favorite hobby.</q></td>
+      <td><div class="ra"><button class="ra-btn">Ideas</button><span class="ra-txt">Will he enjoy client demands and editing every day?</span></div></td></tr>
+    <tr><td>PRACTICALITY</td><td><q>…he has started earning extra income from it.</q></td>
+      <td><div class="ra"><button class="ra-btn">Ideas</button><span class="ra-txt">How much does he earn? Can it cover his expenses?</span></div></td></tr>
+    <tr><td>SUSTAINABILITY</td><td><q>His family … worries about financial stability.</q></td>
+      <td><div class="ra"><button class="ra-btn">Ideas</button><span class="ra-txt">Can he find regular clients? Does he have savings?</span></div></td></tr>
+  </table>
+  <div class="big-ask">
+    <p>Does earning extra income mean Alex can earn enough to live on?</p>
+    <span></span>
+    <div class="ra"><button class="ra-btn">Answer</button><span class="ra-txt">No. The case does not tell us his earnings, expenses, savings or client demand.</span></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     16 · THREE CAREER OPTIONS
+     ========================================================= -->
+<section class="slide" data-title="Three options">
+  <div class="hdr"><span class="tag">Groups · Decide</span><span class="chip tc">Teacher-created options</span>
+    <div class="right"><div class="timer" data-timer="300"><span class="clk">5:00</span><button data-t="go">Start</button><button data-t="reset">Reset</button></div></div></div>
+  <h2 class="ttl" style="font-size:60px">What should Alex do? Choose <em>one</em> option.</h2>
+  <div class="opts" id="opts">
+    <button class="card opt"><div class="top"><span class="disc">A</span><h3>Quit immediately</h3></div><p>Quit immediately and become a photographer.</p></button>
+    <button class="card opt"><div class="top"><span class="disc">B</span><h3>Gradual transition</h3></div><p>Keep accounting while gradually building a photography business.</p></button>
+    <button class="card opt"><div class="top"><span class="disc">C</span><h3>Keep the hobby</h3></div><p>Stay an accountant and enjoy photography as a hobby.</p></button>
+  </div>
+  <div class="stems5">
+    <span class="pill">We recommend…</span>
+    <span class="pill">Our strongest reason is…</span>
+    <span class="pill">The case tells us…</span>
+    <span class="pill">One possible risk is…</span>
+    <span class="pill">Alex should first find out…</span>
+  </div>
+  <div class="must"><span class="k">Your group must include</span><span class="chip">2 criteria</span><span class="chip">1 known fact</span><span class="chip">1 uncertainty</span></div>
+</section>
+
+<!-- =========================================================
+     17 · PREPARE YOUR ADVICE (roles)
+     ========================================================= -->
+<section class="slide" data-title="Prepare your advice">
+  <div class="hdr"><span class="tag">Groups · Prepare</span><span class="chip tc">Teacher-created roles</span>
+    <div class="right"><div class="timer" data-timer="240"><span class="clk">4:00</span><button data-t="go">Start</button><button data-t="reset">Reset</button></div></div></div>
+  <h2 class="ttl">You are Alex’s <em>career advisers</em>.</h2>
+  <p class="lead" style="margin-top:12px">Prepare a clear, logical recommendation. Give everyone a role.</p>
+  <div class="roles">
+    <div class="card role rise"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1E201F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></span><h3>Presenter</h3><p>Gives the recommendation and the main reason.</p></div>
+    <div class="card role rise d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1E201F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><h3>Evidence supporter</h3><p>Points to facts from the case text.</p></div>
+    <div class="card role rise d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1E201F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg></span><h3>Risk evaluator</h3><p>Explains one risk and one thing we don’t know.</p></div>
+    <div class="card role rise d3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1E201F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg></span><h3>Question responder</h3><p>Answers the other group’s challenges.</p></div>
+  </div>
+  <div class="checklist">
+    <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="#3E9C5E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>One option</div>
+    <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="#3E9C5E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Two criteria</div>
+    <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="#3E9C5E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A fact from the case</div>
+    <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="#3E9C5E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>One limitation</div>
+  </div>
+</section>
+
+<!-- =========================================================
+     18 · CHALLENGE & DEFEND (worksheet Section 5)
+     ========================================================= -->
+<section class="slide" data-title="Challenge & defend">
+  <div class="hdr"><span class="tag">Challenge &amp; defend</span><span class="chip ws">Worksheet 5</span>
+    <div class="right"><div class="timer" data-timer="420"><span class="clk">7:00</span><button data-t="go">Start</button><button data-t="reset">Reset</button></div></div></div>
+  <h2 class="ttl" style="font-size:60px;margin-bottom:26px">Present your recommendation. Other groups may ask:</h2>
+  <div class="cd">
+    <ol class="cq-list">
+      <li>Which factor influenced your decision the most?</li>
+      <li>What assumptions did your group make?</li>
+      <li>Would your answer change if Alex had young children?</li>
+      <li>Can financial stability be more important than personal fulfillment?</li>
+      <li>What evidence supports your recommendation?</li>
+      <li class="tc-q"><span><small>Teacher-created challenge</small>What new evidence could change your mind?</span></li>
+    </ol>
+    <div class="runorder">
+      <div class="ro"><b>2 min</b>Group A presents · Group B asks</div>
+      <div class="ro"><b>2 min</b>Group B presents · Group A asks</div>
+      <div class="ro"><b>3 min</b>Rebuttals &amp; open questions</div>
+      <div class="help-box" style="margin-top:6px">
+        <h3>Respond</h3>
+        <span class="pill" style="font-size:30px">That’s a fair point, but…</span>
+        <span class="pill" style="font-size:30px">The case says…</span>
+        <span class="pill" style="font-size:30px">We assumed that…</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     19 · FEEDBACK: STRONG REASONING
+     ========================================================= -->
+<section class="slide" data-title="Strong reasoning">
+  <div class="hdr"><span class="tag">Feedback</span><span class="chip tc">Teacher-created criteria</span>
+    <div class="right"><button class="btn y" data-step-next>Reveal next ▸</button><button class="btn ghost" data-step-reset>Reset</button></div></div>
+  <h2 class="ttl">What makes reasoning <em>strong</em>?</h2>
+  <div class="crit steps">
+    <div class="card cr step"><span class="disc">1</span><div><h3>A clear recommendation</h3><p>We recommend option…</p></div></div>
+    <div class="card cr step"><span class="disc">2</span><div><h3>Reasons based on the case</h3><p>The case tells us…</p></div></div>
+    <div class="card cr step"><span class="disc">3</span><div><h3>Consideration of risks</h3><p>One possible risk is…</p></div></div>
+    <div class="card cr step"><span class="disc">4</span><div><h3>Recognition of missing information</h3><p>We still need to find out…</p></div></div>
+  </div>
+  <div class="band ink step-last" style="margin-top:34px"><span>Would <b>you</b> change your recommendation now? Why or why not?</span></div>
+  <img class="sticker" src="assets/khang-10-crown.png" alt="" style="right:110px;bottom:24px;height:120px">
+</section>
+
+<!-- =========================================================
+     20 · EXIT TICKET (individual)
+     ========================================================= -->
+<section class="slide cover" data-title="Exit ticket">
+  <div class="hdr"><span class="tag">Exit ticket · On your own</span>
+    <div class="right"><div class="timer" data-timer="240"><span class="clk">4:00</span><button data-t="go">Start</button><button data-t="reset">Reset</button></div></div></div>
+  <h2 class="ttl">Complete both sentences.</h2>
+  <div class="exit">
+    <div class="ex"><span class="k">1 · Reflection</span><p>Before changing careers, I should…</p><div class="line"></div></div>
+    <div class="ex"><span class="k">2 · Your advice</span><p>My recommendation for Alex is… <i>because</i>… <i>However</i>, …</p><div class="line"></div></div>
+  </div>
+  <div class="tiers">
+    <div class="tier s"><b>Need help?</b>Use a phrase: <i>earn a stable income · take a financial risk · find out whether…</i></div>
+    <div class="tier c"><b>Challenge</b>What evidence would make you change your recommendation?</div>
+  </div>
+  <img class="sticker" src="assets/khang-05-thinking.png" alt="" style="right:100px;bottom:56px;height:150px">
+</section>
+
+<!-- =========================================================
+     21 · HOMEWORK
+     ========================================================= -->
+<section class="slide" data-title="Homework">
+  <div class="hdr"><span class="tag">Homework</span></div>
+  <h2 class="ttl">See you next time!</h2>
+  <div class="hw">
+    <div class="card hw-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#B08C06" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+      <h3>Worksheet Section 7: Vocabulary in Context</h3>
+      <p>Fill the gaps with words from the vocabulary box. One word is not used.</p>
+      <div class="tkey t-only"><span>hobby · fulfillment · stability · income · motivation — <b>passion</b> is not used</span></div>
+    </div>
+    <div class="card hw-card" style="background:var(--cream)">
+      <div class="pic" data-alt="Bakery"><img src="img/bakery.jpg" alt="A baker with fresh bread"></div>
+      <h3>Write 80–100 words <span class="chip tc" style="font-size:22px;vertical-align:middle">Teacher-created</span></h3>
+      <p>Your friend enjoys baking and wants to open a bakery. Would you recommend quitting their current job? Use <b>Passion</b>, <b>Practicality</b> and <b>Sustainability</b>.</p>
+    </div>
+  </div>
+  <div class="hw-foot"><span class="credit" id="photoCredit">Photos: Wikimedia Commons / Flickr (CC licences) — see CREDITS.md</span><img src="assets/logo-ise-lockup.png" alt="ISE"></div>
+</section>
+
+</div>
+</div>
+
+<!-- =========================================================
+     CONTROL BAR + NOTES (outside the 16:9 stage)
+     ========================================================= -->
+<div class="prog" id="prog"></div>
+<nav class="bar" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide">◀ Prev</button>
+  <span class="count" id="count"></span>
+  <button id="next" aria-label="Next slide">Next ▶</button>
+  <span class="name" id="name"></span>
+  <span class="sp"></span>
+  <button id="clock" title="Lesson clock — click to start or pause">Lesson 0:00</button>
+  <button id="tBtn" title="Teacher mode: show answer keys on slides (T)">Teacher</button>
+  <button id="nBtn" title="Teacher notes (N)">Notes</button>
+  <button id="fBtn" title="Fullscreen (F)">Fullscreen</button>
+</nav>
+<aside id="notes" aria-label="Teacher notes"></aside>
+
+<script>
+/* ===========================================
+   HELPERS
+   =========================================== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function say(t){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const SPEAK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+
+/* ===========================================
+   3–8 · VOCABULARY (worksheet IPA + meanings; examples from the lesson plan)
+   =========================================== */
+const VOCAB=[
+  {w:'hobby',ipa:'/ˈhɒbi/',cls:'noun',st:['<b>hob</b>','by'],img:'hobby',alt:'Someone enjoying a hobby',
+   ex:'Photography is my <span class="hl">hobby</span>.',ck:'Collocations',col:['take up a hobby','turn a hobby into a career'],
+   m:'an activity someone enjoys doing in their free time',vi:'sở thích',ccq:'Do you usually do your hobby at work or in your free time?',ca:'In my free time.'},
+  {w:'passion',ipa:'/ˈpæʃn/',cls:'noun',st:['<b>pas</b>','sion'],img:'passion',alt:'Someone absorbed in what they love',
+   ex:'I have a <span class="hl">passion</span> for photography.',ck:'Collocations',col:['a passion for something','follow your passion'],
+   m:'a very strong interest or enthusiasm',vi:'niềm đam mê',ccq:'Is a passion a small interest or a very strong one?',ca:'A very strong one.'},
+  {w:'fulfillment',ipa:'/fʊlˈfɪlmənt/',cls:'noun',st:['ful','<b>fill</b>','ment'],img:'fulfillment',alt:'Volunteers helping others',
+   ex:'Helping others gives me <span class="hl">fulfillment</span>.',ck:'Collocations',col:['a sense of fulfillment','find fulfillment'],
+   m:'the feeling of satisfaction from achieving something meaningful',vi:'cảm giác thỏa mãn, ý nghĩa',ccq:'Is fulfillment about money or about feeling satisfied?',ca:'About feeling satisfied.'},
+  {w:'stability',ipa:'/stəˈbɪləti/',cls:'noun',st:['sta','<b>bil</b>','i','ty'],img:'stability',alt:'A steady, secure situation',
+   ex:'A regular salary gives me financial <span class="hl">stability</span>.',ck:'Collocations',col:['financial stability','job stability'],
+   m:'the condition of being steady and secure',vi:'sự ổn định',ccq:'If your income changes a lot every month, do you have stability?',ca:'No.'},
+  {w:'income',ipa:'/ˈɪnkʌm/',cls:'noun',st:['<b>in</b>','come'],img:'income',alt:'Money and payments',
+   ex:'Freelancers may have an irregular <span class="hl">income</span>.',ck:'Collocations',col:['a stable income','extra income'],
+   m:'money earned from work or business',vi:'thu nhập',ccq:'Is income money you earn or money you spend?',ca:'Money you earn.'},
+  {w:'motivation',ipa:'/ˌməʊtɪˈveɪʃn/',cls:'noun',st:['mo','ti','<b>va</b>','tion'],img:'motivation',alt:'Someone pushing towards a goal',
+   ex:'My <span class="hl">motivation</span> is to do meaningful work.',ck:'Word family',col:['motivate (v)','motivated (adj)','lose motivation'],
+   m:'the reason or desire for doing something',vi:'động lực',ccq:'Does motivation answer the question “Why do you do it?”',ca:'Yes.'}
+];
+$('#tpl-vocab').outerHTML=VOCAB.map((v,i)=>`
+<section class="slide" data-title="Vocabulary: ${v.w}">
+  <div class="voc">
+    <div class="voc-pic"><div class="pic" data-alt="${esc(v.alt)}"><img src="img/${v.img}.jpg" alt="${esc(v.alt)}"></div></div>
+    <div class="voc-r">
+      <div class="hdr" style="margin:0"><span class="tag">Key word ${i+1} / 6</span><span class="chip ws">Worksheet 2</span></div>
+      <h2 class="voc-word rise">${v.w}</h2>
+      <div class="voc-pron"><span class="stress">${v.st.join(' · ')}</span><span class="ipa">${v.ipa}</span><span class="chip">${v.cls}</span><button class="listen" data-say="${v.w}">${SPEAK}Listen</button></div>
+      <div class="voc-ex"><small>Example</small>${v.ex}</div>
+      <div class="voc-col"><span class="k">${v.ck}</span>${v.col.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+      <button class="mean"><span class="q">What does it mean? Guess first, then click.</span><span class="a">${v.m}<small>Tiếng Việt: ${v.vi}</small></span></button>
+      <div class="ccq"><p class="q"><span>CCQ</span>${v.ccq}</p><div class="ra"><button class="ra-btn">Answer</button><span class="ra-txt">${v.ca}</span></div></div>
+    </div>
+  </div>
+</section>`).join('');
+
+/* ===========================================
+   TEACHER NOTES (one per slide, in order) · total 60:00
+   =========================================== */
+const vocNote=(i)=>`<h3>Key word ${i+1} / 6 · ${VOCAB[i].w}</h3><span class="time">${['6:00–6:40','6:40–7:20','7:20–8:00','8:00–8:40','8:40–9:20','9:20–10:00'][i]} · ≈ 40 s</span>
+<ol><li>Show the picture and read the example. Ask: <i>"What do you think it means?"</i></li><li>Students guess, then click the <b>meaning</b> box (worksheet definition).</li><li>Click <b>Listen</b> or model it. Choral drill, then 1–2 students. Stress: ${VOCAB[i].st.join('·').replace(/<\/?b>/g,m=>m==='<b>'?'<u>':'</u>')}.</li><li>Ask the CCQ, then reveal.</li></ol>
+<p class="key">CCQ: ${VOCAB[i].ccq} — ${VOCAB[i].ca}</p>
+${i===5?`<p><b>Check:</b> "Which three words are about feelings, and which are about money?" (passion, fulfillment, motivation vs stability, income). Students must separate <i>enjoyment</i> from <i>income</i> and <i>stability</i>.</p>`:''}`;
+const NOTES=[
+`<h3>1 · Title</h3><span class="time">0:00–0:30</span><p>Read the title and subtitle. Point to the two photos: <i>"A secure job… or your passion?"</i></p><p>Ask for a quick show of hands, no discussion yet: "Who has a hobby they could earn money from?"</p><p><b>Objective (say it):</b> Today we'll decide whether a hobby should become a full-time job, using three criteria, and defend our advice with evidence.</p>`,
+`<h3>2 · Four Corners</h3><span class="time">0:30–6:00 · 5.5 min</span><p><b>Prep:</b> A–D signs in four corners (or students point from seats).</p><ol><li>Read the four opinions (worksheet wording). <b>Model:</b> "I'd go to corner C, because whether a hobby can pay the bills changes everything."</li><li>"Move to the corner you agree with most." Use + / − to count each corner.</li><li>Start the 2-min timer: explain your choice to someone in your corner.</li><li>Invite two students from <b>different</b> corners to respond to each other.</li></ol><p><b>Ask:</b> "Can two people make different career decisions and both be right? Why?"</p><p class="key">Expected: yes — it depends on their situation, money and responsibilities.</p><p><b>Bridge:</b> "Different opinions aren't necessarily wrong. A strong decision needs clear criteria, not just personal preference."</p><p class="sup"><b>Support:</b> "I agree with Person … because …" · <b>Stretch:</b> "What would Person A say to Person D?"</p>`,
+...VOCAB.map((_,i)=>vocNote(i)),
+`<h3>9 · Career priorities</h3><span class="time">10:00–14:00 · 4 min</span><ol><li>Students privately rank the three factors (30 s).</li><li>Pairs compare rankings (2 min). Click a card in the order a volunteer gives to show their ranking.</li><li>Whole class: "Which is your number one?" Then: "Would your answer change if you had children or financial responsibilities?"</li></ol><p class="key">No correct order. Listen for the target words: passion, fulfillment, stability, income.</p><p class="sup"><b>Support:</b> "My number one is … because …" · <b>Stretch:</b> "Can you have all three? What would you sacrifice first?"</p>`,
+`<h3>10 · Retrieval &amp; reasoning phrases</h3><span class="time">14:00–17:00 · 3 min</span><ol><li>Students say the missing word aloud; click each gap to reveal (or <b>Show answers</b>).</li><li>Drill the five phrases quickly (choral). Point out the verbs: earn / turn / take / maintain / make.</li><li>Nominate students to complete the two yellow stems orally.</li></ol><p class="key">1 motivation · 2 stability · 3 fulfillment</p><p>Listen for: "One advantage … is that you <i>earn</i> money doing what you love." · "One financial risk is that you may not <i>earn a stable income</i>."</p><p><b>Bridge:</b> "Now you have the words. Let's use a strategy to make the decision."</p>`,
+`<h3>11 · Passion → Practicality → Sustainability</h3><span class="time">17:00–22:00 · 5 min</span><p>Framework and questions are the worksheet's own wording.</p><p><b>Teacher model (think aloud)</b> with a hypothetical full-time travel photographer:</p><ul><li><b>Passion:</b> "This person loves travelling and taking photos, so the job sounds exciting. However, enjoyment alone doesn't tell us whether they can earn enough money."</li><li><b>Practicality:</b> "They need customers, equipment, money for travel and skills. We <b>don't know</b> whether their income will cover these costs."</li><li><b>Sustainability:</b> "Will they still enjoy it with deadlines and demanding customers?"</li></ul><p><b>Conclude:</b> "I'd recommend testing the career part-time first, because the person can explore their passion without losing their regular income."</p><p>Stress three categories: <b>known facts</b> · <b>reasonable possibilities</b> · <b>missing information</b>.</p>`,
+`<h3>12 · Apply the framework</h3><span class="time">22:00–26:00 · 4 min</span><p>Pairs complete the worksheet table (Section 3 practice). Start the 4-min timer. Then take one idea per row and click <b>Possible ideas</b>.</p><p class="key">Possible ideas are teacher-created examples — accept any reasonable answer.</p><p>Check that pairs apply <b>all three</b> criteria and name at least one <b>unknown</b>.</p><p class="sup"><b>Support:</b> "This person might enjoy… / One challenge could be…" · <b>Stretch:</b> "Which row is hardest to answer without more information? Why?"</p>`,
+`<h3>13 · Which statement is stronger?</h3><span class="time">26:00–30:00 · 4 min</span><p>Two teacher-created statements about the same travel photographer. Start the 3-min timer: pairs decide which is stronger and what information is missing. Then click <b>Reveal</b>.</p><p>Ask: "What might happen if she makes the wrong decision?"</p><p class="key">Statement 2 is stronger because it specifies relevant evidence to collect. Statement 1 assumes passion guarantees success — passion alone cannot establish financial success.</p><p><b>Key moment of the lesson:</b> "I love photography" is not strong enough evidence for "I should quit my job." Move students from <i>expressing opinions</i> to <i>making justified decisions</i>.</p><p><b>Bridge:</b> "Now let's apply this to a real case with competing priorities."</p>`,
+`<h3>14 · Alex's career dilemma</h3><span class="time">30:00–33:00 · 3 min</span><p>Case text is verbatim from worksheet Section 4. Read it aloud (or click <b>Listen</b>); students read along.</p><p><b>Quick checks:</b> How long has Alex been an accountant? (eight years) · Does he already earn money from photography? (yes, extra income) · How does his family feel? (supportive, but worried about financial stability)</p><p>Form <b>two groups</b> of up to five (pairs if the class is small).</p><p><b>Don't add facts:</b> the case gives no numbers — no salary, savings, expenses or number of clients.</p>`,
+`<h3>15 · Evidence or assumption?</h3><span class="time">33:00–36:00 · 3 min</span><p>The middle column quotes the case only. Groups say what they still need to find out, then click <b>Ideas</b>.</p><p>Ask the yellow question and wait for answers before clicking.</p><p class="key">No. The worksheet does not specify his earnings, expenses, savings or client demand.</p><p class="sup"><b>Support:</b> "We know that… / We don't know whether…" · <b>Stretch:</b> "Which missing fact matters most for the decision? Why?"</p>`,
+`<h3>16 · Three career options</h3><span class="time">36:00–41:00 · 5 min</span><p>Options are teacher-created. Groups choose one (click it to highlight) and complete the five stems. Start the 5-min timer.</p><p class="key">Every group must identify <b>two criteria</b>, <b>one known fact</b> and <b>one uncertainty</b>. There is no single correct option — any option can be well reasoned.</p><p>Monitor: if a group says "He loves it, so he should quit", ask "What does the case tell us about his income?"</p>`,
+`<h3>17 · Prepare your advice</h3><span class="time">41:00–45:00 · 4 min</span><p>Assign the four roles (a fifth member proposes a practical next step for Alex). Start the 4-min timer.</p><p>Students must use at least two framework criteria and one limitation.</p><p class="sup"><b>Support:</b> point groups back to the stems on slide 16. · <b>Stretch:</b> "Predict the hardest question the other group will ask. Prepare your answer."</p><p><b>Bridge:</b> "Now we test whether you can defend your decision when someone challenges your assumptions."</p>`,
+`<h3>18 · Challenge &amp; defend</h3><span class="time">45:00–52:00 · 7 min</span><ul><li>2 min — Group A presents; Group B asks one challenging question (choose from the list).</li><li>2 min — Group B presents; Group A challenges.</li><li>3 min — Rebuttals and more questions.</li></ul><p>Questions 1–5 are the worksheet's; the last one is teacher-created and the most important: <b>"What new evidence could change your mind?"</b> Critical thinking includes knowing when a conclusion is uncertain.</p><p class="key">Facilitate peer questioning and rebuttals. Do <b>not</b> impose a single correct career decision — judge the quality of reasoning.</p><p class="sup"><b>Stretch:</b> "Alex had young children — what changes, and why?"</p>`,
+`<h3>19 · Feedback: strong reasoning</h3><span class="time">52:00–55:00 · 3 min</span><p>Click <b>Reveal next</b> four times. After each criterion, give one specific piece of feedback from what you heard (one group did this well, one could improve).</p><p>Final click shows the reconsideration question: each student says (to a partner) whether they would change their recommendation now.</p>`,
+`<h3>20 · Exit ticket</h3><span class="time">55:00–60:00 · 5 min</span><p>Students write individually (4-min timer), then invite 1–2 to share. Collect or photograph responses.</p><p class="key"><b>Assess reasoning separately from English accuracy:</b> Reasoning — uses at least two criteria · Evidence — cites a fact from Alex's case · Evaluation — names a risk or missing information · Language — a coherent recommendation.</p><p class="sup">Students who need help use the phrases on the slide. Stronger students explain what evidence could reverse their decision.</p>`,
+`<h3>21 · Homework</h3><span class="time">after class</span><p>Worksheet Section 7 — Vocabulary in Context (5 gaps, 6 words). Plus the 80–100-word bakery task (teacher-created).</p><p class="key">hobby → fulfillment → stability → income → motivation. <b>passion</b> is the extra word (the plan lists it last).</p><p>Press <b>T</b> to show the key on the slide.</p>`
+];
+const HELP=`<p class="help">Keys: ← → or Space to move · F fullscreen · N notes · T teacher mode (answer keys on slides) · Home / End</p>`;
+
+/* ===========================================
+   DECK: scaling + navigation
+   =========================================== */
+const stage=$('#stage'),vp=$('#viewport');
+function fit(){const w=vp.clientWidth,h=vp.clientHeight,s=Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(${(w-1920*s)/2}px,${(h-1080*s)/2}px) scale(${s})`}
+window.addEventListener('resize',fit);
+const slides=$$('.slide');let cur=0;
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  slides[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');
+  $('#count').textContent=`${cur+1} / ${slides.length}`;
+  $('#name').textContent=slides[cur].dataset.title||'';
+  $('#prog').style.width=((cur+1)/slides.length*100)+'%';
+  $('#notes').innerHTML=(NOTES[cur]||'')+HELP;
+  store.set('ise-ct-hobby-slide',cur);
+}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#tBtn').onclick=()=>{const on=document.body.classList.toggle('teacher');$('#tBtn').classList.toggle('on',on)};
+$('#nBtn').onclick=()=>{const on=$('#notes').classList.toggle('open');$('#nBtn').classList.toggle('on',on)};
+$('#fBtn').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+document.addEventListener('fullscreenchange',()=>{$('#fBtn').classList.toggle('on',!!document.fullscreenElement);setTimeout(fit,50)});
+document.addEventListener('keydown',e=>{
+  const tg=e.target instanceof Element?e.target:document.body;
+  if(tg.matches('textarea,input'))return;
+  const k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!tg.matches('button'))){e.preventDefault();go(cur+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
+  else if(k==='t'||k==='T')$('#tBtn').click();
+  else if(k==='n'||k==='N')$('#nBtn').click();
+  else if(k==='f'||k==='F')$('#fBtn').click();
+  else if(k==='Escape'&&$('#notes').classList.contains('open'))$('#nBtn').click();
+});
+let tx=null;vp.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+vp.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));tx=null});
+
+/* lesson clock (elapsed) */
+let lcSec=0,lcRun=null;
+$('#clock').onclick=()=>{if(lcRun){clearInterval(lcRun);lcRun=null;$('#clock').classList.remove('on');return}
+  $('#clock').classList.add('on');lcRun=setInterval(()=>{lcSec++;$('#clock').textContent='Lesson '+fmt(lcSec)},1000)};
+
+/* ===========================================
+   PHOTOS: offline / missing fallback
+   =========================================== */
+$$('.pic img').forEach(im=>{const off=()=>im.closest('.pic').classList.add('off');im.addEventListener('error',off);if(im.complete&&im.naturalWidth===0)off()});
+
+/* ===========================================
+   INTERACTIONS
+   =========================================== */
+document.addEventListener('click',e=>{
+  const ra=e.target.closest('.ra-btn');
+  if(ra){const box=ra.closest('.ra');const o=box.classList.toggle('open');if(!box.dataset.lbl)box.dataset.lbl=ra.textContent;ra.textContent=o?'Hide':box.dataset.lbl}
+  const m=e.target.closest('.mean');if(m)m.classList.toggle('open');
+  const sp=e.target.closest('[data-say]');if(sp)say(sp.dataset.say);
+  if(e.target.closest('[data-say-case]'))say($('#caseText').textContent);
+  const t=e.target.closest('.tally button');if(t){const n=t.parentElement.querySelector('.n');n.textContent=Math.max(0,Math.min(10,+n.textContent+ +t.dataset.d))}
+  const b=e.target.closest('.blank');if(b)b.classList.toggle('open');
+  if(e.target.closest('[data-blank-all]'))$$('.blank').forEach(x=>x.classList.add('open'));
+  if(e.target.closest('[data-claims]')){const c=$('#claims');const o=c.classList.toggle('open');e.target.closest('[data-claims]').textContent=o?'Hide':'Reveal'}
+  const op=e.target.closest('.opt');if(op){const was=op.classList.contains('on');$$('.opt').forEach(x=>x.classList.remove('on'));if(!was)op.classList.add('on')}
+});
+
+/* Rank: click cards in order → 1st, 2nd, 3rd */
+let rankN=0;
+$$('#rank .rk').forEach(c=>c.onclick=()=>{if(c.classList.contains('on')||rankN>=3)return;rankN++;c.classList.add('on');$('.num',c).textContent=['1st','2nd','3rd'][rankN-1]});
+$('[data-rank-reset]').onclick=()=>{rankN=0;$$('#rank .rk').forEach(c=>{c.classList.remove('on');$('.num',c).textContent='Click to rank'})};
+
+/* Step-by-step reveal (feedback slide); the last band appears after all steps */
+$$('[data-step-next]').forEach(b=>{const sl=b.closest('.slide');const items=[...$$('.step',sl)];const last=$('.step-last',sl);
+  if(last){last.classList.add('step');items.push(last);last.parentElement.classList.add('steps')}
+  sl.classList.add('steps');
+  b.onclick=()=>{const n=items.find(x=>!x.classList.contains('shown'));if(n)n.classList.add('shown');b.disabled=!items.find(x=>!x.classList.contains('shown'))};
+  $('[data-step-reset]',sl).onclick=()=>{items.forEach(x=>x.classList.remove('shown'));b.disabled=false}});
+
+/* ===========================================
+   COUNTDOWN TIMERS
+   =========================================== */
+$$('[data-timer]').forEach(t=>{
+  const total=+t.dataset.timer,clk=$('.clk',t),go_=$('[data-t="go"]',t);let left=total,run=null;
+  const show=()=>{clk.textContent=left>0?fmt(left):"Time's up";t.classList.toggle('end',left<=0)};
+  const stop=()=>{clearInterval(run);run=null;go_.textContent=left>0&&left<total?'Resume':'Start'};
+  go_.onclick=()=>{if(run){stop();go_.textContent='Resume';return}if(left<=0)return;go_.textContent='Pause';run=setInterval(()=>{left--;show();if(left<=0)stop()},1000)};
+  $('[data-t="reset"]',t).onclick=()=>{clearInterval(run);run=null;left=total;go_.textContent='Start';show()};show()});
+
+/* ===========================================
+   START
+   =========================================== */
+fit();
+go(+(store.get('ise-ct-hobby-slide')||0)||0);
+</script>
+</body>
+</html>
