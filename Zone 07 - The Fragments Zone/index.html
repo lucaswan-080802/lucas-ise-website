@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zone 07 · The Fragments Zone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFDF6; --card:#FFFFFF; --ink:#1E201F; --mute:#5E6160; --line:#E3E1D8; --soft:#F5F3EC;
+  --y:#F6CC16; --y1:#FEF6DA; --y0:#FFFBEA; --gold:#7A5F00; --gold2:#B08C06;
+  --ok:#2E7D4F; --ok-l:#E4F3E8; --bad:#D2483B; --bad-l:#FBEDEB; --pink:#C2577A; --pink-l:#FBE3EB;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden;font-size:clamp(15px,1.22vw,20px);line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+.slide{display:none;position:absolute;inset:0 0 62px 0;padding:clamp(16px,2.8vh,34px) clamp(16px,4.5vw,72px);overflow:auto;flex-direction:column;gap:clamp(10px,1.6vh,16px)}
+.slide.on{display:flex;animation:in .2s ease}
+.slide>*{flex-shrink:0}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+h1{font-size:clamp(34px,4.2vw,64px);line-height:1.08;font-weight:800}
+h2{font-size:clamp(24px,2.4vw,38px);line-height:1.15;font-weight:800}
+h3{font-size:clamp(17px,1.4vw,22px);font-weight:700}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head .time{margin-left:auto;color:var(--mute);font-weight:600;font-size:.82em;white-space:nowrap}
+.stage{font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.src{display:inline-block;font-size:.62em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;vertical-align:middle}
+.src.ws{background:var(--ink);color:var(--y)}
+.src.tc{background:var(--y1);color:var(--gold);border:1.5px solid var(--gold2)}
+.src.key{background:var(--ok);color:#fff}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:clamp(12px,1.5vw,20px)}
+.row{display:flex;gap:clamp(12px,1.6vw,22px);flex-wrap:wrap;align-items:flex-start}
+.grow{flex:1 1 320px;min-width:0}
+.btn{background:var(--ink);color:#fff;font-weight:700;padding:8px 15px;border-radius:12px;font-size:.86em}
+.btn:hover{background:#454847}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--y0)}
+.btn.on,.btn.ghost.on{background:var(--y);color:var(--ink);border-color:var(--y)}
+.btn.sm{padding:5px 11px;font-size:.76em;border-radius:10px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mute)}
+.small{font-size:.84em}
+.t{display:none!important}
+body.teacher .t{display:revert!important}
+.ans{display:none;color:var(--ok);font-weight:600;font-size:.92em;margin-top:4px}
+.ans.show{display:block}
+.pill{display:inline-flex;gap:6px;flex-wrap:wrap}
+.ch{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 13px;font-weight:700;font-size:.86em}
+.ch.sel{border-color:var(--ink);background:var(--y1)}
+table.tb{width:100%;border-collapse:collapse;font-size:.92em}
+.tb th,.tb td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tb th{font-size:.76em;text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+.tb td.n{font-weight:800;width:2.4em}
+textarea.box,input.box{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:7px 12px;background:#fff;resize:vertical}
+textarea.box:focus,input.box:focus{border-color:var(--gold2);outline:none}
+.note{background:var(--y0);border:1.5px solid var(--y);border-radius:14px;padding:10px 14px;font-size:.88em}
+.instr{background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;font-weight:600}
+.instr b{color:var(--y)}
+.gap{display:inline-block;min-width:5.5em;border-bottom:2.5px solid var(--ink);margin:0 .15em;text-align:center;font-weight:800;color:var(--gold)}
+
+/* colour code */
+.k-clue{background:var(--y);border-radius:4px;padding:0 .12em}
+.k-ref{background:var(--bad-l);box-shadow:inset 0 -3px 0 var(--bad);border-radius:3px;padding:0 .12em;font-weight:700}
+.k-tgt{background:var(--ok-l);box-shadow:inset 0 -3px 0 var(--ok);border-radius:3px;padding:0 .12em}
+.k-para{background:var(--pink-l);box-shadow:inset 0 -3px 0 var(--pink);border-radius:3px;padding:0 .12em}
+.k-ans{background:var(--ink);color:var(--y);border-radius:4px;padding:0 .2em;font-weight:700}
+.lat:not(.show) .k-clue:not(.keep),.lat:not(.show) .k-tgt:not(.keep),.lat:not(.show) .k-para:not(.keep),.lat:not(.show) .k-ans:not(.keep),.lat:not(.show) .k-ref:not(.keep){background:none;box-shadow:none;color:inherit;font-weight:inherit}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:.72em;font-weight:700}
+.legend span{padding:2px 9px}
+
+/* title */
+.title{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,3vw,48px);align-items:center;flex:1}
+.title figure img{width:100%;border-radius:20px;object-fit:cover;aspect-ratio:6/5;box-shadow:0 12px 30px rgba(0,0,0,.12);display:block}
+.title figcaption{font-size:.6em;color:var(--mute);margin-top:6px}
+.zone{display:inline-block;background:var(--y);font-weight:800;padding:4px 14px;border-radius:999px;font-size:.8em;letter-spacing:.08em}
+.tag{font-size:1.15em;font-weight:600;color:var(--mute);margin-top:10px;font-style:italic}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.78em;font-weight:600;color:var(--mute)}
+.goals{list-style:none;display:grid;gap:12px}
+.goals li{display:flex;gap:14px;align-items:flex-start;font-weight:600;font-size:1.06em;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}
+.goals b{flex:none;width:36px;height:36px;border-radius:10px;background:var(--ink);color:var(--y);display:grid;place-items:center}
+.goals small{display:block;font-weight:500;color:var(--mute);font-size:.8em}
+
+/* roadmap */
+.route{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:st}
+.stop{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;position:relative}
+.stop .tm{font-size:.72em;font-weight:800;color:var(--gold);letter-spacing:.05em}
+.stop h3{font-size:1em;margin:2px 0}
+.stop p{font-size:.78em;color:var(--mute)}
+.stop.brk{background:var(--soft);border-style:dashed}
+.stop.big{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stop.big .tm{color:var(--y)}.stop.big p{color:#ddd}
+
+/* mystery word */
+.mw{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.quote{font-size:clamp(24px,2.7vw,44px);font-weight:600;line-height:1.35;background:#fff;border:1.5px solid var(--line);border-left:10px solid var(--y);border-radius:18px;padding:clamp(18px,3vh,36px) clamp(18px,2.6vw,40px)}
+.quote .inv{font-weight:800;text-decoration:underline wavy var(--gold2);text-underline-offset:6px}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.qs div{background:var(--y0);border-radius:14px;padding:10px 14px;font-weight:600}
+.qs b{display:block;color:var(--gold);font-size:.75em;letter-spacing:.08em;text-transform:uppercase}
+.dots{display:flex;gap:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.cur{background:var(--ink)}
+
+/* reading */
+.read{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(12px,1.6vw,22px);align-items:start}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.ptab{min-width:38px;height:34px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:800}
+.ptab.on{background:var(--ink);color:var(--y);border-color:var(--ink)}
+.passage{font-size:clamp(15px,1.2vw,19px);line-height:1.62;max-height:calc(100vh - 62px - 240px);min-height:200px;overflow:auto;padding-right:6px}
+.passage .para{display:none}
+.passage.all .para,.passage .para.on{display:block}
+.passage.all .para{margin-bottom:10px}
+.passage .pl{font-weight:800;color:var(--gold);margin-right:6px}
+.ptitle{font-weight:800;font-size:1.05em;margin-bottom:6px}
+.qlist{display:grid;gap:8px;max-height:calc(100vh - 62px - 200px);overflow:auto;padding-right:4px}
+.qi{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.92em;font-weight:500}
+.qi b.qn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--y);font-size:.78em;margin-right:6px}
+.qh{font-size:.74em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.timerbox{display:inline-flex;gap:10px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:6px 14px}
+.timerbox .btn{background:var(--y);color:var(--ink)}
+.timerbox .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.clock{font-size:clamp(24px,2.4vw,38px);font-weight:800;font-variant-numeric:tabular-nums}
+.clock.end{color:var(--bad)}
+.phase{font-weight:800;color:var(--y);font-size:.85em;letter-spacing:.06em;text-transform:uppercase}
+
+/* codes */
+.codes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.code{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;gap:14px;align-items:center}
+.code b{flex:none;width:52px;height:52px;border-radius:14px;background:var(--y);display:grid;place-items:center;font-size:1.6em;font-weight:800}
+.code p{font-weight:600}
+.code small{display:block;color:var(--mute);font-weight:500;font-size:.78em}
+
+/* clue type */
+.ct{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(14px,2vw,28px);align-items:start}
+.bignum{font-size:clamp(60px,7vw,110px);font-weight:800;line-height:.9;color:var(--y);-webkit-text-stroke:2px var(--ink)}
+.signals{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.signals span{background:var(--ink);color:var(--y);font-weight:700;border-radius:10px;padding:4px 12px;font-size:.9em}
+.ex{font-size:clamp(19px,1.8vw,28px);font-weight:600;line-height:1.45;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 20px}
+.ex + .ex{margin-top:10px}
+.ex small{display:block;font-size:.55em;font-weight:700;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.four .card h3{margin-bottom:4px}
+.four .card p{font-size:.86em}
+.four .card .sg{font-size:.78em;font-weight:700;color:var(--gold);margin-top:6px}
+
+/* detectives */
+.det{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.det .card{padding:10px 14px}
+.det h3{display:flex;gap:8px;align-items:center}
+.det h3 span{font-size:.62em;background:var(--ink);color:var(--y);border-radius:8px;padding:2px 8px}
+.det p{font-size:.86em}
+
+/* chains + arrows */
+.chain{position:relative;padding-top:34px;font-size:1.02em;line-height:1.75}
+.chain svg.arr{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.chain svg.arr path{fill:none;stroke:var(--ink);stroke-width:2.5}
+.chain:not(.show) svg.arr{display:none}
+.chain.show .k-ref{box-shadow:inset 0 -3px 0 var(--bad),0 0 0 2px var(--bad)}
+.extract{background:var(--y0);border-left:6px solid var(--y);border-radius:12px;padding:6px 16px 12px}
+.rq{display:grid;gap:4px;margin-top:6px}
+.rq p{font-weight:700}
+.rq .ans{margin:0}
+.comp{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.comp .card{padding:8px 14px 10px;font-size:.84em}
+.comp .card .chain{padding-top:30px;font-size:1em;line-height:1.6}
+.comp h3{font-size:.95em;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.steps3 .card b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--y);font-weight:800;margin-bottom:6px}
+.steps3 .card p{font-size:.88em}
+
+/* vocab card */
+.vc{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(14px,2vw,28px);align-items:start}
+.vword{font-size:clamp(44px,5.4vw,84px);font-weight:800;line-height:1}
+.vword em{font-style:normal;color:var(--gold2)}
+.vmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.pos{background:var(--ink);color:var(--y);font-weight:800;font-size:.78em;border-radius:999px;padding:3px 12px}
+.stress{font-weight:700;color:var(--mute);letter-spacing:.04em}
+.stress b{color:var(--ink);text-decoration:underline 3px var(--y);text-underline-offset:4px}
+.vdef{font-size:1.2em;font-weight:600;margin-top:14px;background:var(--y0);border-radius:14px;padding:12px 16px}
+.vrows{display:grid;gap:10px}
+.vrow{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}
+.vrow small{display:block;font-size:.7em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.forms{display:flex;flex-wrap:wrap;gap:6px}
+.forms span{border:1.5px solid var(--line);border-radius:10px;padding:2px 10px;font-size:.9em}
+.forms span i{font-style:normal;color:var(--mute);font-size:.8em}
+.ccq{display:grid;gap:6px}
+.ccq div{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+
+/* gap fill */
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-radius:14px;background:var(--soft)}
+.bank span{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:3px 12px;font-weight:700}
+.gf{display:grid;gap:8px}
+.gf div{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 14px;font-weight:600;font-size:1.02em}
+.gf div b{color:var(--gold);margin-right:8px}
+
+/* break */
+.brkbox{flex:1;display:grid;place-items:center;text-align:center;gap:10px}
+.brkbox .clock{font-size:clamp(80px,12vw,180px)}
+
+/* PLEC */
+.plec{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.plec .card{text-align:left}
+.plec .L{font-size:clamp(54px,6vw,96px);font-weight:800;line-height:1;color:var(--ink)}
+.plec .card:nth-child(odd) .L{color:var(--gold2)}
+.plec h3{margin:4px 0}
+.plec p{font-size:.88em}
+.gram{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gram div{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.92em}
+.gram b{color:var(--gold)}
+.wk{display:grid;gap:10px}
+.wkstep{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;opacity:.25;transition:opacity .2s}
+.wkstep.show{opacity:1}
+.wkstep>b{width:44px;height:44px;border-radius:12px;background:var(--y);display:grid;place-items:center;font-size:1.4em;font-weight:800}
+.pmatch{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mcol{display:grid;gap:8px}
+.mi{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;text-align:left;font-weight:600}
+.mi.sel{border-color:var(--ink);background:var(--y1)}
+.mi.done{border-color:var(--ok);background:var(--ok-l);color:var(--ok);cursor:default}
+.mi.no{border-color:var(--bad);animation:shake .3s}
+.mi small{font-weight:800;color:var(--gold);margin-right:6px}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* grammar filter */
+.gfil{display:grid;gap:10px}
+.gfil .card{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:10px 16px}
+.gfil p{font-weight:600;font-size:1.05em}
+.expl{display:grid;gap:10px}
+.expl .card{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start}
+.expl .big{font-size:1.3em;font-weight:800;background:var(--ok-l);color:var(--ok);border-radius:10px;padding:2px 12px}
+.expl p{font-size:.92em}
+.expl .x{color:var(--bad);text-decoration:line-through;font-weight:600}
+
+/* summary */
+.summary{background:#fff;border:1.5px solid var(--line);border-left:10px solid var(--y);border-radius:16px;padding:14px 20px;font-size:1.04em;line-height:1.75}
+.summary h3{margin-bottom:6px}
+.summary p+p{margin-top:8px}
+.ev input.box{padding:4px 10px}
+
+/* tracker */
+.trk{width:100%;border-collapse:collapse}
+.trk th,.trk td{padding:8px;border-bottom:1px solid var(--line);text-align:center}
+.trk th:first-child,.trk td:first-child{text-align:left}
+.trk input{width:4.2em;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:5px;font-weight:700}
+.trk input.nm{width:9em;text-align:left}
+.trk .tot{font-weight:800;font-size:1.1em}
+.trk .acc{font-weight:800}
+.trk .hit{background:var(--ok-l);color:var(--ok);border-radius:8px;padding:2px 8px}
+.frame{background:var(--ink);color:#fff;border-radius:18px;padding:16px 22px;font-size:clamp(18px,1.7vw,26px);line-height:1.6;font-weight:600}
+.frame u{text-decoration:none;border-bottom:2px dashed var(--y);padding:0 2.2em}
+.log{display:grid;gap:12px}
+.log label{font-weight:700}
+.hw{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hw .card h3{margin:4px 0}
+.hw .card p,.hw .card li{font-size:.86em}
+.hw ul{padding-left:18px}
+.hw .main{border:2.5px solid var(--ink);background:var(--y0)}
+.game{display:flex;gap:14px;align-items:center;background:var(--ink);color:#fff;border-radius:16px;padding:12px 18px;text-decoration:none}
+.game b{color:var(--y)}
+
+/* bar & notes */
+.bar{position:fixed;left:0;right:0;bottom:0;height:62px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;padding:0 14px;z-index:20}
+.bar button{color:#fff;padding:7px 11px;border-radius:9px;font-weight:700;font-size:.82em}
+.bar button:hover{background:rgba(255,255,255,.12)}
+.bar .on{background:var(--y)!important;color:var(--ink)!important}
+.bar .count{font-variant-numeric:tabular-nums;font-weight:700;min-width:4.4em;text-align:center;font-size:.85em}
+.bar .sp{flex:1}
+.bar .st{font-size:.78em;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tm{font-variant-numeric:tabular-nums;min-width:5.8em}
+#tm.end{background:var(--bad)!important;color:#fff!important}
+.prog{position:fixed;left:0;bottom:62px;height:5px;background:var(--y);z-index:21;transition:width .25s}
+#notes{position:fixed;right:0;top:0;bottom:62px;width:min(480px,92vw);background:#fff;border-left:4px solid var(--y);box-shadow:-10px 0 30px rgba(0,0,0,.12);padding:22px;overflow:auto;transform:translateX(105%);transition:transform .25s;z-index:30;font-size:.84em}
+#notes.open{transform:none}
+#notes h3{margin:12px 0 6px}
+#notes h3:first-child{margin-top:0}
+#notes p,#notes li{margin-bottom:6px}
+#notes ul,#notes ol{padding-left:18px}
+#notes .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#notes .meta span{background:var(--y1);border-radius:999px;padding:2px 10px;font-weight:700;font-size:.9em}
+.tmode{position:fixed;top:10px;right:14px;background:var(--y);color:var(--ink);font-weight:800;font-size:.68em;padding:4px 10px;border-radius:999px;z-index:25;letter-spacing:.08em;display:none}
+body.teacher .tmode{display:block}
+
+@media (max-width:900px){
+  .title,.read,.ct,.vc,.pmatch,.route,.codes,.four,.det,.comp,.steps3,.plec,.gram,.hw,.qs{grid-template-columns:1fr}
+  .bar .st{display:none}
+  .passage,.qlist{max-height:none}
+}
+</style>
+</head>
+<body>
+<div class="tmode">TEACHER MODE</div>
+
+<!-- 1 TITLE -->
+<section class="slide" data-min="1" data-n="0" data-stage="Stage 1 · Activation (10')">
+  <div class="title">
+    <div>
+      <span class="zone">ZONE 07 · IELTS READING 6.0+</span>
+      <h1 style="margin-top:12px">The Fragments Zone</h1>
+      <p class="tag">Decode the unknown. Connect the fragments. Complete the meaning.</p>
+      <div class="chips"><span class="chip">Vocabulary in context</span><span class="chip">Reference tracking</span><span class="chip">Sentence completion</span><span class="chip">Summary completion</span></div>
+      <p class="muted" style="margin-top:16px">Reading Atlas · Boost level · 120 minutes</p>
+    </div>
+    <figure><img src="reef.jpg" alt="Golden coral on a reef"><figcaption>Photo: Brocken Inaglory, CC BY-SA 3.0 (cropped)</figcaption></figure>
+  </div>
+</section>
+
+<!-- 2 OBJECTIVES -->
+<section class="slide" data-min="1" data-n="1" data-stage="Stage 1 · Activation (10')">
+  <div class="head"><div><div class="stage">Zone objectives</div><h2>By the end of today, you will be able to…</h2></div></div>
+  <ul class="goals">
+    <li><b>1</b><div>Use four types of context clue to work out unfamiliar words.<small>Target: 75% accuracy without a dictionary</small></div></li>
+    <li><b>2</b><div>Trace pronouns and reference phrases back to their exact referents.<small>it · they · these methods · this approach · the former</small></div></li>
+    <li><b>3</b><div>Predict the grammatical form of a missing word.<small>noun · verb · adjective · adverb</small></div></li>
+    <li><b>4</b><div>Recognise paraphrases between questions and the passage.<small>question wording ≠ passage wording</small></div></li>
+    <li><b>5</b><div>Apply one completion strategy under timed conditions.<small>Target: 70% accuracy in the final trial</small></div></li>
+  </ul>
+</section>
+
+<!-- 3 ROADMAP -->
+<section class="slide" data-min="1" data-n="2" data-stage="Stage 1 · Activation (10')">
+  <div class="head"><div><div class="stage">Expedition roadmap</div><h2>Today's route through the Fragments Zone</h2></div><span class="time">120 minutes</span></div>
+  <div class="route">
+    <div class="stop"><div class="tm">00–10</div><h3>Mystery Word Challenge</h3><p>Decode invented words</p></div>
+    <div class="stop"><div class="tm">10–20</div><h3>First Survey</h3><p>Diagnose your reading problem</p></div>
+    <div class="stop"><div class="tm">20–35</div><h3>Context Clues</h3><p>Four ways to decode a word</p></div>
+    <div class="stop"><div class="tm">35–50</div><h3>Reference Tracking</h3><p>Follow the chain</p></div>
+    <div class="stop"><div class="tm">50–60</div><h3>Vocabulary in Context</h3><p>Meaning, form and use</p></div>
+    <div class="stop brk"><div class="tm">60–65</div><h3>Break</h3><p>Rest and recharge</p></div>
+    <div class="stop"><div class="tm">65–80</div><h3>P-L-E-C Strategy</h3><p>Complete the fragment</p></div>
+    <div class="stop"><div class="tm">80–95</div><h3>Guided Traverse</h3><p>Summary completion in pairs</p></div>
+    <div class="stop big"><div class="tm">95–111</div><h3>Open Expedition</h3><p>16-minute reading trial</p></div>
+    <div class="stop"><div class="tm">111–120</div><h3>Feedback &amp; Log</h3><p>Correct, reflect, plan</p></div>
+  </div>
+</section>
+
+<!-- 4–7 MYSTERY WORDS -->
+<section class="slide" data-min="1.5" data-n="3" data-stage="Stage 1 · Activation (10')">
+  <div class="head"><div><div class="stage">Mystery Word Challenge · 1 of 4</div><h2>What does the bold word mean?</h2></div><span class="src tc">Teacher-created</span><div class="dots" style="margin-left:auto"><i class="cur"></i><i></i><i></i><i></i></div></div>
+  <div class="mw">
+    <p class="quote">Many employees experience <span class="inv">florping</span>, a condition in which they feel physically and emotionally exhausted after working for too long.</p>
+    <div class="qs"><div><b>Guess</b>What does it probably mean?</div><div><b>Prove</b>Underline the words that helped you.</div><div><b>Score</b>1 point meaning · 1 point clue</div></div>
+  </div>
+</section>
+<section class="slide" data-min="1.5" data-n="4" data-stage="Stage 1 · Activation (10')">
+  <div class="head"><div><div class="stage">Mystery Word Challenge · 2 of 4</div><h2>What does the bold word mean?</h2></div><span class="src tc">Teacher-created</span><div class="dots" style="margin-left:auto"><i></i><i class="cur"></i><i></i><i></i></div></div>
+  <div class="mw">
+    <p class="quote">Unlike his <span class="inv">dravish</span> brother, who rarely speaks, Daniel enjoys meeting new people and starting conversations.</p>
+    <div class="qs"><div><b>Guess</b>What does it probably mean?</div><div><b>Prove</b>Underline the words that helped you.</div><div><b>Score</b>1 point meaning · 1 point clue</div></div>
+  </div>
+</section>
+<section class="slide" data-min="1.5" data-n="5" data-stage="Stage 1 · Activation (10')">
+  <div class="head"><div><div class="stage">Mystery Word Challenge · 3 of 4</div><h2>What does the bold word mean?</h2></div><span class="src tc">Teacher-created</span><div class="dots" style="margin-left:auto"><i></i><i></i><i class="cur"></i><i></i></div></div>
+  <div class="mw">
+    <p class="quote">The hotel provides several <span class="inv">zembles</span>, including a swimming pool, a gym and free Wi-Fi.</p>
+    <div class="qs"><div><b>Guess</b>What does it probably mean?</div><div><b>Prove</b>Underline the words that helped you.</div><div><b>Score</b>1 point meaning · 1 point clue</div></div>
+  </div>
+</section>
+<section class="slide" data-min="1.5" data-n="6" data-stage="Stage 1 · Activation (10')">
+  <div class="head"><div><div class="stage">Mystery Word Challenge · 4 of 4</div><h2>What does the bold word mean?</h2></div><span class="src tc">Teacher-created</span><div class="dots" style="margin-left:auto"><i></i><i></i><i></i><i class="cur"></i></div></div>
+  <div class="mw">
+    <p class="quote">After several months without rainfall, the soil became <span class="inv">trellic</span>, making it difficult for farmers to grow crops.</p>
+    <div class="qs"><div><b>Guess</b>What does it probably mean?</div><div><b>Prove</b>Underline the words that helped you.</div><div><b>Score</b>1 point meaning · 1 point clue</div></div>
+  </div>
+</section>
+
+<!-- 8 MYSTERY REVEAL -->
+<section class="slide" data-min="1" data-n="7" data-stage="Stage 1 · Activation (10')">
+  <div class="head"><div><div class="stage">Mystery Word Challenge · Reveal</div><h2>What did the clues tell you?</h2></div><span class="src key">Answers</span></div>
+  <div class="tools"><button class="btn" data-rev="mwM">Reveal meanings</button><button class="btn ghost" data-rev="mwC">Reveal clue types</button></div>
+  <table class="tb lat" id="mwTbl">
+    <tr><th>Word</th><th>Sentence clue</th><th>Meaning</th><th>Clue type</th></tr>
+    <tr><td><b>florping</b></td><td>“<span class="k-clue">a condition in which they feel physically and emotionally exhausted</span>”</td><td><span class="ans mwM">extreme tiredness from overwork (burnout)</span></td><td><span class="ans mwC">Definition</span></td></tr>
+    <tr><td><b>dravish</b></td><td>“<span class="k-clue">Unlike</span> … <span class="k-clue">who rarely speaks</span> … enjoys meeting new people”</td><td><span class="ans mwM">shy, quiet, not sociable</span></td><td><span class="ans mwC">Contrast</span></td></tr>
+    <tr><td><b>zembles</b></td><td>“<span class="k-clue">including a swimming pool, a gym and free Wi-Fi</span>”</td><td><span class="ans mwM">facilities / services for guests</span></td><td><span class="ans mwC">Example</span></td></tr>
+    <tr><td><b>trellic</b></td><td>“<span class="k-clue">After several months without rainfall</span> … <span class="k-clue">making it difficult</span> … to grow crops”</td><td><span class="ans mwM">very dry, hard and infertile</span></td><td><span class="ans mwC">Logical relationship</span></td></tr>
+  </table>
+  <p class="note">If you can decode words that do not exist, you can decode real academic words you have never seen before.</p>
+</section>
+
+<!-- 9 FIRST SURVEY TASK -->
+<section class="slide" data-min="7" data-n="8" data-stage="Stage 2 · First Survey (10')">
+  <div class="head"><div><div class="stage">First Survey · Diagnostic</div><h2>Coral Reefs Under Threat</h2></div><span class="src ws">Workbook pp. 6–7</span>
+    <span class="timerbox" style="margin-left:auto"><span class="clock" id="dClock">7:00</span><button class="btn sm" id="dGo" data-l="▶ Start 7'">▶ Start 7'</button><button class="btn sm ghost" id="dRs">↺</button></span></div>
+  <p class="instr">Complete each sentence using <b>NO MORE THAN TWO WORDS</b> from the passage. Work alone. 7 minutes.</p>
+  <div class="read">
+    <div class="card"><div class="passage" data-p="coral"></div></div>
+    <div class="qlist">
+      <div class="qi"><b class="qn">1</b>Coral reefs provide habitats for around 25 per cent of all marine <span class="gap"></span>.</div>
+      <div class="qi"><b class="qn">2</b>Algae provide corals with food through <span class="gap"></span>.</div>
+      <div class="qi"><b class="qn">3</b>Acidification reduces the amount of <span class="gap"></span> needed to build coral skeletons.</div>
+      <div class="qi"><b class="qn">4</b>Heat-resistant coral colonies are sometimes called <span class="gap"></span>.</div>
+      <div class="qi"><b class="qn">5</b>One method of producing heat-resistant offspring is <span class="gap"></span>.</div>
+      <div class="qi"><b class="qn">6</b>Some pollution affecting the Great Barrier Reef comes from activities such as <span class="gap"></span>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 FIRST SURVEY KEY -->
+<section class="slide" data-min="1.5" data-n="9" data-stage="Stage 2 · First Survey (10')">
+  <div class="head"><div><div class="stage">First Survey · Answer key</div><h2>Check your answers — and your evidence</h2></div><span class="src key">Answers</span></div>
+  <table class="tb">
+    <tr><th>Q</th><th>Answer</th><th>Evidence in the passage</th></tr>
+    <tr><td class="n">1</td><td><b>species</b></td><td>A · “feeding areas and breeding grounds for <span class="k-para">around 25 per cent of all marine</span> <span class="k-ans">species</span>”</td></tr>
+    <tr><td class="n">2</td><td><b>photosynthesis</b></td><td>B · “These algae … <span class="k-para">provide much of the food they need</span> through <span class="k-ans">photosynthesis</span>”</td></tr>
+    <tr><td class="n">3</td><td><b>carbonate ions</b></td><td>C · “This <span class="k-para">reduces the amount of</span> <span class="k-ans">carbonate ions</span> in the water, which corals <span class="k-para">need to build their hard skeletons</span>”</td></tr>
+    <tr><td class="n">4</td><td><b>super corals</b></td><td>D · “some unusually heat-resistant colonies, <span class="k-para">sometimes called</span> '<span class="k-ans">super corals</span>'”</td></tr>
+    <tr><td class="n">5</td><td><b>selective breeding</b></td><td>D · “<span class="k-para">One approach</span> is <span class="k-ans">selective breeding</span>, in which scientists choose heat-resistant corals and breed them to <span class="k-para">produce offspring</span>”</td></tr>
+    <tr><td class="n">6</td><td><b>farming</b></td><td>E · “some of the pollution affecting the reef comes from activities on nearby land, <span class="k-para">particularly</span> <span class="k-ans">farming</span>”</td></tr>
+  </table>
+  <div class="legend"><span class="k-para">paraphrase</span><span class="k-ans">answer</span></div>
+</section>
+
+<!-- 11 ERROR CODES -->
+<section class="slide" data-min="1.5" data-n="10" data-stage="Stage 2 · First Survey (10')">
+  <div class="head"><div><div class="stage">First Survey · Self-diagnosis</div><h2>What caused your errors? Write a code next to each mistake.</h2></div></div>
+  <div class="codes">
+    <div class="code"><b>V</b><p>I did not understand the vocabulary.<small>An unknown word blocked me.</small></p></div>
+    <div class="code"><b>R</b><p>I lost track of a reference word.<small>it · they · these · this</small></p></div>
+    <div class="code"><b>G</b><p>My answer did not fit grammatically.<small>Wrong word form or number.</small></p></div>
+    <div class="code"><b>P</b><p>I did not recognise the paraphrase.<small>Same meaning, different words.</small></p></div>
+    <div class="code"><b>L</b><p>I could not locate the information.<small>I searched the wrong paragraph.</small></p></div>
+    <div class="code"><b>W</b><p>I did not follow the word limit.<small>More than two words.</small></p></div>
+  </div>
+  <p class="note">Keep these codes. You will use them again after the final reading trial.</p>
+</section>
+
+<!-- 12 FOUR CLUE TYPES OVERVIEW -->
+<section class="slide" data-min="1" data-n="11" data-stage="Stage 3 · Context clues (15')">
+  <div class="head"><div><div class="stage">Micro-skill 1 · Map reading</div><h2>Four ways a passage explains its own words</h2></div><span class="src ws">Workbook p. 8</span></div>
+  <div class="four">
+    <div class="card"><div class="bignum">1</div><h3>Definition</h3><p>The writer explains the term directly.</p><p class="sg">refers to · is defined as · which means · called · —</p></div>
+    <div class="card"><div class="bignum">2</div><h3>Contrast</h3><p>The unknown idea is the opposite of a known one.</p><p class="sg">unlike · whereas · although · in contrast</p></div>
+    <div class="card"><div class="bignum">3</div><h3>Example</h3><p>Examples show the category or general meaning.</p><p class="sg">such as · including · for instance</p></div>
+    <div class="card"><div class="bignum">4</div><h3>Logical relationship</h3><p>A cause, result or condition suggests the meaning.</p><p class="sg">because · therefore · as a result · if</p></div>
+  </div>
+  <p class="note">Ask yourself: <b>Where does the passage help me?</b> Look before and after the unknown word, not only at the word itself.</p>
+</section>
+
+<!-- 13–16 CLUE TYPES -->
+<section class="slide" data-min="1.5" data-n="12" data-stage="Stage 3 · Context clues (15')">
+  <div class="head"><div><div class="stage">Clue type 1 of 4</div><h2>Definition clue</h2></div><div class="legend" style="margin-left:auto"><span class="k-clue">clue</span></div></div>
+  <div class="ct">
+    <div><div class="bignum">1</div><p style="font-size:1.1em;font-weight:600;margin-top:10px">The writer directly explains the unknown term.</p><div class="signals"><span>refers to</span><span>is defined as</span><span>which means</span><span>called / known as</span><span>— dash —</span></div></div>
+    <div>
+      <p class="ex"><small>Example</small><b>Bleaching</b> <span class="k-clue">— a process in which corals lose their algae.</span></p>
+      <p class="ex"><small>From the passage · Paragraph A</small>…built over thousands of years by <span class="k-clue">tiny organisms called</span> <b>polyps</b>, <span class="k-clue">which produce hard outer skeletons</span>…</p>
+      <div class="card" style="margin-top:10px"><p><b>Check:</b> In the polyp sentence, which two signals introduce the definition?</p><button class="btn sm ghost" data-rev="ct1">Answer</button><p class="ans" id="ct1">“called” and “which produce…” (a relative clause).</p></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-min="1.5" data-n="13" data-stage="Stage 3 · Context clues (15')">
+  <div class="head"><div><div class="stage">Clue type 2 of 4</div><h2>Contrast clue</h2></div><div class="legend" style="margin-left:auto"><span class="k-clue">clue</span></div></div>
+  <div class="ct">
+    <div><div class="bignum">2</div><p style="font-size:1.1em;font-weight:600;margin-top:10px">The writer contrasts the unknown idea with a known one.</p><div class="signals"><span>unlike</span><span>whereas</span><span>although</span><span>in contrast</span><span>instead</span></div></div>
+    <div>
+      <p class="ex"><small>Example</small><span class="k-clue">Unlike temporary</span> changes, <b>permanent</b> changes <span class="k-clue">cannot easily be reversed</span>.</p>
+      <p class="ex"><small>From the passage · Paragraph C</small><span class="k-clue">Unlike</span> ocean warming, acidification does not directly cause bleaching. <span class="k-clue">Instead</span>, it slows the growth of coral skeletons…</p>
+      <div class="card" style="margin-top:10px"><p><b>Check:</b> Is a <i>permanent</i> change the same as or the opposite of a <i>temporary</i> change? How do you know?</p><button class="btn sm ghost" data-rev="ct2">Answer</button><p class="ans" id="ct2">The opposite — “Unlike” signals contrast, so permanent = lasting for ever / not temporary.</p></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-min="1.5" data-n="14" data-stage="Stage 3 · Context clues (15')">
+  <div class="head"><div><div class="stage">Clue type 3 of 4</div><h2>Example clue</h2></div><div class="legend" style="margin-left:auto"><span class="k-clue">clue</span></div></div>
+  <div class="ct">
+    <div><div class="bignum">3</div><p style="font-size:1.1em;font-weight:600;margin-top:10px">Examples reveal the category or general meaning.</p><div class="signals"><span>such as</span><span>including</span><span>for instance</span><span>for example</span><span>particularly</span></div></div>
+    <div>
+      <p class="ex"><small>Example</small><b>Renewable</b> energy sources, <span class="k-clue">such as wind and solar power</span>, are becoming more common.</p>
+      <p class="ex"><small>From the passage · Paragraph A</small>They also provide important <b>benefits</b> to humans, <span class="k-clue">including protection for coastlines, support for fishing industries and income from tourism</span>.</p>
+      <div class="card" style="margin-top:10px"><p><b>Check:</b> What do wind and solar power have in common? So what does <i>renewable</i> mean?</p><button class="btn sm ghost" data-rev="ct3">Answer</button><p class="ans" id="ct3">They never run out — renewable = can be naturally replaced, will not be used up.</p></div>
+    </div>
+  </div>
+</section>
+<section class="slide" data-min="1.5" data-n="15" data-stage="Stage 3 · Context clues (15')">
+  <div class="head"><div><div class="stage">Clue type 4 of 4</div><h2>Logical relationship clue</h2></div><div class="legend" style="margin-left:auto"><span class="k-clue">clue</span></div></div>
+  <div class="ct">
+    <div><div class="bignum">4</div><p style="font-size:1.1em;font-weight:600;margin-top:10px">A cause, consequence or condition suggests the meaning.</p><div class="signals"><span>because</span><span>so</span><span>therefore</span><span>as a result</span><span>if … then</span></div></div>
+    <div>
+      <p class="ex"><small>Example</small><span class="k-clue">Heavy rainfall</span> made the soil <b>saturated</b>, <span class="k-clue">so it could not absorb any more water</span>.</p>
+      <p class="ex"><small>From the passage · Paragraph C</small>…it slows the growth of coral skeletons and makes existing reef structures weaker. <span class="k-clue">As a result</span>, reefs become more <b>vulnerable</b> to damage from storms…</p>
+      <div class="card" style="margin-top:10px"><p><b>Check:</b> What is the cause and what is the result? So what does <i>saturated</i> mean?</p><button class="btn sm ghost" data-rev="ct4">Answer</button><p class="ans" id="ct4">Cause: heavy rainfall → result: it could not absorb more water. Saturated = completely full of water.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 READING DETECTIVES -->
+<section class="slide" data-min="6" data-n="16" data-stage="Stage 3 · Context clues (15')">
+  <div class="head"><div><div class="stage">Reading Detectives</div><h2>Decode four words from the coral reef passage</h2></div><span class="src ws">Workbook p. 8 · Task 4</span></div>
+  <div class="read">
+    <div class="card"><div class="passage" data-p="coral" data-only="A,B,C,D"></div></div>
+    <div style="display:grid;gap:10px">
+      <div class="det">
+        <div class="card"><h3>polyps <span>Para A</span></h3></div>
+        <div class="card"><h3>bleaching <span>Para B</span></h3></div>
+        <div class="card"><h3>vulnerable <span>Para C</span></h3></div>
+        <div class="card"><h3>heat-resistant <span>Para D</span></h3></div>
+      </div>
+      <div class="card"><p style="font-weight:700;margin-bottom:6px">For your word, answer:</p>
+        <ol style="padding-left:20px;font-weight:600"><li>What does the word probably mean?</li><li>Which part of the passage gives you a clue?</li><li>What type of clue is it?</li></ol></div>
+      <p class="note">Then teach your word to the group in 30 seconds.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 DETECTIVES KEY -->
+<section class="slide" data-min="2" data-n="17" data-stage="Stage 3 · Context clues (15')">
+  <div class="head"><div><div class="stage">Reading Detectives · Answers</div><h2>Meaning, evidence and clue type</h2></div><span class="src key">Answers</span><div class="legend" style="margin-left:auto"><span class="k-clue">clue</span></div></div>
+  <table class="tb">
+    <tr><th>Word</th><th>Meaning</th><th>Clue in the passage</th><th>Clue type</th></tr>
+    <tr><td><b>polyps</b></td><td>tiny organisms that build coral reefs</td><td>A · “built over thousands of years by <span class="k-clue">tiny organisms called</span> polyps, <span class="k-clue">which produce hard outer skeletons</span>”</td><td>Definition</td></tr>
+    <tr><td><b>bleaching</b></td><td>a process in which corals lose their algae and turn white</td><td>B · “<span class="k-clue">a process known as</span> coral bleaching. <span class="k-clue">When seawater becomes too warm, corals lose the tiny algae</span> … <span class="k-clue">As a result</span>, bleached corals <span class="k-clue">turn white</span>”</td><td>Definition + logical relationship</td></tr>
+    <tr><td><b>vulnerable</b></td><td>easily harmed or damaged</td><td>C · “makes existing reef structures <span class="k-clue">weaker</span>. <span class="k-clue">As a result</span>, reefs become more vulnerable <span class="k-clue">to damage from storms</span>”</td><td>Logical relationship</td></tr>
+    <tr><td><b>heat-resistant</b></td><td>able to tolerate high temperatures</td><td>D · “some corals <span class="k-clue">can tolerate higher temperatures</span> … <span class="k-clue">which can keep their algae even at temperatures that cause nearby corals to bleach</span>”</td><td>Logical relationship + description</td></tr>
+  </table>
+  <p class="note">Two clue types can explain the same word, and an approximate meaning is often enough to answer the question.</p>
+</section>
+
+<!-- 19 REFERENCE STRATEGY -->
+<section class="slide" data-min="3" data-n="18" data-stage="Stage 4 · Reference tracking (15')">
+  <div class="head"><div><div class="stage">Micro-skill 2 · Reference tracking</div><h2>Look back · Check agreement · Substitute</h2></div><span class="src ws">Workbook p. 9</span><div class="legend" style="margin-left:auto"><span class="k-ref">reference word</span><span class="k-tgt">referent</span></div></div>
+  <div class="steps3">
+    <div class="card"><b>1</b><h3>Look back</h3><p>Most reference words point to something <b>already</b> mentioned. Search the sentence before.</p></div>
+    <div class="card"><b>2</b><h3>Check agreement</h3><p>Singular or plural? Thing, person or idea? <i>they</i> needs a plural; <i>it</i> needs a singular.</p></div>
+    <div class="card"><b>3</b><h3>Substitute</h3><p>Put your answer in place of the reference word. The sentence must still make sense.</p></div>
+  </div>
+  <div class="extract chain show"><span class="small muted">Paragraph C</span><br>When <span class="k-tgt" id="m1t">warming and acidification</span> occur together, <span class="k-ref" data-to="m1t">they</span> place pressure on coral reefs in two different ways.</div>
+  <div class="row">
+    <div class="card grow"><p><b>Substitute:</b> “<span class="k-tgt">Warming and acidification</span> place pressure on coral reefs…” ✓ plural ✓ makes sense</p></div>
+    <div class="card grow"><p><b>Watch out:</b> <i>this, this suggests, as a result</i> can point to a <b>whole idea</b>, not one noun. Copy the complete idea.</p></div>
+  </div>
+</section>
+
+<!-- 20 TASK 2 EXTRACTS -->
+<section class="slide" data-min="4" data-n="19" data-stage="Stage 4 · Reference tracking (15')">
+  <div class="head"><div><div class="stage">Follow the reference chain</div><h2>What does each reference word refer to?</h2></div><span class="src ws">Workbook p. 5 · Task 2</span></div>
+  <div class="row">
+    <div class="grow">
+      <div class="extract" style="padding-top:12px"><b>Extract A</b><br>“Bleached coral is not immediately dead — if water temperatures return to normal within a few weeks, the algae can be reabsorbed and the coral may recover — but sustained elevated temperatures cause starvation and, eventually, mortality. Mass bleaching events have become both more frequent and more severe since the 1980s, and <span class="k-ref">the interval</span> between successive bleaching episodes has shortened to a point where many reef systems no longer have adequate time to recover before <span class="k-ref">the next thermal stress event</span> occurs.”</div>
+      <div class="rq"><p>1. What does ‘the interval’ refer to?</p><p>2. What does ‘the next thermal stress event’ refer to?</p></div>
+    </div>
+    <div class="grow">
+      <div class="extract" style="padding-top:12px"><b>Extract B</b><br>“The discovery of ‘super corals’ — colonies that retain <span class="k-ref">their</span> symbiotic algae at temperatures that cause bleaching in neighbouring corals — has fuelled research into assisted evolution programmes, including selective breeding of thermally resistant coral strains. Critics of <span class="k-ref">these approaches</span> note that even optimistic projections for the pace of genetic adaptation fall far short of the pace of ocean warming.”</div>
+      <div class="rq"><p>3. What does ‘these approaches’ refer to?</p><p>4. What does ‘their’ refer to in ‘their symbiotic algae’?</p></div>
+    </div>
+  </div>
+  <p class="note">Underline the words in the extract that prove your answer.</p>
+</section>
+
+<!-- 21 TASK 2 ANSWERS -->
+<section class="slide" data-min="2" data-n="20" data-stage="Stage 4 · Reference tracking (15')">
+  <div class="head"><div><div class="stage">Follow the reference chain · Answers</div><h2>Follow the arrows</h2></div><span class="src key">Answers</span><div class="legend" style="margin-left:auto"><span class="k-ref">reference word</span><span class="k-tgt">referent</span></div></div>
+  <div class="row">
+    <div class="grow">
+      <div class="extract chain show"><b>Extract A</b> — Mass bleaching events have become both more frequent and more severe since the 1980s, and <span class="k-ref" data-to="a1t">the interval</span> <span class="k-tgt" id="a1t">between successive bleaching episodes</span> has shortened to a point where many reef systems no longer have adequate time to recover before <span class="k-ref" data-to="a2t">the next thermal stress event</span> occurs.</div>
+      <div class="rq"><p>1. the interval → the time <span class="k-tgt">between successive bleaching episodes</span></p><p>2. the next thermal stress event → the next bleaching episode: another period of harmful, elevated water temperatures</p></div>
+      <span id="a2t" hidden></span>
+    </div>
+    <div class="grow">
+      <div class="extract chain show"><b>Extract B</b> — The discovery of ‘super corals’ — <span class="k-tgt" id="b1t">colonies</span> that retain <span class="k-ref" data-to="b1t">their</span> symbiotic algae … — has fuelled research into <span class="k-tgt" id="b2t">assisted evolution programmes, including selective breeding of thermally resistant coral strains</span>. Critics of <span class="k-ref" data-to="b2t">these approaches</span> note that…</div>
+      <div class="rq"><p>3. these approaches → <span class="k-tgt">assisted evolution programmes, including selective breeding</span></p><p>4. their → the <span class="k-tgt">colonies</span> (‘super corals’) — the algae belong to them</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 REFERENCE COMPETITION -->
+<section class="slide" data-min="6" data-n="21" data-stage="Stage 4 · Reference tracking (15')">
+  <div class="head"><div><div class="stage">Reference competition</div><h2>Find the referent. Prove it. 2 points each.</h2></div><span class="src tc">Supplementary</span><span class="time">30–45 seconds each</span></div>
+  <div class="comp">
+    <div class="card"><h3>1 · Paragraph A <button class="btn sm ghost" data-rev="rc1">Reveal</button></h3><div class="chain lat" id="rc1">They also provide important benefits to humans, including <span class="k-tgt" id="rc1t">protection for coastlines, support for fishing industries and income from tourism</span>. Together, <span class="k-ref keep" data-to="rc1t">these benefits</span> are estimated to be worth hundreds of billions of dollars each year.</div></div>
+    <div class="card"><h3>2 · Paragraph B <button class="btn sm ghost" data-rev="rc2">Reveal</button></h3><div class="chain lat" id="rc2">When seawater becomes too warm, corals lose <span class="k-tgt" id="rc2t">the tiny algae that normally live inside them</span>. <span class="k-ref keep" data-to="rc2t">These algae</span> give corals their colour and provide much of the food they need through photosynthesis.</div></div>
+    <div class="card"><h3>3 · Paragraph C <button class="btn sm ghost" data-rev="rc3">Reveal</button></h3><div class="chain lat" id="rc3">When <span class="k-tgt" id="rc3t">warming and acidification</span> occur together, <span class="k-ref keep" data-to="rc3t">they</span> place pressure on coral reefs in two different ways.</div></div>
+    <div class="card"><h3>4 · Paragraph C <span class="src tc">whole idea</span> <button class="btn sm ghost" data-rev="rc4">Reveal</button></h3><div class="chain lat" id="rc4"><span class="k-tgt" id="rc4t">When warming and acidification occur together, they place pressure on coral reefs in two different ways.</span> <span class="k-ref keep" data-to="rc4t">This</span> makes it more difficult to protect damaged reefs and help them recover.</div></div>
+    <div class="card"><h3>5 · Paragraph D <button class="btn sm ghost" data-rev="rc5">Reveal</button></h3><div class="chain lat" id="rc5">One approach is <span class="k-tgt" id="rc5t">selective breeding</span>, in which scientists choose heat-resistant corals and breed them… Another involves <span class="k-tgt" id="rc5u">moving heat-tolerant corals to damaged reef areas</span>. However, critics point out that even if <span class="k-ref keep" data-to="rc5t rc5u">these methods</span> are successful…</div></div>
+    <div class="card"><h3>6 · Paragraph E <button class="btn sm ghost" data-rev="rc6">Reveal</button></h3><div class="chain lat" id="rc6">…some of the pollution affecting the reef comes from <span class="k-tgt" id="rc6t">activities on nearby land, particularly farming</span>. <span class="k-ref keep" data-to="rc6t">These activities</span> are controlled by different government departments…</div></div>
+  </div>
+</section>
+
+<!-- 23–30 VOCAB (filled by script) -->
+<section class="slide" data-min="0.75" data-n="22" data-stage="Stage 5 · Vocabulary in context (10')" data-vocab="0"></section>
+<section class="slide" data-min="0.75" data-n="23" data-stage="Stage 5 · Vocabulary in context (10')" data-vocab="1"></section>
+<section class="slide" data-min="0.75" data-n="24" data-stage="Stage 5 · Vocabulary in context (10')" data-vocab="2"></section>
+<section class="slide" data-min="0.75" data-n="25" data-stage="Stage 5 · Vocabulary in context (10')" data-vocab="3"></section>
+<section class="slide" data-min="0.75" data-n="26" data-stage="Stage 5 · Vocabulary in context (10')" data-vocab="4"></section>
+<section class="slide" data-min="0.75" data-n="27" data-stage="Stage 5 · Vocabulary in context (10')" data-vocab="5"></section>
+<section class="slide" data-min="0.75" data-n="28" data-stage="Stage 5 · Vocabulary in context (10')" data-vocab="6"></section>
+<section class="slide" data-min="0.75" data-n="29" data-stage="Stage 5 · Vocabulary in context (10')" data-vocab="7"></section>
+
+<!-- 31 GAP FILL -->
+<section class="slide" data-min="3" data-n="30" data-stage="Stage 5 · Vocabulary in context (10')">
+  <div class="head"><div><div class="stage">Move beyond the passage</div><h2>Complete each sentence with an expression from the box</h2></div><span class="src tc">Practice</span></div>
+  <div class="bank"><span>sustained</span><span>tolerate</span><span>vulnerable</span><span>adapt to</span><span>severe</span><span>overlook</span><span>concentrated</span><span>dependent on</span></div>
+  <div class="gf">
+    <div><b>1</b>Small businesses are particularly <span class="gap"></span> to economic crises.</div>
+    <div><b>2</b>Employees must <span class="gap"></span> new technologies.</div>
+    <div><b>3</b>Some countries are highly <span class="gap"></span> imported energy.</div>
+    <div><b>4</b>Many people <span class="gap"></span> the importance of sleep.</div>
+    <div><b>5</b>The region is experiencing a <span class="gap"></span> water shortage.</div>
+    <div><b>6</b>Achieving fluency requires <span class="gap"></span> effort.</div>
+  </div>
+  <p class="note"><b>Your turn:</b> write one sentence with <b>tolerate</b> and one with <b>concentrated</b> about your job, your city or your daily life.</p>
+</section>
+
+<!-- 32 GAP FILL KEY -->
+<section class="slide" data-min="1" data-n="31" data-stage="Stage 5 · Vocabulary in context (10')">
+  <div class="head"><div><div class="stage">Move beyond the passage · Answers</div><h2>Check the expression — and its partner word</h2></div><span class="src key">Answers</span></div>
+  <div class="gf">
+    <div><b>1</b>Small businesses are particularly <span class="k-ans">vulnerable</span> <span class="k-clue">to</span> economic crises.</div>
+    <div><b>2</b>Employees must <span class="k-ans">adapt to</span> new technologies.</div>
+    <div><b>3</b>Some countries are highly <span class="k-ans">dependent on</span> imported energy.</div>
+    <div><b>4</b>Many people <span class="k-ans">overlook</span> the importance of sleep.</div>
+    <div><b>5</b>The region is experiencing a <span class="k-ans">severe</span> water shortage.</div>
+    <div><b>6</b>Achieving fluency requires <span class="k-ans">sustained</span> effort.</div>
+  </div>
+  <div class="row">
+    <div class="card grow"><p class="small muted">Model · tolerate</p><p><b>My grandmother cannot tolerate the noise of the city, so she lives in the countryside.</b></p></div>
+    <div class="card grow"><p class="small muted">Model · concentrated</p><p><b>Most of the good cafés in my city are concentrated in District 1.</b></p></div>
+  </div>
+</section>
+
+<!-- 33 BREAK -->
+<section class="slide" data-min="5" data-n="32" data-stage="Break (5')">
+  <div class="brkbox">
+    <div><div class="stage">Break</div><h1>Five-minute break</h1></div>
+    <div class="clock" id="bClock">5:00</div>
+    <div class="tools" style="justify-content:center"><button class="btn" id="bGo" data-l="▶ Start">▶ Start</button><button class="btn ghost" id="bRs">↺ Reset</button></div>
+    <p class="muted">Stand up, stretch, drink some water. Next: how to complete the fragment.</p>
+  </div>
+</section>
+
+<!-- 34 PLEC OVERVIEW -->
+<section class="slide" data-min="1.5" data-n="33" data-stage="Stage 6 · Completion strategy (15')">
+  <div class="head"><div><div class="stage">Micro-skill 3 · Sentence &amp; summary completion</div><h2>One strategy for every completion task: P-L-E-C</h2></div><span class="src ws">Workbook pp. 9–10</span></div>
+  <div class="plec">
+    <div class="card"><div class="L">P</div><h3>Predict</h3><p>Predict the meaning and the grammatical form of the missing word.</p></div>
+    <div class="card"><div class="L">L</div><h3>Locate</h3><p>Scan for keywords, synonyms and paraphrases.</p></div>
+    <div class="card"><div class="L">E</div><h3>Extract</h3><p>Copy the exact word or phrase from the passage.</p></div>
+    <div class="card"><div class="L">C</div><h3>Check</h3><p>Check meaning, grammar, spelling and the word limit.</p></div>
+  </div>
+  <p class="note">Sentence completion and summary completion use the same four steps. Summary completion: read the <b>whole summary</b> first.</p>
+</section>
+
+<!-- 35 PREDICT + LOCATE -->
+<section class="slide" data-min="2" data-n="34" data-stage="Stage 6 · Completion strategy (15')">
+  <div class="head"><div><div class="stage">P-L-E-C · Steps 1 and 2</div><h2>Predict the form · Locate the paraphrase</h2></div><div class="legend" style="margin-left:auto"><span class="k-para">paraphrase</span></div></div>
+  <div class="row">
+    <div class="grow">
+      <h3 style="margin-bottom:8px">P · Grammar signals around the gap</h3>
+      <div class="gram">
+        <div><b>the / a / an</b> ___ → noun</div>
+        <div><b>adjective</b> + ___ → noun</div>
+        <div><b>be / become</b> + ___ → adjective or past participle</div>
+        <div><b>to / can / must</b> + ___ → base verb</div>
+        <div>___ + <b>noun</b> → adjective</div>
+        <div><b>verb</b> + ___ → adverb (or object noun)</div>
+        <div><b>many / several</b> + ___ → plural noun</div>
+        <div><b>such as / including</b> + ___ → example (noun)</div>
+      </div>
+    </div>
+    <div class="grow">
+      <h3 style="margin-bottom:8px">L · The question will not copy the passage</h3>
+      <div class="card"><p class="small muted">Question</p><p>Coral reefs are home to <span class="k-para">a quarter of</span> all marine species.</p><p class="small muted" style="margin-top:8px">Passage · A</p><p>…for <span class="k-para">around 25 per cent of</span> all marine species.</p></div>
+      <p class="note" style="margin-top:10px">Scan for <b>names, numbers and technical words</b> first: they rarely change. Then look for synonyms of everything else.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 36 EXTRACT + CHECK -->
+<section class="slide" data-min="2" data-n="35" data-stage="Stage 6 · Completion strategy (15')">
+  <div class="head"><div><div class="stage">P-L-E-C · Steps 3 and 4</div><h2>Extract exactly · Check everything</h2></div></div>
+  <div class="row">
+    <div class="card grow"><h3>E · Extract</h3>
+      <ul style="padding-left:20px;margin-top:6px"><li>Copy the word <b>exactly as it appears</b>.</li><li>Do not change its form: <i>weaker</i> ≠ <i>weaken</i>.</li><li>Do not add your own words.</li><li>Copy the spelling letter by letter.</li></ul></div>
+    <div class="card grow"><h3>C · Check</h3>
+      <ul style="padding-left:20px;margin-top:6px"><li><b>Meaning:</b> does the sentence say the same as the passage?</li><li><b>Grammar:</b> read the whole sentence with your answer in it.</li><li><b>Spelling:</b> one wrong letter = wrong answer.</li><li><b>Word limit:</b> NO MORE THAN TWO WORDS. A hyphenated word (<i>heat-resistant</i>) counts as one.</li></ul></div>
+  </div>
+  <div class="card"><p style="font-weight:700">Three quick questions</p>
+    <div class="ccq" style="margin-top:6px">
+      <div>Can you change the form of a word copied from the passage? <button class="btn sm ghost" data-rev="ic1">Answer</button><span class="ans" id="ic1">No.</span></div>
+      <div>Can a grammatically correct word still be the wrong answer? <button class="btn sm ghost" data-rev="ic2">Answer</button><span class="ans" id="ic2">Yes — it must also match the meaning in the passage.</span></div>
+      <div>If the limit is two words, can you write three? <button class="btn sm ghost" data-rev="ic3">Answer</button><span class="ans" id="ic3">No — the whole answer is marked wrong.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 37 WORKED EXAMPLE -->
+<section class="slide" data-min="3" data-n="36" data-stage="Stage 6 · Completion strategy (15')">
+  <div class="head"><div><div class="stage">P-L-E-C · Worked example</div><h2>Acidification lowers the availability of the <span class="gap"></span> required for skeletal construction.</h2></div></div>
+  <div class="tools"><button class="btn" id="wkNext">Next step ▶</button><button class="btn ghost" id="wkReset">↺</button><span class="muted small">NO MORE THAN TWO WORDS</span></div>
+  <div class="wk" id="wk">
+    <div class="wkstep"><b>P</b><div><p><b>Predict:</b> after <i>the</i> and before <i>required</i> → a <b>noun</b>; “required for skeletal construction” → probably a <b>plural noun</b> — something corals need to build skeletons.</p></div></div>
+    <div class="wkstep lat" id="wkL"><b>L</b><div><p><b>Locate:</b> Paragraph C — “This <span class="k-para">reduces</span> the <span class="k-para">amount</span> of carbonate ions in the water, which corals need to <span class="k-para">build their hard skeletons</span>.”</p>
+      <table class="tb small" style="margin-top:6px"><tr><th>Question</th><th>Passage</th></tr><tr><td>lowers</td><td><span class="k-para">reduces</span></td></tr><tr><td>availability</td><td><span class="k-para">amount</span></td></tr><tr><td>skeletal construction</td><td><span class="k-para">build their hard skeletons</span></td></tr></table></div></div>
+    <div class="wkstep"><b>E</b><div><p><b>Extract:</b> <span class="k-ans">carbonate ions</span> — copied exactly, two words.</p></div></div>
+    <div class="wkstep"><b>C</b><div><p><b>Check:</b> ✓ meaning (what corals need for skeletons) · ✓ grammar (plural noun after <i>the</i>) · ✓ two words · ✓ spelling</p></div></div>
+  </div>
+</section>
+
+<!-- 38 PARAPHRASE MATCHING -->
+<section class="slide" data-min="2.5" data-n="37" data-stage="Stage 6 · Completion strategy (15')">
+  <div class="head"><div><div class="stage">P-L-E-C · Paraphrase matching</div><h2>Match the question wording to the passage wording</h2></div><span class="src tc">Practice</span></div>
+  <div class="tools"><span class="muted small">Click a question phrase, then its passage partner.</span><button class="btn sm ghost" id="pmShow">Show all answers</button><button class="btn sm ghost" id="pmReset">↺ Reset</button><b id="pmScore" class="small"></b></div>
+  <div class="pmatch">
+    <div class="mcol" id="pmL"></div>
+    <div class="mcol" id="pmR"></div>
+  </div>
+</section>
+
+<!-- 39 GRAMMAR FILTER -->
+<section class="slide" data-min="2.5" data-n="38" data-stage="Stage 6 · Completion strategy (15')">
+  <div class="head"><div><div class="stage">Grammar Filter</div><h2>Which word fits the grammar of the gap?</h2></div><span class="src ws">Workbook p. 10 · Task 6</span></div>
+  <p class="instr">Predict the word form <b>before</b> you look at the options. Then choose one word.</p>
+  <div class="gfil">
+    <div class="card"><p>1. The algae are <span class="gap"></span> from coral tissue.</p><div class="pill"><button class="ch">expelled</button><button class="ch">expulsion</button><button class="ch">expel</button></div></div>
+    <div class="card"><p>2. Ocean acidification <span class="gap"></span> existing reef structures.</p><div class="pill"><button class="ch">weaken</button><button class="ch">weakens</button><button class="ch">weakening</button></div></div>
+    <div class="card"><p>3. The <span class="gap"></span> of bleaching events has increased.</p><div class="pill"><button class="ch">frequent</button><button class="ch">frequency</button><button class="ch">frequently</button></div></div>
+    <div class="card"><p>4. Some coral species are particularly <span class="gap"></span>.</p><div class="pill"><button class="ch">resistance</button><button class="ch">resist</button><button class="ch">resistant</button></div></div>
+    <div class="card"><p>5. Coral reefs require effective <span class="gap"></span>.</p><div class="pill"><button class="ch">conserve</button><button class="ch">conservation</button><button class="ch">conserved</button></div></div>
+  </div>
+</section>
+
+<!-- 40 GF ANSWERS 1–3 -->
+<section class="slide" data-min="0.75" data-n="39" data-stage="Stage 6 · Completion strategy (15')">
+  <div class="head"><div><div class="stage">Grammar Filter · Answers 1–3</div><h2>Why the other words fail</h2></div><span class="src key">Answers</span></div>
+  <div class="expl">
+    <div class="card"><span class="big">expelled</span><div><p><b>1. The algae are ___ from coral tissue.</b></p><p><i>are</i> + ___ + <i>from</i> → passive voice needs a <b>past participle</b>. <span class="x">expulsion</span> is a noun; <span class="x">expel</span> is a base verb.</p></div></div>
+    <div class="card"><span class="big">weakens</span><div><p><b>2. Ocean acidification ___ existing reef structures.</b></p><p>Singular subject + object → main verb in the <b>third person singular</b>. <span class="x">weaken</span> needs a plural subject; <span class="x">weakening</span> is not a complete verb.</p></div></div>
+    <div class="card"><span class="big">frequency</span><div><p><b>3. The ___ of bleaching events has increased.</b></p><p><i>The</i> ___ <i>of</i> → a <b>noun</b> is needed. <span class="x">frequent</span> is an adjective; <span class="x">frequently</span> is an adverb.</p></div></div>
+  </div>
+</section>
+
+<!-- 41 GF ANSWERS 4–5 -->
+<section class="slide" data-min="0.75" data-n="40" data-stage="Stage 6 · Completion strategy (15')">
+  <div class="head"><div><div class="stage">Grammar Filter · Answers 4–5</div><h2>Grammar first — then meaning</h2></div><span class="src key">Answers</span></div>
+  <div class="expl">
+    <div class="card"><span class="big">resistant</span><div><p><b>4. Some coral species are particularly ___.</b></p><p><i>are particularly</i> ___ → <b>adjective</b> after <i>be</i> + adverb. <span class="x">resistance</span> is a noun; <span class="x">resist</span> is a verb.</p></div></div>
+    <div class="card"><span class="big">conservation</span><div><p><b>5. Coral reefs require effective ___.</b></p><p>Adjective <i>effective</i> + ___ → <b>noun</b>. <span class="x">conserve</span> is a verb; <span class="x">conserved</span> is a participle.</p></div></div>
+  </div>
+  <p class="note"><b>Remember:</b> in a real IELTS task, the correct word must also <b>appear in the passage</b>. Grammar narrows the choice; the passage decides it.</p>
+</section>
+
+<!-- 42 GUIDED TRAVERSE SUMMARY -->
+<section class="slide" data-min="6" data-n="41" data-stage="Stage 7 · Guided Traverse (15')">
+  <div class="head"><div><div class="stage">Guided Traverse · Summary completion</div><h2>Reconstruct the coral reef summary</h2></div><span class="src ws">Adapted from Task 5, p. 9</span></div>
+  <p class="instr">Complete the summary using <b>NO MORE THAN TWO WORDS</b> from the passage <i>Coral Reefs Under Threat</i>. Read the whole summary first.</p>
+  <div class="summary">
+    <h3>Challenges to Coral Reef Survival</h3>
+    <p>Coral reefs are valuable ecosystems that provide habitats for many marine species. However, increasing ocean temperatures can cause corals to lose their <b>(1)</b><span class="gap"></span>, resulting in bleaching.</p>
+    <p>Another serious threat is ocean acidification, which reduces the availability of <b>(2)</b><span class="gap"></span> needed for skeletal growth. This makes reefs more vulnerable to damage.</p>
+    <p>Scientists have discovered heat-resistant colonies known as <b>(3)</b><span class="gap"></span>. One potential solution involves <b>(4)</b><span class="gap"></span> to produce offspring capable of tolerating higher temperatures.</p>
+    <p>Effective conservation also requires better <b>(5)</b><span class="gap"></span> between authorities responsible for both marine and land environments.</p>
+  </div>
+</section>
+
+<!-- 43 EVIDENCE TABLE -->
+<section class="slide" data-min="5" data-n="42" data-stage="Stage 7 · Guided Traverse (15')">
+  <div class="head"><div><div class="stage">Guided Traverse · Evidence table</div><h2>Prove every answer before you submit it</h2></div><span class="src tc">Pair work</span></div>
+  <div class="read">
+    <div class="card"><div class="passage" data-p="coral"></div></div>
+    <div>
+      <table class="tb ev">
+        <tr><th>Gap</th><th>Predicted form</th><th>Para</th><th>Answer</th></tr>
+        <tr><td class="n">1</td><td><input class="box" data-keep="ev1f" aria-label="Gap 1 form"></td><td><input class="box" data-keep="ev1p" aria-label="Gap 1 paragraph" style="width:3.2em"></td><td><input class="box" data-keep="ev1a" aria-label="Gap 1 answer"></td></tr>
+        <tr><td class="n">2</td><td><input class="box" data-keep="ev2f" aria-label="Gap 2 form"></td><td><input class="box" data-keep="ev2p" aria-label="Gap 2 paragraph" style="width:3.2em"></td><td><input class="box" data-keep="ev2a" aria-label="Gap 2 answer"></td></tr>
+        <tr><td class="n">3</td><td><input class="box" data-keep="ev3f" aria-label="Gap 3 form"></td><td><input class="box" data-keep="ev3p" aria-label="Gap 3 paragraph" style="width:3.2em"></td><td><input class="box" data-keep="ev3a" aria-label="Gap 3 answer"></td></tr>
+        <tr><td class="n">4</td><td><input class="box" data-keep="ev4f" aria-label="Gap 4 form"></td><td><input class="box" data-keep="ev4p" aria-label="Gap 4 paragraph" style="width:3.2em"></td><td><input class="box" data-keep="ev4a" aria-label="Gap 4 answer"></td></tr>
+        <tr><td class="n">5</td><td><input class="box" data-keep="ev5f" aria-label="Gap 5 form"></td><td><input class="box" data-keep="ev5p" aria-label="Gap 5 paragraph" style="width:3.2em"></td><td><input class="box" data-keep="ev5a" aria-label="Gap 5 answer"></td></tr>
+      </table>
+      <p class="note" style="margin-top:10px"><b>Pair A</b> presents gaps 1–3. <b>Pair B</b> presents gaps 4–5 and challenges Pair A's evidence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 44 GT ANSWERS -->
+<section class="slide" data-min="4" data-n="43" data-stage="Stage 7 · Guided Traverse (15')">
+  <div class="head"><div><div class="stage">Guided Traverse · Answers</div><h2>Summary answers and evidence</h2></div><span class="src key">Answers</span><div class="legend" style="margin-left:auto"><span class="k-para">paraphrase</span><span class="k-ans">answer</span></div></div>
+  <table class="tb">
+    <tr><th>Gap</th><th>Form</th><th>Answer</th><th>Evidence</th></tr>
+    <tr><td class="n">1</td><td>noun</td><td><b>algae</b> <span class="muted small">(or tiny algae)</span></td><td>B · “When seawater becomes too warm, corals <span class="k-para">lose</span> the tiny <span class="k-ans">algae</span> that normally live inside them.”</td></tr>
+    <tr><td class="n">2</td><td>plural noun</td><td><b>carbonate ions</b></td><td>C · “This <span class="k-para">reduces the amount of</span> <span class="k-ans">carbonate ions</span> in the water, which corals need to <span class="k-para">build their hard skeletons</span>.”</td></tr>
+    <tr><td class="n">3</td><td>plural noun</td><td><b>super corals</b></td><td>D · “some unusually heat-resistant colonies, <span class="k-para">sometimes called</span> '<span class="k-ans">super corals</span>'”</td></tr>
+    <tr><td class="n">4</td><td>noun / -ing</td><td><b>selective breeding</b></td><td>D · “<span class="k-para">One approach</span> is <span class="k-ans">selective breeding</span>, in which scientists choose heat-resistant corals and breed them to produce offspring with similar characteristics.”</td></tr>
+    <tr><td class="n">5</td><td>noun</td><td><b>cooperation</b></td><td>E · “Effective conservation therefore requires better <span class="k-ans">cooperation</span> between the authorities responsible for <span class="k-para">both land and sea</span>”</td></tr>
+  </table>
+</section>
+
+<!-- 45 OPEN EXPEDITION BRIEFING -->
+<section class="slide" data-min="0" data-n="44" data-stage="Stage 8 · Open Expedition (16')">
+  <div class="head"><div><div class="stage">Open Expedition · Performance trial</div><h2>The Energy Transition: Technology, Materials, and Equity</h2></div><span class="src ws">Workbook pp. 11–13</span><span class="time">16 minutes · alone</span></div>
+  <div class="route" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stop"><div class="tm">2 MINUTES</div><h3>Pre-reading</h3><p>Read the title and the first sentence of each paragraph. Build a passage map. Predict the form of each gap. Read the whole summary.</p></div>
+    <div class="stop big"><div class="tm">13 MINUTES</div><h3>Reading</h3><p>Locate each answer, extract the exact words and write the paragraph letter next to each answer.</p></div>
+    <div class="stop"><div class="tm">1 MINUTE</div><h3>Verification</h3><p>Check every answer: meaning, grammar, spelling, word limit.</p></div>
+  </div>
+  <div class="row">
+    <div class="card grow"><h3>Part A · Sentence completion</h3><p>Questions 1–5 · NO MORE THAN TWO WORDS</p></div>
+    <div class="card grow"><h3>Part B · Summary completion</h3><p>Questions 6–10 · NO MORE THAN TWO WORDS</p></div>
+    <div class="card grow"><h3>Part C · Reference tracking</h3><p>Questions 11–14 · write the exact referent</p></div>
+  </div>
+  <p class="note">Target: at least <b>10 / 14</b>. No dictionary. No talking. Answers go on your answer sheet.</p>
+</section>
+
+<!-- 46 OPEN EXPEDITION TASK -->
+<section class="slide" data-min="16" data-n="45" data-stage="Stage 8 · Open Expedition (16')">
+  <div class="head"><div><div class="stage">Open Expedition</div><h2 style="font-size:clamp(20px,1.9vw,30px)">The Energy Transition: Technology, Materials, and Equity</h2></div>
+    <span class="timerbox" style="margin-left:auto"><span class="phase" id="xPhase">Pre-reading</span><span class="clock" id="xClock">16:00</span><button class="btn sm" id="xGo" data-l="▶ Start 16'">▶ Start 16'</button><button class="btn sm ghost" id="xRs">↺</button></span></div>
+  <div class="read">
+    <div class="card"><div class="passage" data-p="energy"></div></div>
+    <div class="qlist">
+      <p class="qh">Part A · Sentence completion — NO MORE THAN TWO WORDS</p>
+      <div class="qi"><b class="qn">1</b>In many parts of the world, renewable electricity is now cheaper than electricity generated from <span class="gap"></span>.</div>
+      <div class="qi"><b class="qn">2</b>The amount of electricity generated by wind and solar power depends on <span class="gap"></span>.</div>
+      <div class="qi"><b class="qn">3</b>One potential solution for industries that are difficult to move away from fossil fuels is <span class="gap"></span>.</div>
+      <div class="qi"><b class="qn">4</b>Renewable energy may make countries dependent on <span class="gap"></span> for important resources.</div>
+      <div class="qi"><b class="qn">5</b>Upgrading existing electricity networks requires cooperation, careful planning and substantial <span class="gap"></span>.</div>
+      <p class="qh">Part B · Summary completion — NO MORE THAN TWO WORDS</p>
+      <div class="qi"><b>The Challenges of the Energy Transition</b><br>Renewable energy systems must provide a reliable supply even when wind and sunlight are limited. For short periods, <b>(6)</b><span class="gap"></span> batteries can store electricity, but larger storage systems remain too expensive for widespread use. Green hydrogen production involves several stages, each of which results in some <b>(7)</b><span class="gap"></span>. Consequently, using electricity directly is generally more efficient. The transition also presents social challenges. The <b>(8)</b><span class="gap"></span> framework aims to make the transition fairer for workers and communities. At the international level, wealthier countries may need to provide <b>(9)</b><span class="gap"></span> to lower-income nations. Ultimately, the speed of the transition will also be influenced by the <b>(10)</b><span class="gap"></span> of industries dependent on fossil fuels.</div>
+      <p class="qh">Part C · Reference tracking — what does each expression refer to?</p>
+      <div class="qi"><b class="qn">11</b>Paragraph B · “<span class="k-ref">Their</span> output”</div>
+      <div class="qi"><b class="qn">12</b>Paragraph C · “<span class="k-ref">These costs</span>”</div>
+      <div class="qi"><b class="qn">13</b>Paragraph E · “Improving <span class="k-ref">them</span>”</div>
+      <div class="qi"><b class="qn">14</b>Paragraph F · “<span class="k-ref">this approach</span>”</div>
+    </div>
+  </div>
+</section>
+
+<!-- 47 EXPEDITION ANSWERS 1–10 -->
+<section class="slide" data-min="2" data-n="46" data-stage="Stage 9 · Feedback (6')">
+  <div class="head"><div><div class="stage">Open Expedition · Answers 1–10</div><h2>Sentence and summary completion</h2></div><span class="src key">Answers</span><div class="legend" style="margin-left:auto"><span class="k-para">paraphrase</span><span class="k-ans">answer</span></div></div>
+  <table class="tb small">
+    <tr><th>Q</th><th>Answer</th><th>Evidence</th></tr>
+    <tr><td class="n">1</td><td><b>fossil fuels</b></td><td>A · “renewable electricity is now cheaper than electricity from <span class="k-ans">fossil fuels</span> <span class="k-para">in many parts of the world</span>”</td></tr>
+    <tr><td class="n">2</td><td><b>weather conditions</b></td><td>B · “<span class="k-para">Their output</span> depends on <span class="k-ans">weather conditions</span>”</td></tr>
+    <tr><td class="n">3</td><td><b>green hydrogen</b></td><td>C · “<span class="k-ans">Green hydrogen</span> … It is seen as <span class="k-para">a possible solution</span> for industries and transport sectors that are difficult to move away from fossil fuels”</td></tr>
+    <tr><td class="n">4</td><td><b>foreign suppliers</b></td><td>D · “This concentration can create supply problems and make countries dependent on <span class="k-ans">foreign suppliers</span>”</td></tr>
+    <tr><td class="n">5</td><td><b>investment</b></td><td>E · “<span class="k-para">Improving them</span> requires <span class="k-para">large amounts of</span> <span class="k-ans">investment</span>, cooperation between different authorities and careful planning”</td></tr>
+    <tr><td class="n">6</td><td><b>lithium-ion</b></td><td>B · “Batteries, particularly <span class="k-ans">lithium-ion</span> batteries, can store electricity <span class="k-para">for short periods</span>”</td></tr>
+    <tr><td class="n">7</td><td><b>energy loss</b></td><td>C · “<span class="k-para">Each stage results in some</span> <span class="k-ans">energy loss</span>”</td></tr>
+    <tr><td class="n">8</td><td><b>Just Transition</b></td><td>F · “the <span class="k-ans">Just Transition</span> framework, which aims to make the move towards cleaner energy <span class="k-para">fairer for workers, communities and households</span>”</td></tr>
+    <tr><td class="n">9</td><td><b>financial support</b></td><td>G · “a strong argument for wealthier countries to provide <span class="k-ans">financial support</span> to lower-income nations”</td></tr>
+    <tr><td class="n">10</td><td><b>political power</b></td><td>H · “It will also be influenced by the <span class="k-ans">political power</span> of industries that depend on fossil fuels”</td></tr>
+  </table>
+</section>
+
+<!-- 48 EXPEDITION ANSWERS 11–14 -->
+<section class="slide" data-min="1" data-n="47" data-stage="Stage 9 · Feedback (6')">
+  <div class="head"><div><div class="stage">Open Expedition · Answers 11–14</div><h2>Reference tracking</h2></div><span class="src key">Answers</span><div class="legend" style="margin-left:auto"><span class="k-ref">reference word</span><span class="k-tgt">referent</span></div></div>
+  <div class="comp">
+    <div class="card"><h3>11 · Paragraph B → wind and solar power</h3><div class="chain show">One major technical challenge for renewable energy is that <span class="k-tgt" id="x11">wind and solar power</span> do not produce electricity continuously. <span class="k-ref" data-to="x11">Their</span> output depends on weather conditions…</div></div>
+    <div class="card"><h3>12 · Paragraph C → the costs of producing green hydrogen</h3><div class="chain show">However, <span class="k-tgt" id="x12">producing green hydrogen is currently much more expensive</span> than producing hydrogen from fossil fuels. <span class="k-ref" data-to="x12">These costs</span> may fall as factories produce more hydrogen equipment…</div></div>
+    <div class="card"><h3>13 · Paragraph E → existing electricity networks</h3><div class="chain show">This means that <span class="k-tgt" id="x13">existing networks</span> may not be suitable for handling the new energy system. Improving <span class="k-ref" data-to="x13">them</span> requires large amounts of investment…</div></div>
+    <div class="card"><h3>14 · Paragraph F → the Just Transition framework</h3><div class="chain show">One approach is known as <span class="k-tgt" id="x14">the Just Transition framework</span>, which aims to make the move towards cleaner energy fairer… A growing number of national and local governments have officially adopted <span class="k-ref" data-to="x14">this approach</span>.</div></div>
+  </div>
+</section>
+
+<!-- 49 PERFORMANCE TRACKER -->
+<section class="slide" data-min="1" data-n="48" data-stage="Stage 9 · Feedback (6')">
+  <div class="head"><div><div class="stage">Performance tracker</div><h2>How did each explorer do?</h2></div><span class="time">Target: 10 / 14 or more</span></div>
+  <div class="card" style="overflow:auto">
+    <table class="trk" id="trk">
+      <tr><th>Explorer</th><th>Sentence completion<br><span class="muted small">/ 5</span></th><th>Summary completion<br><span class="muted small">/ 5</span></th><th>Reference tracking<br><span class="muted small">/ 4</span></th><th>Total<br><span class="muted small">/ 14</span></th><th>Accuracy</th></tr>
+    </table>
+  </div>
+  <p class="note">This is a classroom score, not an official IELTS band. Circle your weakest part: that is your next target.</p>
+</section>
+
+<!-- 50 PEER CORRECTION -->
+<section class="slide" data-min="2" data-n="49" data-stage="Stage 9 · Feedback (6')">
+  <div class="head"><div><div class="stage">Evidence-based peer correction</div><h2>Explain one mistake — with evidence</h2></div></div>
+  <div class="codes" style="grid-template-columns:repeat(6,1fr)">
+    <div class="code" style="flex-direction:column;text-align:center"><b>V</b><p class="small">vocabulary</p></div>
+    <div class="code" style="flex-direction:column;text-align:center"><b>R</b><p class="small">reference</p></div>
+    <div class="code" style="flex-direction:column;text-align:center"><b>G</b><p class="small">grammar</p></div>
+    <div class="code" style="flex-direction:column;text-align:center"><b>P</b><p class="small">paraphrase</p></div>
+    <div class="code" style="flex-direction:column;text-align:center"><b>L</b><p class="small">locating</p></div>
+    <div class="code" style="flex-direction:column;text-align:center"><b>W</b><p class="small">word limit</p></div>
+  </div>
+  <div class="frame">I originally chose <u></u> because <u></u>.<br>However, the passage says <u></u>.<br>The correct answer is <u></u>.</div>
+  <p class="note">Listen to your partner. Ask: <b>“Which paragraph?”</b> and <b>“Does it fit the grammar of the gap?”</b> Then give the code.</p>
+</section>
+
+<!-- 51 EXPLORER'S LOG -->
+<section class="slide" data-min="3" data-n="50" data-stage="Stage 10 · Explorer's Log (3')">
+  <div class="head"><div><div class="stage">Explorer's Log · Exit ticket</div><h2>Reflect before you leave the zone</h2></div><span class="src ws">Workbook p. 22</span></div>
+  <div class="log">
+    <label>1. Which reading skill did you improve today?<textarea class="box" rows="2" data-keep="log1"></textarea></label>
+    <label>2. What caused most of your incorrect answers? (V / R / G / P / L / W)<textarea class="box" rows="2" data-keep="log2"></textarea></label>
+    <label>3. What will you do next time you meet an unfamiliar word?<textarea class="box" rows="2" data-keep="log3"></textarea></label>
+  </div>
+  <div class="tools"><button class="btn ghost" id="logCopy">Copy my log</button></div>
+</section>
+
+<!-- 52 HOMEWORK -->
+<section class="slide" data-min="0" data-n="51" data-stage="Homework">
+  <div class="head"><div><div class="stage">Homework · Post-class practice</div><h2>Continue the expedition at home</h2></div></div>
+  <div class="hw">
+    <div class="card main"><span class="src ws">Main task · 16 minutes</span><h3>Passage 3 · Urban Noise Pollution</h3><p>Workbook pp. 20–22</p><ul><li>Sentence completion Questions 1–5</li><li>Reference tracking Questions 6–9</li><li>Time yourself: 16 minutes</li><li>Write the paragraph letter next to every answer</li></ul></div>
+    <div class="card"><span class="src tc">15 minutes</span><h3>Passage 1 · Water Scarcity and Freshwater Governance</h3><p>Workbook pp. 15–17</p><ul><li>Sentence completion Questions 2–3 only</li><li>Infer the meaning of <b>aquifers</b>, <b>desalination</b> and <b>brine</b> and name the clue type</li></ul></div>
+    <div class="card"><span class="src tc">Optional extension</span><h3>Passage 2 · Epigenetics and Heritable Change</h3><p>Workbook pp. 17–19</p><ul><li>Infer <b>epigenetics</b>, <b>transgenerational epigenetic inheritance</b> and <b>reversible</b></li><li>Summary gaps 1, 2 and 5 only</li></ul></div>
+  </div>
+  <a class="game" href="game/index.html"><span style="font-size:1.8em">🧭</span><span><b>Reading Atlas: The Fragments Zone</b><br>Online practice game · 10–15 minutes · context clues, reference chains, completion</span></a>
+</section>
+
+<div class="prog" id="prog"></div>
+<nav class="bar">
+  <button id="prev" aria-label="Previous slide">◀</button>
+  <span class="count" id="count"></span>
+  <button id="next" aria-label="Next slide">▶</button>
+  <span class="st" id="stageLbl"></span>
+  <span class="sp"></span>
+  <button id="tm" title="Start or pause the slide timer">⏱ 0:00</button>
+  <button id="tmReset" title="Reset timer">↺</button>
+  <button id="tBtn" title="Teacher mode (T)">T</button>
+  <button id="nBtn" title="Teacher notes (N)">Notes</button>
+  <button id="fBtn" title="Fullscreen (F)">⛶</button>
+</nav>
+<aside id="notes" aria-label="Teacher notes"></aside>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ss={get(k){try{return sessionStorage.getItem('z7:'+k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem('z7:'+k,v)}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+async function copy(t,btn){try{await navigator.clipboard.writeText(t);if(btn){const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1400)}}catch(e){prompt('Copy:',t)}}
+
+/* ============ PASSAGES (workbook wording, unchanged) ============ */
+const PASS={
+coral:{title:'Coral Reefs Under Threat',p:{
+A:"Coral reefs are sometimes called the rainforests of the sea because they support an extraordinary variety of marine life. They are built over thousands of years by tiny organisms called polyps, which produce hard outer skeletons made of calcium carbonate. Although coral reefs cover less than one per cent of the ocean floor, they provide habitats, feeding areas and breeding grounds for around 25 per cent of all marine species. This makes them some of the most valuable ecosystems on Earth. They also provide important benefits to humans, including protection for coastlines, support for fishing industries and income from tourism. Together, these benefits are estimated to be worth hundreds of billions of dollars each year.",
+B:"The greatest threat to coral reefs worldwide is rising ocean temperature caused by climate change. This can lead to a process known as coral bleaching. When seawater becomes too warm, corals lose the tiny algae that normally live inside them. These algae give corals their colour and provide much of the food they need through photosynthesis. As a result, bleached corals turn white and lose an important source of energy. However, bleaching does not always mean that the coral is dead. If temperatures return to normal within a few weeks, the algae may return and the coral can recover. However, if high temperatures continue for too long, corals may become too weak to survive. Since the 1980s, mass bleaching events have become more frequent and severe. In many areas, the time between these events has become so short that reefs cannot fully recover before another period of unusually warm water occurs.",
+C:"Ocean acidification is another serious threat to coral reefs, although it affects them in a different way. As the oceans absorb carbon dioxide from the atmosphere, the chemical balance of seawater changes and it becomes more acidic. This reduces the amount of carbonate ions in the water, which corals need to build their hard skeletons. Unlike ocean warming, acidification does not directly cause bleaching. Instead, it slows the growth of coral skeletons and makes existing reef structures weaker. As a result, reefs become more vulnerable to damage from storms and other natural events. When warming and acidification occur together, they place pressure on coral reefs in two different ways. This makes it more difficult to protect damaged reefs and help them recover.",
+D:"Research has shown that some corals can tolerate higher temperatures than others. This suggests that certain species and groups of corals may have a better chance of surviving as the oceans become warmer. Scientists have discovered some unusually heat-resistant colonies, sometimes called 'super corals', which can keep their algae even at temperatures that cause nearby corals to bleach. This has led to research into ways of helping corals adapt more quickly. One approach is selective breeding, in which scientists choose heat-resistant corals and breed them to produce offspring with similar characteristics. Another involves moving heat-tolerant corals to damaged reef areas. However, critics point out that even if these methods are successful, corals may not adapt quickly enough to match the speed of ocean warming. For this reason, such methods may help protect reefs, but they cannot replace efforts to reduce the main causes of climate change.",
+E:"Protecting coral reefs is also difficult because responsibility for managing marine environments is often divided between different governments and organisations. Some reef systems extend across the waters of several countries, each of which may have different environmental laws, resources and development priorities. The Great Barrier Reef in Australia provides an example of this challenge. Although its protection involves both national and state governments, some of the pollution affecting the reef comes from activities on nearby land, particularly farming. These activities are controlled by different government departments and are covered by separate laws. As a result, organisations responsible for protecting the reef may not have direct control over all the activities that damage it. Effective conservation therefore requires better cooperation between the authorities responsible for both land and sea, even though these organisations have not always worked closely together."}},
+energy:{title:'The Energy Transition: Technology, Materials, and Equity',p:{
+A:"The shift from fossil fuels to renewable energy is one of the biggest changes to energy systems in human history. It involves replacing energy infrastructure that took more than a century to develop with new systems that must be introduced much more quickly if climate targets are to be achieved. However, the scale of this challenge is sometimes overlooked because of the growing success of solar and wind power. The cost of producing electricity from these sources has fallen so much that renewable electricity is now cheaper than electricity from fossil fuels in many parts of the world. This would have been difficult for most energy experts to imagine just twenty years ago.",
+B:"One major technical challenge for renewable energy is that wind and solar power do not produce electricity continuously. Their output depends on weather conditions, which can change and may not match the times when people need the most electricity. To replace fossil fuels completely, renewable energy systems must provide not only cheap electricity but also a reliable supply when wind and sunlight are limited. Batteries, particularly lithium-ion batteries, can store electricity for short periods, usually from a few hours to about a day. However, they are less suitable for situations in which there is little wind or sunlight for several days or even weeks. Dealing with these longer periods may require much larger storage systems, which are currently too expensive for widespread use, or other low-carbon energy sources that can produce electricity regardless of weather conditions.",
+C:"Green hydrogen, which is produced by using renewable electricity to separate hydrogen from water, has attracted considerable attention from governments and investors. It is seen as a possible solution for industries and transport sectors that are difficult to move away from fossil fuels, as well as for storing energy over longer periods. However, producing green hydrogen is currently much more expensive than producing hydrogen from fossil fuels. These costs may fall as factories produce more hydrogen equipment and renewable electricity becomes cheaper. Nevertheless, producing and using hydrogen involves several stages, including production, storage, transport and conversion into electricity or heat. Each stage results in some energy loss. Therefore, using electricity directly is generally more efficient when it is technically possible. Hydrogen is likely to be more useful in areas where direct electricity use is difficult, such as certain industrial activities, shipping and aviation.",
+D:"The shift to renewable energy also creates new demands for natural resources, making energy independence more complicated than it may first appear. Solar panels require materials such as silicon and silver, while some types also use cadmium or tellurium. Wind turbines need steel, copper and rare earth elements to produce electricity. Batteries used to store energy depend on materials including lithium, cobalt, nickel and manganese. However, some of these resources are concentrated in only a small number of countries. For example, the Democratic Republic of Congo is a major source of cobalt, while China plays an important role in processing rare earth materials. This concentration can create supply problems and make countries dependent on foreign suppliers. As a result, renewable energy may create new challenges for energy security, similar to the dependence many countries currently have on imported oil and gas.",
+E:"Electricity networks are another major challenge that is often overlooked when discussing the energy transition. These networks, which carry electricity from power stations to homes and businesses, were largely designed for a system in which a small number of large power stations supplied electricity to many consumers. However, renewable energy often comes from a much larger number of smaller facilities spread across different locations. Their electricity production can also change depending on weather conditions. This means that existing networks may not be suitable for handling the new energy system. Improving them requires large amounts of investment, cooperation between different authorities and careful planning. In several major economies, these improvements have progressed much more slowly than the construction of new renewable energy facilities.",
+F:"The energy transition also has important social consequences. These include the effects on workers and communities that depend on fossil fuel industries, how the costs and benefits of new energy projects are shared, and whether households with different income levels can afford technologies such as solar panels and electric vehicles. These issues have received increasing attention as governments have started putting their energy transition plans into practice. One approach is known as the Just Transition framework, which aims to make the move towards cleaner energy fairer for workers, communities and households. A growing number of national and local governments have officially adopted this approach. However, the actual support provided to affected workers and communities varies considerably, meaning that official promises do not always lead to meaningful improvements in people's lives.",
+G:"The energy transition also faces challenges at the international level. Countries differ greatly in their ability to move away from fossil fuels quickly. Some have better access to financial resources and technical knowledge, while others still depend heavily on older energy systems. At the same time, the benefits of reducing carbon emissions are shared by all countries, regardless of which country pays for the changes. This creates a strong argument for wealthier countries to provide financial support to lower-income nations. These countries are particularly important because their energy demand is expected to grow rapidly, meaning that their choices about future energy sources will have a major impact on global emissions. However, arranging financial support on the scale that experts consider necessary remains a major political challenge.",
+H:"The speed of the energy transition will depend on more than the falling costs of renewable energy. It will also be influenced by the political power of industries that depend on fossil fuels, the ability of governments and other organisations to manage the changes, and the development of new technologies where current solutions are still insufficient. Another important factor is whether the transition can be made fair for everyone, including those who face the costs as well as those who benefit from it. Over the past decade, improvements in clean energy technology have made the future of the transition look more promising. However, its political and social progress remains much less certain."}}};
+$$('.passage[data-p]').forEach(box=>{
+  const P=PASS[box.dataset.p],only=box.dataset.only?box.dataset.only.split(','):Object.keys(P.p);
+  const tabs=document.createElement('div');tabs.className='ptabs';
+  const all=document.createElement('button');all.className='ptab on';all.textContent='All';tabs.appendChild(all);
+  only.forEach(L=>{const b=document.createElement('button');b.className='ptab';b.textContent=L;b.setAttribute('aria-label','Paragraph '+L);tabs.appendChild(b)});
+  box.before(tabs);box.classList.add('all');
+  box.innerHTML=`<p class="ptitle">${P.title}</p>`+only.map(L=>`<p class="para" data-l="${L}"><span class="pl">${L}</span>${P.p[L]}</p>`).join('');
+  tabs.onclick=e=>{const b=e.target.closest('.ptab');if(!b)return;tabs.querySelectorAll('.ptab').forEach(x=>x.classList.toggle('on',x===b));
+    const L=b.textContent;box.classList.toggle('all',L==='All');box.querySelectorAll('.para').forEach(p=>p.classList.toggle('on',p.dataset.l===L));box.scrollTop=0};
+});
+
+/* ============ VOCAB CARDS ============ */
+const VOC=[
+{w:'sustained',st:'sus·<b>TAINED</b>',pos:'adjective',def:'continuing for a long period without stopping or getting weaker',forms:[['sustain','verb'],['sustainable','adj'],['sustainably','adv']],col:'sustained growth · sustained pressure · sustained effort',src:'“…but <b>sustained</b> elevated temperatures cause starvation and, eventually, mortality.”',srcRef:'Workbook p. 5 · Extract A',ex:'The city’s economy has enjoyed sustained growth for more than a decade.',ccq:[['If it rains for ten minutes, is that sustained rain?','No — sustained means for a long time.'],['Does sustained pressure stop and start?','No — it continues.']]},
+{w:'tolerate',st:'<b>TOL</b>·er·ate',pos:'verb',def:'to deal with or survive something difficult or unpleasant without being harmed',forms:[['tolerance','noun'],['tolerant','adj'],['heat-tolerant','adj']],col:'tolerate high temperatures · tolerate drought · tolerate noise',src:'“Research has shown that some corals can <b>tolerate</b> higher temperatures than others.”',srcRef:'Coral Reefs · Paragraph D',ex:'Cactus plants can tolerate long periods without water.',ccq:[['If a plant tolerates heat, does it die in hot weather?','No — it survives.'],['Is the situation easy or difficult?','Difficult.']]},
+{w:'vulnerable to',st:'<b>VUL</b>·ner·a·ble',pos:'adjective + to',def:'easily harmed or damaged by something',forms:[['vulnerability','noun'],['invulnerable','opposite']],col:'vulnerable to damage · vulnerable to attack · vulnerable to economic changes',src:'“As a result, reefs become more <b>vulnerable to</b> damage from storms and other natural events.”',srcRef:'Coral Reefs · Paragraph C',ex:'Small coastal towns are vulnerable to rising sea levels.',ccq:[['Is something vulnerable strong or easily hurt?','Easily hurt.'],['Which preposition follows vulnerable?','to']]},
+{w:'adapt to',st:'a·<b>DAPT</b>',pos:'verb + to',def:'to change your behaviour or features to suit new conditions',forms:[['adaptation','noun'],['adaptable','adj'],['adaptive','adj']],col:'adapt to a new environment · adapt to climate change · adapt quickly',src:'“…corals may not <b>adapt</b> quickly enough to match the speed of ocean warming.”',srcRef:'Coral Reefs · Paragraph D',ex:'International students often need a few months to adapt to a new culture.',ccq:[['When you adapt, do you change or stay the same?','You change.'],['Is adapt the same as adopt?','No — adopt = start using or take as your own.']]},
+{w:'severe',st:'se·<b>VERE</b>',pos:'adjective',def:'very serious, bad or extreme',forms:[['severity','noun'],['severely','adv']],col:'severe weather · severe shortages · severe damage',src:'“Since the 1980s, mass bleaching events have become more frequent and <b>severe</b>.”',srcRef:'Coral Reefs · Paragraph B',ex:'The storm caused severe damage to farms along the coast.',ccq:[['Is a severe problem a small problem?','No — it is very serious.'],['Can we say “a severe success”?','No — we use it for bad things.']]},
+{w:'overlook',st:'o·ver·<b>LOOK</b>',pos:'verb',def:'to fail to notice or consider something important',forms:[['overlooked','past participle'],['be often overlooked','passive']],col:'overlook a factor · overlook the importance of · be often overlooked',src:'“However, the scale of this challenge is sometimes <b>overlooked</b> because of the growing success of solar and wind power.”',srcRef:'Energy Transition · Paragraph A',ex:'Many test-takers overlook the word limit in completion tasks.',ccq:[['If you overlook something, do you think about it carefully?','No — you do not notice it.'],['Is it usually on purpose?','No — usually by accident.']]},
+{w:'concentrated',st:'<b>CON</b>·cen·trat·ed',pos:'adjective',def:'found mainly in one place, area or group',forms:[['concentrate','verb'],['concentration','noun']],col:'concentrated in a few countries · concentrated in urban areas · highly concentrated',src:'“However, some of these resources are <b>concentrated</b> in only a small number of countries.”',srcRef:'Energy Transition · Paragraph D',ex:'Most of the country’s factories are concentrated near the main port.',ccq:[['Are concentrated resources spread across many countries?','No — they are in a few countries.'],['Which noun form appears in the next sentence of the passage?','“This concentration…”']]},
+{w:'dependent on',st:'de·<b>PEN</b>·dent',pos:'adjective + on',def:'needing someone or something in order to exist or work',forms:[['depend on','verb'],['dependence','noun'],['independent','opposite']],col:'dependent on foreign suppliers · heavily dependent on · economically dependent',src:'“This concentration can create supply problems and make countries <b>dependent on</b> foreign suppliers.”',srcRef:'Energy Transition · Paragraph D',ex:'Many island economies are heavily dependent on tourism.',ccq:[['If a country is dependent on imports, can it easily stop importing?','No.'],['Which preposition: dependent of or dependent on?','dependent on']]}];
+$$('.slide[data-vocab]').forEach(s=>{const i=+s.dataset.vocab,v=VOC[i];
+  s.innerHTML=`<div class="head"><div><div class="stage">Vocabulary in context · ${i+1} of 8 · Meaning · Form · Use</div></div><span class="src ws">${v.srcRef}</span></div>
+  <div class="vc">
+    <div><div class="vword">${v.w}</div><div class="vmeta"><span class="pos">${v.pos}</span><span class="stress">${v.st}</span><button class="btn sm ghost" data-say="${v.w}">🔊 Listen</button></div>
+      <p class="vdef">${v.def}</p>
+      <div class="vrow" style="margin-top:10px"><small>Word family</small><div class="forms">${v.forms.map(f=>`<span>${f[0]} <i>${f[1]}</i></span>`).join('')}</div></div></div>
+    <div class="vrows">
+      <div class="vrow"><small>In the passage</small>${v.src}</div>
+      <div class="vrow"><small>Collocations</small><b>${v.col}</b></div>
+      <div class="vrow"><small>Example</small>${v.ex}</div>
+      <div class="vrow"><small>Check</small><div class="ccq">${v.ccq.map((c,j)=>`<div>${c[0]} <button class="btn sm ghost" data-rev="v${i}c${j}">Answer</button><span class="ans" id="v${i}c${j}">${c[1]}</span></div>`).join('')}</div></div>
+    </div></div>`});
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+
+/* ============ NOTES ============ */
+const M=(t,i,extra='')=>`<div class="meta"><span>${t}</span><span>${i}</span>${extra?`<span>${extra}</span>`:''}</div>`;
+const NOTES=[
+`<h3>1 · Title</h3>${M("1'","Whole class","00–01")}<p>Ask: “Have you ever stopped reading an IELTS passage because you didn't understand one word?” Take quick answers.</p><p>“Today, we're going to practise understanding words that you have literally never seen before.”</p><p>Tagline = the three skills: decode (vocabulary), connect (reference), complete (completion tasks).</p><p><b>Materials:</b> workbook PDF, timer, highlighters, whiteboard. Annotation colours: <b>yellow</b> = clue, <b>red</b> = reference word, <b>green</b> = referent, <b>pink</b> = paraphrase (red replaces blue from the plan, to keep the ISE palette).</p>`,
+`<h3>2 · Objectives</h3>${M("1'","Whole class","01–02")}<p>Read the five outcomes. Highlight the two numbers: 75% for clue inference, 70% (10/14) in the final trial.</p><p><b>CCQ:</b> “Will we learn every scientific word in the passages?” — No. “What will we learn instead?” — How to deal with unknown words.</p><p>Aim: independent readers, not students who need a dictionary every three sentences.</p>`,
+`<h3>3 · Roadmap</h3>${M("1'","Whole class","02–03")}<p>Point at the route. The workbook cycle: activation → diagnostic → micro-skills → controlled practice → performance trial → reflection.</p><p>Tell students the Open Expedition (16') is the main test of the day.</p>`,
+`<h3>4 · Mystery word 1 · florping</h3>${M("1.5'","Individual → pairs","03–04:30")}<p>Students guess alone (30 s), underline evidence, then compare in pairs.</p><p><b>ICQ:</b> “Do you know this word?” — No, it is invented. “Do you need a dictionary?” — No. “How many points can you get?” — Two.</p><p><b>Answer (do not show yet):</b> extreme tiredness from overwork. Clue: <i>a condition in which…</i> → definition.</p>`,
+`<h3>5 · Mystery word 2 · dravish</h3>${M("1.5'","Individual → pairs","04:30–06")}<p><b>Answer:</b> shy / quiet. Clue: <i>Unlike</i> + <i>who rarely speaks</i> vs Daniel <i>enjoys meeting new people</i> → contrast.</p><p><b>Anticipated difficulty:</b> students guess “unfriendly”. Ask: “Does the sentence say he is unkind, or only that he rarely speaks?”</p>`,
+`<h3>6 · Mystery word 3 · zembles</h3>${M("1.5'","Individual → pairs","06–07:30")}<p><b>Answer:</b> facilities / amenities. Clue: <i>including a swimming pool, a gym and free Wi-Fi</i> → example.</p><p><b>CCQ:</b> “What do a pool, a gym and Wi-Fi have in common?” — Things a hotel offers guests.</p>`,
+`<h3>7 · Mystery word 4 · trellic</h3>${M("1.5'","Individual → pairs","07:30–09")}<p><b>Answer:</b> very dry, hard, infertile. Clue: cause (<i>months without rainfall</i>) → result (<i>difficult … to grow crops</i>) → logical relationship.</p>`,
+`<h3>8 · Reveal</h3>${M("1'","Whole class","09–10")}<p>Click <b>Reveal meanings</b> first. Award points. Then <b>Reveal clue types</b> — highlights appear on the clues.</p><p>Point out: the four challenges = the four clue types we will study.</p><p><b>Transition:</b> “If you can decode invented words, you can use the same process with unfamiliar academic vocabulary.”</p>`,
+`<h3>9 · First Survey (diagnostic)</h3>${M("7'","Individual","10–17")}<p>Click <b>Start 7'</b>. Students work alone on paper. No dictionary, no help.</p><p><b>ICQs:</b> “How many words maximum?” — Two. “Can you use your own words?” — No, only words from the passage. “Do you work alone or in pairs?” — Alone.</p><p><b>Source note:</b> these six questions replace workbook Task 3 (pp. 5–6), which uses wording not in the current passage (e.g. <i>structural fragility</i>, <i>jurisdictional fragmentation</i>).</p><p><b>Anticipated difficulties:</b> writing “marine species” (Q1 already has <i>marine</i>); writing “carbonate” only (Q3); copying “heat-resistant colonies” for Q4.</p>`,
+`<h3>10 · Diagnostic key</h3>${M("1.5'","Self-check","17–18:30")}<p>Students mark their own answers. Ask them to find the evidence before you highlight it.</p><p>1 species · 2 photosynthesis · 3 carbonate ions · 4 super corals · 5 selective breeding · 6 farming</p><p>Q6: “activities such as ___” → <i>particularly farming</i>. Q5: <i>One approach is</i> = <i>One method</i>.</p>`,
+`<h3>11 · Error codes</h3>${M("1.5'","Individual → whole class","18:30–20")}<p>Students write a code next to each mistake. Ask each student for their most common code. Write the class tally on the whiteboard and keep it there all lesson.</p><p>Reuse after the Open Expedition (slide 50).</p>`,
+`<h3>12 · Four clue types</h3>${M("1'","Whole class","20–21")}<p>Quick overview. Follows workbook p. 8.</p><p><b>CCQ:</b> “Do you need to understand every word to understand the sentence?” — No.</p>`,
+`<h3>13 · Definition clue</h3>${M("1.5'","Guided discovery","21–22:30")}<p>Elicit the signals before showing them. Read the polyp sentence; students find the two signals.</p><p>Answer: <i>called</i> + relative clause <i>which produce…</i></p>`,
+`<h3>14 · Contrast clue</h3>${M("1.5'","Guided discovery","22:30–24")}<p>Answer: permanent = the opposite of temporary.</p><p>Point out <i>Unlike</i> and <i>Instead</i> in paragraph C: they tell us acidification works differently from warming.</p>`,
+`<h3>15 · Example clue</h3>${M("1.5'","Guided discovery","24–25:30")}<p>Answer: renewable = will not run out / can be replaced naturally.</p><p>Point out that <i>benefits</i> in paragraph A is explained by its examples — and later becomes a reference phrase (<i>these benefits</i>).</p>`,
+`<h3>16 · Logical relationship clue</h3>${M("1.5'","Guided discovery","25:30–27")}<p>Answer: saturated = completely full of water. Cause → effect.</p><p><b>CCQ:</b> “Can two different clue types help explain the same word?” — Yes.</p>`,
+`<h3>17 · Reading Detectives</h3>${M("6'","Jigsaw: 1 word each → teach","27–33")}<p>With 4 students: one word each (2' to find, then 30 s each to teach). With 2–3 students: share the four words.</p><p>Each student answers the three questions and must quote the clue.</p><p><b>ICQ:</b> “How long do you have to teach your word?” — 30 seconds.</p><p><b>Anticipated difficulty:</b> translating every word. Limit inference to 30 seconds per word.</p>`,
+`<h3>18 · Detectives key</h3>${M("2'","Whole class","33–35")}<p>Polyps – definition · bleaching – definition + logical relationship · vulnerable – logical relationship · heat-resistant – logical relationship + description.</p><p><b>CCQ:</b> “Is an approximate meaning sometimes enough?” — Yes, if it helps answer the question accurately.</p><p><b>Source note:</b> workbook Task 4 lists <i>jurisdictional fragmentation</i>, which is not in the current passage — skipped.</p>`,
+`<h3>19 · Reference strategy</h3>${M("3'","Teacher modelling","35–38")}<p>Model aloud with paragraph C: “<i>they</i> is plural. Look back. Candidates: <i>coral reefs</i>? <i>warming and acidification</i>? Substitute both — only one makes sense.”</p><p>Stress rule 4 (workbook p. 9): <i>this suggests / this means / as a result</i> can refer to a whole situation, not one noun.</p><p><b>Anticipated difficulty:</b> students choose the nearest noun. Require grammatical + logical substitution.</p>`,
+`<h3>20 · Task 2 extracts</h3>${M("4'","Pairs","38–42")}<p>Pairs answer Q1–4 and underline proof. These are the original workbook extracts (p. 5).</p><p><b>ICQ:</b> “Is one word enough as proof?” — No, underline the phrase.</p>`,
+`<h3>21 · Task 2 answers</h3>${M("2'","Whole class","42–44")}<p>1 the time between successive bleaching episodes · 2 the next episode of harmful elevated water temperatures (the next bleaching event) · 3 assisted evolution programmes, including selective breeding · 4 the colonies (super corals) — the algae belong to them.</p><p>Q2 has no earlier noun to point back to: it refers <i>forward</i> to a future event of the same type. Good example that not every reference is a simple backward pronoun.</p>`,
+`<h3>22 · Reference competition</h3>${M("6'","Pairs compete","44–50")}<p>30–45 s per item. 1 point for the correct referent, 1 point for proving why it fits (number + substitution). Click <b>Reveal</b> after each item: the arrow appears.</p><p>Key: 1 protection for coastlines, support for fishing industries and income from tourism · 2 the tiny algae that normally live inside corals · 3 warming and acidification · 4 the whole idea that warming and acidification together put pressure on reefs in two ways · 5 selective breeding and moving heat-tolerant corals · 6 activities on nearby land, particularly farming.</p><p>Items 1, 3, 5, 6 come from the lesson plan; 2 and 4 are bonus items (4 = whole-idea reference).</p>`,
+`<h3>23 · sustained</h3>${M("45 s","Pairs","50–51")}<p>Vietnamese: <i>kéo dài, liên tục</i>. Drill stress: sus<b>TAINED</b>. Source: workbook p. 5 extract A.</p><p>Pairs ask each other the CCQs before you reveal.</p>`,
+`<h3>24 · tolerate</h3>${M("45 s","Pairs","51–51:45")}<p>Vietnamese: <i>chịu đựng được</i>. Link to <i>heat-tolerant</i> (paragraph D) and <i>heat-resistant</i>.</p>`,
+`<h3>25 · vulnerable to</h3>${M("45 s","Pairs","51:45–52:30")}<p>Vietnamese: <i>dễ bị tổn thương</i>. Common error: *vulnerable for. Drill: VUL-ner-a-ble (4 syllables).</p>`,
+`<h3>26 · adapt to</h3>${M("45 s","Pairs","52:30–53:15")}<p>Vietnamese: <i>thích nghi với</i>. Common confusion: adapt / adopt. The passage uses <i>adapt</i> without <i>to</i>; we teach the full pattern <i>adapt to + noun</i>.</p>`,
+`<h3>27 · severe</h3>${M("45 s","Pairs","53:15–54")}<p>Vietnamese: <i>nghiêm trọng</i>. Only negative collocations.</p>`,
+`<h3>28 · overlook</h3>${M("45 s","Pairs","54–54:45")}<p>Vietnamese: <i>bỏ qua, xem nhẹ</i>. Often passive: <i>is often overlooked</i> (Energy A and E). Not the same as <i>look over</i> (= check quickly).</p>`,
+`<h3>29 · concentrated</h3>${M("45 s","Pairs","54:45–55:30")}<p>Vietnamese: <i>tập trung (ở một nơi)</i>. Point out the reference chain in Energy D: <i>concentrated</i> → <i>This concentration</i>.</p>`,
+`<h3>30 · dependent on</h3>${M("45 s","Pairs","55:30–56")}<p>Vietnamese: <i>phụ thuộc vào</i>. Common error: *dependent of. Noun: <i>dependence on</i>.</p>`,
+`<h3>31 · Gap fill</h3>${M("3'","Individual → pairs","56–59")}<p>Two words in the box are not needed for 1–6: students use <i>tolerate</i> and <i>concentrated</i> in their own sentences.</p><p><b>ICQ:</b> “How many sentences do you write yourself?” — Two.</p><p><b>Personalisation:</b> “Which of these expressions could describe your job, your city or your daily life?”</p><p><b>Early finishers:</b> write a third sentence with <i>vulnerable to</i>.</p>`,
+`<h3>32 · Gap fill key</h3>${M("1'","Whole class","59–60")}<p>1 vulnerable · 2 adapt to · 3 dependent on · 4 overlook · 5 severe · 6 sustained.</p><p>Listen to 2 student sentences for tolerate / concentrated. Check the preposition (<i>concentrated in</i>).</p>`,
+`<h3>33 · Break</h3>${M("5'","—","60–65")}<p>Click Start. During the break, write the error-code tally on the board if not done.</p>`,
+`<h3>34 · P-L-E-C overview</h3>${M("1.5'","Teacher input","65–66:30")}<p>One framework for both sentence and summary completion.</p><p><b>CCQ:</b> “Which step happens before you read the passage?” — Predict.</p>`,
+`<h3>35 · Predict + Locate</h3>${M("2'","Teacher input + elicitation","66:30–68:30")}<p>Elicit each grammar signal with an example from the diagnostic questions (e.g. Q1 <i>all marine ___</i> → plural noun).</p><p><b>Anticipated difficulty:</b> students recognise keywords but not paraphrases. Ask them to build a question-to-passage synonym table.</p>`,
+`<h3>36 · Extract + Check</h3>${M("2'","Whole class","68:30–70:30")}<p>Run the three ICQs. Students answer before you reveal.</p><p>Hyphenated words count as one word in IELTS (<i>lithium-ion</i>, <i>heat-resistant</i>).</p>`,
+`<h3>37 · Worked example</h3>${M("3'","Teacher modelling (think aloud)","70:30–73:30")}<p>Click <b>Next step</b> four times. Think aloud at each step. At L, ask students to find the sentence before you reveal it.</p>`,
+`<h3>38 · Paraphrase matching</h3>${M("2.5'","Pairs","73:30–76")}<p>Pairs match on paper first, then one student clicks on the board. Wrong pairs shake.</p><p>All six passage phrases come from <i>Coral Reefs Under Threat</i>.</p>`,
+`<h3>39 · Grammar Filter</h3>${M("2.5'","Individual → pairs","76–78:30")}<p>Cover the options first: students predict the form, then choose. Click to record the class choice.</p><p>Q1–3 = workbook Task 6. Q4–5 supplementary. This tests grammar recognition only — <i>expelled</i> is not in the current passage.</p><p><b>Anticipated difficulty:</b> changing word forms. Reinforce exact extraction.</p>`,
+`<h3>40 · Answers 1–3</h3>${M("45 s","Whole class","78:30–79:15")}<p>1 expelled (passive) · 2 weakens (singular subject) · 3 frequency (noun after <i>the</i>).</p><p>Link Q2 to the passage: the passage actually says <i>makes existing reef structures weaker</i> — so in a real task you would need to rewrite the sentence, not change the form.</p>`,
+`<h3>41 · Answers 4–5</h3>${M("45 s","Whole class","79:15–80")}<p>4 resistant · 5 conservation.</p><p><b>ICQ:</b> “Can a grammatically correct word still be wrong?” — Yes.</p>`,
+`<h3>42 · Guided Traverse · summary</h3>${M("6'","Pairs","80–86")}<p>Students read the <b>whole</b> summary before looking at the passage. Then predict each gap's form.</p><p><b>Source note:</b> this replaces workbook Task 5 (p. 9), where some gaps cannot be completed with exact passage words.</p><p><b>Teacher intervention:</b> do not say “wrong”. Ask “Where is your evidence?” or “Does your answer fit the grammar of the gap?”</p>`,
+`<h3>43 · Evidence table</h3>${M("5'","Pairs → peer teaching","86–91")}<p><b>Grouping for four:</b> Pair A explains gaps 1–3; Pair B explains gaps 4–5 and challenges Pair A's evidence. With 2–3 students: one pair, everyone presents one gap.</p><p>Type the pairs' answers into the table to project them.</p>`,
+`<h3>44 · Answers</h3>${M("4'","Whole class","91–95")}<p>Reveal only after both pairs have presented their evidence.</p><p>1 algae (accept <i>tiny algae</i>) · 2 carbonate ions · 3 super corals · 4 selective breeding · 5 cooperation.</p><p>Gap 4: “involves ___ to produce” → a noun phrase / -ing form; <i>selective breeding</i> fits.</p>`,
+`<h3>45 · Briefing</h3>${M("—","Whole class","95 (part of the 2' pre-reading)")}<p>Hand out answer sheets. Explain the three parts and the 2 / 13 / 1 timing. Then go straight to the next slide and start the timer.</p><p><b>ICQs:</b> “How many minutes in total?” — 16. “Can you change the word form?” — No. “What do you write next to each answer?” — The paragraph letter.</p><p><b>Source note:</b> the workbook questions on pp. 13–14 were written for a different version of the passage (Q16 is about epigenetics). Use these revised 14 questions only.</p>`,
+`<h3>46 · Open Expedition</h3>${M("16'","Individual · exam conditions","95–111")}<p>Click <b>Start 16'</b>. The phase label changes automatically: Pre-reading (2') → Reading (13') → Verification (1').</p><p>Do not help. Note common problems for feedback.</p><p><b>Anticipated difficulties:</b> Q2 writing only “weather”; Q6 writing “lithium-ion batteries” (batteries is already in the summary); Q3 writing “hydrogen” without <i>green</i>; Q13 choosing <i>homes and businesses</i>; Q12 choosing <i>fossil fuels</i>.</p><p><b>Early finishers:</b> write one more completion question for a partner.</p>`,
+`<h3>47 · Answers 1–10</h3>${M("2'","Peer marking","111–113")}<p>Students swap sheets and mark. Spelling must be exact. <i>Just Transition</i> — capitals do not matter in IELTS, but spelling does.</p><p>1 fossil fuels · 2 weather conditions · 3 green hydrogen · 4 foreign suppliers · 5 investment · 6 lithium-ion · 7 energy loss · 8 Just Transition · 9 financial support · 10 political power</p>`,
+`<h3>48 · Answers 11–14</h3>${M("1'","Peer marking","113–114")}<p>11 wind and solar power · 12 the costs of producing green hydrogen · 13 existing (electricity) networks · 14 the Just Transition framework.</p><p>Q11–14 are supplementary micro-skill questions, not a standard IELTS question type.</p>`,
+`<h3>49 · Tracker</h3>${M("1'","Individual","114–115")}<p>Type each student's scores. Total and accuracy update automatically; ≥ 10 turns green.</p><p>Lesson target: at least 10 correct. This is not an official band conversion.</p>`,
+`<h3>50 · Peer correction</h3>${M("2'","Student-led","115–117")}<p>Focus on the most common errors, not all 14 questions. Each student explains one mistake using the frame, and gives it a code from the First Survey.</p><p>Compare with the diagnostic tally: did the main code change?</p><p><b>Anticipated difficulty:</b> one stronger student dominates. Require individual answers before discussion.</p>`,
+`<h3>51 · Explorer's Log</h3>${M("3'","Individual","117–120")}<p>Students write on paper or here. Collect or photograph the answers.</p><p>Listen for Q3: a good answer names a strategy (look for a clue type, read before and after the word, approximate the meaning).</p>`,
+`<h3>52 · Homework</h3>${M("—","Independent","after class")}<p>Main task: Passage 3 (16'). Key: 1 cognitive impairment · 2 architecture · 3 action plans · 4 50 kilometres · 5 transport infrastructure · 6 pathways · 7 strategic noise maps · 8 low-noise road surfaces · 9 the pattern in which lower-income and ethnic minority communities experience greater noise exposure.</p><p>Passage 1: Q2 different · Q3 fossil water. Other P1 questions need revision before use.</p><p>Passage 2: summary gaps 1, 2, 5 only (2 active · 5 reversible). Revise other gaps before assigning.</p><p>The online game (10–15') practises the same three micro-skills with new texts.</p>`
+];
+
+/* ============ DECK ============ */
+const slides=$$('.slide');let cur=0;
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('on');cur=i;slides[cur].classList.add('on');slides[cur].scrollTop=0;
+  $('#count').textContent=`${cur+1} / ${slides.length}`;$('#prog').style.width=((cur+1)/slides.length*100)+'%';
+  $('#stageLbl').textContent=slides[cur].dataset.stage||'';$('#notes').innerHTML=NOTES[slides[cur].dataset.n]||'';ss.set('slide',cur);tmLoad();requestAnimationFrame(()=>drawArrows(slides[cur]))}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#tBtn').onclick=()=>{document.body.classList.toggle('teacher');$('#tBtn').classList.toggle('on')};
+$('#nBtn').onclick=()=>{$('#notes').classList.toggle('open');$('#nBtn').classList.toggle('on')};
+$('#fBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea')){if(e.key==='Escape')e.target.blur();return}
+  const k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);else if(k==='t'||k==='T')$('#tBtn').click();else if(k==='n'||k==='N')$('#nBtn').click();else if(k==='f'||k==='F')$('#fBtn').click()});
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function countdown(clockEl,btn,secs,label,onTick){let left=secs,run=null;
+  const show=()=>{clockEl.textContent=(label?'⏱ ':'')+fmt(left);clockEl.classList.toggle('end',left===0&&secs>0);if(btn&&btn!==clockEl)btn.textContent=run?'❚❚ Pause':(btn.dataset.l||'▶ Start');onTick&&onTick(left,secs)};
+  const stop=()=>{clearInterval(run);run=null;if(btn)btn.classList.remove('on');show()};
+  return{toggle(){if(run){stop();return}if(left<=0)return;run=setInterval(()=>{left--;if(left<=0)stop();show()},1000);if(btn)btn.classList.add('on');show()},
+    reset(s){stop();if(s!==undefined)secs=s;left=secs;show()}}}
+const stageT=countdown($('#tm'),$('#tm'),0,true);
+function tmLoad(){stageT.reset(Math.round((+slides[cur].dataset.min||0)*60))}
+$('#tm').onclick=()=>stageT.toggle();$('#tmReset').onclick=tmLoad;
+const dT=countdown($('#dClock'),$('#dGo'),420);$('#dGo').onclick=()=>dT.toggle();$('#dRs').onclick=()=>dT.reset();
+const bT=countdown($('#bClock'),$('#bGo'),300);$('#bGo').onclick=()=>bT.toggle();$('#bRs').onclick=()=>bT.reset();
+const xT=countdown($('#xClock'),$('#xGo'),960,false,(left)=>{$('#xPhase').textContent=left>840?'Pre-reading':left>60?'Reading':left>0?'Verification':'Time is up'});
+$('#xGo').onclick=()=>xT.toggle();$('#xRs').onclick=()=>xT.reset();
+
+/* reveal: data-rev toggles .show on an id, or on every element with that class */
+document.addEventListener('click',e=>{const r=e.target.closest('[data-rev]');if(!r)return;const id=r.dataset.rev;
+  const els=[document.getElementById(id),...document.getElementsByClassName(id)].filter(Boolean);
+  r.dataset.l0=r.dataset.l0||r.textContent;let on=false;els.forEach(a=>{on=a.classList.toggle('show')});
+  r.textContent=on?'Hide':r.dataset.l0;r.classList.toggle('on',on);
+  if(id==='mwC')$('#mwTbl').classList.toggle('show',on);
+  drawArrows(slides[cur])});
+$$('[data-keep]').forEach(el=>{const v=ss.get(el.dataset.keep);if(v!==null)el.value=v;el.addEventListener('input',()=>ss.set(el.dataset.keep,el.value))});
+
+/* ============ ARROWS ============ */
+function drawArrows(root){root.querySelectorAll('.chain').forEach(ch=>{
+  let svg=ch.querySelector('svg.arr');if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','arr');svg.setAttribute('aria-hidden','true');ch.appendChild(svg)}
+  if(!ch.offsetParent){return}
+  const box=ch.getBoundingClientRect();svg.setAttribute('width',box.width);svg.setAttribute('height',box.height);
+  let h='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E201F"/></marker></defs>';
+  ch.querySelectorAll('[data-to]').forEach(rw=>{const a=rw.getClientRects()[0];if(!a)return;
+    rw.dataset.to.split(' ').forEach(tid=>{const t=document.getElementById(tid);if(!t||!ch.contains(t))return;const rs=t.getClientRects();if(!rs.length)return;
+      const b=rs[0];const x1=a.left+a.width/2-box.left,x2=b.left+Math.min(b.width/2,60)-box.left;let d;
+      if(b.bottom<=a.top+4){const y1=a.top-box.top-2,y2=b.bottom-box.top+2;d=`M${x1},${y1} C${x1},${y1-14} ${x2},${y2+14} ${x2},${y2}`}
+      else{const y1=a.top-box.top-2,y2=b.top-box.top-2,top=Math.max(4,Math.min(y1,y2)-26);d=`M${x1},${y1} C${x1},${top} ${x2},${top} ${x2},${y2}`}
+      h+=`<path d="${d}" marker-end="url(#ah)"/>`})});
+  svg.innerHTML=h})}
+addEventListener('resize',()=>drawArrows(slides[cur]));
+
+/* ============ WORKED EXAMPLE ============ */
+let wk=0;const wkSteps=$$('#wk .wkstep');
+function wkPaint(){wkSteps.forEach((s,i)=>s.classList.toggle('show',i<wk));$('#wkNext').textContent=wk>=4?'Done ✓':'Next step ▶'}
+$('#wkNext').onclick=()=>{wk=Math.min(4,wk+1);wkPaint()};$('#wkReset').onclick=()=>{wk=0;wkPaint()};wkPaint();
+
+/* ============ PARAPHRASE MATCHING ============ */
+const PM=[['a quarter of','around 25 per cent of','A'],['more common','more frequent','B'],['is damaged more easily by storms','more vulnerable to damage from storms','C'],['able to survive high temperatures','heat-resistant','D'],['agriculture','farming','E'],['collaboration','cooperation','E']];
+let pmSel=null,pmDone=0;
+function pmBuild(){pmSel=null;pmDone=0;$('#pmScore').textContent='';
+  $('#pmL').innerHTML=PM.map((p,i)=>`<button class="mi" data-i="${i}"><small>Question</small>${p[0]}</button>`).join('');
+  $('#pmR').innerHTML=shuffle(PM.map((p,i)=>[p,i])).map(([p,i])=>`<button class="mi" data-i="${i}"><small>${p[2]}</small>${p[1]}</button>`).join('')}
+function pmMark(i){$$(`#pmL .mi[data-i="${i}"], #pmR .mi[data-i="${i}"]`).forEach(b=>{b.classList.remove('sel');b.classList.add('done')})}
+$('#pmL').onclick=e=>{const b=e.target.closest('.mi');if(!b||b.classList.contains('done'))return;$$('#pmL .mi').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pmSel=b.dataset.i};
+$('#pmR').onclick=e=>{const b=e.target.closest('.mi');if(!b||b.classList.contains('done')||pmSel===null)return;
+  if(b.dataset.i===pmSel){pmMark(pmSel);pmDone++;pmSel=null;$('#pmScore').textContent=`${pmDone} / ${PM.length}`}
+  else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400)}};
+$('#pmShow').onclick=()=>{PM.forEach((p,i)=>pmMark(i));$('#pmScore').textContent='All pairs shown'};
+$('#pmReset').onclick=pmBuild;pmBuild();
+
+/* ============ GRAMMAR FILTER (records choice only) ============ */
+$$('.gfil .pill').forEach((p,i)=>{const bs=[...p.querySelectorAll('.ch')];const paint=v=>bs.forEach(b=>b.classList.toggle('sel',b.textContent===v));
+  bs.forEach(b=>b.onclick=()=>{ss.set('gf'+i,b.textContent);paint(b.textContent)});const v=ss.get('gf'+i);if(v)paint(v)});
+
+/* ============ TRACKER ============ */
+(function(){const t=$('#trk');for(let r=0;r<4;r++){const tr=document.createElement('tr');
+  tr.innerHTML=`<td><input class="nm" data-keep="tn${r}" placeholder="Explorer ${r+1}" aria-label="Explorer ${r+1} name"></td>`+
+   [5,5,4].map((mx,c)=>`<td><input type="number" min="0" max="${mx}" data-keep="t${r}${c}" aria-label="Explorer ${r+1} part ${c+1} score"></td>`).join('')+
+   `<td class="tot">–</td><td class="acc">–</td>`;t.appendChild(tr);
+  const ins=[...tr.querySelectorAll('input[type=number]')];
+  const upd=()=>{if(ins.every(i=>i.value==='')){tr.querySelector('.tot').textContent='–';tr.querySelector('.acc').textContent='–';return}
+    const s=ins.reduce((a,i)=>a+Math.max(0,Math.min(+i.max,+i.value||0)),0);
+    tr.querySelector('.tot').innerHTML=s>=10?`<span class="hit">${s}</span>`:s;tr.querySelector('.acc').textContent=Math.round(s/14*100)+'%'};
+  tr.querySelectorAll('input').forEach(i=>{const v=ss.get(i.dataset.keep);if(v!==null)i.value=v;i.addEventListener('input',()=>{ss.set(i.dataset.keep,i.value);upd()})});upd()}})();
+
+/* ============ LOG ============ */
+$('#logCopy').onclick=e=>copy(`Explorer's Log · Zone 07\n1. Skill improved: ${$('[data-keep=log1]').value}\n2. Main cause of errors: ${$('[data-keep=log2]').value}\n3. Next time I meet an unfamiliar word: ${$('[data-keep=log3]').value}`,e.target);
+
+go(+ss.get('slide')||0);
+</script>
+</body>
+</html>

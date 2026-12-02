@@ -226,6 +226,12 @@
         "number": "Z6",
         "title": "Writer's opinion & inference",
         "subtitle": "Yes/No/Not Given, inference and paraphrasing for Task 2"
+      },
+      {
+        "folder": "zone-07",
+        "number": "Z7",
+        "title": "The Fragments Zone",
+        "subtitle": "Vocabulary in context, reference tracking and completion tasks"
       }
     ],
     "ielts/basic/writing": [

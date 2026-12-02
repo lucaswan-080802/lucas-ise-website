@@ -1,0 +1,39 @@
+{
+  "lesson": {
+    "number": "Z7",
+    "title": "The Fragments *Zone*",
+    "subtitle": "Vocabulary in context, reference tracking, and sentence and summary completion",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "links": [
+    {
+      "href": "game/index.html",
+      "title": "Reading Atlas game",
+      "note": "3 activities · 22 questions · context clues, reference chains, completion"
+    }
+  ],
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "complete"],
+  "settings": { "flashcards": { "mixed": true }, "complete": { "extraWords": ["tolerate", "concentrated"] } },
+  "vocab": [
+    { "word": "sustained", "meaning_vi": "kéo dài, liên tục", "definition_en": "Continuing for a long period without stopping.", "example": "Achieving fluency requires sustained effort." },
+    { "word": "tolerate", "meaning_vi": "chịu đựng được", "definition_en": "To deal with something difficult without being harmed.", "example": "Some corals can tolerate higher temperatures than others." },
+    { "word": "vulnerable to", "meaning_vi": "dễ bị tổn thương bởi", "definition_en": "Easily harmed by something.", "example": "Reefs become more vulnerable to damage from storms." },
+    { "word": "adapt to", "meaning_vi": "thích nghi với", "definition_en": "To change to suit new conditions.", "example": "Students often need time to adapt to a new culture." },
+    { "word": "severe", "meaning_vi": "nghiêm trọng", "definition_en": "Very serious or extreme.", "example": "The region is experiencing a severe water shortage." },
+    { "word": "overlook", "meaning_vi": "bỏ qua, xem nhẹ", "definition_en": "To fail to notice or consider something.", "example": "Many people overlook the importance of sleep." },
+    { "word": "concentrated", "meaning_vi": "tập trung (ở một nơi)", "definition_en": "Found mainly in one place or a small area.", "example": "Some resources are concentrated in only a small number of countries." },
+    { "word": "dependent on", "meaning_vi": "phụ thuộc vào", "definition_en": "Needing something in order to work or survive.", "example": "Some countries are highly dependent on imported energy." }
+  ],
+  "sentences": [
+    { "full": "Small businesses are particularly vulnerable to economic crises.", "gapWord": "vulnerable" },
+    { "full": "Employees must adapt to new technologies.", "gapWord": "adapt" },
+    { "full": "Some countries are highly dependent on imported energy.", "gapWord": "dependent" },
+    { "full": "Many people overlook the importance of sleep.", "gapWord": "overlook" },
+    { "full": "The region is experiencing a severe water shortage.", "gapWord": "severe" },
+    { "full": "Achieving fluency requires sustained effort.", "gapWord": "sustained" }
+  ]
+}

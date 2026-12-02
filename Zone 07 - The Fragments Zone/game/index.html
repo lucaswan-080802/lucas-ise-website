@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFBEA">
+<title>Reading Atlas: The Fragments Zone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFDF6; --card:#FFFFFF; --ink:#1E201F; --mute:#5E6160; --line:#E3E1D8; --soft:#F5F3EC;
+  --y:#F6CC16; --y1:#FEF6DA; --y0:#FFFBEA; --gold:#7A5F00; --gold2:#B08C06;
+  --ok:#2E7D4F; --ok-l:#E4F3E8; --bad:#D2483B; --bad-l:#FBEDEB;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:clamp(16px,1.15vw,19px);line-height:1.55;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font:inherit;color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05em;text-decoration:none;color:inherit}
+.logo i{width:38px;height:38px;border-radius:12px;background:var(--y);display:grid;place-items:center;font-style:normal;font-size:1.2em}
+.logo small{display:block;font-weight:600;color:var(--mute);font-size:.72em}
+.top .sp{flex:1}
+h1{font-size:clamp(28px,3.6vw,46px);line-height:1.1;font-weight:800}
+h2{font-size:clamp(22px,2.4vw,30px);line-height:1.2;font-weight:800}
+h3{font-size:1.05em;font-weight:700}
+.muted{color:var(--mute)}
+.small{font-size:.85em}
+.stage{font-size:.72em;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(14px,2vw,22px)}
+.btn{background:var(--ink);color:#fff;font-weight:700;padding:10px 18px;border-radius:12px}
+.btn:hover{background:#454847}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--y0)}
+.btn.y{background:var(--y);color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:.85em;border-radius:10px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* menu */
+.hero{display:grid;gap:8px;margin-bottom:20px}
+.hero p{max-width:60ch}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.act{display:flex;flex-direction:column;gap:8px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px;transition:transform .12s,border-color .12s}
+.act:hover{transform:translateY(-2px);border-color:var(--ink)}
+.act .num{width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--y);display:grid;place-items:center;font-weight:800;font-size:1.2em}
+.act h3{font-size:1.15em}
+.act p{font-size:.88em;color:var(--mute)}
+.act .sc{margin-top:auto;font-weight:700;font-size:.85em;padding-top:6px;border-top:1px solid var(--line)}
+.act .sc.done{color:var(--ok)}
+.final{margin-top:16px}
+
+/* question frame */
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.qhead .sp{flex:1}
+.bar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--y);border-radius:999px;transition:width .25s}
+.sent{font-size:clamp(19px,1.8vw,24px);font-weight:600;line-height:1.55;background:var(--y0);border-left:8px solid var(--y);border-radius:14px;padding:16px 20px}
+.sent b.tw{text-decoration:underline wavy var(--gold2);text-underline-offset:5px}
+.lbl{font-weight:800;margin:16px 0 8px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:600}
+.opt .k{flex:none;width:26px;height:26px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:.8em;font-weight:800}
+.opt[aria-checked="true"]{border-color:var(--ink);background:var(--y1)}
+.opt[aria-checked="true"] .k{background:var(--ink);color:var(--y)}
+.opt.right{border-color:var(--ok);background:var(--ok-l)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-l)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.opts.forms{grid-template-columns:repeat(4,1fr)}
+.fb{margin-top:16px;border-radius:14px;padding:12px 16px;font-size:.95em;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-l);border:1.5px solid var(--ok)}
+.fb.no{background:var(--bad-l);border:1.5px solid var(--bad)}
+.fb h3{margin-bottom:4px}
+.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p+p{margin-top:6px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.actions .sp{flex:1}
+
+/* colour code */
+.hl-clue{background:var(--y);border-radius:4px;padding:0 .12em}
+.hl-ref{background:var(--bad-l);box-shadow:inset 0 -3px 0 var(--bad);border-radius:3px;padding:0 .12em;font-weight:700}
+.hl-tgt{background:var(--ok-l);box-shadow:inset 0 -3px 0 var(--ok);border-radius:3px;padding:0 .12em}
+.hl-bad{background:var(--bad-l);text-decoration:line-through;text-decoration-color:var(--bad);border-radius:3px}
+.hl-ev{background:var(--y);border-radius:4px;padding:0 .12em}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:.75em;font-weight:700;margin-top:8px}
+.legend span{padding:1px 8px}
+
+/* chain */
+.chain{position:relative;padding-top:40px}
+.chain svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.chain svg path{fill:none;stroke:var(--ink);stroke-width:2.5}
+
+/* fragment */
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+.passage{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 18px;line-height:1.7}
+.passage h3{margin-bottom:6px}
+.q{font-size:1.1em;font-weight:600;background:var(--y0);border-radius:14px;padding:14px 16px}
+.blank{display:inline-block;min-width:6em;border-bottom:2.5px solid var(--ink);margin:0 .15em}
+.step{font-size:.72em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:14px 0 6px}
+.ans-in{display:flex;gap:10px;flex-wrap:wrap}
+.ans-in input{flex:1 1 220px;border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+.ans-in input:focus{border-color:var(--gold2);outline:none}
+.ans-in input:disabled{background:var(--soft)}
+.wc{font-size:.82em;font-weight:700;color:var(--mute);margin-top:4px}
+.wc.over{color:var(--bad)}
+
+/* results */
+.big{font-size:clamp(46px,6vw,72px);font-weight:800;line-height:1}
+.rlist{display:grid;gap:6px;margin-top:12px}
+.ri{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.9em}
+.ri b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.85em}
+.ri.ok b{background:var(--ok);color:#fff}.ri.no b{background:var(--bad);color:#fff}.ri.fix b{background:var(--y);color:var(--ink)}
+.scores{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.scores .card{text-align:center}
+.scores .card .big{font-size:2.4em}
+table.err{width:100%;border-collapse:collapse;margin-top:10px}
+.err th,.err td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.92em}
+.err th{font-size:.75em;text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+.err td.n{font-weight:800;font-size:1.2em;width:3em}
+.err ul{padding-left:18px;font-size:.92em;color:var(--mute)}
+.tip{background:var(--y0);border:1.5px solid var(--y);border-radius:14px;padding:10px 14px;margin-top:12px;font-size:.92em}
+footer{margin-top:30px;font-size:.75em;color:var(--mute);text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:760px){
+  .acts,.opts,.split,.scores{grid-template-columns:1fr}
+  .opts.forms{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#" id="home"><i>🧭</i><span>Reading Atlas<small>Zone 07 · The Fragments Zone</small></span></a>
+    <span class="sp"></span>
+    <button class="btn sm ghost" id="toMenu" hidden>☰ Activities</button>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <div class="sr" aria-live="polite" id="live"></div>
+  <footer>IELTS Reading 6.0+ · Practise vocabulary in context, reference tracking and completion tasks. No timer: take your time.</footer>
+</div>
+
+<script>
+/* =========================================================
+   CONTENT (all original)
+   ========================================================= */
+const TYPES=['Definition','Contrast','Example','Logical relationship'];
+
+const CLUES=[
+ {w:'sustained',s:'The study measured children’s <b class="tw">sustained</b> attention [[— the ability to stay focused on a single task for a long, uninterrupted period]].',
+  m:['continuing for a long time without stopping','lasting only a few seconds','supported by other people','divided between several tasks'],t:0,
+  why:'The dash introduces a direct explanation of the term: “the ability to stay focused … for a long, uninterrupted period”.'},
+ {w:'tolerate',s:'[[Whereas most crops die after a few days without water]], this new variety of millet can <b class="tw">tolerate</b> long periods of drought.',
+  m:['survive something difficult without being harmed','be quickly destroyed by','prevent something from happening','create or cause'],t:1,
+  why:'“Whereas” contrasts the new millet with crops that die. So this millet does the opposite: it survives drought.'},
+ {w:'vulnerable',s:'[[Because the island has no hills or forests to block strong winds]], its villages are highly <b class="tw">vulnerable</b> to storm damage.',
+  m:['easily harmed or damaged','well protected from','responsible for causing','used to and comfortable with'],t:3,
+  why:'“Because” gives the cause: nothing blocks the wind. The logical result is that the villages are easily damaged.'},
+ {w:'adapt',s:'[[When rising sea levels made their fields too salty for rice]], many farmers had to <b class="tw">adapt</b>, [[so they switched to raising shrimp instead]].',
+  m:['change in order to suit new conditions','refuse to make any changes','leave the area permanently','complain to the authorities'],t:3,
+  why:'A condition (“When … too salty for rice”) leads to a result (“so they switched to raising shrimp”). Switching = changing to suit new conditions.'},
+ {w:'severe',s:'[[Unlike the mild flooding of previous years, which damaged only a few roads]], this year’s <b class="tw">severe</b> floods [[destroyed thousands of homes]].',
+  m:['very serious or extreme','slight and harmless','expected and predictable','short and sudden'],t:1,
+  why:'“Unlike” contrasts severe floods with “mild” flooding. Destroying thousands of homes confirms the meaning: very serious.'},
+ {w:'overlooked',s:'Early city planners often <b class="tw">overlooked</b> pedestrians, [[which means that the needs of people on foot were simply not considered]] when roads were designed.',
+  m:['failed to notice or consider','paid special attention to','looked down on from a high place','deliberately punished'],t:0,
+  why:'“which means that” explains the word directly: the needs of pedestrians “were simply not considered”. (Careful: a window can overlook the sea, but that meaning does not fit here.)'},
+ {w:'concentrated',s:'The country’s wealth is highly <b class="tw">concentrated</b>: [[for instance, three cities, which cover less than 5% of its land, produce over 70% of its income]].',
+  m:['found mainly in one small area or group','shared equally across a large area','carefully protected by law','growing very quickly'],t:2,
+  why:'“For instance” gives an example: most of the income comes from a very small area. So the wealth is in one place.'},
+ {w:'dependent',s:'The town is almost entirely <b class="tw">dependent</b> on its steel factory; [[for example, most families have at least one member working there, and the factory even pays for the local school]].',
+  m:['needing something in order to survive or function','competing against','completely separate from','critical of'],t:2,
+  why:'“For example” lists ways the town needs the factory: jobs and the school. The town could not function without it.'}
+];
+
+/* {R:...} = reference word · {a:...}{b:...} = candidate spans. ans = correct key. label overrides the option text. */
+const CHAINS=[
+ {ref:'they',idea:false,text:'{d:Urban bees} face many threats, from {b:pesticides} to a lack of flowering plants. However, {a:rooftop gardens} can help them, and recent surveys suggest that {R:they} now support more than forty bee species in some {c:European cities}.',
+  ans:'a',why:'“They” is plural and must be something that can support bee species. Substitute: “rooftop gardens now support more than forty bee species” ✓. The bees are already “them” earlier in the sentence.'},
+ {ref:'it',idea:true,text:'Many {d:companies} now {a:allow staff to work from home two days a week}. Although {b:managers} were initially sceptical, most now say that {R:it} has improved {c:productivity}.',
+  label:{a:'allowing staff to work from home two days a week'},
+  ans:'a',why:'“It” is singular, so “companies” and “managers” cannot match. “It” refers to the whole policy: allowing staff to work from home has improved productivity. Productivity cannot improve itself.'},
+ {ref:'these methods',idea:false,text:'Farmers in {c:dry regions} are experimenting with {a:drip irrigation, which delivers water directly to plant roots, and with mulching, which reduces evaporation from the soil}. Although {R:these methods} require some {b:initial investment}, they can cut {d:water use} by up to half.',
+  label:{a:'drip irrigation and mulching'},
+  ans:'a',why:'“These methods” needs two or more ways of doing something. Look back: drip irrigation and mulching are the two methods the farmers are testing.'},
+ {ref:'this approach',idea:true,text:'Instead of {b:building more roads} to reduce {c:congestion}, some cities have chosen to {a:make public transport free for all residents}. Supporters argue that {R:this approach} reduces traffic without the cost of {d:new infrastructure}.',
+  label:{a:'making public transport free for all residents'},
+  ans:'a',why:'Two approaches are mentioned, but “instead of” rejects building roads. The approach the cities chose, and that supporters praise, is making public transport free — a whole idea, not one noun.'},
+ {ref:'Such changes',idea:true,text:'Over {d:the past century}, {a:average temperatures in the Arctic have risen by more than two degrees, and the area covered by summer sea ice has fallen by almost half}. {R:Such changes} are affecting not only {b:polar bears} but also {c:the communities that hunt and fish in the region}.',
+  label:{a:'the rise in Arctic temperatures and the loss of summer sea ice'},
+  ans:'a',why:'“Such changes” sums up the whole previous sentence: temperatures rising and sea ice shrinking. Polar bears and communities are affected BY the changes — they are not the changes.'},
+ {ref:'The former',idea:false,text:'Two forms of {c:renewable energy} dominate {d:investment in the region}: {a:solar power} and {b:offshore wind}. {R:The former} is cheaper to install, but the latter produces more electricity per site.',
+  ans:'a',why:'“The former” = the first of two things just mentioned; “the latter” = the second. The pair is “solar power and offshore wind”, so the former is solar power.'}
+];
+
+const FRAG=[
+ {title:'Floating Solar Farms',topic:'Renewable energy',
+  text:'In countries where land is scarce, engineers are increasingly installing solar panels on reservoirs and lakes. These floating farms offer several advantages. Because the water beneath them keeps the panels cool, they generate electricity more efficiently than panels on land, especially in hot climates. They also shade the water, which reduces evaporation and can help protect drinking supplies during droughts. However, the technology is not without problems. Floating structures must be carefully anchored to survive strong winds and waves, and installation costs remain higher than for conventional systems. Researchers are also studying whether reduced sunlight could harm fish and other aquatic life.',
+  qs:[
+   {q:'Floating solar farms are especially useful in places where ___ is in short supply.',form:'noun',ans:['land'],near:['lands'],ev:'In countries where land is scarce',why:'“where ___ is” needs a noun subject. “In short supply” paraphrases “scarce”.'},
+   {q:'Kept cool by the water beneath them, floating panels produce power more ___ than land-based panels.',form:'adverb',ans:['efficiently'],near:['efficient','efficiency'],ev:'they generate electricity more efficiently than panels on land',why:'The gap describes how the panels produce power, after the verb: an adverb. “Produce power” paraphrases “generate electricity”.'},
+   {q:'Floating panels ___ the water below them, so less water is lost through evaporation.',form:'verb',ans:['shade'],near:['shades','shading','shaded','shadow'],ev:'They also shade the water, which reduces evaporation',why:'Plural subject “panels” + object “the water” → a present-tense verb. Copy the base form exactly as it appears.'},
+   {q:'It is more expensive to install a floating system than a ___ one.',form:'adjective',ans:['conventional'],near:['convention','conventionally'],ev:'installation costs remain higher than for conventional systems',why:'“a ___ one” needs an adjective before the noun substitute “one”. “More expensive” paraphrases “costs remain higher”.'}
+  ]},
+ {title:'Cooling the Urban Heat Island',topic:'Urban environmental problems',
+  text:'Cities are often several degrees warmer than the surrounding countryside, a phenomenon known as the urban heat island effect. Dark roofs and roads absorb heat during the day and release it slowly at night, so temperatures remain high long after sunset. This extra heat increases demand for air conditioning and can be dangerous for elderly residents. To tackle the problem, some cities are painting roofs white so that they reflect sunlight. Others are planting street trees, which provide shade and cool the air as water evaporates from their leaves. Although trees are cheaper to maintain than many engineering solutions, they need several years to grow before they become effective.',
+  qs:[
+   {q:'The fact that cities are warmer than rural areas is called the urban heat island ___.',form:'noun',ans:['effect'],near:['effects','effective','affect'],ev:'a phenomenon known as the urban heat island effect',why:'After “the urban heat island” we need the head noun. “Is called” paraphrases “known as”.'},
+   {q:'Heat stored in dark surfaces is given out ___ during the night.',form:'adverb',ans:['slowly'],near:['slow','slowness'],ev:'release it slowly at night',why:'The gap describes how heat “is given out” (= released): an adverb.'},
+   {q:'White roofs help because they ___ sunlight instead of absorbing it.',form:'verb',ans:['reflect'],near:['reflects','reflection','reflective','reflecting'],ev:'painting roofs white so that they reflect sunlight',why:'Subject “they” + object “sunlight” → a present-tense verb in the base form.'},
+   {q:'Newly planted street trees take several years to become ___.',form:'adjective',ans:['effective'],near:['effect','effectively','effectiveness'],ev:'they need several years to grow before they become effective',why:'“become ___” needs an adjective.'}
+  ]}
+];
+const FRAG_ITEMS=FRAG.flatMap((p,pi)=>p.qs.map((q,qi)=>({...q,pi,qi})));
+
+const ACTS=[
+ {id:'clue',name:'Context Clue Detective',desc:'Infer the meaning of an unfamiliar word and name the clue type.',items:CLUES.length},
+ {id:'chain',name:'Follow the Chain',desc:'Find exactly what a reference word refers to.',items:CHAINS.length},
+ {id:'frag',name:'Fit the Fragment',desc:'Predict the word form, then complete with NO MORE THAN TWO WORDS.',items:FRAG_ITEMS.length}
+];
+const CATS={vocab:'Vocabulary',ref:'Reference tracking',grammar:'Grammar',limit:'Word limit'};
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const KEY='ra-z7-game';
+function fresh(){return{acts:Object.fromEntries(ACTS.map(a=>[a.id,{res:Array(a.items).fill(null),first:Array(a.items).fill(null)}])),errors:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+ACTS.forEach(a=>{if(!S.acts[a.id]||S.acts[a.id].res.length!==a.items)S.acts[a.id]={res:Array(a.items).fill(null),first:Array(a.items).fill(null)}});
+if(!Array.isArray(S.errors))S.errors=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function logErr(act,item,cat,detail){S.errors.push({act,item,cat,detail});save()}
+function record(act,i,ok){const A=S.acts[act];if(A.first[i]===null)A.first[i]=ok;A.res[i]=ok;save()}
+
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const say=t=>{$('#live').textContent='';setTimeout(()=>$('#live').textContent=t,30)};
+const norm=s=>s.trim().toLowerCase().replace(/[’']/g,"'").replace(/[.,;:!?"]+$/,'').replace(/\s+/g,' ');
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+const score=id=>S.acts[id].res.filter(x=>x===true).length;
+const firstScore=id=>S.acts[id].first.filter(x=>x===true).length;
+const attempted=id=>S.acts[id].res.some(x=>x!==null);
+const complete=id=>S.acts[id].res.every(x=>x!==null);
+
+/* =========================================================
+   MENU
+   ========================================================= */
+function menu(){
+  $('#toMenu').hidden=true;
+  app.innerHTML=`<section class="hero"><div class="stage">IELTS Reading 6.0+ · Post-class practice</div><h1>Reading Atlas: The Fragments Zone</h1>
+    <p class="muted">Decode unfamiliar words, follow reference chains and fit the missing fragment. Choose an activity. There is no timer.</p></section>
+    <div class="acts">${ACTS.map((a,i)=>{const done=complete(a.id),att=attempted(a.id);
+      return `<button class="act" data-go="${a.id}"><span class="num">${i+1}</span><h3>${a.name}</h3><p>${a.desc}</p>
+      <span class="sc ${done?'done':''}">${done?`Score: ${score(a.id)} / ${a.items}${firstScore(a.id)!==score(a.id)?` (first try ${firstScore(a.id)})`:''}`:att?`In progress · ${S.acts[a.id].res.filter(x=>x!==null).length} / ${a.items} answered`:`${a.items} questions · not started`}</span></button>`}).join('')}</div>
+    <div class="tools final"><button class="btn y" id="fin">📊 Final results &amp; error report</button><button class="btn ghost sm" id="wipe">Start everything again</button></div>`;
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>start(b.dataset.go));
+  $('#fin').onclick=results;
+  $('#wipe').onclick=()=>{if(confirm('Clear all scores and the error report?')){S=fresh();save();menu()}};
+  app.focus();
+}
+
+/* =========================================================
+   RUNNER
+   ========================================================= */
+let R=null; // {act, queue:[indices], pos}
+function start(act,onlyWrong=false){
+  const A=S.acts[act];
+  let queue=[...A.res.keys()];
+  if(onlyWrong)queue=queue.filter(i=>A.res[i]!==true);
+  else{A.res=A.res.map(()=>null);A.first=A.first.map(()=>null);save()}
+  R={act,queue,pos:0,retry:onlyWrong};
+  $('#toMenu').hidden=false;show();
+}
+function frame(title,inner){
+  const a=ACTS.find(x=>x.id===R.act),n=R.queue.length;
+  return `<div class="qhead"><div><div class="stage">${a.name}${R.retry?' · Retry':''}</div><h2>${title}</h2></div><span class="sp"></span><b class="small">Question ${R.pos+1} / ${n}</b></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${R.pos}" aria-label="Progress"><i style="width:${R.pos/n*100}%"></i></div>${inner}`;
+}
+function show(){if(R.pos>=R.queue.length)return actEnd();({clue:showClue,chain:showChain,frag:showFrag})[R.act](R.queue[R.pos])}
+function next(){R.pos++;show()}
+function actions(checkLabel='Check answer'){return `<div class="actions"><button class="btn" id="check" disabled>${checkLabel}</button><span class="sp"></span><button class="btn ghost" id="next" hidden>Next ▶</button></div>`}
+function wireNext(){const n=$('#next');n.hidden=false;n.textContent=R.pos+1>=R.queue.length?'See score ▶':'Next ▶';n.onclick=next;n.focus()}
+function radio(group,onPick){const bs=[...group.querySelectorAll('.opt')];
+  bs.forEach((b,i)=>{b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.tabIndex=i?-1:0;
+    b.onclick=()=>{if(b.disabled)return;bs.forEach(x=>{x.setAttribute('aria-checked',String(x===b));x.tabIndex=x===b?0:-1});onPick(+b.dataset.v)};
+    b.onkeydown=e=>{const k=e.key;let j=null;if(k==='ArrowDown'||k==='ArrowRight')j=(i+1)%bs.length;else if(k==='ArrowUp'||k==='ArrowLeft')j=(i-1+bs.length)%bs.length;
+      if(j!==null){e.preventDefault();bs[j].focus();bs[j].click()}}});}
+
+/* ---------- Activity 1 ---------- */
+function showClue(i){
+  const it=CLUES[i],order=shuffle(it.m.map((m,k)=>k));
+  const sent=it.s.replace(/\[\[(.+?)\]\]/g,'<span class="cl">$1</span>');
+  app.innerHTML=frame(`What does “${it.w}” mean?`,`<p class="sent" id="sent">${sent}</p>
+    <p class="lbl" id="l1">1. Choose the meaning</p><div class="opts" role="radiogroup" aria-labelledby="l1" id="g1">${order.map((k,j)=>`<button class="opt" data-v="${k}"><span class="k">${'ABCD'[j]}</span><span>${esc(it.m[k])}</span></button>`).join('')}</div>
+    <p class="lbl" id="l2">2. Which type of clue helped you?</p><div class="opts" role="radiogroup" aria-labelledby="l2" id="g2">${TYPES.map((t,k)=>`<button class="opt" data-v="${k}"><span class="k">${k+1}</span><span>${t}</span></button>`).join('')}</div>
+    <div class="fb" id="fb" tabindex="-1"></div>${actions()}`);
+  let m=null,t=null;const upd=()=>$('#check').disabled=m===null||t===null;
+  radio($('#g1'),v=>{m=v;upd()});radio($('#g2'),v=>{t=v;upd()});
+  $('#check').onclick=()=>{
+    const okM=m===0,okT=t===it.t,ok=okM&&okT;
+    document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+    $('#g1').querySelectorAll('.opt').forEach(b=>{const v=+b.dataset.v;if(v===0)b.classList.add('right');else if(v===m)b.classList.add('wrong')});
+    $('#g2').querySelectorAll('.opt').forEach(b=>{const v=+b.dataset.v;if(v===it.t)b.classList.add('right');else if(v===t)b.classList.add('wrong')});
+    document.querySelectorAll('#sent .cl').forEach(s=>s.classList.add('hl-clue'));
+    if(!okM)logErr('clue',i,'vocab',`“${it.w}”: chose “${it.m[m]}” instead of “${it.m[0]}”`);
+    if(!okT)logErr('clue',i,'vocab',`“${it.w}”: clue type ${TYPES[t]} instead of ${TYPES[it.t]}`);
+    record('clue',i,ok);
+    const fb=$('#fb');fb.className='fb show '+(ok?'ok':'no');
+    fb.innerHTML=`<h3>${ok?'Correct!':okM?'Meaning correct · clue type not quite':okT?'Clue type correct · meaning not quite':'Not this time'}</h3>
+      <p><b>${esc(it.w)}</b> = ${esc(it.m[0])} · <b>${TYPES[it.t]} clue</b></p><p>${it.why}</p><div class="legend"><span class="hl-clue">supporting context</span></div>`;
+    say(ok?'Correct':'Incorrect. '+it.m[0]);$('#check').hidden=true;wireNext()};
+}
+
+/* ---------- Activity 2 ---------- */
+function chainHTML(it){return it.text.replace(/\{(\w):(.+?)\}/g,(_,k,t)=>k==='R'?`<span class="ref hl-ref" id="cref">${t}</span>`:`<span class="cand" data-k="${k}">${t}</span>`)}
+function showChain(i){
+  const it=CHAINS[i],keys=[...it.text.matchAll(/\{([a-d]):(.+?)\}/g)].map(x=>({k:x[1],t:(it.label&&it.label[x[1]])||x[2]}));
+  const opts=shuffle(keys);
+  app.innerHTML=frame(`What does “${esc(it.ref)}” refer to?`,`<div class="sent chain" id="chain">${chainHTML(it)}</div>
+    ${it.idea?'':''}<p class="lbl" id="l1">Choose the exact referent</p><div class="opts" role="radiogroup" aria-labelledby="l1" id="g1">${opts.map((o,j)=>`<button class="opt" data-v="${j}" data-k="${o.k}"><span class="k">${'ABCD'[j]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
+    <div class="fb" id="fb" tabindex="-1"></div>${actions()}`);
+  let pick=null;radio($('#g1'),v=>{pick=opts[v].k;$('#check').disabled=false});
+  $('#check').onclick=()=>{
+    const ok=pick===it.ans;
+    document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.k===it.ans)b.classList.add('right');else if(b.dataset.k===pick)b.classList.add('wrong')});
+    const tgt=document.querySelector(`#chain .cand[data-k="${it.ans}"]`);tgt.classList.add('hl-tgt');tgt.id='ctgt';
+    if(!ok)document.querySelector(`#chain .cand[data-k="${pick}"]`).classList.add('hl-bad');
+    drawArrow();
+    if(!ok)logErr('chain',i,'ref',`“${it.ref}”: chose “${opts.find(o=>o.k===pick).t}” instead of “${opts.find(o=>o.k===it.ans).t}”`);
+    record('chain',i,ok);
+    const fb=$('#fb');fb.className='fb show '+(ok?'ok':'no');
+    fb.innerHTML=`<h3>${ok?'Correct!':'Not this time'}</h3><p><b>${esc(it.ref)}</b> → ${esc(opts.find(o=>o.k===it.ans).t)}${it.idea?' <i>(a whole idea, not a single noun)</i>':''}</p><p>${it.why}</p>
+      <div class="legend"><span class="hl-ref">reference word</span><span class="hl-tgt">referent</span>${ok?'':'<span class="hl-bad">your choice</span>'}</div>`;
+    say(ok?'Correct':'Incorrect');$('#check').hidden=true;wireNext()};
+}
+function drawArrow(){const ch=$('#chain');if(!ch)return;const r=$('#cref'),t=$('#ctgt');if(!r||!t)return;
+  let svg=ch.querySelector('svg');if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('aria-hidden','true');ch.appendChild(svg)}
+  const box=ch.getBoundingClientRect(),a=r.getClientRects()[0],b=t.getClientRects()[0];svg.setAttribute('width',box.width);svg.setAttribute('height',box.height);
+  svg.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E201F"/></marker></defs><path d="${arrowPath(a,b,box)}" marker-end="url(#ah)"/>`}
+/* same line: arc over the top · referent on an earlier line: from the top of the reference word to the bottom of the referent */
+function arrowPath(a,b,box){const x1=a.left+a.width/2-box.left,x2=b.left+Math.min(b.width/2,60)-box.left;
+  if(b.bottom<=a.top+4){const y1=a.top-box.top-2,y2=b.bottom-box.top+2;return `M${x1},${y1} C${x1},${y1-14} ${x2},${y2+14} ${x2},${y2}`}
+  const y1=a.top-box.top-2,y2=b.top-box.top-2,top=Math.max(4,Math.min(y1,y2)-30);return `M${x1},${y1} C${x1},${top} ${x2},${top} ${x2},${y2}`}
+addEventListener('resize',drawArrow);
+
+/* ---------- Activity 3 ---------- */
+const FORMS=['noun','verb','adjective','adverb'];
+function showFrag(i){
+  const it=FRAG_ITEMS[i],P=FRAG[it.pi];
+  app.innerHTML=frame(`${P.title}`,`<div class="split">
+    <div class="passage"><h3>${P.title}</h3><p class="muted small" style="margin-bottom:6px">${P.topic}</p><p id="ptext">${esc(P.text)}</p></div>
+    <div><p class="q">${esc(it.q).replace('___','<span class="blank"></span>')}</p>
+      <p class="step" id="l1">Step 1 · Predict: which word form fits the gap?</p>
+      <div class="opts forms" role="radiogroup" aria-labelledby="l1" id="g1">${FORMS.map((f,k)=>`<button class="opt" data-v="${k}"><span class="k">${k+1}</span><span>${f}</span></button>`).join('')}</div>
+      <p class="step"><label for="ans">Step 2 · Write NO MORE THAN TWO WORDS from the passage</label></p>
+      <div class="ans-in"><input id="ans" autocomplete="off" spellcheck="false" disabled placeholder="Choose a word form first"></div>
+      <p class="wc" id="wc">0 words</p>
+      <div class="fb" id="fb" tabindex="-1"></div>${actions()}</div></div>`);
+  let form=null;const inp=$('#ans');
+  const words=v=>norm(v)?norm(v).split(' ').length:0;
+  const upd=()=>{const n=words(inp.value);$('#wc').textContent=`${n} word${n===1?'':'s'}${n>2?' — too many!':''}`;$('#wc').classList.toggle('over',n>2);$('#check').disabled=form===null||!n};
+  radio($('#g1'),v=>{form=FORMS[v];inp.disabled=false;inp.placeholder='Type your answer';upd()});
+  inp.oninput=upd;inp.onkeydown=e=>{if(e.key==='Enter'&&!$('#check').disabled)$('#check').click()};
+  $('#check').onclick=()=>{
+    const raw=inp.value,v=norm(raw),n=words(raw);
+    const okForm=form===it.form,okAns=n<=2&&it.ans.includes(v),ok=okForm&&okAns;
+    const notes=[];
+    if(!okForm){notes.push(`<b>Word form:</b> the gap needs ${/^[aeiou]/.test(it.form)?'an':'a'} <b>${it.form}</b>, not ${/^[aeiou]/.test(form)?'an':'a'} ${form}.`);logErr('frag',i,'grammar',`“${it.q}” — predicted ${form}, needed ${it.form}`)}
+    if(n>2){notes.push(`<b>Word limit:</b> you wrote ${n} words. The limit is NO MORE THAN TWO WORDS.`);logErr('frag',i,'limit',`“${raw.trim()}” (${n} words)`)}
+    else if(!okAns){
+      if(it.near.includes(v)){notes.push(`<b>Grammar:</b> “${esc(raw.trim())}” is the wrong form. Copy the word exactly as it appears in the passage.`);logErr('frag',i,'grammar',`wrote “${raw.trim()}” instead of “${it.ans[0]}”`)}
+      else{const close=it.ans.some(a=>lev(v,a)<=2);
+        const inText=v.split(' ').every(w=>norm(P.text).replace(/[.,;:']/g,' ').split(/\s+/).includes(w));
+        notes.push(close?`<b>Spelling:</b> “${esc(raw.trim())}” is close, but one wrong letter makes the answer wrong.`:inText?`<b>Meaning:</b> “${esc(raw.trim())}” is in the passage, but it does not match the meaning of the sentence. Look for the paraphrase.`:`<b>Not from the passage:</b> use the exact words of the passage.`);
+        logErr('frag',i,'vocab',`${close?'spelling':'meaning'}: wrote “${raw.trim()}” instead of “${it.ans[0]}”`)}}
+    record('frag',i,ok);
+    document.querySelectorAll('#g1 .opt').forEach(b=>{b.disabled=true;const f=FORMS[+b.dataset.v];if(f===it.form)b.classList.add('right');else if(f===form)b.classList.add('wrong')});
+    inp.disabled=true;
+    const pt=$('#ptext');pt.innerHTML=esc(P.text).replace(esc(it.ev),`<span class="hl-ev">${esc(it.ev)}</span>`);
+    const fb=$('#fb');fb.className='fb show '+(ok?'ok':'no');
+    fb.innerHTML=`<h3>${ok?'Correct!':okAns?'Answer correct · prediction not quite':'Not this time'}</h3><p>Answer: <b>${it.ans[0]}</b> (${it.form})</p>${notes.map(x=>`<p>${x}</p>`).join('')}<p>${it.why}</p><div class="legend"><span class="hl-ev">evidence in the passage</span></div>`;
+    say(ok?'Correct':'Incorrect. The answer is '+it.ans[0]);$('#check').hidden=true;wireNext()};
+}
+
+/* ---------- end of activity ---------- */
+function actEnd(){
+  const a=ACTS.find(x=>x.id===R.act),A=S.acts[a.id],wrong=A.res.filter(x=>x!==true).length;
+  const label=i=>a.id==='clue'?CLUES[i].w:a.id==='chain'?CHAINS[i].ref:FRAG_ITEMS[i].q;
+  app.innerHTML=`<div class="stage">${a.name} · Score</div>
+    <div class="card" style="margin-top:8px"><div class="tools" style="justify-content:space-between"><div><div class="big">${score(a.id)} / ${a.items}</div><p class="muted">First try: ${firstScore(a.id)} / ${a.items}</p></div>
+    <div class="tools">${wrong?`<button class="btn y" id="retry">↻ Retry incorrect (${wrong})</button>`:''}<button class="btn ghost" id="restart">Restart activity</button><button class="btn ghost" id="back">All activities</button></div></div>
+    <div class="rlist">${A.res.map((r,i)=>{const cls=r===true?(A.first[i]===true?'ok':'fix'):'no';return `<div class="ri ${cls}"><b>${cls==='no'?'✗':'✓'}</b><span>${i+1}. ${esc(label(i))}${cls==='fix'?' <i class="muted">— corrected on retry</i>':''}</span></div>`}).join('')}</div></div>`;
+  if(wrong)$('#retry').onclick=()=>start(a.id,true);
+  $('#restart').onclick=()=>start(a.id);$('#back').onclick=menu;
+  say(`Score ${score(a.id)} out of ${a.items}`);app.focus();
+}
+
+/* ---------- final results ---------- */
+function results(){
+  $('#toMenu').hidden=false;
+  const tot=ACTS.reduce((s,a)=>s+score(a.id),0),max=ACTS.reduce((s,a)=>s+a.items,0);
+  const byCat=Object.fromEntries(Object.keys(CATS).map(k=>[k,S.errors.filter(e=>e.cat===k)]));
+  const top=Object.entries(byCat).sort((a,b)=>b[1].length-a[1].length)[0];
+  const tips={vocab:'Before choosing a meaning, find the clue: a definition, a contrast word, an example or a cause–effect link. Copy spelling letter by letter.',
+    ref:'Look back, check singular/plural, then substitute your answer into the sentence. Remember that “this”, “it” and “such changes” can refer to a whole idea.',
+    grammar:'Read the words before and after the gap and predict the form first: the + ___ → noun; be/become + ___ → adjective; verb + ___ → adverb.',
+    limit:'Count your words before you submit. If the question already contains a word, do not repeat it in your answer.'};
+  app.innerHTML=`<div class="stage">Final results</div><h2>Your expedition report</h2>
+    <div class="scores" style="margin-top:12px">${ACTS.map(a=>`<div class="card"><p class="small muted">${a.name}</p><div class="big">${attempted(a.id)?score(a.id):'–'}<span class="muted" style="font-size:.45em"> / ${a.items}</span></div><p class="small">${complete(a.id)?'Complete':attempted(a.id)?'In progress':'Not started'}</p></div>`).join('')}</div>
+    <div class="card" style="margin-top:12px"><div class="tools" style="justify-content:space-between"><div><p class="small muted">Total</p><div class="big">${tot} / ${max}</div></div><p class="muted">${Math.round(tot/max*100)}% accuracy</p></div></div>
+    <div class="card" style="margin-top:12px"><h3>Error report</h3>
+      ${S.errors.length?`<table class="err"><tr><th>Errors</th><th>Category</th><th>Examples</th></tr>${Object.entries(CATS).map(([k,n])=>`<tr><td class="n">${byCat[k].length}</td><td><b>${n}</b></td><td>${byCat[k].length?`<ul>${byCat[k].slice(-3).map(e=>`<li>${esc(e.detail)}</li>`).join('')}</ul>`:'<span class="muted">No errors</span>'}</td></tr>`).join('')}</table>
+      <p class="tip"><b>Your next target — ${CATS[top[0]]}:</b> ${tips[top[0]]}</p>`:'<p class="muted" style="margin-top:6px">No errors recorded yet. Complete an activity to build your report.</p>'}</div>
+    <div class="tools" style="margin-top:14px"><button class="btn" id="back">All activities</button></div>`;
+  $('#back').onclick=menu;app.focus();
+}
+
+$('#toMenu').onclick=menu;$('#home').onclick=e=>{e.preventDefault();menu()};
+menu();
+</script>
+</body>
+</html>
