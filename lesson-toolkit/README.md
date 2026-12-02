@@ -28,6 +28,7 @@ lesson-toolkit/                  the front page (index.html) is the site address
 
 Lessons today:
 `communication/elementary/vocabulary-workshop/lesson-08` (Taking public transport),
+`communication/elementary/vocabulary-workshop/lesson-17` (Family & friends),
 `communication/pre-intermediate/vocabulary-workshop/lesson-09` (Special events),
 `communication/pre-intermediate/vocabulary-workshop/lesson-24` (Books & films),
 `communication/pre-intermediate/vocabulary-workshop/music` (What's your music taste?),

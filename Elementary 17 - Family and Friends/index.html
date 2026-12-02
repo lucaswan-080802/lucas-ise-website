@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family &amp; Friends — ISE Elementary Vocabulary</title>
+<!-- ISE English · Elementary · Vocabulary 17: Family & Friends · 60 min · max 10 adult learners.
+     Based on the ISE worksheet "Family & Friends" (3 pages). Dialogue, example sentences and exercises are copied verbatim.
+     Teacher-created parts are labelled on the slide (Sticky Ball game) or in the notes.
+     Pictures: img/*.png are cropped from the worksheet's own illustrations (page 2).
+     EDITING: slide text is plain HTML below; the 5 vocabulary slides are built from the VOC list in the script.
+     Keys: ← → Space slides · 1–9 reveal/tap · T timer · R reset slide · N notes · P presenter window · M lesson map · F full screen -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   ISE TOKENS (no blue: ink + ISE yellow only)
+   =========================================== */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-300:#FBE27A; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-800:#2C2E2D; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE (viewport-base)
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .deck-controls,.progress,.notes,.map{display:none!important}
+  .rv{opacity:1!important;transform:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* ===========================================
+   SHARED COMPONENTS (1920×1080)
+   =========================================== */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,[contenteditable]:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.35)}
+.fr{position:absolute;inset:0;padding:60px 110px 64px;display:flex;flex-direction:column;gap:30px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.head .t{margin-top:16px}
+.tags{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.chip{display:inline-block;font-size:26px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-700);background:#fff;border:3px solid var(--gray-100);border-radius:999px;padding:6px 22px}
+.chip.tc{background:var(--gray-900);border-color:var(--gray-900);color:var(--ise-yellow)}
+.t{font-size:88px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:44px;line-height:1.35;color:var(--gray-700);font-weight:500}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:36px;box-shadow:var(--shadow-card)}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--ise-yellow);color:var(--gray-900);display:grid;place-items:center;font-size:44px;font-weight:800;flex:none}
+.disc.sm{width:64px;height:64px;font-size:32px}
+.disc.ink{background:var(--gray-900);color:#fff}
+.band{background:var(--ise-yellow);border-radius:30px;font-size:44px;font-weight:600;padding:26px 44px;line-height:1.25;display:flex;align-items:center;gap:24px}
+.band svg{width:52px;height:52px;flex:none}
+.pill{display:inline-flex;align-items:center;font-size:38px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:12px 34px}
+.blank{display:inline-block;min-width:200px;border-bottom:6px solid var(--gray-900);margin:0 .12em;vertical-align:baseline;height:.9em}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none;height:170px}
+.ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Entrance: modest rise + stagger */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+
+/* Buttons on slides */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:28px;font-weight:700;background:#fff;color:var(--gray-900);border:3px solid var(--gray-200);border-radius:999px;padding:12px 30px;transition:background .2s,border-color .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:32px;height:32px}
+.btn.yel,.btn.open{background:var(--ise-yellow);border-color:var(--ise-yellow);color:var(--gray-900)}
+.btn.sm{font-size:24px;padding:8px 22px}
+.btn.sm svg{width:28px;height:28px}
+
+/* Timer pill: tap (or T) to start/pause; R resets */
+.timer{display:inline-flex;align-items:center;gap:14px;font-size:44px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:12px 34px 12px 26px;font-variant-numeric:tabular-nums;transition:background .2s;flex:none}
+.timer svg{width:42px;height:42px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+
+/* Tap-to-reveal answers */
+.ans{visibility:hidden;color:var(--yellow-700);font-weight:800}
+.open>.ans,.open .ans{visibility:visible}
+.hint{font-size:22px;font-weight:700;color:var(--gray-500);letter-spacing:.04em}
+.open .hint{display:none}
+/* Gap that shows its answer when tapped */
+.gap{display:inline-block;min-width:250px;border-bottom:6px solid var(--gray-900);text-align:center;margin:0 .1em;line-height:1.1;padding:0 .2em}
+.gap .ans{font-weight:800;color:var(--gray-900);background:var(--ise-yellow);border-radius:.2em;padding:0 .2em}
+
+/* ===========================================
+   01 COVER
+   =========================================== */
+.cover{background:var(--yellow-50)}
+.cover .logo{position:absolute;left:110px;top:70px;height:96px}
+.title-block{position:absolute;left:110px;top:250px;width:980px}
+.cover .title{font-size:156px;line-height:1;font-weight:800;letter-spacing:-.02em;margin:34px 0 40px;text-transform:uppercase}
+.cover .title em{font-style:normal;color:var(--yellow-700)}
+.goal{background:#fff;border-radius:36px;box-shadow:var(--shadow-card);padding:30px 40px;display:flex;flex-direction:column;gap:10px;width:900px}
+.goal small{font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow-700)}
+.goal b{font-size:52px;font-weight:800;line-height:1.2}
+.cover-art{position:absolute;right:0;top:0;bottom:0;width:780px;background:var(--ise-yellow);padding:80px 70px;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.frame-card{background:#fff;border-radius:30px;padding:14px;box-shadow:0 14px 30px rgba(30,32,31,.16)}
+.frame-card img{display:block;width:100%;border-radius:20px}
+.frame-card span{display:block;font-size:30px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:14px 10px 4px}
+
+/* ===========================================
+   02–03 WARM-UP
+   =========================================== */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;flex:1;min-height:0}
+.opt{position:relative;display:flex;flex-direction:column;overflow:hidden;padding:0;transition:transform .2s var(--ease-out),border-color .25s}
+.opt:hover{transform:translateY(-4px)}
+.opt .pic{flex:1;min-height:0;background:var(--yellow-100)}
+.opt .pic img{width:100%;height:100%;object-fit:cover;display:block;max-width:none;max-height:none}
+.opt .foot{display:flex;align-items:center;gap:20px;padding:26px 30px}
+.opt .foot b{font-size:50px;font-weight:800;line-height:1}
+.opt .cnt{position:absolute;top:20px;right:20px;min-width:84px;height:84px;border-radius:999px;background:var(--gray-900);color:var(--ise-yellow);display:grid;place-items:center;font-size:44px;font-weight:800;padding:0 20px;opacity:0;transition:opacity .2s}
+.opt.voted{border:5px solid var(--ise-yellow)}
+.opt.voted .cnt{opacity:1}
+.frame-big{font-size:76px;font-weight:800;line-height:1.15}
+.ex-row{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.ex-row small{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500)}
+.steps{display:flex;flex-direction:column;gap:22px}
+.stp{display:flex;align-items:center;gap:30px;font-size:46px;font-weight:700;line-height:1.2;padding:24px 36px}
+.stp small{display:block;font-size:30px;font-weight:600;color:var(--gray-600);margin-top:4px}
+.wu3{display:grid;grid-template-columns:1fr 640px;gap:56px;flex:1;min-height:0}
+.wu3 .side{display:flex;flex-direction:column;gap:22px;justify-content:center}
+
+/* ===========================================
+   04–05 DIALOGUE
+   =========================================== */
+.dlg-grid{display:grid;grid-template-columns:1fr 560px;gap:56px;flex:1;min-height:0}
+.dlg{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:36px 48px}
+.ln{display:grid;grid-template-columns:76px 1fr;gap:26px;align-items:center;font-size:44px;font-weight:600;line-height:1.3;padding:10px 18px;border-radius:22px;transition:background .2s;width:100%}
+.ln .sp{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:36px;font-weight:800;background:var(--gray-900);color:#fff}
+.ln.b .sp{background:var(--ise-yellow);color:var(--gray-900)}
+.ln.open{background:var(--yellow-100)}
+.fw{border-radius:.2em;transition:background .25s,padding .25s}
+.show-fw .fw{background:var(--ise-yellow);padding:0 .12em}
+.dlg-side{display:flex;flex-direction:column;gap:24px;justify-content:center}
+.src{font-size:24px;font-weight:700;color:var(--gray-500);letter-spacing:.04em}
+.cq{display:flex;flex-direction:column;gap:22px;flex:1;justify-content:center}
+.qrow{display:grid;grid-template-columns:84px 1fr 520px;gap:34px;align-items:center;padding:28px 40px;font-size:50px;font-weight:700;width:100%;transition:border-color .2s}
+.qrow.open{border-color:var(--ise-yellow);border-width:4px}
+.qrow .ansbox{font-size:46px;text-align:right}
+.qrow .ansbox .hint{font-size:26px}
+
+/* ===========================================
+   06–10 VOCABULARY (MFU)
+   =========================================== */
+.voc-grid{position:absolute;inset:56px 110px 60px;display:grid;grid-template-columns:900px 1fr;gap:70px}
+.art{display:flex;flex-direction:column;gap:26px;justify-content:center;min-height:0}
+.photo{position:relative;border-radius:36px;overflow:hidden;background:var(--yellow-100);box-shadow:0 14px 30px rgba(30,32,31,.14)}
+.photo img{display:block;width:100%;max-width:none;max-height:none}
+.lab{position:absolute;transform:translate(-50%,-50%) scale(.6);opacity:0;font-size:40px;font-weight:800;background:var(--ise-yellow);border:5px solid #fff;border-radius:999px;padding:6px 26px;box-shadow:0 8px 20px rgba(30,32,31,.25);transition:opacity .25s,transform .3s var(--ease-out);white-space:nowrap}
+.show-lab .lab{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.labbtn{position:absolute;left:22px;top:22px;z-index:3}
+.vex{background:var(--yellow-50);border-radius:28px;padding:24px 34px;font-size:44px;font-weight:600;line-height:1.35}
+.vex small{display:block;font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow-700);margin-bottom:6px}
+.vex mark{background:var(--ise-yellow);color:inherit;border-radius:.2em;padding:0 .12em}
+.yt{display:flex;align-items:center;gap:20px;font-size:36px;font-weight:700;padding:16px 28px;border:3px dashed var(--gray-200);border-radius:26px}
+.yt i{font-style:normal;font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--gray-900);color:#fff;border-radius:10px;padding:4px 12px;flex:none}
+.vbody{display:flex;flex-direction:column;gap:22px;min-width:0;justify-content:center}
+.wd{display:flex;flex-direction:column;gap:8px}
+.vw{font-size:104px;font-weight:800;line-height:1.02;letter-spacing:-.025em}
+.vw.lg{font-size:128px}
+.vipa{display:flex;align-items:center;gap:20px;font-size:36px;font-weight:500;color:var(--gray-600);flex-wrap:wrap}
+.stress{display:inline-flex;align-items:center;gap:8px}
+.stress i{width:18px;height:18px;border-radius:50%;background:var(--gray-200)}
+.stress i.s{width:34px;height:34px;background:var(--gray-900)}
+.vi{font-size:30px;font-weight:600;color:var(--gray-500)}
+.tip{display:flex;gap:18px;align-items:flex-start;font-size:32px;font-weight:600;line-height:1.3;color:var(--gray-700)}
+.tip span:first-child{width:44px;height:44px;flex:none;color:var(--yellow-700);margin-top:2px}
+.ccq{display:flex;flex-direction:column;gap:6px;padding:18px 28px;border-radius:26px;border:3px solid var(--gray-200);background:#fff;width:100%;transition:border-color .2s,background .2s}
+.ccq .q{font-size:36px;font-weight:700;line-height:1.25}
+.ccq .q b{font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);display:block;margin-bottom:2px}
+.ccq .ans{font-size:36px}
+.ccq.open{border-color:var(--ise-yellow);background:var(--yellow-50)}
+.np{display:flex;flex-direction:column;gap:10px}
+.np-top{display:flex;justify-content:space-between;font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.np-bar{height:10px;border-radius:999px;background:var(--gray-100);overflow:hidden}
+.np-bar i{display:block;height:100%;background:var(--ise-yellow);border-radius:999px}
+
+/* ===========================================
+   11–13 STICKY BALL (dark game slides)
+   =========================================== */
+.slide.ink{--slide-bg:var(--gray-900);background:var(--gray-900);color:#fff}
+.ink .t{color:#fff}
+.ink .t em{color:var(--ise-yellow)}
+.ink .lead{color:var(--gray-200)}
+.ink .chip{background:transparent;color:var(--gray-200);border-color:#3a3c3b}
+.ink .chip.tc{background:var(--ise-yellow);border-color:var(--ise-yellow);color:var(--gray-900)}
+.ink .btn{background:var(--gray-800);border-color:#3a3c3b;color:#fff}
+.ink .btn.yel,.ink .btn.open{background:var(--ise-yellow);border-color:var(--ise-yellow);color:var(--gray-900)}
+.board{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;flex:1;align-content:center}
+.bc{width:384px;height:356px;display:flex;flex-direction:column;background:#fff;color:var(--gray-900);border-radius:30px;overflow:hidden;border:5px solid transparent;transition:transform .2s var(--ease-out),border-color .2s}
+.bc:hover{transform:translateY(-4px)}
+.bc .pic{flex:1;min-height:0;background:var(--yellow-100);position:relative}
+.bc .pic img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;max-width:none;max-height:none;display:block}
+.bc .nm{height:78px;display:grid;place-items:center;font-size:42px;font-weight:800;transition:opacity .2s}
+.hide-words .bc .nm{opacity:0}
+.bc.open{border-color:var(--ise-yellow);transform:scale(1.04)}
+.bc.open .nm{opacity:1;background:var(--ise-yellow)}
+.gm{display:grid;grid-template-columns:1fr 600px;gap:50px;flex:1;min-height:0}
+.gl{display:flex;flex-direction:column;gap:24px;min-height:0;justify-content:center}
+.round{display:flex;align-items:center;gap:28px;padding:26px 34px;font-size:46px;font-weight:800;border-radius:32px;background:var(--gray-800);color:#fff;border:4px solid transparent;transition:border-color .2s;width:100%}
+.round small{display:block;font-size:30px;font-weight:600;color:var(--gray-200);margin-top:6px;line-height:1.3}
+.round.open{border-color:var(--ise-yellow)}
+.caller{display:flex;align-items:center;gap:30px;padding:24px 34px;background:var(--gray-800);border-radius:32px}
+.caller b{font-size:76px;font-weight:800;color:var(--ise-yellow);min-width:360px;line-height:1}
+.caller small{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-200)}
+.scorebox{display:flex;flex-direction:column;gap:20px;padding:34px 38px;background:var(--gray-800);border-radius:36px;justify-content:center}
+.scorebox h3{font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-200)}
+.pts{display:flex;gap:12px;flex-wrap:wrap}
+.pts span{font-size:26px;font-weight:700;background:var(--gray-900);border-radius:999px;padding:8px 20px;color:var(--gray-200)}
+.pts span b{color:var(--ise-yellow)}
+.team{display:flex;align-items:center;gap:16px;padding:10px 0}
+.team [contenteditable]{flex:1;font-size:44px;font-weight:800;color:#fff;border-bottom:3px solid #3a3c3b;padding:2px 6px;min-width:0}
+.team .num{font-size:80px;font-weight:800;color:var(--ise-yellow);min-width:110px;text-align:center;font-variant-numeric:tabular-nums}
+.team button{width:72px;height:72px;border-radius:50%;background:var(--gray-900);color:#fff;font-size:38px;font-weight:800;display:grid;place-items:center;text-align:center}
+.team button.plus{background:var(--ise-yellow);color:var(--gray-900)}
+.safe{font-size:26px;font-weight:600;color:var(--gray-200);line-height:1.35}
+.exp{display:flex;flex-direction:column;gap:14px}
+.exp .r{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:center;padding:16px 28px;background:var(--gray-800);border-radius:26px;border:3px solid transparent;width:100%;color:#fff;transition:border-color .2s}
+.exp .r .w{font-size:30px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ise-yellow)}
+.exp .r .ans{font-size:42px;font-weight:700;color:#fff}
+.exp .r .hint{font-size:24px;color:var(--gray-500)}
+.exp .r.open{border-color:var(--ise-yellow)}
+
+/* ===========================================
+   14–15 WORKSHEET PRACTICE
+   =========================================== */
+.wb{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.wb span{font-size:38px;font-weight:800;background:var(--gray-900);color:var(--ise-yellow);border-radius:16px;padding:8px 30px}
+.wb small{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-right:6px}
+.instr{font-size:36px;font-weight:600;color:var(--gray-700);line-height:1.3}
+.instr b{color:var(--gray-900)}
+.fib{display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center}
+.fib .it{display:flex;align-items:center;gap:30px;font-size:48px;font-weight:600;line-height:1.3;padding:18px 34px;width:100%}
+.fib .it.open{border-color:var(--ise-yellow);border-width:4px}
+.wdlg{display:flex;flex-direction:column;gap:6px;padding:30px 44px;flex:1;justify-content:center}
+.wdlg{gap:2px;padding:22px 44px}.wdlg .ln{font-size:42px;padding:3px 18px}.wdlg .ln .sp{width:56px;height:56px;font-size:30px}
+.wdlg .ln.gapline{cursor:pointer}
+.wb .xtra .hint{background:none;color:var(--gray-500);padding:0;font-size:26px}
+.xtra{display:flex;align-items:center;gap:22px;font-size:38px;font-weight:700}
+.xtra .ans{background:var(--gray-100);color:var(--gray-700);border-radius:14px;padding:4px 22px;text-decoration:line-through;text-decoration-thickness:4px}
+
+/* ===========================================
+   16–18 SPEAKING + EXIT
+   =========================================== */
+.sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 34px;align-content:center}
+.sp-grid .pill{font-size:48px;font-weight:700;padding:20px 40px;border-color:var(--ise-yellow);background:var(--yellow-50);justify-content:flex-start}
+.ask{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.ask small{font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500)}
+.ask .pill{font-size:40px;font-weight:700}
+.gq{display:grid;grid-template-columns:1fr 600px;gap:50px;flex:1;min-height:0}
+.gq .qs{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.gq .qs .card{display:flex;align-items:center;gap:30px;padding:18px 34px;font-size:48px;font-weight:700;width:100%;transition:border-color .2s}
+.gq .qs .card.open{border-color:var(--ise-yellow);border-width:4px}
+.gq .side{display:flex;flex-direction:column;gap:22px;justify-content:center}
+.ansonly{padding:30px 36px;display:flex;flex-direction:column;gap:14px}
+.ansonly small{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500)}
+.ansonly b{font-size:44px;font-weight:800}
+.flow{display:flex;flex-direction:column;gap:14px}
+.flow div{display:flex;align-items:center;gap:20px;font-size:36px;font-weight:700}
+.flow .disc{width:58px;height:58px;font-size:28px}
+.exit{display:grid;grid-template-columns:1fr 680px;gap:44px;flex:1;min-height:0}
+.ex3{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.ex3 .card{display:flex;align-items:center;gap:30px;padding:26px 36px;font-size:54px;font-weight:700}
+.cans{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:34px 38px}
+.cans h3{font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.ck{display:flex;align-items:center;gap:24px;font-size:36px;font-weight:700;padding:16px 22px;border-radius:24px;border:3px solid var(--gray-100);transition:border-color .2s,background .2s;width:100%;line-height:1.2}
+.ck .box{width:56px;height:56px;border-radius:16px;border:4px solid var(--gray-200);display:grid;place-items:center;flex:none;transition:background .2s,border-color .2s}
+.ck .box svg{width:38px;height:38px;opacity:0;color:#fff}
+.ck.open{border-color:var(--green);background:var(--green-50)}
+.ck.open .box{background:var(--green);border-color:var(--green)}
+.ck.open .box svg{opacity:1}
+.hw{display:flex;align-items:center;gap:24px;font-size:38px;font-weight:600;line-height:1.3}
+
+/* ===========================================
+   PRESENTER CHROME (outside the slide)
+   =========================================== */
+.deck-controls{display:flex;align-items:center;gap:10px;background:rgba(30,32,31,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:14px;letter-spacing:.06em}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.notes,.map{position:fixed;left:20px;bottom:76px;max-width:660px;max-height:72vh;overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:16px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002;white-space:pre-line}
+.notes b,.map b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+.map{white-space:normal;left:auto;right:20px}
+.map table{border-collapse:collapse;width:100%;font-size:15px}
+.map td,.map th{padding:5px 8px;border-bottom:1px solid var(--gray-100);text-align:left}
+.map th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500)}
+.map tr.cur td{background:var(--yellow-100);font-weight:700}
+.map tfoot td{font-weight:800;border-bottom:0}
+.help{font-size:13px;color:var(--gray-500);margin-top:10px;white-space:normal}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<!-- ===================== 01 · WELCOME ===================== -->
+<section class="slide cover" data-label="Welcome · Family & Friends" data-notes="STAGE 1 WELCOME · 0–1 min
+Greet the class (up to 10 learners). Point to the title and read it: Family and Friends.
+Point to the two pictures: Who are these people? Elicit: a family / friends. Don't teach new words yet.
+Read the goal together: I can talk about my family and friends. Students repeat it once.
+Press M for the 60-minute lesson map. Press P to open a presenter window with these notes on your own screen.
+Transition: First, a question for everyone. Look at the next three pictures…">
+  <img class="logo rv d1" src="assets/logo-ise-lockup.png" alt="I Study English">
+  <div class="title-block">
+    <div class="tags rv d1"><span class="tag">Elementary · Vocabulary</span><span class="chip">60 min</span></div>
+    <h1 class="title rv d2">Family <em>&amp;</em><br>Friends</h1>
+    <div class="goal rv d3"><small>Today's goal</small><b>“I can talk about my family and friends.”</b></div>
+  </div>
+  <div class="cover-art">
+    <div class="frame-card rv d2"><img src="img/live-family.png" alt="A family on a sofa"><span>Family</span></div>
+    <div class="frame-card rv d3"><img src="img/friends.png" alt="Three friends in a park"><span>Friends</span></div>
+  </div>
+  <img class="sticker" style="left:110px;bottom:56px" src="assets/khang-01-go-khang.png" alt="">
+</section>
+
+<!-- ===================== 02 · WARM-UP: CHOOSE ===================== -->
+<section class="slide" id="s-wu" data-label="Warm-up · Who do you live with?" data-notes="STAGE 2 WARM-UP · 1–3 min (stage total 5 min: slides 2–3) · TEXTBOOK p.1 + TPR
+Before class (optional): print the three pictures and stick them in three places in the room.
+1) Model first. Point to the family picture and say: I live with my family. (Use a true or a made-up answer.)
+2) Ask: Who do you live with? Students stand up and move to their picture, or point to it from their seats.
+3) Tap a card once for each student who chooses it (the number counts up). R resets.
+4) Quick TPR check, 30 seconds: Point to alone! / Point to with friends! / Point to with my family! Mix the order. Students point without you modelling.
+ICQs: Do you speak or point first? (point) Can you point from your chair? (yes)
+Privacy: some adults prefer not to share. Say: You can choose any picture. It doesn't have to be true.
+Difficulty: students may say I live with alone. Correct gently: I live alone. (no with)
+Transition: Now tell a partner.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Warm-up</span><span class="chip">ISE worksheet p.1</span></div>
+      <h2 class="t rv d2">Who do you <em>live with?</em></h2></div>
+      <div class="actions rv d2"><span class="hint" style="font-size:26px">Tap a picture to count</span></div>
+    </div>
+    <div class="opts" data-opts>
+      <button class="card opt rv d2"><span class="cnt">0</span><div class="pic"><img src="img/live-family.png" alt="" style="object-position:center"></div><div class="foot"><span class="disc sm">1</span><b>With my family</b></div></button>
+      <button class="card opt rv d3"><span class="cnt">0</span><div class="pic"><img src="img/live-alone.png" alt="" style="object-position:25% center"></div><div class="foot"><span class="disc sm">2</span><b>Alone</b></div></button>
+      <button class="card opt rv d4"><span class="cnt">0</span><div class="pic"><img src="img/friends.png" alt="" style="object-position:55% center"></div><div class="foot"><span class="disc sm">3</span><b>With friends</b></div></button>
+    </div>
+    <div class="band rv d5"><span data-icon="chat"></span><span>“I live with <span class="blank"></span>.”</span></div>
+  </div>
+</section>
+
+<!-- ===================== 03 · WARM-UP: TELL A PARTNER ===================== -->
+<section class="slide" data-label="Warm-up · Tell a partner" data-notes="STAGE 2 WARM-UP · 3–6 min
+Pairs: students talk to the person nearest to them (five pairs).
+Steps (tap each step, or press 1–3): 1) Point to your picture. 2) Say: I live with… 3) Ask your partner: Who do you live with?
+Model with a strong student first: T: Who do you live with? S: I live with my family. T: Me too. / I live alone.
+Start the 2:00 timer (tap it or press T). Monitor; listen for I live with + people.
+Example answers (from the worksheet): I live with my family. / I live with two friends.
+Possible difficulties: I live with my parent → my parents (plural). I live alone with my cat → fine, accept it! Don't explain married/single yet.
+Feedback (30 sec): ask two students: Who does your partner live with? Accept: She lives with her family. Highlight lives (he/she + s) only if it comes up naturally.
+Transition: You live with your family or friends. Today, let's learn how to talk about these people! Listen to Nam…">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Warm-up</span><span class="chip">Pair speaking</span></div>
+      <h2 class="t rv d2">Tell your <em>partner</em></h2></div>
+      <div class="actions rv d2"><button class="timer" data-sec="120"><span data-icon="timer"></span><span>2:00</span></button></div>
+    </div>
+    <div class="wu3">
+      <div class="steps">
+        <button class="card stp tap rv d2"><span class="disc">1</span><span>Point to your picture.</span></button>
+        <button class="card stp tap rv d3"><span class="disc">2</span><span>Say: <b>“I live with <span class="blank" style="min-width:150px"></span>.”</b></span></button>
+        <button class="card stp tap rv d4"><span class="disc">3</span><span>Ask: <b>“Who do you live with?”</b></span></button>
+      </div>
+      <div class="side rv d4">
+        <div class="ex-row"><small>Examples</small></div>
+        <span class="pill">“I live with my family.”</span>
+        <span class="pill">“I live with two friends.”</span>
+        <span class="pill">“I live alone.”</span>
+      </div>
+    </div>
+  </div>
+  <img class="sticker" style="right:110px;bottom:56px;height:160px" src="assets/khang-03-question.png" alt="">
+</section>
+
+<!-- ===================== 04 · DIALOGUE ===================== -->
+<section class="slide" id="s-dlg" data-label="Meet my family · Dialogue" data-notes="STAGE 3 CONTEXT DIALOGUE · 6–10 min (stage total 8 min: slides 4–5) · TEXTBOOK p.3, ORIGINAL DIALOGUE (do not change the words)
+1) First listen (books closed): read the dialogue aloud yourself, or press Play for a computer voice. Gist question before you read: Who lives alone, Nam or his friend? (the other speaker, A)
+2) Second listen: students listen for family words. They call them out. Then tap Family words to highlight: family, mother, father, sister, friend, married, single.
+3) Tap a line (or press 1–5) to highlight it while you drill a short chunk: I live with my mother, father and sister.
+Pronunciation: mother, father, the /ð/ sound (tongue between teeth), not /d/ or /z/. Married = 2 syllables: MAR-ried, not mar-ri-ed.
+Possible difficulties: My friend lives (with s) — students drop the -s. He is single: the friend is a man. Let students guess married/single from context; full meaning comes in the vocabulary stage.
+Transition: Let's check you understood.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Listen</span><span class="chip">ISE worksheet p.3 · original dialogue</span></div>
+      <h2 class="t rv d2">Meet my <em>family</em></h2></div>
+      <div class="actions rv d2">
+        <button class="btn" data-do="play"><span data-icon="sound"></span>Play</button>
+        <button class="btn" data-do="fw"><span data-icon="star"></span>Family words</button>
+      </div>
+    </div>
+    <div class="dlg-grid">
+      <div class="card dlg rv d3" data-dlg>
+        <button class="ln a tap"><span class="sp">A</span><span>“Do you live with your <span class="fw">family</span>, Nam?”</span></button>
+        <button class="ln b tap"><span class="sp">B</span><span>“Yes. I live with my <span class="fw">mother</span>, <span class="fw">father</span> and <span class="fw">sister</span>. And you?”</span></button>
+        <button class="ln a tap"><span class="sp">A</span><span>“I live alone. My <span class="fw">friend</span> lives near me.”</span></button>
+        <button class="ln b tap"><span class="sp">B</span><span>“Is your <span class="fw">friend</span> <span class="fw">married</span>?”</span></button>
+        <button class="ln a tap"><span class="sp">A</span><span>“No, he is <span class="fw">single</span>. We often have dinner together.”</span></button>
+      </div>
+      <div class="dlg-side">
+        <div class="frame-card rv d4" style="padding:12px"><img src="img/live-family.png" alt="Nam's family"><span style="font-size:26px">B = Nam</span></div>
+        <div class="steps rv d5" style="gap:14px">
+          <div class="flow"><div><span class="disc">1</span>Listen</div><div><span class="disc">2</span>Find family words</div><div><span class="disc">3</span>Practise in pairs</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 · COMPREHENSION ===================== -->
+<section class="slide" data-label="Meet my family · Questions" data-notes="STAGE 3 CONTEXT DIALOGUE · 10–14 min
+1) Questions (2 min): ask each question, students answer in pairs first, then tap to reveal the answer (or press 1–3). Short answers are fine.
+   Q1 Does Nam live with his family? → Yes.
+   Q2 Does the other speaker live alone? → Yes.
+   Q3 Is the friend married? → No, he is single.
+   If students say No to Q2: point back to the line ‘I live alone.’ (go back one slide).
+2) Pair practice (3–4 min): five pairs read the dialogue, then switch roles A ↔ B. Start the 3:00 timer.
+   Stronger pairs: cover the dialogue and try from memory, or change the family words (I live with my brother…).
+Pronunciation while monitoring: rising intonation on Do you live with your family? and Is your friend married?
+Transition: Now let's look at each family word.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Check</span><span class="chip">Meet my family</span></div>
+      <h2 class="t rv d2">Did you <em>understand?</em></h2></div>
+      <div class="actions rv d2"><button class="timer" data-sec="180"><span data-icon="timer"></span><span>3:00</span></button></div>
+    </div>
+    <div class="cq">
+      <button class="card qrow tap rv d2"><span class="disc">1</span><span>Does Nam live with his family?</span><span class="ansbox"><span class="hint">Tap to check</span><span class="ans">Yes.</span></span></button>
+      <button class="card qrow tap rv d3"><span class="disc">2</span><span>Does the other speaker live alone?</span><span class="ansbox"><span class="hint">Tap to check</span><span class="ans">Yes.</span></span></button>
+      <button class="card qrow tap rv d4"><span class="disc">3</span><span>Is the friend married?</span><span class="ansbox"><span class="hint">Tap to check</span><span class="ans">No, he is single.</span></span></button>
+    </div>
+    <div class="band rv d5"><span data-icon="users"></span><span><b>Pairs:</b> read the dialogue. Then switch A ↔ B.</span></div>
+  </div>
+</section>
+
+<!-- ===================== 06–10 · VOCABULARY (built from VOC) ===================== -->
+<template id="voc-anchor"></template>
+
+<!-- ===================== 11 · STICKY BALL: BOARD ===================== -->
+<section class="slide ink" id="s-board" data-label="Sticky Ball · Picture board" data-notes="STAGE 5 STICKY BALL · 26–28 min (stage total 12 min: slides 11–13) · TEACHER-CREATED GAME (not in the worksheet)
+Set up: put the seven flashcards (or word magnets) on the whiteboard in this order: mother, father, brother, sister, friend, married, single. Or use this screen as the board.
+Teams: split the class into two teams of five (Team A / Team B). Mark a throwing line about 2 m from the board.
+Safety: underhand throw, one thrower at a time, others stand to the side. Anyone who cannot or does not want to throw can point at the picture or place a magnet instead. Same points.
+On screen: Hide words removes the labels (for Round 2). Tap a picture to show it was hit.
+Quick warm-up (1 min): point at each picture, class says the word in chorus.
+ICQs: How many throws per turn? (one) Where do you stand? (behind the line) Can you point instead? (yes)
+Transition: Round 1 — listen and hit!">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Game</span><span class="chip tc">Teacher-created game</span></div>
+      <h2 class="t rv d2">Throw the <em>sticky ball</em></h2></div>
+      <div class="actions rv d2"><button class="btn" data-do="hidewords"><span data-icon="eye"></span>Hide words</button></div>
+    </div>
+    <div class="board rv d3" data-board></div>
+  </div>
+</section>
+
+<!-- ===================== 12 · STICKY BALL: ROUNDS 1–2 ===================== -->
+<section class="slide ink" id="s-r12" data-label="Sticky Ball · Rounds 1–2" data-notes="STAGE 5 STICKY BALL · 28–34 min · TEACHER-CREATED GAME
+Round 1 — Listen and hit (about 3 min): say a word (e.g. Sister!) or press Call a word for a random one (it also speaks it). The thrower hits the matching picture on the board. Everyone else points at the same picture, so all ten learners take part. 1 point for the right picture.
+Round 2 — Look and say (about 3 min): YOU point at a picture. The thrower must say the word clearly BEFORE throwing. 1 point for the correct word with good pronunciation.
+Turn order: Team A, Team B, A, B… so every learner throws at least once per round.
+Score with + / − (tap a team name to rename it). The score is the same on slides 12 and 13.
+Pronunciation to listen for: /ð/ in mother, father, brother; /nd/ at the end of friend (not fren); single /ˈsɪŋɡl/.
+Difficulties: brother/sister mix-ups → ask: Boy or girl? Married/single mix-ups → ask: Does she have a husband?
+Transition: Last round — now you make a sentence!">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Game · Rounds 1–2</span><span class="chip tc">Teacher-created game</span></div>
+      <h2 class="t rv d2">Listen. Look. <em>Hit!</em></h2></div>
+    </div>
+    <div class="gm">
+      <div class="gl">
+        <button class="round tap rv d2"><span class="disc">1</span><span>Listen and hit<small>Hear the word. Hit the picture. Everyone points!</small></span></button>
+        <button class="round tap rv d3"><span class="disc">2</span><span>Look and say<small>Teacher points. Say the word, then throw.</small></span></button>
+        <div class="caller rv d4"><button class="btn yel" data-do="call"><span data-icon="shuffle"></span>Call a word</button><div><small>Word</small><b data-called>sister</b></div></div>
+      </div>
+      <div class="scorebox rv d4" data-score>
+        <h3>Score</h3>
+        <div class="pts"><span><b>+1</b> correct word</span><span><b>+1</b> correct sentence</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 13 · STICKY BALL: ROUND 3 ===================== -->
+<section class="slide ink" id="s-r3" data-label="Sticky Ball · Round 3 sentences" data-notes="STAGE 5 STICKY BALL · 34–38 min · TEACHER-CREATED GAME
+Round 3 — Hit and make a sentence: the thrower hits any picture, says the word (+1) and then makes a sentence with it (+1 if meaningful and grammatically correct).
+Tap a row (or press 1–5) to show a model sentence if a student is stuck. These are the lesson plan's expected sentences.
+Accept any correct sentence, true or invented: My father lives in Hue. / My friend is single.
+Correct on the spot with a quick recast, then let them say it again: My sister married → My sister is married.
+Common errors: I have one brothers → one brother; She is single (not She single); he/she mix-ups for family members.
+End: count the points, praise both teams. Keep this to 4 minutes; stop on time.
+Transition: Now let's check you can write the words. Open your worksheet at page 1.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Game · Round 3</span><span class="chip tc">Teacher-created game</span></div>
+      <h2 class="t rv d2">Hit and make <em>a sentence</em></h2></div>
+    </div>
+    <div class="gm">
+      <div class="exp">
+        <button class="r tap rv d2"><span class="w">Mother</span><span><span class="hint">Tap for a model</span><span class="ans">This is my mother.</span></span></button>
+        <button class="r tap rv d2"><span class="w">Brother</span><span><span class="hint">Tap for a model</span><span class="ans">I have one brother.</span></span></button>
+        <button class="r tap rv d3"><span class="w">Friend</span><span><span class="hint">Tap for a model</span><span class="ans">Lan is my friend.</span></span></button>
+        <button class="r tap rv d3"><span class="w">Married</span><span><span class="hint">Tap for a model</span><span class="ans">My sister is married.</span></span></button>
+        <button class="r tap rv d4"><span class="w">Single</span><span><span class="hint">Tap for a model</span><span class="ans">My brother is single.</span></span></button>
+      </div>
+      <div class="scorebox rv d4" data-score>
+        <h3>Score</h3>
+        <div class="pts"><span><b>+1</b> correct word</span><span><b>+1</b> correct sentence</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 14 · WORKSHEET EXERCISE 1 ===================== -->
+<section class="slide" data-label="Worksheet · Exercise 1 Fill in the blanks" data-notes="STAGE 6 WORKSHEET PRACTICE · 38–41 min (stage total 7 min: slides 14–15) · TEXTBOOK p.1 EXERCISE 1 (wording unchanged)
+1) Individual (1.5 min): students complete the five sentences on their worksheet. Start the 1:30 timer. Do not show the answers yet.
+2) Pairs (1 min): compare answers with a partner.
+3) Check (30 sec): tap each gap (or press 1–5) to reveal it. Ask a different student to read each sentence aloud.
+Answers: 1 single · 2 father · 3 sister · 4 friend · 5 married.
+Possible difficulties: 2 could be any family word grammatically; use the word bank (only father fits the remaining words). Sentence 1 vs 5: no husband or wife → single; has a wife → married.
+Transition: Exercise 2 is a dialogue. One word is extra — be careful!">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Practice</span><span class="chip">ISE worksheet p.1 · Exercise 1</span></div>
+      <h2 class="t rv d2">Fill in <em>the blanks</em></h2></div>
+      <div class="actions rv d2"><button class="timer" data-sec="90"><span data-icon="timer"></span><span>1:30</span></button></div>
+    </div>
+    <p class="instr rv d2"><b>1. Fill in the blanks.</b> Complete each sentence with the correct word from the box.</p>
+    <div class="wb rv d3"><span>father</span><span>friend</span><span>married</span><span>single</span><span>sister</span></div>
+    <div class="fib">
+      <button class="card it tap rv d3"><span class="disc sm">1</span><span>I don’t have a husband or wife. I am <span class="gap"><span class="ans">single</span></span>.</span></button>
+      <button class="card it tap rv d3"><span class="disc sm">2</span><span>My <span class="gap"><span class="ans">father</span></span> is an engineer.</span></button>
+      <button class="card it tap rv d4"><span class="disc sm">3</span><span>My older <span class="gap"><span class="ans">sister</span></span> helps me with my English homework.</span></button>
+      <button class="card it tap rv d4"><span class="disc sm">4</span><span>Nam is my best <span class="gap"><span class="ans">friend</span></span>. We often have lunch together.</span></button>
+      <button class="card it tap rv d5"><span class="disc sm">5</span><span>My brother has a wife. He is <span class="gap"><span class="ans">married</span></span>.</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 15 · WORKSHEET EXERCISE 2 ===================== -->
+<section class="slide" data-label="Worksheet · Exercise 2 Complete the dialogue" data-notes="STAGE 6 WORKSHEET PRACTICE · 41–45 min · TEXTBOOK p.2 EXERCISE 2 (wording unchanged)
+1) Individual (1.5 min): students write one word in each gap. Start the 1:30 timer. Remind them: one word is extra.
+2) Pairs (1 min): check with a partner.
+3) Check (30 sec): tap each line with a gap (or press 1–4); tap the last box (or press 5) to show the extra word.
+Answers: brother → married → single → friend. Extra word: mother.
+4) Pairs read the completed dialogue aloud once, switching roles (1 min).
+Possible difficulty: Gap 1 — students choose mother because of ‘brothers or sisters’ confusion. Ask: Is a mother a brother or a sister? (no)
+If time is short: skip the read-aloud. The True/False exercise (p.2, Ex. 3) is homework or for early finishers only. Key: 1 F · 2 T · 3 F · 4 T · 5 T.
+Transition: Now it's your turn to talk about YOUR family and friends.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Practice</span><span class="chip">ISE worksheet p.2 · Exercise 2</span></div>
+      <h2 class="t rv d2">Complete <em>the dialogue</em></h2></div>
+      <div class="actions rv d2"><button class="timer" data-sec="90"><span data-icon="timer"></span><span>1:30</span></button></div>
+    </div>
+    <p class="instr rv d2"><b>2. Complete the dialogue.</b> Write one word from the box in each gap. One word is extra.</p>
+    <div class="wb rv d3"><span>brother</span><span>friend</span><span>married</span><span>mother</span><span>single</span><button class="xtra tap" style="margin-left:30px"><span class="hint" style="font-size:28px">Extra word: tap to check</span><span class="ans">mother</span><span class="ans" style="background:none;text-decoration:none;color:var(--gray-600);font-size:32px;padding:0">← not used</span></button></div>
+    <div class="card wdlg rv d3">
+      <div class="ln a"><span class="sp">A</span><span>“Do you have any brothers or sisters?”</span></div>
+      <button class="ln b tap"><span class="sp">B</span><span>“Yes. I have one <span class="gap"><span class="ans">brother</span></span>.”</span></button>
+      <button class="ln a tap"><span class="sp">A</span><span>“Are you <span class="gap"><span class="ans">married</span></span>?”</span></button>
+      <button class="ln b tap"><span class="sp">B</span><span>“No, I’m <span class="gap"><span class="ans">single</span></span>.”</span></button>
+      <div class="ln a"><span class="sp">A</span><span>“Who do you usually spend time with?”</span></div>
+      <button class="ln b tap"><span class="sp">B</span><span>“My family and my best <span class="gap"><span class="ans">friend</span></span>.”</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 16 · SPEAKING: INTRODUCE SOMEONE ===================== -->
+<section class="slide" data-label="Speaking · Introduce someone" data-notes="STAGE 7 SPEAKING CHALLENGE · 45–52 min (stage total 12 min: slides 16–17) · TEXTBOOK p.3 + TEACHER SCAFFOLDING
+1) Model (1 min): introduce two people, real or imaginary. e.g. This is my sister. Her name is Mai. She is married. This is my friend. His name is Tuan. He is single. Then invite a question: Do you have any brothers or sisters?
+2) Pairs (5 min): five pairs. Each student introduces TWO people (family, a friend, or an imaginary family). The partner asks one question. Then switch. Start the 5:00 timer.
+   Students can draw a quick family tree or use a photo on their phone.
+3) Feedback (1 min): two students introduce their PARTNER's person to the class.
+Monitor and note: correct vocabulary, full sentences, he/she + his/her match (This is my mother. HER name is…), I have one brother (no s).
+Don't interrupt every error. Give 2–3 corrections on the board after the timer.
+Privacy: imaginary families are fine. Never push for marital status.
+Early finishers (optional teacher-created extension, only if time): share one happy memory with a friend or relative — Who? Where? What did you do? Skip it if time is short.
+Transition: Now a guessing game!">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Speaking</span><span class="chip">ISE worksheet p.3</span></div>
+      <h2 class="t rv d2">Introduce <em>someone</em></h2></div>
+      <div class="actions rv d2"><button class="timer" data-sec="300"><span data-icon="timer"></span><span>5:00</span></button></div>
+    </div>
+    <div class="sp-grid">
+      <span class="pill rv d2">This is my <span class="blank"></span>.</span>
+      <span class="pill rv d2">His/Her name is <span class="blank"></span>.</span>
+      <span class="pill rv d3">I have one <span class="blank"></span>.</span>
+      <span class="pill rv d3">I live with <span class="blank"></span>.</span>
+      <span class="pill rv d4">He/She is <span class="blank"></span>.</span>
+      <div class="ask rv d4"><small>Partner asks</small><span class="pill">“Do you have any brothers or sisters?”</span></div>
+    </div>
+    <div class="band rv d5"><span data-icon="users"></span><span><b>Pairs:</b> Introduce two people. Ask your partner a question.</span></div>
+  </div>
+</section>
+
+<!-- ===================== 17 · SPEAKING: GUESS MY FAMILY MEMBER ===================== -->
+<section class="slide" data-label="Speaking · Guess my family member" data-notes="STAGE 7 SPEAKING CHALLENGE · 52–57 min · TEXTBOOK p.3, ACTIVITY 2 (questions unchanged)
+1) Model (1 min): think of one of your family members. Students ask you the questions. Answer only: Yes, he is. / No, she isn't. Let them guess.
+2) Pairs (4 min): Student A thinks of one family member. Student B asks up to five yes/no questions, then guesses. Swap roles. Start the 4:00 timer.
+Tap a question (or press 1–5) to highlight it when you drill the intonation: rising tone on yes/no questions.
+Difficulties: Q3 is a do-question: Yes, I do. / No, I don't. — accept it. Students may answer Yes, she is for a man: point to he/she on the slide.
+Stronger pairs: make new questions: Is this person single? Does this person have children?
+After the timer: one quick round with the whole class (A at the front).
+Transition: Time to show what you learned.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Speaking</span><span class="chip">ISE worksheet p.3</span></div>
+      <h2 class="t rv d2">Guess my <em>family member</em></h2></div>
+      <div class="actions rv d2"><button class="timer" data-sec="240"><span data-icon="timer"></span><span>4:00</span></button></div>
+    </div>
+    <div class="gq">
+      <div class="qs">
+        <button class="card tap rv d2"><span class="disc sm">1</span>“Is this person a man?”</button>
+        <button class="card tap rv d2"><span class="disc sm">2</span>“Is this person older than you?”</button>
+        <button class="card tap rv d3"><span class="disc sm">3</span>“Do you live with this person?”</button>
+        <button class="card tap rv d3"><span class="disc sm">4</span>“Is this person married?”</button>
+        <button class="card tap rv d4"><span class="disc sm">5</span>“Is this your father?”</button>
+      </div>
+      <div class="side">
+        <div class="card ansonly rv d3"><small>Student A answers only</small><b>“Yes, he is.”</b><b>“No, she isn’t.”</b></div>
+        <div class="card ansonly rv d4"><div class="flow">
+          <div><span class="disc">A</span>Think of one person</div>
+          <div><span class="disc">B</span>Ask up to 5 questions</div>
+          <div><span class="disc ink">?</span>Guess. Then swap!</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+  <img class="sticker" style="right:110px;top:56px;height:150px" src="assets/khang-05-thinking.png" alt="">
+</section>
+
+<!-- ===================== 18 · EXIT TICKET ===================== -->
+<section class="slide" data-label="Exit ticket" data-notes="STAGE 8 EXIT TICKET · 57–60 min
+1) Each student says or writes the three sentences on their own (1.5 min). Start the 1:30 timer. Fictional answers are OK.
+2) Self-check: students tick the three I can… statements (tap on screen as a group, or show fingers 0–3).
+3) Homework (worksheet p.3): write four sentences about your family or a close friend, using at least three target words. Send them to the class group chat.
+Assessment: students reach the target if they use at least three core words meaningfully, produce two understandable sentences and answer one simple partner question.
+Example: I have one sister. I live with my parents. This is my friend Lan. She is single.
+Close: thank the class. If you are running late, do the exit ticket orally with 3–4 students and set the rest as homework.">
+  <div class="fr">
+    <div class="head">
+      <div><div class="tags rv d1"><span class="tag">Exit ticket</span><span class="chip">3 minutes</span></div>
+      <h2 class="t rv d2">Before you <em>go</em></h2></div>
+      <div class="actions rv d2"><button class="timer" data-sec="90"><span data-icon="timer"></span><span>1:30</span></button></div>
+    </div>
+    <div class="exit">
+      <div class="ex3">
+        <div class="card rv d2"><span class="disc">1</span><span>I have <span class="blank"></span>.</span></div>
+        <div class="card rv d3"><span class="disc">2</span><span>I live with <span class="blank"></span>.</span></div>
+        <div class="card rv d4"><span class="disc">3</span><span>This is my <span class="blank" style="min-width:150px"></span>. He/She is <span class="blank" style="min-width:150px"></span>.</span></div>
+      </div>
+      <div class="card cans rv d4">
+        <h3>I can…</h3>
+        <button class="ck tap"><span class="box" data-icon="check"></span>name family members.</button>
+        <button class="ck tap"><span class="box" data-icon="check"></span>introduce someone.</button>
+        <button class="ck tap"><span class="box" data-icon="check"></span>ask a question about family.</button>
+      </div>
+    </div>
+    <div class="band rv d5"><span data-icon="pencil"></span><span><b>Homework:</b> Write four sentences using at least three target words.</span></div>
+  </div>
+  <img class="sticker" style="right:110px;top:56px;height:150px" src="assets/khang-16-heart.png" alt="">
+</section>
+
+</div>
+</div>
+
+<!-- Presenter chrome -->
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 18</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="notesBtn" aria-label="Toggle teacher notes">NOTES</button>
+  <button class="nb" id="mapBtn" aria-label="Toggle lesson map">MAP</button>
+  <button class="nb" id="presBtn" aria-label="Open presenter window">PRESENTER</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle">Notes</b><div id="notesText"></div><div class="help">← → or Space: slides · 1–9: tap/reveal · T: timer · R: reset slide · N: notes · M: lesson map · P: presenter window · F: full screen</div></div>
+<div class="map" id="map" hidden><b>Lesson map · 60 minutes</b><div id="mapBody"></div></div>
+
+<script>
+/* ===========================================
+   ICONS (line drawings, work offline)
+   =========================================== */
+var ICON = {
+  timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+  sound:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6M19.5 6a8 8 0 0 1 0 12"/>',
+  star:'<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/>',
+  shuffle:'<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="M18 2l4 4-4 4M2 6h1.9c1.5 0 2.9.9 3.6 2.2M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8M18 14l4 4-4 4"/>',
+  pencil:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
+  mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  tag:'<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>'
+};
+function svg(name,sw){return '<svg class="ico" viewBox="0 0 24 24"'+(sw?' style="stroke-width:'+sw+'"':'')+' aria-hidden="true">'+(ICON[name]||'')+'</svg>'}
+
+/* ===========================================
+   CONTENT
+   =========================================== */
+/* Five vocabulary slides (worksheet p.1). Examples are the worksheet's own sentences, verbatim.
+   [brackets] = target word highlighted. labels = name tags on the picture (x/y in % of the picture). */
+var VOC = [
+  {img:'live-family',cls:'Nouns',vi:'mẹ / bố',
+   words:[{w:'mother',ipa:'/ˈmʌðə/',st:[1,0]},{w:'father',ipa:'/ˈfɑːðə/',st:[1,0]}],
+   labels:[{t:'mother',x:66,y:80},{t:'father',x:12,y:78}],
+   ex:'My [mother] and [father] live in Da Lat.',
+   tip:'<b>th</b> = /ð/: put your tongue between your teeth. Not “mo-der”.',
+   ccq:[{q:'Is a mother a female parent?',a:'Yes.'},{q:'Is a father a man or a woman?',a:'A man.'}],
+   use:'My mother lives in ______.',
+   notes:'STAGE 4 VOCABULARY MFU · 14–16.5 min (about 2.5 min per slide; slides 6–10 = 12 min) · TEXTBOOK p.1\n'+
+     'MEANING: show the picture first. Point to the man and the woman: Who are they? Elicit mother / father (mum / dad is fine too). Tap Label to show the name tags.\n'+
+     'FORM: nouns. Count them: one mother, one father; my mother, my father.\n'+
+     'PRONUNCIATION: Oo — MOther, FAther. Drill: class twice, then 3–4 students. /ð/ = tongue between teeth; Vietnamese learners often say /d/ or /z/. mother has /ʌ/ (like “up”), father has a long /ɑː/.\n'+
+     'CCQs (tap to reveal): Is a mother a female parent? → Yes. Is a father a man or a woman? → A man.\n'+
+     'USE: read the worksheet example: My mother and father live in Da Lat. Students make one sentence: My mother lives in ______. (Watch the -s: My mother lives…)\n'+
+     'Vietnamese (only if needed): mẹ / bố.'},
+  {img:'live-family',cls:'Nouns',vi:'anh/em trai · chị/em gái',
+   words:[{w:'brother',ipa:'/ˈbrʌðə/',st:[1,0]},{w:'sister',ipa:'/ˈsɪstə/',st:[1,0]}],
+   labels:[{t:'brother',x:22,y:86},{t:'sister',x:55,y:92}],
+   ex:'I have one [brother] and one [sister].',
+   tip:'Stress the first part: <b>BRO</b>-ther, <b>SIS</b>-ter.',
+   ccq:[{q:'Is a brother a boy or a girl?',a:'A boy.'},{q:'Is a sister a boy or a girl?',a:'A girl.'}],
+   use:'I have one ______.',
+   notes:'STAGE 4 VOCABULARY MFU · 16.5–19 min · TEXTBOOK p.1\n'+
+     'MEANING: same family as the last slide. Point to the boy: He is her… brother. Point to the girl: She is his… sister. Tap Label.\n'+
+     'Note: English uses brother / sister for older AND younger (Vietnamese: anh/em trai, chị/em gái). Add older / younger if asked: my older sister.\n'+
+     'FORM: nouns. one brother / two brothers. Do you have any brothers or sisters? (plural after any).\n'+
+     'PRONUNCIATION: Oo — BROther /ˈbrʌðə/ (same /ð/ as mother), SIster /ˈsɪstə/ (no extra vowel: not sis-tơ).\n'+
+     'CCQs (from the lesson plan): Is a brother a boy or a girl? → A boy. Is a sister a boy or a girl? → A girl.\n'+
+     'USE: example sentence: I have one brother and one sister. Each student says: I have one ______. / I don\'t have any brothers or sisters.\n'+
+     'Difficulty: I have one brothers → one brother (no s).'},
+  {img:'friends',cls:'Noun',vi:'bạn bè',
+   words:[{w:'friend',ipa:'/frend/',st:[1]}],
+   labels:[],
+   ex:'Lan is my best [friend].',
+   tip:'Say the end: frie<b>nd</b>. Not “fren”.',
+   ccq:[{q:'Must a friend be in your family?',a:'No.'}],
+   use:'______ is my best friend.',
+   notes:'STAGE 4 VOCABULARY MFU · 19–21.5 min · TEXTBOOK p.1\n'+
+     'MEANING: point to the picture and the speech bubble: This is my friend. Are they a family? (no) Friends!\n'+
+     'FORM: noun. a friend, my friend, my best friend (= number 1 friend). Plural: friends.\n'+
+     'PRONUNCIATION: one syllable /frend/. The spelling has i but we don\'t say it. Keep the final /nd/: friend, not fren.\n'+
+     'CCQ (from the lesson plan): Must a friend be in your family? → No.\n'+
+     'USE: example: Lan is my best friend. Each student: ______ is my best friend. Then: This is my friend. (point at a classmate — good for the next stage).'},
+  {img:'married',cls:'Adjective',vi:'đã kết hôn',
+   words:[{w:'married',ipa:'/ˈmærid/',st:[1,0]}],
+   labels:[],
+   ex:'My sister is [married]. She has two children.',
+   tip:'Two parts: <b>MAR</b>-ried. Not “mar-ri-ed”.',
+   ccq:[{q:'Does this person have a husband or wife?',a:'Yes.'}],
+   use:'My ______ is married.',
+   notes:'STAGE 4 VOCABULARY MFU · 21.5–24 min · TEXTBOOK p.1\n'+
+     'MEANING: point to the man and woman: husband and wife. They are… married. The two children are their kids.\n'+
+     'FORM: ADJECTIVE (not a noun like mother/father). Pattern: be + married → She is married. He is married. Are you married? Point out the change from the noun slides.\n'+
+     'PRONUNCIATION: Oo — MARried /ˈmærid/, two syllables; -ed is /d/, not /ɪd/.\n'+
+     'CCQ (from the lesson plan): Does this person have a husband or wife? → Yes.\n'+
+     'USE: example: My sister is married. She has two children. Students: My ______ is married. (Fictional is fine.)\n'+
+     'Difficulty: She married (missing is). Correct to She is married.'},
+  {img:'single',cls:'Adjective',vi:'độc thân',
+   words:[{w:'single',ipa:'/ˈsɪŋɡl/',st:[1,0]}],
+   labels:[],
+   ex:'My brother is [single].',
+   tip:'<b>ng</b> + <b>g</b>: SIN-gle. End with a soft /l/.',
+   ccq:[{q:'Does this person have a husband or wife?',a:'No.'}],
+   use:'My ______ is single.',
+   notes:'STAGE 4 VOCABULARY MFU · 24–26 min · TEXTBOOK p.1\n'+
+     'MEANING: point to the woman: Does she have a husband? (no) She is… single. Contrast with the last slide: married ↔ single.\n'+
+     'FORM: ADJECTIVE. be + single → He is single. I am single. (Same pattern as married.)\n'+
+     'PRONUNCIATION: Oo — SINgle /ˈsɪŋɡl/. The /ŋ/ + /ɡ/, then a dark /l/ (no extra vowel at the end).\n'+
+     'CCQ (from the lesson plan): Does this person have a husband or wife? → No.\n'+
+     'USE: example: My brother is single. Students: My ______ is single.\n'+
+     'Sensitivity: marital status can be personal for adults. Use the people in the pictures or invented people; never ask a student directly.\n'+
+     'Transition: Now let\'s play a game with all seven words!'}
+];
+
+/* Picture board for the Sticky Ball game (teacher-created) */
+var BOARD = [
+  {w:'mother',img:'mother'},{w:'father',img:'father'},{w:'brother',img:'brother'},{w:'sister',img:'sister'},
+  {w:'friend',img:'friends'},{w:'married',img:'married'},{w:'single',img:'single'}
+];
+
+/* Lesson map: 8 stages, minutes sum to exactly 60 */
+var STAGES = [
+  {n:'1. Welcome',m:1,s:'1'},
+  {n:'2. Warm-up: Who do you live with?',m:5,s:'2–3'},
+  {n:'3. Context dialogue: Meet my family (p.3)',m:8,s:'4–5'},
+  {n:'4. Vocabulary MFU: 7 words (p.1)',m:12,s:'6–10'},
+  {n:'5. Throw the Sticky Ball (teacher-created)',m:12,s:'11–13'},
+  {n:'6. Worksheet practice: Ex. 1 + Ex. 2',m:7,s:'14–15'},
+  {n:'7. Speaking challenge',m:12,s:'16–17'},
+  {n:'8. Exit ticket + homework',m:3,s:'18'}
+];
+
+/* ===========================================
+   BUILD
+   =========================================== */
+function $(sel,root){return (root||document).querySelector(sel)}
+function $$(sel,root){return [].slice.call((root||document).querySelectorAll(sel))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function src(p){return (window.EMBED&&EMBED[p])||p}
+
+/* 06–10: vocabulary slides */
+(function(){
+  var anchor=$('#voc-anchor'),html='';
+  VOC.forEach(function(v,n){
+    var ex=esc(v.ex).replace(/\[(.+?)\]/g,'<mark>$1</mark>');
+    var big=v.words.length===1;
+    var words=v.words.map(function(w){
+      return '<div class="wd rv d2"><h2 class="vw'+(big?' lg':'')+'">'+w.w+'</h2>'+
+        '<div class="vipa"><span class="stress" title="stress">'+w.st.map(function(s){return '<i'+(s?' class="s"':'')+'></i>'}).join('')+'</span>'+
+        '<span>'+esc(w.ipa)+'</span><button class="btn sm" data-say="'+w.w+'">'+svg('sound',2.2)+'Listen</button></div></div>';
+    }).join('');
+    var labs=v.labels.map(function(l){return '<span class="lab" style="left:'+l.x+'%;top:'+l.y+'%">'+l.t+'</span>'}).join('');
+    var ccq=v.ccq.map(function(c){return '<button class="ccq tap"><span class="q"><b>Check</b>'+esc(c.q)+'</span><span class="ans">'+esc(c.a)+'</span></button>'}).join('');
+    html+='<section class="slide voc" data-label="Vocabulary '+(n+1)+' · '+v.words.map(function(w){return w.w}).join(' / ')+'" data-notes="'+esc(v.notes)+'">'+
+      '<div class="voc-grid">'+
+        '<div class="art">'+
+          '<div class="photo rv d1" data-photo><img src="'+src('img/'+v.img+'.png')+'" alt="">'+labs+
+            (labs?'<button class="btn sm labbtn" data-do="label">'+svg('tag',2)+'Label</button>':'')+'</div>'+
+          '<div class="vex rv d3"><small>Example · ISE worksheet p.1</small>“'+ex+'”</div>'+
+          '<div class="yt rv d4"><i>Your turn</i>'+esc(v.use)+'</div>'+
+        '</div>'+
+        '<div class="vbody">'+
+          '<div class="tags rv d1"><span class="tag">Vocabulary '+(n+1)+' / 5</span><span class="chip">'+v.cls+'</span></div>'+
+          words+
+          '<p class="vi rv d3">'+esc(v.vi)+'</p>'+
+          '<p class="tip rv d3"><span>'+svg('mic',2)+'</span><span>'+v.tip+'</span></p>'+
+          '<div class="rv d4" style="display:flex;flex-direction:column;gap:14px">'+ccq+'</div>'+
+        '</div>'+
+      '</div></section>';
+  });
+  anchor.insertAdjacentHTML('afterend',html);anchor.remove();
+})();
+
+/* 11: picture board */
+$('[data-board]').innerHTML=BOARD.map(function(b){
+  return '<button class="bc tap"><div class="pic"><img src="'+src('img/'+b.img+'.png')+'" alt=""></div><div class="nm">'+b.w+'</div></button>';
+}).join('');
+
+/* 12–13: team score rows (shared between both slides) */
+$$('[data-score]').forEach(function(box){
+  box.insertAdjacentHTML('beforeend',['Team A','Team B'].map(function(p,k){
+    return '<div class="team" data-team="'+k+'"><span contenteditable="true" spellcheck="false">'+p+'</span><button data-d="-1" aria-label="minus">−</button><span class="num">0</span><button class="plus" data-d="1" aria-label="plus">+</button></div>';
+  }).join('')+'<p class="safe">Underhand throw · one thrower at a time · pointing is OK too.</p>');
+});
+
+/* Icons placed by attribute */
+$$('[data-icon]').forEach(function(e){e.innerHTML=svg(e.dataset.icon,e.dataset.icon==='timer'?2.4:(e.dataset.icon==='check'?3:1.8))});
+
+/* ===========================================
+   STAGE SCALING: fit 1920×1080 to the window
+   =========================================== */
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){
+    var s=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')';
+  }
+  addEventListener('resize',fit);fit();
+})();
+
+/* ===========================================
+   SLIDE WIDGETS
+   =========================================== */
+function speak(t,lang){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=lang||'en-GB';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function onReset(s,fn){s.addEventListener('deck-reset',fn)}
+$$('[data-say]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();speak(b.dataset.say)})});
+
+/* 02: tap a picture to count students (0–10, then back to 0) */
+(function(){
+  var s=$('#s-wu'),cards=$$('.opt',s);
+  function set(c,n){c.dataset.v=n;$('.cnt',c).textContent=n;c.classList.toggle('voted',n>0)}
+  cards.forEach(function(c){set(c,0);c.onclick=function(){set(c,(+c.dataset.v+1)%11)}});
+  onReset(s,function(){cards.forEach(function(c){set(c,0)})});
+})();
+
+/* 04: play dialogue (computer voice) + highlight family words */
+(function(){
+  var s=$('#s-dlg'),d=$('[data-dlg]',s),fb=$('[data-do=fw]',s);
+  $('[data-do=play]',s).onclick=function(){
+    try{speechSynthesis.cancel();
+      $$('.ln',d).forEach(function(l){var u=new SpeechSynthesisUtterance(l.lastElementChild.textContent.replace(/[“”]/g,''));u.lang='en-GB';u.rate=.85;u.pitch=l.classList.contains('b')?1.25:.9;speechSynthesis.speak(u)});
+    }catch(e){}
+  };
+  fb.onclick=function(){var on=d.classList.toggle('show-fw');fb.classList.toggle('open',on)};
+  onReset(s,function(){d.classList.remove('show-fw');fb.classList.remove('open');try{speechSynthesis.cancel()}catch(e){}});
+})();
+
+/* 06–07: Label button shows name tags on the picture */
+$$('[data-do=label]').forEach(function(b){
+  var ph=b.closest('[data-photo]'),s=b.closest('.slide');
+  b.onclick=function(e){e.stopPropagation();var on=ph.classList.toggle('show-lab');b.classList.toggle('open',on)};
+  onReset(s,function(){ph.classList.remove('show-lab');b.classList.remove('open')});
+});
+
+/* 11: hide / show the words on the board */
+(function(){
+  var s=$('#s-board'),b=$('[data-do=hidewords]',s),board=$('[data-board]',s);
+  b.onclick=function(){var on=board.classList.toggle('hide-words');b.classList.toggle('open',on);b.lastChild.textContent=on?'Show words':'Hide words'};
+  onReset(s,function(){board.classList.remove('hide-words');b.classList.remove('open');b.lastChild.textContent='Hide words'});
+})();
+
+/* 12: call a random word (and say it) */
+(function(){
+  var s=$('#s-r12'),out=$('[data-called]',s),last='sister';
+  $('[data-do=call]',s).onclick=function(){
+    var w;do{w=BOARD[Math.floor(Math.random()*BOARD.length)].w}while(w===last);last=w;
+    out.textContent=w;speak(w);
+  };
+})();
+
+/* 12–13: shared team scores */
+(function(){
+  var score=[0,0];
+  function draw(){$$('.team').forEach(function(t){$('.num',t).textContent=score[+t.dataset.team]})}
+  $$('.team').forEach(function(t){
+    $$('button',t).forEach(function(b){b.onclick=function(){var k=+t.dataset.team;score[k]=Math.max(0,score[k]+(+b.dataset.d));draw()}});
+    var name=$('[contenteditable]',t);
+    name.addEventListener('input',function(){$$('.team[data-team="'+t.dataset.team+'"] [contenteditable]').forEach(function(o){if(o!==name)o.textContent=name.textContent})});
+  });
+  $$('#s-r12,#s-r3').forEach(function(s){onReset(s,function(){score=[0,0];draw()})});
+})();
+
+/* Editable boxes: don't let typing trigger slide keys */
+$$('[contenteditable]').forEach(function(e){e.addEventListener('keydown',function(ev){ev.stopPropagation()});e.addEventListener('click',function(ev){ev.stopPropagation()})});
+
+/* ===========================================
+   DECK ENGINE: navigation, reveals, timers, notes, map, presenter
+   =========================================== */
+(function(){
+  var slides=$$('.slide'),cur=0;
+  var count=$('#count'),progress=$('#progress');
+  var notes=$('#notes'),notesText=$('#notesText'),notesTitle=$('#notesTitle'),map=$('#map'),pw=null;
+
+  /* Lesson map table */
+  function stageOf(i){var n=i+1;for(var k=0;k<STAGES.length;k++){var r=STAGES[k].s.split('–'),a=+r[0],b=+(r[1]||r[0]);if(n>=a&&n<=b)return k}return -1}
+  function mapHTML(){
+    var acc=0,cs=stageOf(cur);
+    return '<table><thead><tr><th>Stage</th><th>Slides</th><th>Min</th><th>Clock</th></tr></thead><tbody>'+STAGES.map(function(x,k){
+      var from=acc;acc+=x.m;return '<tr'+(k===cs?' class="cur"':'')+'><td>'+x.n+'</td><td>'+x.s+'</td><td>'+x.m+'</td><td>'+from+'–'+acc+'</td></tr>';
+    }).join('')+'</tbody><tfoot><tr><td>Total</td><td>1–'+slides.length+'</td><td>'+acc+'</td><td>0–'+acc+'</td></tr></tfoot></table>';
+  }
+
+  function presRender(){
+    if(!pw||pw.closed)return;
+    var s=slides[cur],nx=slides[cur+1];
+    pw.document.body.innerHTML='<style>body{font-family:"Be Vietnam Pro",system-ui,sans-serif;margin:24px;color:#1E201F;background:#FFFBEA}h1{font-size:22px;margin:0 0 4px}.nx{color:#5E6160;font-size:15px;margin-bottom:14px}pre{white-space:pre-wrap;font:16px/1.55 inherit;background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 6px 18px rgba(30,32,31,.08)}button{font:700 15px inherit;border:0;border-radius:999px;padding:10px 20px;margin-right:8px;background:#F6CC16;cursor:pointer}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}td,th{padding:4px 8px;border-bottom:1px solid #EAECEB;text-align:left}tr.cur td{background:#FEF6DA;font-weight:700}</style>'+
+      '<button id="pp">‹ Prev</button><button id="pn">Next ›</button><h1 style="margin-top:14px">'+(cur+1)+' / '+slides.length+' · '+esc(s.dataset.label||'')+'</h1>'+
+      '<div class="nx">Next: '+(nx?esc(nx.dataset.label||''):'(end)')+'</div><pre>'+esc(s.dataset.notes||'')+'</pre>'+mapHTML();
+    pw.document.getElementById('pp').onclick=function(){show(cur-1)};
+    pw.document.getElementById('pn').onclick=function(){show(cur+1)};
+  }
+  function openPres(){pw=window.open('','famPresenter','width=760,height=900');if(pw){pw.document.title='Presenter · Family & Friends';presRender()}}
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    slides[cur].classList.remove('active','visible');
+    $$('.timer.run',slides[cur]).forEach(function(t){t.toggle()});
+    cur=i;
+    var s=slides[cur];
+    s.classList.add('active');
+    void s.offsetWidth; setTimeout(function(){if(slides[cur]===s)s.classList.add('visible')},30);
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    notesTitle.textContent=(cur+1)+' · '+(s.dataset.label||'');
+    notesText.textContent=s.dataset.notes||'';
+    $('#mapBody').innerHTML=mapHTML();
+    presRender();
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+
+  /* Reveal toggles: any .tap */
+  function toggle(el,force){
+    var open=typeof force==='boolean'?force:!el.classList.contains('open');
+    el.classList.toggle('open',open);
+    el.setAttribute('aria-pressed',open);
+    el.dispatchEvent(new Event('deck-toggle'));
+  }
+  $$('.tap').forEach(function(el){
+    el.setAttribute('aria-pressed','false');
+    el.addEventListener('click',function(e){if(e.target.isContentEditable&&el.classList.contains('open'))return;toggle(el)});
+  });
+
+  /* Countdown timers */
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  $$('.timer').forEach(function(t){
+    t.label=t.lastElementChild;
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){
+        t.left--;t.label.textContent=fmt(t.left);
+        if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done')}
+      },1000);
+    };
+    t.reset();
+    t.addEventListener('click',t.toggle);
+  });
+
+  function resetSlide(s){
+    $$('.tap',s).forEach(function(el){toggle(el,false)});
+    $$('.timer',s).forEach(function(t){t.reset()});
+    s.dispatchEvent(new Event('deck-reset'));
+  }
+
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key,s=slides[cur];
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=$$('.tap',s)[+k-1];if(t)toggle(t)}
+    else if(k==='r'||k==='R')resetSlide(s);
+    else if(k==='t'||k==='T'){var tm=$('.timer',s);if(tm)tm.toggle()}
+    else if(k==='n'||k==='N')notes.hidden=!notes.hidden;
+    else if(k==='m'||k==='M')map.hidden=!map.hidden;
+    else if(k==='p'||k==='P')openPres();
+    else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  });
+
+  $('#prev').onclick=function(){show(cur-1)};
+  $('#next').onclick=function(){show(cur+1)};
+  $('#notesBtn').onclick=function(){notes.hidden=!notes.hidden};
+  $('#mapBtn').onclick=function(){map.hidden=!map.hidden};
+  $('#presBtn').onclick=openPres;
+
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,a,[contenteditable]')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+
+  var controls=$('#controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);wake();
+
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(start>0?start-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>

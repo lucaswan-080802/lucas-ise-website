@@ -1,0 +1,47 @@
+{
+  "lesson": { "number": "17", "title": "Family & *friends*", "subtitle": "Talk about your family and friends", "teacher": "Lucas Nguyen" },
+  "slides": "slides.html",
+  "settings": {
+    "truefalse": { "instruction": "True or false? Read the sentence.", "trueLabel": "True", "falseLabel": "False" },
+    "matchup": { "meaning": "meaning_vi" }
+  },
+  "vocab": [
+    { "word": "mother", "meaning_vi": "mẹ", "definition_en": "Your female parent.", "example": "My mother and father live in Da Lat.", "image": "img/mother.jpg" },
+    { "word": "father", "meaning_vi": "bố", "definition_en": "Your male parent.", "example": "My mother and father live in Da Lat.", "image": "img/father.jpg" },
+    { "word": "brother", "meaning_vi": "anh/em trai", "definition_en": "A boy or man with the same parents as you.", "example": "I have one brother and one sister.", "image": "img/brother.jpg" },
+    { "word": "sister", "meaning_vi": "chị/em gái", "definition_en": "A girl or woman with the same parents as you.", "example": "I have one brother and one sister.", "image": "img/sister.jpg" },
+    { "word": "friend", "meaning_vi": "bạn bè", "definition_en": "A person you like and spend time with. Not family.", "example": "Lan is my best friend.", "image": "img/friends.jpg" },
+    { "word": "married", "meaning_vi": "đã kết hôn", "definition_en": "Having a husband or wife.", "example": "My sister is married. She has two children.", "image": "img/married.jpg" },
+    { "word": "single", "meaning_vi": "độc thân", "definition_en": "Not having a husband or wife.", "example": "My brother is single.", "image": "img/single.jpg" }
+  ],
+  "questions": [
+    { "prompt": "I don’t have a husband or wife. I am ___.", "options": ["single", "married", "sister", "friend"], "answer": "single" },
+    { "prompt": "My brother has a wife. He is ___.", "options": ["married", "single", "father", "friend"], "answer": "married" },
+    { "prompt": "Is a brother a boy or a girl?", "options": ["A boy", "A girl"], "answer": "A boy" },
+    { "prompt": "Must a friend be in your family?", "options": ["No", "Yes"], "answer": "No" },
+    { "prompt": "“Do you have any brothers or sisters?” “Yes. I have one ___.”", "options": ["brother", "mother", "married", "single"], "answer": "brother", "explanation": "A mother is not a brother or a sister." },
+    { "prompt": "Who do you ___ with?", "options": ["live", "lives", "living", "are live"], "answer": "live", "explanation": "Who do you *live* with? → I live with my family." },
+    { "prompt": "My friend ___ near me.", "options": ["lives", "live", "living", "is live"], "answer": "lives", "explanation": "My friend = he/she, so we say *lives*." }
+  ],
+  "statements": [
+    { "text": "A brother is a female family member.", "isTrue": false, "explanation": "A brother is a *male* family member." },
+    { "text": "A married person has a husband or wife.", "isTrue": true },
+    { "text": "A friend is always a family member.", "isTrue": false, "explanation": "A friend is *not* always family." },
+    { "text": "A father is a male parent.", "isTrue": true },
+    { "text": "A single person does not have a husband or wife.", "isTrue": true }
+  ],
+  "sentences": [
+    { "full": "I don’t have a husband or wife. I am single.", "gapWord": "single" },
+    { "full": "My father is an engineer.", "gapWord": "father" },
+    { "full": "My older sister helps me with my English homework.", "gapWord": "sister" },
+    { "full": "Nam is my best friend. We often have lunch together.", "gapWord": "friend" },
+    { "full": "My brother has a wife. He is married.", "gapWord": "married" }
+  ],
+  "speakingPrompts": [
+    "Who do you live with?",
+    "Do you have any brothers or sisters?",
+    "Introduce a family member: This is my ___. His/Her name is ___.",
+    "Introduce a friend. Where do you meet? What do you do together?",
+    "Think of one family member. Your partner asks up to five yes/no questions and guesses."
+  ]
+}
