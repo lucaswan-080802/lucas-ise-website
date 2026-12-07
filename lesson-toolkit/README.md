@@ -26,6 +26,9 @@ lesson-toolkit/                  the front page (index.html) is the site address
   sw.js              offline copy
 ```
 
+The front page is `index.html` with `shared/home.css`, `shared/home.js` and the photo `shared/assets/lucas.webp`. Its levels and lesson
+counts come from `catalog.json`. To change the colour around the page, edit `--surround` in `shared/home.css`.
+
 Lessons today:
 `communication/elementary/vocabulary-workshop/lesson-08` (Taking public transport),
 `communication/elementary/vocabulary-workshop/lesson-17` (Family & friends),
