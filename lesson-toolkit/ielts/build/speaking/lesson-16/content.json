@@ -1,0 +1,218 @@
+{
+  "lesson": {
+    "number": "16",
+    "title": "Neighbours & *neighbourhoods*",
+    "subtitle": "Parts 1–3: speak naturally, sound clearer",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "complete",
+    "sorting",
+    "quiz",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "speaking": {
+      "seconds": 120,
+      "record": true
+    }
+  },
+  "vocab": [
+    {
+      "word": "get on well",
+      "meaning_vi": "hòa hợp, có quan hệ tốt",
+      "definition_en": "Have a friendly relationship.",
+      "example": "We get on well, although we don't see each other that often."
+    },
+    {
+      "word": "keep to themselves",
+      "meaning_vi": "sống khép kín, ít giao tiếp",
+      "definition_en": "Stay private and not mix much with others.",
+      "example": "Most residents keep to themselves during the week."
+    },
+    {
+      "word": "close-knit community",
+      "meaning_vi": "cộng đồng gắn bó",
+      "definition_en": "A group of people with strong social ties.",
+      "example": "It's quite a close-knit community."
+    },
+    {
+      "word": "look out for one another",
+      "meaning_vi": "để ý, quan tâm giúp đỡ nhau",
+      "definition_en": "Notice problems and make sure others are OK.",
+      "example": "People here look out for one another."
+    },
+    {
+      "word": "exchange a few words",
+      "meaning_vi": "trò chuyện vài câu",
+      "definition_en": "Have a very short, friendly conversation.",
+      "example": "We usually exchange a few words in the lift."
+    },
+    {
+      "word": "help each other out",
+      "meaning_vi": "giúp đỡ lẫn nhau",
+      "definition_en": "Give each other practical help.",
+      "example": "We help each other out, especially when someone's away."
+    },
+    {
+      "word": "on good terms",
+      "meaning_vi": "có quan hệ tốt, hòa nhã",
+      "definition_en": "Friendly and polite, but not necessarily close.",
+      "example": "We're on good terms with the family upstairs."
+    },
+    {
+      "word": "respect each other's privacy",
+      "meaning_vi": "tôn trọng sự riêng tư của nhau",
+      "definition_en": "Not ask or interfere too much.",
+      "example": "People respect each other's privacy."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "We get on well, although we don't see each other that often.",
+      "gapWord": "get on well"
+    },
+    {
+      "full": "Most residents keep to themselves during the week.",
+      "gapWord": "keep to themselves"
+    },
+    {
+      "full": "It's quite a close-knit community.",
+      "gapWord": "close-knit community"
+    },
+    {
+      "full": "People here look out for one another.",
+      "gapWord": "look out for one another"
+    },
+    {
+      "full": "We usually exchange a few words in the lift.",
+      "gapWord": "exchange a few words"
+    },
+    {
+      "full": "We help each other out, especially when someone's away.",
+      "gapWord": "help each other out"
+    },
+    {
+      "full": "We're on good terms with the family upstairs.",
+      "gapWord": "on good terms"
+    },
+    {
+      "full": "People respect each other's privacy.",
+      "gapWord": "respect each other's privacy"
+    }
+  ],
+  "sorting": [
+    {
+      "prompt": "Connection, distance or support?",
+      "groups": {
+        "Social connection": [
+          "get on well",
+          "exchange a few words",
+          "on good terms"
+        ],
+        "Distance & boundaries": [
+          "keep to themselves",
+          "respect each other's privacy"
+        ],
+        "Community support": [
+          "help each other out",
+          "look out for one another",
+          "close-knit community"
+        ]
+      }
+    },
+    {
+      "prompt": "Which syllable is stressed?",
+      "groups": {
+        "First syllable": [
+          "neighbour",
+          "neighbourhood",
+          "privacy"
+        ],
+        "Second syllable": [
+          "community",
+          "relationship",
+          "support"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "I'm on good terms ___ my neighbours.",
+      "options": [
+        "with",
+        "to",
+        "for"
+      ],
+      "answer": "with",
+      "explanation": "*be on good terms with* somebody."
+    },
+    {
+      "prompt": "My neighbour helped me ___ when I lost my keys.",
+      "options": [
+        "out",
+        "on",
+        "up"
+      ],
+      "answer": "out",
+      "explanation": "*help somebody out*: the person goes in the middle."
+    },
+    {
+      "prompt": "If our building had a garden, neighbours ___ more often.",
+      "options": [
+        "would meet",
+        "will meet",
+        "met"
+      ],
+      "answer": "would meet",
+      "explanation": "Imagined change: *if* + past, *would* + verb."
+    },
+    {
+      "prompt": "If we plant some trees this year, the street ___ cooler.",
+      "options": [
+        "will feel",
+        "would feel",
+        "felt"
+      ],
+      "answer": "will feel",
+      "explanation": "Real plan: *if* + present, *will* + verb."
+    },
+    {
+      "prompt": "Where is the best place to pause?",
+      "options": [
+        "We get on well | but we don't talk that often.",
+        "We get on | well but we don't talk that often.",
+        "We get on well but | we don't talk that often."
+      ],
+      "answer": 0,
+      "explanation": "Pause *before* 'but', not after it."
+    },
+    {
+      "prompt": "\"Why do you like your neighbours?\" Which word should be strongest?",
+      "options": [
+        "I LIKE my neighbours because they're considerate.",
+        "I like my neighbours because they're conSIDerate."
+      ],
+      "answer": 1,
+      "explanation": "The reason is the new information, so stress it."
+    }
+  ],
+  "speakingPrompts": [
+    "Homework A · Part 1 · Would you move to a different neighbourhood if you could? (about 20 seconds)",
+    "Homework B · Part 2 · Describe a neighbour who helped you. Say who the neighbour was, how they helped you, what the result was and how you felt. (1–2 minutes)",
+    "Part 1 · Do you like your neighbours? (15–25 seconds)",
+    "Part 1 · How do you build good relationships with your neighbours? (15–25 seconds)",
+    "Part 1 · Are neighbours usually close to each other in your country? (15–25 seconds)",
+    "Part 1 · How could your neighbourhood be improved? (15–25 seconds)",
+    "Part 3 · What are the benefits of living in a close-knit community?"
+  ]
+}

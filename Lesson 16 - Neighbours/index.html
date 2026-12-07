@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 16 — Neighbours &amp; Neighbourhoods</title>
+<!-- ISE English · IELTS Speaking · Lesson 16: Neighbours (Parts 1–3, pronunciation focus) · 120 min · max 4 students · B2.
+     Cue card, Part 3 question and conditional focus: ISE IELTS Speaking Lesson 16 (pp. 91–96). Not official IELTS material.
+     EDITING: slide text is plain HTML below; teacher notes are in each slide's data-notes.
+     Photos: img/<slug>.jpg (credits in CREDITS.md).
+     Keys: ← → Space slides · 1–9 reveal/tap · T timer · R reset slide · N notes · P presenter window · M lesson map · F full screen -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   ISE TOKENS (no blue: ink + ISE yellow only)
+   =========================================== */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-300:#FBE27A; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-800:#2C2E2D; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE (viewport-base)
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .deck-controls,.progress,.notes,.map{display:none!important}
+  .rv{opacity:1!important;transform:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* ===========================================
+   SHARED COMPONENTS (1920×1080)
+   =========================================== */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,[contenteditable]:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.35)}
+.fr{position:absolute;inset:0;padding:60px 110px 64px;display:flex;flex-direction:column;gap:30px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.head .t{margin-top:16px}
+.tags{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.chip{display:inline-block;font-size:26px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-700);background:#fff;border:3px solid var(--gray-100);border-radius:999px;padding:6px 22px}
+.t{font-size:88px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:44px;line-height:1.35;color:var(--gray-700);font-weight:500}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:36px;box-shadow:var(--shadow-card)}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--ise-yellow);color:var(--gray-900);display:grid;place-items:center;font-size:44px;font-weight:800;flex:none}
+.disc.sm{width:64px;height:64px;font-size:32px}
+.disc.ink{background:var(--gray-900);color:#fff}
+.band{background:var(--ise-yellow);border-radius:30px;font-size:42px;font-weight:600;padding:26px 44px;line-height:1.25;display:flex;align-items:center;gap:24px}
+.band svg{width:52px;height:52px;flex:none}
+.pill{display:inline-flex;align-items:center;font-size:36px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:12px 32px}
+.hl{background:var(--ise-yellow);padding:0 .2em;border-radius:.2em}
+.tx{font-weight:800;color:var(--yellow-700);border-bottom:5px dashed var(--yellow-700)}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none;height:170px}
+.grow{flex:1;min-height:0}
+.ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ph{position:relative;overflow:hidden}
+.ph>svg.ico{width:34%;height:34%;opacity:.85}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;max-height:none;z-index:1}
+.credit{position:absolute;right:14px;bottom:12px;z-index:2;font-size:15px;font-weight:600;color:#fff;background:rgba(30,32,31,.55);border-radius:999px;padding:3px 12px;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph:not(:has(img)) .credit{display:none}
+
+/* Entrance: modest rise + stagger */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+
+/* Buttons on slides */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:28px;font-weight:700;background:#fff;color:var(--gray-900);border:3px solid var(--gray-200);border-radius:999px;padding:12px 30px;transition:background .2s,border-color .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:32px;height:32px}
+.btn.dark{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.yel,.btn.open{background:var(--ise-yellow);border-color:var(--ise-yellow);color:var(--gray-900)}
+.btn.sm{font-size:24px;padding:8px 22px}
+
+/* Timer pill: tap (or T) to start/pause; R resets */
+.timer{display:inline-flex;align-items:center;gap:14px;font-size:44px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:12px 34px 12px 26px;font-variant-numeric:tabular-nums;transition:background .2s;flex:none}
+.timer svg{width:42px;height:42px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+
+/* Tap-to-reveal answer line */
+.ans{visibility:hidden;color:var(--yellow-700);font-weight:800}
+.open>.ans,.open .ans{visibility:visible}
+.hint{font-size:22px;font-weight:700;color:var(--gray-500);letter-spacing:.04em}
+.open .hint{display:none}
+
+/* ===========================================
+   14–15 SORT THE EXPRESSIONS
+   =========================================== */
+.bank{display:flex;flex-wrap:wrap;gap:16px;min-height:86px;padding:16px 22px;border:3px dashed var(--gray-200);border-radius:30px}
+.bank:empty::before{content:"All sorted!";font-size:30px;font-weight:700;color:var(--gray-500);padding:10px}
+.vchip{font-size:32px;font-weight:700;background:var(--ise-yellow);border-radius:999px;padding:10px 28px;transition:transform .15s,background .2s;white-space:nowrap}
+.vchip:hover{transform:translateY(-2px)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;flex:1;min-height:0}
+.colx{display:flex;flex-direction:column;gap:14px;padding:26px 28px;min-height:0}
+.colx h3{display:flex;align-items:center;gap:16px;font-size:36px;font-weight:800}
+.colx h3 svg{width:46px;height:46px;flex:none}
+.colx .drop{display:flex;flex-direction:column;align-items:flex-start;gap:12px;flex:1}
+.colx .drop .vchip{background:var(--yellow-100)}
+.colx .li{font-size:36px;font-weight:700;padding:12px 0;border-bottom:2px solid var(--gray-100);width:100%}
+.colx .li:last-child{border-bottom:0}
+
+/* ===========================================
+   DARK SLIDES (game moments)
+   =========================================== */
+.slide.ink{--slide-bg:var(--gray-900);background:var(--gray-900);color:#fff}
+.ink .t{color:#fff}
+.ink .t em{color:var(--ise-yellow)}
+.ink .lead{color:var(--gray-200)}
+.ink .btn{background:var(--gray-800);border-color:#3a3c3b;color:#fff}
+.ink .btn.yel{background:var(--ise-yellow);border-color:var(--ise-yellow);color:var(--gray-900)}
+
+
+/* Checklists + stopwatch */
+.ck{display:flex;align-items:center;gap:24px;font-size:38px;font-weight:700;padding:16px 22px;border-radius:24px;border:3px solid var(--gray-100);transition:border-color .2s,background .2s;width:100%}
+.ck .box{width:58px;height:58px;border-radius:16px;border:4px solid var(--gray-200);display:grid;place-items:center;flex:none;transition:background .2s,border-color .2s}
+.ck .box svg{width:40px;height:40px;opacity:0;color:#fff}
+.ck.open{border-color:var(--green);background:var(--green-50)}
+.ck.open .box{background:var(--green);border-color:var(--green)}
+.ck.open .box svg{opacity:1}
+.ck small{display:block;font-size:26px;font-weight:600;color:var(--gray-600)}
+.sw{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:44px 50px;background:var(--gray-900);color:#fff;border-radius:36px;cursor:pointer;text-align:left}
+.sw .lab{font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-200)}
+.sw .clock{font-size:200px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sw .bar{position:relative;height:40px;border-radius:999px;background:var(--gray-800);overflow:hidden}
+.sw .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff;border-radius:999px;transition:width .3s linear}
+.sw .zone{position:absolute;left:75%;right:0;top:0;bottom:0;background:rgba(246,204,22,.35)}
+.sw .marks{display:flex;justify-content:space-between;font-size:26px;font-weight:700;color:var(--gray-200);position:relative;height:34px}
+.sw .marks span{position:absolute;transform:translateX(-50%)}
+.sw .status{font-size:38px;font-weight:800;color:var(--ise-yellow);min-height:46px}
+.sw.good .bar i{background:var(--ise-yellow)}
+.sw.over .bar i{background:var(--red)}
+.sw.over .status{color:#ff8a80}
+.rub{display:flex;flex-direction:column;gap:14px;padding:30px 36px}
+.rub h3{font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.rub .ck{font-size:34px;padding:14px 20px}
+.rub .ck .box{width:52px;height:52px}
+/* Presenter chrome */
+.deck-controls{display:flex;align-items:center;gap:10px;background:rgba(30,32,31,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:14px;letter-spacing:.06em}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.notes,.map{position:fixed;left:20px;bottom:76px;max-width:660px;max-height:72vh;overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:16px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002;white-space:pre-line}
+.notes b,.map b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+.map{white-space:normal;left:auto;right:20px}
+.map table{border-collapse:collapse;width:100%;font-size:15px}
+.map td,.map th{padding:5px 8px;border-bottom:1px solid var(--gray-100);text-align:left}
+.map th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500)}
+.map tr.cur td{background:var(--yellow-100);font-weight:700}
+.map tfoot td{font-weight:800;border-bottom:0}
+.notes[hidden],.map[hidden]{display:none}
+/* ===========================================
+   LESSON 16 COMPONENTS
+   =========================================== */
+a{color:inherit}
+.slide[data-label] .t{max-width:1700px}
+/* Pronunciation marking: prominent syllable, thought-group bar, pitch arrow */
+.s{font-weight:800;background:var(--ise-yellow);border-radius:.16em;padding:0 .1em}
+.br{display:inline-block;width:.09em;height:.95em;background:var(--red);border-radius:9px;margin:0 .26em;vertical-align:-.12em}
+.ar{display:inline-block;width:.95em;height:.8em;vertical-align:-.08em;margin-left:.12em;color:var(--red)}
+.ar svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.mk{font-weight:600;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;flex:1;min-height:0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;flex:1;min-height:0}
+.pad{padding:40px 46px;display:flex;flex-direction:column;gap:22px}
+.mid{justify-content:center}
+.hid{visibility:hidden}.open>.hid,.open .hid{visibility:visible}
+.eyb{font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.src{font-size:24px;font-weight:600;color:var(--gray-600)}
+.big{font-size:56px;font-weight:700;line-height:1.28}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.hintl{font-size:28px;font-weight:600;color:var(--gray-600)}
+button.card:hover{border-color:var(--gray-200)}
+button.card.open{border-color:var(--ise-yellow);border-width:2px;box-shadow:0 0 0 4px var(--ise-yellow)}
+/* cover */
+.cov-pic{position:absolute;right:0;top:0;bottom:0;width:800px;background:var(--ise-yellow)}
+.cov-bar{position:absolute;right:800px;top:0;bottom:0;width:26px;background:var(--ise-yellow)}
+.cov-t{position:absolute;left:110px;top:236px;width:940px}
+.cov-t h1{font-size:124px;line-height:1.04;font-weight:800;letter-spacing:-.03em;margin:30px 0 34px}
+.cov-t h1 em{font-style:normal;color:var(--yellow-700)}
+.cov-t p{font-size:54px;font-weight:600;line-height:1.25;color:var(--gray-700)}
+.cov-f{position:absolute;left:110px;bottom:74px;font-size:30px;font-weight:600;color:var(--gray-600)}
+/* objectives */
+.goal{display:flex;align-items:center;gap:40px;padding:40px 50px}
+.goal b{display:block;font-size:56px;line-height:1.15}
+.goal span.x{font-size:36px;font-weight:500;color:var(--gray-700)}
+/* photo + question */
+.split{position:absolute;inset:0;display:grid;grid-template-columns:1fr 760px}
+.split .l{padding:60px 70px 64px 110px;display:flex;flex-direction:column;gap:34px;justify-content:space-between;min-width:0}
+.q{font-size:92px;line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.q em{font-style:normal;color:var(--yellow-700)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;min-height:0}
+.pics .ph{border-radius:36px}
+.ph{background:var(--yellow-100)}
+.ph .cap{position:absolute;left:20px;top:20px;z-index:2;background:#fff;border-radius:999px;font-size:30px;font-weight:700;padding:8px 26px}
+/* spectrum */
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.spec button{padding:20px 14px 18px;text-align:center;font-size:34px;font-weight:800;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:140px;background:var(--yellow-50)}
+.spec button:nth-child(2){background:var(--yellow-100)}.spec button:nth-child(3){background:var(--yellow-300)}.spec button:nth-child(4){background:var(--ise-yellow);border-radius:0 30px 30px 0}
+.spec button:first-child{border-radius:30px 0 0 30px}
+.spec .vt{display:flex;gap:10px}.spec .vt i{width:26px;height:26px;border-radius:50%;border:3px solid var(--gray-900)}.spec .vt i.on{background:var(--gray-900)}
+/* list of questions */
+.ql{display:flex;flex-direction:column;gap:24px;flex:1;justify-content:center}
+.qr{display:flex;align-items:center;gap:34px;padding:34px 42px;font-size:50px;font-weight:700;line-height:1.2}
+.qr .hid{display:block;font-size:34px;font-weight:600;color:var(--gray-700);margin-top:8px}
+.link{display:inline-flex;align-items:center;gap:18px;font-size:34px;font-weight:700;background:var(--gray-900);color:#fff;border-radius:999px;padding:20px 40px;text-decoration:none}
+.link:hover{background:var(--gray-700)}
+.link.lt{background:#fff;color:var(--gray-900);border:3px solid var(--gray-900)}
+/* notice grid */
+.ng{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;flex:1;min-height:0}
+.ng .card{padding:30px 30px;display:flex;flex-direction:column;gap:16px}
+.ng h3{font-size:42px;font-weight:800}
+.ng [contenteditable]{flex:1;outline:none;font-size:36px;font-weight:600;line-height:60px;background:repeating-linear-gradient(transparent 0 57px,var(--gray-200) 57px 60px);cursor:text}
+/* eight sentences */
+.eight{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:20px 28px;flex:1;min-height:0}
+.eight button{padding:14px 34px;font-size:37px;font-weight:600;line-height:1.28;display:flex;align-items:center;gap:26px}
+.eight button.card.open{box-shadow:var(--shadow-card);border-color:var(--gray-100)}
+.eight u{text-decoration:none;border-radius:.16em}.eight .open u{background:var(--ise-yellow);box-shadow:0 0 0 .08em var(--ise-yellow)}
+.eight .n{font-size:30px;font-weight:800;color:var(--yellow-700);width:30px;flex:none}
+/* sort */
+.vchip.ok{background:var(--green-50)!important;box-shadow:inset 0 0 0 3px var(--green)}
+.vchip.no{background:var(--red-50)!important;box-shadow:inset 0 0 0 3px var(--red)}
+.gap{display:inline-block;min-width:2.1em;border-bottom:6px solid var(--gray-900);text-align:center;line-height:1.1}
+.gap .hid{color:var(--yellow-700);font-weight:800}
+/* word stress */
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;flex:1;min-height:0}
+.wgrid .card{display:flex;align-items:center;justify-content:space-between;padding:20px 34px;font-size:50px;font-weight:700}
+.spk{width:72px;height:72px;border-radius:50%;background:var(--yellow-100);display:grid;place-items:center;flex:none}.spk svg{width:38px;height:38px}
+.spk:hover{background:var(--ise-yellow)}
+.beat{display:flex;align-items:flex-end;gap:16px}
+.beat div{display:grid;place-items:center;border-radius:24px;font-weight:800}
+.beat .b1{background:var(--ise-yellow);width:430px;height:190px;font-size:96px}
+.beat .b0{background:var(--gray-100);width:170px;height:96px;font-size:44px;color:var(--gray-600)}
+.wd{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;flex:1;min-height:0}
+.wd .card{display:flex;align-items:center;gap:20px;padding:18px 30px}
+.wd .syl{display:flex;gap:10px;flex:1}
+.wd .syl button{font-size:42px;font-weight:700;padding:16px 20px;border-radius:20px;background:var(--gray-50);border:3px solid var(--gray-200)}
+.wd .syl button.ok{background:var(--ise-yellow);border-color:var(--ise-yellow);text-transform:uppercase;font-weight:800}
+.wd .syl button.no{background:var(--red-50);border-color:var(--red)}
+.wd .ipa{font-size:30px;font-weight:500;color:var(--gray-700);white-space:nowrap;visibility:hidden}.wd .done .ipa{visibility:visible}
+/* sounds */
+.snd{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;flex:1;min-height:0}
+.snd .card{padding:40px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center}
+.snd b{font-size:64px;font-weight:800;line-height:1.1;white-space:nowrap}.snd span{font-size:36px;font-weight:600;line-height:1.5;color:var(--gray-700)}
+.snd .card.open{background:var(--ise-yellow)}.snd .card.open span{color:var(--gray-900)}
+.tabs{display:flex;gap:14px}
+.tabs button{font-size:34px;font-weight:700;border:3px solid var(--gray-200);border-radius:999px;padding:10px 30px}
+.tabs button.on{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.mp{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;min-height:0}
+.mp .card{display:flex;align-items:center;gap:34px;padding:26px 40px;transition:background .2s}
+.mp .card.hit{background:var(--ise-yellow)}
+.mp .mouth{width:270px;height:230px;flex:none}
+.mp .w{font-size:88px;font-weight:800;line-height:1}.mp .ip{font-size:40px;font-weight:600;color:var(--gray-600);margin:8px 0 14px}.mp .tip{font-size:32px;font-weight:600;line-height:1.35;color:var(--gray-700)}
+.mp .hit .ip,.mp .hit .tip{color:var(--gray-900)}
+.say{flex:1;display:grid;place-items:center;text-align:center;font-size:84px;font-weight:700;line-height:1.35;padding:30px 70px}
+/* rhythm */
+.rh{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:30px 46px;flex:1}
+.rw{display:flex;align-items:flex-end;gap:20px;flex-wrap:nowrap}
+.rw span{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:44px;font-weight:600;color:var(--gray-600);line-height:1.1}
+.rw span::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--gray-300,#C3C6C5)}
+.rw span.x{color:var(--gray-900);font-weight:800;font-size:56px}.rw span.x::before{width:54px;height:54px;background:var(--ise-yellow)}
+.rw.robot{gap:26px}.rw.robot span{color:var(--gray-900);font-weight:800;font-size:40px}.rw.robot span::before{width:40px;height:40px;background:var(--gray-900)}
+/* chunk tapping */
+.chk{font-size:62px;font-weight:700;line-height:1.5;padding:30px 50px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.chk .g{display:inline-block;width:.42em;height:1.15em;vertical-align:-.25em;position:relative;border-radius:8px}
+.chk .g:hover{background:var(--yellow-100)}
+.chk .g.on::after,.chk.show .g[data-k]::after{content:"";position:absolute;left:50%;top:.1em;bottom:.1em;width:8px;margin-left:-4px;border-radius:8px;background:var(--gray-900)}
+.chk.show .g[data-k]::after{background:var(--green)}.chk.show .g.on:not([data-k])::after{background:var(--red)}
+/* intonation */
+.into{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:26px 32px;flex:1;min-height:0}
+.into .card{display:grid;grid-template-columns:270px 1fr;align-items:center;gap:34px;padding:20px 40px}
+.into .cv{height:150px;width:270px}.into .cv path{fill:none;stroke:var(--gray-900);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.into .open .cv path{stroke:var(--red)}
+.into .say1{font-size:46px;font-weight:600;line-height:1.3}.into .lab{font-size:36px;font-weight:800;color:var(--yellow-700);margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.steps div{display:flex;align-items:center;gap:18px;font-size:38px;font-weight:700;background:var(--gray-50);border-radius:28px;padding:20px 24px}
+/* part 1 */
+.rot{display:flex;align-items:center;gap:20px;font-size:34px;font-weight:700;flex-wrap:wrap}
+.rot span{background:var(--gray-50);border-radius:999px;padding:12px 28px}.rot span.y{background:var(--ise-yellow)}
+.foc{font-size:40px;font-weight:600;color:var(--gray-700);line-height:1.35}
+.foc b{color:var(--gray-900)}
+.cmp{position:absolute;inset:0;background:#fff;z-index:6;padding:60px 110px 110px;display:none;flex-direction:column;gap:30px}
+.cmp.show{display:flex}
+.cue{padding:54px 64px;display:flex;flex-direction:column;gap:30px;flex:1;justify-content:center;border-left:26px solid var(--ise-yellow)}
+.cue h2{font-size:78px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.cue li{font-size:46px;font-weight:600;line-height:1.6;margin-left:44px}.cue li::marker{color:var(--yellow-700)}
+.path5{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;flex:1;min-height:0}
+.path5 .card{padding:36px 28px;display:flex;flex-direction:column;gap:22px}
+.path5 b{font-size:40px;font-weight:800;line-height:1.1}.path5 p{font-size:34px;font-weight:600;color:var(--gray-700);line-height:1.35}
+.path5 .hid{font-size:30px;font-weight:600;line-height:1.4;border-top:3px solid var(--ise-yellow);padding-top:18px}
+.score{font-size:150px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+/* refinements */
+[hidden]{display:none!important}
+.head .actions{flex-wrap:nowrap;flex:none}
+.nw{white-space:nowrap}
+.top{justify-content:flex-start;padding-top:80px}
+.wd{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wd .card{padding:18px 24px;gap:14px}.wd .syl{gap:8px}.wd .syl button{font-size:38px;padding:16px}.wd .ipa{font-size:28px}
+.mp .card{flex-direction:column;justify-content:center;text-align:center;gap:20px}
+.mp .mouth{width:420px;height:235px}
+.rw span.x{font-size:78px}.rw span{font-size:56px}.rw span.x::before{width:72px;height:72px}
+.rw span.j{margin-left:-16px}
+.rw.robot span{font-size:50px}.rw.robot{gap:34px}
+.into .say1{font-size:50px}
+.rw span.x{font-size:70px}.rw span{font-size:50px}.rw{gap:18px}.rw.robot span{font-size:48px}
+.mp .tip{font-size:34px;max-width:620px;margin:auto}
+.split>.ph{height:1080px}
+.slide.cover{background:var(--yellow-50)}
+.cov-t h1{font-size:112px}
+.sw-wrap{display:grid;grid-template-columns:1fr 760px;gap:50px;flex:1;min-height:0}
+.path5 b{font-size:42px;letter-spacing:-.01em}.path5 p{font-size:38px;min-height:104px}.path5 .hid{font-size:38px}
+
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<!-- 1 -->
+<section class="slide cover" data-label="Title" data-notes="STAGE 1 · WARM-UP: NEIGHBOURHOOD SPECTRUM
+CLOCK 0–1 min (this slide: 1 min)
+
+Have this on screen as students arrive. Say the question, take two quick guesses, move on.
+Say: &quot;Today isn&#x27;t about sounding British or American. It&#x27;s about being easy to understand and sounding like you mean it.&quot;
+Set up: phones out, voice recorder ready, flight mode on.">
+<img class="logo" style="position:absolute;left:110px;top:70px;height:96px" src="assets/logo-ise-lockup.png" alt="I Study English"><div class="cov-t"><span class="tag rv d1">IELTS Speaking workshop</span><h1 class="rv d2">Neighbours <em>&amp;</em> Neighbourhoods</h1><p class="rv d3">Can you sound more natural?</p></div><div class="cov-f">Lesson 16 · Speak naturally, sound clearer</div><div class="cov-bar"></div><div class="ph" style="position:absolute;right:0;top:0;bottom:0;width:800px"><img src="img/cover.jpg" alt="Balconies of an old apartment block in Ho Chi Minh City" style="object-position:center"><span class="credit">Photo: Crcolas, CC BY-SA 4.0</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide " data-label="Today&#x27;s goals" data-notes="STAGE 1 · WARM-UP: NEIGHBOURHOOD SPECTRUM
+CLOCK 1–2 min (this slide: 1 min)
+
+Point at each goal and keep it brief. Explain the proof: &quot;You&#x27;ll record an answer early on, then the same answer again later. Your second recording should be clearer than your first.&quot;
+Two pronunciation priorities per student, no more.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Today</span></div><h2 class="t rv d2">By the end, you can…</h2></div></div><div class="ql"><div class="card goal rv d2"><span class="disc">1</span><div><b>Talk confidently</b><span class="x">about your neighbours, without a script</span></div></div><div class="card goal rv d3"><span class="disc">2</span><div><b>Express your attitude</b><span class="x">with your voice, not only your words</span></div></div><div class="card goal rv d4"><span class="disc">3</span><div><b>Sound clearer</b><span class="x">in recording B than in recording A</span></div></div></div></div>
+</section>
+
+<!-- 3 -->
+<section class="slide " id="s-spec" data-label="Neighbourhood Spectrum" data-notes="STAGE 1 · WARM-UP: NEIGHBOURHOOD SPECTRUM
+CLOCK 2–8 min (this slide: 6 min)
+
+1 min: students look at the two photos, then stand along an imaginary line (or point). Tap a position on the slide to add a dot for each student.
+2 min: pairs explain their choice.
+3 min: whole group. How well do you know the people next door? Is your neighbourhood sociable or private? Do people help each other?
+Model: &quot;I&#x27;d say we&#x27;re somewhere between strangers and acquaintances. We greet each other, but we don&#x27;t really socialise.&quot;
+ASSESS: listen for baseline pronunciation and make a note for each student. Don&#x27;t correct unless the meaning is unclear.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Warm-up</span></div><h2 class="t rv d2">Where is <em>your</em> neighbourhood?</h2></div></div><div class="pics rv d3"><div class="ph" style=""><img src="img/apartment.jpg" alt="Yellow apartment block in Ho Chi Minh City" style="object-position:center"><span class="cap">Apartment building</span><span class="credit">Photo: trungydang, CC BY 3.0</span></div><div class="ph" style=""><img src="img/street.jpg" alt="Residential alley in Hanoi" style="object-position:center"><span class="cap">Residential street</span><span class="credit">Photo: Baophucminh53G, CC BY-SA 4.0</span></div></div><div class="spec rv d4"><button>Strangers<span class="vt"><i></i><i></i><i></i><i></i></span></button><button>Acquaintances<span class="vt"><i></i><i></i><i></i><i></i></span></button><button>Friendly neighbours<span class="vt"><i></i><i></i><i></i><i></i></span></button><button>Close-knit community<span class="vt"><i></i><i></i><i></i><i></i></span></button></div></div>
+</section>
+
+<!-- 4 -->
+<section class="slide " data-label="Lead-in question" data-notes="STAGE 2 · AUTHENTIC INPUT &amp; NOTICING
+CLOCK 8–9.5 min (this slide: 1.5 min)
+
+30 seconds alone, 30 seconds in pairs, then one idea per pair.
+Possible ideas: different working hours, people rent and move often, closed doors and lifts, privacy, shyness, phones.
+Don&#x27;t teach vocabulary yet. Write any good phrase a student produces on the board.">
+<div class="split"><div class="l"><div class="tags"><span class="tag">Think, then tell your partner</span></div><h2 class="q rv d2">Why do people living next door sometimes remain <em>strangers</em>?</h2><div></div></div><div class="ph" style=""><img src="img/door.jpg" alt="Quiet alley with closed gates in Hanoi" style="object-position:center"><span class="credit">Photo: Amenoc, CC0</span></div></div>
+</section>
+
+<!-- 5 -->
+<section class="slide " data-label="Listen: Writing Home" data-notes="STAGE 2 · AUTHENTIC INPUT &amp; NOTICING
+CLOCK 9.5–13 min (this slide: 3.5 min)
+
+SOURCE: British Council LearnEnglish, &quot;Writing home&quot;, Episode 01 (audio fiction, B1). The button opens the real page; play the audio there. Open it before class.
+The full audio is 5:13. Play from the start for about 3 minutes, up to the part where Mei questions who Milton is. There isn&#x27;t time for the whole episode. Check your exact stopping point before class.
+Why a B1 text for a B2 class: the content is easy, so attention is free for HOW the speakers sound.
+Ask the gist question first. Transcript stays closed on the first listen.
+GIST ANSWER: Neighbours meeting for the first time. Milton is locked out of his flat; Mei has just moved in.
+BACKUP (no internet): read out two or three greetings as a wary and then a friendly neighbour, and ask the same questions.">
+<div class="split"><div class="l"><div class="tags"><span class="tag">Listen</span><span class="chip">British Council · Writing home</span></div><h2 class="q rv d2">Two people meet outside a flat. What’s going on?</h2><div><a class="link" href="https://learnenglish.britishcouncil.org/free-resources/general/audio-series/writing-home/episode-01" target="_blank" rel="noopener">Open Episode 01</a><p class="src" style="margin-top:22px">learnenglish.britishcouncil.org</p></div></div><div class="ph" style=""><img src="img/balcony.jpg" alt="Neighbouring balconies in Hanoi" style="object-position:center"><span class="credit">Photo: Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China, CC BY-SA 2.0</span></div></div>
+</section>
+
+<!-- 6 -->
+<section class="slide " data-label="What did you understand?" data-notes="STAGE 2 · AUTHENTIC INPUT &amp; NOTICING
+CLOCK 13–16 min (this slide: 3 min)
+
+Pairs discuss for 1 minute, then tap each card to reveal a short answer.
+ANSWERS
+1. They&#x27;ve never met. Milton already lives there; Mei is the new neighbour, recently arrived from China for an IT job.
+2. Difficult: no trust yet, and he wants to climb across the balconies. Easier: he explains, is friendly, and shows his student card.
+3. Milton: friendly, chatty, a little embarrassed. Mei: suspicious at first, then warmer and polite. Ask: &quot;Which words or sounds told you that?&quot; Accept any answer about pitch, speed or stress.
+If you stopped before the ID check, ask students to predict how she decides to trust him.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Understand</span></div><h2 class="t rv d2">What did you hear?</h2></div></div><div class="ql"><button class="card qr tap rv d2"><span class="disc">1</span><span>What is their relationship?<span class="hid">New neighbours. They have never met before.</span></span></button><button class="card qr tap rv d3"><span class="disc">2</span><span>What makes it difficult to trust each other?<span class="hid">She doesn’t know him, and his plan sounds strange.</span></span></button><button class="card qr tap rv d4"><span class="disc">3</span><span>How does each person sound?<span class="hid">He sounds friendly and chatty. She sounds suspicious, then warmer.</span></span></button></div></div>
+</section>
+
+<!-- 7 -->
+<section class="slide " data-label="Collect the language" data-notes="STAGE 2 · AUTHENTIC INPUT &amp; NOTICING
+CLOCK 16–20 min (this slide: 4 min)
+
+Replay about 1 minute with the transcript open on the British Council page, then give 1 minute with the ABC Education page (text only, no audio). Each student owns one box and collects phrases. Type them into the boxes if you like.
+WHAT STUDENTS MIGHT FIND
+Closeness: &quot;nice to meet you&quot; (BC); &quot;get on well&quot;, &quot;hit it off&quot; (ABC)
+Distance: &quot;I don&#x27;t know you!&quot; (BC); &quot;fall out&quot; (ABC)
+Support: &quot;thanks for your help&quot; (BC); &quot;help (someone) out&quot; (ABC)
+Privacy: &quot;Are you sure you live there?&quot; shows caution (BC); &quot;nosy&quot; (ABC)
+The privacy box will be the thinnest. That&#x27;s fine: the next slide fills it.
+Final question: &quot;Which words did the speakers make stronger?&quot;">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Notice</span></div><h2 class="t rv d2">Which phrases show…</h2></div><div class="actions"><a class="btn" href="https://learnenglish.britishcouncil.org/free-resources/general/audio-series/writing-home/episode-01" target="_blank" rel="noopener">British Council</a><a class="btn" href="https://www.abc.net.au/education/learn-english/learn-english-talking-about-your-neighbours/8716626" target="_blank" rel="noopener">ABC Education</a></div></div><div class="ng rv d3"><div class="card"><h3>Closeness?</h3><div contenteditable="true" spellcheck="false" role="textbox" aria-label="Closeness? phrases"></div></div><div class="card"><h3>Distance?</h3><div contenteditable="true" spellcheck="false" role="textbox" aria-label="Distance? phrases"></div></div><div class="card"><h3>Support?</h3><div contenteditable="true" spellcheck="false" role="textbox" aria-label="Support? phrases"></div></div><div class="card"><h3>Privacy?</h3><div contenteditable="true" spellcheck="false" role="textbox" aria-label="Privacy? phrases"></div></div></div></div>
+</section>
+
+<!-- 8 -->
+<section class="slide " data-label="Eight neighbours" data-notes="STAGE 3 · MEANING, FORM, USE
+CLOCK 20–23 min (this slide: 3 min)
+
+These sentences were written for this lesson. They are NOT quotations from the British Council or ABC.
+Students read silently, then in pairs underline the phrase that describes the relationship. Tap a sentence to highlight it.
+Ask: &quot;Who would you like to live next to? Who sounds most like your building?&quot;
+CCQs: Does &quot;keep to themselves&quot; mean they&#x27;re unfriendly? (Not necessarily.) If people &quot;look out for one another&quot;, what do they do? (Notice problems and help.)
+Is a close-knit community about living physically near each other? (No, strong social ties.)">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Discover</span></div><h2 class="t rv d2">Which phrase tells you about the <em>relationship</em>?</h2></div></div><div class="eight"><button class="card tap"><span class="n">1</span><span>We <u>get on well</u>, although we don’t see each other that often.</span></button><button class="card tap"><span class="n">2</span><span>Most residents <u>keep to themselves</u> during the week.</span></button><button class="card tap"><span class="n">3</span><span>It’s quite a <u>close-knit community</u>. People <u>look out for one another</u>.</span></button><button class="card tap"><span class="n">4</span><span>We usually <u>exchange a few words</u> in the lift.</span></button><button class="card tap"><span class="n">5</span><span>We <u>help each other out</u>, especially when someone’s away.</span></button><button class="card tap"><span class="n">6</span><span>We’re <u>on good terms</u>.</span></button><button class="card tap"><span class="n">7</span><span>People <u>respect each other’s privacy</u>.</span></button><button class="card tap"><span class="n">8</span><span>Community activities could <u>bring people closer</u>.</span></button></div></div>
+</section>
+
+<!-- 9 -->
+<section class="slide " id="s-sort" data-label="Sorting challenge" data-notes="STAGE 3 · MEANING, FORM, USE
+CLOCK 23–27 min (this slide: 4 min)
+
+Pairs decide first (1 min). Then students tell you where each phrase goes: tap a chip to move it to column 1, 2, 3, then back. &quot;Check&quot; marks them; &quot;Show answers&quot; places them all.
+ANSWERS
+Social connection: get on well, exchange a few words, on good terms
+Distance &amp; boundaries: keep to themselves, respect each other&#x27;s privacy
+Community support: close-knit community, look out for one another, help each other out, community activities
+Accept &quot;close-knit community&quot; and &quot;community activities&quot; under Social connection if students justify it; Check accepts both.
+Extend: &quot;Which two phrases could describe the same neighbour?&quot; (on good terms + keep to themselves)">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Sort</span></div><h2 class="t rv d2">Sort the phrases</h2></div><div class="actions"><button class="btn" data-do="check">Check</button><button class="btn dark" data-do="show">Show answers</button></div></div><div class="bank" data-bank><button class="vchip" data-a="2">keep to themselves</button><button class="vchip" data-a="1">get on well</button><button class="vchip" data-a="3">help each other out</button><button class="vchip" data-a="1">exchange a few words</button><button class="vchip" data-a="31">close-knit community</button><button class="vchip" data-a="2">respect each other’s privacy</button><button class="vchip" data-a="1">on good terms</button><button class="vchip" data-a="3">look out for one another</button><button class="vchip" data-a="31">community activities</button></div><div class="cols"><div class="card colx"><h3>Social connection</h3><div class="drop" data-col></div></div><div class="card colx"><h3>Distance &amp; boundaries</h3><div class="drop" data-col></div></div><div class="card colx"><h3>Community support</h3><div class="drop" data-col></div></div></div></div>
+</section>
+
+<!-- 10 -->
+<section class="slide " data-label="Meaning and collocation" data-notes="STAGE 3 · MEANING, FORM, USE
+CLOCK 27–31 min (this slide: 4 min)
+
+Pairs complete the three gaps and answer the question underneath. Tap a card to reveal.
+ANSWERS
+1. get on well WITH somebody. No: you can get on well and rarely meet.
+2. be on good terms WITH somebody. No: it&#x27;s friendly and polite, not necessarily close.
+3. help somebody OUT. The person goes in the middle: help me out (not &quot;help out me&quot;).
+REGISTER: &quot;I have a close-knit relationship with all members of my neighbourhood&quot; sounds stiff and overgeneralised. More natural: &quot;We&#x27;re quite close, and people tend to look out for each other.&quot;
+Finish: each student says one true sentence about a real neighbour.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Complete</span></div><h2 class="t rv d2">What’s the missing word?</h2></div></div><div class="three"><button class="card pad tap rv d2"><span class="disc">1</span><span class="big">I get on well <span class="gap"><span class="hid">with</span></span> the couple upstairs.</span><span style="font-size:36px;font-weight:600;color:var(--gray-700);line-height:1.35;margin-top:auto">Do we have to meet often?</span><span class="hid" style="font-size:36px;font-weight:700;line-height:1.3;color:var(--yellow-700);min-height:96px">No. It’s how you feel, not how often you meet.</span></button><button class="card pad tap rv d3"><span class="disc">2</span><span class="big">She’s on good terms <span class="gap"><span class="hid">with</span></span> everyone here.</span><span style="font-size:36px;font-weight:600;color:var(--gray-700);line-height:1.35;margin-top:auto">Are they all close friends?</span><span class="hid" style="font-size:36px;font-weight:700;line-height:1.3;color:var(--yellow-700);min-height:96px">Not necessarily. Friendly is enough.</span></button><button class="card pad tap rv d4"><span class="disc">3</span><span class="big">My neighbour helped me <span class="gap"><span class="hid">out</span></span> last week.</span><span style="font-size:36px;font-weight:600;color:var(--gray-700);line-height:1.35;margin-top:auto">Where does “me” go?</span><span class="hid" style="font-size:36px;font-weight:700;line-height:1.3;color:var(--yellow-700);min-height:96px">In the middle: help me out.</span></button></div></div>
+</section>
+
+<!-- 11 -->
+<section class="slide " data-label="Real plan or imagined change?" data-notes="STAGE 3 · MEANING, FORM, USE
+CLOCK 31–35 min (this slide: 4 min)
+
+1 min: ask which speaker has a real plan. Tap a card to reveal.
+A = real possibility: if + present, will. This is the focus in the ISE book, e.g. &quot;If we continue to help each other, we will build a close-knit community.&quot;
+B = imagined change: if + past, would. It&#x27;s useful for &quot;How could your neighbourhood be improved?&quot;
+3 min: each student finishes all three sentences aloud, then says which one is true for their street.
+POSSIBLE ANSWERS (tap to show)
+1. …the street will feel cooler. 2. …neighbours would meet more often. 3. If we had better lighting, …
+Keep it spoken. No rule writing.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Improve it</span></div><h2 class="t rv d2">A real plan, or just imagining?</h2></div></div><div class="two" style="flex:none"><button class="card pad tap" style="gap:12px;padding:28px 40px"><span style="font-size:44px;font-weight:700;line-height:1.3">If we <span class="hl">organise</span> a street party, people <span class="hl">will</span> get to know each other.</span><span class="hid" style="font-size:34px;font-weight:800;color:var(--yellow-700)">A real plan</span></button><button class="card pad tap" style="gap:12px;padding:28px 40px"><span style="font-size:44px;font-weight:700;line-height:1.3">If we <span class="hl">organised</span> a street party, people <span class="hl">would</span> get to know each other.</span><span class="hid" style="font-size:34px;font-weight:800;color:var(--yellow-700)">Imagining a change</span></button></div><div class="ql" style="gap:18px"><button class="card qr tap" style="padding:22px 36px;font-size:42px"><span class="disc sm">1</span><span style="flex:1">If we plant some trees this year, …</span><span class="hid" style="margin:0;color:var(--yellow-700);font-weight:700;width:660px">the street will feel cooler.</span></button><button class="card qr tap" style="padding:22px 36px;font-size:42px"><span class="disc sm">2</span><span style="flex:1">If our building had a garden, …</span><span class="hid" style="margin:0;color:var(--yellow-700);font-weight:700;width:660px">neighbours would meet more often.</span></button><button class="card qr tap" style="padding:22px 36px;font-size:42px"><span class="disc sm">3</span><span style="flex:1">If …, the street would be safer at night.</span><span class="hid" style="margin:0;color:var(--yellow-700);font-weight:700;width:660px">If we had better lighting, …</span></button></div></div>
+</section>
+
+<!-- 12 -->
+<section class="slide " data-label="Part 1: two questions" data-notes="STAGE 4 · PART 1 BASELINE RECORDING
+CLOCK 35–36 min (this slide: 1 min)
+
+Read both questions aloud once, at natural speed. Don&#x27;t discuss them and don&#x27;t let students plan.
+&quot;You&#x27;ll answer both. One recording, about 20 seconds per question.&quot;">
+<div class="split"><div class="l"><div class="tags"><span class="tag">IELTS Speaking Part 1</span></div><div style="display:flex;flex-direction:column;gap:60px"><h2 class="q rv d2" style="font-size:80px">Do you like your neighbours?</h2><h2 class="q rv d3" style="font-size:80px">How do you build <em>good relationships</em> with your neighbours?</h2></div><div></div></div><div class="ph" style=""><img src="img/neighbours.jpg" alt="People talking on a pavement in Hanoi" style="object-position:center"><span class="credit">Photo: RG72, CC BY-SA 3.0</span></div></div>
+</section>
+
+<!-- 13 -->
+<section class="slide " data-label="Recording A" data-notes="STAGE 4 · PART 1 BASELINE RECORDING
+CLOCK 36–39 min (this slide: 3 min)
+
+All four record at the same time, spread around the room or corridor. Tap the clock (or press T) for 60 seconds: both answers in one take.
+One take only. They save the file as &quot;A&quot;. This is the baseline, so don&#x27;t help or correct.
+ICQs: Do you write first? (No.) How many questions? (Two.) Can you delete it? (No, we need it later.)">
+<div class="fr"><div class="tags"><span class="tag">Recording A</span></div><h2 class="t rv d2" style="font-size:130px;margin-top:30px">No script.<br>No preparation.<br><em>Just talk.</em></h2><div class="grow"></div><div class="foot"><div class="steps" style="grid-template-columns:repeat(3,auto)"><div><span class="disc sm">1</span>Press record</div><div><span class="disc sm">2</span>Answer both questions</div><div><span class="disc sm">3</span>Save it as “A”</div></div><button class="timer" data-sec="60" aria-label="Timer"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2.4"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5V6"/></svg><span></span></button></div></div>
+</section>
+
+<!-- 14 -->
+<section class="slide " data-label="Listen, notice, diagnose" data-notes="STAGE 4 · PART 1 BASELINE RECORDING
+CLOCK 39–45 min (this slide: 6 min)
+
+Partners swap phones and listen twice (about 1 minute each time). Then each gives three comments, one per card. No other corrections.
+Circulate. Choose TWO priorities per student and two shared issues for the clinics.
+RUBRIC (same for recordings A and B). Score 0–2 each: 0 = not yet, 1 = inconsistent, 2 = generally effective
+· Individual sounds: target sounds are intelligible
+· Word stress: on the right syllable
+· Sentence stress: important information stands out
+· Rhythm: small words are less prominent
+· Intonation: pitch supports attitude and meaning
+· Chunking: pauses at logical boundaries
+Total /12. A classroom diagnostic, not an IELTS band score.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Listen to your partner</span></div><h2 class="t rv d2">Listen. Notice. Diagnose.</h2></div></div><div class="three"><div class="card pad top rv d2"><span class="disc" style="width:120px;height:120px;font-size:64px">1</span><span style="font-size:60px;font-weight:800;line-height:1.15">unclear word</span><span class="lead" style="font-size:38px">“I wasn’t sure about the word…”</span></div><div class="card pad top rv d3"><span class="disc" style="width:120px;height:120px;font-size:64px">1</span><span style="font-size:60px;font-weight:800;line-height:1.15">flat sentence</span><span class="lead" style="font-size:38px">“This part was flat…”</span></div><div class="card pad top rv d4"><span class="disc" style="width:120px;height:120px;font-size:64px">1</span><span style="font-size:60px;font-weight:800;line-height:1.15">thing that worked</span><span class="lead" style="font-size:38px">“I really understood…”</span></div></div></div>
+</section>
+
+<!-- 15 -->
+<section class="slide " data-label="What is word stress?" data-notes="STAGE 5 · PRONUNCIATION CLINIC I
+CLOCK 45–48 min (this slide: 3 min)
+
+Say &quot;neighbour&quot; twice: once flat, once natural. Ask: &quot;What changed?&quot; Elicit: the strong syllable is longer, louder and clearer, and the other one gets weaker.
+Students say the six words to a partner using their own instinct. Do NOT give the stress yet: the next slide is the prediction game.
+The speaker buttons use the computer&#x27;s British voice, so use them after students have tried. Your own voice is better.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Word stress</span></div><h2 class="t rv d2">What makes one syllable <em>stronger</em>?</h2></div></div><div class="foot" style="justify-content:flex-start;gap:90px"><div class="beat rv d3"><div class="b1">NEIGH</div><div class="b0">bour</div></div><div style="font-size:60px;font-weight:800;line-height:1.35">Longer.<br>Louder.<br>Clearer.</div></div><div class="wgrid"><div class="card">neighbour<button class="spk" data-say="neighbour" aria-label="Listen to neighbour"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></div><div class="card">neighbourhood<button class="spk" data-say="neighbourhood" aria-label="Listen to neighbourhood"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></div><div class="card">community<button class="spk" data-say="community" aria-label="Listen to community"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></div><div class="card">relationship<button class="spk" data-say="relationship" aria-label="Listen to relationship"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></div><div class="card">support<button class="spk" data-say="support" aria-label="Listen to support"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></div><div class="card">privacy<button class="spk" data-say="privacy" aria-label="Listen to privacy"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></div></div></div>
+</section>
+
+<!-- 16 -->
+<section class="slide " id="s-det" data-label="Word-stress detective" data-notes="STAGE 5 · PRONUNCIATION CLINIC I
+CLOCK 48–52 min (this slide: 4 min)
+
+Pairs predict first: clap or tap the strong syllable. Then students call it out and you tap. Correct = yellow capitals plus phonemics; wrong = red.
+ANSWERS: NEIGH-bour · NEIGH-bour-hood · com-MU-ni-ty · re-LA-tion-ship · sup-PORT · PRIV-a-cy
+&quot;Privacy&quot;: UK /ˈprɪv.ə.si/, US /ˈpraɪ.və.si/. Same stress, both fine.
+Notice: -hood and -ship don&#x27;t move the stress (NEIGHbour → NEIGHbourhood, reLAtion → reLAtionship).
+Finish: say each word in a two-word phrase: good neighbour, close community, get support.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Word-stress detective</span><span class="chip">Tap to check</span></div><h2 class="t rv d2">Predict the <em>strong</em> syllable</h2></div></div><div class="wd"><div class="card"><div class="syl"><button data-k>neigh</button><button>bour</button></div><span class="ipa">/ˈneɪ.bə/</span><button class="spk" data-say="neighbour" aria-label="Listen to neighbour"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></div><div class="card"><div class="syl"><button data-k>neigh</button><button>bour</button><button>hood</button></div><span class="ipa">/ˈneɪ.bə.hʊd/</span><button class="spk" data-say="neighbourhood" aria-label="Listen to neighbourhood"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></div><div class="card"><div class="syl"><button>com</button><button data-k>mu</button><button>ni</button><button>ty</button></div><span class="ipa">/kəˈmjuː.nə.ti/</span><button class="spk" data-say="community" aria-label="Listen to community"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></div><div class="card"><div class="syl"><button>re</button><button data-k>la</button><button>tion</button><button>ship</button></div><span class="ipa">/rɪˈleɪ.ʃən.ʃɪp/</span><button class="spk" data-say="relationship" aria-label="Listen to relationship"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></div><div class="card"><div class="syl"><button>sup</button><button data-k>port</button></div><span class="ipa">/səˈpɔːt/</span><button class="spk" data-say="support" aria-label="Listen to support"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></div><div class="card"><div class="syl"><button data-k>priv</button><button>a</button><button>cy</button></div><span class="ipa">/ˈprɪv.ə.si/</span><button class="spk" data-say="privacy" aria-label="Listen to privacy"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button></div></div></div>
+</section>
+
+<!-- 17 -->
+<section class="slide " data-label="Choose your two sounds" data-notes="STAGE 5 · PRONUNCIATION CLINIC I
+CLOCK 52–54 min (this slide: 2 min)
+
+Use Recording A. Tell each student their two priorities; they say the example words once. Tap the sounds your group needs, and skip the rest.
+LIKELY ISSUES FOR VIETNAMESE SPEAKERS
+/ð/ → /d/ or /z/ · /θ/ → a strong &quot;t&quot; or /s/ · /s/–/ʃ/ mixed, or &quot;sh&quot; without lip rounding · /ɪ/–/iː/ the same length · final consonants and -ed endings dropped (help/helped, like/liked)
+If a student&#x27;s priority is word stress rather than a sound, let them use a word from the previous slide.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Sound repair</span></div><h2 class="t rv d2">Which <em>two</em> are yours?</h2></div></div><div class="snd"><button class="card tap rv d2"><b>/ð/</b><span>they<br>their<br>together</span></button><button class="card tap rv d3"><b>/θ/</b><span>think<br>three<br>thank</span></button><button class="card tap rv d4"><b>/s/ /ʃ/</b><span>social<br>support<br>share</span></button><button class="card tap rv d5"><b>/ɪ/ /iː/</b><span>live<br>leave<br>lift</span></button><button class="card tap rv d6"><b>–d –t</b><span>lived<br>liked<br>helped</span></button></div></div>
+</section>
+
+<!-- 18 -->
+<section class="slide " id="s-pair" data-label="Minimal pairs" data-notes="STAGE 5 · PRONUNCIATION CLINIC I
+CLOCK 54–60 min (this slide: 6 min)
+
+LISTEN → IDENTIFY → SHAPE → SAY. Only use the tabs your students need (about 2 minutes each).
+1. You say one word from the pair, hiding your mouth. Students hold up one or two fingers. (Or tap &quot;Mystery word&quot;, then &quot;Reveal&quot;. It uses the computer&#x27;s voice: check it before class.)
+2. Look at the mouth drawing and copy it. Students can use their phone camera as a mirror.
+3. Students test their partner the same way.
+MOUTH CUES
+/ð/ hand on throat: you feel a buzz. /θ/ same position, no buzz, paper moves. /s/ smile. /ʃ/ lips forward, as in &quot;shh&quot;. /ɪ/ short and relaxed. /iː/ longer, lips slightly spread. /pt/ close lips for /p/, then a light /t/, no extra vowel (not &quot;help-uh-t&quot;).
+If a student says &quot;tink&quot;, add thank–tank.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Minimal pairs</span></div><h2 class="t rv d2">Word 1 or word 2?</h2></div><div class="actions"><button class="btn dark" data-do="mys">Mystery word</button><button class="btn yel" data-do="rev">Reveal</button></div></div><div class="tabs"></div><div class="mp"></div></div>
+</section>
+
+<!-- 19 -->
+<section class="slide " id="s-rep" data-label="Repair challenge" data-notes="STAGE 5 · PRONUNCIATION CLINIC I
+CLOCK 60–63 min (this slide: 3 min)
+
+Everyone says the first sentence once. Then each student chooses the tab for their own sound: say it slowly, then naturally, then change one detail to make it true for them.
+Check word stress and the chosen sound only. Not speed, not accent.
+TARGETS
+Everyone: GET ON WELL · NEIGHbours · HELP each other OUT
+/ð/: They, other, their, mothers, together
+/θ/: think, fourth, birthday, month
+/s/: spare, us, so, safe · /ʃ/: She, shares
+/ɪ/: live, in, this, building, lift · /iː/: people, greet, each
+Endings: talked /kt/, laughed /ft/, helped /pt/, failed /ld/
+One student asks for feedback: &quot;Did you hear it?&quot;">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Repair challenge</span></div><h2 class="t rv d2">Say it. Fix it. <em>Make it true.</em></h2></div></div><div class="tabs"><button>Everyone</button><button>/ð/</button><button>/θ/</button><button>/s/ /ʃ/</button><button>/ɪ/ /iː/</button><button>–d –t</button></div><div class="card grow" style="display:flex;background:var(--yellow-50)"><div class="say" data-sent>I get on well with my neighbours, and we sometimes help each other out.</div><div class="say" data-sent>They help each other out, and their mothers get on well together.</div><div class="say" data-sent>I think my neighbour on the fourth floor had a birthday last month.</div><div class="say" data-sent>She shares her spare keys with us, so we feel safe.</div><div class="say" data-sent>People who live in this building always greet each other in the lift.</div><div class="say" data-sent>We talked, laughed and helped each other when the power failed.</div></div></div>
+</section>
+
+<!-- 20 -->
+<section class="slide " data-label="Sentence stress changes meaning" data-notes="STAGE 6 · PRONUNCIATION CLINIC II
+CLOCK 63–67 min (this slide: 4 min)
+
+Say the plain sentence twice WITHOUT showing the cards&#x27; answers: once stressing LIKE, once stressing conSIDerate. Students say what changed. Tap to reveal.
+A. &quot;I LIKE my neighbours because they&#x27;re really considerate.&quot; → contrast: you thought I didn&#x27;t like them.
+B. &quot;I like my neighbours because they&#x27;re really conSIDerate.&quot; → the reason is the news.
+Practice: partner asks &quot;Don&#x27;t you hate your neighbours?&quot; (answer with A) or &quot;Why do you like them?&quot; (answer with B). Swap. Same words, different stress.
+Optional third: &quot;I like MY neighbours…&quot; (not yours).">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Sentence stress</span></div><h2 class="t rv d2">Same words. <em>What changed?</em></h2></div></div><div class="two" style="grid-template-columns:1fr;grid-template-rows:1fr 1fr"><button class="card pad mid tap rv d3"><span class="mk" style="font-size:64px">I <b class="s">LIKE</b> my neighbours because they’re really considerate.</span><span class="hid" style="font-size:40px;font-weight:700;color:var(--yellow-700)">“Really? I thought you didn’t like them!”</span></button><button class="card pad mid tap rv d4"><span class="mk" style="font-size:64px">I like my neighbours because they’re really con<b class="s">SID</b>erate.</span><span class="hid" style="font-size:40px;font-weight:700;color:var(--yellow-700)">“Why do you like them?”</span></button></div></div>
+</section>
+
+<!-- 21 -->
+<section class="slide " data-label="Rhythm" data-notes="STAGE 6 · PRONUNCIATION CLINIC II
+CLOCK 67–70 min (this slide: 3 min)
+
+Read the top line like a robot: one equal beat per word. Then read the bottom line naturally. Ask: &quot;Which is easier to follow? Which words almost disappear?&quot;
+Students tap a finger on the yellow beats only: LIKE, NEIGH, SID. The small words squeeze in between.
+Weak forms: my /maɪ/ short · because /bɪkəz/ or /kəz/ · they&#x27;re /ðeə/.
+Round 2: start slowly, keep the same tapping speed, and say it three times.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Rhythm</span></div><h2 class="t rv d2">Don’t stress <em>everything</em></h2></div></div><div class="card rh"><span class="eyb">Every word</span><div class="rw robot"><span>I</span><span>LIKE</span><span>MY</span><span>NEIGHBOURS</span><span>BECAUSE</span><span>THEY’RE</span><span>CONSIDERATE</span></div></div><div class="card rh" style="background:var(--yellow-50)"><span class="eyb">Only what matters</span><div class="rw"><span>I</span><span class="x">LIKE</span><span>my</span><span class="x">NEIGH</span><span class="j">bours</span><span>because</span><span>they’re</span><span>con</span><span class="x">SID</span><span class="j">erate</span></div></div></div>
+</section>
+
+<!-- 22 -->
+<section class="slide " id="s-chunk" data-label="Thought groups" data-notes="STAGE 6 · PRONUNCIATION CLINIC II
+CLOCK 70–72 min (this slide: 2 min)
+
+Students read both sentences in a whisper and feel where they want to pause. They tell you where; tap between words to add a bar. &quot;Check&quot; shows the natural boundaries in green.
+ANSWERS
+1. We GET ON WELL | but we DON&#x27;T TALK that OFTEN ↘︎
+2. I actually LIKE my NEIGHbours | because they&#x27;re quite conSIDerate | and they never make too much NOISE ↘︎
+A bar is a tiny pause or a lengthened last word, not a full stop. Don&#x27;t pause after &quot;because&quot; or &quot;but&quot;: pause before them.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Thought groups</span></div><h2 class="t rv d2">Where would you <em>pause</em>?</h2></div><button class="btn dark" data-do="chk">Check</button></div><div class="card chk" style="flex:.7"><div>We<button class="g" aria-label="Add pause"></button>get<button class="g" aria-label="Add pause"></button>on<button class="g" aria-label="Add pause"></button>well<button class="g" data-k aria-label="Add pause"></button>but<button class="g" aria-label="Add pause"></button>we<button class="g" aria-label="Add pause"></button>don’t<button class="g" aria-label="Add pause"></button>talk<button class="g" aria-label="Add pause"></button>that<button class="g" aria-label="Add pause"></button>often.</div></div><div class="card chk"><div>I<button class="g" aria-label="Add pause"></button>actually<button class="g" aria-label="Add pause"></button>like<button class="g" aria-label="Add pause"></button>my<button class="g" aria-label="Add pause"></button>neighbours<button class="g" data-k aria-label="Add pause"></button>because<button class="g" aria-label="Add pause"></button>they’re<button class="g" aria-label="Add pause"></button>quite<button class="g" aria-label="Add pause"></button>considerate<button class="g" data-k aria-label="Add pause"></button>and<button class="g" aria-label="Add pause"></button>they<button class="g" aria-label="Add pause"></button>never<button class="g" aria-label="Add pause"></button>make<button class="g" aria-label="Add pause"></button>too<button class="g" aria-label="Add pause"></button>much<button class="g" aria-label="Add pause"></button>noise.</div></div></div>
+</section>
+
+<!-- 23 -->
+<section class="slide " data-label="Intonation and attitude" data-notes="STAGE 6 · PRONUNCIATION CLINIC II
+CLOCK 72–76 min (this slide: 4 min)
+
+HUM each line first, without words. Students point to the pitch line they hear, then guess the attitude. Tap to reveal.
+ANSWERS
+1. &quot;Yes, I DO.&quot; ↘︎ short, firm fall = definite
+2. &quot;Oh, they&#x27;re LOVEly!&quot; starts high, big fall ↘︎ = positive, enthusiastic
+3. &quot;Well, to SOME extent…&quot; fall-rise ↘︎↗︎ = qualified: &quot;yes, but…&quot;
+4. &quot;I GUESS they&#x27;re friendly enough…&quot; → flat, slow, trailing off = hesitant
+These are common tendencies, not fixed rules.
+Game: one student answers &quot;Do you like your neighbours?&quot; using one of the four tunes. The partner names the attitude.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Intonation</span></div><h2 class="t rv d2">What’s the <em>attitude</em>?</h2></div></div><div class="into"><button class="card tap rv d2"><svg class="cv" viewBox="0 0 270 150" aria-hidden="true"><path d="M20 62H120Q150 64 165 100T240 128"/></svg><span><div class="say1 mk">Yes, I <span class="nw"><b class="s">DO</b>. <span class="ar" role="img" aria-label="falling"><svg viewBox="0 0 24 24"><path d="M3 5 20 19M20 9v10H10"/></svg></span></span></div><div class="lab hid">Definite</div></span></button><button class="card tap rv d3"><svg class="cv" viewBox="0 0 270 150" aria-hidden="true"><path d="M20 78Q70 74 92 30T160 34Q190 112 245 130"/></svg><span><div class="say1 mk">Oh, they’re <span class="nw"><b class="s">LOVE</b>ly! <span class="ar" role="img" aria-label="falling"><svg viewBox="0 0 24 24"><path d="M3 5 20 19M20 9v10H10"/></svg></span></span></div><div class="lab hid">Positive</div></span></button><button class="card tap rv d4"><svg class="cv" viewBox="0 0 270 150" aria-hidden="true"><path d="M20 60H80Q110 60 135 100T180 112Q215 108 248 52"/></svg><span><div class="say1 mk">Well, to <b class="s">SOME</b> <span class="nw">extent… <span class="ar" role="img" aria-label="fall-rise"><svg viewBox="0 0 24 24"><path d="M2 6 10 18 21 6M14 6h7v7"/></svg></span></span></div><div class="lab hid">Qualified: “yes, but…”</div></span></button><button class="card tap rv d5"><svg class="cv" viewBox="0 0 270 150" aria-hidden="true"><path d="M20 84Q80 74 130 80T250 82"/></svg><span><div class="say1 mk">I <b class="s">GUESS</b> they’re friendly <span class="nw">enough… <span class="ar" role="img" aria-label="level"><svg viewBox="0 0 24 24"><path d="M2 12h19M15 6l6 6-6 6"/></svg></span></span></div><div class="lab hid">Hesitant</div></span></button></div></div>
+</section>
+
+<!-- 24 -->
+<section class="slide " data-label="Shadowing challenge" data-notes="STAGE 6 · PRONUNCIATION CLINIC II
+CLOCK 76–80 min (this slide: 4 min)
+
+1. LISTEN: say the model twice, naturally.
+2. MARK: students copy it and add stress, bars and arrows (1 min). Tap the card to compare.
+3. SHADOW: students speak with you, half a second behind, three times. Copy the music, not the accent.
+4. ALONE: cover the text. Each student says it independently, then changes one detail.
+MODEL DELIVERY
+YES, for the MOST part ↘︎ | we DON&#x27;T socialise MUCH ↗︎ | but we&#x27;re on GOOD TERMS ↘︎
+&quot;much&quot; rises because the thought isn&#x27;t finished; &quot;terms&quot; falls because it is. A different marking that keeps the meaning is fine.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Shadowing</span></div><h2 class="t rv d2">Copy the <em>music</em>, not the accent</h2></div></div><div class="steps"><div><span class="disc sm">1</span>Listen</div><div><span class="disc sm">2</span>Mark</div><div><span class="disc sm">3</span>Shadow</div><div><span class="disc sm">4</span>Alone</div></div><button class="card pad mid tap grow" style="background:var(--yellow-50);gap:50px;padding:40px 60px"><span style="font-size:60px;font-weight:700;line-height:1.4">Yes, for the most part. We don’t socialise much, but we’re on good terms.</span><span class="hid mk" style="font-size:54px"><b class="s">YES</b>, for the <b class="s">MOST</b> <span class="nw">part <span class="ar" role="img" aria-label="falling"><svg viewBox="0 0 24 24"><path d="M3 5 20 19M20 9v10H10"/></svg></span> <i class="br" role="img" aria-label="pause"></i></span> we <b class="s">DON’T</b> socialise <span class="nw"><b class="s">MUCH</b> <span class="ar" role="img" aria-label="rising"><svg viewBox="0 0 24 24"><path d="M3 19 20 5M10 5h10v10"/></svg></span> <i class="br" role="img" aria-label="pause"></i></span> but we’re on <b class="s">GOOD <span class="nw">TERMS</b> <span class="ar" role="img" aria-label="falling"><svg viewBox="0 0 24 24"><path d="M3 5 20 19M20 9v10H10"/></svg></span></span></span></button></div>
+</section>
+
+<!-- 25 -->
+<section class="slide " data-label="Part 1 · Question 1" data-notes="STAGE 7 · PART 1: RECORD, REPAIR, REPEAT
+CLOCK 80–83 min (this slide: 3 min)
+
+SET-UP (1 min): two pairs. A is the examiner, B answers in 15–25 seconds, then switch. Swap partners after Question 3. Answer → Reason → Personal detail.
+PRACTISE (1 min): both partners answer. The timer runs 25 seconds: tap it or press T; R resets.
+RECORD B (1 min): all four record this question at the same time and save it as &quot;B1&quot;. It&#x27;s the same question as Recording A, so the comparison is fair.
+MODEL
+&quot;YES, for the MOST part ↘︎ | We DON&#x27;T socialise MUCH ↗︎ | but we&#x27;re on GOOD TERMS ↘︎ | and they ALways say helLO | when we BUMP into each other ↘︎&quot;">
+<div class="split"><div class="l"><div class="tags"><span class="tag">Part 1</span><span class="chip">Question 1 of 5</span></div><div><h2 class="q rv d2">Do you like your neighbours?</h2><p class="foc rv d3" style="margin-top:36px"><b>Focus:</b> stress the new information.</p></div><div style="display:flex;flex-direction:column;gap:26px;align-items:flex-start"><div class="rot"><span>A asks</span><span class="y">B answers</span><span>Switch</span><span style="background:var(--gray-900);color:#fff">Record B</span></div><div class="actions"><button class="timer" data-sec="25" aria-label="Timer"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2.4"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5V6"/></svg><span></span></button></div></div></div><div class="ph" style=""><img src="img/q1.jpg" alt="Row houses in Ho Chi Minh City" style="object-position:center"><span class="credit">Photo: Christopher from Shanghai, China, CC BY 2.0</span></div></div>
+</section>
+
+<!-- 26 -->
+<section class="slide " data-label="Part 1 · Question 2" data-notes="STAGE 7 · PART 1: RECORD, REPAIR, REPEAT
+CLOCK 83–85.5 min (this slide: 2.5 min)
+
+Same routine: each partner answers once (1 min), a quick peer tip (30 sec), then everyone records &quot;B2&quot; (1 min with saving).
+MODEL
+&quot;MOSTly by doing SMALL things ↘︎ | I SAY helLO | exCHANGE a few WORDS in the LIFT ↗︎ | and if someone&#x27;s aWAY | I&#x27;m HAPpy to collect their PARcels ↘︎&quot;
+Listen for: pauses BEFORE and / if / but, not after them.">
+<div class="split"><div class="l"><div class="tags"><span class="tag">Part 1</span><span class="chip">Question 2 of 5</span></div><div><h2 class="q rv d2">How do you build good relationships with your neighbours?</h2><p class="foc rv d3" style="margin-top:36px"><b>Focus:</b> speak in thought groups.</p></div><div style="display:flex;flex-direction:column;gap:26px;align-items:flex-start"><div class="rot"><span>A asks</span><span class="y">B answers</span><span>Switch</span><span style="background:var(--gray-900);color:#fff">Record B</span></div><div class="actions"><button class="timer" data-sec="25" aria-label="Timer"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2.4"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5V6"/></svg><span></span></button></div></div></div><div class="ph" style=""><img src="img/q2.jpg" alt="People playing a street game in Hanoi" style="object-position:center"><span class="credit">Photo: RG72, CC BY-SA 3.0</span></div></div>
+</section>
+
+<!-- 27 -->
+<section class="slide " data-label="Part 1 · Question 3" data-notes="STAGE 7 · PART 1: RECORD, REPAIR, REPEAT
+CLOCK 85.5–87 min (this slide: 1.5 min)
+
+Practice only, no recording. Each partner answers once.
+MODEL
+&quot;HONestly, I don&#x27;t THINK so ↘︎↗︎ | It&#x27;s a bit NOIsy ↗︎ | but if I MOVED ↗︎ | I&#x27;d MISS the people on my STREET ↘︎&quot;
+Language: second conditional (I&#x27;d move if… / If I could, I&#x27;d…). Listen for the final /d/ in &quot;I&#x27;d&quot;.
+SWAP PARTNERS after this question.">
+<div class="split"><div class="l"><div class="tags"><span class="tag">Part 1</span><span class="chip">Question 3 of 5</span></div><div><h2 class="q rv d2">Would you move to a different neighbourhood if you could?</h2><p class="foc rv d3" style="margin-top:36px"><b>Focus:</b> let your voice show how sure you are.</p></div><div style="display:flex;flex-direction:column;gap:26px;align-items:flex-start"><div class="rot"><span>A asks</span><span class="y">B answers</span><span>Switch</span></div><div class="actions"><button class="timer" data-sec="25" aria-label="Timer"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2.4"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5V6"/></svg><span></span></button></div></div></div><div class="ph" style=""><img src="img/q3.jpg" alt="Houses in Tay Ho, Hanoi" style="object-position:center"><span class="credit">Photo: David McKelvey from Brisbane, Australia, CC BY 2.0</span></div></div>
+</section>
+
+<!-- 28 -->
+<section class="slide " data-label="Part 1 · Question 4" data-notes="STAGE 7 · PART 1: RECORD, REPAIR, REPEAT
+CLOCK 87–88.5 min (this slide: 1.5 min)
+
+New partners. Each answers once.
+MODEL
+&quot;It dePENDS ↘︎↗︎ | In the COUNtryside, people are often very CLOSE ↘︎ | but in big CIties ↘︎↗︎ | they TEND to KEEP to themSELVES ↘︎&quot;
+Contrastive stress: COUNtryside / CIties, CLOSE / themSELVES. &quot;Close&quot; here is /kləʊs/ with /s/, not /z/.">
+<div class="split"><div class="l"><div class="tags"><span class="tag">Part 1</span><span class="chip">Question 4 of 5</span></div><div><h2 class="q rv d2">Are neighbours usually close to each other in your country?</h2><p class="foc rv d3" style="margin-top:36px"><b>Focus:</b> contrast two places.</p></div><div style="display:flex;flex-direction:column;gap:26px;align-items:flex-start"><div class="rot"><span>A asks</span><span class="y">B answers</span><span>Switch</span></div><div class="actions"><button class="timer" data-sec="25" aria-label="Timer"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2.4"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5V6"/></svg><span></span></button></div></div></div><div class="ph" style=""><img src="img/q4.jpg" alt="Neighbourhood market street in Hanoi" style="object-position:center"><span class="credit">Photo: David McKelvey from Brisbane, Australia, CC BY 2.0</span></div></div>
+</section>
+
+<!-- 29 -->
+<section class="slide " id="s-cmp" data-label="Part 1 · Question 5" data-notes="STAGE 7 · PART 1: RECORD, REPAIR, REPEAT
+CLOCK 88.5–92 min (this slide: 3.5 min)
+
+QUESTION (1 min 15 sec): each partner answers once.
+MODEL
+&quot;I think we need more GREEN space ↘︎ | If we HAD a small PARK ↗︎ | people would SPEND more time outSIDE | and GET to KNOW each other ↘︎&quot;
+COMPARE (2 min 15 sec): tap &quot;Compare A and B&quot;. Partners play the first answer from A, then B1, back to back, and tick what improved. If there&#x27;s time, do the same with the second answer and B2.
+Meanwhile, score B with the same rubric you used for A (0–2 for sounds, word stress, sentence stress, rhythm, intonation, chunking; total /12). Tell each student one concrete gain. If there&#x27;s no gain yet, name one thing to repair in Part 2.">
+<div class="split"><div class="l"><div class="tags"><span class="tag">Part 1</span><span class="chip">Question 5 of 5</span></div><div><h2 class="q rv d2">How could your neighbourhood be improved?</h2><p class="foc rv d3" style="margin-top:36px"><b>Focus:</b> If we had…, people would…</p></div><div style="display:flex;flex-direction:column;gap:26px;align-items:flex-start"><div class="rot"><span>A asks</span><span class="y">B answers</span><span>Switch</span></div><div class="actions"><button class="timer" data-sec="25" aria-label="Timer"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2.4"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5V6"/></svg><span></span></button><button class="btn dark" data-do="cmp">Compare A and B</button></div></div></div><div class="ph" style=""><img src="img/q5.jpg" alt="Alley with plants near the Red River, Hanoi" style="object-position:center"><span class="credit">Photo: Amenoc, CC0</span></div></div><div class="cmp"><div class="head"><div><div class="tags"><span class="tag">Recording A vs B</span></div><h2 class="t">Is B <em>clearer</em>?</h2></div><button class="btn" data-do="cmp">Back to the question</button></div><div class="two"><div class="card pad mid" style="gap:34px"><div style="display:flex;align-items:center;gap:26px;font-size:42px;font-weight:700;line-height:1.2"><span class="disc sm">1</span>Play your A. Play your B.</div><div style="display:flex;align-items:center;gap:26px;font-size:42px;font-weight:700;line-height:1.2"><span class="disc sm">2</span>Your partner listens and ticks.</div><div style="display:flex;align-items:center;gap:26px;font-size:42px;font-weight:700;line-height:1.2"><span class="disc sm">3</span>Say one thing that changed.</div></div><div style="display:flex;flex-direction:column;gap:18px;justify-content:center"><button class="ck tap"><span class="box"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>The main message was clear</span></button><button class="ck tap"><span class="box"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Important words stood out</span></button><button class="ck tap"><span class="box"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>The pauses were logical</span></button><button class="ck tap"><span class="box"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>The target sounds were better</span></button></div></div></div>
+</section>
+
+<!-- 30 -->
+<section class="slide " data-label="Part 2 cue card" data-notes="STAGE 8 · PART 2: A NEIGHBOUR WHO HELPED YOU
+CLOCK 92–92.5 min (this slide: 0.5 min)
+
+Read the card together. Source: ISE Lesson 16, page 95, Question 1.
+No big story? A small, real act of kindness is perfect: a borrowed ladder, a parcel, a lift in the rain. Invented details are fine in class, but not a memorised script.">
+<div class="split"><div class="l"><div class="tags"><span class="tag">IELTS Speaking Part 2</span></div><div class="card cue" style="flex:none"><h2>Describe a neighbour who helped you.</h2><p class="lead">You should say:</p><ul><li>who the neighbour was</li><li>how they helped you</li><li>what the result was</li><li>how you felt</li></ul></div><div></div></div><div class="ph" style=""><img src="img/help.jpg" alt="Women around a bicycle on a Hanoi street" style="object-position:center"><span class="credit">Photo: Vyacheslav Argenberg, CC BY 4.0</span></div></div>
+</section>
+
+<!-- 31 -->
+<section class="slide " data-label="Tell it like a story" data-notes="STAGE 8 · PART 2: A NEIGHBOUR WHO HELPED YOU
+CLOCK 92.5–94 min (this slide: 1.5 min)
+
+Tell the model naturally while you point to each step, then tap a card if students need the example line. These lines are the teacher&#x27;s model, not a script to learn.
+MODEL DELIVERY
+&quot;A COUple of years ago | when I FIRST MOVED into my aPARTment ↗︎ | I had a problem with a LEAKing PIPE ↘︎ | FORtunately ↘︎↗︎ | one of my NEIGHbours noticed the water | and OFfered to HELP ↘︎ | She turned OFF the main tap | and CALLED a PLUMber ↘︎ | By the EVEning ↗︎ | everything was FIXED ↘︎ | I still reMEMber it | because she&#x27;d NEVer even MET me before ↘︎&quot;
+Grammar appears naturally: past simple, past continuous, past perfect. Don&#x27;t force conditionals or target phrases here.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Part 2</span></div><h2 class="t rv d2">Tell it like a <em>story</em></h2></div></div><div class="path5"><button class="card tap rv d2"><span class="disc">1</span><b>Scene</b><p>When and where?</p><span class="hid">A couple of years ago, when I first moved in…</span></button><button class="card tap rv d3"><span class="disc">2</span><b>Problem</b><p>Why did you need help?</p><span class="hid">I had a problem with a leaking pipe.</span></button><button class="card tap rv d4"><span class="disc">3</span><b>Help</b><p>What did they do?</p><span class="hid">My neighbour turned off the tap and called a plumber.</span></button><button class="card tap rv d5"><span class="disc">4</span><b>Outcome</b><p>What happened next?</p><span class="hid">By the evening, everything was fixed.</span></button><button class="card tap rv d6"><span class="disc">5</span><b>Reflection</b><p>Why did it matter?</p><span class="hid">She’d never even met me before.</span></button></div></div>
+</section>
+
+<!-- 32 -->
+<section class="slide " id="s-talk" data-label="Prepare and speak" data-notes="STAGE 8 · PART 2: A NEIGHBOUR WHO HELPED YOU
+CLOCK 94–99 min (this slide: 5 min)
+
+1 MIN: keywords only, one or two per step. Tap the small timer.
+4 MIN: pairs, 2 minutes per speaker. Tap the big clock; it counts up, turns yellow at 1:00 and red after 2:00. R resets everything for the second speaker.
+Both pairs talk at once. Listeners don&#x27;t interrupt: they note ONE pronunciation repair and ONE strong moment.
+ICQs: Full sentences? (No, keywords.) What does the listener do? (Listens and writes two notes.)">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Your turn</span></div><h2 class="t rv d2">Five keywords. Two minutes.</h2></div><div style="display:flex;align-items:center;gap:22px"><span class="eyb">Prepare</span><button class="timer" data-sec="60" aria-label="Timer"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2.4"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5V6"/></svg><span></span></button></div></div><div class="sw-wrap"><button class="sw" data-stopwatch><span class="lab"></span><span class="clock">0:00</span><span class="bar"><span class="zone" style="left:50%"></span><i></i></span><span class="marks"><span style="left:0;transform:none">0:00</span><span style="left:50%">1:00</span><span style="left:100%;transform:translateX(-100%)">2:00</span></span><span class="status"></span></button><div class="card pad mid" style="gap:30px"><div style="display:flex;align-items:center;gap:24px;font-size:44px;font-weight:800"><span class="disc sm">1</span><span style="width:260px">Scene</span><span style="flex:1;border-bottom:4px solid var(--gray-200);height:40px"></span></div><div style="display:flex;align-items:center;gap:24px;font-size:44px;font-weight:800"><span class="disc sm">2</span><span style="width:260px">Problem</span><span style="flex:1;border-bottom:4px solid var(--gray-200);height:40px"></span></div><div style="display:flex;align-items:center;gap:24px;font-size:44px;font-weight:800"><span class="disc sm">3</span><span style="width:260px">Help</span><span style="flex:1;border-bottom:4px solid var(--gray-200);height:40px"></span></div><div style="display:flex;align-items:center;gap:24px;font-size:44px;font-weight:800"><span class="disc sm">4</span><span style="width:260px">Outcome</span><span style="flex:1;border-bottom:4px solid var(--gray-200);height:40px"></span></div><div style="display:flex;align-items:center;gap:24px;font-size:44px;font-weight:800"><span class="disc sm">5</span><span style="width:260px">Reflection</span><span style="flex:1;border-bottom:4px solid var(--gray-200);height:40px"></span></div></div></div></div>
+</section>
+
+<!-- 33 -->
+<section class="slide " data-label="Feedback and second attempt" data-notes="STAGE 8 · PART 2: A NEIGHBOUR WHO HELPED YOU
+CLOCK 99–108 min (this slide: 9 min)
+
+4 MIN FEEDBACK: 2 minutes each way. Listener: one strong moment, then one repair from each card only if needed. The speaker rehearses the repair three times: word → phrase → sentence.
+5 MIN SECOND ATTEMPT: each speaker chooses ONE repair, then retells the story with a better opening and ending (2 minutes each, both pairs at once). Final minute: one or two volunteers perform their new opening and closing lines.
+WHAT TO LISTEN FOR
+Pronunciation: key nouns and verbs prominent, past -ed endings heard, pauses between story steps.
+Coherence: the five steps are in order.
+Storytelling: a concrete detail; the voice changes at the problem and at the outcome.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Feedback</span></div><h2 class="t rv d2">One star. One repair. <em>Again.</em></h2></div><button class="timer" data-sec="120" aria-label="Timer"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2.4"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5V6"/></svg><span></span></button></div><div class="three"><div class="card pad top rv d2"><span style="font-size:54px;font-weight:800">Pronunciation</span><span style="font-size:42px;font-weight:600;line-height:1.35;color:var(--gray-700)">Which word or ending was hard to hear?</span></div><div class="card pad top rv d3"><span style="font-size:54px;font-weight:800">Coherence</span><span style="font-size:42px;font-weight:600;line-height:1.35;color:var(--gray-700)">Could you follow every step?</span></div><div class="card pad top rv d4"><span style="font-size:54px;font-weight:800">Storytelling</span><span style="font-size:42px;font-weight:600;line-height:1.35;color:var(--gray-700)">Which moment could you picture?</span></div></div><div class="band">Second attempt: fix one thing, and improve your first and last lines.</div></div>
+</section>
+
+<!-- 34 -->
+<section class="slide " data-label="Part 3 question" data-notes="STAGE 9 · PART 3: ONE DISCUSSION QUESTION
+CLOCK 108–109 min (this slide: 1 min)
+
+The only Part 3 question today. Source: ISE Lesson 16, page 96, Question 2.
+Each student gives a one-sentence first reaction. No development yet.">
+<div class="split"><div class="l"><div class="tags"><span class="tag">IELTS Speaking Part 3</span></div><h2 class="q rv d2">What are the benefits of living in a <em><span class="nw">close-knit</span> community</em>?</h2><div></div></div><div class="ph" style=""><img src="img/community.jpg" alt="Men playing chess on the pavement in Vietnam" style="object-position:center"><span class="credit">Photo: alex-s, CC BY 2.0</span></div></div>
+</section>
+
+<!-- 35 -->
+<section class="slide " data-label="Build the argument" data-notes="STAGE 9 · PART 3: ONE DISCUSSION QUESTION
+CLOCK 109–111.5 min (this slide: 2.5 min)
+
+Elicit an idea for each step from the group, then tap to show the example. The phrases are options, not a template to memorise.
+B2 MODEL
+&quot;I think the BIGgest advantage is having a reLIable supPORT network ↘︎ | When people KNOW each other well ↗︎ | they&#x27;re more LIKEly to offer HELP in an eMERgency ↘︎ | For exAMple | neighbours might CHECK on ELderly people living aLONE ↘︎ | so everyone feels SAFer ↘︎ | That SAID ↘︎↗︎ | it&#x27;s equally imPORtant to respect people&#x27;s PRIvacy | because not EVeryone wants to get inVOLVED ↘︎&quot;
+Ask: &quot;Where does the voice change direction?&quot; (That SAID: fall-rise signals a contrast.)">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Part 3</span></div><h2 class="t rv d2">Build it, then <em>balance</em> it</h2></div></div><div class="path5"><button class="card tap rv d2"><span class="disc">1</span><b>Point</b><p>The biggest advantage is…</p><span class="hid">a reliable support network.</span></button><button class="card tap rv d3"><span class="disc">2</span><b>Explanation</b><p>This is because…</p><span class="hid">people who know each other offer help.</span></button><button class="card tap rv d4"><span class="disc">3</span><b>Example</b><p>For instance, …</p><span class="hid">they check on elderly people living alone.</span></button><button class="card tap rv d5"><span class="disc">4</span><b>Link</b><p>As a result, …</p><span class="hid">everyone feels safer.</span></button><button class="card tap rv d6"><span class="disc">5</span><b>Qualification</b><p>That said, …</p><span class="hid">people still need their privacy.</span></button></div></div>
+</section>
+
+<!-- 36 -->
+<section class="slide " data-label="Mark it and say it" data-notes="STAGE 9 · PART 3: ONE DISCUSSION QUESTION
+CLOCK 111.5–117 min (this slide: 5.5 min)
+
+1 MIN: students note keywords for their own answer, then mark 3 stressed words, 2 pauses and 1 pitch arrow.
+4.5 MIN: about 65 seconds per student: a 45-second answer, then the follow-up (20 seconds). Tap the card to show it.
+FOLLOW-UP (same discussion, not a new question): &quot;Does that apply equally to apartment buildings and traditional neighbourhoods?&quot;
+POSSIBLE REPLY: &quot;Not REALly ↘︎↗︎ | In an aPARTment, people tend to KEEP to themselves ↗︎ | whereas on an older STREET | you see each other every DAY ↘︎&quot;
+Feedback: one delivery strength per student.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Your answer</span></div><h2 class="t rv d2">Mark it. Then <em>say</em> it.</h2></div><button class="timer" data-sec="45" aria-label="Timer"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:2.4"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5V6"/></svg><span></span></button></div><div class="three" style="flex:1"><div class="card pad mid rv d2" style="align-items:center;text-align:center"><span class="mk" style="font-size:76px">sup<b class="s">PORT</b></span><span style="font-size:44px;font-weight:700">3 stressed words</span></div><div class="card pad mid rv d3" style="align-items:center;text-align:center"><span class="mk" style="font-size:76px">well<i class="br"></i>but</span><span style="font-size:44px;font-weight:700">2 pauses</span></div><div class="card pad mid rv d4" style="align-items:center;text-align:center"><span class="mk" style="font-size:76px">That <span class="nw"><b class="s">SAID</b><span class="ar" role="img" aria-label="fall-rise"><svg viewBox="0 0 24 24"><path d="M2 6 10 18 21 6M14 6h7v7"/></svg></span></span></span><span style="font-size:44px;font-weight:700">1 pitch arrow</span></div></div><button class="card tap pad" style="padding:34px 46px;gap:10px;background:var(--yellow-50)"><span class="eyb">Follow-up</span><span class="hid" style="font-size:46px;font-weight:700;line-height:1.3">Does that apply equally to apartment buildings and traditional neighbourhoods?</span></button></div>
+</section>
+
+<!-- 37 -->
+<section class="slide " id="s-exit" data-label="Exit ticket" data-notes="STAGE 10 · EXIT TICKET
+CLOCK 117–120 min (this slide: 3 min)
+
+1 min: students tick for themselves (on paper or aloud). R clears the slide between students.
+2 min: each student finishes: &quot;In recording B, I changed…&quot; and names the two things they repaired. Compare with your A and B rubric scores and tell them their gain.
+HOMEWORK (send after class): two recordings.
+A. Part 1: &quot;Would you move to a different neighbourhood if you could?&quot; About 20 seconds.
+B. Part 2: re-record the neighbour story, 1–2 minutes.
+For each one, write down: three stressed words, two thought-group boundaries and one sound you deliberately corrected.">
+<div class="fr"><div class="head"><div><div class="tags rv d1"><span class="tag">Exit ticket</span></div><h2 class="t rv d2">What changed in <em>your</em> voice?</h2></div></div><div style="display:grid;grid-template-columns:1fr 440px;gap:50px;flex:1;min-height:0"><div style="display:flex;flex-direction:column;gap:20px;justify-content:center"><button class="ck tap" style="font-size:44px;padding:20px 28px"><span class="box"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>I corrected two pronunciation issues.</span></button><button class="ck tap" style="font-size:44px;padding:20px 28px"><span class="box"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>My sentence stress communicated meaning.</span></button><button class="ck tap" style="font-size:44px;padding:20px 28px"><span class="box"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>I used appropriate thought groups.</span></button><button class="ck tap" style="font-size:44px;padding:20px 28px"><span class="box"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>My intonation reflected attitude.</span></button><button class="ck tap" style="font-size:44px;padding:20px 28px"><span class="box"><svg viewBox="0 0 24 24" class="ico" style="stroke-width:3"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>My second recording was clearer.</span></button></div><div class="card" style="background:var(--ise-yellow);border:0;display:grid;place-items:center;align-content:center;gap:40px"><div class="score"><span>0</span>/5</div><img src="assets/khang-10-crown.png" alt="" style="height:260px"></div></div></div>
+</section>
+
+</div>
+</div>
+
+<!-- Presenter chrome -->
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 37</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="notesBtn" aria-label="Toggle teacher notes">NOTES</button>
+  <button class="nb" id="mapBtn" aria-label="Toggle lesson map">MAP</button>
+  <button class="nb" id="presBtn" aria-label="Open presenter window">PRESENTER</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle">Notes</b><div id="notesText"></div><div class="help">← → or Space: slides · 1–9: tap/reveal · T: timer · R: reset slide · N: notes · M: lesson map · P: presenter window · F: full screen</div></div>
+<div class="map" id="map" hidden><b>Lesson map · 120 minutes</b><div id="mapBody"></div></div>
+
+<script>
+function $(q,r){return(r||document).querySelector(q)}
+function $$(q,r){return[].slice.call((r||document).querySelectorAll(q))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var STAGES=[{"n": "Warm-up: Neighbourhood Spectrum", "s": "1–3", "m": 8}, {"n": "Authentic input & noticing", "s": "4–7", "m": 12}, {"n": "Meaning, form, use", "s": "8–11", "m": 15}, {"n": "Part 1 baseline recording", "s": "12–14", "m": 10}, {"n": "Pronunciation clinic I", "s": "15–19", "m": 18}, {"n": "Pronunciation clinic II", "s": "20–24", "m": 17}, {"n": "Part 1: record, repair, repeat", "s": "25–29", "m": 12}, {"n": "Part 2: a neighbour who helped you", "s": "30–33", "m": 16}, {"n": "Part 3: one discussion question", "s": "34–36", "m": 9}, {"n": "Exit ticket", "s": "37", "m": 3}];
+
+/* ===========================================
+   STAGE SCALING: fit 1920×1080 to the window
+   =========================================== */
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){
+    var s=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')';
+  }
+  addEventListener('resize',fit);fit();
+})();
+
+/* ===========================================
+   SLIDE WIDGETS
+   =========================================== */
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function onReset(s,fn){s.addEventListener('deck-reset',fn)}
+$$('[data-say]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();speak(b.dataset.say)})});
+
+/* Spectrum: tap a position to add a student (0–4) */
+(function(){
+  var s=$('#s-spec'),c=$$('.spec button',s);
+  function set(b,n){b.dataset.v=n;$$('.vt i',b).forEach(function(d,k){d.classList.toggle('on',k<n)})}
+  c.forEach(function(b){set(b,0);b.onclick=function(){set(b,(+b.dataset.v+1)%5)}});
+  onReset(s,function(){c.forEach(function(b){set(b,0)})});
+})();
+
+/* Sort: tap a chip to move it bank → 1 → 2 → 3 → bank; Check marks each chip */
+(function(){
+  var s=$('#s-sort'),bank=$('[data-bank]',s),cols=[bank].concat($$('[data-col]',s)),all=$$('.vchip',bank);
+  function clear(){all.forEach(function(c){c.classList.remove('ok','no')})}
+  function put(c,p){c.dataset.pos=p;cols[p].appendChild(c)}
+  all.forEach(function(c){c.dataset.pos=0;c.onclick=function(){clear();put(c,(+c.dataset.pos+1)%4)}});
+  $('[data-do=check]',s).onclick=function(){all.forEach(function(c){if(+c.dataset.pos){var ok=c.dataset.a.indexOf(c.dataset.pos)>=0;c.classList.toggle('ok',ok);c.classList.toggle('no',!ok)}})};
+  $('[data-do=show]',s).onclick=function(){clear();all.forEach(function(c){put(c,+c.dataset.a.charAt(0));c.classList.add('ok')})};
+  onReset(s,function(){clear();all.forEach(function(c){put(c,0)})});
+})();
+
+/* Word-stress detective */
+(function(){
+  var s=$('#s-det');
+  $$('.card',s).forEach(function(c){$$('.syl button',c).forEach(function(b){b.onclick=function(){
+    if(b.hasAttribute('data-k')){b.classList.add('ok');c.classList.add('done')}else b.classList.add('no')}})});
+  onReset(s,function(){$$('.ok,.no,.done',s).forEach(function(e){e.classList.remove('ok','no','done')})});
+})();
+
+/* Minimal pairs: tabs, front-view mouth drawings, mystery word */
+var PAIRS=[
+ {t:'/ð/ – /d/',a:['they','/ðeɪ/','Tongue tip touches the top teeth. Air and voice flow.','th'],b:['day','/deɪ/','Tongue behind the teeth. Stop the air, then release.','d']},
+ {t:'/θ/ – /s/',a:['think','/θɪŋk/','Tongue tip between the teeth. Air only, no voice.','th'],b:['sink','/sɪŋk/','Tongue stays inside. Teeth almost closed.','s']},
+ {t:'/s/ – /ʃ/',a:['see','/siː/','Lips spread. Thin, sharp air.','s'],b:['she','/ʃiː/','Lips pushed forward. Wide, soft air.','sh']},
+ {t:'/ɪ/ – /iː/',a:['live','/lɪv/','Relaxed lips. Short sound.','i'],b:['leave','/liːv/','Smile a little. Longer sound.','ii']},
+ {t:'Endings',a:['help','/help/','Close your lips for /p/.','p'],b:['helped','/helpt/','Close your lips for /p/, then add a quick /t/.','t']}
+];
+function mouth(k){
+  var m={th:[100,52,74,26,1],d:[96,50,68,24,2],s:[112,44,86,18,0],sh:[70,62,40,28,0],i:[92,50,62,22,2],ii:[118,44,92,18,2],p:[104,34,0,0,0],t:[96,50,68,24,2]}[k],id='m'+k+Math.random().toString(36).slice(2,6);
+  var o='<svg class="mouth" viewBox="10 45 250 140" role="img" aria-label="Mouth position"><ellipse cx="135" cy="115" rx="'+m[0]+'" ry="'+m[1]+'" fill="#E8A598"/>';
+  if(!m[2])return o+'<path d="M36 115q50-12 99 0 49-12 99 0" fill="none" stroke="#8E4237" stroke-width="6" stroke-linecap="round"/></svg>';
+  var x=135-m[2],w=m[2]*2,y=115-m[3],h=m[3]*2;
+  o+='<clipPath id="'+id+'"><ellipse cx="135" cy="115" rx="'+m[2]+'" ry="'+m[3]+'"/></clipPath><g clip-path="url(#'+id+')"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#4A211C"/>';
+  if(m[4]===2)o+='<ellipse cx="135" cy="'+(115+m[3])+'" rx="'+m[2]*.72+'" ry="'+m[3]*.95+'" fill="#D2685C"/>';
+  var th=m[4]===0?m[3]-1.5:m[3]*.62;
+  o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+th+'" fill="#fff"/><rect x="'+x+'" y="'+(115+m[3]-(m[4]===2?m[3]*.2:th))+'" width="'+w+'" height="'+th+'" fill="#fff"/>';
+  for(var g=x+w/6;g<x+w-2;g+=w/6)o+='<path d="M'+g+' '+y+'v'+th+'" stroke="#DCDEDD" stroke-width="2"/>';
+  if(m[4]===1)o+='<ellipse cx="135" cy="117" rx="'+m[2]*.6+'" ry="13" fill="#D2685C"/>';
+  return o+'</g></svg>';
+}
+(function(){
+  var s=$('#s-pair'),tabs=$('.tabs',s),box=$('.mp',s),cur=0,secret=null,btn=$('[data-do=mys]',s),shw=$('[data-do=rev]',s);
+  tabs.innerHTML=PAIRS.map(function(p){return'<button>'+p.t+'</button>'}).join('');
+  function side(x,l){return'<button class="card"><span>'+mouth(x[3])+'</span><span><span class="eyb">'+l+'</span><div class="w">'+x[0]+'</div><div class="ip">'+x[1]+'</div><div class="tip">'+x[2]+'</div></span></button>'}
+  function draw(k){cur=k;secret=null;$$('button',tabs).forEach(function(b,i){b.classList.toggle('on',i===k)});
+    box.innerHTML=side(PAIRS[k].a,'Word 1')+side(PAIRS[k].b,'Word 2');
+    $$('button',box).forEach(function(b,i){b.onclick=function(){speak(i?PAIRS[cur].b[0]:PAIRS[cur].a[0])}})}
+  $$('button',tabs).forEach(function(b,i){b.onclick=function(){draw(i)}});
+  btn.onclick=function(){$$('.hit',box).forEach(function(e){e.classList.remove('hit')});secret=Math.random()<.5?0:1;speak(secret?PAIRS[cur].b[0]:PAIRS[cur].a[0])};
+  shw.onclick=function(){if(secret!==null)$$('button',box)[secret].classList.add('hit')};
+  onReset(s,function(){draw(0)});draw(0);
+})();
+
+/* Repair challenge: one sentence per sound */
+(function(){
+  var s=$('#s-rep'),b=$$('.tabs button',s),o=$$('[data-sent]',s);
+  function draw(k){b.forEach(function(x,i){x.classList.toggle('on',i===k)});o.forEach(function(x,i){x.hidden=i!==k})}
+  b.forEach(function(x,i){x.onclick=function(){draw(i)}});onReset(s,function(){draw(0)});draw(0);
+})();
+
+/* Thought groups: tap between words to add a bar */
+(function(){
+  var s=$('#s-chunk');
+  $$('.g',s).forEach(function(g){g.onclick=function(){g.classList.toggle('on')}});
+  $$('[data-do=chk]',s).forEach(function(b){b.onclick=function(){$$('.chk',s).forEach(function(c){c.classList.toggle('show')})}});
+  onReset(s,function(){$$('.on',s).forEach(function(e){e.classList.remove('on')});$$('.chk',s).forEach(function(c){c.classList.remove('show')})});
+})();
+
+/* Last Part 1 question: compare recordings A and B */
+(function(){
+  var s=$('#s-cmp'),c=$('.cmp',s);
+  $$('[data-do=cmp]',s).forEach(function(b){b.onclick=function(){c.classList.toggle('show')}});
+  onReset(s,function(){c.classList.remove('show')});
+})();
+
+/* Part 2 count-up stopwatch (good zone 1:00–2:00) */
+(function(){
+  var s=$('#s-talk'),w=$('[data-stopwatch]',s),clock=$('.clock',w),bar=$('.bar i',w),st=$('.status',w),lab=$('.lab',w),t=0,iv=null;
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  function draw(){clock.textContent=fmt(t);bar.style.width=Math.min(100,t/120*100)+'%';
+    w.classList.toggle('good',t>=60&&t<=120);w.classList.toggle('over',t>120);
+    st.textContent=t>=120?'Time! Finish your sentence.':(t>=90?'Reflect: why did it matter?':'')}
+  w.toggle=function(){if(iv){clearInterval(iv);iv=null;lab.textContent='Paused · tap to continue';return}
+    lab.textContent='Speaking time · tap to pause';iv=setInterval(function(){t++;draw()},1000)};
+  w.reset=function(){clearInterval(iv);iv=null;t=0;lab.textContent='Speaking time · tap to start';draw()};
+  w.addEventListener('click',w.toggle);onReset(s,w.reset);w.reset();
+})();
+
+/* Exit ticket score */
+(function(){
+  var s=$('#s-exit'),n=$('.score span',s);
+  $$('.ck',s).forEach(function(c){c.addEventListener('deck-toggle',function(){n.textContent=$$('.ck.open',s).length})});
+})();
+
+/* Editable boxes: don't let typing trigger slide keys */
+$$('[contenteditable]').forEach(function(e){e.addEventListener('keydown',function(ev){ev.stopPropagation()})});
+
+/* ===========================================
+   DECK ENGINE: navigation, reveals, timers, notes, map, presenter
+   =========================================== */
+(function(){
+  var slides=$$('.slide'),cur=0;
+  var count=$('#count'),progress=$('#progress');
+  var notes=$('#notes'),notesText=$('#notesText'),notesTitle=$('#notesTitle'),map=$('#map'),pw=null;
+
+  /* Lesson map table */
+  function stageOf(i){var n=i+1;for(var k=0;k<STAGES.length;k++){var r=STAGES[k].s.split('–'),a=+r[0],b=+(r[1]||r[0]);if(n>=a&&n<=b)return k}return -1}
+  function mapHTML(){
+    var acc=0,cs=stageOf(cur);
+    return '<table><thead><tr><th>Stage</th><th>Slides</th><th>Min</th><th>Clock</th></tr></thead><tbody>'+STAGES.map(function(x,k){
+      var from=acc;acc+=x.m;return '<tr'+(k===cs?' class="cur"':'')+'><td>'+x.n+'</td><td>'+x.s+'</td><td>'+x.m+'</td><td>'+from+'–'+acc+'</td></tr>';
+    }).join('')+'</tbody><tfoot><tr><td>Total</td><td>1–'+slides.length+'</td><td>'+acc+'</td><td>0–'+acc+'</td></tr></tfoot></table>';
+  }
+
+  function presRender(){
+    if(!pw||pw.closed)return;
+    var s=slides[cur],nx=slides[cur+1];
+    pw.document.body.innerHTML='<style>body{font-family:"Be Vietnam Pro",system-ui,sans-serif;margin:24px;color:#1E201F;background:#FFFBEA}h1{font-size:22px;margin:0 0 4px}.nx{color:#5E6160;font-size:15px;margin-bottom:14px}pre{white-space:pre-wrap;font:16px/1.55 inherit;background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 6px 18px rgba(30,32,31,.08)}button{font:700 15px inherit;border:0;border-radius:999px;padding:10px 20px;margin-right:8px;background:#F6CC16;cursor:pointer}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:16px}td,th{padding:4px 8px;border-bottom:1px solid #EAECEB;text-align:left}tr.cur td{background:#FEF6DA;font-weight:700}</style>'+
+      '<button id="pp">‹ Prev</button><button id="pn">Next ›</button><h1 style="margin-top:14px">'+(cur+1)+' / '+slides.length+' · '+esc(s.dataset.label||'')+'</h1>'+
+      '<div class="nx">Next: '+(nx?esc(nx.dataset.label||''):'(end)')+'</div><pre>'+esc(s.dataset.notes||'')+'</pre>'+mapHTML();
+    pw.document.getElementById('pp').onclick=function(){show(cur-1)};
+    pw.document.getElementById('pn').onclick=function(){show(cur+1)};
+  }
+  function openPres(){pw=window.open('','l16presenter','width=760,height=900');if(pw){pw.document.title='Presenter · Lesson 16';presRender()}}
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    slides[cur].classList.remove('active','visible');
+    $$('.timer.run',slides[cur]).forEach(function(t){t.toggle()});
+    cur=i;
+    var s=slides[cur];
+    s.classList.add('active');
+    void s.offsetWidth; setTimeout(function(){if(slides[cur]===s)s.classList.add('visible')},30);
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    notesTitle.textContent=(cur+1)+' · '+(s.dataset.label||'');
+    notesText.textContent=s.dataset.notes||'';
+    $('#mapBody').innerHTML=mapHTML();
+    presRender();
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+
+  /* Reveal toggles: any .tap */
+  function toggle(el,force){
+    var open=typeof force==='boolean'?force:!el.classList.contains('open');
+    el.classList.toggle('open',open);
+    el.setAttribute('aria-pressed',open);
+    el.dispatchEvent(new Event('deck-toggle'));
+  }
+  $$('.tap').forEach(function(el){
+    el.setAttribute('aria-pressed','false');
+    el.addEventListener('click',function(e){if(e.target.isContentEditable&&el.classList.contains('open'))return;toggle(el)});
+  });
+
+  /* Countdown timers */
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  $$('.timer').forEach(function(t){
+    t.label=t.lastElementChild;
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){
+        t.left--;t.label.textContent=fmt(t.left);
+        if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done')}
+      },1000);
+    };
+    t.reset();
+    t.addEventListener('click',t.toggle);
+  });
+
+  function resetSlide(s){
+    $$('.tap',s).forEach(function(el){toggle(el,false)});
+    $$('.timer',s).forEach(function(t){t.reset()});
+    s.dispatchEvent(new Event('deck-reset'));
+  }
+
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key,s=slides[cur];
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=$$('.tap',s)[+k-1];if(t)toggle(t)}
+    else if(k==='r'||k==='R')resetSlide(s);
+    else if(k==='t'||k==='T'){var tm=$('.timer',s)||$('[data-stopwatch]',s);if(tm)tm.toggle()}
+    else if(k==='n'||k==='N')notes.hidden=!notes.hidden;
+    else if(k==='m'||k==='M')map.hidden=!map.hidden;
+    else if(k==='p'||k==='P')openPres();
+    else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  });
+
+  $('#prev').onclick=function(){show(cur-1)};
+  $('#next').onclick=function(){show(cur+1)};
+  $('#notesBtn').onclick=function(){notes.hidden=!notes.hidden};
+  $('#mapBtn').onclick=function(){map.hidden=!map.hidden};
+  $('#presBtn').onclick=openPres;
+
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,a,[contenteditable]')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+
+  var controls=$('#controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);wake();
+
+  /* teacher links open in a new tab; keep slide keys working */
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(start>0?start-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>
