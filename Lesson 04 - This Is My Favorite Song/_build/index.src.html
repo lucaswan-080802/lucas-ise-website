@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 04: This Is My Favorite Song! · ISE Knowledge Basic</title>
+<!-- ISE Knowledge Basic · Pre Get Up To Speed 1, Lesson 04 · Pre-intermediate · 60 min · up to 4 students.
+     Edit this file (_build/index.src.html), then run: python3 _build/build.py
+     Labels: "Textbook" = wording copied exactly from the book. "Teacher-created" = added for this class. -->
+<style>
+/* === FONTS (embedded by the build, so the deck works offline) === */
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;src:url(assets/BeVietnamPro-Medium.ttf)}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;src:url(assets/BeVietnamPro-Bold.ttf)}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;src:url(assets/BeVietnamPro-ExtraBold.ttf)}
+
+/* === ISE TOKENS (no blue or teal: ink + ISE yellow only) === */
+:root{
+  --y:#F6CC16;--y50:#FFFBEA;--y100:#FEF6DA;--y700:#B08C06;--gold-text:#7D6300;
+  --g50:#F4F5F5;--g100:#EAECEB;--g200:#DCDEDD;--g500:#747675;--g600:#5E6160;--g700:#454847;--g800:#2C2E2D;--ink:#1E201F;
+  --green:#2f7d49;--green50:#E4F3E8;--red:#D2483B;--red50:#FBEDEB;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.16,.84,.44,1);
+  --stage-bg:#1E201F;--slide-bg:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* === FIXED 16:9 STAGE (viewport-base) === */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck-controls,.progress,.notes{display:none!important}
+  .r{visibility:visible!important}
+  .hint{visibility:hidden}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* === SHARED COMPONENTS (1920×1080) === */
+body{font-family:var(--font);color:var(--ink);font-weight:500}
+b,strong{font-weight:800}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,textarea:focus-visible{outline:5px solid var(--y700);outline-offset:3px}
+.fr{position:absolute;inset:0;padding:40px 90px 56px;display:flex;flex-direction:column;gap:26px}
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-top:6px solid var(--ink);border-bottom:2px solid var(--ink);padding:10px 2px;font-size:24px;font-weight:700;flex:none}
+.mast b{font-size:26px}
+.mast span:last-child{text-align:right}
+.ink{--slide-bg:var(--ink);color:#fff}
+.ink .mast{border-color:#fff}
+.head{display:flex;align-items:center;justify-content:space-between;gap:40px;flex:none}
+.t{font-size:80px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.t.s{font-size:62px}
+.t em{font-style:normal;color:var(--y700)}
+.ink .t em{color:var(--y)}
+.src{display:inline-block;font-size:24px;font-weight:700;color:var(--g700);background:var(--g50);border-radius:999px;padding:8px 24px;line-height:1.3}
+.src.book{background:var(--y)}
+.card{background:#fff;color:var(--ink);border:2px solid var(--g100);border-radius:30px;box-shadow:0 10px 26px rgba(30,32,31,.07)}
+.grow{flex:1;min-height:0}
+.disc{width:68px;height:68px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center;font-size:34px;font-weight:800;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:28px;font-weight:700;background:#fff;color:var(--ink);border:3px solid var(--g200);border-radius:999px;padding:10px 28px;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.yel,.btn[aria-pressed=true]{background:var(--y);border-color:var(--y)}
+.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hl{background:var(--y);color:var(--ink);padding:0 .18em;border-radius:.18em}
+.blank{display:inline-block;width:420px;border-bottom:6px solid currentColor;vertical-align:-6px;margin:0 8px}
+.sticker{position:absolute;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none}
+/* Reveals: keep their space, so nothing jumps */
+.r{visibility:hidden}
+.r.on{visibility:visible;animation:rise .28s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+/* Pictures: text fallback sits under the image */
+.pic{position:relative;overflow:hidden;background:var(--y100);display:grid;place-items:center;min-width:0;min-height:0}
+.pic .fb{font-size:34px;font-weight:700;text-align:center;padding:24px;color:var(--ink)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic .cr{position:absolute;right:0;bottom:0;background:rgba(30,32,31,.86);color:#fff;font-size:20px;font-weight:500;padding:5px 14px;border-radius:12px 0 0 0;z-index:2}
+/* Timer and score */
+.timer{font-size:42px;font-weight:800;background:var(--ink);color:#fff;border-radius:999px;padding:8px 36px;font-variant-numeric:tabular-nums;min-width:190px;text-align:center;flex:none}
+.ink .timer{background:#fff;color:var(--ink)}
+.timer.run,.ink .timer.run{background:var(--y);color:var(--ink)}
+.timer.done,.ink .timer.done{background:var(--red);color:#fff}
+.score{display:flex;gap:20px;flex:none}
+.team{display:flex;align-items:center;gap:12px;background:var(--g50);color:var(--ink);border-radius:999px;padding:8px 12px 8px 28px;font-size:28px;font-weight:700}
+.team output{font-size:44px;font-weight:800;min-width:56px;text-align:center;line-height:1;font-variant-numeric:tabular-nums}
+.team button{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:34px;font-weight:800;line-height:1}
+.team button.plus{background:var(--y)}
+
+.src.tc{background:#fff;border:3px solid var(--g200)}
+.ink .src.tc{color:var(--ink)}
+.src{font-size:26px;white-space:nowrap}
+.tl{font-size:28px;font-weight:700}
+.lead{font-size:40px;font-weight:700;line-height:1.35;color:var(--g700);flex:none}
+.ans{display:block;font-size:38px;font-weight:800;color:var(--gold-text);line-height:1.3}
+.stack{display:flex;flex-direction:column;gap:22px;min-height:0}
+/* Stress: plain first, highlighted on → */
+.st{padding:0 .1em;border-radius:.16em}
+.st.on{text-transform:uppercase;font-weight:800;border-bottom:8px solid var(--y)}
+.st.nuc.on{background:var(--y);border-bottom:0}
+@media print{.st{text-transform:uppercase;font-weight:800;background:var(--y)}}
+.sup{display:none}
+.helpon .sup{display:block}
+
+/* === COVER === */
+.cover{--slide-bg:var(--y50)}
+.cover .logo{position:absolute;left:90px;top:60px;height:92px}
+.cover .ct{position:absolute;left:90px;top:236px;width:960px}
+.cover .lv{font-size:30px;font-weight:700;margin-bottom:24px}
+.cover h1{font-size:136px;line-height:1.04;font-weight:800;letter-spacing:-.03em}
+.cover h1 em{font-style:normal;color:var(--y700)}
+.cover .q{font-size:50px;line-height:1.32;color:var(--g700);margin-top:36px;max-width:820px}
+.cpanel{position:absolute;right:0;top:0;width:800px;height:1080px;background:var(--y);padding:40px 40px 40px 40px;display:grid}
+.cpanel .pic{border-radius:30px}
+
+/* === OBJECTIVES === */
+.obj{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.obj .card{display:flex;align-items:center;gap:34px;padding:30px 44px;font-size:50px;font-weight:700;line-height:1.25}
+
+/* === FOUR CORNERS === */
+.corners{position:absolute;inset:130px 60px 50px}
+.corners h3{position:absolute;width:470px;height:210px;border-radius:30px;display:grid;place-items:center;font-size:60px;font-weight:800;background:var(--g800);color:#fff;text-align:center;line-height:1.1}
+.corners h3:nth-of-type(1){left:0;top:0;background:var(--y);color:var(--ink)}
+.corners h3:nth-of-type(2){right:0;top:0;background:var(--y100);color:var(--ink)}
+.corners h3:nth-of-type(3){left:0;bottom:0;background:var(--g700)}
+.corners h3:nth-of-type(4){right:0;bottom:0;background:var(--red)}
+.mid{position:absolute;left:110px;right:110px;top:242px;bottom:242px;background:#fff;color:var(--ink);border-radius:36px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:20px 50px}
+.mid .p{font-size:84px;font-weight:800;line-height:1.12;letter-spacing:-.02em}
+.mid .i{font-size:40px;font-weight:700;color:var(--g600)}
+.midtop,.midbot{position:absolute;left:500px;right:500px;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.midtop{top:0}.midbot{bottom:0}
+.midbot p{font-size:36px;font-weight:700;line-height:1.35}
+
+/* === DIALOGUE === */
+.dl{display:grid;grid-template-columns:470px 1fr;gap:50px}
+.dl .side{display:flex;flex-direction:column;gap:24px;min-height:0}
+.dl .side .pic{flex:1;border-radius:30px}
+.dl .side p{background:var(--y50);border-radius:26px;padding:22px 30px;font-size:40px;font-weight:800;line-height:1.3}
+.chat{display:flex;flex-direction:column;justify-content:space-between}
+.ln{display:flex;align-items:center;gap:18px;align-self:flex-start}
+.ln .who{font-size:28px;font-weight:800;width:140px;text-align:right}
+.ln p{font-size:40px;font-weight:700;line-height:1.3;border-radius:34px 34px 34px 6px;padding:15px 34px;background:var(--y)}
+.ln.s{align-self:flex-end;flex-direction:row-reverse}
+.ln.s .who{text-align:left;width:80px}
+.ln.s p{background:var(--ink);color:#fff;border-radius:34px 34px 6px 34px}
+.ln .gapb{display:grid;background:#fff!important;border:4px dashed var(--g500);color:var(--ink)!important;padding:11px 30px;font-size:40px;font-weight:700;line-height:1.3;border-radius:34px;text-align:left}
+.gapb>*{grid-area:1/1}
+.gapb .hint{color:var(--g600)}
+.gapb:has(.r.on) .hint{visibility:hidden}
+.gapb:has(.r.on){border:4px solid var(--y)}
+.wide .ln p,.wide .ln .gapb{font-size:44px}
+
+/* === QUESTIONS === */
+.qa{display:flex;align-items:center;gap:34px;padding:22px 44px;flex:1;width:100%}
+.qa p{font-size:50px;font-weight:700;line-height:1.25}
+.qa .ans{font-size:44px;margin-top:8px}
+
+/* === NOTICE === */
+.ntc{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:24px}
+.ntc .card{padding:24px 40px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.ntc h3{font-size:32px;font-weight:800;color:var(--gold-text)}
+.ntc button{font-size:43px;font-weight:700;line-height:1.3;width:fit-content}
+.ntc button span{border-bottom:8px solid transparent}
+.ntc button[aria-pressed=true] span{border-color:var(--y);background:var(--y100)}
+
+/* === ADJECTIVE BOARD === */
+.bank{display:flex;gap:12px;justify-content:space-between;flex:none}
+.bank span{font-size:33px;font-weight:800;background:var(--y100);border-radius:999px;padding:8px 26px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:14px}
+.tile{display:flex;flex-direction:column;overflow:hidden;width:100%;min-height:0}
+.tile .pic{flex:1;width:100%}
+.tile p{font-size:28px;letter-spacing:-.025em;font-weight:700;line-height:1.3;padding:10px 10px 14px;width:100%;text-align:center;white-space:nowrap}
+.tile .g{display:inline-block;border-bottom:4px solid var(--ink);line-height:1.1}
+.tile .g .r{font-weight:800;color:var(--gold-text)}
+
+/* === WORD CARDS === */
+.voc .art{position:absolute;left:0;top:0;width:860px;height:1080px;display:grid;background:var(--y)}
+.vb{position:absolute;left:860px;right:0;top:0;bottom:0;padding:40px 80px 50px 66px;display:flex;flex-direction:column;gap:24px}
+.vb .top{display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;color:var(--g600)}
+.vw{font-size:128px;line-height:1.04;font-weight:800;letter-spacing:-.03em}
+.ipa{display:flex;align-items:center;gap:10px 26px;font-size:38px;color:var(--g700)}
+.stress{font-weight:700;color:var(--ink)}.stress b{background:var(--y);border-radius:8px;padding:0 8px}
+.mean{font-size:46px;font-weight:700;line-height:1.28}
+.mean small{display:block;font-size:34px;font-weight:500;color:var(--g600);margin-top:4px}
+.ex{background:var(--y50);border-radius:24px;padding:20px 32px;font-size:44px;font-weight:700;line-height:1.35}
+.col{font-size:36px;font-weight:700;line-height:1.4;color:var(--g700)}
+.ccq{border:4px solid var(--ink);border-radius:24px;padding:18px 32px;margin-top:auto}
+.ccq div{display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:36px;font-weight:700;line-height:1.35}
+.ccq div+div{margin-top:8px}
+.ccq .ans{font-size:34px;text-align:right}
+
+/* === PATTERNS === */
+.pat{display:flex;flex-direction:column;gap:16px}
+.pr{flex:1;display:grid;grid-template-columns:860px 1fr;gap:30px;align-items:center;padding:8px 36px;width:100%;min-height:0}
+.pr h3{font-size:39px;font-weight:800;line-height:1.25}
+.pr h3 i{font-style:normal;white-space:nowrap;background:var(--y);border-radius:.18em;padding:0 .16em}
+.pr p{font-size:38px;font-weight:700;line-height:1.3}
+.pr .sup{font-size:29px;font-weight:700;color:var(--gold-text);line-height:1.3}
+
+/* === SENTENCE BUILDING === */
+.sb{display:flex;align-items:center;gap:30px;padding:10px 44px;flex:1;width:100%}
+.sb .no{font-size:60px;font-weight:800;color:var(--y700);width:70px;flex:none}
+.sb p{font-size:47px;font-weight:700;line-height:1.3}
+.sb .blank{width:300px}
+.sb .ans{font-size:34px;margin-top:4px}
+
+/* === PRONUNCIATION === */
+.pron{display:grid;grid-template-columns:1fr 1.2fr;gap:26px;grid-template-rows:50px 1fr 1fr}
+.pron h3{font-size:36px;font-weight:800}
+.pron .card{display:flex;align-items:center;padding:20px 48px;font-size:58px;font-weight:700;line-height:1.3}
+.pron .card.n{background:var(--g50);box-shadow:none;color:var(--g700);font-weight:500}
+.into{display:grid;grid-template-columns:1fr 470px;align-items:center;gap:40px;flex:1;padding:16px 50px}
+.into p{font-size:60px;font-weight:700;line-height:1.35}
+.into div{display:flex;align-items:center;gap:24px;font-size:34px;font-weight:700;line-height:1.3}
+.into svg{width:120px;height:90px;flex:none}
+
+/* === GUIDED ROLE-PLAY === */
+.gd{display:grid;grid-template-columns:560px 1fr;gap:40px}
+.sits{display:grid;grid-template-rows:1fr 1fr;gap:22px;min-height:0}
+.sit{display:flex;flex-direction:column;overflow:hidden;width:100%;min-height:0;border:8px solid var(--g100);border-radius:30px;background:#fff}
+.sit .pic{flex:1;width:100%}
+.sit h3{font-size:40px;font-weight:800;padding:8px 24px 0;line-height:1.3}
+.sit p{font-size:29px;font-weight:700;padding:0 24px 12px;line-height:1.3}
+.sit[aria-pressed=true]{border-color:var(--y);background:var(--y)}
+.fr2{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.fl{display:flex;align-items:center;gap:24px}
+.fl .disc{width:60px;height:60px;font-size:32px}
+.fl.b .disc{background:var(--ink);color:#fff}
+.fl p{font-size:42px;font-weight:700;line-height:1.35;background:var(--y100);border-radius:28px;padding:14px 32px}
+.fl.b p{background:var(--g50)}
+.fl .blank{width:165px;border-bottom-width:5px}
+.wh{min-height:112px;border:3px dashed var(--g500);border-radius:24px;padding:12px 28px;font-size:30px;font-weight:700;line-height:1.4;visibility:hidden}
+.helpon .wh{visibility:visible}
+
+/* === STORY BOARD === */
+.sty{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.sty .card{position:relative;overflow:hidden}
+.sty h3{position:absolute;left:24px;bottom:20px;background:var(--y);border-radius:999px;padding:6px 26px;font-size:30px;font-weight:800;z-index:4}
+.sty img{position:absolute}
+.bub{position:absolute;background:#fff;border:5px solid var(--ink);border-radius:30px;padding:14px 26px;font-size:38px;font-weight:700;line-height:1.25;display:grid;place-items:center;z-index:3}
+.bub::after{content:"";position:absolute;bottom:-35px;left:var(--tx,50%);width:30px;height:35px;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%)}
+
+/* === SPEAKING PATTERNS === */
+.spk{display:flex;flex-direction:column;gap:22px}
+.sp{flex:1;display:grid;grid-template-columns:660px 1fr;align-items:center;overflow:hidden}
+.sp>h3{background:var(--y);align-self:stretch;display:flex;align-items:center;padding:0 36px;white-space:nowrap;font-size:45px;font-weight:800;line-height:1.2}
+.sp>div{padding:10px 44px}
+.sp p{font-size:50px;font-weight:700;line-height:1.35}
+.sp u{text-decoration-thickness:6px;text-underline-offset:10px;text-decoration-color:var(--y700)}
+.sp small{font-size:27px;font-weight:700;color:var(--g600)}
+.sp .sup{font-size:32px;font-weight:700;color:var(--gold-text)}
+
+/* === CHALLENGE === */
+.chl .art{position:absolute;left:0;top:0;width:860px;height:1080px;display:grid;grid-template-rows:1.25fr 1fr;gap:14px;background:var(--y)}
+.chl .vb{gap:22px}
+.chl .sc{font-size:36px;font-weight:700;line-height:1.4;background:var(--y50);border-radius:26px;padding:22px 32px}
+.chl li{list-style:none;display:flex;align-items:center;gap:22px;font-size:38px;font-weight:700;line-height:1.3;flex:1}
+.chl ul{display:flex;flex-direction:column;flex:1}
+.chl li .disc{width:54px;height:54px;font-size:28px}
+.roles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:26px}
+.role{display:flex;flex-direction:column;justify-content:center;gap:12px;background:#fff;color:var(--ink);border-radius:32px;padding:26px 44px;width:100%}
+.role h3{font-size:44px;font-weight:800;display:flex;align-items:center;gap:20px}
+.role p{font-size:39px;font-weight:700;line-height:1.35}
+.role[aria-pressed=false]{background:var(--g800);color:#fff}
+.role[aria-pressed=false] p{visibility:hidden}
+.use{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:20px 28px}
+.use .card{padding:8px 40px;display:flex;flex-direction:column;justify-content:center}
+.use small{font-size:26px;font-weight:700;color:var(--g600)}
+.use p{font-size:47px;font-weight:800;line-height:1.25}
+.use .ck{background:var(--y50);border-color:var(--y)}
+.use .ck p{font-size:33px;font-weight:700;line-height:1.35}
+.hideon .card:not(.ck){visibility:hidden}
+
+/* === EXIT AND HOMEWORK === */
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:34px}
+.exit{display:flex;align-items:center;gap:30px;padding:20px 40px;flex:1}
+.exit p{font-size:48px;font-weight:700;line-height:1.4}
+.exit .blank{width:230px}
+.self{background:var(--y50);border-radius:30px;padding:30px 38px;display:flex;flex-direction:column;gap:8px}
+.self h3{font-size:40px;font-weight:800}
+.chk{display:flex;align-items:center;gap:26px;width:100%;flex:1;font-size:39px;font-weight:700;line-height:1.28;border-top:3px solid var(--y)}
+.chk i{width:60px;height:60px;border:4px solid var(--ink);border-radius:16px;flex:none;background:#fff;display:grid;place-items:center}
+.chk[aria-pressed=true] i{background:var(--ink)}
+.chk[aria-pressed=true] i::after{content:"";width:14px;height:28px;border:solid var(--y);border-width:0 7px 7px 0;transform:translateY(-3px) rotate(45deg)}
+.hw .card{display:grid;grid-template-columns:250px 1fr auto;align-items:center;gap:36px;padding:20px 46px;flex:1}
+.hw .card b{font-size:56px;white-space:nowrap}
+.hw p{font-size:42px;font-weight:700;line-height:1.35}
+
+/* === PRESENTER CHROME === */
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--y);z-index:900}
+.deck-controls{display:flex;align-items:center;gap:4px;background:rgba(30,32,31,.94);color:#fff;font-size:15px;font-weight:700;padding:6px 10px;border-radius:999px;transition:opacity .25s;white-space:nowrap}
+.deck-controls.idle{opacity:0;pointer-events:none}
+.deck-controls:focus-within{opacity:1;pointer-events:auto}
+.deck-controls button{min-height:40px;padding:0 13px;border-radius:999px}
+.deck-controls button:hover{background:rgba(255,255,255,.16)}
+.deck-controls output{min-width:66px;text-align:center}
+.notes{position:fixed;left:20px;bottom:84px;width:min(620px,calc(100vw - 40px));max-height:70vh;overflow:auto;background:#fff;color:var(--ink);font-size:17px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002;white-space:pre-line}
+.notes b{display:block;margin-bottom:6px}
+[hidden]{display:none!important}
+
+</style>
+</head>
+<body>
+<div class="deck-viewport"><main class="deck-stage" id="stage"></main></div>
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button data-k="prev">Back</button><output id="count"></output>
+  <button data-k="next">Next</button><button data-k="skip">Skip slide</button><button data-k="all">Show all</button>
+  <button data-k="notes">Notes</button><button data-k="presenter">Notes window</button><button data-k="full">Full screen</button>
+</div>
+<aside class="notes" id="notes" hidden></aside>
+
+<script>
+var EMBED={};
+/* === HELPERS === */
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function pic(f,alt,css){return '<figure class="pic"><span class="fb">'+esc(alt)+'</span><img src="'+(EMBED[f]||'img/'+f)+'" alt="'+esc(alt)+'"'+(css?' style="'+css+'"':'')+' onerror="this.remove()"></figure>'}
+function mast(stage,time){return '<div class="mast"><span>'+stage+'</span><b>This Is My Favorite Song!</b><span>'+time+'</span></div>'}
+function timer(id,sec,label){return '<span class="tl">'+(label||'')+'</span><button class="timer" data-timer="'+id+'" data-sec="'+sec+'" aria-label="Start or pause the timer"></button>'}
+function book(p){return '<span class="src book">Textbook p. '+p+'</span>'}
+var TC='<span class="src tc">Teacher-created practice</span>',BL='<span class="blank"></span>';
+function head(t,right){return '<div class="head"><h2 class="t s">'+t+'</h2><div class="row" style="flex-wrap:nowrap">'+(right||'')+'</div></div>'}
+/* Teacher notes: the same six parts on every slide */
+function N(time,source,teacher,students,answers,help,next){return 'TIME: '+time+'\nSOURCE: '+source+'\n\nTEACHER: '+teacher+'\n\nSTUDENTS: '+students+'\n\nANSWERS: '+answers+'\n\nSUPPORT / STRETCH: '+help+'\n\nNEXT: '+next}
+
+/* === SLIDES === */
+var SL=[];
+function S(label,cls,html,notes){SL.push('<section class="slide '+cls+'" data-label="'+esc(label)+'" data-notes="'+esc(notes)+'">'+html+'</section>')}
+function F(label,cls,html,notes){S(label,cls,'<div class="fr">'+html+'</div>',notes)}
+
+S('Title','cover','<img class="logo" src="assets/logo-ise-lockup.png" alt="I Study English"><div class="ct"><p class="lv">Knowledge Basic · Lesson 04</p><h1>This Is My <em>Favorite</em> Song!</h1><p class="q">Talking About Likes, Dislikes &amp; Preferences</p></div><img class="sticker" src="assets/khang-01-go-khang.png" alt="" style="left:90px;bottom:40px;height:180px"><div class="cpanel">'+pic('karaoke.jpg','Friends dancing to music at a party','object-position:62% 50%')+'</div>',
+ N('0:00–0:20 (Stage 1 is 0:00–6:00)','Lesson title from the textbook, p. 26. Subtitle and photo are teacher-created.',
+ 'Point at the photo. “They’re at a housewarming party. What song is playing? Do they like it?” Link back: “Last time we went to Jane’s housewarming party. Today we give our opinions at one.”',
+ 'Give one or two quick guesses.','Open. “They love the song!”','Weaker: Do they like it, yes or no? Stronger: How do you know?','“Here is what you can do at the end of today.”')+
+ '\n\nKEYS: → or Space shows the next item, then moves on. Shift + → skips the rest of a slide. ← goes back. A shows everything. N notes. P notes in a separate window, so students do not see them. F full screen.\n\nLESSON MAP: Four Corners 6 · Dialogue 9 · Adjectives 7 · Pronunciation 4 · Guided role-play 6 · Story Board and patterns 8 · Pronunciation 4 · Housewarming Challenge 13 · Exit ticket 3 = 60 minutes.');
+
+F('Learning objectives','',mast('Today','60 min')+'<h2 class="t">Today, I can…</h2><div class="obj grow">'+['Talk about things I like and dislike.','Use adjectives to describe my preferences.','Ask and respond to opinions.','Talk about a housewarming party naturally.'].map(function(x,i){return '<div class="card"><span class="disc">'+(i+1)+'</span>'+x+'</div>'}).join('')+'</div>',
+ N('0:20–1:00','Teacher-created, based on the two objectives on textbook p. 26.','Read quickly. Point to number 4: “This is our big challenge at the end.”','Listen. Choose the one they want most.','None needed.','Check “preference”: the thing you like more.','“Stand up! Show me what you like.”'));
+
+var CORN=['Living next to a busy street.','Moving furniture around.','Inviting neighbors over.','Listening to loud music.','Cooking for a housewarming party.','Watching movies with friends.'];
+S('Four Corners: My Preferences','ink s-cor','<div class="fr" style="bottom:auto">'+mast('Four Corners: My Preferences','6 min')+'</div><div class="corners"><h3>LOVE IT</h3><h3>LIKE IT</h3><h3>DON’T LIKE IT</h3><h3>HATE IT</h3><div class="midtop"><div class="row">'+timer('cor',300)+'<button class="btn" data-do="mix">Mix the order</button></div>'+TC+'</div><div class="mid"><p class="p" data-p></p><p class="i" data-i></p></div><div class="midbot"><p>“I <span class="hl">don’t like</span> living near a busy street <span class="hl">because</span> it’s noisy.”</p></div></div>',
+ N('1:00–6:00','Teacher-created. Reviews A New Neighborhood, Where Can I Put This? and Housewarming Party.',
+ '“Imagine you’ve moved into a new neighborhood. Show me how you feel!” Model one gesture for each corner; students copy. Then press → for each prompt (about 40 seconds each). “Mix the order” shuffles them. Small room: point at the screen or hold up a card.',
+ 'Move, point or hold up a card. Tell a partner why.','“I don’t like living near a busy street because it’s noisy.” “I love inviting neighbors over because it’s fun.” “I hate moving furniture because it’s heavy.”\nListen for: after like / love / hate, students keep the -ing.',
+ 'CHECK: can each student say one preference and one reason? If not, model “I like ___ because it’s ___.” Stronger: ask “What about you?”','“We know what we like. But how can we describe our opinions more clearly?”')+'\n\nPROMPTS\n'+CORN.map(function(c,i){return (i+1)+'. '+c}).join('\n'));
+
+var DLG=['What did you think of the movie?','I loved it. I thought it was great!','It was such a fun movie.','The ending was a big surprise. It was so exciting.','I thought so, too.','I think it is my new favorite movie.','Did you enjoy the main actor’s performance?','I thought he was amazing!'];
+function ln(i,inner){return '<div class="ln '+(i%2?'s':'m')+'"><span class="who">'+(i%2?'Sam':'Marianne')+'</span>'+inner+'</div>'}
+F('Dialogue: At the Movies','',mast('Dialogue Practice','9 min')+head('At the movies',book(28))+'<div class="dl grow"><div class="side">'+pic('cinema.jpg','People watching a movie at the cinema')+'<p>Listen first.<br>Did Sam like the movie?</p></div><div class="chat">'+DLG.map(function(x,i){return ln(i,'<p>'+x+'</p>').replace('class="ln','class="r ln')}).join('')+'</div></div>',
+ N('6:00–8:00','ORIGINAL TEXTBOOK DIALOGUE, p. 28. Wording unchanged. The heading, photo and listening question are teacher-created.',
+ 'Keep the lines hidden. Read the dialogue aloud from the book, changing your voice for Sam. Ask: “Did Sam like the movie?” Then press → line by line (or A for all) while two students read the parts.',
+ 'First listen without reading. Then read in pairs.','Yes. He loved it.','Weaker: thumbs up or down while listening. Stronger: “Which words tell you?” (loved, great, exciting, favorite, amazing)','“Now let’s look at the details.”'));
+
+F('Comprehension questions','',mast('Dialogue Practice','9 min')+head('Comprehension questions',book(28))+'<div class="stack grow">'+[['What were Sam and Marianne doing?','They were talking about a movie.'],['What did Sam think of the movie?','He loved it. He thought it was great.'],['How was the movie’s ending? What genre do you think the movie was?','It was a big surprise, and so exciting. Genre: your idea!']].map(function(x,i){return '<button class="card qa" data-tap><span class="disc">'+(i+1)+'</span><p>'+x[0]+'<span class="ans r">'+x[1]+'</span></p></button>'}).join('')+'</div>',
+ N('8:00–10:00','ORIGINAL TEXTBOOK QUESTIONS, p. 28. Answers are suggestions.','One minute in pairs, then check. Press → or tap a question to show a suggested answer.','Ask and answer in pairs. Go back (←) to check the dialogue.',
+ '1 They were discussing a movie they had watched. 2 Sam loved it. 3 The ending was a surprise and exciting. The genre is open: action, thriller, mystery, even comedy.','Weaker: give two choices for the genre. Stronger: “Why do you think it’s a thriller?”','“Sam and Marianne use some very useful phrases. Let’s find them.”'));
+
+F('Notice the language','',mast('Dialogue Practice','9 min')+head('Notice the language','<span class="src book">Phrases from the dialogue, p. 28</span>')+'<p class="lead">Underline two expressions you could use at a party.</p><div class="ntc grow">'+[['Asking',['What did you think of the movie?','Did you enjoy the main actor’s performance?']],['Positive opinions',['I loved it.','I thought it was great!']],['Describing',['It was such a fun movie.','It was so exciting.']],['Agreement',['I thought so, too.']]].map(function(g){return '<div class="card"><h3>'+g[0]+'</h3>'+g[1].map(function(x){return '<button data-press aria-pressed="false"><span>'+x+'</span></button>'}).join('')+'</div>'}).join('')+'</div>',
+ N('10:00–13:00','Exact phrases from the textbook dialogue, p. 28. The four groups are teacher-created.','Students underline in the book first (1 min). Then tap a phrase on screen to underline it. Ask: “Where could you say this at a party?”','Choose two phrases. Say each one about a party.',
+ 'Any two. “I loved it.” (the food) “Did you enjoy the main actor’s performance?” → “Did you enjoy the music?”','Form check: such a fun MOVIE (noun), so EXCITING (no noun). Stronger: change both questions for a party.','“Close your books. How much can you remember?”'));
+
+var HID={0:'What did…',1:'I loved…',4:'I thought…',6:'Did you enjoy…'};
+F('Say it from memory','wide',mast('Dialogue Practice','9 min')+head('Say it from memory',book(28)+timer('mem',120))+'<div class="chat grow">'+DLG.map(function(x,i){return ln(i,HID[i]?'<button class="gapb" data-tap><span class="hint">'+HID[i]+'</span><span class="r">'+x+'</span></button>':'<p>'+x+'</p>')}).join('')+'</div>',
+ N('13:00–15:00','ORIGINAL TEXTBOOK DIALOGUE, p. 28, with four lines hidden.','Books closed. Pairs say the whole dialogue and remember the missing lines. Then press → or tap a line to check.','Perform the dialogue in pairs, then swap roles.',DLG[0]+' / '+DLG[1]+' / '+DLG[4]+' / '+DLG[6],'Weaker: show two lines first. Stronger: look away from the screen.','“Sam doesn’t simply say ‘good’. He uses adjectives to make his opinion more interesting.”'));
+
+/* word, picture, position, example with [word], IPA, stress, meaning, Vietnamese, use, [[question, answer]], note */
+var VOC=[
+ ['great','great.jpg','58% 50%','The party was [great].','/ɡreɪt/','<b>GREAT</b>','Very good.','tuyệt, rất hay','a great party · a great idea · It was great!',[['Is “great” good or very good?','Very good.'],['Can a movie be great?','Yes.']],'Works for almost anything: people, food, music, weather.'],
+ ['amazing','amazing.jpg','50% 50%','The food was [amazing].','/əˈmeɪzɪŋ/','a-<b>MA</b>-zing','Extremely good.','tuyệt vời, đáng kinh ngạc','an amazing performance · so amazing',[['Is it stronger than “good”?','Yes.'],['Say “very amazing”?','No. Say “so amazing”.']],'In the dialogue: “I thought he was amazing!” Note AN amazing meal.'],
+ ['wonderful','wonderful.jpg','30% 50%','We had a [wonderful] evening.','/ˈwʌndərfl/','<b>WON</b>-der-ful','Very good, and it makes you happy.','tuyệt vời','have a wonderful time',[['Were they happy that evening?','Yes.'],['Did they want to go home early?','No.']],'The textbook (p. 27) has: “I had a wonderful time last night.”'],
+ ['delicious','delicious.jpg','45% 50%','The soup was [delicious].','/dɪˈlɪʃəs/','de-<b>LI</b>-cious','It tastes very good.','ngon','delicious soup · a delicious meal',[['Can “delicious” describe a movie?','No, not normally.'],['Can it describe a cake?','Yes.']],'Only for food and drinks. Vietnamese “ngon” is wider, so check this one.'],
+ ['spicy','spicy.jpg','50% 50%','This curry is [spicy].','/ˈspaɪsi/','<b>SPI</b>-cy','It has a strong, hot taste.','cay','spicy food · too spicy for me',[['Is there chili in it?','Yes.'],['Is hot coffee spicy?','No.']],'“Hot” has two meanings: nóng and cay. “Spicy” is only cay.'],
+ ['sweet','sweet.jpg','45% 50%','This cake is [sweet].','/swiːt/','<b>SWEET</b>','It tastes like sugar.','ngọt','a sweet cake · too sweet',[['Is there a lot of sugar?','Yes.'],['Is a lemon sweet?','No.']],'“Too sweet” is a useful polite dislike at a party.'],
+ ['scary','scary.jpg','52% 50%','The movie was [scary].','/ˈskeri/','<b>SCA</b>-ry','It makes you feel afraid.','đáng sợ','a scary movie · I was scared.',[['Does “scary” mean funny?','No.'],['The movie is scary. How do I feel?','Scared.']],'Common mistake: “I am scary.” (I make people afraid!) → “I am scared.”'],
+ ['impressive','impressive.jpg','50% 50%','Your apartment is [impressive].','/ɪmˈpresɪv/','im-<b>PRES</b>-sive','It is so good that people say “Wow!”','ấn tượng','an impressive view · I’m impressed by…',[['Do guests say “Wow!”?','Yes.'],['Is it a boring apartment?','No.']],'Link to Lesson 03: “I’m impressed by the view.” The photo shows a home with a river and bridge view.']
+];
+function hl(s){return s.replace(/\[(.+?)\]/,'<span class="hl">$1</span>')}
+F('Adjective board','s-board',mast('Describing preferences','7 min')+head('Which adjective fits?','<button class="btn" data-go="s-pat">Skip the word cards</button>'+TC)+'<div class="bank">'+[6,3,0,7,5,1,4,2].map(function(i){return '<span>'+VOC[i][0]+'</span>'}).join('')+'</div><div class="tiles grow">'+VOC.map(function(v,i){return '<button class="card tile" data-word="'+i+'">'+pic(v[1],v[0]==='impressive'?'A modern apartment':'Picture '+(i+1),'object-position:'+v[2])+'<p>'+v[3].replace(/\[(.+?)\]/,'<span class="g"><span class="r">$1</span></span>')+'</p></button>'}).join('')+'</div>',
+ N('15:00–16:00','Teacher-created board. The adjectives come from the textbook: Grammar Note p. 27, and “amazing” from the dialogue p. 28.','Point at a picture and read the sentence with a pause. Students choose the adjective. Tap a picture to show its word; tap it again to open its word card.','Say the adjective, then the whole sentence.',
+ VOC.map(function(v){return v[3].replace(/[\[\]]/g,'')}).join(' ')+'\nGreat, amazing and wonderful can swap in most sentences: accept them. (“A ___ evening” cannot take “amazing”: AN amazing evening.)','Weaker: give two choices. Stronger: cover the word bank.','Open only the three or four words students were not sure about (until 17:30). Then “Skip the word cards”.'));
+
+VOC.forEach(function(v,i){
+ S('Word card: '+v[0],'voc s-w'+i,'<div class="art">'+pic(v[1],v[0],'object-position:'+v[2])+'</div><div class="vb"><div class="top"><span>Word '+(i+1)+' of 8</span><span class="row"><button class="btn" data-go="s-board">All words</button><button class="btn" data-go="s-pat">Skip</button></span></div><p class="ex r">'+hl(v[3])+'</p><div class="r" data-g="w"><h2 class="vw">'+v[0]+'</h2></div><div class="ipa r" data-g="w"><span>'+v[4]+'</span><span class="stress">'+v[5]+'</span><button class="btn" data-say="'+v[0]+'">Listen</button></div><p class="mean r">'+v[6]+'<small>'+v[7]+'</small></p><p class="col r" data-g="c">'+v[8]+'</p><div class="ccq r" data-g="c">'+v[9].map(function(q){return '<div>'+q[0]+'<span class="ans r">'+q[1]+'</span></div>'}).join('')+'</div></div>',
+ N('16:00–17:30 for all the cards you open, about 25 seconds each','Teacher-created card and example.'+(i===2?' The phrase “a wonderful time” is in the textbook, p. 27.':''),'Picture first: “What can you see?” Press → for the example, the word, the meaning, then the questions. Elicit the meaning from the example before you show it.','Guess the meaning, repeat the word, answer the questions.',
+ v[9].map(function(q){return q[0]+' '+q[1]}).join(' / '),v[10]+' Stronger: make a true sentence with “'+v[0]+'”.',i<7?'“All words” goes back to the board. “Skip” goes to the sentence patterns.':'“We have the words. Now let’s build sentences.”'));
+});
+
+F('Sentence patterns','s-pat',mast('Describing preferences','7 min')+head('Sentence patterns','<button class="btn" data-tog="helpon" aria-pressed="false">Word help</button>'+TC)+'<div class="pat grow">'+[
+ ['I like / love / enjoy + <i>noun</i> or <i>verb-ing</i>','I enjoy <span class="hl">cooking</span> for friends.','music · spicy food · dancing · watching movies'],
+ ['I don’t like / dislike + <i>noun</i> or <i>verb-ing</i>','I dislike <span class="hl">loud music</span>.','busy streets · sweet cakes · moving furniture'],
+ ['It’s + <i>adjective</i>','It’s <span class="hl">spicy</span>.','sweet · great · scary · noisy · quiet'],
+ ['I thought it was + <i>adjective</i>','I thought it was <span class="hl">wonderful</span>.','amazing · delicious · exciting · too long'],
+ ['It was such a/an + <i>adjective</i> + <i>noun</i>','It was such <span class="hl">an amazing</span> party.','a great song · a fun movie · an impressive home']
+ ].map(function(x){return '<button class="card pr" data-tap><h3>'+x[0]+'</h3><div><p class="r">'+x[1]+'</p><span class="sup">'+x[2]+'</span></div></button>'}).join('')+'</div>',
+ N('17:30–19:00','Teacher-created summary and examples. Patterns 4 and 5 are used in the dialogue, p. 28.','Elicit an example for each pattern before you press →. Do not explain grammar for long: 15 seconds a row.','Say one true sentence with two of the patterns.','Any true sentence. “I enjoy listening to V-pop.” “It was such a fun party.”',
+ 'Watch for: “I enjoy to cook” → “I enjoy cooking.” “It was such fun movie” → “such A fun movie.” (After like and love, “to cook” is also correct.) Weaker: turn on “Word help”. Stronger: add “because”.','“Now use your adjectives in the textbook sentences.”'));
+
+F('Sentence Building','',mast('Describing preferences','7 min')+head('Complete the sentences.',book('27')+timer('sb',120))+'<p class="lead">Use an adjective that fits. More than one answer is possible.</p><div class="stack grow" style="gap:18px">'+[[1,'This is the most '+BL+' pie I’ve ever eaten.','delicious, amazing, wonderful'],[2,'The soup is too '+BL+'. Could you warm it up?','cold'],[4,'I loved the concert. It was so '+BL+'.','exciting, great, amazing'],[7,'I like this coffee shop. The interior is very '+BL+'.','impressive, modern, beautiful']].map(function(x){return '<button class="card sb" data-tap><span class="no">'+x[0]+'</span><p>'+x[1]+'<span class="ans r">For example: '+x[2]+'</span></p></button>'}).join('')+'</div>',
+ N('19:00–22:00','ORIGINAL TEXTBOOK ITEMS 1, 2, 4 and 7, p. 27. Wording and numbering unchanged. The answers are examples, not an official key.','Two minutes alone or in pairs, one minute to check. Ask for a second possible adjective each time.','Write an adjective, then compare with a partner.',
+ '1 delicious, amazing, wonderful. 2 cold. 4 exciting, great, amazing. 7 impressive, modern, beautiful. Accept any adjective that fits.\nItem 2: “Could you warm it up?” tells us the soup is cold. “Too spicy” does not fit, because warming it up would not help. A good thinking question!',
+ 'Item 1: “most” needs a longer adjective (most delicious; but sweet → sweetest). Weaker: offer cold / delicious / exciting / impressive. Stronger: two adjectives for each.','“Good words. But do you SOUND excited?” Items 3, 5, 6 and 8 are homework.'));
+
+F('Pronunciation: Show your feelings','',mast('Pronunciation 1','4 min')+head('Show your feelings',TC)+'<p class="lead">Listen. Find the stressed word. Repeat.</p><div class="pron grow"><h3>Neutral</h3><h3>Enthusiastic</h3><div class="card n">I thought it was good.</div><div class="card"><span>I thought it was <span class="st nuc">great</span>!</span></div><div class="card n">The food was nice.</div><div class="card"><span>The food was <span class="st nuc">amazing</span>!</span></div></div>',
+ N('22:00–26:00','“I thought it was great!” is from the dialogue, p. 28. The other lines are teacher-created.','No audio needed: you are the model. Say the neutral line flat, with a still face. Say the enthusiastic line with a higher, longer, louder stressed word and a hand up. Ask “Which word is strong?” Then press → to show it.\nBackchain: GREAT → was GREAT → it was GREAT → I thought it was GREAT!','Find the strong word, repeat, then say all four lines to a partner. The partner guesses: neutral or enthusiastic?','GREAT. aMAzing: the strong part is MA.',
+ 'Weaker: tap the table on the strong word. Stronger: say it with disappointment (“It was… okay.”). One quick feedback round.','“Now use that voice in a real conversation.”'));
+
+var HELP={dinner:'meal · dinner · food &nbsp;|&nbsp; delicious · amazing · too spicy<br>enjoyed · loved &nbsp;|&nbsp; The soup / dessert was…',movie:'movie · film · ending &nbsp;|&nbsp; exciting · scary · too long<br>enjoyed · loved &nbsp;|&nbsp; The ending / main actor was…'};
+F('Guided role-play','s-gd',mast('Guided role-play','6 min')+head('Change the situation','<button class="btn" data-tog="helpon" aria-pressed="false">Word help</button>'+TC+timer('gd',300))+'<div class="gd grow"><div class="sits"><button class="sit" data-sit="dinner" aria-pressed="true">'+pic('dinner.jpg','People eating dinner together at home','object-position:50% 65%')+'<h3>DINNER</h3><p>You have just eaten at a friend’s house.</p></button><button class="sit" data-sit="movie" aria-pressed="false">'+pic('movie.jpg','People at the cinema','object-position:50% 80%')+'<h3>MOVIE</h3><p>You have just watched a new movie.</p></button></div><div class="fr2">'+[['a','What did you think of the '+BL+'?'],['b','I thought it was '+BL+'. I really '+BL+' it!'],['a','Really? What did you like about it?'],['b','The '+BL+' was '+BL+'. What about you?'],['a','I thought '+BL+'.']].map(function(x){return '<div class="fl '+x[0]+'"><span class="disc">'+x[0].toUpperCase()+'</span><p>'+x[1]+'</p></div>'}).join('')+'<p class="wh" data-wh>'+HELP.dinner+'</p></div></div>',
+ N('26:00–32:00 (1 min model, 5 min practice)','Teacher-created practice, using language from the dialogue on p. 28.','Model once with a student. Tap DINNER or MOVIE to choose the situation. One situation per pair; after about 2½ minutes, change partners and situations.','Talk in pairs. Fill the gaps with real opinions.',
+ 'A: What did you think of the meal? B: I thought it was delicious. I really enjoyed it! A: Really? What did you like about it? B: The soup was amazing. What about you? A: I thought it was great, too.','CHECK: each student uses one adjective and one preference word. Weaker: “Word help”. Stronger: one polite disagreement: “It was okay, but I didn’t really enjoy the ending.” Two students: do both situations. Three: the third asks a follow-up question.','“Let’s look at two situations in the book.”'));
+
+F('Story Board','s-story',mast('Story Board','8 min')+head('Complete the conversation.',book(28)+timer('st',240))+'<div class="sty grow"><div class="card"><img src="'+(EMBED['story-1.png']||'img/story-1.png')+'" alt="Two women eating at a restaurant" style="width:780px;left:38px;bottom:0;clip-path:inset(4% 0 0 0)"><div class="bub" style="left:30px;top:24px;width:390px;height:140px;--tx:170px">Did you enjoy your meal?</div><div class="bub" style="right:30px;top:24px;width:390px;height:140px;--tx:170px"></div><h3>Situation 01</h3></div><div class="card"><img src="'+(EMBED['story-2.png']||'img/story-2.png')+'" alt="Two people looking at a movie poster" style="height:740px;left:88px;bottom:0"><div class="bub" style="left:16px;top:20px;width:372px;height:232px;font-size:37px;--tx:190px">What do you think about watching this one?</div><div class="bub" style="right:20px;top:116px;width:372px;height:206px;--tx:150px"></div><h3>Situation 02</h3></div></div>',
+ N('32:00–36:00 (2 minutes each)','ORIGINAL TEXTBOOK DRAWINGS AND PROMPTS, p. 28. The empty bubbles are for students.','Situation 01 first. “What does the other woman say?” Collect two different answers, then do Situation 02. Do not change the printed prompts.','Invent the reply in pairs, then act it out with feeling. Try one positive and one polite negative answer.',
+ 'Open. 01: “Yes, I did. It was delicious!” / “It was nice, but a little too salty.” 02: “That looks exciting. I’d love to watch it!” / “I’m not a big fan of scary movies.”','Weaker: start with “Yes, I did. It was…” Stronger: keep the conversation going for four more lines.','“Here are three patterns you can use again and again.”'));
+
+F('Speaking Patterns','s-spk',mast('Speaking Patterns','8 min')+head('Change the underlined words.','<button class="btn" data-tog="helpon" aria-pressed="false">Ideas</button>'+book(29)+timer('sp',240))+'<div class="spk grow">'+[['What did you think of…?','What did you think of <u>the party</u>?','Teacher-created example','the food · the song · my new apartment'],['I thought…was great!','I thought <u>the music</u> was great!','Teacher-created example','the cake · the view · your speech'],['Did you enjoy…?','Did you enjoy <u>your meal</u>?','Textbook example','the concert · your vacation · the movie']].map(function(x){return '<div class="card sp"><h3>'+x[0]+'</h3><div><p>'+x[1]+'</p><small>'+x[2]+'</small><span class="sup">'+x[3]+'</span></div></div>'}).join('')+'</div>',
+ N('36:00–40:00','The three patterns in yellow are ORIGINAL TEXTBOOK PATTERNS, p. 29. Examples 1 and 2 are teacher-created. “Did you enjoy your meal?” is printed on p. 29.','Drill each example once. Then students change the underlined words. Keep it moving around the group.','Ask a question, answer it, and ask one follow-up question.',
+ '“What did you think of the cake?” “I thought it was great!” “Did you enjoy the music?” “Yes, I loved it.” / “Not really. It was too loud.”','Weaker: turn on “Ideas”. Stronger: add a reason with “because”.','“Your questions are correct. Let’s make them sound natural.”'));
+
+function arc(d){return '<svg viewBox="0 0 120 90" fill="none" stroke="#1E201F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'}
+F('Pronunciation: Questions and answers','',mast('Pronunciation 2','4 min')+head('Questions and answers','<span class="src book">Questions from p. 28–29</span>'+timer('pr',120))+'<p class="lead">Listen, mark the stress, and practice with your partner.</p><div class="stack grow">'+[
+ ['a','What did you <span class="st" data-g="a">think</span> of the <span class="st nuc" data-g="a">movie</span>?',arc('M8 20 C45 14 70 30 106 72 M106 42 V72 H76'),'Voice goes down'],
+ ['b','Did you <span class="st" data-g="b">enjoy</span> your <span class="st nuc" data-g="b">meal</span>?',arc('M8 72 C45 76 70 60 106 20 M106 50 V20 H76'),'Voice can go up'],
+ ['c','I <span class="st" data-g="c">thought</span> it was <span class="st nuc" data-g="c">great</span>!',arc('M8 70 H40 L62 14 L86 70 H112'),'Strongest word: great']
+ ].map(function(x){return '<div class="card into"><p>'+x[1]+'</p><div class="r" data-g="'+x[0]+'">'+x[2]+'<span>'+x[3]+'</span></div></div>'}).join('')+'</div>',
+ N('40:00–44:00','Lines from the textbook, p. 28–29. The stress marks are teacher-created.','Model each line twice. Students write it and mark the strong words. Press → to check. Backchain: MOVIE → of the MOVIE → THINK of the MOVIE → What did you THINK of the MOVIE?','Mark the stress, then ask and answer with a partner.',
+ 'THINK, MOVIE: usually falling (Wh- question). enJOY, MEAL: rising is natural when you really want to know. THOUGHT, GREAT: the yellow word is the strongest.\nKeep THOUGHT lighter than GREAT. “I THOUGHT it was great…” with the main stress on THOUGHT can mean “but I was wrong”.','Give ONE correction: clear stress, not every sound. Weaker: hum the tune first. Stronger: use their own question.','“You’re ready. The party starts now!”'));
+
+S('Final Challenge: Housewarming Party','chl','<div class="art">'+pic('cover.jpg','Friends eating and talking at a home party','object-position:50% 45%')+pic('home.jpg','A sunny apartment with a sofa and a city view','object-position:50% 60%')+'</div><div class="vb"><div class="top"><span class="row">'+TC+'</span><span class="row">'+timer('prep',180,'Prepare')+'</span></div><h2 class="t s">Housewarming Party Challenge</h2><p class="sc">You’ve just moved into a new neighborhood and invited friends to your housewarming party. Different guests have different opinions about the food, music, furniture, and neighborhood.</p><ul>'+['Discuss the neighborhood.','Suggest moving one piece of furniture.','Make your guests feel welcome.','Express at least two preferences.','Use three descriptive adjectives.'].map(function(x,i){return '<li><span class="disc">'+(i+1)+'</span>'+x+'</li>'}).join('')+'</ul></div>',
+ N('44:00–45:00 (the challenge is 44:00–57:00: prepare 3, talk 7, feedback and redo 3)','Teacher-created. Reviews A New Neighborhood, Where Can I Put This? and Housewarming Party.','Set the scene with the photos: “This is your new home. These are your guests.” Read the five goals. Start the 3-minute timer; it keeps running on the next slide.','Listen and check the five goals.',
+ 'Review language: “This neighborhood is quiet.” “How about putting the sofa next to the window?” “Would you like a drink?”','Weaker: choose three goals. Stronger: all five, plus one polite disagreement.','“Now, who are you at this party?”'));
+
+F('Role cards','ink s-role',mast('Housewarming Party Challenge','13 min')+head('Who are you?','<button class="btn" data-do="roles">Hide all</button>'+TC+timer('prep',180,'Prepare'))+'<div class="roles grow">'+[['A','Host','You love your new home and want everyone to have a wonderful time. Ask guests about the food and music.'],['B','Neighbor','You like the neighborhood, but you dislike loud music. Suggest a quieter activity.'],['C','Close friend','You love the food, but you think the sofa is in the wrong place. Suggest moving it.'],['D','New guest','You enjoy the party but dislike spicy food. Ask about the neighborhood and suggest another dish.']].map(function(x){return '<button class="role" data-press aria-pressed="true"><h3><span class="disc">'+x[0]+'</span>'+x[1]+'</h3><p>'+x[2]+'</p></button>'}).join('')+'</div>',
+ N('45:00–47:00','Teacher-created role cards.','Give each student one role. For secret roles, tap “Hide all”, then tap one card at a time while the others look away. Tap a card again to hide it.','Read the role. Plan two opinions and one question. No full scripts.',
+ 'Host: “Did you enjoy the food?” Neighbor: “I’m not a big fan of loud music. How about playing cards?” Friend: “How about moving the sofa?” Guest: “It’s a little too spicy for me. How about some spring rolls?”','TWO students: Host, and Neighbor + New guest in one role. THREE students: leave out D, or play D yourself. Weaker: write three key words. Stronger: no notes.','“Ding dong! The guests are here.”'));
+
+F('Speaking support','s-use',mast('Housewarming Party Challenge','13 min')+head('Keep talking','<button class="btn" data-tog="hideon" aria-pressed="false">Hide phrases</button>'+timer('talk',420,'Talk')+timer('redo',180,'Redo'))+'<div class="use grow">'+[['What did you think of…?',1],['Did you enjoy…?',1],['I really liked…'],['I’m not a big fan of…'],['How about moving…?'],['Would you like…?'],['I think this neighborhood is…']].map(function(x){return '<div class="card"><small>'+(x[1]?'Textbook p. 29':'Teacher-created support')+'</small><p>'+x[0]+'</p></div>'}).join('')+'<div class="card ck"><p>Neighborhood · furniture · welcome<br>2 preferences · 3 adjectives</p></div></div>',
+ N('47:00–57:00 (talk 47:00–54:00, feedback and redo 54:00–57:00)','“What did you think of…?” and “Did you enjoy…?” are textbook patterns, p. 29. The other phrases are teacher-created support or review.','Start the 7-minute “Talk” timer. Listen and take notes; do not interrupt. Tap “Hide phrases” when students are ready. Then start “Redo”: share two strong examples and one common issue, and replay a short part.','Keep the conversation going. Respond to each other’s opinions. In the redo, improve the language.',
+ 'LISTEN FOR: a preference with a reason · three adjectives · “What did you think of…?” · a polite response to a different opinion · language from an earlier lesson.\nLikely corrections: “I enjoy to listen” → “I enjoy listening”. “How about move” → “How about moving”. “I am not like” → “I don’t like”.','Stuck? Step in as a guest: “What a nice view! What do you think of the neighborhood?” Finished early? Swap roles.','“Great party! Three quick sentences before you go home.”'));
+
+F('Exit ticket','',mast('Exit ticket','3 min')+head('Before you leave',TC+timer('ex',180))+'<div class="two grow"><div class="stack">'+['One thing I really enjoy is '+BL+' because '+BL+'.','One thing I dislike is '+BL+' because '+BL+'.','What did you think of <span style="white-space:nowrap"><span class="blank" style="width:190px"></span>?</span>'].map(function(x,i){return '<div class="card exit"><span class="disc">'+(i+1)+'</span><p>'+x+'</p></div>'}).join('')+'</div><div class="self"><h3>Self-check</h3>'+['I can describe my likes and dislikes.','I can use descriptive adjectives.','I can ask for and respond to an opinion.'].map(function(x){return '<button class="chk" data-press aria-pressed="false"><i></i>'+x+'</button>'}).join('')+'</div></div>',
+ N('57:00–60:00, about 40 seconds each','Teacher-created. Question 3 uses a textbook pattern, p. 29.','Each student says sentences 1 and 2, then asks a classmate question 3. Assess each student on their own; do not help first.','Speak, answer one question, then do the self-check.',
+ '“One thing I really enjoy is cooking because it’s relaxing.” “One thing I dislike is loud music because I can’t sleep.” “What did you think of the party?” “I thought it was great!”','Weaker: one sentence and the question. Stronger: add an adjective from today to each sentence.','Show the homework as students pack up.'));
+
+F('Homework','hw',mast('Homework','After class')+'<h2 class="t s">Homework</h2><div class="stack grow">'+[['Page 27','Vocatree: synonyms and antonyms for <i>Fun</i> and <i>Dislike</i>.<br>Sentence Building: numbers 3, 5, 6 and 8.',''],['Page 29','Comprehensive Listening, parts A and B.','Only with the recording'],['Page 30','Situational Use: choose two topics and say what you like and dislike.','Optional speaking']].map(function(x){return '<div class="card"><b>'+x[0]+'</b><p>'+x[1]+'</p>'+(x[2]?'<span class="src">'+x[2]+'</span>':'<span></span>')+'</div>'}).join('')+'</div><img class="sticker" src="assets/khang-16-heart.png" alt="" style="right:90px;top:112px;height:104px">',
+ N('After the 60 minutes','Textbook activities, p. 27, 29 and 30.','Assign p. 27. Assign the p. 29 listening only if you can share the original recording.','Write down the page numbers.','Vocatree and Sentence Building are open: accept any words that fit. The listening answers are not included here: check them with the original recording.','Weaker: three synonyms and three antonyms each. Stronger: record a one-minute voice message about p. 30.','End of lesson.'));
+
+$('#stage').innerHTML=SL.join('');
+
+/* === STAGE SCALING === */
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')'}
+addEventListener('resize',fit);fit();
+
+/* === TIMERS (same id on two slides = one shared timer) === */
+var T={};
+$$('[data-timer]').forEach(function(b){
+ var id=b.dataset.timer,t=T[id]||(T[id]={sec:+b.dataset.sec,left:+b.dataset.sec,els:[]});t.els.push(b);
+ b.onclick=function(){if(t.iv){stop(t)}else{if(t.left<=0)t.left=t.sec;var end=Date.now()+t.left*1000;t.iv=setInterval(function(){t.left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!t.left)stop(t);draw(t)},250)}draw(t)};draw(t)});
+function stop(t){clearInterval(t.iv);t.iv=null}
+function draw(t){t.els.forEach(function(b){b.textContent=Math.floor(t.left/60)+':'+('0'+t.left%60).slice(-2);b.classList.toggle('run',!!t.iv);b.classList.toggle('done',!t.left)})}
+
+/* === INTERACTIONS === */
+function press(b,v){b.setAttribute('aria-pressed',v)}
+function isOn(b){return b.getAttribute('aria-pressed')==='true'}
+(function(){
+ var s=$('.s-cor'),o=CORN,n=-1;
+ function d(){$('[data-p]',s).textContent=n<0?'Choose your opinion. Explain why.':o[n];$('[data-i]',s).textContent=n<0?'Love it? Like it? Don’t like it? Hate it?':(n+1)+' of 6 · Choose your opinion. Explain why.'}
+ s.seq={next:function(){if(n>=5)return false;n++;d();return true},back:function(){if(n<0)return false;n--;d();return true}};
+ $('[data-do=mix]',s).onclick=function(){o=shuffle(CORN);n=0;d()};d();
+})();
+$$('[data-press]').forEach(function(b){b.onclick=function(){press(b,!isOn(b));roleBtn()}});
+$$('[data-tap]').forEach(function(b){b.onclick=function(){$$('.r',b).forEach(function(r){r.classList.toggle('on')})}});
+$$('[data-say]').forEach(function(b){b.onclick=function(){speak(b.dataset.say)}});
+$$('[data-tog]').forEach(function(b){b.onclick=function(){press(b,b.closest('.slide').classList.toggle(b.dataset.tog))}});
+$$('[data-go]').forEach(function(b){b.onclick=function(){go(slides.indexOf($('.'+b.dataset.go)))}});
+$$('[data-word]').forEach(function(b){b.onclick=function(){var r=$('.r',b);if(r.classList.contains('on'))go(slides.indexOf($('.s-w'+b.dataset.word)));else r.classList.add('on')}});
+$$('[data-sit]').forEach(function(b){b.onclick=function(){$$('[data-sit]').forEach(function(x){press(x,x===b)});$('[data-wh]').innerHTML=HELP[b.dataset.sit]}});
+var roles=$$('.role'),rb=$('[data-do=roles]');
+function roleBtn(){rb.textContent=roles.some(isOn)?'Hide all':'Show all'}
+rb.onclick=function(){var v=!roles.some(isOn);roles.forEach(function(x){press(x,v)});roleBtn()};
+
+/* === NAVIGATION, NOTES, NOTES WINDOW === */
+var slides=$$('.slide'),cur=0,win=null;
+function go(i){
+ i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('active','visible');cur=i;slides[cur].classList.add('active','visible');
+ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+ $('#count').textContent=(cur+1)+' / '+slides.length;$('#progress').style.width=(cur+1)/slides.length*100+'%';
+ var s=slides[cur],h='<b>'+(cur+1)+' · '+esc(s.dataset.label)+'</b>'+esc(s.dataset.notes);$('#notes').innerHTML=h;$('#notes').scrollTop=0;
+ if(win&&!win.closed)paintWin(h);
+ try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+}
+function steps(s){return $$('.r,.st',s)}
+function next(){
+ var s=slides[cur];if(s.seq&&s.seq.next())return;
+ var r=steps(s).filter(function(x){return !x.classList.contains('on')})[0];
+ if(!r)return go(cur+1);
+ if(r.dataset.g)steps(s).forEach(function(x){if(x.dataset.g===r.dataset.g)x.classList.add('on')});else r.classList.add('on');
+}
+function prev(){var s=slides[cur];if(s.seq&&s.seq.back())return;go(cur-1)}
+function all(){var r=steps(slides[cur]),open=r.length&&r.every(function(x){return x.classList.contains('on')});r.forEach(function(x){x.classList.toggle('on',!open)})}
+function paintWin(h){var nx=slides[cur+1];win.document.body.innerHTML='<div style="font:20px/1.5 system-ui;white-space:pre-line;padding:20px;max-width:760px">'+h.replace('</b>','</b>\n\n')+'\n\n<b>Next slide:</b> '+(nx?esc(nx.dataset.label):'End of lesson')+'</div>'}
+var K={prev:prev,next:next,skip:function(){go(cur+1)},all:all,
+ notes:function(){$('#notes').hidden=!$('#notes').hidden},
+ presenter:function(){win=window.open('','isenotes','width=720,height=760');if(win){win.document.title='Teacher notes';win.onkeydown=keys;paintWin($('#notes').innerHTML)}else $('#notes').hidden=false},
+ full:function(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}};
+$$('[data-k]').forEach(function(b){b.onclick=function(){K[b.dataset.k]()}});
+function keys(e){
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ var k=e.key,onBtn=e.target&&e.target.closest&&e.target.closest('button');
+ if((k===' '||k==='Enter')&&onBtn)return;
+ var f=k==='ArrowRight'&&e.shiftKey?'skip':{ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',Enter:'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',a:'all',n:'notes',p:'presenter',f:'full'}[k.length===1?k.toLowerCase():k];
+ if(k==='Home')go(0);else if(k==='End')go(slides.length-1);else if(f)K[f]();else return;
+ e.preventDefault();
+}
+addEventListener('keydown',keys);
+var tx=0,ty=0;
+$('.deck-viewport').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('.deck-viewport').addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60&&Math.abs(d)>2*Math.abs(e.changedTouches[0].clientY-ty)){d<0?next():prev()}});
+var idle;function wake(){$('#controls').classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){$('#controls').classList.add('idle')},2500)}
+['mousemove','touchstart'].forEach(function(e){addEventListener(e,wake,{passive:true})});wake();
+go((+location.hash.slice(1)||1)-1);
+</script>
+</body>
+</html>

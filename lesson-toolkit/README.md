@@ -37,6 +37,7 @@ Lessons today:
 `communication/pre-intermediate/vocabulary-workshop/music` (What's your music taste?),
 `communication/pre-intermediate/vocabulary-workshop/newspaper-television` (Newspaper & television),
 `communication/pre-intermediate/kb/lesson-03` (It's a housewarming party!),
+`communication/pre-intermediate/kb/lesson-04` (This is my favorite song!),
 `communication/intermediate/kb/lesson-01` (Introducing people),
 `communication/intermediate/kb/lesson-12` (Calling in sick),
 `communication/intermediate/kb/extra-04` (Communicating with caution & impact),

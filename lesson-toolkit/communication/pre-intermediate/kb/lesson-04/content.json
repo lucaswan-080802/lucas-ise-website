@@ -1,0 +1,144 @@
+{
+  "lesson": {
+    "number": "04",
+    "title": "This is my *favorite* song!",
+    "subtitle": "Say what you like and dislike, and give your opinion",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "complete",
+    "unjumble",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "complete": {
+      "extraWords": [
+        "cook",
+        "listen",
+        "scared"
+      ]
+    },
+    "unjumble": {
+      "uses": "jumbles"
+    },
+    "speaking": {
+      "seconds": 60
+    }
+  },
+  "vocab": [
+    {
+      "word": "great",
+      "meaning_vi": "tuyệt, rất hay",
+      "definition_en": "Very good.",
+      "example": "The party was great."
+    },
+    {
+      "word": "amazing",
+      "meaning_vi": "tuyệt vời, đáng kinh ngạc",
+      "definition_en": "Extremely good.",
+      "example": "The food was amazing."
+    },
+    {
+      "word": "wonderful",
+      "meaning_vi": "tuyệt vời",
+      "definition_en": "Very good, and it makes you happy.",
+      "example": "We had a wonderful evening."
+    },
+    {
+      "word": "delicious",
+      "meaning_vi": "ngon",
+      "definition_en": "It tastes very good.",
+      "example": "The soup was delicious."
+    },
+    {
+      "word": "spicy",
+      "meaning_vi": "cay",
+      "definition_en": "It has a strong, hot taste.",
+      "example": "This curry is spicy."
+    },
+    {
+      "word": "sweet",
+      "meaning_vi": "ngọt",
+      "definition_en": "It tastes like sugar.",
+      "example": "This cake is sweet."
+    },
+    {
+      "word": "scary",
+      "meaning_vi": "đáng sợ",
+      "definition_en": "It makes you feel afraid.",
+      "example": "The movie was scary."
+    },
+    {
+      "word": "impressive",
+      "meaning_vi": "ấn tượng",
+      "definition_en": "It is so good that people say “Wow!”",
+      "example": "Your apartment is impressive."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "I enjoy cooking for my friends.",
+      "gapWord": "cooking"
+    },
+    {
+      "full": "I dislike listening to loud music.",
+      "gapWord": "listening"
+    },
+    {
+      "full": "This soup is delicious, so I want another bowl.",
+      "gapWord": "delicious"
+    },
+    {
+      "full": "There is too much chili, so this curry is spicy.",
+      "gapWord": "spicy"
+    },
+    {
+      "full": "There is a lot of sugar in this cake, so it is sweet.",
+      "gapWord": "sweet"
+    },
+    {
+      "full": "I closed my eyes because the movie was scary.",
+      "gapWord": "scary"
+    }
+  ],
+  "jumbles": [
+    {
+      "full": "What did you think of the party?",
+      "gapWord": "think"
+    },
+    {
+      "full": "Did you enjoy your meal?",
+      "gapWord": "enjoy"
+    },
+    {
+      "full": "I thought the music was great!",
+      "gapWord": "thought"
+    },
+    {
+      "full": "It was such a fun movie.",
+      "gapWord": "such"
+    },
+    {
+      "full": "How about moving the sofa?",
+      "gapWord": "moving"
+    },
+    {
+      "full": "I'm not a big fan of spicy food.",
+      "gapWord": "fan"
+    }
+  ],
+  "speakingPrompts": [
+    "Talk about a song you love. Why do you like it?",
+    "Talk about a movie you watched. What did you think of it?",
+    "What is your favorite meal? What is your least favorite meal? Why?",
+    "What do you like and dislike about your neighborhood?"
+  ]
+}

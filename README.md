@@ -21,6 +21,7 @@ no build step, no framework, nothing to install to use it.
 | [`Lesson 15 - Holidays/`](<Lesson 15 - Holidays/>) | IELTS Speaking deck for Lesson 15 (Parts 1 & 2, 120 min, 34 slides): 10 holiday expressions, time expressions, After + past perfect, Answer → Detail → Time, a five-part Part 2 story. Edit `index.html` (photos in `img/`, credits in `CREDITS.md`), then run `python3 "Lesson 15 - Holidays/_build/build.py"`: it writes the hub copy `lesson-toolkit/ielts/build/speaking/lesson-15/slides.html` with the pictures inside. Teacher notes: N; presenter window: P; 120-minute lesson map: M. |
 | [`Newspaper and Television/`](<Newspaper and Television/>) | Class deck for Pre-intermediate · Vocabulary workshop (A2–B1 adults, up to 10, 60 min, 30 slides + after-class page): 12 media words with real Vietnamese media pictures, sticky ball game, textbook Exercises 2 and 4, Media Recommendation Club. Edit `_build/index.src.html`, then run `python3 "Newspaper and Television/_build/build.py"`: it writes `index.html` and the hub copy, each one file that works offline. Notes: N; notes window: P; after class: H. Picture sources: `CREDITS.md`. |
 | [`Lesson 16 - Neighbours/`](<Lesson 16 - Neighbours/>) | IELTS Speaking deck for Lesson 16 (Parts 1–3, pronunciation focus, B2, 120 min, 37 slides). Edit `index.html` (photos in `img/`, credits in `CREDITS.md`), then run `python3 "Lesson 16 - Neighbours/_build/build.py"` to rebuild the hub copy. Teacher notes: N; presenter window: P; lesson map: M. |
+| [`Lesson 04 - This Is My Favorite Song/`](<Lesson 04 - This Is My Favorite Song/>) | Class deck for Pre-intermediate · KB Lesson 04 (up to 4 students, 60 min, 28 slides): likes and dislikes, eight adjectives, Housewarming Party Challenge. Edit `_build/index.src.html`, then run `python3 "Lesson 04 - This Is My Favorite Song/_build/build.py"`: it writes `index.html` and the hub copy, each one file that works offline. Notes: N; notes window: P. Picture sources: `CREDITS.md`. |
 | `.github/workflows/pages.yml` | Publishes `lesson-toolkit/` to GitHub Pages on every push to `main`. |
 
 How to add lessons, the `content.json` format, keyboard keys and settings are in
@@ -37,6 +38,7 @@ How to add lessons, the `content.json` format, keyboard keys and settings are in
 | U1 · Spell it right! | Communication › Elementary › KB |
 | U8 · What did you do last night? | Communication › Elementary › KB |
 | 02 · Where can I put this? | Communication › Pre-intermediate › KB |
+| 04 · This is my favorite song! | Communication › Pre-intermediate › KB |
 | 24 · Books & films | Communication › Pre-intermediate › Vocabulary workshop |
 | TV · Newspaper & television | Communication › Pre-intermediate › Vocabulary workshop |
 | P4 · Process paragraphs | Communication › Intermediate › Advanced grammar for writing |
