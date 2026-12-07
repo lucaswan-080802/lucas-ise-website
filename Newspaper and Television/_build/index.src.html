@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newspaper & Television · ISE Vocabulary Workshop</title>
+<!-- ISE Vocabulary Workshop · Pre-intermediate (A2–B1) · 60 min · 30 core slides + a separate after-class page.
+     Edit this file (_build/index.src.html), then run: python3 _build/build.py
+     Picture sources are in CREDITS.md. A missing picture falls back to a text label. -->
+<style>
+/* === FONTS (embedded by the build, so the deck works offline) === */
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;src:url(assets/BeVietnamPro-Medium.ttf)}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;src:url(assets/BeVietnamPro-Bold.ttf)}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;src:url(assets/BeVietnamPro-ExtraBold.ttf)}
+
+/* === ISE TOKENS (no blue or teal: ink + ISE yellow only) === */
+:root{
+  --y:#F6CC16;--y50:#FFFBEA;--y100:#FEF6DA;--y700:#B08C06;--gold-text:#7D6300;
+  --g50:#F4F5F5;--g100:#EAECEB;--g200:#DCDEDD;--g500:#747675;--g600:#5E6160;--g700:#454847;--g800:#2C2E2D;--ink:#1E201F;
+  --green:#2f7d49;--green50:#E4F3E8;--red:#D2483B;--red50:#FBEDEB;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.16,.84,.44,1);
+  --stage-bg:#1E201F;--slide-bg:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* === FIXED 16:9 STAGE (viewport-base) === */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck-controls,.progress,.notes,#after{display:none!important}
+  .r{visibility:visible!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* === SHARED COMPONENTS (1920×1080) === */
+body{font-family:var(--font);color:var(--ink);font-weight:500}
+b,strong{font-weight:800}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,textarea:focus-visible{outline:5px solid var(--y700);outline-offset:3px}
+.fr{position:absolute;inset:0;padding:40px 90px 56px;display:flex;flex-direction:column;gap:26px}
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-top:6px solid var(--ink);border-bottom:2px solid var(--ink);padding:10px 2px;font-size:24px;font-weight:700;flex:none}
+.mast b{font-size:26px}
+.mast span:last-child{text-align:right}
+.ink{--slide-bg:var(--ink);color:#fff}
+.ink .mast{border-color:#fff}
+.head{display:flex;align-items:center;justify-content:space-between;gap:40px;flex:none}
+.t{font-size:80px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.t.s{font-size:62px}
+.t em{font-style:normal;color:var(--y700)}
+.ink .t em{color:var(--y)}
+.src{display:inline-block;font-size:24px;font-weight:700;color:var(--g700);background:var(--g50);border-radius:999px;padding:8px 24px;line-height:1.3}
+.src.book{background:var(--y)}
+.card{background:#fff;color:var(--ink);border:2px solid var(--g100);border-radius:30px;box-shadow:0 10px 26px rgba(30,32,31,.07)}
+.grow{flex:1;min-height:0}
+.disc{width:68px;height:68px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center;font-size:34px;font-weight:800;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:28px;font-weight:700;background:#fff;color:var(--ink);border:3px solid var(--g200);border-radius:999px;padding:10px 28px;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.yel,.btn[aria-pressed=true]{background:var(--y);border-color:var(--y)}
+.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hl{background:var(--y);color:var(--ink);padding:0 .18em;border-radius:.18em}
+.blank{display:inline-block;width:420px;border-bottom:6px solid currentColor;vertical-align:-6px;margin:0 8px}
+.sticker{position:absolute;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none}
+/* Reveals: keep their space, so nothing jumps */
+.r{visibility:hidden}
+.r.on{visibility:visible;animation:rise .28s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+/* Pictures: text fallback sits under the image */
+.pic{position:relative;overflow:hidden;background:var(--y100);display:grid;place-items:center;min-width:0;min-height:0}
+.pic .fb{font-size:34px;font-weight:700;text-align:center;padding:24px;color:var(--ink)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic .cr{position:absolute;right:0;bottom:0;background:rgba(30,32,31,.86);color:#fff;font-size:20px;font-weight:500;padding:5px 14px;border-radius:12px 0 0 0;z-index:2}
+/* Timer and score */
+.timer{font-size:42px;font-weight:800;background:var(--ink);color:#fff;border-radius:999px;padding:8px 36px;font-variant-numeric:tabular-nums;min-width:190px;text-align:center;flex:none}
+.ink .timer{background:#fff;color:var(--ink)}
+.timer.run,.ink .timer.run{background:var(--y);color:var(--ink)}
+.timer.done,.ink .timer.done{background:var(--red);color:#fff}
+.score{display:flex;gap:20px;flex:none}
+.team{display:flex;align-items:center;gap:12px;background:var(--g50);color:var(--ink);border-radius:999px;padding:8px 12px 8px 28px;font-size:28px;font-weight:700}
+.team output{font-size:44px;font-weight:800;min-width:56px;text-align:center;line-height:1;font-variant-numeric:tabular-nums}
+.team button{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:34px;font-weight:800;line-height:1}
+.team button.plus{background:var(--y)}
+
+/* === 01 COVER === */
+.cover{--slide-bg:var(--y50)}
+.cover .logo{position:absolute;left:90px;top:60px;height:92px}
+.cover .ct{position:absolute;left:90px;top:232px;width:960px}
+.cover h1{font-size:132px;line-height:1.04;font-weight:800;letter-spacing:-.03em;border-top:10px solid var(--ink);padding-top:26px}
+.cover h1 em{font-style:normal;color:var(--y700)}
+.cover .q{font-size:50px;line-height:1.32;color:var(--g700);margin-top:32px;border-top:3px solid var(--ink);padding-top:26px}
+.cover .lv{font-size:30px;font-weight:700;margin-bottom:24px}
+.collage{position:absolute;right:0;top:0;width:800px;height:1080px;background:var(--y);padding:36px;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:310px 330px 1fr;gap:20px}
+.collage .pic{border-radius:24px}
+.collage .pic:nth-child(1){grid-column:span 6}
+.collage .pic:nth-child(2){grid-column:span 2}
+.collage .pic:nth-child(3){grid-column:span 4}
+.collage .pic:nth-child(4),.collage .pic:nth-child(5){grid-column:span 3}
+
+/* === 02 OBJECTIVES === */
+.obj{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.obj .card{display:flex;align-items:center;gap:34px;padding:30px 44px;font-size:48px;font-weight:700;line-height:1.25}
+
+/* === 03 WATCH / READ / LISTEN === */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.zone{display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:var(--g800);border:8px solid var(--g800)}
+.zone .pic{flex:1}
+.zone h3{font-size:68px;line-height:1.1;font-weight:800;text-align:center;padding:14px}
+.zone.on{border-color:var(--y);background:var(--y);color:var(--ink)}
+.cmd{display:flex;align-items:center;justify-content:space-between;gap:30px;background:#fff;color:var(--ink);border-radius:30px;padding:18px 22px 18px 40px;min-height:132px;flex:none}
+.cmd p{font-size:46px;font-weight:800;line-height:1.2}
+
+/* === 04 RETRIEVAL RACE === */
+.wcol{padding:26px 34px}
+.wcol h3{font-size:44px;font-weight:800;border-bottom:4px solid var(--ink);padding-bottom:10px;margin-bottom:14px}
+.wcol li{list-style:none;font-size:38px;font-weight:700;line-height:1.5}
+.expr{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;flex:none}
+.expr p{grid-column:span 2;background:var(--y100);border-radius:20px;padding:14px 24px;font-size:31px;font-weight:700;line-height:1.3;display:flex;align-items:center}
+.expr p:nth-child(n+4){grid-column:span 3}
+
+/* === 05 DIALOGUE: two columns, staggered in reading order === */
+.dlg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:54px repeat(10,1fr);gap:0 36px}
+.dlg h3{font-size:36px;font-weight:800}
+.ln{display:flex;align-items:center;gap:18px}
+.ln p{flex:1;font-size:34px;font-weight:700;line-height:1.35;border-radius:26px;padding:14px 26px;background:var(--g50)}
+.ln.m p{background:var(--y100)}
+.ln .disc{width:48px;height:48px;font-size:26px}
+.ln.l .disc{background:var(--ink);color:#fff}
+.kl{border-radius:.18em}
+.klon .kl{background:var(--y);box-shadow:0 0 0 4px var(--y)}
+
+/* === 06 COMPREHENSION === */
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:34px}
+.stack{display:flex;flex-direction:column;gap:16px;min-height:0}
+.qa{display:flex;align-items:center;gap:24px;padding:10px 28px;flex:1;width:100%}
+.qa p{font-size:35px;font-weight:700;line-height:1.25}
+.ans{display:block;font-size:34px;font-weight:800;color:var(--gold-text);line-height:1.3}
+.find{background:var(--y50);border-radius:30px;padding:26px 34px;display:flex;flex-direction:column;gap:8px}
+.find h3{font-size:38px;font-weight:800}
+.find button{flex:1;border-top:3px solid var(--y);width:100%;display:flex;flex-direction:column;justify-content:center}
+.find p{font-size:32px;font-weight:700;line-height:1.3}
+
+/* === 07–18 VOCABULARY === */
+.voc{display:grid;grid-template-columns:900px 1fr}
+.slide.voc:not(.active){display:grid}
+.art{position:relative;background:var(--y);display:grid;gap:14px;min-height:0;height:1080px}
+.art .pic{background:var(--y100)}
+.art.two-up{grid-template-rows:1fr 1fr}
+.art.three-up{grid-template-rows:repeat(3,1fr)}
+.art.three-col{grid-template-columns:repeat(3,1fr)}
+.art.doc{padding:44px}
+.art.doc .pic{background:#fff;box-shadow:0 18px 40px rgba(30,32,31,.25)}
+.art.doc .pic img{object-position:top}
+.art.sheet{place-items:center}
+.art.sheet .pic{height:1000px;width:690px;box-shadow:0 18px 40px rgba(30,32,31,.25)}
+.ring{position:absolute;left:2%;top:18%;width:88%;height:15.5%;border:10px solid var(--y);outline:5px solid var(--ink);border-radius:20px;z-index:3}
+.art.wide{background:var(--ink);align-content:center;grid-auto-rows:auto}
+.art.wide .pic{aspect-ratio:16/9;width:900px}
+.art.logos{background:#fff;border-right:3px solid var(--g100);grid-template-rows:repeat(3,1fr);padding:40px}
+.art.logos .pic{background:var(--g50);border-radius:30px}
+.art.logos .pic img{object-fit:contain;padding:0}
+.vb{padding:40px 70px 44px 60px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.guess{font-size:30px;font-weight:700;color:var(--g600)}
+.vw{font-size:104px;line-height:1.04;font-weight:800;letter-spacing:-.03em}
+.vw.m{font-size:80px}
+.ipa{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;font-size:34px;font-weight:500;color:var(--g700)}
+.stress{font-weight:700;color:var(--ink)}
+.stress b{background:var(--y);border-radius:8px;padding:0 8px}
+.mean{font-size:42px;font-weight:700;line-height:1.28}
+.mean small{display:block;font-size:30px;font-weight:500;color:var(--g600);margin-top:4px}
+.col{font-size:34px;font-weight:700;line-height:1.4;border-left:10px solid var(--y);padding-left:24px}
+.ex{background:var(--y50);border-radius:24px;padding:18px 30px;font-size:38px;font-weight:700;line-height:1.35}
+.ccq{border:4px solid var(--ink);border-radius:24px;padding:16px 28px;margin-top:auto}
+.ccq p{font-size:35px;font-weight:700;line-height:1.28}
+
+/* === 19 DON'T CONFUSE === */
+.vs{display:grid;grid-template-columns:560px 1fr;align-items:center;flex:1;border-bottom:3px solid var(--g200);width:100%}
+.vs:last-child{border:0}
+.vs h3{font-size:40px;font-weight:800;line-height:1.2}
+.vs h3 i{font-style:normal;font-weight:500;color:var(--g500);font-size:30px;margin:0 8px}
+.vs p{font-size:36px;font-weight:700;line-height:1.25}
+.say{background:var(--y50);border-radius:30px;padding:24px 34px;display:flex;flex-direction:column;justify-content:space-between}
+.say h3{font-size:34px;font-weight:800}
+.say button{font-size:35px;width:100%}
+.conf{display:grid;grid-template-columns:1fr 430px;gap:44px}
+
+/* === 20–22 STICKY BALL === */
+.board{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:18px}
+.tile{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;color:var(--ink);border-radius:26px;font-size:48px;font-weight:800;line-height:1.1;padding:10px 20px}
+.tile i{position:absolute;left:20px;top:12px;font-style:normal;font-size:28px;color:var(--g600)}
+.tile.pick{background:var(--y);box-shadow:0 0 0 8px rgba(246,204,22,.35)}
+.tile.used{background:var(--g800);color:#a9abaa}
+.tile.used i{color:#a9abaa}
+.rule{display:flex;gap:18px;flex:none}
+.rule p{flex:1;background:var(--g800);border-radius:22px;padding:14px 26px;font-size:30px;font-weight:700;line-height:1.3}
+.ink .score .team{background:var(--g800);color:#fff}
+.ink .score button{color:var(--ink)}
+
+/* === 23–24 TEXTBOOK === */
+.bk{display:flex;gap:30px;align-items:center;flex:1;padding:6px 34px;width:100%}
+.bk .no{font-size:44px;font-weight:800;color:var(--y700);width:64px;flex:none}
+.bk p{font-size:33px;font-weight:700;line-height:1.4}
+.bk.big p{font-size:60px;line-height:1.6}
+.bk.big .no{font-size:80px;width:100px}
+.gap{display:inline-block;min-width:250px;border-bottom:4px solid var(--ink);text-align:center;line-height:1.2;padding:0 10px}
+.gap .r{color:var(--gold-text);font-weight:800}
+.s-ex4 .stack{gap:10px}
+
+/* === 25–29 MEDIA RECOMMENDATION CLUB === */
+.hab{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:24px}
+.hab .card{display:grid;grid-template-columns:250px 1fr;overflow:hidden}
+.hab .in{padding:10px 30px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.hab h3{font-size:40px;font-weight:800}
+.hab li{list-style:none;font-size:30px;font-weight:700;line-height:1.28;border-top:3px solid var(--g100);padding:8px 0}
+.shows{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:24px}
+.show{display:flex;flex-direction:column;background:var(--g800);border-radius:26px;overflow:hidden;border:6px solid var(--g800);min-height:0}
+.show .pic{flex:1;align-self:stretch}
+.show .tx{padding:12px 24px 14px}
+.show h3{font-size:38px;font-weight:800;line-height:1.25}
+.show p{font-size:28px;font-weight:500;line-height:1.3;color:var(--g200)}
+.show.port{flex-direction:row}
+.show.port .pic{flex:0 0 258px}
+.show.port .tx{align-self:center}
+.show[aria-pressed=true]{border-color:var(--y);background:var(--y);color:var(--ink)}
+.show[aria-pressed=true] p{color:var(--ink)}
+.use{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:18px 28px}
+.use .card{padding:10px 36px;display:flex;flex-direction:column;justify-content:center}
+.use small{font-size:26px;font-weight:700;color:var(--g600)}
+.use p{font-size:42px;font-weight:800;line-height:1.25}
+.model{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.model div{display:flex;align-items:center;gap:24px}
+.model p{font-size:38px;font-weight:700;line-height:1.35;border-radius:24px;padding:14px 30px;background:var(--g50)}
+.model .a p{background:var(--y100)}
+.frames{display:flex;flex-direction:column;justify-content:space-evenly}
+.frames p{font-size:62px;font-weight:800;line-height:1.3}
+.frames .blank{width:560px}
+
+/* === 30 EXIT === */
+.exit{display:flex;align-items:center;gap:28px;padding:20px 34px;flex:1}
+.exit p{font-size:41px;font-weight:700;line-height:1.28}
+.find .chk{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:22px;width:100%;flex:1;font-size:33px;font-weight:700;line-height:1.28;border-top:3px solid var(--y)}
+.chk i{width:52px;height:52px;border:4px solid var(--ink);border-radius:14px;flex:none;background:#fff;display:grid;place-items:center}
+.find .chk[aria-pressed=true] i{background:var(--ink)}
+.find .chk[aria-pressed=true] i::after{content:"";width:12px;height:24px;border:solid var(--y);border-width:0 7px 7px 0;transform:translateY(-3px) rotate(45deg)}
+
+/* === PRESENTER CHROME === */
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--y);z-index:900}
+.deck-controls{display:flex;align-items:center;gap:4px;background:rgba(30,32,31,.94);color:#fff;font-size:15px;font-weight:700;padding:6px 10px;border-radius:999px;transition:opacity .25s;white-space:nowrap}
+.deck-controls.idle{opacity:0;pointer-events:none}
+.deck-controls:focus-within{opacity:1;pointer-events:auto}
+.deck-controls button{min-height:40px;padding:0 13px;border-radius:999px}
+.deck-controls button:hover{background:rgba(255,255,255,.16)}
+.deck-controls output{min-width:66px;text-align:center}
+.notes{position:fixed;left:20px;bottom:84px;width:min(620px,calc(100vw - 40px));max-height:70vh;overflow:auto;background:#fff;color:var(--ink);font-size:17px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002;white-space:pre-line}
+.notes b{display:block;margin-bottom:6px}
+[hidden]{display:none!important}
+
+/* === AFTER CLASS (normal responsive page, not slides) === */
+#after{position:fixed;inset:0;z-index:2000;overflow:auto;background:var(--y50);font-size:18px;line-height:1.5}
+#after .w{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+#after header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:5px solid var(--ink);border-bottom:2px solid var(--ink);padding:12px 0;margin-bottom:22px}
+#after h1{font-size:28px;line-height:1.2;font-weight:800}
+#after h2{font-size:26px;font-weight:800;line-height:1.25;margin-bottom:6px}
+#after .btn{font-size:17px;border-width:2px;padding:10px 20px;min-height:46px}
+#after .btn:disabled{opacity:.4;cursor:default}
+#after nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:22px}
+#after nav .btn{border-radius:16px}
+#after section{background:#fff;border:2px solid var(--g100);border-radius:22px;padding:24px}
+#after .bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#after .flip{display:grid;place-items:center;text-align:center;width:100%;min-height:250px;border-radius:20px;background:var(--y);padding:24px;font-size:38px;line-height:1.25;font-weight:800;margin-top:14px}
+#after .flip.back{background:var(--ink);color:#fff;font-size:24px;font-weight:700}
+#after .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+#after .word{font-size:36px;line-height:1.25;font-weight:800;text-align:center;padding:34px 0}
+#after .fbk{min-height:60px;margin-top:14px;padding:14px 18px;border-radius:14px;font-weight:700}
+#after .fbk.ok{background:var(--green50);color:var(--green)}#after .fbk.no{background:var(--red50);color:#a8332a}
+#after .boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+#after .boxes button{aspect-ratio:2.1;border-radius:16px;background:var(--y);font-size:32px;font-weight:800;text-align:center}
+#after .boxes button:disabled{background:var(--g100);color:var(--g500);cursor:default}
+#after .openq{font-size:26px;font-weight:800;line-height:1.3;background:var(--y100);border-radius:16px;padding:22px;margin-top:14px;min-height:80px}
+#after textarea{width:100%;min-height:190px;font:500 18px/1.6 var(--font);border:2px solid var(--g500);border-radius:14px;padding:14px;margin-top:14px;color:var(--ink);background:#fff}
+#after .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#after .chips span{border:2px solid var(--g200);border-radius:999px;padding:3px 12px;font-size:15px;font-weight:700}
+#after .chips .on{background:var(--y);border-color:var(--y)}
+#after details{margin-top:14px;background:var(--g50);border-radius:14px;padding:12px 16px}
+#after summary{font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="deck-viewport"><main class="deck-stage" id="stage"></main></div>
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button data-k="prev" aria-label="Previous slide">Back</button><output id="count"></output>
+  <button data-k="next">Next</button><button data-k="skip">Skip slide</button><button data-k="all">Show all</button>
+  <button data-k="notes">Notes</button><button data-k="presenter">Notes window</button><button data-k="full">Full screen</button><button data-k="after">After class</button>
+</div>
+<aside class="notes" id="notes" hidden></aside>
+<div id="after" hidden></div>
+
+<script>
+var EMBED={};
+/* === HELPERS === */
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+/* pic(file, text shown if the picture is missing, source label, css) */
+function pic(f,alt,src,css,extra){return '<figure class="pic"><span class="fb">'+esc(alt)+'</span><img src="'+(EMBED[f]||'img/'+f)+'" alt="'+esc(alt)+'"'+(css?' style="'+css+'"':'')+' onerror="this.remove()">'+(extra||'')+(src?'<figcaption class="cr">'+esc(src)+'</figcaption>':'')+'</figure>'}
+function mast(stage,time){return '<div class="mast"><span>'+stage+'</span><b>The ISE Media Club</b><span>'+time+'</span></div>'}
+function timer(id,sec){return '<button class="timer" data-timer="'+id+'" data-sec="'+sec+'" aria-label="Start or pause the timer"></button>'}
+function score(){return '<div class="score">'+['A','B'].map(function(t){return '<div class="team">Team '+t+'<button data-sc="'+t+'-1" aria-label="Team '+t+' minus one">−</button><output data-team="'+t+'">0</output><button class="plus" data-sc="'+t+'+1" aria-label="Team '+t+' plus one">+</button></div>'}).join('')+'</div>'}
+var TC='<span class="src">Teacher-created activity</span>';
+
+/* === CONTENT === */
+var VOC=[
+ {w:'Newspaper',say:'newspaper',ipa:'/ˈnjuːzˌpeɪpə(r)/',st:'<b>NEWS</b>-pa-per',mean:'A printed or online publication containing news and information.',vi:'báo',col:'read a newspaper · an online newspaper',ex:'My father reads the [newspaper] every morning.',q:'What newspapers do you know in Vietnam?',g:0,
+  cls:'two-up',art:function(){return pic('newsstand.jpg','Tuổi Trẻ newspapers at a newsstand','Tuổi Trẻ, 2025','object-position:50% 70%')+pic('thanhnien.jpg','Thanh Niên newspapers on sale','Thanh Niên, 2026','object-position:80% 60%')},
+  n:'Elicit: What are these people selling? What can you see on the table?\nAccept any newspaper: Thanh Niên, Tiền Phong, VnExpress, Tuổi Trẻ…\nUp to date: Tuổi Trẻ printed its last daily paper on 30 June 2026 and is now online only. That makes a natural example of “an online newspaper”.'},
+ {w:'Article',say:'article',ipa:'/ˈɑːtɪkl/',st:'<b>AR</b>-ti-cle',mean:'A piece of writing about a particular subject.',vi:'bài báo',col:'read an article about something',ex:'I read an [article] about a Vietnamese singer.',q:'Is an article the whole newspaper or one piece of writing?',a:'One piece of writing.',g:0,
+  cls:'doc',art:function(){return pic('article.jpg','A Tuổi Trẻ article about the singer Mỹ Tâm','Tuổi Trẻ Online, 23/9/2025')},
+  n:'Elicit: Who is it about? (Mỹ Tâm.) Is this the whole newspaper?\nNote “an” article.'},
+ {w:'Headline',say:'headline',ipa:'/ˈhedlaɪn/',st:'<b>HEAD</b>-line',mean:'The title of a newspaper article or news report.',vi:'tiêu đề bài báo',col:'read the headlines',ex:'I usually read the [headlines] before going to work.',q:'Is a headline usually shorter than an article?',a:'Yes.',g:0,
+  cls:'sheet',art:function(){return pic('frontpage.jpg','Front page of Tiền Phong Cuối tuần','Tiền Phong, 11–12/7/2026','',' <span class="ring"></span>')},
+  n:'Elicit: Look at the words in the yellow box. Are they big or small? What do we call them?\nDo not translate the football news: the point is the size and position of the headline.'},
+ {w:'Journalist / Reporter',m:1,say:'journalist. reporter',ipa:'/ˈdʒɜːnəlɪst/ · /rɪˈpɔːtə(r)/',st:'<b>JOUR</b>-na-list · re-<b>POR</b>-ter',mean:'A journalist collects and presents news. A reporter focuses on reporting news stories and events.',vi:'nhà báo / phóng viên',col:'a TV reporter · interview a celebrity',ex:'The [reporter] is interviewing a famous actor.',q:'Who interviews people and reports the news?',a:'A journalist or reporter.',g:0,
+  cls:'one',art:function(){return pic('reporter.jpg','A VTV reporter with a microphone','VTV','object-position:72% 50%')},
+  n:'Elicit: What is the woman holding? What is her job?\nThe photo shows a VTV news crew filming abroad in 2014.'},
+ {w:'Review',say:'review',ipa:'/rɪˈvjuː/',st:'re-<b>VIEW</b>',mean:'A piece of writing giving an opinion about a film, book or performance.',vi:'bài đánh giá, nhận xét',col:'a film review · a book review · read a review of',ex:'I always read film [reviews] before going to the cinema.',q:"Does a review give someone's opinion?",a:'Yes.',g:0,
+  cls:'two-up',art:function(){return pic('review.jpg',"VnExpress review of the film Mai",'VnExpress, 8/2/2024','object-position:left top')+pic('mai-still.jpg','A scene from the film Mai','VnExpress / Phan Hạnh','object-position:50% 40%')},
+  n:'Elicit: Which film is this about? Find the number: 6.7. What does it mean? (the score: an opinion)\nCorrect gently: a review OF a film.'},
+ {w:'Reality TV show',m:1,say:'reality TV show',ipa:'/riˈæləti ˌtiːˈviː ʃəʊ/',st:'re-<b>AL</b>-i-ty',mean:'A programme showing real people or celebrities in different situations or competitions.',vi:'chương trình truyền hình thực tế',col:'Rap Việt · 2 Ngày 1 Đêm · Anh Trai Say Hi',ex:"I'm a big fan of [reality TV shows] about music.",q:'Which reality TV show do you enjoy watching?',g:1,
+  cls:'three-up',art:function(){return pic('rapviet.jpg','Rap Việt','VieON')+pic('2ngay1dem.jpg','2 Ngày 1 Đêm','VieON','object-position:50% 35%')+pic('anhtrai.jpg','Anh Trai Say Hi','VieON','object-position:50% 20%')},
+  n:'Elicit: What do these three programmes have in common? Are they films? Are the people real or fictional characters?'},
+ {w:'Series',say:'series',ipa:'/ˈsɪəriːz/',st:'<b>SE</b>-ries',mean:'A number of programmes connected by the same characters, story or subject.',vi:'phim hoặc chương trình nhiều tập',col:'a TV series · watch a series<br>one series → two series',ex:'My family watched Về Nhà Đi Con together.',q:'Does a TV series usually have more than one episode?',a:'Yes.',g:1,
+  cls:'one',art:function(){return pic('vendc-poster.jpg','Về Nhà Đi Con','VTV, 2019','object-fit:contain;background:#f1efec')},
+  n:'Elicit: How many episodes did Về Nhà Đi Con have? (85: the number is in the picture.)\nForm: one series, two series. Not “two serieses”. We WATCH a series.'},
+ {w:'Soap opera',say:'soap opera',ipa:'/ˈsəʊp ˌɒpərə/',st:'<b>SOAP</b> op-e-ra',mean:"A continuing drama focusing on people's relationships and everyday lives.",vi:'phim truyền hình dài tập',col:'watch a soap opera · Cô Dâu 8 Tuổi',ex:'My grandmother enjoys watching [soap operas].',q:'Do soap operas often focus on family and relationship problems?',a:'Yes.',g:1,
+  cls:'one',art:function(){return pic('codau.jpg','Cô Dâu 8 Tuổi (Balika Vadhu)','Thanh Niên','object-position:52% 50%')},
+  n:'Elicit: Do you remember this family? Who in your family watched it?\nImportant: a soap opera is a type of series, but not all family dramas or series are soap operas. Do not call every Vietnamese family drama a soap opera.'},
+ {w:'Broadcast',say:'broadcast',ipa:'/ˈbrɔːdkɑːst/',st:'<b>BROAD</b>-cast',mean:'To send a programme out on television, radio or the Internet.',vi:'phát sóng',col:'broadcast live · be broadcast on TV',ex:'The evening news is [broadcast] on VTV1.',q:'Can people in different places watch a broadcast?',a:'Yes.',g:2,
+  cls:'one',art:function(){return pic('thoisu.jpg','VTV evening news studio','VTV, 2022','height:118%;max-height:none;object-position:50% 0')},
+  n:'Elicit: What time is this programme on? (7 p.m.) Can people in Hà Nội and Cà Mau watch it at the same time?\nForm: broadcast – broadcast – broadcast. It is a verb and a noun.'},
+ {w:'Channel',say:'channel',ipa:'/ˈtʃænl/',st:'<b>CHAN</b>-nel',mean:'A television broadcasting service.',vi:'kênh truyền hình',col:'a TV channel · change the channel',ex:'Vua Tiếng Việt is a programme on VTV3.',q:'Is VTV3 the channel or the programme?',a:'The channel.',g:2,
+  cls:'logos',art:function(){return pic('vtv1.png','VTV1','')+pic('vtv3.png','VTV3','')+pic('htv7.png','HTV7','Logos: VTV and HTV, via VieON')},
+  n:'Elicit: What are these? Programmes? What do you watch on each one?\nExtend: a YouTube channel. Language help from the worksheet: channel for TV, station for radio.'},
+ {w:'Celebrity',say:'celebrity',ipa:'/səˈlebrəti/',st:'ce-<b>LEB</b>-ri-ty',mean:'A famous person, especially in entertainment.',vi:'người nổi tiếng',col:'interview a celebrity',ex:'Many [celebrities] appear on reality TV shows.',q:'Who is your favourite Vietnamese celebrity?',g:2,
+  cls:'three-col',art:function(){return pic('red1.jpg','Actors on the Làn Sóng Xanh red carpet','')+pic('red2.jpg','Singer Thiều Bảo Trâm','')+pic('red3.jpg','Singer S.T Sơn Thạch','VnExpress, 1/2025')},
+  n:'Elicit: Where are these people? (On a red carpet.) Are they famous?\nLeft to right: actors Dương Thanh Vàng and Kaity, singer Thiều Bảo Trâm, singer S.T Sơn Thạch, at the Làn Sóng Xanh awards.\nSpelling: one celebrity, two celebrities. Not “a famous people”: a famous person.'},
+ {w:'Advertisement / Advert',m:1,say:'advertisement. advert',ipa:'/ədˈvɜːtɪsmənt/ · /ˈædvɜːt/',st:'ad-<b>VER</b>-tise-ment · <b>AD</b>-vert',mean:'Words, pictures or videos designed to encourage people to buy something.',vi:'quảng cáo',col:'a TV advertisement · an advert for a product · skip an ad',ex:'I usually skip [advertisements] on YouTube.',q:'Does an advert mainly report the news or promote something?',a:'Promote something.',g:2,
+  cls:'two-up',art:function(){return pic('vinamilk.jpg','Vinamilk Green Farm advertisement','Vinamilk, via SGGP, 2023')+pic('vinamilk2.jpg','Vinamilk 100% fresh milk promotion','SGGP, 2023','object-position:40% 50%')},
+  n:'Elicit: What does this company want you to buy? Can you sing a Vinamilk song?\nThe top picture is from a Vinamilk video advert; the bottom one is a giant promotional milk carton.\nStress moves: ad-VER-tise-ment, but AD-vert.'}
+];
+var BOARD=['Newspaper','Article','Headline','Journalist','Review','Reality TV show','Series','Soap opera','Broadcast','Channel','Celebrity','Advertisement'];
+var ASK=['Which newspaper do you usually read?','What do you enjoy reading articles about?','Do you read only the headlines or the whole article?','Which celebrity would you like to interview?','Do you read reviews before watching a film?','Which one do you enjoy watching?','What series would you recommend?','Does anyone in your family watch soap operas?','What programmes do you watch live?','Which TV or YouTube channel do you follow?','Who is your favourite celebrity?','What advertisement do you remember?'];
+var CLUES=[['The title of a news story.',2],['Someone who reports the news.',3],['A programme such as Rap Việt.',5],['A piece of writing giving an opinion about a film.',4],['VTV1, VTV3 or HTV7.',9],['A video encouraging you to buy milk.',11]];
+var CMDS=[['Show me where you enjoy a comedy.','W'],['Show me where you find a novel.','R'],['Show me where you enjoy a melody.','L'],['Show me where you follow your favourite characters.','WR'],['Show me where you enjoy a live performance.','WL'],["Show me where you find out what's happening in the world.",'WRL']];
+var DLG=['Do you fancy seeing a film this weekend?','Sure! I read a [review] of a new film in an online [newspaper] yesterday.','What was the [article] about?',"It was about a popular Vietnamese actor. He's become quite a [celebrity].",'Interesting! I usually watch a [series] or a [reality TV show] at home.','Like Rap Việt?','Exactly! I enjoy the live performances. Which TV [channel] do you usually watch?',"Usually VTV3, but I don't like watching too many [advertisements].","Same here. Anyway, let's choose a film for Saturday!"];
+function kl(s){return esc(s).replace(/\[(.+?)\]/g,'<span class="kl">$1</span>')}
+function ul(a){return '<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+function tiles(){return '<div class="board grow">'+BOARD.map(function(w,i){return '<button class="tile" data-i="'+i+'"><i>'+(i+1)+'</i>'+w+'</button>'}).join('')+'</div>'}
+
+/* === SLIDES: S(label, class, html, notes) === */
+var SL=[];
+function S(label,cls,html,notes){SL.push('<section class="slide '+cls+'" data-label="'+esc(label)+'" data-notes="'+esc(notes)+'">'+html+'</section>')}
+function F(label,cls,html,notes){S(label,cls,'<div class="fr">'+html+'</div>',notes)}
+
+S('Title','cover','<img class="logo" src="assets/logo-ise-lockup.png" alt="I Study English"><div class="ct"><p class="lv">Vocabulary workshop · Pre-intermediate</p><h1>NEWSPAPER <em>&amp;</em> TELEVISION</h1><p class="q">What do you enjoy watching, reading and listening to?</p></div><img class="sticker" src="assets/khang-01-go-khang.png" alt="" style="left:90px;bottom:36px;height:170px">'+
+ '<div class="collage">'+pic('newsstand.jpg','Vietnamese newspapers','Tuổi Trẻ','object-position:50% 65%')+pic('novel.jpg','Cho Tôi Xin Một Vé Đi Tuổi Thơ','NXB Trẻ')+pic('rapviet.jpg','Rap Việt','VieON')+pic('vendc.jpg','Về Nhà Đi Con','VTV')+pic('mytam.jpg','Mỹ Tâm on stage','Tuổi Trẻ')+'</div>',
+ 'STAGE 1 · WARM-UP · 0:00–0:30 (stage total 7 min)\nPoint at the pictures: What can you see? Read the big question aloud. Take two quick answers. No correction yet.\n\nKeys: → or Space shows the next item, then moves on. Shift + → skips the rest of the slide. ← goes back. A shows everything. P opens these notes in a separate window so students do not see them.');
+
+F('Learning objectives','',mast('Today','60 minutes')+'<h2 class="t">Today, you will learn to:</h2><div class="obj grow">'+['Talk about newspapers and television.','Describe your media habits.','Talk about your favourite music, books and films.','Recommend something to a friend.'].map(function(x,i){return '<div class="card"><span class="disc">'+(i+1)+'</span>'+x+'</div>'}).join('')+'</div>',
+ 'STAGE 1 · WARM-UP · 0:30–1:00\nRead quickly. Point to number 4: this is the final task.\nSuccess criteria: each student uses at least five new words and two expressions from the Music, Books and Films lessons, and gives two reasons for their preferences.\n\nLESSON MAP: Warm-up 7 · Dialogue 6 · Vocabulary 15 · Sticky ball 8 · Textbook 7 · Speaking 14 · Exit ticket 3 = 60 minutes.');
+
+F('Watch, read or listen?','ink s-cmd',mast('Warm-up: The Media Universe','7 min')+'<div class="three grow"><div class="zone" data-z="W">'+pic('vendc.jpg','Về Nhà Đi Con','VTV')+'<h3>WATCH</h3></div><div class="zone" data-z="R">'+pic('novel.jpg','A novel by Nguyễn Nhật Ánh','NXB Trẻ','object-position:50% 25%')+'<h3>READ</h3></div><div class="zone" data-z="L">'+pic('mytam.jpg','Mỹ Tâm on stage','Tuổi Trẻ','object-position:45% 50%')+'<h3>LISTEN</h3></div></div><div class="cmd"><p data-cmd></p><button class="btn" data-do="mix">Mix the order</button></div>',
+ 'STAGE 1 · WARM-UP · 1:00–3:30 · Whole class · Teacher-created activity\nModel pointing first. Say each command; students point (or move if there is space). Students may stay seated. Then tap “Mix the order” and repeat without modelling.\n→ shows a command, → again shows the answer. More than one answer can be right: accept any answer a student can explain.\n\nANSWERS\n1 comedy: Watch\n2 novel: Read\n3 melody: Listen\n4 favourite characters: Watch / Read\n5 live performance: Watch / Listen\n6 what\'s happening in the world: all three');
+
+F('Vocabulary retrieval race','',mast('Warm-up: The Media Universe','7 min')+'<div class="head"><h2 class="t s">Vocabulary retrieval race</h2><div class="row">'+score()+timer('race',60)+'</div></div><div class="three grow">'+[['Music',['music genre','lyrics','melody','rhythm','live performance']],['Books',['novel','author','review']],['Films',['film genre','character','fancy seeing','plot (bonus)']]].map(function(c){return '<div class="card wcol"><h3>'+c[0]+'</h3><div class="r">'+ul(c[1])+'</div></div>'}).join('')+'</div><div class="expr">'+['What kind of music do you like?','I really enjoy live performances.','What is your favourite film genre?','Who is your favourite character?','Do you fancy seeing a film this weekend?'].map(function(x){return '<p class="r" data-g="x"><span>'+x.replace('fancy seeing','<span class="hl">fancy seeing</span>')+'</span></p>'}).join('')+'</div>',
+ 'STAGE 1 · WARM-UP · 3:30–7:00 · Two teams · Teacher-created activity\nTeams get 60 seconds to write words from the last lessons in the three columns. Tap the timer to start.\n1 point per correct word, 1 more point for a meaningful sentence.\nThen press → to show Music, Books, Films, and the five expressions.\nClarify: fancy + -ing is an informal British way to suggest something. NOT “Do you fancy to see…?”\n\nTRANSITION: We can watch films, read novels and listen to music. But where do we find information, entertainment and recommendations about all these things? Today, we\'re going to explore the world of media.');
+
+F('Dialogue: What are you watching?','s-dlg',mast('Dialogue','6 min')+'<div class="head"><h2 class="t s">WHAT ARE YOU WATCHING?</h2><div class="row"><button class="btn" data-do="kl" aria-pressed="false">Key words</button><span class="src">Teacher-created supplementary dialogue</span></div></div><div class="dlg grow"><h3 style="grid-area:1/1">Minh</h3><h3 style="grid-area:1/2">Linh</h3>'+DLG.map(function(x,i){return '<div class="ln '+(i%2?'l':'m')+'" style="grid-row:'+(i+2)+' / span 2;grid-column:'+(i%2+1)+'"><span class="disc">'+(i+1)+'</span><p>'+kl(x)+'</p></div>'}).join('')+'</div>',
+ 'STAGE 2 · DIALOGUE · 7:00–10:00\nTeacher-created: the worksheet has no central dialogue.\nTwo colleagues are talking. Read it aloud once (or with a strong student). Pairs read it, then swap roles.\nKeep “Key words” off for the first reading. Do not pre-teach: students meet the words in context first.\nIf someone asks: Linh read a review of a film, and the page also talked about its actor.');
+
+F('Comprehension','',mast('Dialogue','6 min')+'<div class="two grow"><div class="stack">'+[['What are Minh and Linh planning to do?','See a film.'],['Where did Linh read the film review?','In an online newspaper.'],['What types of programmes does Minh usually watch?','A series or a reality TV show.'],['What does Minh enjoy about Rap Việt?','The live performances.'],['What does Linh dislike about watching television?','Too many advertisements.']].map(function(x,i){return '<button class="card qa" data-tap><span class="disc">'+(i+1)+'</span><p>'+x[0]+'<span class="ans r">'+x[1]+'</span></p></button>'}).join('')+'</div><div class="find"><h3>Now find in the dialogue:</h3>'+[['three newspaper words','review, newspaper, article'],['three television words','series, reality TV show, channel'],['one expression from the films lesson','Do you fancy seeing a film…?'],['one expression from the music lesson','I enjoy the live performances.']].map(function(x){return '<button data-tap><p>'+x[0]+'</p><span class="ans r">'+x[1]+'</span></button>'}).join('')+'</div></div>',
+ 'STAGE 2 · DIALOGUE · 10:00–13:00 · Pairs, then whole class · Teacher-created activity\nOne minute in pairs, then check. Tap any question to show its answer, in any order.\nFor the second task, go back one slide (←) so students can look at the dialogue.\n“advertisements” is also a good television word.');
+
+VOC.forEach(function(v,i){
+ S('Vocabulary '+(i+1)+': '+v.w,'voc','<div class="art '+v.cls+'">'+v.art()+'</div><div class="vb">'+mast('Vocabulary '+(i+1)+' of 12','15 min').replace('<b>The ISE Media Club</b>','<b></b>')+
+ '<p class="guess">What do we call this in English?</p><h2 class="vw r'+(v.m?' m':'')+'" data-g="w">'+v.w+'</h2><div class="ipa r" data-g="w"><span>'+v.ipa+'</span><button class="btn" data-say="'+v.say+'">Listen</button><span class="stress">'+v.st+'</span></div>'+
+ '<p class="mean r">'+v.mean+'<small>'+v.vi+'</small></p><p class="col r">'+v.col+'</p><p class="ex r">'+esc(v.ex).replace(/\[(.+?)\]/,'<span class="hl">$1</span>')+'</p><div class="ccq r"><p>'+v.q+'</p>'+(v.a?'<span class="ans r">'+v.a+'</span>':'')+'</div></div>',
+ 'STAGE 3 · VOCABULARY '+(i+1)+'/12 · about 65 seconds (stage 13:00–28:00)\nPicture first. Let students guess, then press → for: word and pronunciation, meaning, collocations, example, question'+(v.a?', answer':'')+'.\n\n'+v.n+'\n\nDrill the word inside its collocation, not alone.\nQUESTION: '+v.q+(v.a?'\nANSWER: '+v.a:'\nPersonal answer: ask two or three students.'));
+});
+
+F("Don't confuse them!",'',mast('Vocabulary check','15 min')+'<h2 class="t s">Don\'t confuse them!</h2><div class="conf grow"><div class="stack" style="gap:0">'+[['Headline','Article','title vs. full piece of writing'],['Article','Review','general subject vs. evaluation'],['Channel','Programme','broadcasting service vs. content'],['Series','Soap opera','general category vs. continuing drama'],['Reporter','Celebrity','person reporting news vs. famous person']].map(function(x){return '<button class="vs" data-tap><h3>'+x[0]+'<i>vs.</i>'+x[1]+'</h3><p class="r">'+x[2]+'</p></button>'}).join('')+'</div><div class="say"><h3>Tap and repeat</h3>'+[['newspaper','<b>NEWS</b>-pa-per'],['article','<b>AR</b>-ti-cle'],['journalist','<b>JOUR</b>-na-list'],['reporter','re-<b>POR</b>-ter'],['review','re-<b>VIEW</b>'],['reality','re-<b>AL</b>-i-ty'],['celebrity','ce-<b>LEB</b>-ri-ty'],['advertisement','ad-<b>VER</b>-tise-ment']].map(function(x){return '<button class="stress" data-say="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div></div>',
+ 'STAGE 3 · VOCABULARY CHECK · 26:00–28:00 · Teacher-created activity\nAsk “What\'s the difference?” for each pair before you show it. Tap a row or press →.\nRemember: all soap operas are series, but not all series are soap operas.\nFinish with a 20-second stress drill on the right. Advertisement uses British stress.');
+
+F('Throw the sticky ball: board','ink s-b0',mast('Game: Throw the Sticky Ball','8 min')+'<div class="head"><h2 class="t s">Throw the <em>sticky ball</em></h2>'+score()+'</div>'+tiles()+'<div class="rule"><p>1 point: hit the right word</p><p>1 point: use it correctly</p><p>1 point: add a detail or reason</p><p>No throwing? Point or say the number.</p></div>',
+ 'STAGE 4 · STICKY BALL · 28:00–29:00 · Two teams of up to five · Teacher-created activity\nMaterials: a soft sticky ball. If the board is on a TV screen, write the 12 numbers on the whiteboard and throw at those instead.\nExplain the rules and demonstrate one throw. Students who prefer not to throw can point or say a number.');
+
+F('Round 1: Hit the correct word','ink s-b1',mast('Game: Throw the Sticky Ball','8 min')+'<div class="head"><h2 class="t s">Round 1: <em>Hit the correct word</em></h2>'+score()+'</div><div class="cmd"><p data-clue></p></div>'+tiles(),
+ 'STAGE 4 · STICKY BALL · 29:00–32:00 · Teacher-created activity\nOne student from each team comes up. → shows a clue, → again lights up the answer.\n\nANSWERS\n'+CLUES.map(function(c,i){return (i+1)+' '+c[0]+' → '+(c[1]===3?'Journalist / Reporter':BOARD[c[1]])}).join('\n'));
+
+F('Round 2: Hit it, use it!','ink s-b2',mast('Game: Throw the Sticky Ball','8 min')+'<div class="head"><h2 class="t s">Round 2: <em>Hit it, use it!</em></h2>'+score()+'</div><div class="cmd"><p data-ask></p><div class="row" style="flex-wrap:nowrap"><button class="btn yel" data-do="rand">Pick for me</button><button class="btn" data-do="clear">Reset</button></div></div>'+tiles(),
+ 'STAGE 4 · STICKY BALL · 32:00–36:00 · Teacher-created activity\nA student throws, points, says a number, or uses “Pick for me”. Tap that word to show its question. The student answers with the word.\nEvery student gets at least one turn.\n\nQUESTIONS\n'+BOARD.map(function(w,i){return w+': '+ASK[i]}).join('\n')+'\n\nTRANSITION: You can say the words. Now let\'s check them in writing.');
+
+function gap(a){return '<span class="gap"><span class="r">'+a+'</span></span>'}
+F('Textbook: Exercise 2','',mast('Textbook practice','7 min')+'<div class="head"><h2 class="t s">Complete the dialogues.</h2><div class="row"><span class="src book">Textbook: Exercise 2, items 4–5</span>'+timer('book',240)+'</div></div><div class="stack grow" style="gap:28px"><button class="card bk big" data-tap><span class="no">4</span><p>A: Can we watch the news now?<br>B: Yes, it\'s on '+gap('channel')+' Four.</p></button><button class="card bk big" data-tap><span class="no">5</span><p>A: Are they mostly famous people?<br>B: Yes, they\'re all '+gap('celebrities')+'.</p></button></div><p><span class="src">English Vocabulary in Use Pre-intermediate and Intermediate, ISE worksheet “Newspaper and Television”</span></p>',
+ 'STAGE 5 · TEXTBOOK · 36:00–43:00 (4 min working, 3 min checking, for both textbook slides)\nORIGINAL TEXTBOOK EXERCISE. Wording and numbering unchanged.\nStudents do both slides alone or in pairs, on the paper worksheet if they have it. The 4-minute timer keeps running on the next slide.\n\nANSWERS: 4 channel · 5 celebrities');
+
+F('Textbook: Exercise 4','s-ex4',mast('Textbook practice','7 min')+'<div class="head"><h2 class="t s">Complete the sentences.</h2><div class="row"><span class="src book">Textbook: Exercise 4, selected items</span>'+timer('book',240)+'</div></div><div class="stack grow">'+[[1,'Did you read that '+gap('article')+' in the paper yesterday about space?'],[2,'The manager was interviewed for the paper by one of their well-known '+gap('reporters / journalists')+'.'],[3,'Do you understand this '+gap('headline')+'? ‘200 WOMEN GIVEN WRONG DIAGNOSIS’'],[6,'I read a '+gap('review')+' of his latest film. It doesn’t sound very good.'],[7,'You often see '+gap('advertisements / adverts')+' in the paper which promise that you can learn a language in ten hours with this method. It isn’t true.'],[9,'I never watch '+gap('soap')+' operas.'],[10,'I love <i>The X Factor</i>; in fact, I love all '+gap('reality')+' TV shows!']].map(function(x){return '<button class="card bk" data-tap><span class="no">'+x[0]+'</span><p>'+x[1]+'</p></button>'}).join('')+'</div>',
+ 'STAGE 5 · TEXTBOOK · continues to 43:00\nORIGINAL TEXTBOOK EXERCISE. Wording and numbering unchanged: items 1, 2, 3, 6, 7, 9 and 10. Items 4, 5 and 8 are left out because they do not practise today\'s 12 words.\nItem 1 is the printed example on the worksheet; its answer is hidden here for retrieval.\nTap a sentence to show its answer, in any order. Ask “How do you know?”\n\nANSWERS: 1 article · 2 reporters / journalists · 3 headline · 6 review · 7 advertisements / adverts · 9 soap · 10 reality\n\nShort of time? Give 9 and 10 as homework. Do not cut the speaking stage.');
+
+F('Media habits interview','',mast('The Media Recommendation Club','14 min')+'<div class="head"><h2 class="t s">Media habits interview</h2><div class="row">'+TC+timer('habits',300)+'</div></div><div class="hab grow">'+[['News',pic('newsstand.jpg','Newspapers','','object-position:45% 60%'),['Where do you usually get your news?','What kinds of articles do you enjoy reading?','Do you usually read the whole article or just the headline?']],['Television',pic('thoisu.jpg','VTV news','','height:118%;max-height:none;object-position:50% 0'),['What TV programmes do you usually watch?','Do you enjoy reality TV shows or TV series more?','What advertisements do you remember?']],['Music',pic('mytam.jpg','Mỹ Tâm on stage','','object-position:42% 50%'),['What is your favourite music genre?','Do you prefer listening to music or watching live performances?','Who is your favourite celebrity in the music industry?']],['Books &amp; Films',pic('mai-poster.jpg','The film Mai',''),['What is your favourite film genre?','Who is your favourite fictional character?','Do you read book or film reviews before choosing something?']]].map(function(x){return '<div class="card">'+x[1]+'<div class="in"><h3>'+x[0]+'</h3>'+ul(x[2])+'</div></div>'}).join('')+'</div>',
+ 'STAGE 6 · SPEAKING · 43:00–48:00 · Five pairs · Teacher-created activity\nFive minutes. Students choose at least one question from each group: not all twelve. Ask for follow-up questions: Why? Which one? How often?\nListen and note errors. Do not interrupt. Change partners at the end.');
+
+var SHOWS=[['A','Rap Việt','Reality music competition',pic('rapviet.jpg','Rap Việt','VieON')],['B','Về Nhà Đi Con','Family drama series',pic('vendc.jpg','Về Nhà Đi Con','VTV')],['C','Mai','Romantic drama film',pic('mai-poster.jpg','Mai','Film poster'),1],['D','Vua Tiếng Việt','Game show',pic('vuatv.jpg','Vua Tiếng Việt','VTV','object-position:22% 50%'),1],['E','Táo Quân','Satirical comedy special',pic('taoquan.jpg','Táo Quân','VTV, 2024')],['F','Mắt Biếc','Novel',pic('matbiec.jpg','Mắt Biếc','NXB Trẻ','object-position:50% 35%'),1]];
+F('What should we watch tonight?','ink s-shows',mast('The Media Recommendation Club','14 min')+'<div class="head"><div><h2 class="t s">What should we watch <em>tonight?</em></h2><p style="font-size:32px;line-height:1.35;margin-top:8px">It is Saturday evening. You and your friend want to find something entertaining to enjoy together. Choose one.</p></div>'+timer('nego',360)+'</div><div class="shows grow">'+SHOWS.map(function(s){return '<button class="show'+(s[4]?' port':'')+'" data-press aria-pressed="false">'+s[3]+'<div class="tx"><h3>'+s[0]+'. '+s[1]+'</h3><p>'+s[2]+'</p></div></button>'}).join('')+'</div>',
+ 'STAGE 6 · SPEAKING · 48:00–54:00 (six minutes for this slide and the next two) · New pairs · Teacher-created activity\nPairs discuss the options and agree on one. They may suggest their own.\nStart the 6-minute timer here: it keeps running on the next two slides. Show the expressions for support. Use the model only if a pair is stuck.\nMắt Biếc is a novel, so say “read”, not “watch”.\nTap a card to highlight it.\nNote: Mai was rated 18+ in cinemas.');
+
+F('Useful expressions','',mast('The Media Recommendation Club','14 min')+'<div class="head"><h2 class="t s">Useful expressions</h2><div class="row">'+TC+timer('nego',360)+'</div></div><div class="use grow">'+[['Ask','What kind of films do you enjoy?'],['Suggest','Do you <span class="hl">fancy seeing</span> a film tonight?'],['Suggest another activity','How about watching a reality TV show?'],['Recommend',"I'd recommend watching…"],['Give a reason','I enjoy it because…'],['Use a review','I read a good review of…'],['Disagree politely',"I'm not really a fan of that genre."],['Agree',"That sounds good. Let's watch it!"]].map(function(x){return '<div class="card"><small>'+x[0]+'</small><p>'+x[1]+'</p></div>'}).join('')+'</div>',
+ 'STAGE 6 · SPEAKING · within 48:00–54:00\nLeave this slide on screen while pairs talk. Quick drill: fancy seeing, How about watching, I\'d recommend watching.\nStronger students: use at least one polite disagreement before agreeing.');
+
+F('Model conversation','',mast('The Media Recommendation Club','14 min')+'<div class="head"><h2 class="t s">Model conversation</h2><div class="row"><span class="src">Teacher-created supplementary model</span>'+timer('nego',360)+'</div></div><div class="model grow">'+['Do you fancy seeing a film tonight?','Sure. What film genre do you have in mind?','How about a romantic drama? I read a positive review of Mai in an online newspaper.',"I've already seen it. I really liked the main character, though.",'Shall we watch Rap Việt instead?','Good idea! I enjoy reality TV shows, especially ones with live music performances.',"Great! Let's watch that."].map(function(x,i){return '<div class="r '+(i%2?'b':'a')+'" data-g="m"><span class="disc">'+(i%2?'B':'A')+'</span><p>'+x+'</p></div>'}).join('')+'</div>',
+ 'STAGE 6 · SPEAKING · within 48:00–54:00\nThe conversation is hidden until you press →. Stronger learners should speak without it. Weaker pairs can read it once, then change the programme names.\nBring everyone back when the timer ends.');
+
+F('Report back','',mast('The Media Recommendation Club','14 min')+'<div class="head"><h2 class="t s">Report back</h2><div class="row">'+TC+timer('report',180)+'</div></div><div class="frames grow"><p>We decided to watch <span class="blank"></span>.</p><p>It is a <span class="blank"></span>.</p><p>We chose it because <span class="blank"></span>.</p><p>We would recommend it to people who enjoy <span class="blank" style="width:250px"></span>.</p></div>',
+ 'STAGE 6 · SPEAKING · 54:00–57:00 · Teacher-created activity\nThree minutes. Each pair has about 30 seconds. Others listen: Which one do you want to try?\nA pair that chose the novel says “We decided to read…”.\nStronger pairs: no frames, and explain why you rejected another option.\n\nDELAYED CORRECTION\nsee a TV series → watch a TV series\na review about a film → a review of a film\na famous people → a famous person / a celebrity\nDo you fancy to see…? → Do you fancy seeing…?\ntwo serieses → two series');
+
+F('Exit ticket','',mast('Exit ticket','3 min')+'<div class="head"><h2 class="t s">Before you leave</h2><div class="row">'+TC+timer('exit',180)+'</div></div><div class="two grow"><div class="stack">'+['Name one type of TV programme and give an example.','Explain the difference between a headline and an article.',"Recommend a film, book or TV programme using one word from today's lesson."].map(function(x,i){return '<div class="card exit"><span class="disc">'+(i+1)+'</span><p>'+x+'</p></div>'}).join('')+'</div><div class="find"><h3>Can you do it?</h3>'+['I can talk about newspapers.','I can describe different TV programmes.','I can recommend a film, book or programme.','I can ask and answer questions about media habits.'].map(function(x){return '<button class="chk" data-press aria-pressed="false"><i></i>'+x+'</button>'}).join('')+'<button class="btn yel" data-after style="flex:none;width:auto;border-top:0;margin-top:14px;display:flex;flex-direction:row">Homework and games</button></div></div>',
+ 'STAGE 7 · EXIT TICKET · 57:00–60:00 · Teacher-created activity\nEach student answers one or two questions to a partner or on paper.\nSAMPLE ANSWERS\n1 A reality TV show. For example, Rap Việt.\n2 A headline is the title. An article is the full piece of writing.\n3 I\'d recommend Về Nhà Đi Con. It\'s a great series about a family.\n\nASSESS: understands the 12 words · uses at least five · uses two earlier expressions · gives reasons · asks follow-up questions · makes a clear recommendation.\n\nHomework: My Media Diary, in “Homework and games” (key H). It is separate from the 60-minute lesson.');
+
+$('#stage').innerHTML=SL.join('');
+
+/* === STAGE SCALING === */
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')'}
+addEventListener('resize',fit);fit();
+
+/* === TIMERS (same id on several slides = one shared timer) AND SCORE === */
+var T={};
+$$('[data-timer]').forEach(function(b){
+ var id=b.dataset.timer,t=T[id]||(T[id]={sec:+b.dataset.sec,left:+b.dataset.sec,els:[]});t.els.push(b);
+ b.onclick=function(){if(t.iv){stop(t)}else{if(t.left<=0)t.left=t.sec;var end=Date.now()+t.left*1000;t.iv=setInterval(function(){t.left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!t.left)stop(t);draw(t)},250)}draw(t)};draw(t)});
+function stop(t){clearInterval(t.iv);t.iv=null}
+function draw(t){t.els.forEach(function(b){b.textContent=Math.floor(t.left/60)+':'+('0'+t.left%60).slice(-2);b.classList.toggle('run',!!t.iv);b.classList.toggle('done',!t.left)})}
+var PTS={A:0,B:0};
+$$('[data-sc]').forEach(function(b){b.onclick=function(){var k=b.dataset.sc[0];PTS[k]=Math.max(0,PTS[k]+(+b.dataset.sc.slice(1)));$$('[data-team='+k+']').forEach(function(o){o.textContent=PTS[k]})}});
+
+/* === SLIDE STEPS: → runs the next step, then moves on === */
+/* A card sequence: question, then answer, for a list of items */
+function seq(slide,list,out,first,mark){
+ var order=list.slice(),n=-1;
+ function paint(){var i=Math.floor(n/2);$(out,slide).textContent=n<0?first:(i+1)+'. '+order[i][0];mark(n>=0&&n%2?order[i][1]:null)}
+ paint();
+ return{next:function(){if(n>=order.length*2-1)return false;n++;paint();return true},reset:function(){n=-1;paint()},mix:function(){order=shuffle(list);n=0;paint()},all:function(){n=order.length*2-1;paint()}};
+}
+var sC=$('.s-cmd'),sB=$('.s-b1'),sA=$('.s-b2');
+sC.seq=seq(sC,CMDS,'[data-cmd]','Watch, read or listen? Point to the right place!',function(a){$$('.zone',sC).forEach(function(z){z.classList.toggle('on',!!a&&a.indexOf(z.dataset.z)>-1)})});
+$('[data-do=mix]',sC).onclick=function(){sC.seq.mix()};
+sB.seq=seq(sB,CLUES,'[data-clue]','Listen to the clue. Which word is it?',function(a){$$('.tile',sB).forEach(function(t){t.classList.toggle('pick',a!==null&&+t.dataset.i===a)})});
+$$('.tile',$('.s-b0')).concat($$('.tile',sB)).forEach(function(t){t.onclick=function(){t.classList.toggle('pick')}});
+(function(){
+ var ts=$$('.tile',sA),out=$('[data-ask]',sA);
+ function pick(t){ts.forEach(function(x){if(x.classList.contains('pick')){x.classList.remove('pick');x.classList.add('used')}});t.classList.remove('used');t.classList.add('pick');out.textContent=ASK[t.dataset.i]}
+ function clear(){ts.forEach(function(x){x.classList.remove('pick','used')});out.textContent='Hit a word. Answer its question!'}
+ ts.forEach(function(t){t.onclick=function(){pick(t)}});
+ $('[data-do=rand]',sA).onclick=function(){var l=ts.filter(function(x){return !/pick|used/.test(x.className)});if(l.length)pick(shuffle(l)[0]);else out.textContent='All 12 words are done!'};
+ $('[data-do=clear]',sA).onclick=clear;clear();
+})();
+$('[data-do=kl]').onclick=function(){this.setAttribute('aria-pressed',$('.s-dlg').classList.toggle('klon'))};
+$$('[data-press]').forEach(function(b){b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')}});
+$$('[data-tap]').forEach(function(b){b.onclick=function(){$$('.r',b).forEach(function(r){r.classList.toggle('on')})}});
+$$('[data-say]').forEach(function(b){b.onclick=function(){speak(b.dataset.say)}});
+
+/* === NAVIGATION, NOTES, NOTES WINDOW === */
+var slides=$$('.slide'),cur=0,win=null;
+function go(i){
+ i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('active','visible');cur=i;slides[cur].classList.add('active','visible');
+ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+ $('#count').textContent=(cur+1)+' / '+slides.length;$('#progress').style.width=(cur+1)/slides.length*100+'%';
+ var s=slides[cur],h='<b>'+(cur+1)+' · '+esc(s.dataset.label)+'</b>'+esc(s.dataset.notes);$('#notes').innerHTML=h;
+ if(win&&!win.closed)paintWin(h);
+ try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+}
+function next(){
+ var s=slides[cur];if(s.seq&&s.seq.next())return;
+ var r=$$('.r',s).filter(function(x){return !x.classList.contains('on')})[0];
+ if(!r)return go(cur+1);
+ if(r.dataset.g)$$('.r[data-g='+r.dataset.g+']',s).forEach(function(x){x.classList.add('on')});else r.classList.add('on');
+}
+function all(){var s=slides[cur],r=$$('.r',s),open=r.length&&r.every(function(x){return x.classList.contains('on')});r.forEach(function(x){x.classList.toggle('on',!open)});if(s.seq)s.seq.reset()}
+function paintWin(h){var nx=slides[cur+1];win.document.body.innerHTML='<div style="font:20px/1.5 system-ui;white-space:pre-line;padding:20px;max-width:760px">'+h.replace('</b>','</b>\n\n')+'\n\n<b>Next:</b> '+(nx?esc(nx.dataset.label):'End of lesson')+'</div>'}
+var K={prev:function(){go(cur-1)},next:next,skip:function(){go(cur+1)},all:all,
+ notes:function(){$('#notes').hidden=!$('#notes').hidden},
+ presenter:function(){win=window.open('','isenotes','width=720,height=720');if(win){win.document.title='Teacher notes';win.onkeydown=keys;paintWin($('#notes').innerHTML)}else $('#notes').hidden=false},
+ full:function(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()},
+ after:function(){openAfter()}};
+$$('[data-k]').forEach(function(b){b.onclick=function(){K[b.dataset.k]()}});
+$('[data-after]').onclick=function(){openAfter()};
+function keys(e){
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(!$('#after').hidden){if(e.key==='Escape')closeAfter();return}
+ var k=e.key,onBtn=e.target&&e.target.closest&&e.target.closest('button');
+ if((k===' '||k==='Enter')&&onBtn)return;
+ var f=k==='ArrowRight'&&e.shiftKey?'skip':{ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',Enter:'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',a:'all',n:'notes',p:'presenter',f:'full',h:'after'}[k.length===1?k.toLowerCase():k];
+ if(k==='Home')go(0);else if(k==='End')go(slides.length-1);else if(f)K[f]();else return;
+ e.preventDefault();
+}
+addEventListener('keydown',keys);
+var tx=0,ty=0;
+$('.deck-viewport').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('.deck-viewport').addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60&&Math.abs(d)>2*Math.abs(e.changedTouches[0].clientY-ty)){d<0?next():go(cur-1)}});
+var idle;function wake(){$('#controls').classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){$('#controls').classList.add('idle')},2500)}
+['mousemove','touchstart'].forEach(function(e){addEventListener(e,wake,{passive:true})});wake();
+
+/* === AFTER CLASS: separate from the 60-minute lesson === */
+var GROUPS=['Newspapers','TV programmes','Media & broadcasting'];
+var BOXQ=['What film genre do you enjoy the most?','Which celebrity would you like to interview?','Recommend a TV series to your friend.','What kind of articles do you usually read?','What makes a good film character?','Which advertisements do you find annoying?','Describe your favourite reality TV show.',"Invite your friend to the cinema using 'fancy seeing'.",'Do you prefer reading novels or watching films? Why?'];
+var ROOTS=[['newspaper',/\bnewspapers?\b/i],['article',/\barticles?\b/i],['headline',/\bheadlines?\b/i],['journalist / reporter',/\b(journalist|reporter)s?\b/i],['review',/\breviews?\b/i],['reality TV show',/\breality (tv )?shows?\b/i],['series',/\bseries\b/i],['soap opera',/\bsoap operas?\b/i],['broadcast',/\bbroadcast(s|ing)?\b/i],['channel',/\bchannels?\b/i],['celebrity',/\bcelebrit(y|ies)\b/i],['advertisement',/\b(advertisement|advert|ad)s?\b/i]];
+var ACT={
+ cards:['Flashcards',function(el){
+  var i=0,back=false;
+  el.innerHTML='<h2>Flashcards</h2><p data-n></p><button class="flip" data-f></button><div class="bar"><button class="btn" data-p>Previous</button><button class="btn yel" data-fl>Flip</button><button class="btn" data-x>Next</button><button class="btn" data-l>Listen</button><button class="btn" data-r>Restart</button></div>';
+  function d(){var v=VOC[i],f=$('[data-f]',el);$('[data-n]',el).textContent='Card '+(i+1)+' of 12';f.className='flip'+(back?' back':'');f.textContent=back?v.mean:v.w;$('[data-p]',el).disabled=!i;$('[data-x]',el).disabled=i===11}
+  function m(n){i=n;back=false;d()}
+  $('[data-f]',el).onclick=$('[data-fl]',el).onclick=function(){back=!back;d()};
+  $('[data-p]',el).onclick=function(){m(i-1)};$('[data-x]',el).onclick=function(){m(i+1)};$('[data-r]',el).onclick=function(){m(0)};$('[data-l]',el).onclick=function(){speak(VOC[i].say)};d()}],
+ sort:['Speed sorting',function(el){
+  var q=shuffle(VOC),i=0,s=0,lock=false;
+  el.innerHTML='<h2>Speed sorting</h2><p data-s></p><div class="word" data-w></div><div class="groups">'+GROUPS.map(function(g,n){return '<button class="btn" data-g="'+n+'">'+esc(g)+'</button>'}).join('')+'</div><div class="fbk" data-f role="status"></div><div class="bar"><button class="btn yel" data-x>Next</button><button class="btn" data-r>Restart</button></div><p style="margin-top:14px">Some words can fit more than one group. This game uses the groups from the lesson.</p>';
+  var f=$('[data-f]',el);
+  function d(){lock=false;f.className='fbk';f.textContent='';var end=i>=12;$('[data-s]',el).textContent='Score: '+s+' / 12 · '+(end?'Finished':'Word '+(i+1)+' of 12');$('[data-w]',el).textContent=end?'You got '+s+' out of 12.':q[i].w;$('[data-x]',el).disabled=true;$$('[data-g]',el).forEach(function(b){b.disabled=end})}
+  $$('[data-g]',el).forEach(function(b){b.onclick=function(){if(lock)return;lock=true;var ok=+b.dataset.g===q[i].g;if(ok)s++;f.className='fbk '+(ok?'ok':'no');f.textContent=(ok?'Correct! ':'Not this time. ')+q[i].w+': '+GROUPS[q[i].g]+'.';$('[data-s]',el).textContent='Score: '+s+' / 12 · Word '+(i+1)+' of 12';$$('[data-g]',el).forEach(function(x){x.disabled=true});$('[data-x]',el).disabled=false}});
+  $('[data-x]',el).onclick=function(){i++;d()};$('[data-r]',el).onclick=function(){q=shuffle(VOC);i=s=0;d()};d()}],
+ box:['Open the box',function(el){
+  function d(){var n=0;el.innerHTML='<h2>Open the box</h2><p data-n>0 of 9 opened</p><div class="boxes">'+BOXQ.map(function(q,i){return '<button data-b="'+i+'">'+(i+1)+'</button>'}).join('')+'</div><p class="openq" data-q role="status">Choose a box and answer the question aloud.</p><div class="bar"><button class="btn" data-r>Reset</button></div>';
+   $$('[data-b]',el).forEach(function(b){b.onclick=function(){b.disabled=true;n++;$('[data-n]',el).textContent=n+' of 9 opened';$('[data-q]',el).textContent=BOXQ[b.dataset.b]}});$('[data-r]',el).onclick=d}
+  d()}],
+ diary:['My Media Diary',function(el){
+  el.innerHTML='<h2>Homework: My Media Diary</h2><p>Write five to seven sentences about what you watched, read or listened to during the week. Use at least five words from the lesson.</p><textarea aria-label="My media diary" data-t></textarea><p data-c style="font-weight:700;margin-top:10px" role="status"></p><div class="chips">'+ROOTS.map(function(r){return '<span>'+r[0]+'</span>'}).join('')+'</div><div class="bar"><button class="btn yel" data-cp>Copy my diary</button></div><details><summary>See an example</summary><p>Yesterday, I read an article about a Vietnamese celebrity. In the evening, I watched a reality TV show with my family. I enjoyed the live performances. Today, I read a review of a romantic film. I think I will watch it this weekend.</p></details><p style="margin-top:14px">Your writing stays on this device. Copy it and send it to your teacher.</p>';
+  var t=$('[data-t]',el);try{t.value=localStorage.getItem('ise-media-diary')||''}catch(e){}
+  function d(){var n=0;ROOTS.forEach(function(r,i){var ok=r[1].test(t.value);n+=ok;$$('.chips span',el)[i].classList.toggle('on',ok)});var s=(t.value.match(/[^.!?]*[a-z][^.!?]*[.!?]+/gi)||[]).length;$('[data-c]',el).textContent=s+(s===1?' sentence':' sentences')+' · '+n+' of 12 lesson words used';try{localStorage.setItem('ise-media-diary',t.value)}catch(e){}}
+  t.oninput=d;d();
+  $('[data-cp]',el).onclick=function(){var b=this;function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy my diary'},1500)}function old(){t.select();if(document.execCommand('copy'))ok()}if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(ok,old);else old()}}]
+};
+function openAfter(){
+ var a=$('#after');a.hidden=false;$('#controls').hidden=true;$('#notes').hidden=true;
+ if(!a.innerHTML){
+  a.innerHTML='<div class="w"><header><h1>After class: Newspaper &amp; Television</h1><button class="btn" data-close>Back to slides</button></header><p style="margin-bottom:14px">Optional practice. These are teacher-created activities, not part of the 60-minute lesson.</p><nav>'+Object.keys(ACT).map(function(k){return '<button class="btn" data-act="'+k+'">'+ACT[k][0]+'</button>'}).join('')+'</nav><section></section></div>';
+  $('[data-close]',a).onclick=closeAfter;
+  $$('[data-act]',a).forEach(function(b){b.onclick=function(){$$('[data-act]',a).forEach(function(x){x.setAttribute('aria-pressed',x===b)});ACT[b.dataset.act][1]($('section',a))}});
+  $('[data-act=cards]',a).click();
+ }
+ try{history.replaceState(null,'','#practice')}catch(e){}
+}
+function closeAfter(){$('#after').hidden=true;$('#controls').hidden=false;go(cur);wake()}
+
+var start=location.hash.slice(1);go(+start?start-1:0);if(start==='practice')openAfter();
+</script>
+</body>
+</html>

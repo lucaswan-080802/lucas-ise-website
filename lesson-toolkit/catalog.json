@@ -124,6 +124,12 @@
         "number": "M",
         "title": "What's your music taste?",
         "subtitle": "Genres, parts of a song and live music"
+      },
+      {
+        "folder": "newspaper-television",
+        "number": "TV",
+        "title": "Newspaper & television",
+        "subtitle": "News, TV programmes and recommending something to watch"
       }
     ],
     "communication/intermediate/kb": [

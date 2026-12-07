@@ -1,0 +1,185 @@
+{
+  "lesson": {
+    "number": "TV",
+    "title": "Newspaper & *television*",
+    "subtitle": "News, TV programmes and recommending something to watch",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "links": [
+    {
+      "href": "slides.html#practice",
+      "title": "Homework: My Media Diary",
+      "note": "Write your diary, or play Open the box"
+    }
+  ],
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "sorting",
+    "matchup",
+    "complete",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "speaking": {
+      "seconds": 60,
+      "record": true
+    }
+  },
+  "vocab": [
+    {
+      "word": "newspaper",
+      "meaning_vi": "báo",
+      "definition_en": "A printed or online publication containing news and information.",
+      "example": "My father reads the newspaper every morning."
+    },
+    {
+      "word": "article",
+      "meaning_vi": "bài báo",
+      "definition_en": "A piece of writing about a particular subject.",
+      "example": "I read an article about a Vietnamese singer."
+    },
+    {
+      "word": "headline",
+      "meaning_vi": "tiêu đề bài báo",
+      "definition_en": "The title of a newspaper article or news report.",
+      "example": "I usually read the headlines before going to work."
+    },
+    {
+      "word": "reporter",
+      "meaning_vi": "phóng viên",
+      "definition_en": "A person who reports news stories and events.",
+      "example": "The reporter is interviewing a famous actor.",
+      "alt": [
+        "journalist"
+      ]
+    },
+    {
+      "word": "review",
+      "meaning_vi": "bài đánh giá, nhận xét",
+      "definition_en": "A piece of writing giving an opinion about a film, book or performance.",
+      "example": "I always read film reviews before going to the cinema."
+    },
+    {
+      "word": "reality TV show",
+      "meaning_vi": "chương trình truyền hình thực tế",
+      "definition_en": "A programme showing real people or celebrities in different situations or competitions.",
+      "example": "I'm a big fan of reality TV shows about music."
+    },
+    {
+      "word": "series",
+      "meaning_vi": "phim hoặc chương trình nhiều tập",
+      "definition_en": "A number of programmes connected by the same characters, story or subject.",
+      "example": "My family watched a TV series together."
+    },
+    {
+      "word": "soap opera",
+      "meaning_vi": "phim truyền hình dài tập",
+      "definition_en": "A continuing drama focusing on people's relationships and everyday lives.",
+      "example": "My grandmother enjoys watching soap operas."
+    },
+    {
+      "word": "broadcast",
+      "meaning_vi": "phát sóng",
+      "definition_en": "To send a programme out on television, radio or the Internet.",
+      "example": "The evening news is broadcast on VTV1."
+    },
+    {
+      "word": "channel",
+      "meaning_vi": "kênh truyền hình",
+      "definition_en": "A television broadcasting service.",
+      "example": "Vua Tiếng Việt is on the VTV3 channel."
+    },
+    {
+      "word": "celebrity",
+      "meaning_vi": "người nổi tiếng",
+      "definition_en": "A famous person, especially in entertainment.",
+      "example": "Many celebrities appear on reality TV shows."
+    },
+    {
+      "word": "advertisement",
+      "meaning_vi": "quảng cáo",
+      "definition_en": "Words, pictures or videos designed to encourage people to buy something.",
+      "example": "I usually skip advertisements on YouTube.",
+      "alt": [
+        "advert"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "full": "I read an article about a Vietnamese singer.",
+      "gapWord": "article"
+    },
+    {
+      "full": "I usually read the headlines before going to work.",
+      "gapWord": "headlines"
+    },
+    {
+      "full": "The evening news is broadcast on VTV1.",
+      "gapWord": "broadcast"
+    },
+    {
+      "full": "Many celebrities appear on reality TV shows.",
+      "gapWord": "celebrities"
+    },
+    {
+      "full": "I usually skip advertisements on YouTube.",
+      "gapWord": "advertisements"
+    },
+    {
+      "full": "I read a good review of that film.",
+      "gapWord": "review"
+    },
+    {
+      "full": "My grandmother enjoys watching soap operas.",
+      "gapWord": "soap operas"
+    },
+    {
+      "full": "Which TV channel do you usually watch?",
+      "gapWord": "channel"
+    }
+  ],
+  "sorting": [
+    {
+      "prompt": "Which group does it belong to?",
+      "groups": {
+        "Newspapers": [
+          "newspaper",
+          "article",
+          "headline",
+          "journalist / reporter",
+          "review"
+        ],
+        "TV programmes": [
+          "reality TV show",
+          "series",
+          "soap opera"
+        ],
+        "Media & broadcasting": [
+          "broadcast",
+          "channel",
+          "celebrity",
+          "advertisement"
+        ]
+      }
+    }
+  ],
+  "speakingPrompts": [
+    "What *film genre* do you enjoy the most?",
+    "Which *celebrity* would you like to interview?",
+    "Recommend a TV *series* to your friend.",
+    "What kind of *articles* do you usually read?",
+    "What makes a good film *character*?",
+    "Which *advertisements* do you find annoying?",
+    "Describe your favourite *reality TV show*.",
+    "Invite your friend to the cinema using *fancy seeing*.",
+    "Do you prefer reading *novels* or watching films? Why?"
+  ]
+}
