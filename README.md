@@ -10,6 +10,7 @@ no build step, no framework, nothing to install to use it.
 | [`Lesson 09 - Special Events/`](<Lesson 09 - Special Events/>) | Class deck for Lesson 09, same layout. |
 | [`Lesson 12 - Calling in Sick/`](<Lesson 12 - Calling in Sick/>) | Class deck for Lesson 12 (Knowledge Basic), same layout. Works offline: fonts and icons are embedded. |
 | [`Lesson 14 - Clothing/`](<Lesson 14 - Clothing/>) | IELTS Speaking deck for Lesson 14 (Parts 1–3, Part 3 focus), same layout, plus `clothing-speaking-practice.html` for after class. Photos: drop `<slug>.jpg` into `_build/assets/photos` and rebuild. |
+| [`Extra 2 - The Price of Success/`](<Extra 2 - The Price of Success/>) | Class deck for Intermediate · KB Extra 2 (B1–B2 adults, 2–10, 60 min, 30 slides + 5 after class): 12 expressions, Four Corners, sticky-ball board with scores, four role-play missions. Edit `_build/index.src.html`, then run `python3 "Extra 2 - The Price of Success/_build/build.py"`: it writes `index.html` and the hub copy, each one file that works offline. Notes: N; notes window: P. Sources: `CREDITS.md`. |
 | [`Extra 4 - Communicating with Caution/`](<Extra 4 - Communicating with Caution/>) | Class deck for Intermediate 1 · KB Extra 4 (diplomatic language and a budget negotiation), same layout. Works offline. |
 | [`Unit 1 - Spell It Right/`](<Unit 1 - Spell It Right/>) | Class deck for Elementary · KB Unit 1 (letter names vs letter sounds; spelling names and emails). Works offline: fonts and images are embedded. Edit `_build/index.src.html`, run `python3 _build/build.py`, then copy `index.html` to `lesson-toolkit/communication/elementary/kb/unit-01/slides.html`. |
 | [`Unit 8 - What Did You Do Last Night/`](<Unit 8 - What Did You Do Last Night/>) | Class deck for Elementary · KB Unit 8 (past simple: last night and last weekend). One `index.html`, no build step; copy it to `lesson-toolkit/communication/elementary/kb/unit-08/slides.html` after editing. |
@@ -38,6 +39,7 @@ How to add lessons, the `content.json` format, keyboard keys and settings are in
 | 09 · Special events | Communication › Pre-intermediate › Vocabulary workshop |
 | 02 · What should we do? | Communication › Intermediate › KB |
 | 12 · Calling in sick | Communication › Intermediate › KB |
+| E2 · The price of success | Communication › Intermediate › KB |
 | E4 · Communicating with caution & impact | Communication › Intermediate › KB |
 | U1 · Spell it right! | Communication › Elementary › KB |
 | U8 · What did you do last night? | Communication › Elementary › KB |

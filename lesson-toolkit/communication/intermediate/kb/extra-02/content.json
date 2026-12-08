@@ -1,0 +1,294 @@
+{
+  "lesson": {
+    "number": "E2",
+    "title": "The price of *success*",
+    "subtitle": "12 expressions for work, fitness, property and eating out",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "sorting",
+    "complete",
+    "openbox",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "complete": {
+      "extraWords": [
+        "on",
+        "do",
+        "size"
+      ]
+    },
+    "openbox": {
+      "uses": "boxQuestions"
+    },
+    "speaking": {
+      "seconds": 60,
+      "record": true
+    }
+  },
+  "vocab": [
+    {
+      "word": "Nobody deserves it more than you.",
+      "meaning_vi": "Không ai xứng đáng hơn bạn.",
+      "definition_en": "You have earned this success.",
+      "example": "Congratulations on your promotion! Nobody deserves it more than you."
+    },
+    {
+      "word": "climb the corporate ladder",
+      "meaning_vi": "thăng tiến trong công ty",
+      "definition_en": "Advance professionally.",
+      "example": "She wants to climb the corporate ladder."
+    },
+    {
+      "word": "make big bucks",
+      "meaning_vi": "kiếm bộn tiền",
+      "definition_en": "Earn a lot of money. (informal)",
+      "example": "He hopes to make big bucks in his new job."
+    },
+    {
+      "word": "You're the right man for the job.",
+      "meaning_vi": "Bạn là người phù hợp với công việc này.",
+      "definition_en": "You are suitable for the position. For anyone: the right person for the job.",
+      "example": "Don't worry. You're the right man for the job."
+    },
+    {
+      "word": "out of shape",
+      "meaning_vi": "xuống sức, không còn khỏe khoắn",
+      "definition_en": "Not physically fit.",
+      "example": "I'm getting out of shape."
+    },
+    {
+      "word": "hit the gym",
+      "meaning_vi": "đi tập gym",
+      "definition_en": "Go to the gym to exercise. (informal)",
+      "example": "Let's hit the gym after work."
+    },
+    {
+      "word": "squeeze in a quick workout",
+      "meaning_vi": "tranh thủ tập một chút",
+      "definition_en": "Find time to exercise despite being busy.",
+      "example": "I have time to squeeze in a quick workout."
+    },
+    {
+      "word": "What's the square footage of this place?",
+      "meaning_vi": "Căn này rộng bao nhiêu? (feet vuông)",
+      "definition_en": "Ask about floor area in square feet.",
+      "example": "Excuse me, what's the square footage of this place?"
+    },
+    {
+      "word": "We've got a large down payment.",
+      "meaning_vi": "Chúng tôi có sẵn khoản trả trước lớn.",
+      "definition_en": "We have money available to pay upfront towards a purchase.",
+      "example": "We've got a large down payment, so I think we can afford it."
+    },
+    {
+      "word": "We'd like to put in an offer.",
+      "meaning_vi": "Chúng tôi muốn trả giá để mua.",
+      "definition_en": "Propose a purchase price.",
+      "example": "We love this apartment. We'd like to put in an offer."
+    },
+    {
+      "word": "We're already booked up.",
+      "meaning_vi": "Chúng tôi đã kín chỗ.",
+      "definition_en": "There is no availability.",
+      "example": "I'm sorry, we're already booked up on Saturday."
+    },
+    {
+      "word": "make a reservation",
+      "meaning_vi": "đặt bàn, đặt chỗ trước",
+      "definition_en": "Arrange a booking in advance.",
+      "example": "I'd like to make a reservation for four."
+    }
+  ],
+  "sorting": [
+    {
+      "prompt": "Career, fitness, property or restaurant?",
+      "groups": {
+        "Career": [
+          "Nobody deserves it more than you.",
+          "climb the corporate ladder",
+          "make big bucks",
+          "You're the right man for the job."
+        ],
+        "Fitness": [
+          "out of shape",
+          "hit the gym",
+          "squeeze in a quick workout"
+        ],
+        "Property": [
+          "What's the square footage of this place?",
+          "We've got a large down payment.",
+          "We'd like to put in an offer."
+        ],
+        "Restaurant": [
+          "We're already booked up.",
+          "make a reservation"
+        ]
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "full": "Congratulations, Linh! Nobody deserves it more than you.",
+      "gapWord": "deserves"
+    },
+    {
+      "full": "He works late because he wants to climb the corporate ladder.",
+      "gapWord": "ladder"
+    },
+    {
+      "full": "My cousin makes big bucks as a pilot.",
+      "gapWord": "bucks"
+    },
+    {
+      "full": "You're the right person for the job.",
+      "gapWord": "job"
+    },
+    {
+      "full": "I can't breathe after one flight of stairs. I'm so out of shape.",
+      "gapWord": "shape"
+    },
+    {
+      "full": "Let's hit the gym before work tomorrow.",
+      "gapWord": "hit"
+    },
+    {
+      "full": "I can squeeze in a quick workout at lunch.",
+      "gapWord": "in"
+    },
+    {
+      "full": "Excuse me, what's the square footage of this place?",
+      "gapWord": "footage"
+    },
+    {
+      "full": "We've got a large down payment, so our loan is small.",
+      "gapWord": "down"
+    },
+    {
+      "full": "We're already booked up on Friday night.",
+      "gapWord": "up"
+    },
+    {
+      "full": "I'd like to make a reservation for six people.",
+      "gapWord": "make"
+    }
+  ],
+  "boxQuestions": [
+    {
+      "prompt": "Your sister passes a difficult exam on her third try.",
+      "options": [
+        "We'd like to put in an offer.",
+        "Nobody deserves it more than you.",
+        "We're already booked up.",
+        "out of shape"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Your neighbours invite you to play football. You haven't run for a year.",
+      "options": [
+        "out of shape",
+        "make big bucks",
+        "make a reservation",
+        "We've got a large down payment."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Your hotel is full for Tết. A family asks for a room.",
+      "options": [
+        "What's the square footage of this place?",
+        "We're already booked up.",
+        "Nobody deserves it more than you.",
+        "squeeze in a quick workout"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "A friend asks why you are studying for an MBA at night.",
+      "options": [
+        "out of shape",
+        "We'd like to put in an offer.",
+        "make a reservation",
+        "climb the corporate ladder"
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "You visit an empty shop. You want to open a café there.",
+      "options": [
+        "We're already booked up.",
+        "hit the gym",
+        "You're the right man for the job.",
+        "What's the square footage of this place?"
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Your friend is nervous before his first day as head chef.",
+      "options": [
+        "We've got a large down payment.",
+        "You're the right man for the job.",
+        "We're already booked up.",
+        "squeeze in a quick workout"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Your parents' anniversary is next Sunday. You call their favourite restaurant.",
+      "options": [
+        "We'd like to put in an offer.",
+        "hit the gym",
+        "make a reservation",
+        "climb the corporate ladder"
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Another buyer likes the house you want. The agent calls you.",
+      "options": [
+        "We'd like to put in an offer.",
+        "Nobody deserves it more than you.",
+        "squeeze in a quick workout",
+        "We're already booked up."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "The bank asks how much you can pay for your new home now.",
+      "options": [
+        "hit the gym",
+        "We've got a large down payment.",
+        "You're the right man for the job.",
+        "make a reservation"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Your online meeting is cancelled. You suddenly have 20 free minutes.",
+      "options": [
+        "squeeze in a quick workout",
+        "make big bucks",
+        "What's the square footage of this place?",
+        "We've got a large down payment."
+      ],
+      "answer": 0
+    }
+  ],
+  "speakingPrompts": [
+    "*Homework:* tell a 60-second story, personal or imagined. Use *at least five* of the 12 expressions.",
+    "Your best friend has just been *promoted*. Leave a voice message and suggest how to celebrate.",
+    "You keep cancelling on your *gym buddy*. Explain why and suggest a smaller plan.",
+    "You are looking at an *apartment*. Ask about the size, talk about your budget and make an offer.",
+    "Call a *restaurant* and book a table for four. Your first choice of time is full."
+  ]
+}
