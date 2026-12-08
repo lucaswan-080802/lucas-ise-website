@@ -1,0 +1,288 @@
+{
+  "lesson": {
+    "number": "CT",
+    "title": "Money as a *tool*, not a goal",
+    "subtitle": "Judge parenting decisions with Goal → Method → Outcome",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "matchup",
+    "reading",
+    "complete",
+    "quiz",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "matchup": {
+      "meaning": "definition_en"
+    },
+    "speaking": {
+      "seconds": 60,
+      "record": true
+    }
+  },
+  "vocab": [
+    {
+      "word": "set a good example",
+      "meaning_vi": "làm gương tốt",
+      "definition_en": "Behave in a way that others can learn from.",
+      "example": "Parents should set a good example for their children."
+    },
+    {
+      "word": "manage money",
+      "meaning_vi": "quản lý tiền bạc",
+      "definition_en": "Control how you spend, save and use money.",
+      "example": "Children should learn how to manage money."
+    },
+    {
+      "word": "set financial goals",
+      "meaning_vi": "đặt mục tiêu tài chính",
+      "definition_en": "Decide what you want to achieve with your money.",
+      "example": "We set financial goals at the start of every year."
+    },
+    {
+      "word": "financial discipline",
+      "meaning_vi": "kỷ luật tài chính",
+      "definition_en": "The ability to control spending and follow a financial plan.",
+      "example": "Saving regularly helps develop financial discipline."
+    },
+    {
+      "word": "delayed gratification",
+      "meaning_vi": "trì hoãn sự hài lòng trước mắt",
+      "definition_en": "Waiting for a future benefit instead of choosing immediate pleasure.",
+      "example": "Saving for an expensive toy teaches delayed gratification."
+    },
+    {
+      "word": "save for a rainy day",
+      "meaning_vi": "để dành tiền phòng khi khó khăn",
+      "definition_en": "Save money for unexpected problems in the future.",
+      "example": "My parents taught me to save for a rainy day."
+    },
+    {
+      "word": "live within your means",
+      "meaning_vi": "sống trong khả năng tài chính của mình",
+      "definition_en": "Avoid spending more than you can afford.",
+      "example": "You can enjoy life and still live within your means."
+    },
+    {
+      "word": "financial independence",
+      "meaning_vi": "độc lập tài chính",
+      "definition_en": "Being able to support yourself financially without depending on others.",
+      "example": "Financial education prepares children for financial independence."
+    }
+  ],
+  "reading": [
+    {
+      "title": "What Should Children Learn About Money?",
+      "level": "B1–B2",
+      "source": "Teacher-adapted, based on Zeka and Alhassan, The Conversation, 9 January 2023",
+      "passage": [
+        "Teaching children about money is not just about giving them an allowance. Parents should set a good example and help their children learn how to manage money.",
+        "One way to do this is to help children set financial goals, such as buying a bicycle. Waiting until they have enough money helps develop financial discipline and teaches delayed gratification.",
+        "Children should also learn to save for a rainy day because unexpected problems can happen at any time.",
+        "By planning how much to spend on a birthday party, children can learn to live within their means.",
+        "Money can also be used to help others. These lessons can prepare children for greater financial independence in adulthood."
+      ],
+      "multipleChoice": [
+        {
+          "prompt": "Is financial education only about giving children money?",
+          "options": [
+            "No, it is also about habits and values.",
+            "Yes, an allowance is enough.",
+            "Yes, but only for young children."
+          ],
+          "answer": 0,
+          "evidence": "not just about giving them an allowance"
+        },
+        {
+          "prompt": "What does waiting to buy a bicycle teach?",
+          "options": [
+            "Discipline and delayed gratification",
+            "How to borrow money",
+            "How to ride safely"
+          ],
+          "answer": 0,
+          "evidence": "helps develop financial discipline and teaches delayed gratification"
+        },
+        {
+          "prompt": "Why should children save for a rainy day?",
+          "options": [
+            "Unexpected problems can happen at any time.",
+            "Rain makes things more expensive.",
+            "They need money for a party."
+          ],
+          "answer": 0,
+          "evidence": "unexpected problems can happen at any time"
+        },
+        {
+          "prompt": "What can children learn from planning a birthday party?",
+          "options": [
+            "To live within their means",
+            "To invite more friends",
+            "To ask for a bigger allowance"
+          ],
+          "answer": 0,
+          "evidence": "children can learn to live within their means"
+        }
+      ],
+      "vocabMatch": [
+        {
+          "word": "financial discipline",
+          "meaning": "the ability to control spending and follow a plan",
+          "evidence": "helps develop financial discipline"
+        },
+        {
+          "word": "save for a rainy day",
+          "meaning": "keep money for unexpected problems",
+          "evidence": "save for a rainy day"
+        },
+        {
+          "word": "live within their means",
+          "meaning": "not spend more than they can afford",
+          "evidence": "live within their means"
+        },
+        {
+          "word": "financial independence",
+          "meaning": "supporting yourself without depending on others",
+          "evidence": "greater financial independence in adulthood"
+        }
+      ],
+      "shortAnswer": [
+        {
+          "prompt": "Besides spending and saving, what else can money be used for? Why is this a good lesson for children?",
+          "model": "Money can be used to help others. This can teach children to be kind and to think about other people, not only about what they want to buy.",
+          "evidence": "Money can also be used to help others"
+        }
+      ],
+      "selfCheck": [
+        "I can explain what children can learn from money.",
+        "I can use at least four expressions from the text."
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "full": "Parents who follow a budget set a good example for their children.",
+      "gapWord": "example"
+    },
+    {
+      "full": "An app helps me manage my money every month.",
+      "gapWord": "manage"
+    },
+    {
+      "full": "We set financial goals before we start saving.",
+      "gapWord": "goals"
+    },
+    {
+      "full": "It takes discipline to follow a budget when you want something new.",
+      "gapWord": "discipline"
+    },
+    {
+      "full": "Waiting and saving for a bicycle teaches delayed gratification.",
+      "gapWord": "gratification"
+    },
+    {
+      "full": "My bike broke down, so I was glad I had saved for a rainy day.",
+      "gapWord": "rainy"
+    },
+    {
+      "full": "She earns a small salary, but she lives within her means.",
+      "gapWord": "means"
+    },
+    {
+      "full": "He pays his own rent, so he has financial independence.",
+      "gapWord": "independence"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Parents spend carelessly but tell their children to save. Are they *setting a good example*?",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "answer": "No",
+      "explanation": "*Set a good example* = behave in a way that others can learn from."
+    },
+    {
+      "prompt": "Does *managing money* mean earning a lot of money?",
+      "options": [
+        "Not necessarily",
+        "Yes, always"
+      ],
+      "answer": "Not necessarily",
+      "explanation": "*Manage money* = control how you spend, save and use it."
+    },
+    {
+      "prompt": "Which choice shows *delayed gratification*?",
+      "options": [
+        "Saving the money for a bicycle",
+        "Buying a snack today"
+      ],
+      "answer": "Saving the money for a bicycle",
+      "explanation": "You wait for a future benefit instead of choosing immediate pleasure."
+    },
+    {
+      "prompt": "Is *save for a rainy day* about the weather?",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "answer": "No",
+      "explanation": "It is an idiom: save money for unexpected problems."
+    },
+    {
+      "prompt": "You earn ten million VND and spend fifteen million. Are you *living within your means*?",
+      "options": [
+        "No",
+        "Yes"
+      ],
+      "answer": "No",
+      "explanation": "*Live within your means* = don't spend more than you can afford."
+    },
+    {
+      "prompt": "“What do parents want children to learn?” Which part of the framework is this?",
+      "options": [
+        "Goal",
+        "Method",
+        "Outcome"
+      ],
+      "answer": "Goal",
+      "explanation": "Start with the *Goal*. Then choose the method."
+    },
+    {
+      "prompt": "“Will this approach achieve the intended result?” Which part of the framework is this?",
+      "options": [
+        "Outcome",
+        "Goal",
+        "Method"
+      ],
+      "answer": "Outcome",
+      "explanation": "*Outcome* checks if the result matches the goal."
+    },
+    {
+      "prompt": "A student studies only because she gets money for good grades. What kind of motivation is this?",
+      "options": [
+        "Extrinsic motivation",
+        "Intrinsic motivation"
+      ],
+      "answer": "Extrinsic motivation",
+      "explanation": "*Extrinsic motivation* comes from an external reward or consequence."
+    }
+  ],
+  "speakingPrompts": [
+    "Can money teach children good values? Give one reason and one example.",
+    "Should parents pay children for good grades? Use Goal, Method and Outcome.",
+    "Nam is 14 and helps at his parents' café. What should his parents do? Give your recommendation and one possible drawback.",
+    "Where should parents draw the line between paid work and family responsibility?",
+    "How did you learn about money as a child? What would you do differently with your own child?"
+  ]
+}

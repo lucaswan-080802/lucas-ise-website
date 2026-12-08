@@ -1,0 +1,64 @@
+{
+  "lesson": { "number": "O2", "title": "Opinion *paragraphs 2*", "subtitle": "Fact or opinion? Prove your point with reasons and evidence", "teacher": "Lucas Nguyen" },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "truefalse", "rank", "complete", "quiz", "speaking"],
+  "settings": {
+    "flashcards": { "mixed": true },
+    "truefalse": { "instruction": "Is this statement a fact or an opinion?", "trueLabel": "Fact", "falseLabel": "Opinion" },
+    "complete": { "extraWords": ["However", "Next"] },
+    "speaking": { "seconds": 60, "record": true }
+  },
+  "vocab": [
+    { "word": "fact", "meaning_vi": "sự thật, dữ kiện", "definition_en": "A statement that can be checked or verified.", "example": "The capital of Thailand is Bangkok." },
+    { "word": "opinion", "meaning_vi": "ý kiến, quan điểm", "definition_en": "What someone believes, thinks, recommends or judges.", "example": "In my opinion, phở is the best breakfast." },
+    { "word": "evidence", "meaning_vi": "bằng chứng", "definition_en": "Facts or examples that help readers believe you.", "example": "The writer uses numbers as evidence." },
+    { "word": "support", "meaning_vi": "củng cố, chứng minh cho", "definition_en": "To help show that an idea is true or reasonable.", "example": "Support your opinion with two reasons." },
+    { "word": "verify", "meaning_vi": "xác minh", "definition_en": "To check that something is true.", "example": "You can verify the date online." },
+    { "word": "prohibit", "meaning_vi": "cấm", "definition_en": "To not allow something.", "example": "Some companies prohibit phones in meetings." },
+    { "word": "ban", "meaning_vi": "lệnh cấm", "definition_en": "An official rule that stops something.", "example": "I support a ban on using phones while driving." },
+    { "word": "damage", "meaning_vi": "thiệt hại, hư hỏng", "definition_en": "Harm to a thing.", "example": "The accident caused damage to the car." },
+    { "word": "common sense", "meaning_vi": "lẽ thường", "definition_en": "The ability to act intelligently without special knowledge.", "example": "Wearing a helmet is common sense." },
+    { "word": "mandatory", "meaning_vi": "bắt buộc", "definition_en": "Something that must be done.", "example": "Uniforms are mandatory at my son's school." }
+  ],
+  "ranking": [
+    { "prompt": "Should students have part-time jobs?", "itemsInCorrectOrder": ["I believe university students should have part-time jobs because they offer valuable experience.", "First, working part-time helps students develop communication and time-management skills.", "For example, students who work in cafés often learn how to communicate with customers and solve problems.", "Second, part-time jobs allow students to earn money and become more independent.", "Therefore, I think a part-time job can be beneficial for university students."] },
+    { "prompt": "Should employees use their phones at work?", "itemsInCorrectOrder": ["I believe that employees should be allowed to use their phones at work.", "First, people need their phones in an emergency.", "For example, my son's school called me last month when he was sick.", "Second, short breaks can help people relax.", "Therefore, companies should trust their employees."] }
+  ],
+  "statements": [
+    { "text": "Ho Chi Minh City is in the south of Vietnam.", "isTrue": true, "explanation": "You can check it on a map." },
+    { "text": "Ho Chi Minh City is the most exciting city in Asia.", "isTrue": false, "explanation": "*Most exciting* is a judgment." },
+    { "text": "Coffee contains caffeine.", "isTrue": true, "explanation": "A laboratory can test it." },
+    { "text": "Coffee tastes better than tea.", "isTrue": false, "explanation": "*Tastes better* is a judgment. People can disagree." },
+    { "text": "Companies should give employees a four-day week.", "isTrue": false, "explanation": "*Should* shows a recommendation." },
+    { "text": "An hour has sixty minutes.", "isTrue": true, "explanation": "Everyone can check it." },
+    { "text": "Learning English is fun.", "isTrue": false, "explanation": "*Fun* is a personal feeling." },
+    { "text": "Vietnam shares a border with Laos.", "isTrue": true, "explanation": "You can check it on a map." },
+    { "text": "Everyone must learn how to cook.", "isTrue": false, "explanation": "*Must* shows what the writer believes is right." },
+    { "text": "Water freezes at 0°C at normal pressure.", "isTrue": true, "explanation": "You can test it." }
+  ],
+  "sentences": [
+    { "full": "I believe that schools should not require uniforms.", "gapWord": "believe" },
+    { "full": "First, uniforms can be expensive for families.", "gapWord": "First" },
+    { "full": "For example, my cousin buys three new shirts every year.", "gapWord": "For example" },
+    { "full": "Second, students want to express their personality.", "gapWord": "Second" },
+    { "full": "Therefore, I think uniforms should be optional.", "gapWord": "Therefore" }
+  ],
+  "questions": [
+    { "prompt": "Which sentence is an opinion?", "options": ["The meeting starts at 9 a.m.", "The meeting was too long.", "The meeting had six people.", "The meeting was on Monday."], "answer": 1, "explanation": "*Too long* is a judgment." },
+    { "prompt": "Which is the best topic sentence for an opinion paragraph?", "options": ["Many people drive motorbikes.", "Motorbikes have two wheels.", "Cities should build more bicycle lanes.", "I bought a bicycle in 2020."], "answer": 2, "explanation": "It gives a clear position. You can support it with two reasons." },
+    { "prompt": "Opinion: Working from home saves time. Which sentence is the best evidence?", "options": ["Working from home is great.", "I save 90 minutes a day because I do not drive to work.", "Everyone loves working from home.", "Offices are boring."], "answer": 1, "explanation": "It is specific and you can check it." },
+    { "prompt": "Can facts support an opinion?", "options": ["Yes", "No"], "answer": 0, "explanation": "Facts help readers understand why you believe something." },
+    { "prompt": "What does a concluding sentence do?", "options": ["Gives a new reason", "Asks for help", "Restates the opinion", "Gives an example"], "answer": 2, "explanation": "It returns to your opinion. It does not add a new reason." },
+    { "prompt": "Which word often shows an opinion?", "options": ["seven", "should", "Monday", "Vietnam"], "answer": 1, "explanation": "*Should* shows a recommendation." }
+  ],
+  "speakingPrompts": [
+    "Should employees be allowed to use their *phones* during working hours? Give two reasons.",
+    "Is *working from home* better than working in an office? Give one example from your life.",
+    "Should schools require all students to wear *uniforms*?",
+    "Say one *fact* and one *opinion* about your city.",
+    "Should university students have *part-time jobs*?"
+  ]
+}

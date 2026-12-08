@@ -140,6 +140,12 @@
     "subtitle": "Introductions, relationships and small talk"
    },
       {
+        "folder": "lesson-02",
+        "number": "02",
+        "title": "What should we do?",
+        "subtitle": "Weekend plans: invite, suggest and find a compromise"
+      },
+      {
         "folder": "lesson-12",
         "number": "12",
         "title": "Calling in sick",
@@ -216,6 +222,12 @@
         "number": "CT",
         "title": "Should your hobby be your main job?",
         "subtitle": "Critical thinking: passion, practicality and sustainability"
+      },
+      {
+        "folder": "critical-thinking-03",
+        "number": "CT",
+        "title": "Money as a tool, not a goal",
+        "subtitle": "Critical thinking: goal, method and outcome"
       }
     ],
     "communication/pre-intermediate/grammar-workshop": [
@@ -308,6 +320,12 @@
         "number": "O1",
         "title": "Opinion paragraphs",
         "subtitle": "Have your say: give your opinion with reasons and examples"
+      },
+      {
+        "folder": "opinion-paragraphs-02",
+        "number": "O2",
+        "title": "Opinion paragraphs 2",
+        "subtitle": "Fact or opinion? Prove your point with reasons and evidence"
       }
     ]
   }

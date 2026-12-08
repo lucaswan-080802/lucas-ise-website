@@ -1,0 +1,58 @@
+{
+  "lesson": {
+    "number": "02",
+    "title": "What should *we do?*",
+    "subtitle": "Invite a friend, suggest activities and agree on weekend plans",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "matchup", "quiz", "unjumble", "complete", "speaking"],
+  "settings": {
+    "flashcards": { "mixed": true },
+    "matchup": { "meaning": "definition_en" },
+    "speaking": { "seconds": 60, "record": true }
+  },
+
+  "vocab": [
+    { "word": "What are you up to this weekend?", "meaning_vi": "Cuối tuần này bạn làm gì?", "definition_en": "Asking about someone's plans.", "example": "Hey, Linh! What are you up to this weekend?" },
+    { "word": "Would you be up to…?", "meaning_vi": "Bạn có muốn… không?", "definition_en": "Inviting someone to do something.", "example": "Would you be up to taking a walk?" },
+    { "word": "How about…?", "meaning_vi": "Hay là mình… nhé?", "definition_en": "Suggesting an activity.", "example": "How about catching a movie instead?" },
+    { "word": "take it easy", "meaning_vi": "nghỉ ngơi, thư giãn", "definition_en": "Relax and not do too much.", "example": "I just want to take it easy this weekend." },
+    { "word": "Sounds like a plan!", "meaning_vi": "Nghe hay đó, chốt nhé!", "definition_en": "Agreeing happily with a suggestion.", "example": "Coffee at three? Sounds like a plan!" },
+    { "word": "reach out to someone", "meaning_vi": "liên lạc với ai đó", "definition_en": "Contact someone.", "example": "I'll reach out to them and see if they're free." },
+    { "word": "I can't wait for…", "meaning_vi": "Tôi rất mong chờ…", "definition_en": "Being very excited about something in the future.", "example": "I can't wait for our weekend getaway." },
+    { "word": "getaway", "meaning_vi": "chuyến đi chơi ngắn ngày", "definition_en": "A short vacation.", "example": "We're planning a weekend getaway to Vũng Tàu." },
+    { "word": "unwind", "meaning_vi": "thư giãn, xả hơi", "definition_en": "Become calm again after work or stress.", "example": "I listen to music to unwind after work." }
+  ],
+
+  "questions": [
+    { "prompt": "You want to know your friend's weekend plans. What do you say?", "options": ["What are you up to this weekend?", "Sounds like a plan!", "I'll reach out to them.", "I just want to take it easy."], "answer": 0 },
+    { "prompt": "Your friend suggests a picnic. You love the idea.", "options": ["What are you up to?", "Sounds like a plan!", "How about a movie instead?", "I'm exhausted."], "answer": 1 },
+    { "prompt": "You had a hard week and want to rest.", "options": ["I can't wait for our getaway.", "I'll reach out to them.", "I just want to take it easy this weekend.", "Would you be up to hiking?"], "answer": 2 },
+    { "prompt": "Which sentence is correct?", "options": ["How about go to the park?", "How about going to the park?", "How about to go to the park?", "How about goes to the park?"], "answer": 1, "explanation": "How about + V-ing." },
+    { "prompt": "Which sentence is correct?", "options": ["Would you be up to take a walk?", "Would you be up to took a walk?", "Would you be up to taking a walk?", "Would you up to taking a walk?"], "answer": 2, "explanation": "Would you be up to + V-ing." },
+    { "prompt": "Which sentence is correct?", "options": ["I'd rather stay home.", "I'd rather to stay home.", "I'd rather staying home.", "I'd rather stayed home."], "answer": 0, "explanation": "I'd rather + base verb." },
+    { "prompt": "\"I'll reach out to them\" means…", "options": ["I'll wait for them.", "I'll contact them.", "I'll visit their home.", "I'll forget them."], "answer": 1 },
+    { "prompt": "In 'Weekend Ahead', why does Cara want to go to the park?", "options": ["It's near her office.", "The weather looks nice.", "Sarah works there.", "She wants to exercise alone."], "answer": 1 }
+  ],
+
+  "sentences": [
+    { "full": "What are you up to this weekend?", "gapWord": "up" },
+    { "full": "Would you be up to taking a walk?", "gapWord": "taking" },
+    { "full": "How about catching a movie instead?", "gapWord": "catching" },
+    { "full": "I just want to take it easy this weekend.", "gapWord": "easy" },
+    { "full": "I'll reach out to them tonight.", "gapWord": "reach" },
+    { "full": "I can't wait for our weekend getaway.", "gapWord": "wait" }
+  ],
+
+  "speakingPrompts": [
+    "Leave a *voice message* for a friend. Ask about their week, *invite* them to do something this weekend and suggest a *time and place*.",
+    "How do you want to *feel* this weekend? What are you going to do to feel that way?",
+    "Your friend wants to go hiking, but you are *exhausted*. Say no politely and *suggest* something different.",
+    "Describe a weekend when you really *took it easy*. What did you do?",
+    "Your friend wants an expensive restaurant, but you have a *small budget*. Find a compromise."
+  ]
+}

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Money as a Tool, Not a Goal · ISE Critical Thinking</title>
+<!-- ISE Critical Thinking Workshop · B1–B2 adults, up to 10 students · 60 min · 37 slides.
+     Works offline: photos in img/ (CREDITS.md), fonts and logo in assets/.
+     Teacher notes sit inside each slide as <aside class="nt">.
+     Keys: Space / clicker = next reveal, then next slide · ← → slides · 1–9 reveal · T timer · R reset slide · N notes · P notes window · F full screen -->
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;font-display:swap;src:url("assets/BeVietnamPro-Medium.ttf")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url("assets/BeVietnamPro-SemiBold.ttf")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;font-display:swap;src:url("assets/BeVietnamPro-Bold.ttf")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;font-display:swap;src:url("assets/BeVietnamPro-ExtraBold.ttf")}
+/* === ISE TOKENS (no blue). --ink is the dark colour of the whole deck === */
+:root{
+  --ink:#1E201F; --yel:#F6CC16; --y50:#FFFBEA; --y100:#FEF6DA; --y700:#8A6D00;
+  --g50:#F4F5F5; --g100:#EAECEB; --g200:#DCDEDD; --g600:#5E6160; --g700:#454847;
+  --green:#2A7545; --red:#D2483B;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.16,.84,.44,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* === FIXED 16:9 STAGE === */
+html,body{width:100%;height:100%;overflow:hidden;background:#1E201F}
+.deck-viewport{position:fixed;inset:0;overflow:hidden}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:#fff}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none;background:#fff;font-family:var(--font);font-weight:500;color:var(--ink);transition:opacity .25s var(--ease)}
+.slide.active{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important}
+  .slide{position:relative;visibility:visible;opacity:1;break-after:page}
+  .deck-controls,.progress,.notes{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+
+/* === SHARED COMPONENTS === */
+.nt{display:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:6px solid rgba(30,32,31,.35);outline-offset:3px}
+.fr{position:absolute;inset:0;padding:60px 110px 72px;display:flex;flex-direction:column;gap:30px}
+.cream{background:var(--y50)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.tags{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.tag{font-size:26px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--yel);border-radius:999px;padding:8px 26px}
+.src{font-size:24px;font-weight:700;border-radius:999px;padding:9px 24px;background:var(--g50);color:var(--g700)}
+.src.fic{background:var(--ink);color:#fff}
+.t{font-size:80px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.card{background:#fff;border:2px solid var(--g100);border-radius:30px;box-shadow:0 10px 26px rgba(30,32,31,.07)}
+.ph{border-radius:30px;object-fit:cover;display:block;width:100%;height:100%}
+.band{background:var(--yel);border-radius:28px;font-size:44px;font-weight:700;padding:26px 44px;line-height:1.25}
+.disc{width:68px;height:68px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-size:34px;font-weight:800;flex:none}
+.grow{flex:1;min-height:0}
+.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lab{font-size:28px;font-weight:800;color:var(--y700)}
+.stems{display:flex;flex-wrap:wrap;gap:16px}
+.stems span{font-size:32px;font-weight:600;border:3px solid var(--g200);background:#fff;border-radius:999px;padding:10px 30px}
+/* reveal: label stays, .hid appears */
+.hid{visibility:hidden;opacity:0;transition:opacity .3s var(--ease)}
+.open>.hid,.open .in>.hid{visibility:visible;opacity:1}
+.step{display:block;width:100%;transition:border-color .25s,background .25s}
+.step:not(.open){background:var(--g50);border-color:var(--g50);box-shadow:none}
+.timer{display:inline-flex;align-items:center;gap:14px;font-size:42px;font-weight:800;background:var(--ink);color:#fff;border-radius:999px;padding:12px 34px 12px 26px;font-variant-numeric:tabular-nums;flex:none}
+.timer.run{background:var(--yel);color:var(--ink)}
+.timer.done{background:var(--red);color:#fff}
+
+/* === COVER, OBJECTIVES, FINAL === */
+.cover .logo{position:absolute;left:110px;top:70px;height:96px}
+.cover .tb{position:absolute;left:110px;top:236px;width:1050px}
+.cover h1{font-size:136px;line-height:1.04;font-weight:800;letter-spacing:-.025em;margin:30px 0 28px}
+.cover h1 em{font-style:normal;color:var(--y700)}
+.cover .sub{font-size:39px;font-weight:600;line-height:1.35;color:var(--g700)}
+.cover .q{display:inline-block;margin-top:44px;font-size:46px;font-weight:800;border-left:12px solid var(--yel);padding:6px 0 6px 28px}
+.cover .pan{position:absolute;right:0;top:0;bottom:0;width:680px;background:var(--yel);padding:64px 60px;display:grid;grid-template-rows:1fr 1fr;gap:32px}
+.cover .pan img{min-height:0}
+.obj{display:flex;flex-direction:column;justify-content:center;gap:54px;flex:1}
+.obj div{display:flex;align-items:center;gap:40px;font-size:46px;font-weight:700;line-height:1.25}
+.obj .disc{width:92px;height:92px;font-size:46px}
+
+/* === POLL === */
+.poll .pic{position:absolute;left:0;top:0;bottom:0;width:1180px}
+.poll .pic img{width:100%;height:100%;object-fit:cover}
+.poll .side{position:absolute;left:1180px;right:0;top:0;bottom:0;padding:64px 70px 72px;display:flex;flex-direction:column;background:var(--y50)}
+.poll h2{font-size:76px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-top:26px}
+.poll .ask{font-size:38px;font-weight:600;line-height:1.3;color:var(--g700);margin:22px 0 auto}
+.vote{display:flex;align-items:center;gap:28px;font-size:46px;font-weight:800;padding:26px 36px;margin-top:22px;width:100%}
+.vote .ico{font-size:58px}
+.vote i{margin-left:auto;font-style:normal;min-width:64px;height:64px;border-radius:999px;background:var(--yel);display:grid;place-items:center;font-size:36px;visibility:hidden}
+.vote.on i{visibility:visible}
+
+/* === READING === */
+.read p{font-size:37px;line-height:1.5;margin-bottom:20px}
+.read mark,.hl{background:var(--yel);color:inherit;font-weight:700;padding:0 .14em;border-radius:.18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.credit{font-size:24px;line-height:1.4;color:var(--g600)}
+.cq{display:grid;grid-template-columns:68px 1fr 560px;align-items:center;gap:30px;padding:20px 36px 20px 26px;flex:1}
+.cq .q{font-size:36px;font-weight:700;line-height:1.25}
+.cq .hid{font-size:32px;font-weight:700;color:var(--green);line-height:1.25}
+
+/* === VOCABULARY === */
+.voc .pic{position:absolute;left:0;top:0;bottom:0;width:800px;background:#F4F1F2}
+.voc .pic>img{width:100%;height:100%;object-fit:cover}
+.voc .pic svg.art{position:absolute;inset:0;width:100%;height:100%}
+.voc .r{position:absolute;left:800px;right:0;top:0;bottom:0;padding:56px 90px 64px 70px;display:flex;flex-direction:column;gap:20px}
+.voc h2{font-size:78px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.voc .ipa{display:flex;align-items:center;gap:24px;font-size:36px;color:var(--g700);font-family:"Helvetica Neue",Arial,sans-serif}
+.say{display:inline-flex;align-items:center;gap:12px;font:700 28px var(--font);border:3px solid var(--g200);border-radius:999px;padding:8px 26px}
+.voc .step{padding:18px 32px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.voc .step .hid{font-size:36px;font-weight:600;line-height:1.28}
+.voc .vi{color:var(--g600);font-size:30px}
+.voc .ans .hid{color:var(--green);font-weight:800}
+.voc .step.ans{flex:.55}
+
+/* === NAME THE VALUE === */
+.six{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:24px;flex:1;min-height:0}
+.six .step{padding:24px 32px;display:flex;flex-direction:column;gap:14px}
+.six .step:not(.open){background:#fff;border-color:var(--g200)}
+.six p{font-size:34px;font-weight:600;line-height:1.32}
+.six .hid{margin-top:auto;font-size:31px;font-weight:800;background:var(--yel);border-radius:18px;padding:12px 22px;align-self:stretch}
+
+/* === FRAMEWORK === */
+.gmo{display:grid;grid-template-columns:1fr 90px 1fr 90px 1fr;align-items:stretch;margin-top:40px}
+.gmo .box{padding:44px 44px 52px;border-radius:34px;background:var(--ink);color:#fff;min-height:400px}
+.gmo .box b{display:block;font-size:64px;font-weight:800;color:var(--yel);margin-bottom:24px}
+.gmo .box span{font-size:44px;font-weight:600;line-height:1.3}
+.gmo .ar{display:grid;place-items:center;font-size:72px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;min-height:0}
+.two.x3{grid-template-columns:repeat(3,1fr);gap:28px}
+.mc{padding:34px 42px;display:flex;flex-direction:column;gap:18px}
+.mc h3{font-size:46px;font-weight:800;line-height:1.2}
+.mc .step{border-radius:22px;padding:20px 28px;border:2px solid var(--g100);flex:1;display:flex;flex-direction:column;justify-content:flex-start}
+.mc .step .hid{font-size:36px;font-weight:600;line-height:1.3;margin-top:4px}
+.bigstep{padding:22px 44px;border-radius:28px;min-height:104px;display:flex;align-items:center;gap:24px}
+.bigstep .lab{flex:none}
+.bigstep.open{background:var(--yel)}
+.bigstep.open .lab{display:none}
+.bigstep .hid{font-size:44px;font-weight:700;line-height:1.25}
+
+/* === CASES === */
+.case{display:grid;grid-template-columns:1fr 680px;gap:60px;flex:1;min-height:0}
+.case .tx{display:flex;flex-direction:column;justify-content:center;gap:24px;font-size:37px;line-height:1.42}
+.case .pw{position:relative;min-height:0}
+.case .pw img{position:absolute;inset:0}
+.price{position:absolute;left:-40px;bottom:44px;background:var(--yel);border-radius:24px;padding:20px 34px;font-size:50px;font-weight:800;line-height:1.15;box-shadow:0 10px 26px rgba(30,32,31,.2)}
+.price small{display:block;font-size:28px;font-weight:700}
+.fw{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0}
+.fw .step{display:grid;grid-template-columns:350px 620px 1fr;align-items:center;gap:26px;padding:10px 34px;flex:1}
+.fw .step:not(.open){background:#fff;border-color:var(--g200)}
+.fw b{font-size:36px;font-weight:800}
+.fw .q{font-size:32px;font-weight:600;line-height:1.25}
+.fw .an{border-bottom:4px solid var(--g200);min-height:84px;display:flex;align-items:center}
+.fw .open .an{border-color:var(--yel)}
+.fw .hid{font-size:30px;font-weight:700;line-height:1.25;color:var(--green)}
+.fw .open .in .hid{visibility:visible;opacity:1}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.facts .card{padding:28px 34px}
+.facts b{display:block;white-space:nowrap;font-size:58px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.facts b small{font-size:28px;letter-spacing:0}
+.facts span{font-size:29px;font-weight:600;color:var(--g700)}
+.bars{padding:30px 44px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.bars .hid{display:grid;grid-template-columns:400px 1fr;gap:26px 30px;align-items:center;font-size:34px;font-weight:700;line-height:1.2}
+.bars .b{height:84px;border-radius:16px;display:flex;align-items:center;padding:0 30px;font-size:38px;font-weight:800;background:var(--yel)}
+.bars .b.k{background:var(--ink);color:#fff}
+.opts{display:flex;flex-direction:column;gap:18px;flex:1}
+.opt{display:flex;align-items:center;gap:32px;padding:0 30px;flex:1;font-size:40px;font-weight:700;line-height:1.22}
+.opt .gs{margin-left:auto;display:flex;gap:14px;flex:none}
+.gp{font-size:28px;font-weight:700;border:3px solid var(--g200);border-radius:999px;padding:10px 26px;color:var(--g600)}
+.gp.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.gp.b.on{background:var(--yel);border-color:var(--yel);color:var(--ink)}
+.rec{display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;min-height:0}
+.rec .card{padding:32px 40px;display:flex;flex-direction:column;gap:12px}
+.rec b{font-size:44px;font-weight:800}
+.rec span{font-size:38px;font-weight:600;line-height:1.3}
+.rec em{font-style:normal;margin-top:auto;font-size:34px;font-weight:600;background:var(--y100);border-radius:18px;padding:16px 24px}
+
+/* === PLOT TWISTS === */
+.tw{background:var(--ink);color:#fff}
+.tw .fr{gap:34px}
+.tw .src{background:#fff;color:#1E201F}
+.tw .cov{flex:1;min-height:0;display:grid;border-radius:34px;width:100%;position:relative}
+.tw .cov .shut{position:absolute;inset:0;border:4px dashed rgba(255,255,255,.4);border-radius:34px;display:grid;place-items:center;font-size:60px;font-weight:800;color:var(--yel)}
+.tw .cov.open .shut{display:none}
+.tw .cov:not(.open){background:none}
+.tw .news{display:grid;grid-template-columns:1fr 740px;gap:60px;height:100%;min-height:0;align-items:center}
+.tw .news h2{font-size:72px;line-height:1.1;font-weight:800;color:var(--yel);letter-spacing:-.02em;margin-bottom:24px}
+.tw .news p{font-size:42px;font-weight:600;line-height:1.38}
+.tw .news p.q{margin-top:26px;font-weight:800}
+.tw .news .pw{position:relative;height:100%}
+.tw .news .pw img{position:absolute;inset:0}
+.tw .band{font-size:40px;color:#1E201F;display:flex;align-items:center;justify-content:space-between;gap:30px}
+
+/* === LISTS, EXIT, FINAL, HOMEWORK === */
+.ql{display:flex;flex-direction:column;gap:18px;flex:1}
+.ql .card{display:flex;align-items:center;gap:30px;padding:0 34px;flex:1;font-size:42px;font-weight:700;line-height:1.2;width:100%}
+.ql .card.open{background:var(--yel);border-color:var(--yel)}
+.ql .card.open .disc{background:#fff}
+.final .pic{position:absolute;right:0;top:0;bottom:0;width:700px;object-fit:cover;object-position:71% 50%;height:100%}
+.final .qq{position:absolute;left:110px;top:0;bottom:0;width:1030px;display:flex;flex-direction:column;justify-content:center;gap:40px}
+.final h2{font-size:84px;line-height:1.16;font-weight:800;letter-spacing:-.02em}
+.final img.logo{height:124px;background:#fff;border-radius:26px;padding:20px 30px;align-self:flex-start}
+.gap{display:inline-block;width:190px;border-bottom:4px solid var(--ink)}
+.hwb{font-size:37px;line-height:1.55}
+
+/* === DECK UI === */
+.deck-controls{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:1000;display:flex;align-items:center;gap:8px;background:rgba(30,32,31,.9);color:#fff;font:600 15px var(--font);padding:6px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls:focus-within{opacity:1}
+.deck-controls button{min-width:36px;height:36px;border-radius:999px;padding:0 12px;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.16)}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--yel);z-index:1001;transition:width .3s var(--ease)}
+.notes{position:fixed;left:20px;bottom:70px;max-width:640px;max-height:74vh;overflow:auto;background:#fff;color:#1E201F;font:500 17px/1.5 var(--font);padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002}
+.notes p{margin:0 0 7px}.notes .help{font-size:13px;color:#5E6160;border-top:1px solid #EAECEB;padding-top:8px}
+</style>
+</head>
+<body>
+<div class="deck-viewport"><main class="deck-stage" id="stage">
+
+<!-- 1 COVER -->
+<section class="slide cover cream" data-label="Cover" data-stage="0">
+  <img class="logo" src="assets/logo-ise-lockup.png" alt="ISE English">
+  <div class="tb"><span class="tag">Critical thinking workshop</span>
+    <h1>Money as<br>a <em>Tool,</em><br>Not a Goal</h1>
+    <p class="sub">The Role of Money in Teaching Children About Values</p>
+    <p class="q">Can money teach children good values?</p></div>
+  <div class="pan"><img class="ph" src="img/cover-family.jpg" alt="Parents laughing with their daughter at home"><img class="ph" src="img/cover-jar.jpg" alt="A child putting coins into a savings jar"></div>
+  <aside class="nt">TIME 0:00–0:30 (slides 1–8 = 5 minutes)
+SAY "Can money teach children good values?" Take one quick yes and one quick no. Do not discuss yet. You return to this question on slide 36.
+FEWER THAN 4 LEARNERS Run the whole case study as a roundtable. You bring in the opposing view.
+SHORT OF TIME Skip one or two cards on slide 19 and use only three plot twists. Always protect the final recommendation and the exit ticket.</aside>
+</section>
+
+<!-- 2 OBJECTIVES -->
+<section class="slide" data-label="Learning objectives" data-stage="0"><div class="fr">
+  <div><div class="tags"><span class="tag">Today</span></div><h2 class="t">By the end of this lesson, you can:</h2></div>
+  <div class="obj">
+    <div><span class="disc">1</span>Discuss money and parenting using practical English expressions.</div>
+    <div><span class="disc">2</span><span>Evaluate parenting decisions using <span class="hl">Goal → Method → Outcome</span>.</span></div>
+    <div><span class="disc">3</span>Make, defend and reconsider a recommendation.</div>
+  </div></div>
+  <aside class="nt">TIME 0:30–1:00
+SAY "Today you will make a decision for a family. Then I will give you new information, and you can change your mind."
+DO Ask one student to read the objectives. Move on.
+TARGET Each student uses at least three target expressions by the end.</aside>
+</section>
+
+<!-- 3–8 POLLS (built from POLLS) -->
+<section class="slide poll" data-p="0" data-stage="0"></section><section class="slide poll" data-p="1" data-stage="0"></section><section class="slide poll" data-p="2" data-stage="0"></section><section class="slide poll" data-p="3" data-stage="0"></section><section class="slide poll" data-p="4" data-stage="0"></section><section class="slide poll" data-p="5" data-stage="0"></section>
+
+<!-- 9 READING -->
+<section class="slide cream" data-label="Reading: What Should Children Learn About Money?" data-stage="1"><div class="fr" style="gap:24px">
+  <div class="head"><div><div class="tags"><span class="tag">Read</span><span class="src fic">Teacher-adapted reading</span></div><h2 class="t" style="font-size:66px">What Should Children Learn About Money?</h2></div><button class="timer" data-sec="90"></button></div>
+  <div class="read grow">
+    <p>Teaching children about money is not just about giving them an allowance. Parents should <mark>set a good example</mark> and help their children learn how to <mark>manage money</mark>.</p>
+    <p>One way to do this is to help children <mark>set financial goals</mark>, such as buying a bicycle. Waiting until they have enough money helps develop <mark>financial discipline</mark> and teaches <mark>delayed gratification</mark>.</p>
+    <p>Children should also learn to <mark>save for a rainy day</mark> because unexpected problems can happen at any time.</p>
+    <p>By planning how much to spend on a birthday party, children can learn to <mark>live within their means</mark>.</p>
+    <p>Money can also be used to help others. These lessons can prepare children for greater <mark>financial independence</mark> in adulthood.</p>
+  </div>
+  <p class="credit">Adapted by the teacher, not a quotation. Based on Bomikazi Zeka and Abdul Latif Alhassan, “Kids and money: Five ways to start the conversation”, The Conversation, 9 January 2023. theconversation.com/kids-and-money-five-ways-to-start-the-conversation-193632</p></div>
+  <aside class="nt">TIME 5:00–7:00 (slides 9–10 = 5 minutes)
+LINK "Before deciding whether to give children money, we need to understand what we want them to learn from it."
+DO 90 seconds of silent reading. Press T for the timer.
+ASK "What are the main financial lessons?" Students tell a partner.
+DO NOT explain the yellow expressions yet. They are next.
+SOURCE This text is a teacher adaptation. Some expressions (for example "live within your means") were added for teaching and are not the article's own words.</aside>
+</section>
+
+<!-- 10 COMPREHENSION -->
+<section class="slide" data-label="Reading comprehension" data-stage="1"><div class="fr">
+  <div><div class="tags"><span class="tag">Read</span></div><h2 class="t">What did you understand?</h2></div>
+  <div class="grow" style="display:flex;flex-direction:column;gap:16px" data-cq></div></div>
+  <aside class="nt">TIME 7:00–10:00
+PATTERN Pairs for 1 minute, then whole class.
+DO Students answer first. Then reveal each answer (Space or 1–5).
+KEY 1. No. It develops financial habits and values.
+2. To develop patience and discipline.
+3. To prepare for unexpected problems.
+4. How to manage a limited budget.
+5. Helping others.
+LINK "You understand the ideas. Now let's look at the language."</aside>
+</section>
+
+<!-- 11–18 VOCABULARY (built from VOC) -->
+<section class="slide voc" data-v="0" data-stage="2"></section><section class="slide voc" data-v="1" data-stage="2"></section><section class="slide voc" data-v="2" data-stage="2"></section><section class="slide voc" data-v="3" data-stage="2"></section><section class="slide voc" data-v="4" data-stage="2"></section><section class="slide voc" data-v="5" data-stage="2"></section><section class="slide voc" data-v="6" data-stage="2"></section><section class="slide voc" data-v="7" data-stage="2"></section>
+
+<!-- 19 NAME THE VALUE -->
+<section class="slide" data-label="Name the Value" data-stage="2"><div class="fr">
+  <div><div class="tags"><span class="tag">Quick check</span></div><h2 class="t">Name the value</h2></div>
+  <div class="six" data-six></div></div>
+  <aside class="nt">TIME 18:00–20:00
+DO Students call out the expression. Then reveal (Space or 1–6).
+KEY 1. Save for a rainy day. 2. Set financial goals. 3. Delayed gratification. 4. Live within her means. 5. Set a good example. 6. Financial independence.
+ACCEPT Other expressions if the student explains them well. For example, card 3 can also show financial discipline.
+ASK Each student makes one sentence about their own life. Do this in pairs so everyone speaks.
+NOTE This Nam is not the Nam in the café case.
+SHORT OF TIME Skip one or two cards.
+LINK "Understanding financial values is one thing. Choosing the right way to teach them is another."</aside>
+</section>
+
+<!-- 20 FRAMEWORK -->
+<section class="slide" data-label="Goal → Method → Outcome" data-stage="3"><div class="fr">
+  <div><div class="tags"><span class="tag">Framework</span><span class="src">ISE worksheet, Section 3</span></div><h2 class="t">Good decisions start with a goal</h2></div>
+  <div style="margin:auto 0"><div class="gmo">
+    <div class="box"><b>GOAL</b><span>What do parents want children to learn?</span></div><div class="ar" data-ic="right"></div>
+    <div class="box"><b>METHOD</b><span>What is the best way to teach it?</span></div><div class="ar" data-ic="right"></div>
+    <div class="box"><b>OUTCOME</b><span>Will this approach achieve the intended result?</span></div></div>
+    <svg width="1700" height="190" viewBox="0 0 1700 190" fill="none" stroke="#B08C06" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1440 22v62a40 40 0 0 1-40 40H300a40 40 0 0 1-40-40V26M232 52l28-30 28 30"/><rect x="520" y="84" width="660" height="80" rx="40" fill="#F6CC16" stroke="none"/><text x="850" y="137" text-anchor="middle" fill="#1E201F" stroke="none" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="36">Does the outcome match the goal?</text></svg>
+  </div></div>
+  <aside class="nt">TIME 20:00–21:30 (slides 20–21 = 5 minutes)
+DO Read the three questions. Trace the arrow back from outcome to goal.
+SAY "If the outcome does not match the goal, we change the method."
+CHECK "Which comes first, the method or the goal?" (The goal.)</aside>
+</section>
+
+<!-- 21 SAME GOAL, DIFFERENT METHODS -->
+<section class="slide" data-label="Same goal, different methods" data-stage="3"><div class="fr" style="gap:24px">
+  <div><div class="tags"><span class="tag">Framework</span></div><h2 class="t">Same goal, different methods</h2></div>
+  <p style="font-size:40px;font-weight:600"><b>Goal:</b> Parents want their child to develop <span class="hl">financial discipline</span>.</p>
+  <div class="two">
+    <div class="card mc"><span class="lab">Method A</span><h3>Parents keep all the child's money.</h3><button class="step tap"><span class="lab">Possible outcome</span><div class="hid">Money is saved, but the parents make all decisions.</div></button></div>
+    <div class="card mc"><span class="lab">Method B</span><h3>The child manages a small allowance.</h3><button class="step tap"><span class="lab">Possible outcome</span><div class="hid">The child practises making decisions but may overspend.</div></button></div>
+  </div>
+  <p style="font-size:44px;font-weight:800">Which approach teaches financial discipline more effectively?</p>
+  <button class="step tap bigstep"><span class="lab">Key takeaway</span><span class="hid">Achieving a result is not always the same as teaching a value.</span></button></div>
+  <aside class="nt">TIME 21:30–25:00
+DO Students predict each outcome before you reveal it (1, 2). Pairs discuss the question for 1 minute.
+THINK ALOUD "Both methods may give the child savings. But our goal is not simply to collect money. Our goal is to teach financial discipline. Which method gives the child more practice?"
+POSSIBLE PROBLEMS A: the child may not learn to save independently. B: the child may overspend at first.
+REVEAL The key takeaway last (3).</aside>
+</section>
+
+<!-- 22 DAVID -->
+<section class="slide cream" data-label="Case 1: The Price of an A+" data-stage="4"><div class="fr">
+  <div><div class="tags"><span class="tag">Case 1</span><span class="src fic">Fictional case, created by the teacher</span></div><h2 class="t">The Price of an A+</h2></div>
+  <div class="case"><div class="tx">
+    <p>David is a 13-year-old student. His parents want him to work hard and develop a love of learning.</p>
+    <p>They promise to give him <b>500,000 VND</b> every time he gets a perfect exam score.</p>
+    <p>At first, his grades improve significantly. However, David gradually starts choosing easier assignments, avoiding challenging subjects and becoming afraid of making mistakes.</p>
+    <p>Whenever his parents ask him to study, his first question is: <b class="hl">“How much will I get?”</b></p></div>
+    <div class="pw"><img class="ph" src="img/david.jpg" alt="A teenage student with his schoolbooks"><div class="price">500,000 VND<small>for every perfect score</small></div></div></div></div>
+  <aside class="nt">TIME 25:00–27:00 (slides 22–25 = 10 minutes)
+PATTERN Silent reading, then whole class.
+ASK What do David's parents want him to learn? How do they motivate him? What positive change has happened? What problems have appeared?
+NOTE David is fictional. The photo is a stock picture.</aside>
+</section>
+
+<!-- 23 APPLY -->
+<section class="slide" data-label="Apply the framework to David" data-stage="4"><div class="fr" style="gap:24px">
+  <div class="head"><div><div class="tags"><span class="tag">Case 1</span><span class="src">Pairs</span></div><h2 class="t">Apply the framework</h2></div><button class="timer" data-sec="150"></button></div>
+  <div class="fw" data-fw></div></div>
+  <aside class="nt">TIME 27:00–31:00
+PATTERN Five pairs. 2:30 to talk and take notes (T), 1:30 for feedback. Reveal each row after students answer (Space or 1–6).
+KEY Goal: Hard work, discipline and a love of learning.
+Method: Financial rewards for perfect scores.
+Positive outcome: Higher grades.
+Unintended outcome: Avoidance of difficult tasks and dependence on rewards.
+Evaluation: Partly successful, but better grades do not necessarily demonstrate a love of learning.
+Alternative: Recognize effort, progress and curiosity.
+ACCEPT Other logical answers.</aside>
+</section>
+
+<!-- 24 MOTIVATION -->
+<section class="slide" data-label="What motivates David?" data-stage="4"><div class="fr">
+  <div><div class="tags"><span class="tag">Case 1</span></div><h2 class="t">What motivates David?</h2></div>
+  <div class="two">
+    <div class="card mc"><h3 style="font-size:56px">Intrinsic motivation</h3><p style="font-size:42px;font-weight:600;line-height:1.35">Doing something because you enjoy it or find it meaningful.</p><button class="step tap"><span class="lab">Example</span><div class="hid" style="font-size:42px">David studies because he enjoys learning.</div></button></div>
+    <div class="card mc"><h3 style="font-size:56px">Extrinsic motivation</h3><p style="font-size:42px;font-weight:600;line-height:1.35">Doing something because of an external reward or consequence.</p><button class="step tap"><span class="lab">Example</span><div class="hid" style="font-size:42px">David studies because he wants money.</div></button></div>
+  </div>
+  <div class="band" style="font-size:52px">Is David motivated to learn or motivated to earn?</div></div>
+  <aside class="nt">TIME 31:00–32:00
+SAY intrinsic /ɪnˈtrɪnzɪk/ (from inside). extrinsic /eksˈtrɪnzɪk/ (from outside).
+ASK Students make an example about David for each side. Then reveal (1, 2).
+DO One quick show of hands: learn or earn?</aside>
+</section>
+
+<!-- 25 CHALLENGE THE METHOD -->
+<section class="slide" data-label="Challenge the parenting method" data-stage="4"><div class="fr" style="gap:26px">
+  <div class="head"><div><div class="tags"><span class="tag">Case 1</span></div><h2 class="t">Challenge the parenting method</h2></div><button class="timer" data-sec="120"></button></div>
+  <div class="two x3" data-m3></div>
+  <div style="font-size:40px;font-weight:700;line-height:1.5"><p>Should parents reward effort instead of results?</p><p>What might happen when the financial rewards stop?</p><p>Which method would you recommend?</p></div></div>
+  <aside class="nt">TIME 32:00–35:00
+PATTERN Pairs 2 minutes (T), feedback 1 minute.
+DO Pairs think of one benefit and one limitation for each method. Then reveal (1–3).
+MODEL ANSWER "Although financial rewards have helped David improve his grades, they have not necessarily taught him to enjoy learning. His parents should focus more on rewarding effort and progress. Otherwise, he may become dependent on money instead of developing self-discipline."
+LINK "Money can be a problem when we use it to motivate children. But what happens when children actually work to earn it?"</aside>
+</section>
+
+<!-- 26 NAM -->
+<section class="slide cream" data-label="Case 2: Family First or Fair Pay?" data-stage="5"><div class="fr" style="gap:22px">
+  <div><div class="tags"><span class="tag">Case 2</span><span class="src fic">Fictional case, created by the teacher</span></div><h2 class="t">Family First or Fair Pay?</h2></div>
+  <div class="case"><div class="tx" style="font-size:33px;gap:18px;line-height:1.4">
+    <p>Nam is 14 years old. His parents own a small café in Ho Chi Minh City.</p>
+    <p>Every weekend, Nam spends four hours helping his parents clean tables, prepare drinks and serve customers.</p>
+    <p>His parents give him a weekly allowance of <b>100,000 VND</b>. However, Nam discovers that a part-time employee earns <b>30,000 VND per hour</b> for doing similar tasks.</p>
+    <p><b class="hl">Nam asks his parents to pay him for his work.</b></p>
+    <p><b>His father</b> believes children should help their family without expecting money. <b>His mother</b> believes paying Nam could teach him the value of hard work and prepare him for financial independence.</p>
+    <p>The café is also experiencing financial difficulties.</p></div>
+    <div class="pw"><img class="ph" src="img/cafe.jpg" alt="Three people preparing drinks behind the counter of a small Vietnamese café" style="object-position:40% 50%"></div></div></div>
+  <aside class="nt">TIME 35:00–36:30 (slides 26–29 = 6 minutes)
+DO Make two groups of five. Students read silently.
+CHECK "Who wants to pay Nam, his father or his mother?" (His mother.)
+NOTE Nam and his family are fictional. This is an ethical discussion, not legal advice about child employment. A real arrangement would have to follow child-protection and employment rules.
+FEWER THAN 4 LEARNERS One roundtable. You speak for the father or the mother.</aside>
+</section>
+
+<!-- 27 FACTS -->
+<section class="slide" data-label="Understand the situation" data-stage="5"><div class="fr">
+  <div><div class="tags"><span class="tag">Case 2</span></div><h2 class="t">Understand the situation</h2></div>
+  <div class="facts">
+    <div class="card"><b>14</b><span>Nam's age</span></div>
+    <div class="card"><b>4 <small>hours</small></b><span>Work per weekend</span></div>
+    <div class="card"><b>100,000 <small>VND</small></b><span>Weekly allowance</span></div>
+    <div class="card"><b>30,000 <small>VND</small></b><span>Employee pay per hour</span></div></div>
+  <button class="card step tap bars"><span class="lab" style="margin-bottom:18px">Compare one week</span><div class="hid">
+    <span>Nam's allowance</span><span class="b" style="width:83.33%">100,000 VND</span>
+    <span>Equivalent employee pay for four hours</span><span class="b k">120,000 VND</span></div></button>
+  <div class="band" style="font-size:48px">Is an allowance the same as payment for work?</div></div>
+  <aside class="nt">TIME 36:30–37:15
+ASK "How much would an employee earn for four hours?" (30,000 × 4 = 120,000 VND.) Then reveal (1).
+ASK The question in yellow. Two quick opinions.
+POINT An allowance is not necessarily payment for work. The two amounts may have different purposes.</aside>
+</section>
+
+<!-- 28 OPTIONS -->
+<section class="slide" data-label="You are the family advisors" data-stage="5"><div class="fr">
+  <div><div class="tags"><span class="tag">Case 2</span><span class="src">Your group must agree</span></div><h2 class="t">You are the family advisors</h2></div>
+  <div class="opts" data-opts></div></div>
+  <aside class="nt">TIME 37:15–38:00
+PATTERN Two groups of five. Each group must reach an agreement.
+DO Students read the options and choose a first direction. They finish the decision on the next slide.
+TIP Tap Group 1 or Group 2 to record each choice. Come back here after the twists to see who changed.</aside>
+</section>
+
+<!-- 29 BUILD -->
+<section class="slide" data-label="Build your recommendation" data-stage="5"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Case 2</span></div><h2 class="t">Build your recommendation</h2></div><button class="timer" data-sec="180"></button></div>
+  <div class="rec">
+    <div class="card"><b>Goal</b><span>Which two values should Nam's parents teach?</span><em>The main goal should be to teach Nam...</em></div>
+    <div class="card"><b>Method</b><span>What should his parents do?</span><em>We recommend that his parents...</em></div>
+    <div class="card"><b>Outcome</b><span>What positive result do you expect?</span><em>This would help him develop...</em></div>
+    <div class="card"><b>Risk</b><span>What could go wrong?</span><em>However, one possible drawback is...</em></div></div></div>
+  <aside class="nt">TIME 38:00–41:00
+DO 3 minutes (T). Give less help than in David's case. Each group chooses one speaker.
+B1 Use the sentence starters. One benefit and one drawback.
+B2 No sentence starters. Think about conflicting goals and long-term consequences.
+LISTEN FOR Target expressions, a method that matches the goal, and one real risk.</aside>
+</section>
+
+<!-- 30–33 TWISTS (built from TW) -->
+<section class="slide tw" data-w="0" data-stage="6"></section><section class="slide tw" data-w="1" data-stage="6"></section><section class="slide tw" data-w="2" data-stage="6"></section><section class="slide tw" data-w="3" data-stage="6"></section>
+
+<!-- 34 CHALLENGE AND DEFEND -->
+<section class="slide" data-label="Challenge and defend" data-stage="7"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Final recommendation</span><span class="src">ISE worksheet, Section 5</span></div><h2 class="t">Challenge and defend</h2></div>
+    <div style="text-align:right"><p style="font-size:30px;font-weight:700;margin-bottom:12px">90 seconds to present, 90 to respond</p><button class="timer" data-sec="90"></button></div></div>
+  <div class="ql" data-ql></div></div>
+  <aside class="nt">TIME 49:00–55:00 (6 minutes)
+ORDER Group 1 presents 90 seconds. Group 2 challenges, Group 1 responds 90 seconds. Then swap. Press T to start each turn; when the time is up, press T again for the next one.
+DO Challengers choose questions from the list. Tap a question to highlight it.
+ASSESS The reasoning, not the answer. There is no single correct solution.
+CHECKLIST Uses at least three target expressions. Identifies the parenting goal. Proposes a method that fits the goal. Predicts positive and unintended outcomes. Uses information from the case. Responds logically to a challenge.
+MODEL (only after the discussion) "We recommend paying Nam for clearly defined, age-appropriate work while separating paid work from ordinary household responsibilities. This could help him set financial goals, develop financial discipline and understand the value of hard work. However, because his grades are falling, his parents should reduce his working hours and make education and rest a priority."
+NOTE Keep it ethical and hypothetical. This is not legal advice about child employment.
+FEWER THAN 4 LEARNERS Roundtable. You ask the challenge questions.</aside>
+</section>
+
+<!-- 35 EXIT -->
+<section class="slide cream" data-label="Exit ticket" data-stage="8"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Exit ticket</span><span class="src" style="background:#fff">ISE worksheet, Section 6</span></div><h2 class="t" style="font-size:64px">Complete one sentence. Then explain it.</h2></div><button class="timer" data-sec="45"></button></div>
+  <div class="ql">
+    <button class="card tap" style="font-size:54px">Today I realized that...</button>
+    <button class="card tap" style="font-size:54px">Money can teach children...</button>
+    <button class="card tap" style="font-size:54px">Parents should...</button>
+    <button class="card tap" style="font-size:54px">One parenting idea I changed my mind about was...</button></div></div>
+  <aside class="nt">TIME 55:00–59:00 (slides 35–36 = 5 minutes)
+DO 45 seconds to choose and write one sentence (T). Then every student says it and explains it in one or two sentences, about 20 seconds each.
+ASK "What information changed or strengthened your opinion?"
+PROTECT this stage. Do not cut it.</aside>
+</section>
+
+<!-- 36 FINAL -->
+<section class="slide final" style="background:var(--yel)" data-label="Final takeaway" data-stage="8">
+  <div class="qq"><img class="logo" src="assets/logo-ise-lockup.png" alt="ISE English"><h2>Is money itself the lesson, or is money simply a tool for teaching something more important?</h2></div>
+  <img class="pic" src="img/final.jpg" alt="A person holding a savings jar full of coins">
+  <aside class="nt">TIME 59:00–60:00
+DO Let the question sit for a few seconds. Two or three students answer in one sentence.
+SAY "Remember the first question: can money teach children good values?" Do not give a correct answer.</aside>
+</section>
+
+<!-- 37 HOMEWORK -->
+<section class="slide" data-label="Homework" data-stage="9"><div class="fr" style="gap:24px">
+  <div><div class="tags"><span class="tag">Homework</span><span class="src">ISE worksheet, Section 7</span></div><h2 class="t" style="font-size:66px">Vocabulary in context</h2></div>
+  <div style="background:var(--ink);color:#fff;border-radius:24px;padding:20px 36px;font-size:34px;font-weight:700">allowance • responsibility • value • budgeting • reward • financial literacy</div>
+  <p class="hwb">Many parents believe that giving children an <i class="gap"></i> can be an effective way to introduce <i class="gap"></i> at an early age. When children learn <span style="white-space:nowrap"><i class="gap"></i>,</span> they become more aware of how to spend and save money wisely. However, parents should remember that money is only a tool. The real goal is to teach important <i class="gap"></i> such as honesty, gratitude, and <span style="white-space:nowrap"><i class="gap"></i>.</span> If used carefully, rewards can encourage good habits, but they should not become the only reason children make good decisions.</p>
+  <div class="band" style="margin-top:auto;font-size:40px;line-height:1.35">Write 80–100 words: Should parents use money to encourage good behavior in children?<div style="font-size:32px;font-weight:600;margin-top:8px">Use four target expressions and Goal → Method → Outcome.</div></div></div>
+  <aside class="nt">TIME After the lesson. Not part of the 60 minutes.
+KEY allowance, financial literacy, budgeting, values, responsibility.
+NOTE "value" must become plural: values. "reward" is an extra word and is not used.</aside>
+</section>
+
+</main></div>
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls"><button id="prev" aria-label="Previous slide">‹</button><span id="count"></span><button id="next" aria-label="Next slide">›</button><button id="notesBtn">Notes</button><button id="presBtn">Notes window</button></div>
+<div class="notes" id="notes" hidden><div id="notesText"></div><p class="help">Space or clicker: next reveal, then next slide · ← → slides · 1–9 reveal · T timer · R reset slide · N notes · P notes window · F full screen</p></div>
+
+<script>
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var ICON={
+  up:'<path d="M7 10v12M15 5.9 14 10h5.8a2 2 0 0 1 2 2.6l-2.4 8a2 2 0 0 1-1.9 1.4H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9Z"/>',
+  down:'<g transform="rotate(180 12 12)"><path d="M7 10v12M15 5.9 14 10h5.8a2 2 0 0 1 2 2.6l-2.4 8a2 2 0 0 1-1.9 1.4H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9Z"/></g>',
+  hand:'<path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.500V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.800 0-4.500-.860-5.990-2.340l-3.600-3.600a2 2 0 0 1 2.830-2.820L7 15"/>',
+  right:'<path d="M4 12h16M13 5l7 7-7 7"/>',
+  say:'<path d="M11 5 6 9H2v6h4l5 4zM15.500 8.500a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+  timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 2M9 2.500h6"/>'};
+function svg(n){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+ICON[n]+'</svg>'}
+function nt(s){return '<aside class="nt">'+s+'</aside>'}
+
+/* === CONTENT === */
+var STAGES=[['Would you pay your child?','0–5'],['Reading','5–10'],['Meaning, form, use','10–20'],['Framework','20–25'],['Case 1: David','25–35'],['Case 2: family advisors','35–41'],['Plot twists','41–49'],['Challenge and defend','49–55'],['Reflection','55–60'],['Homework','after class']];
+var POLLS=[['Washing the dishes','dishes','An adult and a child washing up together','"Is washing dishes a job or a family responsibility?"'],
+ ['Getting good grades','grades','A test paper marked with a red A','"What if your child worked hard but got a low grade?"'],
+ ['Helping a younger sibling study','sibling','A boy and a younger girl doing homework together','"Would you pay a tutor? So why not your child?"'],
+ ['Helping at the family business','business','A shopkeeper at a Vietnamese market stall','"Does it matter how many hours they work?" Do not go deep here. This is the main case later.'],
+ ['Finishing a book','book','A student in uniform reading a book','"Will the child still read when the money stops?"'],
+ ['Reaching a savings target','target','A child saving coins in a jar labelled for a toy','"Is a bonus for saving different from paying for chores?"']];
+var CQ=[['Is financial education only about giving children money?','No. It develops financial habits and values.'],
+ ['Why should children have a savings goal?','To develop patience and discipline.'],
+ ['Why should children save money even when they do not want to buy anything?','To prepare for unexpected problems.'],
+ ['What can children learn from planning a birthday party?','How to manage a limited budget.'],
+ ['Besides spending and saving, what else can money be used for?','Helping others.']];
+/* word, ipa, meaning, vi, form, example, ccq, answer, img, alt, position, elicit, extra note */
+var VOC=[
+ ['Set a good example','/set ə ɡʊd ɪɡˈzɑːmpəl/','Behave in a way that others can learn from.','làm gương tốt','set a good example <b>for</b> + someone','Parents should <b class="hl">set a good example</b> for their children.','If parents spend money carelessly but tell children to save, are they setting a good example?','No.','example','A father and son polishing metalware together','50% 50%','"What is the son learning from his father? How?"'],
+ ['Manage money','/ˈmænɪdʒ ˈmʌni/','Control how you spend, save and use money.','quản lý tiền bạc','manage + money / finances','Children should learn how to <b class="hl">manage money</b>.','Does managing money mean earning a lot of money?','Not necessarily.','manage','A person writing in a notebook next to a calculator','40% 50%','"What is this person writing? Why?"'],
+ ['Set financial goals','/set faɪˈnænʃəl ɡəʊlz/','Decide what you want to achieve with your money.','đặt mục tiêu tài chính','set + financial goals','My <b class="hl">financial goal</b> is to save enough money to buy a laptop.','Is saving five million VND for a laptop a financial goal?','Yes.','goals','A boy riding a bicycle in a park','72% 50%','"He wanted this bicycle. What did he do before he could buy it?"','EXTRA The example uses the noun "goal". Elicit one sentence with the verb: "I set a financial goal this year."'],
+ ['Financial discipline','/faɪˈnænʃəl ˈdɪsəplɪn/','The ability to control spending and follow a financial plan.','kỷ luật tài chính','develop / teach / practise financial discipline','Saving regularly helps develop <b class="hl">financial discipline</b>.','Are you showing financial discipline when you follow your budget instead of buying something unnecessary?','Yes.','discipline','A woman looking at clothes in a shop','80% 50%','"She likes it, but it is not in her budget. What should she do?"'],
+ ['Delayed gratification','/dɪˌleɪd ˌɡrætɪfɪˈkeɪʃən/','Waiting for a future benefit instead of choosing immediate pleasure.','trì hoãn sự hài lòng trước mắt','teach / practise delayed gratification','Saving for an expensive toy teaches <b class="hl">delayed gratification</b>.','Which demonstrates delayed gratification: buying a snack today or saving the money for a bicycle?','Saving for the bicycle.','gratification','A young boy looking closely at a toy display','85% 50%','"He wants it now. What happens if he waits and saves?"'],
+ ['Save for a rainy day','/seɪv fər ə ˈreɪni deɪ/','Save money for unexpected problems in the future.','để dành tiền phòng khi khó khăn','Fixed idiomatic expression','My parents taught me to <b class="hl">save for a rainy day</b>.','Does this expression literally refer to rainy weather?','No.','rainy','A piggy bank protected from the rain by an umbrella','50% 50%','"Why does the piggy bank need an umbrella?"','EXTRA CCQ "Do you know exactly when you will need the money?" (No.)'],
+ ['Live within your means','/lɪv wɪˈðɪn jə miːnz/','Avoid spending more than you can afford.','sống trong khả năng tài chính của mình','live within + possessive adjective + means','Children should learn to <b class="hl">live within their means</b>.','If you earn ten million VND and spend fifteen million, are you living within your means?','No.','means','A shopper at a Vietnamese market stall','18% 50%','"She has a limited budget. How does she choose?"','FORM my / your / his / her / our / their means. "Means" always ends in -s here.'],
+ ['Financial independence','/faɪˈnænʃəl ˌɪndɪˈpendəns/','Being able to support yourself financially without depending on others.','độc lập tài chính','achieve financial independence / become financially independent','Financial education prepares children for <b class="hl">financial independence</b>.','If you can support yourself without money from your parents, are you financially independent?','Yes.','independence','A person standing among moving boxes in a new home','85% 50%','"This person is moving into their own place. Who pays the rent?"']];
+var SIX=[['Lan puts aside 200,000 VND every month in case her motorbike breaks down.','Save for a rainy day'],['Minh wants a laptop and plans to save 500,000 VND each month.','Set financial goals'],['Nam decides not to buy a shirt today because he wants to save for a holiday.','Delayed gratification'],['Mai earns 15 million VND and keeps her expenses below that amount.','Live within her means'],['A mother follows her own budget before teaching her daughter to budget.','Set a good example'],['An can pay his own living expenses without help from his parents.','Financial independence']];
+var FW=[['Goal',"What do David's parents want him to learn?",'Hard work, discipline and a love of learning.'],['Method','How are they trying to achieve this goal?','Financial rewards for perfect scores.'],['Positive outcome','What has improved?','Higher grades.'],['Unintended outcome','What has gone wrong?','Avoidance of difficult tasks and dependence on rewards.'],['Evaluation','Has the method achieved the original goal?','Partly. Better grades do not necessarily demonstrate a love of learning.'],['Alternative','What should his parents do differently?','Recognize effort, progress and curiosity.']];
+var M3=[['A','Reward perfect grades.','Motivates students to achieve measurable results.','May encourage fear of failure.'],['B','Reward effort and progress.','Encourages persistence.','Children may still depend on rewards.'],['C','Give encouragement without money.','May support a love of learning.','May be less motivating for some children.']];
+var OPTS=['Continue the regular allowance without additional payment.','Pay Nam the same hourly rate as other employees.','Pay Nam for additional work beyond ordinary family responsibilities.','Reduce his working hours and teach financial responsibility through other activities.','Propose your own solution.'];
+var TW=[
+ ['The café is losing money',"Nam's parents are struggling to pay their employees. They cannot easily afford additional expenses.","Does the family's financial situation change what is fair?",'twist-chairs','Empty red plastic chairs on a pavement','NOTE Students already know that the café has difficulties. The new fact is that the parents can hardly pay their staff.'],
+ ['Academic performance',"Nam's grades are falling, and he tells his parents that he needs more time to study and rest.",'Should financial education come at the expense of academic education?','twist-study','A student reading papers at a classroom desk','LANGUAGE "at the expense of" = with a bad effect on something else.'],
+ ['A financial goal','Nam wants to buy his first laptop. He has created a savings plan and hopes to earn the money himself.','Could paying Nam help him develop financial discipline?','twist-laptop','A laptop on a table','SHORT OF TIME This is the easiest twist to skip.'],
+ ['An unexpected consequence','Imagine that Nam starts refusing to wash dishes at home unless his parents pay him.','Where should parents draw the line between work and family responsibility?','twist-dishes','A kitchen sink full of dirty dishes','NOTE This twist is hypothetical. It is a possible future risk. It has not happened.\nLINK "Now prepare your final recommendation. The other group will challenge it."']];
+var QL=['What is the main goal of giving children money?','Could rewards reduce intrinsic motivation?','What evidence supports your opinion?','How might your recommendation change as children grow older?','What values are more important than money?'];
+
+/* === BUILD === */
+$$('.poll').forEach(function(s,i){var p=POLLS[i];s.dataset.label='Would you pay your child? '+p[0];
+  s.innerHTML='<div class="pic"><img src="img/'+p[1]+'.jpg" alt="'+p[2]+'"'+(p[1]==='grades'?' style="transform:rotate(180deg)"':'')+'></div><div class="side"><div><span class="tag">Warm-up '+(i+1)+' / 6</span></div><h2>'+p[0]+'</h2><p class="ask">Would you pay your child for this?</p>'+
+  [['Yes','up'],['No','down'],['It depends','hand']].map(function(v){return '<button class="card vote">'+svg(v[1])+v[0]+'<i>0</i></button>'}).join('')+'</div>'+
+  nt('TIME '+(1+i*.6667|0)+':'+('0'+Math.round((1+i*.6667)%1*60)).slice(-2)+' (about 40 seconds)\n'+(i?'':'SAY "Imagine you have a 12-year-old child. Would you give them money for doing these things?"\nSIGNALS Thumb up = yes. Thumb down = no. Open hand = it depends. All can be done seated. Students can also say the answer or point to it on the screen.\n')+'DO Everyone votes at the same time. Invite two students with different answers.\nASK '+p[3]+'\nACCEPT All answers. Always ask why.\nSTEMS I would pay my child because... / I wouldn\'t pay them because... / It depends on whether...\nTIP Tap an answer to count votes. R clears them.')});
+$('[data-cq]').innerHTML=CQ.map(function(q,i){return '<button class="card step tap cq"><span class="disc">'+(i+1)+'</span><span class="q">'+q[0]+'</span><span class="hid">'+q[1]+'</span></button>'}).join('');
+var UMB='<svg class="art" viewBox="0 0 800 1080" aria-hidden="true"><g stroke="#A9ADAB" stroke-width="7" stroke-linecap="round"><path d="M90 60l-16 60M230 30l-16 60M390 60l-16 60M560 24l-16 60M710 70l-16 60M60 250l-16 60M160 180l-16 60M650 190l-16 60M760 270l-16 60M40 470l-16 60M770 490l-16 60M50 690l-16 60M765 710l-16 60M300 130l-16 60M480 130l-16 60"/></g><path d="M400 250v330" stroke="#1E201F" stroke-width="14" stroke-linecap="round"/><path d="M90 500a310 270 0 0 1 620 0q-52-46-103 0-52-46-103 0-52-46-104 0-52-46-104 0-51-46-103 0-52-46-103 0z" fill="#F6CC16"/><path d="M296 500q10-190 104-270 94 80 104 270M193 500q30-200 207-270 177 70 207 270" fill="none" stroke="#B08C06" stroke-width="5"/><path d="M400 230v-34" stroke="#1E201F" stroke-width="14" stroke-linecap="round"/></svg>';
+$$('.voc').forEach(function(s,i){var v=VOC[i];s.dataset.label=v[0];
+  s.innerHTML='<div class="pic"><img src="img/'+v[8]+'.jpg" alt="'+v[9]+'" style="object-position:'+v[10]+(v[8]==='example'?';object-fit:contain;background:var(--y100)':'')+'">'+(v[8]==='rainy'?UMB:'')+'</div><div class="r"><div><span class="tag">Expression '+(i+1)+' / 8</span></div><h2>'+v[0]+'</h2><div class="ipa">'+v[1]+'<button class="say" data-say="'+v[0]+'">'+svg('say')+'Listen</button></div>'+
+  '<button class="card step tap"><span class="lab">Meaning</span><span class="hid">'+v[2]+' <span class="vi">('+v[3]+')</span></span></button>'+
+  '<button class="card step tap" style="flex:1.5"><span class="lab">Form and use</span><span class="hid">'+v[4]+'</span><span class="hid">'+v[5]+'</span></button>'+
+  '<button class="card step tap" style="flex:1.25"><span class="lab">Check</span><span class="hid">'+v[6]+'</span></button>'+
+  '<button class="card step tap ans"><span class="in" style="display:flex;align-items:center;gap:24px"><span class="lab">Answer</span><span class="hid">'+v[7]+'</span></span></button></div>'+
+  nt('TIME '+(10+i)+':00–'+(11+i)+':00 (1 minute; slides 11–19 = 10 minutes)\nELICIT Show only the picture and the expression. '+v[11]+' Students guess the meaning.\nREVEAL 1 meaning, 2 form and use, 3 check question, 4 answer. Choral repetition once.\nCCQ '+v[6]+' ('+v[7]+')'+(v[12]?'\n'+v[12]:'')+'\nKEEP IT FAST No long explanations.')});
+$('[data-six]').innerHTML=SIX.map(function(x,i){return '<button class="card step tap"><span class="disc">'+(i+1)+'</span><p>'+x[0]+'</p><span class="hid">'+x[1]+'</span></button>'}).join('');
+$('[data-fw]').innerHTML=FW.map(function(x){return '<button class="card step tap"><b>'+x[0]+'</b><span class="q">'+x[1]+'</span><span class="an in"><span class="hid">'+x[2]+'</span></span></button>'}).join('');
+$('[data-m3]').innerHTML=M3.map(function(x){return '<div class="card mc" style="padding:28px 32px"><div style="display:flex;gap:22px;align-items:center;min-height:116px"><span class="disc">'+x[0]+'</span><h3 style="font-size:34px">'+x[1]+'</h3></div><button class="step tap"><span class="lab">Benefit and limitation</span><div class="hid" style="font-size:33px"><b style="color:var(--green)">+</b> '+x[2]+'<br><b style="color:var(--red)">−</b> '+x[3]+'</div></button></div>'}).join('');
+$('[data-opts]').innerHTML=OPTS.map(function(x,i){return '<div class="card opt"><span class="disc">'+'ABCDE'[i]+'</span>'+x+'<span class="gs"><button class="gp" data-g="1">Group 1</button><button class="gp b" data-g="2">Group 2</button></span></div>'}).join('');
+$$('.tw').forEach(function(s,i){var t=TW[i];s.dataset.label='Plot twist '+(i+1)+': '+t[0];
+  s.innerHTML='<div class="fr"><div class="head"><div class="tags" style="margin:0"><span class="tag" style="color:#1E201F">Plot twist '+(i+1)+' / 4</span>'+(i===3?'<span class="src">Hypothetical</span>':'')+'</div><button class="timer" data-sec="120" style="background:#454847"></button></div>'+
+  '<button class="cov step tap"><span class="shut">Reveal new information</span><div class="hid news"><div><h2>'+t[0]+'</h2><p>'+t[1]+'</p><p class="q">'+t[2]+'</p></div><div class="pw"><img class="ph" src="img/'+t[3]+'.jpg" alt="'+t[4]+'"></div></div></button>'+
+  '<div class="band">Would you keep, modify or completely change your recommendation? Why?</div></div>'+
+  nt('TIME '+(41+2*i)+':00–'+(43+2*i)+':00 (2 minutes)\n'+(i?'':'CHECK Both groups have a recommendation before you reveal anything.\n')+'DO Reveal (Space or 1). Groups discuss for about 1 minute. Then one person from each group says keep, modify or change, and why. Hear the reasons before the next twist.\n'+(i?'':'SAY "Changing your mind because of new information is a strength."\n')+t[5])});
+$('[data-ql]').innerHTML=QL.map(function(x,i){return '<button class="card tap"><span class="disc">'+(i+1)+'</span>'+x+'</button>'}).join('');
+$$('[data-ic]').forEach(function(e){e.innerHTML=svg(e.dataset.ic)});
+$$('.timer').forEach(function(t){t.innerHTML=svg('timer')+'<span></span>';t.setAttribute('aria-label','Start or pause timer')});
+
+/* votes, group choices, audio */
+$$('.vote').forEach(function(b){b.onclick=function(){var i=$('i',b);i.textContent=+i.textContent+1;b.classList.add('on')}});
+$$('.gp').forEach(function(b){b.onclick=function(){var on=b.classList.contains('on');$$('.gp[data-g="'+b.dataset.g+'"]').forEach(function(x){x.classList.remove('on')});b.classList.toggle('on',!on)}});
+$$('.say').forEach(function(b){b.onclick=function(){if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}});
+
+/* === DECK ENGINE === */
+(function(){
+  var stage=$('#stage'),slides=$$('.slide'),cur=0,pw=null,notes=$('#notes');
+  function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate('+(innerWidth-1920*k)/2+'px,'+(innerHeight-1080*k)/2+'px) scale('+k+')'}
+  addEventListener('resize',fit);fit();
+  function noteHTML(i){return $('.nt',slides[i]).textContent.split('\n').map(function(l){return '<p>'+esc(l).replace(/^([A-Z][A-Z0-9]+(?: (?:[A-Z]{2,}|4))*)(?= )/,'<strong>$1</strong>')+'</p>'}).join('')}
+  function pres(){
+    if(!pw||pw.closed)return;
+    var s=slides[cur],nx=slides[cur+1];
+    pw.document.body.innerHTML='<style>body{font:17px/1.55 system-ui,sans-serif;margin:24px;color:#1E201F;background:#FFFBEA}h1{font-size:23px;margin:16px 0 2px}.n{background:#fff;border-radius:14px;padding:16px 20px;margin:14px 0}.n p{margin:0 0 8px}button{font:700 15px system-ui;border:0;border-radius:999px;padding:10px 20px;margin-right:8px;background:#F6CC16;cursor:pointer}td{padding:4px 12px 4px 8px;font-size:14px}.c td{background:#FBE27A;font-weight:700}</style><button id="pp">‹ Back</button><button id="pr">Next reveal / slide ›</button><h1>'+(cur+1)+' / '+slides.length+' · '+esc(s.dataset.label)+'</h1><div>Next: '+(nx?esc(nx.dataset.label):'end')+'</div><div class="n">'+noteHTML(cur)+'</div><table>'+STAGES.map(function(x,i){return '<tr'+(i==s.dataset.stage?' class="c"':'')+'><td>'+x[1]+'</td><td>'+x[0]+'</td></tr>'}).join('')+'</table>';
+    pw.document.getElementById('pp').onclick=function(){show(cur-1)};
+    pw.document.getElementById('pr').onclick=forward;
+  }
+  function openPres(){pw=window.open('','ct3presenter','width=760,height=900');if(pw){pw.document.title='Teacher notes · Money as a Tool';pres()}}
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement)document.activeElement.blur();
+    $$('.timer.run',slides[cur]).forEach(function(t){t.toggle()});
+    slides[cur].classList.remove('active');cur=i;var s=slides[cur];s.classList.add('active');
+    $('#count').textContent=(cur+1)+' / '+slides.length;$('#progress').style.width=(cur+1)/slides.length*100+'%';
+    $('#notesText').innerHTML='<p><strong>'+(cur+1)+' · '+esc(s.dataset.label)+'</strong></p>'+noteHTML(cur);pres();
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+  function toggle(el,f){var o=typeof f==='boolean'?f:!el.classList.contains('open');el.classList.toggle('open',o);el.setAttribute('aria-expanded',o)}
+  function forward(){var n=$('.step:not(.open)',slides[cur]);if(n)toggle(n,true);else show(cur+1)}
+  $$('.tap').forEach(function(el){el.setAttribute('aria-expanded','false');el.addEventListener('click',function(){toggle(el)})});
+  $$('.timer').forEach(function(t){
+    var lab=t.lastElementChild,total=+t.dataset.sec,end;
+    function paint(){lab.textContent=Math.floor(t.left/60)+':'+('0'+t.left%60).slice(-2)}
+    function stop(){clearInterval(t.iv);t.iv=null;t.classList.remove('run')}
+    t.reset=function(){stop();t.left=total;t.classList.remove('done');paint()};
+    t.toggle=function(){if(t.iv){stop();return}if(t.left<=0)t.reset();end=Date.now()+t.left*1000;t.classList.add('run');
+      t.iv=setInterval(function(){t.left=Math.max(0,Math.ceil((end-Date.now())/1000));paint();if(!t.left){stop();t.classList.add('done')}},250)};
+    t.reset();t.onclick=t.toggle;
+  });
+  function reset(s){$$('.tap',s).forEach(function(e){toggle(e,false)});$$('.timer',s).forEach(function(t){t.reset()});$$('.vote',s).forEach(function(v){v.classList.remove('on');$('i',v).textContent=0});$$('.gp',s).forEach(function(g){g.classList.remove('on')})}
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key,l=k.toLowerCase(),s=slides[cur];
+    if(k===' '||k==='PageDown'){e.preventDefault();forward()}
+    else if(k==='ArrowRight')show(cur+1);
+    else if(k==='ArrowLeft'||k==='PageUp')show(cur-1);
+    else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=$$('.tap,.vote',s)[k-1];if(t)t.click()}
+    else if(l==='r')reset(s);
+    else if(l==='t'){var m=$('.timer',s);if(m)m.toggle()}
+    else if(l==='n')notes.hidden=!notes.hidden;
+    else if(l==='p')openPres();
+    else if(l==='f'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  });
+  $('#prev').onclick=function(){show(cur-1)};$('#next').onclick=function(){show(cur+1)};
+  $('#notesBtn').onclick=function(){notes.hidden=!notes.hidden};$('#presBtn').onclick=openPres;
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)show(cur+(d<0?1:-1));sx=null});
+  var c=$('#controls'),idle;function wake(){c.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){c.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);wake();
+  var h=parseInt(location.hash.slice(1),10);show(h>0?h-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>

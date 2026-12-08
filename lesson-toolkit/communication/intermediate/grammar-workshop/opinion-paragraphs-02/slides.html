@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opinion Paragraphs 2 — Fact or Opinion?</title>
+<!-- ISE Advanced Writing · Intermediate · Opinion paragraphs 2 · 60 min · B1–B2 adults, up to 10 students.
+     Works offline: photos in img/ (CREDITS.md), fonts and stickers in assets/.
+     Keys: ← → slides · 1–9 reveal (game rounds: pick a suspect, A = answer) · T timer · R reset slide · N notes · P notes window · F full screen -->
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;font-display:swap;src:url("assets/BeVietnamPro-Medium.ttf")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url("assets/BeVietnamPro-SemiBold.ttf")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;font-display:swap;src:url("assets/BeVietnamPro-Bold.ttf")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;font-display:swap;src:url("assets/BeVietnamPro-ExtraBold.ttf")}
+/* ===========================================
+   ISE TOKENS (no blue: ink + ISE yellow only)
+   =========================================== */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-300:#FBE27A; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-800:#2C2E2D; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img{max-width:100%;max-height:100%}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .deck-controls,.progress,.notes{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* ===========================================
+   SHARED COMPONENTS (1920×1080)
+   =========================================== */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,[contenteditable]:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.35)}
+.fr{position:absolute;inset:0;padding:56px 110px 64px;display:flex;flex-direction:column;gap:26px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.head .t{margin-top:14px}
+.tags{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.chip{display:inline-block;font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-700);background:#fff;border:3px solid var(--gray-100);border-radius:999px;padding:6px 22px}
+.src{font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:6px 20px}
+.src.tb{background:var(--gray-900);color:var(--ise-yellow)}
+.src.tc{background:var(--gray-50);color:var(--gray-600)}
+.time{display:inline-flex;align-items:center;gap:10px;font-size:28px;font-weight:800;color:var(--gray-700);background:var(--gray-50);border-radius:999px;padding:10px 26px;flex:none;margin-bottom:12px}
+.time svg{width:30px;height:30px}
+.t{font-size:80px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:42px;line-height:1.35;color:var(--gray-700)}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:32px;box-shadow:var(--shadow-card)}
+.disc{width:76px;height:76px;border-radius:50%;background:var(--ise-yellow);color:var(--gray-900);display:grid;place-items:center;font-size:38px;font-weight:800;flex:none}
+.disc.sm{width:58px;height:58px;font-size:28px}
+.disc.ink{background:var(--gray-900);color:#fff}
+.band{background:var(--ise-yellow);border-radius:28px;font-size:42px;font-weight:700;padding:24px 44px;line-height:1.25}
+.pill{display:inline-flex;align-items:center;gap:14px;font-size:36px;font-weight:700;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:12px 32px}
+.hl{background:var(--ise-yellow);padding:0 .15em;border-radius:.2em}
+.blank{display:inline-block;width:240px;border-bottom:5px solid var(--gray-900);margin:0 8px;vertical-align:-4px}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none;height:160px}
+.grow{flex:1;min-height:0}
+.ico{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.kicker{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600)}
+.bad{color:var(--red);text-decoration:line-through;text-decoration-thickness:3px}
+.good{color:var(--green)}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:28px;font-weight:700;background:#fff;color:var(--gray-900);border:3px solid var(--gray-200);border-radius:999px;padding:12px 30px;transition:background .2s,border-color .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.dark{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.yel,.btn.open{background:var(--ise-yellow);border-color:var(--ise-yellow);color:var(--gray-900)}
+.btn.sm{font-size:24px;padding:8px 22px}
+
+/* Q + revealed answer (tap, or keys 1–9) */
+.qa{display:flex;flex-direction:column;gap:8px;padding:20px 30px;width:100%;transition:border-color .3s}
+.qa .q{display:flex;align-items:center;gap:22px;font-size:36px;font-weight:700;line-height:1.22}
+.qa .a{font-size:32px;font-weight:700;color:var(--yellow-700);padding-left:98px;line-height:1.3;display:none}
+.qa .a i{font-style:normal;color:var(--gray-600);font-weight:600}
+.qa.open{border-color:var(--ise-yellow)}
+.qa.open .a{display:block}
+.qa .hint{font-size:20px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500);padding-left:98px}
+.qa.open .hint{display:none}
+.qa.sm .q{font-size:29px;gap:18px}.qa.sm .disc{width:52px;height:52px;font-size:26px}
+.qa.sm .a{font-size:26px;padding-left:70px}.qa.sm .hint{padding-left:70px;font-size:18px}
+
+/* Timer pill */
+.timer{display:inline-flex;align-items:center;gap:14px;font-size:44px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:12px 34px 12px 26px;font-variant-numeric:tabular-nums;transition:background .2s}
+.timer svg{width:42px;height:42px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+
+/* Paragraph text + colour highlights (no blue) */
+.para{font-family:Georgia,"Times New Roman",serif;font-size:33px;line-height:1.62;color:var(--gray-900);text-indent:1.4em}
+.para b{font-family:var(--font-core);font-weight:800;font-size:.92em}
+.ptitle{font-family:Georgia,"Times New Roman",serif;font-size:42px;font-weight:700;text-align:center}
+.seg{border-radius:.18em;padding:.04em 0;transition:background .3s,box-shadow .3s,color .3s}
+.show-op .seg.op{background:var(--ise-yellow)}
+.show-rs .seg.rs{background:var(--green-50);box-shadow:inset 0 -5px 0 var(--green)}
+.show-ex .seg.ex{background:var(--yellow-100);box-shadow:inset 0 -5px 0 var(--yellow-700)}
+.show-ov .seg.ov{background:var(--red-50);box-shadow:inset 0 -5px 0 var(--red)}
+.show-cc .seg.cc{background:var(--gray-900);color:#fff}
+.show-cc .seg.cc b{color:var(--ise-yellow)}
+.legend{display:flex;gap:14px;flex-wrap:wrap}
+.lg{display:inline-flex;align-items:center;gap:14px;font-size:27px;font-weight:700;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:9px 26px 9px 12px;transition:border-color .3s,background .3s}
+.lg .k{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:800;background:var(--gray-100);color:var(--gray-700)}
+.lg .sw{width:34px;height:26px;border-radius:8px;flex:none}
+.sw.op{background:var(--ise-yellow)}.sw.rs{background:var(--green-50);box-shadow:inset 0 -5px 0 var(--green)}
+.sw.ex{background:var(--yellow-100);box-shadow:inset 0 -5px 0 var(--yellow-700)}.sw.ov{background:var(--red-50);box-shadow:inset 0 -5px 0 var(--red)}
+.sw.cc{background:var(--gray-900)}
+.lg.open{border-color:var(--gray-900);background:var(--yellow-50)}
+.paper{background:var(--yellow-50);border:2px solid var(--yellow-100);border-radius:28px;padding:30px 46px}
+.wtk{display:grid;grid-template-columns:1fr 1fr;gap:8px 36px;font-size:24px;line-height:1.35;color:var(--gray-700)}
+.wtk b{color:var(--gray-900)}
+.wtk-h{font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600);margin-bottom:6px}
+
+/* ===========================================
+   COLOUR CODE (no blue, same family as Opinion paragraphs 1)
+   fact = ink on grey · opinion = yellow · reason = green · example = orange · conclusion = solid ink
+   =========================================== */
+:root{--orange:#E38A1F;--orange-50:#FDEFDD;--orange-700:#9A5605;--green-700:#2A7545}
+.seg.lit.f{background:var(--gray-100);box-shadow:inset 0 -5px 0 var(--gray-900)}
+.seg.lit.o{background:var(--ise-yellow)}
+.seg.lit.rs{background:var(--green-50);box-shadow:inset 0 -5px 0 var(--green)}
+.seg.lit.ex,.seg.lit.su{background:var(--orange-50);box-shadow:inset 0 -5px 0 var(--orange)}
+.seg.lit.cc{background:var(--gray-900);color:#fff}
+.fo{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:36px;font-weight:800;flex:none}
+.fo.F{background:var(--gray-900);color:#fff}
+.fo.O{background:var(--ise-yellow);color:var(--gray-900)}
+.hintx{font-size:24px;font-weight:700;color:var(--gray-600)}
+.inst{font-size:34px;font-weight:700;line-height:1.35}
+
+/* 01 COVER */
+.cover{background:var(--yellow-50)}
+.cover .logo{position:absolute;left:110px;top:70px;height:96px}
+.cover .tb{position:absolute;left:110px;top:250px;width:1040px}
+.cover h1{font-size:146px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:34px 0 34px}
+.cover h1 em{font-style:normal;color:var(--yellow-700)}
+.cover .sub{font-size:50px;font-weight:700;line-height:1.35;color:var(--gray-800)}
+.goals{position:absolute;right:0;top:0;bottom:0;width:680px;background:var(--ise-yellow);display:flex;flex-direction:column;justify-content:center;gap:34px;padding:0 70px}
+.goals .card{border:0;padding:34px 38px;display:flex;gap:30px;align-items:center}
+.goals .card svg{width:84px;height:84px;flex:none}
+.goals b{display:block;font-size:48px;font-weight:800;line-height:1.15}
+.goals small{font-size:29px;font-weight:600;color:var(--gray-700);line-height:1.3;display:block;margin-top:4px}
+
+/* 02 RULES */
+.rules{display:grid;grid-template-columns:1fr 700px;gap:70px;flex:1;min-height:0;align-items:center}
+.rules ol{list-style:none;display:flex;flex-direction:column;gap:30px}
+.rules li{display:flex;align-items:center;gap:30px;font-size:44px;font-weight:700;line-height:1.25}
+.lineup{display:flex;gap:26px;justify-content:center}
+.sus{width:215px;height:350px;border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-size:32px;font-weight:800;background:var(--gray-900);color:#fff}
+.sus svg{width:124px;height:124px}
+.sus.imp{background:var(--ise-yellow);color:var(--gray-900);transform:translateY(-34px) rotate(3deg)}
+
+/* 03–05 ROUNDS */
+.round{display:grid;grid-template-columns:1fr 470px;gap:44px;flex:1;min-height:0}
+.sts{display:grid;grid-template-rows:repeat(3,1fr);gap:22px;min-height:0}
+.st{display:flex;align-items:center;gap:32px;padding:18px 38px;width:100%;transition:border-color .25s,background .25s}
+.st .tx{font-size:46px;font-weight:700;line-height:1.22;flex:1}
+.st .why{display:block;font-size:29px;font-weight:600;color:var(--gray-700);margin-top:8px}
+.st .why,.st .vd{visibility:hidden}
+.st .vd{font-size:26px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:10px 24px;background:var(--gray-900);color:#fff}
+.st.pick{border:6px solid var(--gray-900);padding:14px 34px}
+.solved .st .why,.solved .st .vd{visibility:visible}
+.solved .st.imp{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.side{display:flex;flex-direction:column;gap:22px;min-height:0}
+.pic{flex:1;min-height:0;border-radius:32px;overflow:hidden;background:var(--yellow-50)}
+.ph{position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;max-height:none}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.team{border-radius:26px;background:var(--gray-50);padding:14px 18px;text-align:center;font-size:26px;font-weight:800}
+.team .n{display:block;font-size:76px;line-height:1.1;font-variant-numeric:tabular-nums}
+.team .pm{display:flex;gap:10px;justify-content:center}
+.team .pm button{width:66px;height:54px;border-radius:16px;background:#fff;border:3px solid var(--gray-200);font-size:32px;font-weight:800;text-align:center;line-height:1}
+.team .pm button:last-child{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.rfoot{display:flex;align-items:center;gap:20px}
+
+/* 06 TABLE */
+.fot{display:grid;grid-template-columns:1fr 1fr;border-radius:32px;overflow:hidden;border:2px solid var(--gray-200);flex:1;min-height:0;grid-template-rows:auto repeat(4,1fr)}
+.fot>div{padding:8px 36px;font-size:33px;font-weight:600;line-height:1.25;display:flex;align-items:center;border-top:2px solid var(--gray-200)}
+.fot>div:nth-child(even){border-left:2px solid var(--gray-200)}
+.fot .h{border-top:0;padding:20px 36px;gap:24px;font-size:32px}
+.fot .h b{display:block;font-size:44px;font-weight:800;line-height:1.15}
+.fot .h.F{background:var(--gray-900);color:#fff}.fot .h.O{background:var(--ise-yellow);border-left-color:var(--ise-yellow)!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.yn{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 32px;font-size:34px;font-weight:700;line-height:1.25}
+.yn .a{visibility:hidden;font-weight:800;color:var(--green-700);flex:none}
+.yn.open .a{visibility:visible}.yn.open{border-color:var(--green)}
+
+/* 07–08 + 13 CLASSIFY LISTS */
+.cls{display:grid;grid-auto-rows:1fr;gap:14px;flex:1;min-height:0}
+.ci2{display:flex;align-items:center;gap:26px;padding:8px 30px;width:100%;border-radius:26px;transition:border-color .25s}
+.ci2 .num{font-size:32px;font-weight:800;width:52px;flex:none;text-align:right}
+.ci2 .sl{width:72px;height:72px;border-radius:20px;border:4px dashed var(--gray-200);display:grid;place-items:center;font-size:38px;font-weight:800;color:transparent;flex:none}
+.ci2 .tx{font-size:40px;font-weight:700;line-height:1.2;flex:1}
+.ci2 .why{visibility:hidden;font-size:27px;font-weight:600;color:var(--gray-700);line-height:1.25;text-align:right;width:430px;flex:none}
+.ci2.open .why{visibility:visible}
+.ci2.open .sl{border-style:solid}
+.ci2.open .sl.F{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.ci2.open .sl.O{background:var(--ise-yellow);border-color:var(--ise-yellow);color:var(--gray-900)}
+.ci2.given{background:var(--gray-50);box-shadow:none}
+.a8{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;min-height:0}
+.a8>div{display:flex;flex-direction:column;gap:14px;min-height:0}
+.a8 .ci2{flex:1 1 auto;gap:20px;padding:10px 24px}
+.a8 .ci2 .num{width:34px}
+.a8 .ci2 .sl{width:62px;height:62px}
+.a8 .ci2 .tx{font-size:31px;line-height:1.24}
+.a8 .ci2 .why{display:block;text-align:left;width:auto;font-size:25px;margin-top:4px}
+.ci2.open .sl.Y{background:var(--green);border-color:var(--green);color:#fff}
+.ci2.open .sl.N{background:var(--gray-100);border-color:var(--gray-200);color:var(--gray-700)}
+
+/* 09–11 READING */
+.rd{display:grid;grid-template-columns:1fr 600px;gap:36px;flex:1;min-height:0}
+.rd .paper{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px 40px}
+.rd .para{font-size:28.5px;line-height:1.46}
+#s-find .para{font-size:28px;line-height:1.43}
+#s-find .paper{gap:4px;padding:12px 36px}
+.big .para{font-size:34.5px;line-height:1.48}
+.big{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px 54px;min-height:0}
+.sn{cursor:pointer;border-radius:.18em;transition:background .2s}
+.sn:hover{background:var(--yellow-100)}
+.sn.F{background:var(--gray-100);box-shadow:inset 0 -5px 0 var(--gray-900)}
+.sn.O{background:var(--ise-yellow)}
+.col{display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:0}
+.slotx{display:flex;align-items:center;gap:20px;padding:14px 24px;min-height:112px;font-size:27px;font-weight:600;line-height:1.28}
+.slotx .fo{width:56px;height:56px;font-size:30px}
+.ans{display:flex;align-items:center;gap:20px;padding:12px 24px;min-height:122px;width:100%;transition:border-color .25s}
+.ans .fo{width:56px;height:56px;font-size:30px}
+.ans .q{font-size:28px;font-weight:700;color:var(--gray-600)}
+.ans .a{display:none;font-size:27px;font-weight:700;line-height:1.28}
+.ans.open .q{display:none}.ans.open .a{display:block}
+.ans.open{border-color:var(--gray-900)}
+.fo.R{background:var(--green);color:#fff}
+
+/* 12 CAMELS */
+.cam{display:grid;grid-template-columns:1fr 560px;gap:44px;flex:1;min-height:0}
+.camc{display:flex;flex-direction:column;gap:14px;padding:30px 40px;flex:1;justify-content:center;width:100%;transition:border-color .25s}
+.camc .s{font-size:50px;font-weight:800;line-height:1.2}
+.camc .lab{font-size:28px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 22px;align-self:flex-start;background:var(--gray-100);color:var(--gray-700)}
+.camc .lab::before{content:attr(data-q)}
+.camc.open .lab::before{content:attr(data-a)}
+.camc .x{font-size:31px;font-weight:600;line-height:1.35;color:var(--gray-700);visibility:hidden}
+.camc.open .x{visibility:visible}
+.camc.better.open{border-color:var(--green)}.camc.better.open .lab{background:var(--green);color:#fff}
+.camc.weak.open .lab{background:var(--red);color:#fff}
+.bandt{width:100%;min-height:118px;display:flex;align-items:center}
+.bandt .a{display:none}.bandt.open .a{display:block}.bandt.open .q{display:none}
+
+/* 14 ANATOMY */
+.ana{display:grid;grid-template-columns:400px 1fr;gap:20px 40px;flex:1;min-height:0;grid-template-rows:1fr 1fr 1fr 1fr}
+.ana .ask{display:flex;align-items:center;justify-content:flex-end;text-align:right;font-size:40px;font-weight:800;line-height:1.15}
+.lv{display:grid;gap:24px;width:100%}
+.lv.d{grid-template-columns:1fr 1fr}
+.lv>span{border-radius:28px;display:flex;align-items:center;gap:24px;padding:0 36px;font-size:40px;font-weight:800;line-height:1.2;border:4px dashed var(--gray-200);color:transparent;transition:background .25s}
+.lv>span .disc{background:var(--gray-100);color:var(--gray-700)}
+.lv.open>span{color:var(--gray-900);border:4px solid transparent}
+.lv.open>span .disc{background:#fff;color:var(--gray-900)}
+.lv.open.op>span{background:var(--ise-yellow)}
+.lv.open.re>span{background:var(--green-50);border-color:var(--green)}
+.lv.open.ev>span{background:var(--orange-50);border-color:var(--orange)}
+.lv.open.cc>span{background:var(--gray-900);color:#fff}
+
+/* 15 MODEL */
+.md{display:grid;grid-template-columns:1fr 590px;gap:40px;flex:1;min-height:0}
+.md .paper{display:flex;flex-direction:column;justify-content:center;padding:26px 48px}
+.md .para{font-size:38px;line-height:1.62}
+.mq{display:flex;align-items:center;gap:20px;padding:14px 26px;min-height:128px;width:100%;transition:border-color .25s}
+.mq .sw2{width:50px;height:50px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:26px;font-weight:800;background:var(--gray-100)}
+.mq .q{display:block;font-size:33px;font-weight:700;line-height:1.2}
+.mq .a{display:none;font-size:27px;font-weight:700;line-height:1.28;margin-top:4px;color:var(--gray-700)}
+.mq.open .a{display:block}
+.mq.open{border-color:var(--gray-900)}
+.mq.open .sw2.o{background:var(--ise-yellow)}.mq.open .sw2.rs{background:var(--green);color:#fff}.mq.open .sw2.ex{background:var(--orange)}.mq.open .sw2.cc{background:var(--gray-900);color:#fff}
+
+/* 16 CHOOSE + PLAN */
+.cho{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;flex:1;min-height:0}
+.tp{display:flex;flex-direction:column;overflow:hidden;width:100%;transition:border-color .2s,box-shadow .2s}
+.tp .pic{border-radius:0}
+.tp .tx{padding:20px 28px;display:flex;gap:20px;align-items:center;font-size:31px;font-weight:700;line-height:1.25;min-height:184px}
+.tp.open{border-color:var(--gray-900);box-shadow:0 0 0 8px var(--ise-yellow)}
+.outl{display:grid;grid-template-columns:1.1fr 1fr 1.1fr 1fr 1fr;gap:14px}
+.outl div{border-radius:22px;padding:16px 22px 20px;background:var(--gray-50);border-top:10px solid var(--gray-200);min-height:128px}
+.outl small{display:block;font-size:24px;font-weight:800;color:var(--gray-700);margin-bottom:4px}
+.outl b{font-size:33px;font-weight:800}
+.ideas{min-height:58px;font-size:29px;font-weight:700;color:var(--gray-700);display:flex;align-items:center;gap:14px}
+.ideas span{background:var(--yellow-100);border-radius:999px;padding:8px 24px;color:var(--gray-900)}
+
+/* 17 WRITE */
+.wr2{display:grid;grid-template-columns:1fr 500px;gap:56px;flex:1;min-height:0}
+.frame{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0}
+.frame div{flex:1;border-radius:24px;background:var(--gray-50);border-left:16px solid var(--gray-200);display:flex;align-items:center;padding:0 34px;font-size:44px;font-weight:800}
+.frame .o,.outl .o{border-color:var(--ise-yellow)}.frame .rs,.outl .rs{border-color:var(--green)}.frame .ex,.outl .ex{border-color:var(--orange)}.frame .cc,.outl .cc{border-color:var(--gray-900)}
+.pad{display:none;flex-direction:column;gap:14px;flex:1;min-height:0}
+.pad textarea{flex:1;resize:none;border:3px solid var(--gray-200);border-radius:28px;padding:26px 34px;font:500 34px/1.5 var(--font-core);color:var(--gray-900);outline:none;background:#fff}
+.pad textarea:focus{border-color:var(--gray-900)}
+.typing .pad{display:flex}.typing .frame{display:none}
+.ring{position:relative;width:460px;height:460px;border-radius:50%;margin:auto;display:grid;place-items:center;background:none!important;color:var(--gray-900)!important;padding:0}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke:var(--gray-100)}
+.ring .arc{stroke:var(--ise-yellow);stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset .9s linear}
+.ring.done .arc{stroke:var(--red);stroke-dashoffset:0!important}
+.ring>span:last-child{position:relative;font-size:120px;font-weight:800;letter-spacing:-.02em}
+.ringcap{text-align:center;font-size:28px;font-weight:700;color:var(--gray-600)}
+
+/* 18 CHECK */
+.ck{display:grid;grid-template-columns:730px 1fr;gap:44px;flex:1;min-height:0}
+.ck .stp{padding:28px 36px;display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center}
+.ck .stp h3{font-size:42px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.ck .stp p{font-size:33px;font-weight:600;line-height:1.45}
+.ck .timer{font-size:34px;padding:8px 26px 8px 20px}.ck .timer svg{width:32px;height:32px}
+.ci{display:flex;align-items:center;gap:26px;padding:0 34px;font-size:42px;font-weight:700;flex:1;width:100%;transition:border-color .25s,background .25s}
+.ci .box{width:60px;height:60px;border-radius:16px;border:4px solid var(--gray-200);display:grid;place-items:center;flex:none;color:transparent}
+.ci .box svg{width:40px;height:40px}
+.ci.open{border-color:var(--green);background:var(--green-50)}
+.ci.open .box{background:var(--green);border-color:var(--green);color:#fff}
+
+/* 19 EXIT */
+.ext{display:flex;flex-direction:column;gap:20px;flex:1;min-height:0}
+.ext .card{flex:1;display:flex;align-items:center;gap:32px;padding:0 44px;font-size:48px;font-weight:700}
+
+/* HOMEWORK */
+.hwk{background:var(--yellow-50)}
+.sfx{padding:26px 28px;display:flex;flex-direction:column;justify-content:space-evenly;gap:12px}
+.sfx div{font-size:28px;font-weight:600;line-height:1.4}.sfx b{display:block;font-size:32px;font-weight:800}
+.a10{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:3fr 3fr 4fr;gap:16px;min-height:0}
+.a10 .card{display:flex;gap:16px;padding:10px 22px;align-items:center;border-radius:24px}
+.a10 .num{font-size:30px;font-weight:800;align-self:flex-start;margin-top:8px}
+.a10 ul{list-style:none;flex:1}
+.a10 li{display:flex;justify-content:space-between;align-items:baseline;font-size:26px;font-weight:600;line-height:1.7}
+.a10 li i{font-style:normal;font-weight:800;font-size:21px;width:156px;flex:none;text-align:center;border-bottom:3px solid var(--gray-900);color:transparent;line-height:1.35;white-space:nowrap}
+.a10.show li i,.a10 li i.gv{color:var(--gray-900)}
+.solved .st.imp .disc{background:#fff}
+.st .tx,.ci2 .tx,.tp .tx,.ci{text-wrap:balance}
+
+/* ===
+   PRESENTER CHROME
+   =========================================== */
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000;display:flex;align-items:center;gap:10px;background:rgba(30,32,31,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:14px;letter-spacing:.06em}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.notes{position:fixed;left:20px;bottom:76px;max-width:640px;max-height:72vh;overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:17px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002;white-space:pre-line}
+.notes b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+.help{font-size:13px;color:var(--gray-500);margin-top:10px;white-space:normal}
+
+.notes p{margin:0 0 6px}.notes{white-space:normal}
+</style>
+</head>
+<body>
+<div class="deck-viewport"><main class="deck-stage" id="stage">
+<!-- 01 COVER -->
+<section class="slide cover" data-label="Cover and goals">
+  <img class="logo" src="assets/logo-ise-lockup.png" alt="I Study English">
+  <div class="tb">
+    <span class="tag rv d1">Advanced writing</span>
+    <h1 class="rv d2">Opinion <em>Paragraphs 2</em></h1>
+    <p class="sub rv d3">Fact or Opinion?<br>Can You Prove Your Point?</p>
+  </div>
+  <div class="goals">
+    <div class="card rv d3"><span data-ic="search"></span><div><b>Identify</b><small>facts and opinions</small></div></div>
+    <div class="card rv d4"><span data-ic="text"></span><div><b>Analyze</b><small>topic sentences and support</small></div></div>
+    <div class="card rv d5"><span data-ic="pen"></span><div><b>Write</b><small>an 80–100-word paragraph</small></div></div>
+  </div>
+</section>
+
+<!-- 02 GAME RULES -->
+<section class="slide" data-label="Find the Imposter: rules">
+  <div class="fr">
+    <div class="head"><div><div class="tags"><span class="tag">Warm-up</span><span class="src tc">Teacher-created</span></div><h2 class="t">Find the <em>imposter!</em></h2></div></div>
+    <p class="lead" style="font-size:46px;font-weight:700;color:var(--gray-900)">Two statements are facts. One is an opinion. Find the imposter!</p>
+    <div class="rules">
+      <ol>
+        <li class="rv d2"><span class="disc">1</span>Read the three statements.</li>
+        <li class="rv d3"><span class="disc">2</span>Talk to your team: 20 seconds.</li>
+        <li class="rv d4"><span class="disc">3</span>Hold up the number. Explain why.</li>
+        <li class="rv d5" style="font-size:36px;color:var(--gray-700);gap:18px"><span class="pill">+1 correct answer</span><span class="pill">+1 good reason</span></li>
+      </ol>
+      <div class="lineup rv d4" aria-hidden="true"><div class="sus"><span data-ic="check"></span>Fact</div><div class="sus imp"><span data-ic="mask"></span>Opinion</div><div class="sus"><span data-ic="check"></span>Fact</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03–05 ROUNDS (built from ROUNDS) -->
+<section class="slide rnd" data-r="0" data-label="Round 1: Food"></section>
+<section class="slide rnd" data-r="1" data-label="Round 2: Work"></section>
+<section class="slide rnd" data-r="2" data-label="Round 3: Technology"></section>
+
+<!-- 06 FACT VS OPINION -->
+<section class="slide" data-label="Fact vs. opinion">
+  <div class="fr">
+    <div class="head"><div><div class="tags"><span class="tag">Fact detective</span><span class="src tb">Textbook · Fact and Opinion</span></div><h2 class="t">Fact or <em>opinion?</em></h2></div><span class="time" data-time="2 min"></span></div>
+    <div class="fot rv d2">
+      <div class="h F"><span><b>FACT</b>A statement that can be checked or verified.</span></div><div class="h O"><span><b>OPINION</b>What someone believes, thinks, recommends or judges.</span></div>
+      <div>Orlando is located in central Florida.</div><div>Orlando is a great city for people of all ages.</div>
+      <div>Orlando is home to several large theme parks.</div><div>There are many fun places to visit in Orlando.</div>
+      <div>The University of Central Florida is located in Orlando.</div><div>The University of Central Florida is an excellent university.</div>
+      <div>The average annual temperature is 73° F (22.78° C).</div><div>I like the weather in Orlando very much.</div>
+    </div>
+    <div class="two">
+      <button class="card yn tap">Can people disagree with an opinion?<span class="a">Yes</span></button>
+      <button class="card yn tap">Can evidence help support an opinion?<span class="a">Yes</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- 07–08 ACTIVITY 6 -->
+<section class="slide" data-label="Activity 6: items 1–6">
+  <div class="fr" style="gap:20px">
+    <div class="head"><div><div class="tags"><span class="tag">Fact detective</span><span class="src tb">Textbook · Activity 6</span></div><h2 class="t" style="font-size:64px">Identifying facts and opinions</h2></div><button class="timer" data-sec="240"><span data-ic="timer"></span><span></span></button></div>
+    <p class="inst">Read each statement. Write <i>F</i> if it is a fact or <i>O</i> if it is an opinion.</p>
+    <div class="cls" data-a6="0"></div>
+  </div>
+</section>
+<section class="slide" data-label="Activity 6: items 7–12">
+  <div class="fr" style="gap:20px">
+    <div class="head"><div><div class="tags"><span class="tag">Fact detective</span><span class="src tb">Textbook · Activity 6</span></div><h2 class="t" style="font-size:64px">Identifying facts and opinions</h2></div><span class="time">How do you know?</span></div>
+    <p class="inst">Read each statement. Write <i>F</i> if it is a fact or <i>O</i> if it is an opinion.</p>
+    <div class="cls" data-a6="6"></div>
+  </div>
+</section>
+
+<!-- 09 READ -->
+<section class="slide" data-label="Read: Driving and Cell Phones">
+  <div class="fr" style="gap:20px">
+    <div class="head"><div><div class="tags"><span class="tag">Reading detective</span><span class="src tb">Textbook · Paragraph 8.1</span></div></div><button class="timer" data-sec="90"><span data-ic="timer"></span><span></span></button></div>
+    <div class="paper big"><h2 class="ptitle">Driving and Cell Phones</h2><p class="para" data-p81="plain"></p></div>
+    <button class="card yn tap">Does the writer support or oppose using phones while driving?<span class="a">Oppose</span></button>
+  </div>
+</section>
+
+<!-- 10 FIND -->
+<section class="slide" id="s-find" data-label="Activity 7: find facts and opinions">
+  <div class="fr" style="gap:18px">
+    <div class="head"><div><div class="tags"><span class="tag">Reading detective</span><span class="src tb">Textbook · Activity 7</span></div><h2 class="t" style="font-size:60px">Find <em>2 facts</em> and <em>2 opinions</em></h2></div><button class="timer" data-sec="240"><span data-ic="timer"></span><span></span></button></div>
+    <p class="inst" style="font-size:28px">Reread Paragraph 8.1. It contains some information that is factual and some that is the writer’s opinion. Find and write two facts and two opinions.</p>
+    <div class="rd">
+      <div class="paper"><h3 class="ptitle" style="font-size:34px">Driving and Cell Phones</h3><p class="para" data-p81="tap"></p></div>
+      <div class="col"><div class="col" data-slots></div><p class="hintx">Tap a sentence: once for F, twice for O.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 ANSWERS -->
+<section class="slide" data-label="Activity 7: answers">
+  <div class="fr" style="gap:18px">
+    <div class="head"><div><div class="tags"><span class="tag">Reading detective</span><span class="src tb">Textbook · Activity 7</span></div><h2 class="t" style="font-size:60px">How does the writer <em>prove the point?</em></h2></div><span class="time" data-time="2 min"></span></div>
+    <div class="rd">
+      <div class="paper"><h3 class="ptitle" style="font-size:34px">Driving and Cell Phones</h3><p class="para" data-p81="key"></p></div>
+      <div class="col">
+        <button class="card ans tap" data-lit="f1"><span class="fo F">F</span><span class="q">Factual claim 1</span><span class="a">The paragraph reports CDC statistics about deaths and injuries from phone use while driving.</span></button>
+        <button class="card ans tap" data-lit="f2"><span class="fo F">F</span><span class="q">Factual claim 2</span><span class="a">The paragraph says a ban is in effect in more than 30 countries.</span></button>
+        <button class="card ans tap" data-lit="o1"><span class="fo O">O</span><span class="q">Opinion 1</span><span class="a">Every country should prohibit cell phone use by drivers.</span></button>
+        <button class="card ans tap" data-lit="o2"><span class="fo O">O</span><span class="q">Opinion 2</span><span class="a">Other countries should do the same.</span></button>
+        <button class="card ans tap" data-lit="rs"><span class="fo R">3</span><span class="q">What are the writer’s three reasons?</span><span class="a">Save lives. Protect other people. Avoid damage to cars.</span></button>
+        <p class="hintx">The textbook’s numbers and laws may be out of date.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 CAMELS -->
+<section class="slide" data-label="Strong topic sentences">
+  <div class="fr">
+    <div class="head"><div><div class="tags"><span class="tag">Topic sentences</span><span class="src tb">Textbook · Topic Sentences</span></div><h2 class="t" style="font-size:64px">Which one starts an <em>opinion paragraph?</em></h2></div><span class="time" data-time="2 min"></span></div>
+    <div class="cam">
+      <div class="col" style="gap:24px;justify-content:stretch">
+        <button class="card camc weak tap rv d2"><span class="lab" data-q="Sentence A" data-a="Weak"></span><span class="s">There are several types of camels.</span><span class="x">This is a fact. Nobody can disagree with it.</span></button>
+        <button class="card camc better tap rv d3"><span class="lab" data-q="Sentence B" data-a="Better"></span><span class="s">Camels are interesting desert animals.</span><span class="x">This is an opinion. Can you give two reasons?</span></button>
+      </div>
+      <div class="pic ph rv d3"><img src="img/camel.jpg" alt="Riders on camels in the desert"></div>
+    </div>
+    <button class="band bandt tap" style="font-size:38px"><span class="q">What makes a strong opinion topic sentence?</span><span class="a">A clear position + two or more reasons to support it.</span></button>
+  </div>
+</section>
+
+<!-- 13 ACTIVITY 8 -->
+<section class="slide" data-label="Activity 8: good topic sentences">
+  <div class="fr" style="gap:18px">
+    <div class="head"><div><div class="tags"><span class="tag">Topic sentences</span><span class="src tb">Textbook · Activity 8</span></div><h2 class="t" style="font-size:60px">Recognizing good topic sentences</h2></div><button class="timer" data-sec="120"><span data-ic="timer"></span><span></span></button></div>
+    <p class="inst" style="font-size:31px">Check (✓) the topic sentences that are good for opinion paragraphs. Be ready to explain your answers.</p>
+    <div class="a8" data-a8></div>
+  </div>
+</section>
+
+<!-- 14 ANATOMY -->
+<section class="slide" data-label="Anatomy of an opinion paragraph">
+  <div class="fr">
+    <div class="head"><div><div class="tags"><span class="tag">Structure</span><span class="src tc">Teacher-created</span></div><h2 class="t">Anatomy of an <em>opinion paragraph</em></h2></div><span class="time" data-time="2 min"></span></div>
+    <div class="ana">
+      <div class="ask">What do I believe?</div><button class="lv op tap"><span><i class="disc sm" style="font-style:normal">1</i>Topic sentence: opinion</span></button>
+      <div class="ask">Why?</div><button class="lv d re tap"><span><i class="disc sm" style="font-style:normal">2</i>Reason 1</span><span><i class="disc sm" style="font-style:normal">3</i>Reason 2</span></button>
+      <div class="ask">How can I show it?</div><button class="lv d ev tap"><span style="font-size:35px">+ explanation / example</span><span style="font-size:35px">+ explanation / example or fact</span></button>
+      <div class="ask">So what do I think?</div><button class="lv cc tap"><span><i class="disc sm" style="font-style:normal">4</i>Concluding sentence</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- 15 MODEL -->
+<section class="slide" data-label="Model paragraph">
+  <div class="fr">
+    <div class="head"><div><div class="tags"><span class="tag">Structure</span><span class="src tc">Teacher-created model</span></div><h2 class="t" style="font-size:66px">Should students have <em>part-time jobs?</em></h2></div><span class="time" data-time="3 min"></span></div>
+    <div class="md">
+      <div class="paper"><p class="para" data-model></p></div>
+      <div class="col">
+        <button class="card mq tap" data-lit="o"><span class="sw2 o">1</span><span><span class="q">Where is the opinion?</span><span class="a">The first sentence.</span></span></button>
+        <button class="card mq tap" data-lit="rs"><span class="sw2 rs">2</span><span><span class="q">What are the two reasons?</span><span class="a">Students develop skills. They earn money and become independent.</span></span></button>
+        <button class="card mq tap" data-lit="ex"><span class="sw2 ex">3</span><span><span class="q">Which sentence gives an example?</span><span class="a">“For example, students who work in cafés …”</span></span></button>
+        <button class="card mq tap" data-lit="cc"><span class="sw2 cc">4</span><span><span class="q">Where is the conclusion?</span><span class="a">The last sentence: “Therefore, …”</span></span></button>
+        <button class="btn" data-go="s-a9" style="align-self:flex-start">Extra time? Activity 9</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 CHOOSE -->
+<section class="slide" id="s-cho" data-label="Choose your opinion">
+  <div class="fr" style="gap:20px">
+    <div class="head"><div><div class="tags"><span class="tag">Plan</span><span class="src tc">Teacher-created</span></div><h2 class="t" style="font-size:68px">Choose <em>one</em> question</h2></div><button class="timer" data-sec="180"><span data-ic="timer"></span><span></span></button></div>
+    <div class="cho">
+      <button class="card tp tap"><span class="pic ph"><img src="img/texting.jpg" alt="" style="object-position:20% 85%"></span><span class="tx"><span class="disc sm">A</span>Should employees be allowed to use their phones during working hours?</span></button>
+      <button class="card tp tap"><span class="pic ph"><img src="img/remote-work.jpg" alt=""></span><span class="tx"><span class="disc sm">B</span>Is working from home better than working in an office?</span></button>
+      <button class="card tp tap"><span class="pic ph"><img src="img/uniform.jpg" alt=""></span><span class="tx"><span class="disc sm">C</span>Should schools require all students to wear uniforms?</span></button>
+    </div>
+    <div class="ideas" data-ideas></div>
+    <div class="outl">
+      <div class="o"><small>My opinion</small><b>I believe …</b></div><div class="rs"><small>Reason 1</small><b>First, …</b></div><div class="ex"><small>Supporting example</small><b>For example, …</b></div><div class="rs"><small>Reason 2</small><b>Second, …</b></div><div class="cc"><small>Conclusion</small><b>Therefore, …</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 WRITE -->
+<section class="slide" id="s-wr" data-label="Writing station">
+  <div class="fr">
+    <div class="head"><h2 class="t">Your Turn: <em>Write Your Opinion</em></h2><button class="btn" data-type style="margin-bottom:10px">Type here</button></div>
+    <p class="inst">Write an <span class="hl">80–100-word</span> opinion paragraph. Include a clear opinion, at least two supporting reasons, a specific example or relevant factual claim, and a concluding sentence.</p>
+    <div class="wr2">
+      <div style="display:flex;flex-direction:column;min-height:0">
+        <div class="frame"><div class="o">I believe that…</div><div class="rs">First,…</div><div class="ex">For example,…</div><div class="rs">Second,…</div><div class="cc">Therefore,…</div></div>
+        <div class="pad"><textarea aria-label="Write your paragraph" placeholder="I believe that…" spellcheck="true"></textarea><div class="actions"><span class="pill" data-wc>0 words</span><button class="btn" data-copy>Copy writing</button></div></div>
+      </div>
+      <div class="col"><button class="timer ring" data-sec="600" data-keep aria-label="10-minute writing timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" pathLength="100"/><circle class="arc" cx="50" cy="50" r="45" pathLength="100"/></svg><span></span></button><p class="ringcap">Tap to start or pause</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 CHECK -->
+<section class="slide" id="s-ck" data-label="Self-edit and peer check">
+  <div class="fr">
+    <div class="head"><div><span class="tag">Review</span><h2 class="t">Check it. <em>Swap it.</em></h2></div><span class="time" data-n>0 / 5</span></div>
+    <div class="ck">
+      <div class="col" style="gap:24px;justify-content:stretch">
+        <div class="card stp"><h3>1. Your paragraph<button class="timer" data-sec="120"><span data-ic="timer"></span><span></span></button></h3><p><u style="text-decoration-thickness:5px;text-underline-offset:8px">Underline</u> your opinion.<br><span style="border:4px solid var(--green);border-radius:999px;padding:0 16px">Circle</span> your reasons.<br><span style="background:var(--orange-50);box-shadow:inset 0 -5px 0 var(--orange)">Highlight</span> your example or fact.</p></div>
+        <div class="card stp"><h3>2. Your partner’s<button class="timer" data-sec="180"><span data-ic="timer"></span><span></span></button></h3><p>“Your strongest reason is …”<br>“Can you add an example of …?”</p></div>
+      </div>
+      <div class="col" style="justify-content:stretch">
+        <button class="card ci tap"><span class="box" data-ic="check"></span>Clear opinion?</button>
+        <button class="card ci tap"><span class="box" data-ic="check"></span>Two supporting reasons?</button>
+        <button class="card ci tap"><span class="box" data-ic="check"></span>Relevant example or factual statement?</button>
+        <button class="card ci tap"><span class="box" data-ic="check"></span>Concluding sentence?</button>
+        <button class="card ci tap"><span class="box" data-ic="check"></span>Logical connections?</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 EXIT -->
+<section class="slide" data-label="Exit ticket">
+  <div class="fr">
+    <div class="head"><div><span class="tag">Exit ticket</span><h2 class="t">Before you <em>go</em></h2></div><span class="time" data-time="2 min"></span></div>
+    <div class="ext">
+      <div class="card rv d2"><span class="disc">1</span>One opinion I expressed today was...</div>
+      <div class="card rv d3"><span class="disc">2</span>One fact or example I used to support it was...</div>
+      <div class="card rv d4"><span class="disc">3</span>One thing I want to improve is...</div>
+    </div>
+    <button class="band bandt tap" style="font-size:40px;min-height:150px;padding-right:220px"><span class="q">Today’s takeaway</span><span class="a">An opinion tells readers what you believe. Reasons and evidence help readers understand why.</span></button>
+  </div>
+  <img class="sticker" src="assets/khang-10-crown.png" alt="" style="right:140px;bottom:72px;height:136px">
+</section>
+
+<!-- 20 HOMEWORK -->
+<section class="slide" style="background:var(--ise-yellow)" data-label="Homework">
+  <div class="fr" style="justify-content:center;gap:40px">
+    <div><span class="tag" style="background:#fff">Homework</span><h2 class="t" style="font-size:100px;margin-top:20px">Make it stronger</h2></div>
+    <div class="ext" style="flex:none;gap:22px">
+      <div class="card" style="border:0;min-height:150px;font-size:42px"><span class="disc">1</span>Revise your paragraph with your partner’s feedback.</div>
+      <div class="card" style="border:0;min-height:150px;font-size:42px"><span class="disc">2</span>Activity 9: Sequencing sentences in a paragraph</div>
+      <div class="card" style="border:0;min-height:150px;font-size:42px"><span class="disc">3</span>Activity 10: Identifying word forms in word families</div>
+    </div>
+  </div>
+  <img class="sticker" src="assets/khang-04-fighting.png" alt="" style="right:130px;top:110px;height:180px">
+</section>
+
+<!-- 21 ACTIVITY 9 -->
+<section class="slide hwk" id="s-a9" data-label="Activity 9 (optional / homework)">
+  <div class="fr" style="gap:18px">
+    <div class="head"><div><div class="tags"><span class="tag">Extra practice</span><span class="src tb">Textbook · Activity 9</span></div><h2 class="t" style="font-size:60px">Sequencing sentences in a paragraph</h2></div><button class="btn" data-go="s-cho" style="margin-bottom:10px">Go to writing</button></div>
+    <p class="inst" style="font-size:30px">The following sentences make up a paragraph titled “Dangers of Fun in the Sun.” Read the sentences and number them from 2 to 6 to indicate the correct order.</p>
+    <div class="cls" data-a9></div>
+  </div>
+</section>
+
+<!-- 22 ACTIVITY 10 -->
+<section class="slide hwk" id="s-a10" data-label="Activity 10 (homework)">
+  <div class="fr" style="gap:18px">
+    <div class="head"><div><div class="tags"><span class="tag">Homework</span><span class="src tb">Textbook · Activity 10</span></div><h2 class="t" style="font-size:60px">Identifying word forms in word families</h2></div><button class="btn dark tap" data-a10btn style="margin-bottom:10px">Check answers</button></div>
+    <p class="inst" style="font-size:28px">Identify the word form(s) of each word. Write <i>N</i> (noun), <i>V</i> (verb), <i>ADJ</i> (adjective), and/or <i>ADV</i> (adverb). Some words may have more than one form (e.g., <i>decrease</i> = <i>N</i> and <i>V</i>).</p>
+    <div style="display:grid;grid-template-columns:300px 1fr;gap:24px;flex:1;min-height:0">
+      <div class="card sfx"><div><b>Noun</b>‑ion, ‑ment, ‑er, ‑ness, ‑ity, ‑ence</div><div><b>Verb</b>‑ify, ‑ize, ‑en, ‑ate</div><div><b>Adjective</b>‑ful, ‑ent, ‑able, ‑ish, ‑ial, ‑y</div><div><b>Adverb</b>-ly</div></div>
+      <div class="a10" data-a10></div>
+    </div>
+  </div>
+</section>
+
+</main></div>
+
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button><span class="count" id="count"></span><button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="notesBtn">NOTES</button><button class="nb" id="presBtn">NOTES WINDOW</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle"></b><div id="notesText"></div><div class="help">← → slides · 1–9 reveal · A answer (game rounds) · T timer · R reset slide · N notes · P notes window (second screen) · F full screen</div></div>
+
+<script>
+/* ===========================================
+   TEACHER NOTES, one per slide (N = overlay, P = separate window)
+   =========================================== */
+var NOTES=[
+`TIME 0–1 min
+PATTERN Whole class
+SAY "Today we ask two questions. Is it a fact or an opinion? And can you prove your point?"
+DO Point to the three goals: identify, analyze, write. Tell students they will write for ten minutes today, so the early stages move fast.
+CCQ "Will you write today?" (Yes, 80–100 words.)
+SUPPORT Show the goal words again during the lesson.
+STRETCH "How is an opinion paragraph different from a description?" (It argues a position.)`,
+
+`TIME 1–2 min
+PATTERN Two teams (up to 5 each). Optional: give each team an F card and an O card.
+SAY "Welcome to Find the Imposter! Two statements can be checked or proved. One is somebody's opinion. Which one is pretending to be a fact? Find the imposter and explain your choice!"
+SCORING 1 point for the imposter, 1 more for a good explanation. Nobody is eliminated. Seated students can point or hold up fingers.
+CCQ "How many facts in each round?" (Two.) "How many opinions?" (One.) "Is the number enough for two points?" (No, explain why.)
+SUPPORT Give the frame: "Number ___ is an opinion because people can disagree."`,
+
+`TIME 2 – 3:40 min
+PATTERN Teams. Press T for 20 seconds. Teams show numbers at the same time. Tap a statement to mark the class's suspect, then Reveal.
+KEY 2 is the imposter. "The most delicious" is a personal judgment.
+EXPECT "Number 2, because some people prefer bún bò."
+CCQ "Can we measure delicious?" (No.) "Can we check what people commonly eat?" (Yes, with a survey or food data.)
+SUPPORT Point to the superlative: "the most delicious". Who decides?
+STRETCH "Change number 2 into a fact." (Phở is a Vietnamese noodle soup.)`,
+
+`TIME 3:40 – 5:20 min
+PATTERN Teams, same routine. Ask a different student to explain this time.
+KEY 2 is the imposter. "Better" compares two things by personal judgment.
+EXPECT "Better for who? I like the office because I can talk to people."
+CCQ "Does everybody agree with number 2?" (No.) "Can we check number 3?" (Yes, with workplace data.)
+SUPPORT Ask for only the opinion word: "better".
+STRETCH "What fact could support number 2?" (For example, commuting time saved.) This prepares writing topic B.`,
+
+`TIME 5:20 – 7 min (includes the bridge)
+PATTERN Teams, same routine. Announce the winner.
+KEY 3 is the imposter. "Most useful" expresses a judgment that needs supporting reasons.
+EXPECT Some students choose 2 because of the date. A date can be checked: the first iPhone was introduced in January 2007.
+CCQ "I don't know the date. Is it still a factual statement?" (Yes, because we can check it.)
+STRETCH "Give two reasons to support number 3."
+BRIDGE "We can all have different opinions. How can writers support opinions using facts?"`,
+
+`TIME 7–9 min
+PATTERN Whole class. Students compare one Orlando pair with a partner for 30 seconds.
+SAY "A fact can be checked. An opinion tells us what someone thinks, feels, believes or recommends. An opinion can be reasonable, but it still needs support."
+CCQ "Can two people disagree about which city is the best?" (Yes.) "Can we check the capital of Thailand in an atlas?" (Yes.) "Can an opinion be supported with facts?" (Yes.)
+ON SCREEN Keys 1 and 2 reveal the two answers.
+EXPECT Opinion signals: great, fun, excellent, I like.
+SUPPORT Ask students to find the opinion word in each right-hand sentence.
+STRETCH "There are many fun places" contains "there are". Why is it still an opinion? (fun)
+NOTE The table is verbatim from the textbook.`,
+
+`TIME 9–14 min (4 min work + 1 min check)
+PATTERN Individual in the book, ALL 12 items (T starts 4:00), then compare in pairs: "How do you know?"
+ON SCREEN Press the item number (3–6) or tap a row. Items 1 and 2 are already answered in the textbook.
+KEY 1 O · 2 F · 3 O · 4 F · 5 O · 6 F
+WHY 3 most beautiful = judgment. 4 check a biology source. 5 best = judgment. 6 check an atlas.
+TEXTBOOK CAUTION Item 2 is a checkable statement, so the key is F, but it is inaccurate: the White Nile and the Blue Nile JOIN at Khartoum to form the Nile. Useful point: "factual statement" means we can check it, and checking may show it is wrong.
+SUPPORT Circle the opinion word first. Weaker students can do items 3–8 only.
+STRETCH Fast finishers rewrite one O sentence as a fact.`,
+
+`TIME 14–15 min
+PATTERN Quick whole-class check. Students hold up F or O, then one student explains.
+ON SCREEN Use the last digit: 7, 8, 9, 0 (item 10), 1 (item 11), 2 (item 12).
+KEY 7 O · 8 O · 9 F · 10 O · 11 F · 12 O
+NUANCE 7: "very effective" has no clear standard, so we treat it as an evaluative claim. With burglary data it could become a factual claim. 9: testable, but it depends on serving size and product (some juice has added calcium). 11: the location is a fact; "large" is a little subjective, though Brazil's area can be checked.
+EXPECT Some students argue that 7 is a fact. Accept good reasoning and ask: "How effective is 'very effective'?"
+SUPPORT Look for should / better / very effective.
+STRETCH "Make number 7 more factual." (Homes with alarms had fewer burglaries in this study.)
+BRIDGE "Now that we can tell facts from opinions, let's see how a writer uses both in a paragraph."`,
+
+`TIME 15–17 min
+PATTERN Individual silent reading for gist (T = 1:30), then one answer together (key 1).
+SAY "Read quickly. Does the writer support or oppose using phones while driving?"
+KEY Opposes it.
+WORDS prohibit = not allow · ban = a stop or block · injured = hurt · damage = harm to a thing · common sense = the ability to act intelligently without special knowledge
+CCQ "Does the writer want drivers to use phones?" (No.) "In one country or every country?" (Every country.)
+SUPPORT Read only the first and last sentences.
+STRETCH "How many reasons does the writer give?" (Three.)
+NOTE Paragraph 8.1 is verbatim. Students may remember it from Opinion paragraphs 1.`,
+
+`TIME 17–23 min (4 min find + 2 min pair check)
+PATTERN Individual, writing in the book. Then pairs compare and explain.
+DO On paper, students write F or O beside the sentences. Press T for 4:00. Then ask pairs to call out sentences and tap them on screen: one tap = F, two taps = O, three taps = clear. The screen records the class's ideas and does not mark them right or wrong.
+ANSWERS are on the next slide. Accept these too:
+Facts/factual claims: Sometimes these drivers kill other drivers… · …damage to cars from these accidents costs millions of dollars.
+Opinions: These drivers do not have the right to endanger other people's lives. · To me, prohibiting cell phones while driving is common sense. · We must all be careful drivers. · …I support a complete ban…
+EXPECT Students may mark sentence 1 as a fact because of "dangerous". Ask: "Which word shows a recommendation?" (should)
+SUPPORT Clues: numbers and "According to" for facts; should, must, to me, I support for opinions.
+STRETCH Find a sentence that mixes a factual claim and an opinion (sentence 1).`,
+
+`TIME 23–25 min
+PATTERN Whole class. Elicit first, then reveal one card at a time (keys 1–5).
+KEY F: CDC statistics about deaths and injuries. F: a ban is in effect in more than 30 countries. O: every country should prohibit cell phone use by drivers. O: other countries should do the same.
+KEY POINT (card 5) The writer's three reasons: saving lives, protecting other people, avoiding damage. Then ask: "Which evidence supports 'save lives'?" (The CDC numbers.) Draw on the board: OPINION → REASONS → EVIDENCE.
+CCQ "Does the CDC sentence say what we should do?" (No.) "Does it help us believe the writer?" (Yes.)
+CAUTION Treat the numbers as claims made by the paragraph, not as current statistics. Figures and laws may be out of date.
+SUPPORT Ask for the first three words of each sentence.
+STRETCH "Which reason has the weakest evidence?" (For example, the third: no source for 'millions of dollars'.)
+BRIDGE "The writer begins with a clear position. How do we create a topic sentence strong enough for a whole paragraph?"`,
+
+`TIME 25–27 min
+PATTERN Pairs decide (30 seconds), then whole class. Keys 1–3 reveal.
+SAY "A topic sentence is not just a sentence about a topic. It tells your reader what you believe. Here's the challenge: can you give me two reasons to support it?"
+KEY Weak: There are several types of camels. Better: Camels are interesting desert animals.
+TEXTBOOK EXPLANATION "This is a fact. This is an excellent topic sentence for a paragraph explaining the different kinds of camels, but it is not a good topic sentence for an opinion paragraph about camels."
+RULE A strong opinion topic sentence presents a clear position that can be supported with two or more reasons.
+EXPECT Reasons for B: they can live for days without water; people can ride them.
+CCQ "Is sentence A a bad sentence?" (No, only wrong for an OPINION paragraph.)
+SUPPORT Test: can someone say "I disagree"?
+STRETCH Write a stronger topic sentence about camels.`,
+
+`TIME 27–33 min (2 min alone · 2 min pairs · 2 min feedback)
+PATTERN Individual → pairs → whole class. T starts 2:00; tap again for pair time. Keys 1–8 reveal.
+KEY Suitable: 2, 4, 5, 8. Not suitable: 1, 3, 6, 7 (informational statements).
+ABOUT 8 It is an arguable prediction, so it works, but "completely replace" is absolute and hard to defend. Better: "Smartphones may replace laptops for many everyday tasks."
+FOLLOW-UP Sentence 4: pairs give two reasons. (More vegetables and fibre; less saturated fat.)
+TEXTBOOK CAUTION 3 is not accurate: Guatemala City is larger than Tegucigalpa. 7: Canada has 10 provinces and 3 territories, not 13 provinces. The answers do not change, because these are still checkable statements and not opinions.
+EXPECT Some students choose 1 because "many" feels like an opinion. Ask: "Is the writer arguing or informing?"
+SUPPORT Two questions: Can I disagree? Can I give two reasons?
+STRETCH Turn 1 into an opinion. (Every student should volunteer at a hospital.)`,
+
+`TIME 33–35 min
+PATTERN Whole class, retrieval from Opinion paragraphs 1. Read each question, elicit the part, then reveal (keys 1–4).
+SAY "Every reason needs support. If your reader asks 'How do you know?', your paragraph must answer."
+KEY 1 Topic sentence (opinion). 2 Reason 1 + explanation/example. 3 Reason 2 + explanation/example or fact. 4 Concluding sentence.
+COLOURS yellow = opinion, green = reason, orange = example/support, black = conclusion. The same colours come back on the planning and writing slides.
+CCQ "Can I write two reasons and stop?" (No: support them and conclude.) "Does the conclusion give a new reason?" (No.)
+SUPPORT Students copy the four-line structure.
+STRETCH Where could an opposing view go?`,
+
+`TIME 35–40 min (3 min model + 2 min Activity 9 only if the class is ahead)
+PATTERN Pairs find all four parts, then check (keys 1–4).
+KEY Opinion: sentence 1. Reasons: develop communication and time-management skills (sentence 2); earn money and become more independent (sentence 4). Example: sentence 3, "For example, students who work in cafés…". Sentence 5 explains reason 2, so it is also orange. Conclusion: sentence 6, "Therefore…".
+CCQ "Is sentence 3 a fact or an opinion?" (A general claim used as an example. A personal story or a number would make it stronger.)
+STRETCH The model has 77 words, just under the 80–100 target. Ask students to add one sentence of evidence after sentence 5. (Last year, my sister paid for all her books with her café job.)
+SUPPORT Look at the linking words: First, For example, Second, Therefore.
+OPTIONAL "Extra time? Activity 9" jumps to the task; "Go to writing" returns to slide 16. If it is already minute 38, skip it. Protect the writing time.
+BRIDGE "Now it's your opinion."`,
+
+`TIME 40–43 min
+PATTERN Individual planning, then a 30-second outline swap with a partner.
+DO Students choose ONE question. Tap a card to show possible ideas (keys 1–3). T starts 3:00. Notes only, not full sentences.
+PARTNER CHECK "Can you find two different reasons?" If both reasons are the same idea, change one.
+EXPECT B: I believe working from home is better. First, save time – 90 minutes a day. Second, fewer distractions.
+CCQ "How many questions do you answer?" (One.) "Full sentences now?" (No, notes.)
+SUPPORT Give a ready topic sentence: "I believe that employees should be allowed to use their phones at work."
+STRETCH Choose the side you do NOT agree with.`,
+
+`TIME 43–53 min. PROTECT THESE 10 MINUTES.
+PATTERN Individual and quiet. T starts the timer. It keeps running if you change slides.
+DO Monitor three things, in this order: 1 clear position, 2 relevant reasons, 3 quality of support. Correct grammar only when it blocks meaning; note recurring errors for next lesson.
+CHECKPOINTS After 3 min: everyone has a topic sentence and Reason 1. After 7 min: everyone has started Reason 2.
+SAY (if there is only opinion) "How do you know? Give me one example from your life." Do not let students invent statistics.
+SUPPORT Writing frame on screen, 60–80 words is fine.
+STRETCH 100–120 words, different linking phrases, and a clear difference between supporting facts and personal experience.
+ON SCREEN "Type here" opens a writing space with a word counter for online students. The text is not saved: copy it before closing.`,
+
+`TIME 53–58 min (2 min self-edit + 3 min peer check)
+PATTERN Individual, then pairs swap paragraphs.
+DO Self-edit (T = 2:00): underline the opinion, circle the reasons, highlight the example or fact. No highlight? Add one specific, checkable example now.
+Then swap. Tap the second timer (3:00). Partners answer the five questions and say the two feedback sentences.
+CCQ "Do we correct all the grammar?" (No, we check ideas and support.)
+EXPECT The most common gap is a reason with no example.
+SUPPORT Partners check only the first three questions.
+STRETCH Partners ask one "How do you know?" question about the weakest reason.`,
+
+`TIME 58–60 min
+PATTERN Individual writing on paper, then 2–3 students share.
+DO Collect or photograph the exit tickets and the paragraphs.
+EXPECT "One opinion I expressed today was that uniforms should be optional."
+ASSESSMENT Students meet the objective if they classified most Activity 6 statements correctly and wrote a clear opinion, two reasons and relevant support.
+SUPPORT Students can answer orally.
+STRETCH "Which is stronger in your paragraph, your reasons or your evidence?"
+CLOSE Reveal the takeaway (key 1) and read it together.`,
+
+`AFTER CLASS
+DO Set the homework: revise the paragraph with peer feedback (check word forms and clarity), Activity 9 if unfinished, and Activity 10.
+SUPPORT Revise only one sentence: add an example to the weakest reason.
+STRETCH Add an opposing view and answer it.
+NOTE The next two slides show the tasks. More practice is on the lesson page.`,
+
+`OPTIONAL (2 min inside 35–40) OR HOMEWORK
+PATTERN Pairs number the sentences, then check. Tap a blank or press the row number (1, 3, 4, 5, 6). Row 2 is given in the textbook.
+KEY In printed order: 4, 1, 3, 6, 5, 2
+WHY 1 topic sentence (serious skin damage) → 2 "this damage is skin cancer" → 3 "this disease" → 4 "these rays" → 5 "Therefore" → 6 "In conclusion".
+SUPPORT Give the last one: "In conclusion" = 6.
+STRETCH Underline the words that connect each sentence to the one before.
+WHEN FINISHED Tap "Go to writing" to return to slide 16.`,
+
+`HOMEWORK
+PATTERN Individual. Students write first, then press Check answers (key 1).
+KEY 1 believe V, belief N, believable ADJ · 2 finance N/V, financially ADV, financial ADJ · 3 logically ADV, logic N, logical ADJ · 4 develop V, developmental ADJ, development N · 5 freedom N, freely ADV, free ADJ/V/ADV · 6 increasingly ADV, increase N/V, increasing ADJ · 7 equality N, equal ADJ/N/V, equalize V, equally ADV · 8 simplicity N, simply ADV, simple ADJ, simplify V · 9 legality N, legal ADJ, legally ADV, legalize V
+NOTE "increasing" is also the -ing form of the verb increase. Accept V with an example.
+SUPPORT Use the suffix list on the left.
+STRETCH Use three of the words in the revised paragraph.`
+];
+/* Lesson map for the presenter window */
+var STAGES=[['Goals + Find the Imposter','1–5','0–7'],['Fact Detective (Activity 6)','6–8','7–15'],['Investigate the paragraph (Activity 7)','9–11','15–25'],['Topic sentences (Activity 8)','12–13','25–33'],['Paragraph structure (+ Activity 9 if ahead)','14–15','33–40'],['Plan','16','40–43'],['Write','17','43–53'],['Self-edit and peer check','18','53–58'],['Exit ticket','19','58–60'],['Homework','20–22','after class']];
+
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var ICON={
+  timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
+  text:'<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  pen:'<path d="M4 20l1-5L16.5 3.5a2.1 2.1 0 0 1 3 0l1 1a2.1 2.1 0 0 1 0 3L9 19zM14 6l4 4"/>',
+  mask:'<path d="M2.5 8c3-2 6-1.500 9.500.5C15.500 6.500 18.500 6 21.500 8c.5 5-2 8.500-5.500 8.500-2 0-3-1.500-4-3-1 1.500-2 3-4 3C4.500 16.500 2 13 2.500 8z"/><path d="M6.500 11c1-.8 2-.8 3 0M14.500 11c1-.8 2-.8 3 0"/>'
+};
+function svg(n,w){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:'+(w||2)+'">'+ICON[n]+'</svg>'}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+/* ===========================================
+   CONTENT
+   =========================================== */
+/* TEACHER-CREATED */
+var ROUNDS=[
+  {n:'Food',img:'pho',alt:'A bowl of phở',imp:1,s:[['Vietnamese people commonly eat rice.','We can check this with food data.'],['Phở is the most delicious food in Vietnam.','“Most delicious” is a personal judgment.'],['Bánh mì is a Vietnamese sandwich.','We can check this in a dictionary.']]},
+  {n:'Work',img:'remote-work',alt:'Working from home with a laptop',imp:1,s:[['A week has seven days.','We can check this on a calendar.'],['Working from home is better than working in an office.','“Better” is a judgment. People can disagree.'],['Many employees use computers at work.','We can check this with workplace data.']]},
+  {n:'Technology',img:'smartphone',alt:'A smartphone in a hand',imp:2,s:[['Smartphones can connect to the internet.','We can test this.'],['The first iPhone was introduced in 2007.','We can check the date.'],['Smartphones are the most useful invention ever.','“Most useful” is a judgment. It needs reasons.']]}
+];
+/* TEXTBOOK Activity 6 (verbatim) */
+var A6=[['Soccer is a much more interesting game to play and watch than golf.','O','more interesting'],['In Sudan, the Nile River splits into the White Nile and the Blue Nile.','F','Check a map.'],['The most beautiful city in the world is Paris.','O','most beautiful = judgment'],['Citrus fruits include oranges, lemons, and grapefruit.','F','Check a science book.'],['Hawaii is the best place for a vacation.','O','best = judgment'],['The capital of Thailand is Bangkok.','F','Check an atlas.'],['Security alarms are a very effective way to protect homes from burglaries.','O','How effective is “very effective”?'],['School uniforms should be mandatory for all students.','O','should = recommendation'],['A glass of milk has more calcium in it than a glass of apple juice.','F','We can measure it.'],['Apple juice tastes better than milk.','O','tastes better = judgment'],['Brazil is a large country in South America.','F','Check a map.'],['Everyone should take a trip to Chile.','O','should = recommendation']];
+/* TEXTBOOK Paragraph 8.1 (verbatim), one entry per sentence: [text, colour, card] */
+var P81=[['Because talking on cell phones while driving is dangerous, every country should <b>prohibit</b> cell phone use by drivers.','o','o1'],['The most obvious reason for this <b>ban</b> is to save lives.','rs','rs'],['According to the Centers for Disease Control and Prevention (CDC), each day in the United States, nine people are killed and over 1,000 are <b>injured</b> because they were talking on cell phones or texting while driving.','f','f1'],['As if the first reason is not enough, a second reason is that these drivers cause accidents that kill other people.','rs','rs'],['Sometimes these drivers kill other drivers; sometimes they kill passengers or even pedestrians.'],['These drivers do not have the right to endanger other people’s lives.'],['Finally, even in cases where there are no injuries or deaths, <b>damage</b> to cars from these accidents costs millions of dollars.','rs','rs'],['To me, prohibiting cell phones while driving is <b>common sense</b>.'],['This ban is already in effect in more than 30 countries, including Australia, Brazil, Japan, Russia, and Turkey.','f','f2'],['Other countries should do the same.','o','o2'],['We must all be careful drivers.'],['Talking or texting on a cell phone while driving is not safe.'],['For the important reasons given here, I support a complete ban on all cell phone use by drivers worldwide.']];
+/* TEXTBOOK Activity 8 (verbatim) */
+var A8=[['A hospital volunteer has many duties.','N','It gives information, not a position.'],['Soccer is a much more interesting game to play and watch than golf.','Y','A clear opinion.'],['The largest city in Central America is Tegucigalpa, which is the capital of Honduras.','N','We can check it.'],['Eating a vegetarian diet is a great way to stay healthy.','Y','A clear opinion. Give two reasons!'],['Hawaii is the best place for a vacation.','Y','A clear opinion.'],['The U.S. Congress has 535 members, including 100 senators.','N','We can check it.'],['Although Ontario is the fourth largest of the 13 provinces in Canada, it has about one-third of Canada’s population and is the most populated province in the country.','N','We can check it.'],['Smartphones will completely replace laptops and tablet computers in the near future.','Y','Arguable, but “completely” is hard to defend.']];
+/* TEACHER-CREATED model */
+var MODEL=[['I believe university students should have part-time jobs because they offer valuable experience.','o','o'],['First, working part-time helps students develop communication and time-management skills.','rs','rs'],['For example, students who work in cafés often learn how to communicate with customers and solve problems.','ex','ex'],['Second, part-time jobs allow students to earn money and become more independent.','rs','rs'],['They can use their income to pay for food, transportation, or study materials.','su','ex'],['Therefore, I think a part-time job can be beneficial for university students.','cc','cc']];
+var IDEAS=[['Communication in emergencies','Distraction and productivity','Flexibility at work'],['Commuting time','Teamwork','Work-life balance'],['Equality','Cost for families','Personal freedom']];
+/* TEXTBOOK Activity 9 (verbatim, printed order) */
+var A9=[['Although the damage from these rays may not be seen immediately in children, adults who spent a lot of time in the sun when they were children later have a much higher chance of developing skin cancer than those who did not.',4],['People enjoy spending time outdoors, but too much time in the sun is dangerous and can cause serious skin damage.',1],['According to the American Cancer Society, this disease is often a result of the sun’s harmful ultraviolet rays.',3],['In conclusion, it is very important for everyone to understand the true danger of spending too much time in the sun.',6],['Therefore, parents should make sure that their children put on enough sunscreen before going outside.',5],['The most serious example of this damage is skin cancer.',2]];
+/* TEXTBOOK Activity 10 (verbatim) */
+var A10=['believe=V,belief=N,believable=ADJ','finance=N / V,financially=ADV,financial=ADJ','logically=ADV,logic=N,logical=ADJ','develop=V,developmental=ADJ,development=N','freedom=N,freely=ADV,free=ADJ / V / ADV','increasingly=ADV,increase=N / V,increasing=ADJ','equality=N,equal=ADJ / N / V,equalize=V,equally=ADV','simplicity=N,simply=ADV,simple=ADJ,simplify=V','legality=N,legal=ADJ,legally=ADV,legalize=V'];
+
+/* ===========================================
+   BUILD
+   =========================================== */
+$$('.rnd').forEach(function(s){
+  var r=ROUNDS[+s.dataset.r];
+  s.innerHTML='<div class="fr"><div class="head"><div><div class="tags"><span class="tag">Round '+(+s.dataset.r+1)+'</span><span class="src tc">Teacher-created</span></div><h2 class="t">'+r.n+': find the <em>imposter</em></h2></div><button class="timer" data-sec="20"><span data-ic="timer"></span><span></span></button></div>'+
+  '<div class="round"><div class="sts">'+r.s.map(function(x,i){return '<button class="card st'+(i===r.imp?' imp':'')+'"><span class="disc">'+(i+1)+'</span><span class="tx">'+x[0]+'<span class="why">'+x[1]+'</span></span><span class="vd">'+(i===r.imp?'Imposter':'Fact')+'</span></button>'}).join('')+'</div>'+
+  '<div class="side"><div class="pic ph"><img src="img/'+r.img+'.jpg" alt="'+r.alt+'"></div><div class="score">'+['A','B'].map(function(t){return '<div class="team">Team '+t+'<span class="n" data-sc="'+t+'">0</span><span class="pm"><button data-add="-1" data-t="'+t+'" aria-label="Team '+t+' minus one">−</button><button data-add="1" data-t="'+t+'" aria-label="Team '+t+' plus one">+</button></span></div>'}).join('')+'</div>'+
+  '<button class="btn dark tap" data-rev style="justify-content:center;font-size:34px">Reveal</button></div></div></div>';
+  var rev=$('[data-rev]',s),sts=$$('.st',s);
+  rev.addEventListener('deck-toggle',function(){s.classList.toggle('solved',rev.classList.contains('open'));rev.textContent=rev.classList.contains('open')?'Hide answer':'Reveal'});
+  sts.forEach(function(b){b.onclick=function(){var on=b.classList.contains('pick');sts.forEach(function(x){x.classList.remove('pick')});if(!on)b.classList.add('pick')}});
+  s.addEventListener('deck-reset',function(){sts.forEach(function(x){x.classList.remove('pick')})});
+});
+var SC={A:0,B:0};
+$$('[data-add]').forEach(function(b){b.onclick=function(){var t=b.dataset.t;SC[t]=Math.max(0,SC[t]+ +b.dataset.add);$$('[data-sc='+t+']').forEach(function(n){n.textContent=SC[t]})}});
+
+$$('[data-a6]').forEach(function(box){var o=+box.dataset.a6;
+  box.innerHTML=A6.slice(o,o+6).map(function(a,i){var n=o+i+1,g=n<3;
+    return '<'+(g?'div':'button')+' class="card ci2 '+(g?'given open':'tap')+'" data-key="'+(g?'':n%10)+'"><span class="num">'+n+'.</span><span class="sl '+a[1]+'">'+a[1]+'</span><span class="tx">'+a[0]+'</span><span class="why">'+(g?'Example':a[2])+'</span></'+(g?'div':'button')+'>'}).join('')});
+$('[data-a8]').innerHTML=[0,4].map(function(o){return '<div>'+A8.slice(o,o+4).map(function(a,i){return '<button class="card ci2 tap"><span class="num">'+(o+i+1)+'.</span><span class="sl '+a[1]+'">'+(a[1]==='Y'?'✓':'✗')+'</span><span class="tx">'+a[0]+'<span class="why">'+a[2]+'</span></span></button>'}).join('')+'</div>'}).join('');
+$('[data-a9]').innerHTML=A9.map(function(a,i){var g=a[1]===1;return '<'+(g?'div':'button')+' class="card ci2 '+(g?'given open':'tap')+'" data-key="'+(g?'':i+1)+'"><span class="sl O">'+a[1]+'</span><span class="tx" style="font-size:31px;font-weight:600;line-height:1.28">'+a[0]+'</span></'+(g?'div':'button')+'>'}).join('');
+$('[data-a10]').innerHTML=A10.map(function(g,i){return '<div class="card"><span class="num">'+(i+1)+'.</span><ul>'+g.split(',').map(function(w,j){w=w.split('=');return '<li>'+w[0]+'<i'+(i+j===0?' class="gv"':'')+'>'+w[1]+'</i></li>'}).join('')+'</ul></div>'}).join('');
+(function(){var b=$('[data-a10btn]');b.addEventListener('deck-toggle',function(){var on=b.classList.contains('open');$('[data-a10]').classList.toggle('show',on);b.textContent=on?'Hide answers':'Check answers'})})();
+
+function segs(a){return a.map(function(x){return x[1]?'<span class="seg '+x[1]+'" data-h="'+x[2]+'">'+x[0]+'</span>':x[0]}).join(' ')}
+$$('[data-p81]').forEach(function(p){var m=p.dataset.p81;
+  p.innerHTML=m==='key'?segs(P81):P81.map(function(x,i){return m==='tap'?'<span class="sn" data-i="'+i+'">'+x[0]+'</span>':x[0]}).join(' ')});
+$('[data-model]').innerHTML=segs(MODEL);
+$$('[data-lit]').forEach(function(b){b.addEventListener('deck-toggle',function(){$$('.seg[data-h='+b.dataset.lit+']',b.closest('.slide')).forEach(function(x){x.classList.toggle('lit',b.classList.contains('open'))})})});
+
+/* 10: the class marks sentences F / O */
+(function(){
+  var s=$('#s-find'),sn=$$('.sn',s),box=$('[data-slots]',s),picks=[];
+  function paint(){
+    sn.forEach(function(x,i){var p=picks.filter(function(k){return k.i===i})[0];x.className='sn'+(p?' '+p.k:'')});
+    box.innerHTML=['F','F','O','O'].map(function(k,j){var p=picks.filter(function(x){return x.k===k})[j%2],t=p?sn[p.i].textContent:'';
+      return '<div class="card slotx"><span class="fo '+k+'">'+k+'</span><span>'+(t?esc(t.length>88?t.slice(0,t.lastIndexOf(' ',84))+' …':t):'<span class="blank" style="width:440px;border-width:3px;border-color:var(--gray-200)"></span>')+'</span></div>'}).join('');
+  }
+  sn.forEach(function(x,i){x.onclick=function(){
+    var p=picks.filter(function(k){return k.i===i})[0];
+    if(!p)picks.push({i:i,k:'F'});else{picks.splice(picks.indexOf(p),1);if(p.k==='F')picks.push({i:i,k:'O'})}
+    paint()}});
+  s.addEventListener('deck-reset',function(){picks=[];paint()});paint();
+})();
+
+/* 16: one topic at a time, with ideas */
+(function(){
+  var s=$('#s-cho'),c=$$('.tp',s),box=$('[data-ideas]',s);
+  function paint(){var i=c.findIndex(function(x){return x.classList.contains('open')});box.innerHTML=i<0?'Tap a question for ideas. Then plan in notes.':'Ideas: '+IDEAS[i].map(function(x){return '<span>'+x+'</span>'}).join('')}
+  c.forEach(function(x){x.addEventListener('deck-toggle',function(){if(x.classList.contains('open'))c.forEach(function(y){if(y!==x){y.classList.remove('open');y.setAttribute('aria-pressed','false')}});paint()})});paint();
+})();
+
+/* 17: writing space */
+(function(){
+  var s=$('#s-wr'),b=$('[data-type]',s),ta=$('textarea',s),wc=$('[data-wc]',s),cp=$('[data-copy]',s);
+  b.onclick=function(){var on=s.classList.toggle('typing');b.textContent=on?'Show writing frame':'Type here';if(on)ta.focus()};
+  ta.oninput=function(){var n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+(n===1?' word':' words');wc.style.background=n>=80&&n<=100?'var(--green-50)':'';wc.style.borderColor=n>=80&&n<=100?'var(--green)':''};
+  cp.onclick=function(){
+    function ok(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy writing'},1500)}
+    function old(){ta.focus();ta.select();if(document.execCommand('copy'))ok()}
+    if(navigator.clipboard)navigator.clipboard.writeText(ta.value).then(ok,old);else old()};
+})();
+
+/* 18: counter */
+(function(){var s=$('#s-ck'),c=$$('.ci',s);c.forEach(function(x){x.addEventListener('deck-toggle',function(){$('[data-n]',s).textContent=c.filter(function(y){return y.classList.contains('open')}).length+' / 5'})})})();
+
+$$('[data-ic]').forEach(function(e){e.innerHTML=svg(e.dataset.ic,e.dataset.ic==='check'?2.6:1.8);e.style.display='inline-grid'});
+$$('[data-time]').forEach(function(e){e.innerHTML=svg('timer',2.4)+e.dataset.time});
+
+/* ===========================================
+   DECK ENGINE
+   =========================================== */
+(function(){
+  var stage=$('#stage'),slides=$$('.slide'),cur=0,pw=null;
+  function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate('+(innerWidth-1920*k)/2+'px,'+(innerHeight-1080*k)/2+'px) scale('+k+')'}
+  addEventListener('resize',fit);fit();
+  var notes=$('#notes');
+
+  function pres(){
+    if(!pw||pw.closed)return;
+    var n=cur+1,nx=slides[n];
+    pw.document.body.innerHTML='<style>body{font:17px/1.55 "Be Vietnam Pro",system-ui,sans-serif;margin:24px;color:#1E201F;background:#FFFBEA}h1{font-size:23px;margin:16px 0 2px}.nx{color:#5E6160;font-size:15px}.n{background:#fff;border-radius:14px;padding:16px 20px;margin:14px 0}.n p{margin:0 0 8px}button{font:700 15px sans-serif;border:0;border-radius:999px;padding:10px 20px;margin-right:8px;background:#F6CC16;cursor:pointer}table{border-collapse:collapse;width:100%;font-size:14px}td{padding:4px 8px;border-bottom:1px solid #EAECEB}.cur td{background:#FBE27A;font-weight:700}</style><button id="pp">‹ Prev</button><button id="pn">Next ›</button><h1>'+n+' / '+slides.length+' · '+esc(slides[cur].dataset.label)+'</h1><div class="nx">Next: '+(nx?esc(nx.dataset.label):'end')+'</div><div class="n">'+noteHTML(cur)+'</div><table>'+STAGES.map(function(x){var r=x[1].split('–');return '<tr'+(n>=+r[0]&&n<=+(r[1]||r[0])?' class="cur"':'')+'><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[2]+'</td></tr>'}).join('')+'</table>';
+    pw.document.getElementById('pp').onclick=function(){show(cur-1)};
+    pw.document.getElementById('pn').onclick=function(){show(cur+1)};
+  }
+  function noteHTML(i){return (NOTES[i]||'').split('\n').map(function(l){return '<p>'+esc(l).replace(/^([A-Z][A-Z\-]+(?: [A-Z\-]{2,})*)(?=[ .]|$)/,'<strong>$1</strong>')+'</p>'}).join('')}
+  function openPres(){pw=window.open('','op2presenter','width=760,height=900');if(pw){pw.document.title='Teacher notes · Opinion paragraphs 2';pres()}}
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    slides[cur].classList.remove('active','visible');
+    $$('.timer.run:not([data-keep])',slides[cur]).forEach(function(t){t.toggle()});
+    cur=i;var s=slides[cur];s.classList.add('active');
+    void s.offsetWidth;setTimeout(function(){if(slides[cur]===s)s.classList.add('visible')},30);
+    $('#count').textContent=(cur+1)+' / '+slides.length;
+    $('#progress').style.width=((cur+1)/slides.length*100)+'%';
+    $('#notesTitle').textContent=(cur+1)+' · '+s.dataset.label;
+    $('#notesText').innerHTML=noteHTML(cur);pres();
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+  function toggle(el,force){
+    var open=typeof force==='boolean'?force:!el.classList.contains('open');
+    el.classList.toggle('open',open);el.setAttribute('aria-pressed',open);el.dispatchEvent(new Event('deck-toggle'));
+  }
+  $$('.tap').forEach(function(el){el.setAttribute('aria-pressed','false');el.addEventListener('click',function(){toggle(el)})});
+  $$('[data-go]').forEach(function(b){b.onclick=function(){show(slides.indexOf($('#'+b.dataset.go)))}});
+
+  /* Timers run against the clock, so a background tab stays accurate */
+  $$('.timer').forEach(function(t){
+    var lab=t.lastElementChild,arc=$('.arc',t),total=+t.dataset.sec,end=0;
+    function paint(){lab.textContent=Math.floor(t.left/60)+':'+('0'+t.left%60).slice(-2);if(arc)arc.style.strokeDashoffset=100-t.left/total*100}
+    function stop(){clearInterval(t.iv);t.iv=null;t.classList.remove('run')}
+    t.reset=function(){stop();t.left=total;t.classList.remove('done');paint()};
+    t.toggle=function(){
+      if(t.iv){stop();return}
+      if(t.left<=0)t.reset();
+      end=Date.now()+t.left*1000;t.classList.add('run');
+      t.iv=setInterval(function(){t.left=Math.max(0,Math.ceil((end-Date.now())/1000));paint();if(!t.left){stop();t.classList.add('done')}},250);
+    };
+    t.reset();t.addEventListener('click',t.toggle);
+  });
+  function resetSlide(s){$$('.tap',s).forEach(function(el){toggle(el,false)});$$('.timer',s).forEach(function(t){t.reset()});s.dispatchEvent(new Event('deck-reset'))}
+
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var tg=e.target;if(tg&&/^(INPUT|TEXTAREA)$/.test(tg.tagName)){if(e.key==='Escape')tg.blur();return}
+    var k=e.key,s=slides[cur],l=k.toLowerCase();
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[0-9]$/.test(k)){
+      if(s.classList.contains('rnd')){var st=$$('.st',s)[+k-1];if(st)st.click();return}
+      var t=$('[data-key]',s)?$('.tap[data-key="'+k+'"]',s):$$('.tap',s)[+k-1];if(t)toggle(t)}
+    else if(l==='a'&&s.classList.contains('rnd'))toggle($('[data-rev]',s));
+    else if(l==='r')resetSlide(s);
+    else if(l==='t'){var ts=$$('.timer',s),tm=ts.filter(function(x){return x.iv})[0]||ts.filter(function(x){return x.left>0})[0]||ts[0];if(tm)tm.toggle()}
+    else if(l==='n')notes.hidden=!notes.hidden;
+    else if(l==='p')openPres();
+    else if(l==='f'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  });
+  $('#prev').onclick=function(){show(cur-1)};$('#next').onclick=function(){show(cur+1)};
+  $('#notesBtn').onclick=function(){notes.hidden=!notes.hidden};$('#presBtn').onclick=openPres;
+
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,textarea,.sn')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+  var controls=$('#controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);wake();
+  var h=parseInt(location.hash.slice(1),10);show(h>0?h-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>
