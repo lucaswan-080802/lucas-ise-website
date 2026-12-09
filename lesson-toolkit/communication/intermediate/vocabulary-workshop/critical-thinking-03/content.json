@@ -31,113 +31,129 @@
   },
   "vocab": [
     {
-      "word": "set a good example",
-      "meaning_vi": "làm gương tốt",
-      "definition_en": "Behave in a way that others can learn from.",
-      "example": "Parents should set a good example for their children."
+      "word": "allowance",
+      "meaning_vi": "tiền tiêu vặt",
+      "definition_en": "A regular amount of money given to someone, especially a child.",
+      "example": "Many parents give their children a weekly allowance."
     },
     {
-      "word": "manage money",
-      "meaning_vi": "quản lý tiền bạc",
-      "definition_en": "Control how you spend, save and use money.",
-      "example": "Children should learn how to manage money."
+      "word": "responsibility",
+      "meaning_vi": "trách nhiệm",
+      "definition_en": "The duty to make good decisions and behave appropriately.",
+      "example": "Helping at home teaches children responsibility."
     },
     {
-      "word": "set financial goals",
-      "meaning_vi": "đặt mục tiêu tài chính",
-      "definition_en": "Decide what you want to achieve with your money.",
-      "example": "We set financial goals at the start of every year."
+      "word": "value",
+      "meaning_vi": "giá trị (niềm tin, nguyên tắc sống)",
+      "definition_en": "An important belief or principle that guides behavior.",
+      "example": "Honesty is an important value in our family."
     },
     {
-      "word": "financial discipline",
-      "meaning_vi": "kỷ luật tài chính",
-      "definition_en": "The ability to control spending and follow a financial plan.",
-      "example": "Saving regularly helps develop financial discipline."
+      "word": "budgeting",
+      "meaning_vi": "lập ngân sách, lên kế hoạch chi tiêu",
+      "definition_en": "Planning how to spend and save money.",
+      "example": "Budgeting helps children plan before they spend."
     },
     {
-      "word": "delayed gratification",
-      "meaning_vi": "trì hoãn sự hài lòng trước mắt",
-      "definition_en": "Waiting for a future benefit instead of choosing immediate pleasure.",
-      "example": "Saving for an expensive toy teaches delayed gratification."
+      "word": "reward",
+      "meaning_vi": "phần thưởng",
+      "definition_en": "Something given in return for good behavior or effort.",
+      "example": "Some parents give money as a reward for good grades."
+    },
+    {
+      "word": "financial literacy",
+      "meaning_vi": "hiểu biết về tài chính",
+      "definition_en": "The knowledge and skills needed to manage money wisely.",
+      "example": "Schools can help children develop financial literacy."
     },
     {
       "word": "save for a rainy day",
       "meaning_vi": "để dành tiền phòng khi khó khăn",
-      "definition_en": "Save money for unexpected problems in the future.",
+      "definition_en": "Prepare financially for unexpected difficulties.",
       "example": "My parents taught me to save for a rainy day."
     },
     {
       "word": "live within your means",
       "meaning_vi": "sống trong khả năng tài chính của mình",
-      "definition_en": "Avoid spending more than you can afford.",
-      "example": "You can enjoy life and still live within your means."
+      "definition_en": "Spend only what you can afford.",
+      "example": "Parents should teach children to live within their means."
     },
     {
       "word": "financial independence",
       "meaning_vi": "độc lập tài chính",
-      "definition_en": "Being able to support yourself financially without depending on others.",
-      "example": "Financial education prepares children for financial independence."
+      "definition_en": "Being able to support yourself financially.",
+      "example": "Learning to manage money can help children achieve financial independence."
     }
   ],
   "reading": [
     {
       "title": "What Should Children Learn About Money?",
       "level": "B1–B2",
-      "source": "Teacher-adapted, based on Zeka and Alhassan, The Conversation, 9 January 2023",
+      "source": "Teacher-created adaptation inspired by Zeka and Alhassan, The Conversation, 9 January 2023 (not a verbatim extract)",
       "passage": [
-        "Teaching children about money is not just about giving them an allowance. Parents should set a good example and help their children learn how to manage money.",
-        "One way to do this is to help children set financial goals, such as buying a bicycle. Waiting until they have enough money helps develop financial discipline and teaches delayed gratification.",
-        "Children should also learn to save for a rainy day because unexpected problems can happen at any time.",
-        "By planning how much to spend on a birthday party, children can learn to live within their means.",
-        "Money can also be used to help others. These lessons can prepare children for greater financial independence in adulthood."
+        "Teaching children about money is an important part of developing their financial literacy.",
+        "Giving children a regular allowance can help them learn about budgeting and understand the importance of financial responsibility.",
+        "Parents should encourage children to save for a rainy day and live within their means, rather than spending everything they receive.",
+        "Some parents also use money as a reward for good behavior or hard work. However, children should understand that money is not the only reason to do something good.",
+        "Financial education is not just about money. It is also about teaching important values, such as honesty, generosity and patience. These lessons can help children achieve financial independence when they grow older."
       ],
       "multipleChoice": [
         {
-          "prompt": "Is financial education only about giving children money?",
+          "prompt": "How can an allowance improve children's financial literacy?",
           "options": [
-            "No, it is also about habits and values.",
-            "Yes, an allowance is enough.",
-            "Yes, but only for young children."
+            "It helps them learn about budgeting and responsibility.",
+            "It means they never need to save.",
+            "It pays them for their schoolwork."
           ],
           "answer": 0,
-          "evidence": "not just about giving them an allowance"
+          "evidence": "help them learn about budgeting and understand the importance of financial responsibility"
         },
         {
-          "prompt": "What does waiting to buy a bicycle teach?",
+          "prompt": "What are two financial habits children should develop?",
           "options": [
-            "Discipline and delayed gratification",
-            "How to borrow money",
-            "How to ride safely"
+            "Saving for a rainy day and living within their means",
+            "Spending everything and asking for more",
+            "Borrowing money and paying it back"
           ],
           "answer": 0,
-          "evidence": "helps develop financial discipline and teaches delayed gratification"
+          "evidence": "save for a rainy day and live within their means"
         },
         {
-          "prompt": "Why should children save for a rainy day?",
+          "prompt": "Should money be the only reason children behave well?",
           "options": [
-            "Unexpected problems can happen at any time.",
-            "Rain makes things more expensive.",
-            "They need money for a party."
+            "No",
+            "Yes",
+            "Only for older children"
           ],
           "answer": 0,
-          "evidence": "unexpected problems can happen at any time"
+          "evidence": "money is not the only reason to do something good"
         },
         {
-          "prompt": "What can children learn from planning a birthday party?",
+          "prompt": "Apart from financial skills, what values should parents teach?",
           "options": [
-            "To live within their means",
-            "To invite more friends",
-            "To ask for a bigger allowance"
+            "Honesty, generosity and patience",
+            "Speed, competition and luck",
+            "Fashion, fame and popularity"
           ],
           "answer": 0,
-          "evidence": "children can learn to live within their means"
+          "evidence": "such as honesty, generosity and patience"
+        },
+        {
+          "prompt": "What is a long-term goal of financial education?",
+          "options": [
+            "Financial independence",
+            "A bigger allowance",
+            "More rewards"
+          ],
+          "answer": 0,
+          "evidence": "achieve financial independence when they grow older"
         }
       ],
       "vocabMatch": [
         {
-          "word": "financial discipline",
-          "meaning": "the ability to control spending and follow a plan",
-          "evidence": "helps develop financial discipline"
+          "word": "allowance",
+          "meaning": "money given regularly to a child",
+          "evidence": "a regular allowance"
         },
         {
           "word": "save for a rainy day",
@@ -151,43 +167,47 @@
         },
         {
           "word": "financial independence",
-          "meaning": "supporting yourself without depending on others",
-          "evidence": "greater financial independence in adulthood"
+          "meaning": "supporting yourself without help",
+          "evidence": "achieve financial independence"
         }
       ],
       "shortAnswer": [
         {
-          "prompt": "Besides spending and saving, what else can money be used for? Why is this a good lesson for children?",
-          "model": "Money can be used to help others. This can teach children to be kind and to think about other people, not only about what they want to buy.",
-          "evidence": "Money can also be used to help others"
+          "prompt": "Should money be the only reason children do something good? Give your opinion and one example.",
+          "model": "No. Money can be a useful reward, but children should also help because it is the right thing to do. For example, a child should help a younger sibling without asking for money.",
+          "evidence": "money is not the only reason to do something good"
         }
       ],
       "selfCheck": [
         "I can explain what children can learn from money.",
-        "I can use at least four expressions from the text."
+        "I can use the three key expressions in my own sentences."
       ]
     }
   ],
   "sentences": [
     {
-      "full": "Parents who follow a budget set a good example for their children.",
-      "gapWord": "example"
+      "full": "My parents gave me a small allowance every week.",
+      "gapWord": "allowance"
     },
     {
-      "full": "An app helps me manage my money every month.",
-      "gapWord": "manage"
+      "full": "He took responsibility for the broken window.",
+      "gapWord": "responsibility"
     },
     {
-      "full": "We set financial goals before we start saving.",
-      "gapWord": "goals"
+      "full": "Honesty and kindness are important values.",
+      "gapWord": "values"
     },
     {
-      "full": "It takes discipline to follow a budget when you want something new.",
-      "gapWord": "discipline"
+      "full": "Budgeting helps you plan before you spend.",
+      "gapWord": "Budgeting"
     },
     {
-      "full": "Waiting and saving for a bicycle teaches delayed gratification.",
-      "gapWord": "gratification"
+      "full": "She got a reward for working hard.",
+      "gapWord": "reward"
+    },
+    {
+      "full": "Financial literacy helps people manage money wisely.",
+      "gapWord": "literacy"
     },
     {
       "full": "My bike broke down, so I was glad I had saved for a rainy day.",
@@ -204,49 +224,58 @@
   ],
   "questions": [
     {
-      "prompt": "Parents spend carelessly but tell their children to save. Are they *setting a good example*?",
+      "prompt": "A mother gives her child 100,000 VND every Sunday. What is this?",
+      "options": [
+        "An allowance",
+        "A reward"
+      ],
+      "answer": "An allowance",
+      "explanation": "An *allowance* is given regularly, not for one special thing."
+    },
+    {
+      "prompt": "A father gives his son money for getting good grades. What is this?",
+      "options": [
+        "A reward",
+        "An allowance"
+      ],
+      "answer": "A reward",
+      "explanation": "A *reward* is given after good behavior or effort."
+    },
+    {
+      "prompt": "A child plans how much to spend on food, fun and savings. What is she doing?",
+      "options": [
+        "Budgeting",
+        "Living within her means"
+      ],
+      "answer": "Budgeting",
+      "explanation": "*Budgeting* = planning how to spend and save money."
+    },
+    {
+      "prompt": "Do you know exactly when you will need money you *save for a rainy day*?",
       "options": [
         "No",
         "Yes"
       ],
       "answer": "No",
-      "explanation": "*Set a good example* = behave in a way that others can learn from."
+      "explanation": "You save it for unexpected problems."
     },
     {
-      "prompt": "Does *managing money* mean earning a lot of money?",
-      "options": [
-        "Not necessarily",
-        "Yes, always"
-      ],
-      "answer": "Not necessarily",
-      "explanation": "*Manage money* = control how you spend, save and use it."
-    },
-    {
-      "prompt": "Which choice shows *delayed gratification*?",
-      "options": [
-        "Saving the money for a bicycle",
-        "Buying a snack today"
-      ],
-      "answer": "Saving the money for a bicycle",
-      "explanation": "You wait for a future benefit instead of choosing immediate pleasure."
-    },
-    {
-      "prompt": "Is *save for a rainy day* about the weather?",
+      "prompt": "I earn 10 million VND and spend 15 million every month. Am I *living within my means*?",
       "options": [
         "No",
         "Yes"
       ],
       "answer": "No",
-      "explanation": "It is an idiom: save money for unexpected problems."
+      "explanation": "*Live within your means* = spend only what you can afford."
     },
     {
-      "prompt": "You earn ten million VND and spend fifteen million. Are you *living within your means*?",
+      "prompt": "I still depend on my parents to pay my living expenses. Am I fully *financially independent*?",
       "options": [
         "No",
         "Yes"
       ],
       "answer": "No",
-      "explanation": "*Live within your means* = don't spend more than you can afford."
+      "explanation": "*Financial independence* = being able to support yourself financially."
     },
     {
       "prompt": "“What do parents want children to learn?” Which part of the framework is this?",
