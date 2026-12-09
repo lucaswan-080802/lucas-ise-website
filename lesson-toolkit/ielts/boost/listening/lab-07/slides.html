@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listening Lab 7 · Map Listening · ISE IELTS Boost</title>
+<!-- ISE IELTS Listening Lab 7 · Map Listening · IELTS Boost, Band 6.0+ · max 4 students · 120 min · 30 slides.
+     Maps and questions are cropped from the ISE lab PDF (LAB 7_MAP LISTENING) into img/. Fonts and logo in assets/.
+     No recordings are linked: each practice shows an "Attachment needed" audio panel. Play the ISE audio from your own device.
+     Teacher notes sit inside each slide as <aside class="nt">. data-min = planned minutes (total 120).
+     Keys: Space / clicker = next reveal, then next slide · ← → slides · 1–9 reveal · T timer · R reset slide · N notes · P notes window · F full screen -->
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;font-display:swap;src:url("assets/BeVietnamPro-Medium.ttf")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url("assets/BeVietnamPro-SemiBold.ttf")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;font-display:swap;src:url("assets/BeVietnamPro-Bold.ttf")}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;font-display:swap;src:url("assets/BeVietnamPro-ExtraBold.ttf")}
+/* === ISE TOKENS (no blue). --ink is the dark colour of the whole deck === */
+:root{
+  --ink:#1E201F; --yel:#F6CC16; --y50:#FFFBEA; --y100:#FEF6DA; --y200:#FBE27A; --y700:#8A6D00;
+  --g50:#F4F5F5; --g100:#EAECEB; --g200:#DCDEDD; --g600:#5E6160; --g700:#454847;
+  --green:#2A7545; --red:#D2483B;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.16,.84,.44,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* === FIXED 16:9 STAGE === */
+html,body{width:100%;height:100%;overflow:hidden;background:#1E201F}
+.deck-viewport{position:fixed;inset:0;overflow:hidden}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:#fff}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none;background:#fff;font-family:var(--font);font-weight:500;color:var(--ink);transition:opacity .25s var(--ease)}
+.slide.active{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important}
+  .slide{position:relative;visibility:visible;opacity:1;break-after:page}
+  .deck-controls,.progress,.notes{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+
+/* === SHARED COMPONENTS === */
+.nt{display:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:6px solid rgba(30,32,31,.35);outline-offset:3px}
+.fr{position:absolute;inset:0;padding:56px 100px 72px;display:flex;flex-direction:column;gap:28px}
+.cream{background:var(--y50)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.tags{display:flex;gap:14px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.tag{font-size:26px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--yel);border-radius:999px;padding:8px 26px}
+.src{font-size:24px;font-weight:700;border-radius:999px;padding:9px 24px;background:var(--g50);color:var(--g700)}
+.t{font-size:72px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.sub{font-size:34px;font-weight:600;color:var(--g700);line-height:1.3;margin-top:10px}
+.card{background:#fff;border:2px solid var(--g100);border-radius:30px;box-shadow:0 10px 26px rgba(30,32,31,.07)}
+.band{background:var(--yel);border-radius:28px;font-size:40px;font-weight:700;padding:24px 40px;line-height:1.25}
+.disc{width:64px;height:64px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-size:32px;font-weight:800;flex:none}
+.grow{flex:1;min-height:0}
+.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lab{font-size:28px;font-weight:800;color:var(--y700)}
+.hl{background:var(--yel);font-weight:700;padding:0 .14em;border-radius:.18em}
+/* reveal: label stays, .hid appears */
+.hid{visibility:hidden;opacity:0;transition:opacity .3s var(--ease)}
+.open>.hid,.open .in>.hid{visibility:visible;opacity:1}
+.step{display:block;width:100%;transition:border-color .25s,background .25s}
+.step:not(.open){background:var(--g50);border-color:var(--g50);box-shadow:none}
+.timer{display:inline-flex;align-items:center;gap:14px;font-size:40px;font-weight:800;background:var(--ink);color:#fff;border-radius:999px;padding:10px 32px 10px 24px;font-variant-numeric:tabular-nums;flex:none}
+.timer.run{background:var(--yel);color:var(--ink)}
+.timer.done{background:var(--red);color:#fff}
+.timers{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.timers small{font-size:24px;font-weight:700;color:var(--g600)}
+/* Attachment placeholders: dashed, never a fake link */
+.att{display:flex;align-items:center;gap:22px;border:4px dashed var(--g600);border-radius:24px;padding:18px 28px;background:#fff;font-size:28px;font-weight:700;line-height:1.25}
+.att .ico{font-size:52px}
+.att b{display:block;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:var(--y700)}
+.att.dark{background:var(--ink);color:#fff;border-color:var(--yel)}
+.att.dark b{color:var(--yel)}
+
+/* === COVER, OBJECTIVES === */
+.cover .logo{position:absolute;left:100px;top:70px;height:92px}
+.cover .tb{position:absolute;left:100px;top:230px;width:1060px}
+.cover h1{font-size:128px;line-height:1.02;font-weight:800;letter-spacing:-.025em;margin:28px 0 26px}
+.cover h1 em{font-style:normal;color:var(--y700)}
+.cover .meta{font-size:36px;font-weight:600;line-height:1.35;color:var(--g700)}
+.cover .q{display:inline-block;margin-top:46px;font-size:46px;font-weight:800;border-left:12px solid var(--yel);padding:6px 0 6px 28px;line-height:1.2}
+.cover .pan{position:absolute;right:0;top:0;bottom:0;width:680px;background:var(--yel);display:grid;place-items:center}
+.cover .pan svg{width:560px;height:840px}
+.objw{display:grid;grid-template-columns:1fr 600px;gap:44px;flex:1;min-height:0}
+.obj{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.obj div{display:flex;align-items:center;gap:28px;font-size:35px;font-weight:700;line-height:1.22}
+.obj .disc{width:66px;height:66px;font-size:32px}
+.mist{background:var(--ink);color:#fff;border-radius:30px;padding:40px 44px;display:flex;flex-direction:column;gap:34px}
+.mist h3{font-size:30px;letter-spacing:.08em;text-transform:uppercase;color:var(--yel)}
+.mist p{font-size:36px;font-weight:600;line-height:1.25;padding-left:30px;position:relative}
+.mist p.nb:before{display:none}
+.mist p:before{content:"";position:absolute;left:0;top:15px;width:14px;height:14px;border-radius:50%;background:var(--yel)}
+.atlv{display:flex;align-items:center;gap:18px;font-size:42px;font-weight:800;letter-spacing:.02em}
+.atlv span{background:var(--yel);border-radius:18px;padding:12px 26px}
+.atlv i{font-style:normal;color:var(--g600)}
+
+/* === HUMAN GPS === */
+.cmds{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;flex:1;min-height:0}
+.cmd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;text-align:center}
+.cmd .lab{font-size:30px}
+.cmd .hid{font-size:50px;font-weight:800;line-height:1.1}
+.cmd .hid .ico{display:block;margin:0 auto 18px;font-size:120px;stroke-width:2.2}
+.cmd.open{background:var(--yel);border-color:var(--yel)}
+.cmds.x3{grid-template-columns:1fr 1fr 1.6fr}
+.cmd.q .hid{font-size:40px}
+.sent{font-size:58px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.sent span{border-bottom:8px solid var(--yel)}
+.moves{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;flex:1;min-height:0}
+.moves .step{padding:30px 34px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.moves .hid{font-size:52px;font-weight:800;line-height:1.15}
+
+/* === PRACTICE (map) SLIDES === */
+.pr{display:grid;grid-template-columns:1fr 600px;gap:36px;flex:1;min-height:0}
+.pr.wide{grid-template-columns:1fr 520px}
+.mapw{background:#fff;border:2px solid var(--g200);border-radius:24px;padding:14px;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden}
+.mapw img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.col{display:flex;flex-direction:column;gap:20px;min-height:0}
+.qsw{background:#fff;border:2px solid var(--g200);border-radius:24px;padding:14px;display:flex;align-items:center;justify-content:center;min-height:0;flex:1;overflow:hidden}
+.qsw img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.qsw.strip{flex:none}
+.pr3{display:flex;flex-direction:column;gap:18px;flex:1;min-height:0}
+.pr3 .mapw{flex:1}
+.mini{display:flex;flex-direction:column;gap:14px}
+.mini .step{padding:16px 26px;border-radius:22px;border:2px solid var(--g100)}
+.mini .lab{font-size:24px}
+.mini .hid{display:block;font-size:30px;font-weight:700;line-height:1.25;margin-top:2px}
+.prompt{display:flex;align-items:center;gap:22px;padding:18px 26px;font-size:32px;font-weight:700;line-height:1.22;width:100%}
+.prompt.open{background:var(--yel);border-color:var(--yel)}
+.prompt.open .disc{background:#fff}
+.check{display:flex;align-items:center;gap:20px;font-size:30px;font-weight:700;padding:16px 24px;width:100%;line-height:1.2}
+.check i{width:44px;height:44px;border:4px solid var(--ink);border-radius:10px;flex:none;display:grid;place-items:center;font-style:normal;font-size:30px}
+.check.open{background:var(--y100);border-color:var(--yel)}
+.check.open i:after{content:"✓"}
+.score{display:flex;align-items:center;gap:20px;font-size:34px;font-weight:800}
+.score .box{width:120px;height:84px;border:4px solid var(--ink);border-radius:18px}
+
+/* === SIGNALS === */
+.fn{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:24px;flex:1;min-height:0}
+.fn .step{padding:26px 32px;display:flex;flex-direction:column;gap:10px;border-radius:28px}
+.fn .step:not(.open){background:#fff;border-color:var(--g200)}
+.fn h3{font-size:40px;font-weight:800;display:flex;align-items:center;gap:18px}
+.fn h3 .disc{width:54px;height:54px;font-size:28px}
+.fn .job{font-size:26px;font-weight:700;color:var(--g600)}
+.fn .hid{margin-top:auto;font-size:34px;font-weight:700;line-height:1.3;background:var(--y100);border-radius:18px;padding:14px 20px}
+.det{display:grid;grid-template-columns:1fr 560px;gap:44px;flex:1;min-height:0}
+.ext{font-size:50px;line-height:1.62;font-weight:600;padding:44px 52px;align-self:start}
+.ext span{transition:all .3s var(--ease);border-radius:14px;padding:0 6px}
+.det:has(.k1.open) .mv{text-decoration:underline;text-decoration-thickness:7px;text-decoration-color:var(--yel);text-underline-offset:10px;font-weight:800}
+.det:has(.k2.open) .lm{outline:5px solid var(--ink);border-radius:999px;outline-offset:2px}
+.det:has(.k3.open) .ds{outline:6px solid var(--ink);background:var(--yel);border-radius:4px;font-weight:800}
+.det .mini .step{display:flex;align-items:center;gap:20px}
+.det .mini .hid{font-size:28px;margin:0}
+.legend{display:flex;gap:16px;flex-wrap:wrap}
+.legend span{font-size:30px;font-weight:700;background:var(--ink);color:#fff;border-radius:999px;padding:10px 26px}
+.legend b{color:var(--yel);margin-right:10px}
+.sprint{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:24px;flex:1;min-height:0}
+.sprint .step{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;text-align:center;border-radius:28px}
+.sprint .step:not(.open){background:#fff;border-color:var(--g200)}
+.sprint .w{font-size:46px;font-weight:800;line-height:1.15}
+.sprint .hid{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:700}
+.sprint .hid .disc{width:72px;height:72px;font-size:38px;background:var(--ink);color:var(--yel)}
+.frame{display:flex;flex-direction:column;gap:16px;flex:1}
+.frame .step{display:grid;grid-template-columns:72px 280px 1fr;align-items:center;gap:24px;padding:14px 30px;flex:1}
+.frame .step:not(.open){background:#fff;border-color:var(--g200)}
+.frame b{font-size:36px;font-weight:800}
+.frame .hid{font-size:38px;font-weight:600}
+
+/* === DIRECTION GRID === */
+.rt{display:grid;grid-template-columns:780px 1fr;gap:56px;flex:1;min-height:0}
+.gridw{background:#fff;border:2px solid var(--g200);border-radius:30px;display:grid;place-items:center;min-height:0}
+.gridw svg{width:740px;height:740px}
+.gl{stroke:#DCDEDD;stroke-width:3}
+.gd{fill:#454847}
+.gt{font:700 26px var(--font);fill:#5E6160}
+.seg{stroke:#1E201F;stroke-width:16;stroke-linecap:round;fill:none;opacity:0;transition:opacity .35s var(--ease)}
+.endp{opacity:0;transition:opacity .35s var(--ease)}
+.rt:has(.m1.open) .s1,.rt:has(.m3.open) .s3,.rt:has(.m5.open) .s5,.rt:has(.m6.open) .endp,.all .seg,.all .endp{opacity:1}
+.rows{display:flex;flex-direction:column;gap:12px;min-height:0}
+.rows .step{display:grid;grid-template-columns:56px 300px 1fr;align-items:center;gap:20px;padding:10px 26px;border-radius:22px;border:2px solid var(--g100);flex:1}
+.rows .step:not(.open){background:#fff;border-color:var(--g200)}
+.rows .disc{width:52px;height:52px;font-size:26px}
+.rows b{font-size:36px;font-weight:800}
+.rows .hid{font-size:30px;font-weight:700;color:var(--green)}
+.rows .end{grid-template-columns:1fr auto}
+.rows .end b{font-size:36px}
+.rows .end .hid{font-size:46px;font-weight:800;color:var(--ink);background:var(--yel);border-radius:16px;padding:4px 24px}
+.rows .icq{grid-template-columns:1fr;padding:16px 26px}
+.rows .icq b{font-size:30px;line-height:1.25}
+.rows .icq .hid{font-size:30px;color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr 640px;gap:36px;flex:1;min-height:0}
+.duo .gridw svg{width:540px;height:540px}
+.duo h3{font-size:36px;font-weight:800;margin-bottom:14px}
+
+/* === ERROR MAPPING, EXIT === */
+table.em{width:100%;border-collapse:separate;border-spacing:0;font-size:30px;border:3px solid var(--ink);border-radius:24px;overflow:hidden}
+.em th{background:var(--ink);color:#fff;font-weight:800;text-align:left;padding:20px 24px;font-size:28px}
+.em td{padding:0 24px;height:128px;border-top:2px solid var(--g200);font-weight:700;background:#fff}
+.em td+td,.em th+th{border-left:2px solid var(--g200)}
+.em tr.ex td{background:var(--y100)}
+.em tr.ex td>span{visibility:hidden}
+.em.open tr.ex td>span{visibility:visible}
+.types{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.types .step{padding:22px 24px;display:flex;flex-direction:column;gap:10px;border-radius:26px;min-height:300px}
+.types .step:not(.open){background:#fff;border-color:var(--g200)}
+.types h3{font-size:34px;font-weight:800;line-height:1.15}
+.types .hid{margin-top:auto;font-size:30px;font-weight:700;line-height:1.3;background:var(--y100);border-radius:16px;padding:12px 16px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;min-height:0}
+.roles .card{padding:40px 46px;display:flex;flex-direction:column;gap:20px}
+.roles h3{font-size:52px;font-weight:800;display:flex;align-items:center;gap:22px}
+.roles p{font-size:44px;font-weight:600;line-height:1.35}
+.ex2{display:grid;grid-template-columns:1fr 700px;gap:44px;flex:1;min-height:0}
+.ql{display:flex;flex-direction:column;gap:18px}
+.ql .card{display:flex;align-items:center;gap:26px;padding:0 32px;flex:1;font-size:40px;font-weight:700;line-height:1.2;width:100%}
+.ql .card.open{background:var(--yel);border-color:var(--yel)}
+.ql .card.open .disc{background:#fff}
+.hw{background:var(--ink);color:#fff;border-radius:30px;padding:34px 40px;display:flex;flex-direction:column;gap:14px}
+.hw h3{font-size:30px;letter-spacing:.08em;text-transform:uppercase;color:var(--yel);margin-bottom:6px}
+.hw p{font-size:31px;font-weight:600;line-height:1.28;display:flex;gap:18px;align-items:flex-start}
+.hw p b{color:var(--yel);flex:none;width:30px}
+
+/* === DECK UI === */
+.deck-controls{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:1000;display:flex;align-items:center;gap:8px;background:rgba(30,32,31,.9);color:#fff;font:600 15px var(--font);padding:6px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls:focus-within{opacity:1}
+.deck-controls button{min-width:36px;height:36px;border-radius:999px;padding:0 12px;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.16)}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--yel);z-index:1001;transition:width .3s var(--ease)}
+.notes{position:fixed;left:20px;bottom:70px;max-width:660px;max-height:74vh;overflow:auto;background:#fff;color:#1E201F;font:500 17px/1.5 var(--font);padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002}
+.notes p{margin:0 0 7px}.notes .help{font-size:13px;color:#5E6160;border-top:1px solid #EAECEB;padding-top:8px}
+</style>
+</head>
+<body>
+<div class="deck-viewport"><main class="deck-stage" id="stage">
+
+<!-- 1 COVER -->
+<section class="slide cover cream" data-label="Listening Lab 7: Map Listening" data-stage="0" data-min="1">
+  <img class="logo" src="assets/logo-ise-lockup.png" alt="ISE English">
+  <div class="tb"><span class="tag">IELTS Boost · Band 6.0+</span>
+    <h1>Listening Lab 7<br><em>Map Listening</em></h1>
+    <p class="meta">IELTS Listening Lab series · 120 minutes</p>
+    <p class="q">Can you follow directions<br>without getting lost?</p></div>
+  <div class="pan"><svg viewBox="0 0 560 840" aria-hidden="true">
+    <g stroke="#1E201F" stroke-opacity=".16" stroke-width="3"><path d="M40 120h480M40 260h480M40 400h480M40 540h480M40 680h480M110 60v720M250 60v720M390 60v720"/></g>
+    <path d="M110 680V400h280V260h0V120" fill="none" stroke="#1E201F" stroke-width="14" stroke-dasharray="2 30" stroke-linecap="round"/>
+    <circle cx="110" cy="680" r="34" fill="#1E201F"/><circle cx="110" cy="680" r="12" fill="#F6CC16"/>
+    <path d="M390 160c-40 0-60-30-60-56a60 60 0 0 1 120 0c0 26-20 56-60 56z" transform="translate(0 -30)" fill="#1E201F"/><circle cx="390" cy="74" r="18" fill="#F6CC16"/>
+    <g transform="translate(440 720)"><circle r="58" fill="#fff"/><path d="M0-44 14 0H-14z" fill="#1E201F"/><path d="M0 44 14 0H-14z" fill="#DCDEDD"/><text y="-64" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="800" font-size="30" fill="#1E201F">N</text></g>
+  </svg></div>
+  <aside class="nt">TIME 0:00–1:00 (1 minute; slides 1–5 = 10 minutes)
+SAY "Today's challenge: can you follow directions without getting lost?" Take one quick answer from each student: "When you do a map task, where do you get lost?"
+PATTERN Whole class, open answers. Do not teach yet.
+PREPARE BEFORE CLASS Clear space for students to stand. Put a sign "N" on one classroom wall (choose north). Have the ISE audio for Practices 1–4 ready on your own device: no recordings are linked in this deck.
+NOTE The plan's named practices (Lakeside Adventure Park, City Science Museum, University Open Day, Green Valley Wildlife Reserve) are not in the lab PDF. Practice slides use the PDF's own Practice 1–4 maps (Archaeological Site, Office Orientation, Foxglove Country Park, City Museum). Answer keys and audio are attachments still needed.</aside>
+</section>
+
+<!-- 2 OBJECTIVES + COMMON MISTAKES -->
+<section class="slide" data-label="Objectives and common mistakes" data-stage="0" data-min="2"><div class="fr">
+  <div><div class="tags"><span class="tag">Today</span></div><h2 class="t" style="font-size:64px">By the end of this lab, you can:</h2></div>
+  <div class="objw">
+    <div class="obj">
+      <div><span class="disc">1</span>Identify a starting point and two landmarks before listening.</div>
+      <div><span class="disc">2</span>Follow direction sequences of three or more moves.</div>
+      <div><span class="disc">3</span>Read left and right from the speaker's orientation.</div>
+      <div><span class="disc">4</span>Tell neighbouring places apart with relative-position words.</div>
+      <div><span class="disc">5</span>Complete a six-question map task alone: target 5/6.</div>
+    </div>
+    <div class="mist"><h3>Common mistakes</h3>
+      <p>Speaker's left ≠ your left on the map</p>
+      <p>Lost after two or more turns</p>
+      <p>Two answers close together</p>
+      <p>Missed the starting point</p></div>
+  </div>
+  <div class="atlv">Strategy: <span>ANCHOR</span><i>→</i><span>TRACE</span><i>→</i><span>LOCATE</span><i>→</i><span>VERIFY</span></div></div>
+  <aside class="nt">TIME 1:00–3:00 (2 minutes)
+SAY "These are the four traps in map tasks. Today you will meet each one."
+DO Students read the objectives silently (30 seconds). Each student chooses the mistake they make most and says it.
+CCQ "ANCHOR: before or while you listen?" (Before.) "VERIFY: what do you check?" (The relative-position word, e.g. opposite / next to.)
+SOURCE Pain points from the lab PDF p. 4: left/right confusion, direction sequences, close locations.
+PROBLEM Students want to discuss strategies now. FIX "You will test yourself first. Strategies come after the diagnostic."</aside>
+</section>
+
+<!-- 3 HUMAN GPS ROUND 1 -->
+<section class="slide cream" data-label="Human GPS: round 1" data-stage="0" data-min="2"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Human GPS · Round 1</span></div><h2 class="t">Stand up. Follow me.</h2></div></div>
+  <div class="cmds">
+    <button class="card step tap cmd"><span class="lab">Command 1</span><span class="hid"><svg class="ico" viewBox="0 0 24 24"><path d="M14 5 7 12l7 7"/></svg>Turn left</span></button>
+    <button class="card step tap cmd"><span class="lab">Command 2</span><span class="hid"><svg class="ico" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg>Turn right</span></button>
+    <button class="card step tap cmd"><span class="lab">Command 3</span><span class="hid"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 5l3 7h-6z" fill="currentColor"/></svg>Face north</span></button>
+    <button class="card step tap cmd"><span class="lab">Command 4</span><span class="hid"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg>Two steps forward</span></button>
+    <button class="card step tap cmd"><span class="lab">Command 5</span><span class="hid"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6.2M4 19v-5h5"/></svg>Turn around</span></button>
+  </div></div>
+  <aside class="nt">TIME 3:00–5:00 (2 minutes)
+DO All students stand facing the board. Say each command; students move. Then press Space to show it on screen. Go faster on the second run.
+PATTERN Whole class, physical response (TPR).
+EXPECT Students turn their bodies, not just point.
+ICQ "Do you point or do you turn?" (Turn.)
+PROBLEM Students wait to see the screen. FIX Say the command first, reveal after they move.
+NOTE "Face north" uses the N sign you put on the wall.</aside>
+</section>
+
+<!-- 4 HUMAN GPS ROUND 2 -->
+<section class="slide cream" data-label="Human GPS: round 2" data-stage="0" data-min="2"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Human GPS · Round 2</span></div><h2 class="t">Now face the back of the room.</h2></div></div>
+  <div class="cmds x3">
+    <button class="card step tap cmd"><span class="lab">Command 1</span><span class="hid"><svg class="ico" viewBox="0 0 24 24"><path d="M14 5 7 12l7 7"/></svg>Turn left</span></button>
+    <button class="card step tap cmd"><span class="lab">Command 2</span><span class="hid"><svg class="ico" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg>Turn right</span></button>
+    <button class="card step tap cmd q"><span class="lab">Question</span><span class="hid">Did "left" always mean the left side of the classroom?<br><br><span class="hl">No.</span> Left depends on the way you face.</span></button>
+  </div></div>
+  <aside class="nt">TIME 5:00–7:00 (2 minutes)
+DO Students turn to face the back wall. Repeat "turn left", "turn right". Then ask the question on screen before you reveal it.
+ASK "Did 'left' always mean the left side of the classroom?" Answer: No. When you face the back, your left is the classroom's right.
+PATTERN Whole class, then one student explains.
+LINK "In IELTS the speaker is often walking towards you on the map. Their left is your right on the page."
+PROBLEM A student turns to their 'board left' out of habit. FIX Stand next to them facing the same way and repeat slowly.</aside>
+</section>
+
+<!-- 5 HUMAN GPS ROUND 3 -->
+<section class="slide cream" data-label="Human GPS: round 3" data-stage="0" data-min="3"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Human GPS · Round 3</span></div><h2 class="t">Trace it with your finger.</h2></div><button class="timer" data-sec="60"></button></div>
+  <p class="sent">"Go <span>straight ahead</span>, <span>turn right</span>, take <span>two steps forward</span>, then <span>turn left</span>."</p>
+  <div class="moves">
+    <button class="card step tap"><span class="lab">Move 1</span><span class="hid">Straight ahead</span></button>
+    <button class="card step tap"><span class="lab">Move 2</span><span class="hid">Turn right</span></button>
+    <button class="card step tap"><span class="lab">Move 3</span><span class="hid">Two steps forward</span></button>
+    <button class="card step tap"><span class="lab">Move 4</span><span class="hid">Turn left</span></button>
+  </div>
+  <div class="band">How many moves? Which way are you facing at the end?</div></div>
+  <aside class="nt">TIME 7:00–10:00 (3 minutes)
+DO Students sit. Say the sentence once at natural speed. Students trace the route on the desk with a finger (no writing). Say it again; students check. Then reveal the four moves.
+ASK "How many moves?" (Four.) "Which way are you facing at the end?" (The same way as the start: right then left cancels out.)
+PATTERN Individual trace, then pairs compare in 30 seconds (T starts 1 minute).
+EXPECT Some students lose move 3 or 4. That is today's problem.
+LINK "Keep this feeling of losing track. Now you'll try a real map test."</aside>
+</section>
+
+<!-- 6 PRACTICE 1 PREVIEW -->
+<section class="slide" data-label="Practice 1 (diagnostic): preview" data-stage="1" data-min="2"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Diagnostic · Practice 1</span><span class="src">Lab PDF p. 9</span></div><h2 class="t" style="font-size:60px">Archaeological Site · preview</h2></div><button class="timer" data-sec="120"></button></div>
+  <div class="pr">
+    <div class="mapw"><img src="img/p1-map.jpg" alt="Practice 1 map: Archaeological Site, letters A to N, river to the north and east, castle walls to the west"></div>
+    <div class="col"><div class="qsw"><img src="img/p1-qs.jpg" alt="Questions: 1 Café, 2 Children's Play Area, 3 Archaeological Exhibition, 4 Picnic Area, 5 Viewing Point, 6 First Aid Centre, 7 Bicycle Hire, 8 Gift Shop"></div>
+      <div class="band" style="font-size:34px">Choose the correct letter, <span style="white-space:nowrap">A–N</span>.<br>No help yet: just your best try.</div></div>
+  </div></div>
+  <aside class="nt">TIME 10:00–12:00 (2 minutes; slides 6–8 = 12 minutes)
+SAY "This is a diagnostic. I won't teach any strategy first. Just do your best." Do NOT mention anchors, left/right or signal words yet.
+DO 2-minute preview (T). Students read the questions on their worksheet (lab PDF p. 9).
+PATTERN Individual, silent.
+NOTE The PDF heading says "Questions 1–6" but the list has 8 items (1–8). Score out of 8.
+PLAN The teacher's plan names "Lakeside Adventure Park" for this practice. That map is not in the PDF; this is the PDF's Practice 1. Swap in the Lakeside map if you have it.</aside>
+</section>
+
+<!-- 7 PRACTICE 1 LISTEN -->
+<section class="slide" data-label="Practice 1 (diagnostic): listen once" data-stage="1" data-min="5"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Diagnostic · Practice 1</span><span class="src">Listen once</span></div><h2 class="t" style="font-size:60px">Listen and write the letter.</h2></div><button class="timer" data-sec="300"></button></div>
+  <div class="pr">
+    <div class="mapw"><img src="img/p1-map.jpg" alt="Practice 1 map: Archaeological Site, letters A to N"></div>
+    <div class="col"><div class="qsw"><img src="img/p1-qs.jpg" alt="Practice 1 questions 1 to 8"></div>
+      <div class="att"><svg class="ico" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span><b>Audio · attachment needed</b>Practice 1 recording (ISE lab audio)</span></div></div>
+  </div></div>
+  <aside class="nt">TIME 12:00–17:00 (5 minutes)
+DO Play the Practice 1 recording once from your own device. No pauses, no replay. T starts a 5-minute timer.
+PATTERN Individual, exam conditions. Students write on paper.
+ICQ "How many times will you hear it?" (Once.) "Can you change answers after?" (Not in the pair check.)
+AUDIO Attachment needed: the Practice 1 recording is not linked in this deck.
+PROBLEM A student stops writing after losing the route. FIX Say nothing now; this is data for slide 8.</aside>
+</section>
+
+<!-- 8 PRACTICE 1 COMPARE + REVEAL + SELF-DIAGNOSIS -->
+<section class="slide cream" data-label="Practice 1: compare, score, self-diagnose" data-stage="1" data-min="5"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Diagnostic · Practice 1</span></div><h2 class="t" style="font-size:60px">Compare. Score. Diagnose.</h2></div>
+    <div class="timers"><small>Pair compare</small><button class="timer" data-sec="120"></button><small>Reveal + score</small><button class="timer" data-sec="180"></button></div></div>
+  <div class="pr" style="grid-template-columns:1fr 820px">
+    <div class="col">
+      <div class="band" style="font-size:34px">Compare with a partner. Do NOT change your answers.</div>
+      <div class="att dark" style="flex:1"><svg class="ico" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M5 4h14v16H5z"/></svg><span><b>Answer key · attachment needed</b>Practice 1 key (Q1–8) is not in the lab PDF.</span></div>
+      <div class="score">My score:<span class="box"></span>/ 8</div>
+    </div>
+    <div class="col"><p class="lab" style="font-size:30px">Self-diagnostic: tick what happened to you</p>
+      <button class="card tap check"><i></i>I confused left and right.</button>
+      <button class="card tap check"><i></i>I lost track after several turns.</button>
+      <button class="card tap check"><i></i>I confused two nearby places.</button>
+      <button class="card tap check"><i></i>I missed the starting point.</button></div>
+  </div></div>
+  <aside class="nt">TIME 17:00–22:00 (5 minutes)
+DO 1) Pairs compare for 2 minutes (first timer) without changing answers. 2) Reveal the key and students score themselves (second timer, 3 minutes). 3) Each student ticks the checklist (tap to tick on screen for a class count).
+KEY To be supplied. The Practice 1 answer key is not in the lab PDF. Do not guess.
+PATTERN Pairs, then individual.
+ASK "Which box did you tick most?" Write each student's top problem on the board: you return to it in Error Mapping (slide 27).
+ICQ "Can you change your answer now?" (No.)
+PROBLEM Students want to argue about answers. FIX "Keep the question. We fix it with strategies next."</aside>
+</section>
+
+<!-- 9 SIGNAL FUNCTIONS -->
+<section class="slide" data-label="Map signals: six jobs" data-stage="2" data-min="4"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Direction Signal Detective</span><span class="src">Lab PDF p. 7</span></div><h2 class="t" style="font-size:62px">Six signals tell you where to move.</h2></div></div>
+  <div class="fn">
+    <button class="card step tap"><h3><span class="disc">1</span>Starting point</h3><span class="job">Find your anchor</span><span class="hid">start from · begin at</span></button>
+    <button class="card step tap"><h3><span class="disc">2</span>Movement</h3><span class="job">Trace the route</span><span class="hid">go along · follow the path · head towards</span></button>
+    <button class="card step tap"><h3><span class="disc">3</span>Turning</h3><span class="job">Change direction</span><span class="hid">turn left / right · take the second turning</span></button>
+    <button class="card step tap"><h3><span class="disc">4</span>Relative position</h3><span class="job">Place it next to a landmark</span><span class="hid">opposite · next to · between</span></button>
+    <button class="card step tap"><h3><span class="disc">5</span>Distance</h3><span class="job">Estimate how far</span><span class="hid">just past · at the end of</span></button>
+    <button class="card step tap"><h3><span class="disc">6</span>Arrival</h3><span class="job">Mark the location</span><span class="hid">you'll find · it's located</span></button>
+  </div></div>
+  <aside class="nt">TIME 22:00–26:00 (4 minutes; slides 9–12 = 15 minutes)
+ELICIT Before each reveal ask: "What words tell you the starting point?" Students say phrases; then reveal.
+PATTERN Whole class elicitation, quick.
+CCQ "'Opposite' tells you: where to go, or where something is compared with a landmark?" (Compared with a landmark.) "'Just past the fountain': before or after the fountain?" (After, a short distance.)
+DRILL Choral: "Just past the fountain, turn right."
+EXTRA (lab PDF table) behind, in front of, walk down, take a left, go round the corner, further along, a short walk, you'll see, there is.</aside>
+</section>
+
+<!-- 10 SIGNAL DETECTIVE EXTRACT -->
+<section class="slide cream" data-label="Signal Detective: mark the extract" data-stage="2" data-min="4"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Direction Signal Detective</span></div><h2 class="t" style="font-size:62px">Mark the extract.</h2></div><button class="timer" data-sec="90"></button></div>
+  <div class="det">
+    <p class="card ext">"We are starting at the <span class="lm">main entrance</span>. <span class="mv">Follow the path towards</span> the <span class="lm">fountain</span>. Just past the <span class="lm">fountain</span>, <span class="mv">turn right</span>. You'll find the <span class="ds">café</span> opposite the <span class="lm">playground</span>."</p>
+    <div class="mini">
+      <button class="card step tap k1"><span class="disc">1</span><span><span class="lab">Underline</span><span class="hid">movement</span></span></button>
+      <button class="card step tap k2"><span class="disc">2</span><span><span class="lab">Circle</span><span class="hid">landmarks</span></span></button>
+      <button class="card step tap k3"><span class="disc">3</span><span><span class="lab">Box</span><span class="hid">the destination</span></span></button>
+      <div class="band" style="font-size:32px;margin-top:auto">Which word tells you the café's exact place?</div>
+    </div>
+  </div></div>
+  <aside class="nt">TIME 26:00–30:00 (4 minutes)
+DO Read the extract aloud once. Students copy-mark it on paper in 90 seconds (T): underline movement, circle landmarks, box the destination. Then reveal 1, 2, 3; each reveal marks the extract on screen.
+KEY Movement: "Follow the path towards", "turn right". Landmarks: main entrance, fountain (twice), playground. Destination: café.
+ASK "Which word tells you the café's exact place?" (opposite: relative position, café is across from the playground). "Where do we start?" (main entrance: the anchor).
+PATTERN Individual, then pairs check, then whole class.
+PROBLEM Students box "playground". FIX "You'll find the ___": the arrival signal comes before the destination.</aside>
+</section>
+
+<!-- 11 SIGNAL SPRINT -->
+<section class="slide" data-label="Signal Sprint" data-stage="2" data-min="4"><div class="fr" style="gap:22px">
+  <div class="head"><div><div class="tags"><span class="tag">Signal Sprint</span></div><h2 class="t" style="font-size:60px">Say the number. Fast!</h2></div><button class="timer" data-sec="60"></button></div>
+  <div class="legend"><span><b>1</b>start</span><span><b>2</b>move</span><span><b>3</b>turn</span><span><b>4</b>relative position</span><span><b>5</b>arrival</span></div>
+  <div class="sprint">
+    <button class="card step tap"><span class="w">head towards</span><span class="hid"><span class="disc">2</span>move</span></button>
+    <button class="card step tap"><span class="w">opposite</span><span class="hid"><span class="disc">4</span>relative</span></button>
+    <button class="card step tap"><span class="w">begin at</span><span class="hid"><span class="disc">1</span>start</span></button>
+    <button class="card step tap"><span class="w">you'll find</span><span class="hid"><span class="disc">5</span>arrival</span></button>
+    <button class="card step tap"><span class="w">take the second left</span><span class="hid"><span class="disc">3</span>turn</span></button>
+    <button class="card step tap"><span class="w">follow the path</span><span class="hid"><span class="disc">2</span>move</span></button>
+    <button class="card step tap"><span class="w">between</span><span class="hid"><span class="disc">4</span>relative</span></button>
+    <button class="card step tap"><span class="w">start from</span><span class="hid"><span class="disc">1</span>start</span></button>
+  </div></div>
+  <aside class="nt">TIME 30:00–34:00 (4 minutes)
+DO Point at a phrase (or say it). Students shout the number 1–5 or show it with fingers. First run untimed; second run with the 1-minute timer. Reveal each answer with Space.
+KEY head towards 2 · opposite 4 · begin at 1 · you'll find 5 · take the second left 3 · follow the path 2 · between 4 · start from 1.
+PATTERN Whole class, competitive: the first correct student gets a point.
+ICQ "Is 'opposite' a movement?" (No, it's a relative position.)
+PROBLEM "take the second left" labelled 2 (move). FIX "Does your direction change?" (Yes, so it's a turn: 3.)</aside>
+</section>
+
+<!-- 12 BUILD A ROUTE -->
+<section class="slide cream" data-label="Build a route: speak the signals" data-stage="2" data-min="3"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Signal Sprint · Your turn</span></div><h2 class="t" style="font-size:60px">Guide your partner to your seat.</h2></div><button class="timer" data-sec="120"></button></div>
+  <div class="frame">
+    <button class="card step tap"><span class="disc">1</span><b>Start</b><span class="hid">Start from the door.</span></button>
+    <button class="card step tap"><span class="disc">2</span><b>Move</b><span class="hid">Head towards the window.</span></button>
+    <button class="card step tap"><span class="disc">3</span><b>Turn</b><span class="hid">Just past the board, turn left.</span></button>
+    <button class="card step tap"><span class="disc">4</span><b>Relative</b><span class="hid">It's opposite / next to / between …</span></button>
+    <button class="card step tap"><span class="disc">5</span><b>Arrival</b><span class="hid">You'll find my seat there.</span></button>
+  </div></div>
+  <aside class="nt">TIME 34:00–37:00 (3 minutes)
+DO Model once with your own desk (reveal the frame line by line). Then Student A gives a five-signal route from the classroom door to their seat; B follows with a finger on a quick sketch of the room. Swap after 1 minute (T: 2 minutes in total).
+PATTERN Pairs (two pairs with 4 students).
+EXPECT At least one signal from each type, in order.
+ICQ "How many signals do you use?" (Five, one of each type.)
+PROBLEM Students say only "go… go… go". FIX Point to the frame: "Which turn word? Which relative-position word?"</aside>
+</section>
+
+<!-- 13 GRID RULES -->
+<section class="slide" data-label="Direction chains: the grid" data-stage="3" data-min="3"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Direction Chain Training</span></div><h2 class="t" style="font-size:60px">Your map: a 5 × 5 grid</h2></div></div>
+  <div class="rt">
+    <div class="gridw" data-grid="0"></div>
+    <div class="rows">
+      <div class="card" style="padding:22px 30px;font-size:34px;font-weight:700;line-height:1.4">Centre = <b>(0, 0)</b><br>x goes up to the <b>east</b> →<br>y goes up to the <b>north</b> ↑</div>
+      <button class="card step tap icq"><b>Where is (1, 2)?</b><span class="hid">1 east, 2 north of the centre.</span></button>
+      <button class="card step tap icq"><b>Where is (−2, 0)?</b><span class="hid">2 west of the centre, on the middle line.</span></button>
+      <button class="card step tap icq"><b>You face south. Where is your left?</b><span class="hid">East (→ on the paper).</span></button>
+    </div>
+  </div></div>
+  <aside class="nt">TIME 37:00–40:00 (3 minutes; slides 13–16 = 15 minutes)
+DO Students draw a 5 × 5 grid of dots on paper (or use the worksheet grid): centre (0, 0), N at the top. Explain x = east, y = north. Ask the three questions; reveal after answers.
+CCQ "If x gets bigger, do you go east or west?" (East.) "If y is negative, north or south of the centre?" (South.)
+KEY (1, 2) = one east, two north. (−2, 0) = two west. Facing south, your left = east.
+PATTERN Whole class.
+PROBLEM Students mix up the order (y, x). FIX "Across first, then up": x first.</aside>
+</section>
+
+<!-- 14 ROUTE A -->
+<section class="slide cream" data-label="Route A" data-stage="3" data-min="4"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Direction Chain · Route A</span></div><h2 class="t" style="font-size:56px">Start at (0, 0), facing north.</h2></div><button class="timer" data-sec="90"></button></div>
+  <div class="rt">
+    <div class="gridw" data-grid="A"></div>
+    <div class="rows">
+      <button class="card step tap m1"><span class="disc">1</span><b>Forward 1</b><span class="hid">at (0, 1), facing north</span></button>
+      <button class="card step tap m2"><span class="disc">2</span><b>Turn right</b><span class="hid">now facing east</span></button>
+      <button class="card step tap m3"><span class="disc">3</span><b>Forward 2</b><span class="hid">at (2, 1)</span></button>
+      <button class="card step tap m4"><span class="disc">4</span><b>Turn left</b><span class="hid">now facing north</span></button>
+      <button class="card step tap m5"><span class="disc">5</span><b>Forward 1</b><span class="hid">at (2, 2)</span></button>
+      <button class="card step tap m6 end"><b>Where do you end?</b><span class="hid">(2, 2)</span></button>
+    </div>
+  </div></div>
+  <aside class="nt">TIME 40:00–44:00 (4 minutes)
+DO Read the five moves aloud once, at natural speed. Students trace on their grid and write the end point (90-second timer). Pairs compare. Only then reveal move by move (Space draws the path).
+KEY Route A ends at (2, 2). Checked: (0,0) N → fwd 1 = (0,1); right = east; fwd 2 = (2,1); left = north; fwd 1 = (2,2).
+PATTERN Individual, then pairs, then whole-class check.
+ICQ "Facing north, turn right: which way now?" (East.)
+PROBLEM Students forget to update their facing direction. FIX Write the facing letter (N/E/S/W) next to each dot.</aside>
+</section>
+
+<!-- 15 ROUTE B -->
+<section class="slide cream" data-label="Route B" data-stage="3" data-min="4"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Direction Chain · Route B</span></div><h2 class="t" style="font-size:56px">Start at (0, 0), facing south.</h2></div><button class="timer" data-sec="90"></button></div>
+  <div class="rt">
+    <div class="gridw" data-grid="B"></div>
+    <div class="rows">
+      <button class="card step tap icq" style="flex:1.4"><b>When you hear "turn left", do you always move to the left side of the paper?</b><span class="hid">No. Facing south, your left is east (→).</span></button>
+      <button class="card step tap m1"><span class="disc">1</span><b>Forward 1</b><span class="hid">at (0, −1), facing south</span></button>
+      <button class="card step tap m2"><span class="disc">2</span><b>Turn left</b><span class="hid">now facing east</span></button>
+      <button class="card step tap m3"><span class="disc">3</span><b>Forward 2</b><span class="hid">at (2, −1)</span></button>
+      <button class="card step tap m4"><span class="disc">4</span><b>Turn right</b><span class="hid">now facing south</span></button>
+      <button class="card step tap m5"><span class="disc">5</span><b>Forward 1</b><span class="hid">at (2, −2)</span></button>
+      <button class="card step tap m6 end"><b>Where do you end?</b><span class="hid">(2, −2)</span></button>
+    </div>
+  </div></div>
+  <aside class="nt">TIME 44:00–48:00 (4 minutes)
+ICQ FIRST "When you hear 'turn left', do you always move to the left side of the paper?" (No.) Reveal it, then start.
+DO Same as Route A: read once, students trace (90 seconds), pairs compare, then reveal move by move.
+KEY Route B ends at (2, −2). Checked: (0,0) facing S → fwd 1 = (0,−1); left of south = east; fwd 2 = (2,−1); right of east = south; fwd 1 = (2,−2). This matches the plan's key.
+PATTERN Individual, then pairs, then whole class.
+PROBLEM Most will go west at move 2. FIX Students turn their paper upside down (so they face "south" on the page) or stand and face the back wall, like Human GPS round 2.</aside>
+</section>
+
+<!-- 16 CHAIN CHECK -->
+<section class="slide" data-label="Direction chains: compare A and B" data-stage="3" data-min="4"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Direction Chain Training</span></div><h2 class="t" style="font-size:56px">Same words. Different way.</h2></div><button class="timer" data-sec="120"></button></div>
+  <div class="duo">
+    <div class="col"><h3>Route A · facing north</h3><div class="gridw all grow" data-grid="A"></div></div>
+    <div class="col"><h3>Route B · facing south</h3><div class="gridw all grow" data-grid="B"></div></div>
+    <div class="col">
+      <button class="card step tap prompt"><span class="disc">?</span><span>Facing south, "left" on the paper is …<span class="hid" style="display:block;color:var(--green)">east (→).</span></span></button>
+      <div class="band" style="font-size:32px">Your turn: give your partner a 3-move route. They say the end point.</div>
+      <div class="card" style="padding:22px 28px;font-size:30px;font-weight:700;line-height:1.4">Start at (0, 0), facing …<br>Forward … · Turn … · Forward …</div>
+    </div>
+  </div></div>
+  <aside class="nt">TIME 48:00–52:00 (4 minutes)
+SAY "The words were almost the same. The paper direction was not. Always ask: which way is the speaker facing?"
+DO Reveal the question. Then pairs: A writes a 3-move route (start, facing, moves) and reads it once; B traces and says the end point; A checks. Swap. 2-minute timer each round if needed.
+PATTERN Pairs.
+ICQ "Who decides left and right: the paper or the speaker?" (The speaker's direction.)
+LINK "In the next map you will find the start and two landmarks before you listen: your anchors."</aside>
+</section>
+
+<!-- 17 PRACTICE 2 ANCHORS -->
+<section class="slide" data-label="Practice 2: find your anchors" data-stage="4" data-min="3"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Guided · Practice 2</span><span class="src">Lab PDF p. 10</span></div><h2 class="t" style="font-size:58px">Office Orientation · ANCHOR first</h2></div><button class="timer" data-sec="180"></button></div>
+  <div class="pr wide">
+    <div class="mapw"><img src="img/p2-map.jpg" alt="Practice 2 map: office floor plan, letters A to L, double doors at the bottom"></div>
+    <div class="col">
+      <div class="mini">
+        <button class="card step tap"><span class="lab">Start</span><span class="hid">Where would a visitor come in?</span></button>
+        <button class="card step tap"><span class="lab">Anchor 1</span><span class="hid">A big, fixed, named place</span></button>
+        <button class="card step tap"><span class="lab">Anchor 2</span><span class="hid">Another one, far from Anchor 1</span></button>
+      </div>
+      <div class="band" style="font-size:30px;margin-top:auto">Mark the start and two landmarks on your map. Draw N.</div>
+    </div>
+  </div></div>
+  <aside class="nt">TIME 52:00–55:00 (3 minutes; slides 17–20 = 20 minutes)
+DO 3 minutes (T). Students mark: the start (where the speaker probably begins), two anchors, and the compass. Then each student shows their anchors.
+EXPECT Start = the double doors / entrance at the bottom of the plan. Good anchors: large fixed areas such as the reception area or the kitchen. Accept any two clear landmarks; ask why.
+PATTERN Individual, then share.
+NOTE The PDF prints a "Key to letters (A–L)" next to this map. It names every letter, so it gives the answers away: it is hidden from students. Students use the Questions 11–18 box only.
+PLAN The plan names "City Science Museum" for Practice 2. It is not in the PDF; this is the PDF's Practice 2 (Office Orientation). The PDF heading says "Questions 1–6" but the box is Questions 11–18 (8 items).</aside>
+</section>
+
+<!-- 18 PRACTICE 2 FIRST LISTEN + COMPARE -->
+<section class="slide" data-label="Practice 2: first listen, then compare" data-stage="4" data-min="7"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Guided · Practice 2</span><span class="src">Listen 1</span></div><h2 class="t" style="font-size:56px">Listen. Trace. Write the letter.</h2></div>
+    <div class="timers"><small>Listen</small><button class="timer" data-sec="300"></button><small>Compare</small><button class="timer" data-sec="120"></button></div></div>
+  <div class="pr" style="grid-template-columns:1fr 600px">
+    <div class="mapw"><img src="img/p2-map.jpg" alt="Practice 2 map: office floor plan, letters A to L"></div>
+    <div class="col"><div class="qsw"><img src="img/p2-qs.jpg" alt="Questions 11 to 18: phone booths, main reception desk, quiet working area, informal meeting area, training room, printer and photocopier, kitchen area, large conference room"></div>
+      <div class="att"><svg class="ico" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span><b>Audio · attachment needed</b>Practice 2 recording</span></div></div>
+  </div></div>
+  <aside class="nt">TIME 55:00–62:00 (7 minutes)
+DO 1) First listen, no pauses (5-minute timer). Students trace with a pencil as they listen. 2) Pairs compare for 2 minutes (second timer) and mark answers they disagree on with "?".
+PATTERN Individual, then pairs.
+ICQ "Pencil or finger?" (Pencil: draw the route.) "Where do you start tracing?" (At your start mark.)
+AUDIO Attachment needed: Practice 2 recording.
+PROBLEM A student loses the route. FIX Whisper: "Go back to your last anchor and wait for the next landmark."</aside>
+</section>
+
+<!-- 19 PRACTICE 2 REPLAY WITH PAUSES -->
+<section class="slide cream" data-label="Practice 2: replay with pauses" data-stage="4" data-min="5"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Guided · Practice 2</span><span class="src">Listen 2 · with pauses</span></div><h2 class="t" style="font-size:56px">At each pause, ask yourself:</h2></div><button class="timer" data-sec="300"></button></div>
+  <div class="pr wide" style="grid-template-columns:1fr 760px">
+    <div class="mapw"><img src="img/p2-map.jpg" alt="Practice 2 map: office floor plan, letters A to L"></div>
+    <div class="ql">
+      <button class="card tap prompt"><span class="disc">1</span>Where did the speaker start?</button>
+      <button class="card tap prompt"><span class="disc">2</span>What was the last location you were sure of?</button>
+      <button class="card tap prompt"><span class="disc">3</span>Which phrase said "opposite"?</button>
+      <div class="att" style="flex:none"><svg class="ico" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span><b>Audio · attachment needed</b>Practice 2 recording</span></div>
+    </div>
+  </div></div>
+  <aside class="nt">TIME 62:00–67:00 (5 minutes)
+DO Replay the recording and pause after each answer (or after each turn). At each pause, tap one prompt and ask it. Students may now change answers in a different colour.
+ASK Where did the speaker start? · What was the last location you were sure of? · Which phrase said "opposite" (or next to / between)?
+PATTERN Whole class with pauses; nominate a different student each pause.
+EXPECT Students name a landmark, not only a letter ("I was sure at reception").
+PROBLEM You don't have the transcript to hand. FIX Ask students to repeat what they heard; replay the segment once more if they disagree.</aside>
+</section>
+
+<!-- 20 PRACTICE 2 VERIFY WITH EVIDENCE -->
+<section class="slide" data-label="Practice 2: verify with evidence" data-stage="4" data-min="5"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Guided · Practice 2</span><span class="src">VERIFY</span></div><h2 class="t" style="font-size:56px">Prove two answers with the speaker's words.</h2></div><button class="timer" data-sec="180"></button></div>
+  <table class="em"><thead><tr><th style="width:12%">Question</th><th style="width:12%">Letter</th><th>Words from the recording</th><th style="width:26%">Signal type</th></tr></thead>
+    <tbody><tr style="height:250px"><td></td><td></td><td></td><td></td></tr><tr style="height:250px"><td></td><td></td><td></td><td></td></tr></tbody></table>
+  <div class="pr" style="grid-template-columns:1fr 1fr;flex:none">
+    <div class="band" style="font-size:32px">Each student: two answers + evidence. Read them to your partner.</div>
+    <div class="att dark"><svg class="ico" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M5 4h14v16H5z"/></svg><span><b>Answer key · attachment needed</b>Practice 2 key (Q11–18)</span></div>
+  </div></div>
+  <aside class="nt">TIME 67:00–72:00 (5 minutes)
+DO 3 minutes (T): each student chooses two answers and writes the exact words from the recording that prove them, plus the signal type (start, move, turn, relative position, arrival). Then each student reads one to the group. Last 2 minutes: reveal the key and score.
+KEY To be supplied. No verified answer key for Practice 2 is in the lab PDF.
+PDF LETTER KEY (not an audio key, not verified against the recording): A Reception desk, B Phone booths, C Quiet working area, D Informal meeting area, E Training room, F Large conference room, G Kitchen area, H Printer and photocopier. If the recording matches this, Q11–18 would be B, A, C, D, E, H, G, F. Check against the official key before you reveal.
+PATTERN Individual, then group.
+PROBLEM Evidence is only "I heard it". FIX "Which exact words? Opposite what? Next to what?"</aside>
+</section>
+
+<!-- 21 PRACTICE 3 ANCHORS -->
+<section class="slide cream" data-label="Practice 3: anchors" data-stage="5" data-min="2"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Transfer · Practice 3</span><span class="src">Lab PDF p. 11</span></div><h2 class="t" style="font-size:58px">Foxglove Country Park · your anchors</h2></div><button class="timer" data-sec="120"></button></div>
+  <div class="pr3">
+    <div class="mapw"><img src="img/p3-map.jpg" alt="Practice 3 map: Foxglove Country Park, letters A to I, river, bridge, playground, lake viewpoint, visitor car park"></div>
+    <div class="qsw strip"><img src="img/p3-qs.jpg" alt="Questions 15 Wildflower Meadow, 16 Bird Hide, 17 Picnic Area, 18 Sculpture Trail, 19 Old Oak Trail, 20 Adventure Playground"></div>
+  </div></div>
+  <aside class="nt">TIME 72:00–74:00 (2 minutes; slides 21–23 = 16 minutes)
+DO 2 minutes (T), alone: mark the likely start and two anchors. No help from you now: this is transfer.
+EXPECT Likely start: the Visitor Car Park (a common start, but confirm when you listen). Useful anchors: the Bridge (C), the River, Cycle Hire.
+PATTERN Individual.
+NOTE Questions are 15–20 (six items), letters A–I.
+PLAN The plan names "University Open Day" for Practice 3. It is not in the PDF; this is the PDF's Practice 3 (Foxglove Country Park).</aside>
+</section>
+
+<!-- 22 PRACTICE 3 LISTEN ONCE -->
+<section class="slide" data-label="Practice 3: listen once" data-stage="5" data-min="5"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Transfer · Practice 3</span><span class="src">Listen once</span></div><h2 class="t" style="font-size:58px">Questions 15–20 · A–I</h2></div><button class="timer" data-sec="300"></button></div>
+  <div class="pr3">
+    <div class="mapw"><img src="img/p3-map.jpg" alt="Practice 3 map: Foxglove Country Park"></div>
+    <div class="pr" style="grid-template-columns:1fr 600px;flex:none;gap:24px">
+      <div class="qsw strip"><img src="img/p3-qs.jpg" alt="Questions 15 to 20"></div>
+      <div class="att"><svg class="ico" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span><b>Audio · attachment needed</b>Practice 3 recording</span></div>
+    </div>
+  </div></div>
+  <aside class="nt">TIME 74:00–79:00 (5 minutes)
+DO Play once, no pauses. Students apply ANCHOR → TRACE → LOCATE → VERIFY on their own.
+PATTERN Individual, exam conditions.
+AUDIO Attachment needed: Practice 3 recording.
+WATCH Note which students re-anchor after losing the route (they stop, look at a landmark, then continue). Praise it later by name.</aside>
+</section>
+
+<!-- 23 PRACTICE 3 COMPARE, REPLAY, RECORD -->
+<section class="slide cream" data-label="Practice 3: justify, replay, record" data-stage="5" data-min="9"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Transfer · Practice 3</span></div><h2 class="t" style="font-size:58px">Justify. Replay. Record.</h2></div>
+    <div class="timers"><small>Compare</small><button class="timer" data-sec="180"></button><small>Replay</small><button class="timer" data-sec="240"></button><small>Record</small><button class="timer" data-sec="120"></button></div></div>
+  <div class="pr" style="grid-template-columns:1fr 760px">
+    <div class="ql">
+      <button class="card step tap prompt"><span class="disc">1</span><span>Compare. Justify each answer with a signal word.</span></button>
+      <button class="card step tap prompt"><span class="disc">2</span><span>Replay and check the key.</span></button>
+      <button class="card step tap prompt"><span class="disc">3</span><span>Record: Practice 1 ___ / 8 → Practice 3 ___ / 6</span></button>
+    </div>
+    <div class="col">
+      <div class="mist" style="flex:1"><h3>Challenge</h3><p class="nb" style="padding:0;font-size:42px;line-height:1.3">If you missed one direction, which landmark would help you recover?</p></div>
+      <div class="att dark"><svg class="ico" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M5 4h14v16H5z"/></svg><span><b>Answer key · attachment needed</b>Practice 3 key (Q15–20)</span></div>
+    </div>
+  </div></div>
+  <aside class="nt">TIME 79:00–88:00 (9 minutes)
+DO 1) Pairs compare and justify, 3 minutes (first timer): "I chose G because the speaker said …". 2) Replay with the key, 4 minutes (second timer). 3) Record scores, 2 minutes (third timer).
+CHALLENGE "If you missed one direction, which landmark would help you recover?" Each student answers with a landmark from this map (e.g. the bridge, the river, the car park) and says why.
+KEY To be supplied. No Practice 3 answer key in the lab PDF.
+PATTERN Pairs, then whole class.
+ICQ "Can you use a landmark to recover after you get lost?" (Yes: re-anchor and continue.)
+PROBLEM Scores dropped from Practice 2. FIX Practice 2 had pauses; this was one listening. Ask what they did when they got lost.</aside>
+</section>
+
+<!-- 24 PRACTICE 4 INSTRUCTIONS + PREVIEW -->
+<section class="slide" data-label="Practice 4 (performance trial): instructions" data-stage="6" data-min="3"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Performance trial · Practice 4</span><span class="src">Lab PDF p. 11</span></div><h2 class="t" style="font-size:56px">City Museum · test conditions</h2></div><button class="timer" data-sec="120"></button></div>
+  <div class="pr" style="grid-template-columns:1fr 600px">
+    <div class="mapw"><img src="img/p4-map.jpg" alt="Practice 4 map: City Museum floor plan, letters A to H, sculpture in the centre, entrance at the bottom"></div>
+    <div class="col">
+      <div class="card" style="padding:26px 30px;font-size:30px;font-weight:600;line-height:1.4">Label the map below.<br>Write the correct letter, <b>A–H</b>, next to Questions <b>1–6</b>.<br><br>First, you have some time to look at Questions 1–6.</div>
+      <div class="qsw"><img src="img/p4-qs.jpg" alt="Questions: 1 Mona Lisa, 2 The Starry Night, 3 The Last Supper, 4 The Scream, 5 The Birth of Venus, 6 Girl with a Pearl Earring"></div>
+    </div>
+  </div></div>
+  <aside class="nt">TIME 88:00–91:00 (3 minutes; slides 24–26 = 15 minutes)
+SAY the instructions in a neutral "test" voice. Then 2-minute preview (T). No questions to the teacher from now on.
+DO Students prepare alone: start (Entrance at the bottom), anchors (e.g. the Sculpture in the centre, the Study Centre).
+PATTERN Individual, IELTS test conditions.
+NOTE The PDF says "Questions 21–26" in the heading but numbers the items 1–6; the slide uses 1–6. Letters A–H.
+PLAN The plan names "Green Valley Wildlife Reserve" for Practice 4. It is not in the PDF; this is the PDF's Practice 4 (City Museum). A–H and Q1–6 match the plan.</aside>
+</section>
+
+<!-- 25 PRACTICE 4 LISTEN -->
+<section class="slide" data-label="Practice 4: one listening" data-stage="6" data-min="6"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Performance trial · Practice 4</span><span class="src">One listening · no pauses</span></div><h2 class="t" style="font-size:56px">Questions 1–6 · A–H</h2></div></div>
+  <div class="pr" style="grid-template-columns:1fr 600px">
+    <div class="mapw"><img src="img/p4-map.jpg" alt="Practice 4 map: City Museum, letters A to H"></div>
+    <div class="col">
+      <div class="qsw"><img src="img/p4-qs.jpg" alt="Practice 4 questions 1 to 6"></div>
+      <div class="att"><svg class="ico" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span><b>Audio · attachment needed</b>Practice 4 recording</span></div>
+    </div>
+  </div></div>
+  <aside class="nt">TIME 91:00–97:00 (6 minutes)
+DO Play once. No pauses, no replay. Stay silent and do not walk behind students. Use the remaining time to let students check spelling of letters and transfer answers to the sheet.
+PATTERN Individual, test conditions.
+AUDIO Attachment needed: Practice 4 recording.
+PROBLEM Recording shorter than 6 minutes. FIX Give 30 seconds to check, then move to scoring early and use the extra time in Error Mapping.</aside>
+</section>
+
+<!-- 26 PRACTICE 4 SCORING -->
+<section class="slide cream" data-label="Practice 4: score against the 5/6 target" data-stage="6" data-min="6"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Performance trial · Score</span></div><h2 class="t" style="font-size:58px">Did you reach 5 / 6?</h2></div></div>
+  <div class="pr" style="grid-template-columns:1fr 760px">
+    <div class="col">
+      <div class="card" style="padding:30px 36px;display:flex;flex-direction:column;gap:18px">
+        <div class="score">Practice 1 (diagnostic)<span class="box" style="margin-left:auto"></span>/ 8</div>
+        <div class="score">Practice 4 (trial)<span class="box" style="margin-left:auto"></span>/ 6</div>
+      </div>
+      <div class="band" style="font-size:44px;display:flex;align-items:center;gap:26px"><span class="disc" style="background:#fff;width:96px;height:96px;font-size:40px">5/6</span>Lesson target</div>
+      <p style="font-size:26px;font-weight:600;color:var(--g600)">Lesson target only. Not an official IELTS band conversion.</p>
+    </div>
+    <div class="col">
+      <div class="att dark" style="flex:1"><svg class="ico" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M5 4h14v16H5z"/></svg><span><b>Answer key · attachment needed</b>Practice 4 key (Q1–6) is not in the lab PDF.</span></div>
+      <button class="card step tap prompt"><span class="disc">?</span><span>Which question did you lose, and where did you get lost?</span></button>
+    </div>
+  </div></div>
+  <aside class="nt">TIME 97:00–103:00 (6 minutes)
+DO Reveal the key (from your ISE materials). Students mark and write both scores. Each student says their score and the one question they lost, with where they got lost.
+KEY To be supplied. The Practice 4 answer key is not in the lab PDF.
+TARGET 5/6 is today's lesson target. Say clearly: "This is not a band score."
+PATTERN Individual, then whole class.
+PROBLEM A student scores lower than in the diagnostic. FIX Compare error types, not scores: "Was it the same error or a new one?" Bring it to slide 27.</aside>
+</section>
+
+<!-- 27 ERROR MAPPING TABLE -->
+<section class="slide" data-label="Error mapping: the table" data-stage="7" data-min="4"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Error Mapping</span><span class="src">Lab PDF p. 12</span></div><h2 class="t" style="font-size:58px">Map your mistakes.</h2></div><button class="timer" data-sec="180"></button></div>
+  <table class="em step tap" style="display:table"><thead><tr><th style="width:12%">Question</th><th style="width:14%">My answer</th><th style="width:12%">Correct</th><th>Error type</th><th style="width:30%">Recovery strategy</th></tr></thead>
+    <tbody><tr class="ex"><td><span>Q3</span></td><td><span>B</span></td><td><span>D</span></td><td><span>Lost after the second turn</span></td><td><span>Re-anchor at the bridge</span></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+  <div class="band" style="font-size:32px">Choose your 3 most important mistakes from Practices 1–4.</div></div>
+  <aside class="nt">TIME 103:00–107:00 (4 minutes; slides 27–29 = 12 minutes)
+DO Reveal the example row (Space). Talk it through: "Q3: I wrote B, the answer was D. I lost the route after the second turn. Next time I re-anchor at the bridge." This row is a model, not from today's keys. Then students fill three rows on the worksheet (3-minute timer).
+PATTERN Individual.
+ICQ "Is 'I didn't listen carefully' an error type?" (No. Choose a type from the next slide.)
+PROBLEM Students have no correct answers because keys were missing. FIX Use the answers you confirmed in class from your ISE key.</aside>
+</section>
+
+<!-- 28 ERROR TYPES + REPLAY MOST-MISSED -->
+<section class="slide cream" data-label="Error types and recovery" data-stage="7" data-min="4"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Error Mapping</span></div><h2 class="t" style="font-size:58px">Five error types. Five fixes.</h2></div></div>
+  <div class="types">
+    <button class="card step tap"><h3>Orientation</h3><span class="hid">Ask which way the speaker faces. Turn the map if you need to.</span></button>
+    <button class="card step tap"><h3>Lost sequence</h3><span class="hid">Go back to the last place you were sure of. Re-anchor.</span></button>
+    <button class="card step tap"><h3>Nearby locations</h3><span class="hid">Wait for the relative-position word before you write.</span></button>
+    <button class="card step tap"><h3>Missed starting point</h3><span class="hid">Find the start before you listen: "begin at / start from".</span></button>
+    <button class="card step tap"><h3>Missed relative words</h3><span class="hid">Listen for opposite · next to · between · just past.</span></button>
+  </div>
+  <div class="pr" style="grid-template-columns:1fr 1fr;flex:1">
+    <div class="band" style="display:flex;align-items:center;font-size:40px">Replay the two most-missed questions.</div>
+    <div class="card" style="display:flex;align-items:center;justify-content:space-around;font-size:44px;font-weight:800">Q <span class="score"><span class="box"></span></span> Q <span class="score"><span class="box"></span></span></div>
+  </div></div>
+  <aside class="nt">TIME 107:00–111:00 (4 minutes)
+DO Reveal the five types and fixes (Space). Students write a type and a fix in each table row. Then hands up: which questions did most students miss? Write the two numbers in the boxes and replay those two segments once.
+PATTERN Whole class, then individual.
+CCQ "You heard 'opposite' but chose the place next to it. Which type?" (Missed relative words / nearby locations.) "You started at the car park, but the speaker started at the bridge?" (Missed starting point.)
+SOURCE Error types from the plan; the lab PDF p. 12 lists the same family (left/right, wrong nearby location, wrong anchor, lost sequence, missed relative-position word).</aside>
+</section>
+
+<!-- 29 PAIR TRACE + EVIDENCE -->
+<section class="slide" data-label="Error mapping: trace and evidence" data-stage="7" data-min="4"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Error Mapping · Pairs</span></div><h2 class="t" style="font-size:58px">One traces. One finds the evidence.</h2></div><button class="timer" data-sec="120"></button></div>
+  <div class="roles">
+    <div class="card"><h3><span class="disc">A</span>Tracer</h3><p>Trace the route on the map with a pencil. Say each move aloud: "Start … turn … opposite …"</p></div>
+    <div class="card"><h3><span class="disc">B</span>Evidence finder</h3><p>Listen for the exact words that prove the answer. Say "Stop!" and repeat the words.</p></div>
+  </div>
+  <div class="band" style="font-size:40px">After one question: swap roles.</div></div>
+  <aside class="nt">TIME 111:00–115:00 (4 minutes)
+DO Use the two most-missed questions. Replay question 1: A traces, B finds the spoken evidence (2-minute timer). Swap for question 2.
+PATTERN Pairs (two pairs with 4 students).
+ICQ "Who holds the pencil first?" (A.) "What does B listen for?" (The exact words.)
+EXPECT B gives a phrase such as "just past the …" or "opposite the …".
+PROBLEM B paraphrases. FIX "The speaker's words, not yours." Replay the segment once more.</aside>
+</section>
+
+<!-- 30 REFLECTION + HOMEWORK -->
+<section class="slide cream" data-label="Exit ticket and homework" data-stage="8" data-min="5"><div class="fr">
+  <div class="head"><div><div class="tags"><span class="tag">Exit ticket</span></div><h2 class="t" style="font-size:58px">Before you go</h2></div><button class="timer" data-sec="120"></button></div>
+  <div class="ex2">
+    <div class="ql">
+      <button class="card tap"><span class="disc">1</span>Today I discovered that I often miss ___.</button>
+      <button class="card tap"><span class="disc">2</span>The strategy that helped me most was ___.</button>
+      <button class="card tap"><span class="disc">3</span>In my next listening test, I will ___.</button>
+    </div>
+    <div class="hw"><h3>Homework</h3>
+      <p><b>1</b>Redo one map from today.</p>
+      <p><b>2</b>Listen once.</p>
+      <p><b>3</b>Review in segments.</p>
+      <p><b>4</b>Draw the route.</p>
+      <p><b>5</b>Record five direction expressions.</p>
+      <p><b>6</b>Write a three-sentence error reflection.</p></div>
+  </div></div>
+  <aside class="nt">TIME 115:00–120:00 (5 minutes)
+DO 2 minutes (T) to complete the three sentences on the worksheet (Lab Report, PDF p. 12). Each student reads one sentence aloud. Then go through the homework.
+PATTERN Individual, then round the group.
+ICQ "How many times do you listen first?" (Once.) "How many expressions do you record?" (Five.)
+HOMEWORK Redo one map, listen once, review in segments, draw the route, record five expressions, add a three-sentence error reflection. Students choose the practice with their lowest score.
+CLOSE "Can you follow directions without getting lost?" One-word answer from each student.</aside>
+</section>
+
+</main></div>
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls"><button id="prev" aria-label="Previous slide">‹</button><span id="count"></span><button id="next" aria-label="Next slide">›</button><button id="notesBtn">Notes</button><button id="presBtn">Notes window</button></div>
+<div class="notes" id="notes" hidden><div id="notesText"></div><p class="help">Space or clicker: next reveal, then next slide · ← → slides · 1–9 reveal · T timer · R reset slide · N notes · P notes window · F full screen</p></div>
+
+<script>
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var TIMER_ICO='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/></svg>';
+
+/* === CONTENT: lesson stages (minutes) === */
+var STAGES=[['Opening + Human GPS','0–10'],['Diagnostic · Practice 1','10–22'],['Direction Signal Detective','22–37'],['Direction Chain Training','37–52'],['Guided listening · Practice 2','52–72'],['Transfer · Practice 3','72–88'],['Performance trial · Practice 4','88–103'],['Error mapping','103–115'],['Reflection + homework','115–120']];
+
+/* === BUILD: 5x5 direction grids. Point (x,y) -> (350+130x, 350-130y) === */
+function P(x,y){return (350+130*x)+' '+(350-130*y)}
+var ROUTES={A:{face:0,pts:[[0,0],[0,1],[2,1],[2,2]]},B:{face:180,pts:[[0,0],[0,-1],[2,-1],[2,-2]]}};
+$$('[data-grid]').forEach(function(g){
+  var k=g.dataset.grid,o='<svg viewBox="0 0 700 700" aria-hidden="true">';
+  for(var i=-2;i<=2;i++){o+='<path class="gl" d="M'+P(-2,i)+'L'+P(2,i)+'M'+P(i,-2)+'L'+P(i,2)+'"/>'}
+  for(var x=-2;x<=2;x++)for(var y=-2;y<=2;y++)o+='<circle class="gd" cx="'+(350+130*x)+'" cy="'+(350-130*y)+'" r="7"/>';
+  o+='<text class="gt" x="350" y="36" text-anchor="middle">N</text><text class="gt" x="350" y="688" text-anchor="middle">S</text><text class="gt" x="676" y="358" text-anchor="middle">E</text><text class="gt" x="24" y="358" text-anchor="middle">W</text>';
+  o+='<text class="gt" x="316" y="410" font-size="22" text-anchor="end">(0, 0)</text>';
+  var r=ROUTES[k];
+  if(r){var p=r.pts;
+    o+='<path class="seg s1" d="M'+P(p[0][0],p[0][1])+'L'+P(p[1][0],p[1][1])+'"/><path class="seg s3" d="M'+P(p[1][0],p[1][1])+'L'+P(p[2][0],p[2][1])+'"/><path class="seg s5" d="M'+P(p[2][0],p[2][1])+'L'+P(p[3][0],p[3][1])+'"/>';
+    o+='<g class="endp"><circle cx="'+(350+130*p[3][0])+'" cy="'+(350-130*p[3][1])+'" r="30" fill="#F6CC16" stroke="#1E201F" stroke-width="6"/></g>';
+    o+='<g transform="translate(350 350) rotate('+r.face+')"><circle r="30" fill="#1E201F"/><path d="M0-22 14 8H-14z" fill="#F6CC16"/></g>';
+  } else o+='<circle cx="350" cy="350" r="18" fill="#1E201F"/>';
+  g.innerHTML=o+'</svg>';
+});
+$$('.timer').forEach(function(t){t.innerHTML=TIMER_ICO+'<span></span>';t.setAttribute('aria-label','Start or pause timer')});
+
+/* === DECK ENGINE (same as the ISE critical-thinking decks) === */
+(function(){
+  var stage=$('#stage'),slides=$$('.slide'),cur=0,pw=null,notes=$('#notes');
+  function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate('+(innerWidth-1920*k)/2+'px,'+(innerHeight-1080*k)/2+'px) scale('+k+')'}
+  addEventListener('resize',fit);fit();
+  function noteHTML(i){return $('.nt',slides[i]).textContent.split('\n').map(function(l){return '<p>'+esc(l).replace(/^([A-Z][A-Z0-9]+(?: [A-Z]{2,})*)(?= )/,'<strong>$1</strong>')+'</p>'}).join('')}
+  function pres(){
+    if(!pw||pw.closed)return;
+    var s=slides[cur],nx=slides[cur+1];
+    pw.document.body.innerHTML='<style>body{font:17px/1.55 system-ui,sans-serif;margin:24px;color:#1E201F;background:#FFFBEA}h1{font-size:23px;margin:16px 0 2px}.n{background:#fff;border-radius:14px;padding:16px 20px;margin:14px 0}.n p{margin:0 0 8px}button{font:700 15px system-ui;border:0;border-radius:999px;padding:10px 20px;margin-right:8px;background:#F6CC16;cursor:pointer}td{padding:4px 12px 4px 8px;font-size:14px}.c td{background:#FBE27A;font-weight:700}</style><button id="pp">‹ Back</button><button id="pr">Next reveal / slide ›</button><h1>'+(cur+1)+' / '+slides.length+' · '+esc(s.dataset.label)+'</h1><div>Next: '+(nx?esc(nx.dataset.label):'end')+'</div><div class="n">'+noteHTML(cur)+'</div><table>'+STAGES.map(function(x,i){return '<tr'+(i==s.dataset.stage?' class="c"':'')+'><td>'+x[1]+'</td><td>'+x[0]+'</td></tr>'}).join('')+'</table>';
+    pw.document.getElementById('pp').onclick=function(){show(cur-1)};
+    pw.document.getElementById('pr').onclick=forward;
+  }
+  function openPres(){pw=window.open('','lab7presenter','width=760,height=900');if(pw){pw.document.title='Teacher notes · Listening Lab 7';pres()}}
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement)document.activeElement.blur();
+    $$('.timer.run',slides[cur]).forEach(function(t){t.toggle()});
+    slides[cur].classList.remove('active');cur=i;var s=slides[cur];s.classList.add('active');
+    $('#count').textContent=(cur+1)+' / '+slides.length;$('#progress').style.width=(cur+1)/slides.length*100+'%';
+    $('#notesText').innerHTML='<p><strong>'+(cur+1)+' · '+esc(s.dataset.label)+'</strong></p>'+noteHTML(cur);pres();
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+  function toggle(el,f){var o=typeof f==='boolean'?f:!el.classList.contains('open');el.classList.toggle('open',o);el.setAttribute('aria-expanded',o)}
+  function forward(){var n=$('.step:not(.open)',slides[cur]);if(n)toggle(n,true);else show(cur+1)}
+  $$('.tap').forEach(function(el){el.setAttribute('aria-expanded','false');el.addEventListener('click',function(){toggle(el)})});
+  $$('.timer').forEach(function(t){
+    var lab=t.lastElementChild,total=+t.dataset.sec,end;
+    function paint(){lab.textContent=Math.floor(t.left/60)+':'+('0'+t.left%60).slice(-2)}
+    function stop(){clearInterval(t.iv);t.iv=null;t.classList.remove('run')}
+    t.reset=function(){stop();t.left=total;t.classList.remove('done');paint()};
+    t.toggle=function(){if(t.iv){stop();return}if(t.left<=0)t.reset();end=Date.now()+t.left*1000;t.classList.add('run');
+      t.iv=setInterval(function(){t.left=Math.max(0,Math.ceil((end-Date.now())/1000));paint();if(!t.left){stop();t.classList.add('done')}},250)};
+    t.reset();t.onclick=function(e){e.stopPropagation();t.toggle()};
+  });
+  function reset(s){$$('.tap',s).forEach(function(e){toggle(e,false)});$$('.timer',s).forEach(function(t){t.reset()})}
+  /* T starts the first timer that is not finished (slides with two or three timers run them in order) */
+  function nextTimer(s){var ts=$$('.timer',s),r=ts.filter(function(t){return t.iv})[0];if(r)return r;return ts.filter(function(t){return t.left>0&&t.left<+t.dataset.sec})[0]||ts.filter(function(t){return !t.classList.contains('done')})[0]||ts[0]}
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key,l=k.toLowerCase(),s=slides[cur];
+    if(k===' '||k==='PageDown'){e.preventDefault();forward()}
+    else if(k==='ArrowRight')show(cur+1);
+    else if(k==='ArrowLeft'||k==='PageUp')show(cur-1);
+    else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=$$('.tap',s)[k-1];if(t)t.click()}
+    else if(l==='r')reset(s);
+    else if(l==='t'){var m=nextTimer(s);if(m)m.toggle()}
+    else if(l==='n')notes.hidden=!notes.hidden;
+    else if(l==='p')openPres();
+    else if(l==='f'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  });
+  $('#prev').onclick=function(){show(cur-1)};$('#next').onclick=function(){show(cur+1)};
+  $('#notesBtn').onclick=function(){notes.hidden=!notes.hidden};$('#presBtn').onclick=openPres;
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)show(cur+(d<0?1:-1));sx=null});
+  var c=$('#controls'),idle;function wake(){c.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){c.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);wake();
+  var h=parseInt(location.hash.slice(1),10);show(h>0?h-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>

@@ -56,6 +56,7 @@ Lessons today:
 `ielts/boost/reading/zone-06` (Writer's opinion & inference),
 `ielts/boost/reading/zone-07` (The Fragments Zone),
 `ielts/boost/listening/lab-06` (Micro-decoding & number accuracy),
+`ielts/boost/listening/lab-07` (Map listening),
 `ielts/basic/writing/lesson-02` (Word forms),
 `ielts/basic/writing/lesson-03` (Subject–verb agreement) and
 `ielts/basic/reading/lesson-05` (Summary completion).

@@ -1,0 +1,41 @@
+{
+  "lesson": {
+    "number": "L7",
+    "title": "Map *listening*",
+    "subtitle": "Anchor, trace, locate, verify: follow directions without getting lost",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "sorting", "quiz"],
+  "settings": { "flashcards": { "mixed": true } },
+  "vocab": [
+    { "word": "start from", "meaning_vi": "bắt đầu từ", "definition_en": "Tells you the starting point on the map. /stɑːt frɒm/", "example": "Let's start from the main entrance." },
+    { "word": "head towards", "meaning_vi": "đi về phía", "definition_en": "Move in the direction of a place. /hed təˈwɔːdz/", "example": "Head towards the fountain." },
+    { "word": "follow the path", "meaning_vi": "đi theo con đường", "definition_en": "Walk along a path without leaving it. /ˈfɒləʊ ðə pɑːθ/", "example": "Follow the path along the river." },
+    { "word": "take the second turning", "meaning_vi": "rẽ vào lối rẽ thứ hai", "definition_en": "Turn into the second road or path you reach. /teɪk ðə ˈsekənd ˈtɜːnɪŋ/", "example": "Take the second turning on the left." },
+    { "word": "opposite", "meaning_vi": "đối diện", "definition_en": "On the other side, facing something. /ˈɒpəzɪt/", "example": "The café is opposite the playground." },
+    { "word": "between", "meaning_vi": "ở giữa", "definition_en": "With one place on each side. /bɪˈtwiːn/", "example": "The gift shop is between the café and the car park." },
+    { "word": "just past", "meaning_vi": "vừa đi qua (một đoạn ngắn)", "definition_en": "A short distance after a landmark. /dʒʌst pɑːst/", "example": "Just past the fountain, turn right." },
+    { "word": "at the end of", "meaning_vi": "ở cuối", "definition_en": "At the last point of a path or corridor. /ət ði end əv/", "example": "The toilets are at the end of the corridor." },
+    { "word": "you'll find", "meaning_vi": "bạn sẽ thấy", "definition_en": "Tells you the arrival point: the answer is coming. /juːl faɪnd/", "example": "You'll find the bicycle hire next to the bridge." }
+  ],
+  "sorting": [
+    { "prompt": "Which signal is it?", "groups": {
+      "Start": ["start from", "begin at", "we're starting at"],
+      "Move or turn": ["head towards", "follow the path", "go along", "turn left", "take the second turning"],
+      "Relative position": ["opposite", "next to", "between", "just past"],
+      "Arrival": ["you'll find", "it's located", "you'll see"]
+    } }
+  ],
+  "questions": [
+    { "prompt": "You are facing south. The speaker says \"turn left\". Which way do you go on the map?", "options": ["East", "West", "North", "South"], "answer": "East", "explanation": "Facing south, your left is east." },
+    { "prompt": "Start at (0, 0) facing north. Forward 1, turn right, forward 2, turn left, forward 1. Where do you end?", "options": ["(2, 2)", "(−2, 2)", "(2, 1)", "(1, 2)"], "answer": "(2, 2)", "explanation": "(0,1), then east to (2,1), then north to (2,2)." },
+    { "prompt": "Start at (0, 0) facing south. Forward 1, turn left, forward 2, turn right, forward 1. Where do you end?", "options": ["(2, −2)", "(−2, −2)", "(−2, 2)", "(2, −1)"], "answer": "(2, −2)", "explanation": "(0,−1), then left = east to (2,−1), then right = south to (2,−2)." },
+    { "prompt": "\"Just past the fountain, turn right.\" Where do you turn?", "options": ["A short distance after the fountain", "Before the fountain", "At the far end of the park", "Opposite the fountain"], "answer": 0 },
+    { "prompt": "You lose the route in the middle of a map task. What should you do?", "options": ["Go back to the last landmark you were sure of", "Stop listening and guess at the end", "Start again from the beginning", "Choose the letter nearest the entrance"], "answer": 0, "explanation": "Re-anchor at the last place you were sure of and continue." },
+    { "prompt": "Two letters are next to each other. Which words help you choose?", "options": ["Relative-position words like opposite, next to, between", "Numbers and dates", "The speaker's name", "The title of the map"], "answer": 0 }
+  ]
+}

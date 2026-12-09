@@ -27,6 +27,7 @@ no build step, no framework, nothing to install to use it.
 | [`Lesson 16 - Neighbours/`](<Lesson 16 - Neighbours/>) | IELTS Speaking deck for Lesson 16 (Parts 1–3, pronunciation focus, B2, 120 min, 37 slides). Edit `index.html` (photos in `img/`, credits in `CREDITS.md`), then run `python3 "Lesson 16 - Neighbours/_build/build.py"` to rebuild the hub copy. Teacher notes: N; presenter window: P; lesson map: M. |
 | [`Lesson 02 - What Should We Do/`](<Lesson 02 - What Should We Do/>) | Class deck for Intermediate · KB Lesson 02 (A2–B1 adults, up to 4, 60 min, 14 slides): week reflection, textbook dialogue and matching, Weekend Planner, compromise challenge. Edit `_build/index.src.html`, then run `python3 "Lesson 02 - What Should We Do/_build/build.py"`: it writes `index.html` and the hub copy, each one file that works offline. Notes: N; notes window: P. Sources: `CREDITS.md`. |
 | [`Lesson 04 - This Is My Favorite Song/`](<Lesson 04 - This Is My Favorite Song/>) | Class deck for Pre-intermediate · KB Lesson 04 (up to 4 students, 60 min, 28 slides): likes and dislikes, eight adjectives, Housewarming Party Challenge. Edit `_build/index.src.html`, then run `python3 "Lesson 04 - This Is My Favorite Song/_build/build.py"`: it writes `index.html` and the hub copy, each one file that works offline. Notes: N; notes window: P. Picture sources: `CREDITS.md`. |
+| [`Lab 07 - Map Listening/`](<Lab 07 - Map Listening/>) | Class deck for IELTS Boost · Listening Lab 7 (Band 6.0+, up to 4 students, 120 min, 30 slides): Human GPS, direction signals, 5 × 5 direction chains, four map practices cropped from the ISE lab PDF (`img/`), error mapping. One `index.html`, works offline (fonts and logo in `assets/`). Copy `index.html` to `lesson-toolkit/ielts/boost/listening/lab-07/slides.html` (with `img/` and `assets/`) after editing. No audio is linked: play the ISE recordings from your own device. Notes: N; notes window: P. |
 | `.github/workflows/pages.yml` | Publishes `lesson-toolkit/` to GitHub Pages on every push to `main`. |
 
 How to add lessons, the `content.json` format, keyboard keys and settings are in
@@ -58,6 +59,7 @@ How to add lessons, the `content.json` format, keyboard keys and settings are in
 | 14 · Clothing & fashion | IELTS › Build › Speaking |
 | 15 · Holidays & time expressions | IELTS › Build › Speaking |
 | 16 · Neighbours & neighbourhoods | IELTS › Build › Speaking |
+| L7 · Map listening | IELTS › Boost › Listening |
 
 ## Put it online
 
