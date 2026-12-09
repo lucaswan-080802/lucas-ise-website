@@ -1,0 +1,59 @@
+{
+  "lesson": {
+    "number": "U10",
+    "title": "Would you like to *go out for dinner?*",
+    "subtitle": "Invite friends, accept and politely decline invitations",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "matchup", "quiz", "unjumble", "complete", "speaking"],
+  "settings": {
+    "flashcards": { "mixed": true },
+    "matchup": { "meaning": "definition_en" },
+    "speaking": { "seconds": 60, "record": true }
+  },
+
+  "vocab": [
+    { "word": "Are you doing anything tonight?", "meaning_vi": "Tối nay bạn có bận gì không?", "definition_en": "Checking if someone is free before you invite them.", "example": "Are you doing anything Saturday night?" },
+    { "word": "Would you like to…?", "meaning_vi": "Bạn có muốn… không?", "definition_en": "A polite invitation. Use the base verb after it.", "example": "Would you like to come with me?" },
+    { "word": "How about…?", "meaning_vi": "Hay là… nhé?", "definition_en": "A friendly suggestion.", "example": "How about dinner with me tonight?" },
+    { "word": "That sounds good.", "meaning_vi": "Nghe hay đó.", "definition_en": "Accepting an invitation happily.", "example": "Pizza after school? That sounds good." },
+    { "word": "That's terrific.", "meaning_vi": "Tuyệt quá!", "definition_en": "Accepting with a lot of excitement.", "example": "Tickets for the concert? That's terrific!" },
+    { "word": "I'm afraid I can't.", "meaning_vi": "Tiếc là mình không đi được.", "definition_en": "A polite way to say no.", "example": "I'm afraid I can't. I have to take care of my kids." },
+    { "word": "I have to…", "meaning_vi": "Mình phải…", "definition_en": "Giving a reason: something you must do.", "example": "I'm sorry but I can't. I have to work tonight." },
+    { "word": "Maybe some other time.", "meaning_vi": "Để dịp khác nhé.", "definition_en": "Ending a refusal kindly: we can do it later.", "example": "I'd really like to but I can't. Maybe some other time." },
+    { "word": "That's too bad.", "meaning_vi": "Tiếc quá.", "definition_en": "Saying you are sorry about bad news.", "example": "You can't come? That's too bad." }
+  ],
+
+  "questions": [
+    { "prompt": "You want to check if your friend is free tonight. What do you say?", "options": ["Are you doing anything tonight?", "That's terrific.", "Maybe some other time.", "That's too bad."], "answer": 0 },
+    { "prompt": "Your friend invites you to a movie. You want to go.", "options": ["I'm afraid I can't.", "That sounds good.", "I have to work.", "That's too bad."], "answer": 1 },
+    { "prompt": "Which invitation is correct?", "options": ["Would you like go swimming?", "Would you like to going swimming?", "Would you like to go swimming?", "Would you like going swimming?"], "answer": 2, "explanation": "Would you like to + base verb." },
+    { "prompt": "Which reply is the most polite?", "options": ["No.", "I can't.", "I'm sorry but I can't. I have to work tonight.", "No, I don't want to."], "answer": 2, "explanation": "Polite refusal + reason." },
+    { "prompt": "Which sentence is correct?", "options": ["I have to working tonight.", "I have to work tonight.", "I have work to tonight.", "I has to work tonight."], "answer": 1, "explanation": "have to + base verb." },
+    { "prompt": "Your friend can't come to your party. What do you say?", "options": ["That's terrific.", "That's a good idea.", "That's too bad. Maybe some other time.", "That sounds good."], "answer": 2 },
+    { "prompt": "In 'Let's Talk I', what are Mike and Susan going to do on Saturday night?", "options": ["Go to a baseball game.", "See a movie.", "Have dinner.", "Go for a drive."], "answer": 1 },
+    { "prompt": "In 'Let's Talk II', why can't Nancy come?", "options": ["She has to work tonight.", "She has to take care of her kids.", "She has to make some food for a Christmas party.", "She has to study for a test."], "answer": 2 }
+  ],
+
+  "sentences": [
+    { "full": "Are you doing anything Saturday night?", "gapWord": "doing" },
+    { "full": "Would you like to come with me?", "gapWord": "to" },
+    { "full": "How about dinner with me tonight?", "gapWord": "about" },
+    { "full": "That sounds good.", "gapWord": "sounds" },
+    { "full": "I'm afraid I can't.", "gapWord": "afraid" },
+    { "full": "I have to work tonight.", "gapWord": "have" },
+    { "full": "Maybe some other time.", "gapWord": "other" }
+  ],
+
+  "speakingPrompts": [
+    "Leave a *voice message* for a friend. Ask if they are free this weekend and *invite* them to an activity.",
+    "Your friend invites you to a *movie on Saturday*. Say yes and ask *where to meet*.",
+    "Your friend invites you to *go swimming*, but you are busy. Say no *politely* and give a *reason*.",
+    "Tell me about a time you *turned down an invitation*. What did you say?",
+    "Invite a friend to *pizza on Friday at 7 PM*. Suggest a *place* to meet."
+  ]
+}
