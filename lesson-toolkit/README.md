@@ -11,7 +11,7 @@ lesson-toolkit/                  the front page (index.html) is the site address
   catalog.json                   the list of courses, levels, classes and lessons: the menus are drawn from it
   communication/
     elementary/  pre-intermediate/  intermediate/  upper-intermediate/
-      kb/  vocabulary-workshop/  grammar-workshop/
+      kb/  vocabulary-workshop/  grammar-workshop/ (not Elementary)  pronunciation/ (Elementary only)
   ielts/
     basic/ (band 3.0–4.0)  build/ (4.0–5.0)  boost/ (5.0–6.0)  bloom/ (6.0–6.5+)
       reading/  listening/  speaking/  writing/
@@ -31,6 +31,7 @@ The front page is `index.html` with `shared/home.css`, `shared/home.js` the phot
 counts come from `catalog.json`. To change the colour around the page, edit `--surround` in `shared/home.css`.
 
 Lessons today:
+`communication/elementary/pronunciation/sheep-or-ship` (Sheep or ship?),
 `communication/elementary/vocabulary-workshop/lesson-08` (Taking public transport),
 `communication/elementary/vocabulary-workshop/lesson-17` (Family & friends),
 `communication/pre-intermediate/vocabulary-workshop/lesson-09` (Special events),
@@ -82,6 +83,7 @@ To move a lesson to another class, move its folder and its line in `catalog.json
 A level can give a class its own name without changing its folder: add
 `"folderTitles": { "vocabulary-workshop": "Critical thinking", "grammar-workshop": "Advanced grammar for writing" }`
 to that level in `catalog.json` (Intermediate and Upper-intermediate do this).
+A class shows at every level of its course unless it lists some: `"levels": ["elementary"]` on the folder.
 To add a level or class, add it to `catalog.json`, then make the folder with a copy of any menu page's
 `index.html` (for example `communication/elementary/kb/index.html`, which works at that depth).
 

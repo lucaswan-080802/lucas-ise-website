@@ -41,7 +41,13 @@
         },
         {
           "id": "grammar-workshop",
-          "title": "Grammar workshop"
+          "title": "Grammar workshop",
+          "levels": ["pre-intermediate", "intermediate", "upper-intermediate"]
+        },
+        {
+          "id": "pronunciation",
+          "title": "Pronunciation class",
+          "levels": ["elementary"]
         }
       ]
     },
@@ -92,6 +98,14 @@
     }
   ],
   "lessons": {
+    "communication/elementary/pronunciation": [
+      {
+        "folder": "sheep-or-ship",
+        "number": "U3",
+        "title": "Sheep or ship?",
+        "subtitle": "/iː/ and /ɪ/: hear and say the two sounds"
+      }
+    ],
     "communication/elementary/vocabulary-workshop": [
       {
         "folder": "lesson-08",

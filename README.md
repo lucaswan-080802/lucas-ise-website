@@ -28,6 +28,7 @@ no build step, no framework, nothing to install to use it.
 | [`Lesson 02 - What Should We Do/`](<Lesson 02 - What Should We Do/>) | Class deck for Intermediate · KB Lesson 02 (A2–B1 adults, up to 4, 60 min, 14 slides): week reflection, textbook dialogue and matching, Weekend Planner, compromise challenge. Edit `_build/index.src.html`, then run `python3 "Lesson 02 - What Should We Do/_build/build.py"`: it writes `index.html` and the hub copy, each one file that works offline. Notes: N; notes window: P. Sources: `CREDITS.md`. |
 | [`Lesson 04 - This Is My Favorite Song/`](<Lesson 04 - This Is My Favorite Song/>) | Class deck for Pre-intermediate · KB Lesson 04 (up to 4 students, 60 min, 28 slides): likes and dislikes, eight adjectives, Housewarming Party Challenge. Edit `_build/index.src.html`, then run `python3 "Lesson 04 - This Is My Favorite Song/_build/build.py"`: it writes `index.html` and the hub copy, each one file that works offline. Notes: N; notes window: P. Picture sources: `CREDITS.md`. |
 | [`Lab 07 - Map Listening/`](<Lab 07 - Map Listening/>) | Class deck for IELTS Boost · Listening Lab 7 (Band 6.0+, up to 4 students, 120 min, 30 slides): Human GPS, direction signals, 5 × 5 direction chains, four map practices cropped from the ISE lab PDF (`img/`), error mapping. One `index.html`, works offline (fonts and logo in `assets/`). Copy `index.html` to `lesson-toolkit/ielts/boost/listening/lab-07/slides.html` (with `img/` and `assets/`) after editing. No audio is linked: play the ISE recordings from your own device. Notes: N; notes window: P. |
+| [`Pronunciation - Sheep or Ship/`](<Pronunciation - Sheep or Ship/>) | Pronunciation workshop deck, /iː/ vs. /ɪ/ (A1–A2 adults, up to 10, 60 min, 16 slides): mouth diagrams, five textbook minimal pairs, Sound Detective, Word Pile Challenge, Bingo, Picture Messenger; `word-cards.pdf` (two sets). Edit `_build/index.src.html`, then run `python3 "Pronunciation - Sheep or Ship/_build/build.py"`: it writes `index.html` and the hub copy, each one file that works offline. Notes: N; notes window: P. Sources: `CREDITS.md`. |
 | `.github/workflows/pages.yml` | Publishes `lesson-toolkit/` to GitHub Pages on every push to `main`. |
 
 How to add lessons, the `content.json` format, keyboard keys and settings are in
@@ -37,6 +38,7 @@ How to add lessons, the `content.json` format, keyboard keys and settings are in
 
 | Lesson | Course › Level › Class |
 | --- | --- |
+| U3 · Sheep or ship? | Communication › Elementary › Pronunciation class |
 | 08 · Taking public transport | Communication › Elementary › Vocabulary workshop |
 | 09 · Special events | Communication › Pre-intermediate › Vocabulary workshop |
 | 02 · What should we do? | Communication › Intermediate › KB |

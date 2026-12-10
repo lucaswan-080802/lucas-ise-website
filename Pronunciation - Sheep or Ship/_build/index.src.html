@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>/iː/ vs. /ɪ/: Sheep or Ship? · ISE Pronunciation Workshop</title>
+<!-- ISE English Pronunciation Workshop · A1–A2 adults · max 10 · 60 min.
+     Edit this file (_build/index.src.html), then run: python3 "Pronunciation - Sheep or Ship/_build/build.py"
+     Colour code (requested for this deck): blue = /iː/, orange = /ɪ/. Nothing else uses these two colours.
+     Badges: "Textbook" = from the supplied textbook screenshots. "Teacher-created" = added for this class. -->
+<style>
+@font-face{font-family:"BVP";font-weight:500;src:url(assets/BeVietnamPro-Medium.ttf)}
+@font-face{font-family:"BVP";font-weight:700;src:url(assets/BeVietnamPro-Bold.ttf)}
+@font-face{font-family:"BVP";font-weight:800;src:url(assets/BeVietnamPro-ExtraBold.ttf)}
+@font-face{font-family:"IPA";font-weight:500;src:url(assets/ipa-500.ttf)}
+@font-face{font-family:"IPA";font-weight:700 800;src:url(assets/ipa-800.ttf)}
+
+:root{
+  --a:#1D5FD1;--a-soft:#E9F0FD;--b:#D9650B;--b-dark:#A84C05;--b-soft:#FDEEE0;
+  --ink:#1E201F;--g50:#F4F5F5;--g100:#EAECEB;--g200:#DCDEDD;--g700:#454847;--cream:#FFFBEA;
+  --font:"BVP",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ipa:"IPA","Charis SIL","Doulos SIL",system-ui,sans-serif;
+  --stage-bg:#1E201F;--slide-bg:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* === FIXED 16:9 STAGE (viewport-base) === */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,svg{max-width:100%;max-height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* === SHARED === */
+body{font-family:var(--font);color:var(--ink);font-weight:500}
+b,strong{font-weight:800}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:5px solid var(--ink);outline-offset:3px}
+.ipa{font-family:var(--ipa);font-weight:800;white-space:nowrap}
+.A{color:var(--a)} .B{color:var(--b-dark)}
+.fr{position:absolute;inset:0;padding:40px 80px 48px;display:flex;flex-direction:column;gap:24px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex:none;border-bottom:3px solid var(--g100);padding-bottom:18px}
+.tag{display:inline-block;font-size:26px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:var(--ink);color:#fff;border-radius:999px;padding:5px 22px;margin-bottom:10px}
+h2{font-size:66px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+h2 .ipa{letter-spacing:0}
+.badges{display:flex;gap:14px;align-items:center;flex:none;padding-bottom:6px}
+.src{font-size:26px;font-weight:700;border-radius:999px;padding:7px 22px;border:3px solid var(--g200);white-space:nowrap}
+.src.book{background:var(--ink);border-color:var(--ink);color:#fff}
+.lead{font-size:40px;font-weight:700;line-height:1.35;flex:none}
+.grow{flex:1;min-height:0}
+.card{background:#fff;border:3px solid var(--g100);border-radius:30px;box-shadow:0 10px 26px rgba(30,32,31,.07);min-height:0;min-width:0}
+.card.a{border-color:var(--a)} .card.b{border-color:var(--b)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;background:#fff;border:3px solid var(--g200);border-radius:999px;padding:8px 26px;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.timer{font-size:38px;font-weight:800;background:var(--ink);color:#fff;border-radius:999px;padding:4px 30px;font-variant-numeric:tabular-nums;min-width:170px}
+.timer.done{background:#D2483B}
+.r{visibility:hidden}
+.r.on{visibility:visible;animation:rise .28s cubic-bezier(.16,.84,.44,1)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.band{background:var(--g50);border-radius:26px;padding:16px 34px;font-size:38px;font-weight:700;line-height:1.35;flex:none;text-align:center}
+.pic{display:block;width:100%;height:100%;object-fit:contain;min-height:0}
+.frame{background:#FAEBDA;border-radius:26px;padding:12px;min-height:0;min-width:0;overflow:hidden;display:flex}
+.n{display:none}
+
+/* === 1 COVER === */
+.cover{--slide-bg:var(--cream)}
+.cover .logo{position:absolute;left:80px;top:44px;height:84px}
+.cover .ws{position:absolute;right:80px;top:60px;font-size:30px;font-weight:700;color:var(--g700)}
+.cover h1{position:absolute;left:80px;top:152px;font-size:118px;line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.cover .vs{position:absolute;left:84px;top:296px;font-size:60px}
+.cover .q{position:absolute;right:80px;top:296px;font-size:50px;font-weight:800;background:var(--ink);color:#fff;border-radius:999px;padding:6px 40px}
+.cover .ph{position:absolute;top:410px;width:870px;height:430px;border-radius:30px;overflow:hidden;border:10px solid var(--a)}
+.cover .ph.two{border-color:var(--b)}
+.cover .ph img{width:100%;height:100%;object-fit:cover;max-width:none;max-height:none}
+.cover .ph>span{position:absolute;left:0;bottom:0;background:var(--a);color:#fff;font-size:46px;font-weight:800;padding:6px 30px;border-radius:0 24px 0 0}
+.cover .ph.two>span{background:var(--b-dark)}
+.cover ol{position:absolute;left:80px;top:872px;width:1760px;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:o}
+.cover li{counter-increment:o;background:#fff;border-radius:26px;padding:16px 22px;font-size:31px;font-weight:700;line-height:1.35;height:160px}
+.cover li::before{content:counter(o);display:block;font-size:30px;font-weight:800;color:var(--g700)}
+
+/* === 2 HANDS === */
+.hands{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.hands .card{display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:12px 20px 18px}
+.hands .big{font-size:110px;line-height:1.2}
+.hands svg{width:100%;height:100%}
+.hands p{font-size:40px;font-weight:800}
+.words{display:grid;grid-template-columns:repeat(8,1fr);gap:14px;flex:none}
+.words div{height:100px;border-radius:22px;background:var(--g50);display:grid;place-items:center;font-size:44px;font-weight:800}
+.words span.A,.words span.B{display:block}
+.words div .r.on.A{color:var(--a)}
+
+/* === 3, 4 HOW TO MAKE === */
+.make{display:grid;grid-template-columns:600px 690px 1fr;grid-template-rows:minmax(0,1fr) auto;gap:24px}
+.make .card{display:flex;flex-direction:column;align-items:center;padding:14px}
+.make .card h3,.mini h3{font-size:30px;font-weight:800}
+.make .card svg{width:100%;flex:1;min-height:0}
+.steps{list-style:none;display:grid;gap:18px;align-content:stretch;grid-auto-rows:1fr}
+.steps li{display:flex;align-items:center;gap:20px;border-radius:24px;padding:10px 24px;font-size:35px;font-weight:700;line-height:1.35;background:var(--a-soft)}
+.steps li b{width:58px;height:58px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font-size:30px;flex:none}
+.bside .steps li{background:var(--b-soft)} .bside .steps li b{background:var(--b-dark)}
+.ex{grid-column:1/-1;display:flex;gap:20px;align-items:center}
+.ex>span:first-child{font-size:32px;font-weight:700}
+.ex .w{font-size:52px;font-weight:800;border:4px solid var(--a);color:var(--a);border-radius:999px;padding:2px 44px}
+.bside .ex .w{border-color:var(--b);color:var(--b-dark)}
+.ex .key{margin-left:auto;font-size:28px;font-weight:700;color:var(--g700)}
+.make4{grid-template-columns:600px 660px 1fr;grid-template-rows:minmax(0,1fr) 322px auto;gap:18px 24px}
+.make4 .steps{grid-column:3;grid-row:1/3}
+.make4 .book{grid-column:1/3;display:flex;align-items:center;justify-content:center;border:3px solid var(--g200);border-radius:24px;overflow:hidden;min-height:0}
+.make4 .book img{height:100%;object-fit:contain}
+
+/* === 5 COMPARE === */
+.cmp{display:grid;grid-template-columns:1fr 520px;gap:30px}
+table{border-collapse:separate;border-spacing:0 8px;width:100%;height:100%;table-layout:fixed}
+th,td{font-size:32px;line-height:1.3;text-align:center;padding:4px 12px;font-weight:700}
+th[scope=row]{text-align:left;width:220px;font-weight:800}
+thead th{vertical-align:bottom;font-weight:800}
+thead .ipa{font-size:52px;display:block;line-height:1.2}
+thead .d{display:flex;flex-direction:column;align-items:center;height:370px}
+thead .d svg{width:100%;height:50%}
+tbody td:nth-of-type(1){background:var(--a-soft);border-radius:18px}
+tbody td:nth-of-type(2){background:var(--b-soft);border-radius:18px;border-left:12px solid #fff}
+.side{display:flex;flex-direction:column;gap:18px;justify-content:center;min-height:0}
+.side img{border:3px solid var(--g200);border-radius:22px}
+.side p{font-size:28px;font-weight:700;line-height:1.4}
+
+/* === 6–8 MINIMAL PAIRS === */
+.phead{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:none}
+.phead div{text-align:center;font-size:48px;border-radius:999px;color:#fff;background:var(--a);line-height:1.3;padding:2px}
+.phead div+div{background:var(--b-dark)}
+.pairs{display:grid;gap:22px;grid-auto-rows:minmax(0,1fr)}
+.pair{display:grid;grid-template-columns:1fr 290px 290px 1fr;gap:20px;min-height:0}
+.pair .frame{border:7px solid var(--a)} .pair .frame.two{border-color:var(--b)}
+.word{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:26px;background:var(--a-soft);color:var(--a)}
+.word.two{background:var(--b-soft);color:var(--b-dark)}
+.word .r{text-align:center}
+.word strong{display:block;font-size:90px;line-height:1.2}
+.word .ipa{font-size:42px}
+.solo{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) 220px;gap:20px 40px}
+.solo .frame{border:8px solid var(--a)} .solo .frame.two{border-color:var(--b)}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;flex:none}
+.how div{background:var(--g50);border-radius:22px;padding:12px 22px;font-size:30px;font-weight:700;line-height:1.35}
+.how b{margin-right:12px}
+
+/* === 9 DETECTIVE === */
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.sig>div{border-radius:34px;display:flex;align-items:center;justify-content:center;gap:60px;background:var(--a-soft);color:var(--a)}
+.sig>div+div{background:var(--b-soft);color:var(--b-dark)}
+.sig svg{height:300px;width:220px}
+.sig strong{font-size:230px;line-height:1}
+.sig .ipa{font-size:130px}
+.items{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;flex:none}
+.items div{height:150px;border-radius:24px;border:3px solid var(--g200);display:grid;grid-template-columns:80px 1fr;align-items:center}
+.items i{font-style:normal;font-size:34px;font-weight:800;text-align:center;color:var(--g700)}
+.items span{font-size:46px;font-weight:800;line-height:1.2}
+.items span small{display:block;font-size:30px}
+
+/* === 10 WORD PILE === */
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:none}
+.rules div{background:var(--g50);border-radius:20px;padding:10px 20px;font-size:29px;font-weight:700}
+.rules b{margin-right:10px}
+.sort{display:grid;grid-template-columns:520px 1fr 520px;gap:22px}
+.zone,.pile{border-radius:30px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px;min-height:0}
+.zone{border:6px dashed var(--a);background:var(--a-soft);cursor:pointer}
+.zone.b2{border-color:var(--b);background:var(--b-soft)}
+.zone h3{font-size:76px;line-height:1.15}
+.pile{border:3px solid var(--g200)}
+.pile h3,.team{font-size:28px;font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;align-content:start}
+.pile .cards{grid-template-columns:repeat(4,1fr);gap:14px;flex:1;align-content:center}
+.wc{height:70px;border-radius:16px;background:#fff;border:3px solid var(--ink);font-size:34px;font-weight:800;box-shadow:0 5px 0 rgba(30,32,31,.18)}
+.pile .wc{height:80px;font-size:38px;transform:rotate(var(--t))}
+.wc[aria-pressed=true]{background:var(--ink);color:#fff}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex:none}
+.score{white-space:nowrap;display:flex;align-items:center;gap:12px;font-size:32px;font-weight:800}
+.score output{min-width:70px;text-align:center;font-size:44px}
+
+/* === 11, 12 CARD GRID === */
+.grid24{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);gap:0}
+.grid24 div{border:2px dashed #747675;display:grid;place-items:center;font-size:70px;font-weight:800;background:#fff}
+.key2{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.key2>div{border-radius:30px;background:var(--a-soft);padding:18px 24px 24px;display:flex;flex-direction:column;gap:16px;border:5px solid var(--a)}
+.key2>div+div{background:var(--b-soft);border-color:var(--b)}
+.key2 h3{text-align:center;font-size:76px;line-height:1.2}
+.key2 ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:14px;flex:1}
+.key2 li{background:#fff;border-radius:18px;display:grid;place-items:center;font-size:52px;font-weight:800}
+
+/* === 13 BINGO === */
+.bingo{display:grid;grid-template-columns:900px 1fr;gap:36px}
+.bcard{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);border:6px solid var(--ink);border-radius:30px;overflow:hidden}
+.bcard div{border:3px solid var(--ink)}
+.bank{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bank span{background:var(--g50);border-radius:16px;display:grid;place-items:center;font-size:40px;font-weight:800}
+
+/* === 14 MESSENGER === */
+.ten{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto;gap:12px 16px}
+.ten .frame{border:3px solid var(--g200);padding:8px}
+.ten p{font-size:31px;font-weight:700;line-height:1.35;background:var(--g50);border-radius:18px;padding:10px 14px;text-align:center}
+.repair{display:flex;gap:18px;flex:none}
+.repair span{flex:1;background:var(--ink);color:#fff;border-radius:999px;font-size:34px;font-weight:700;text-align:center;padding:10px}
+
+/* === 15, 16 === */
+.exit{display:grid;gap:26px;grid-auto-rows:1fr}
+.exit button{display:flex;align-items:center;gap:40px;text-align:left;padding:10px 50px;border-radius:34px;border:4px solid var(--g200);font-size:56px;font-weight:800}
+.exit i{width:84px;height:84px;border:6px solid var(--ink);border-radius:22px;flex:none;display:grid;place-items:center;font-style:normal;font-size:60px}
+.exit button[aria-pressed=true]{background:var(--g50);border-color:var(--ink)}
+.exit button[aria-pressed=true] i::after{content:"✓"}
+.rec{list-style:none;display:grid;gap:14px;grid-auto-rows:1fr;counter-reset:s}
+.rec li{counter-increment:s;display:flex;align-items:center;gap:34px;background:var(--g50);border-radius:26px;padding:0 36px;font-size:54px;font-weight:800}
+.rec li::before{content:counter(s);width:70px;height:70px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:34px;flex:none}
+.rec u{text-decoration:none;border-bottom:9px solid transparent}
+.rec.show u.a{border-color:var(--a)} .rec.show u.b{border-color:var(--b)}
+.remind{display:flex;align-items:center;gap:30px;background:var(--ink);color:#fff;border-radius:30px;padding:20px 40px;flex:none}
+.remind p{font-size:40px;font-weight:700;line-height:1.4;flex:1}
+.remind img{height:90px;background:#fff;border-radius:18px;padding:12px 18px}
+
+/* === CHROME: controls, notes === */
+#controls{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:100;display:flex;gap:6px;align-items:center;background:rgba(30,32,31,.9);color:#fff;border-radius:999px;padding:5px 10px;font-size:14px;transition:opacity .3s;white-space:nowrap}
+#controls.idle{opacity:0;pointer-events:none}
+#controls button{color:#fff;padding:4px 9px;border-radius:999px}
+#controls button:hover{background:#454847}
+#progress{position:fixed;left:0;top:0;height:4px;background:#fff;mix-blend-mode:difference;z-index:100}
+#notes{position:fixed;right:0;top:0;bottom:0;width:min(460px,90vw);overflow:auto;background:#fff;border-left:5px solid var(--ink);padding:22px;z-index:99;font:16px/1.55 system-ui,sans-serif;white-space:pre-line}
+#notes[hidden]{display:none}
+
+/* === PRINT: the deck (one slide a page) or the word cards (?cards) === */
+#sheet{display:none}
+@page{size:1920px 1080px;margin:0}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;visibility:visible!important;opacity:1!important;break-after:page}
+  .slide:last-child{break-after:auto}
+  #controls,#notes,#progress{display:none!important}
+  .r{visibility:visible!important}
+  .card,.wc{box-shadow:none}
+}
+body.cardsheet{overflow:auto;background:#fff;height:auto}
+html.cardsheet{overflow:auto;height:auto;background:#fff}
+.cardsheet .deck-viewport,.cardsheet #controls,.cardsheet #progress,.cardsheet #notes{display:none!important}
+.cardsheet #sheet{display:block}
+.cardsheet .pg{width:277mm;height:188mm;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr) auto;break-after:page;overflow:hidden}
+.cardsheet .pg:last-child{break-after:auto}
+.cardsheet .pg div{border:1px dashed #555;display:grid;place-items:center;font-size:30pt;font-weight:800}
+.cardsheet .pg small{grid-column:1/-1;font-size:9pt;text-align:center;padding-top:2mm}
+@media print{html.cardsheet,body.cardsheet{width:auto}}
+</style>
+</head>
+<body>
+<div class="deck-viewport"><main class="deck-stage" id="stage">
+
+<!-- ====== 1 ====== -->
+<section class="slide cover active" data-label="Sheep or Ship?">
+  <img class="logo" src="assets/logo-ise-lockup.png" alt="ISE, I Study English">
+  <p class="ws">ISE English Pronunciation Workshop · A1–A2 · 60 minutes</p>
+  <h1>Sheep or Ship?</h1>
+  <p class="vs"><span class="ipa A">/iː/</span> vs. <span class="ipa B">/ɪ/</span></p>
+  <p class="q">Can you hear the difference?</p>
+  <div class="ph" style="left:80px"><img src="img/sheep.jpg" alt="Photograph of a sheep"><span><span class="ipa">/iː/</span> sheep</span></div>
+  <div class="ph two" style="left:970px"><img src="img/ship.jpg" alt="Photograph of a ship in a harbour" style="object-position:40% 60%"><span><span class="ipa">/ɪ/</span> ship</span></div>
+  <ol><li>Hear the two sounds</li><li>Move your mouth and tongue</li><li>Say five word pairs clearly</li><li>Use the words with a partner</li></ol>
+  <aside class="n">TIME 0:00–1:00 (before this: names on the board, word cards cut, two sound labels on the tables)
+SAY: “Listen. Sheep… ship. Same or different?” Say it twice. Hands up for “different”.
+Read the question and point at the four goals. Do not explain the sounds yet.
+
+LESSON OBJECTIVES (teacher): by the end students can
+• show the mouth and tongue difference between /iː/ and /ɪ/
+• hear the difference in at least 8 out of 10 words
+• say the five textbook pairs intelligibly
+• use both sounds in short exchanges
+
+PICTURE CREDITS: photos from Wikimedia Commons (see CREDITS.md). Drawings from the supplied textbook screenshots.</aside>
+</section>
+
+<!-- ====== 2 ====== -->
+<section class="slide" data-label="Long or Short?"><div class="fr">
+  <header class="head"><div><span class="tag">Hear · 4 min</span><h2>Long or Short?</h2></div><div class="badges"><span class="src">Teacher-created</span></div></header>
+  <p class="lead">Listen. Show the sound with your hands.</p>
+  <div class="hands grow">
+    <div class="card a"><span class="ipa big A">/iː/</span>
+      <svg viewBox="0 0 620 270" role="img" aria-label="A person with hands stretched far apart" fill="none" stroke="#1D5FD1" stroke-linecap="round" stroke-linejoin="round"><circle cx="310" cy="48" r="40" fill="#1D5FD1" stroke="none"/><path d="M270 112 H350 L338 260 H282 Z" fill="#1D5FD1" stroke="none"/><path d="M280 128 L180 150 L100 128" stroke-width="28"/><path d="M340 128 L440 150 L520 128" stroke-width="28"/><circle cx="84" cy="124" r="27" fill="#1D5FD1" stroke="none"/><circle cx="536" cy="124" r="27" fill="#1D5FD1" stroke="none"/><g stroke="#1E201F" stroke-width="9"><path d="M230 220 H40 M70 194 L40 220 L70 246"/><path d="M390 220 H580 M550 194 L580 220 L550 246"/></g></svg>
+      <p>Hands apart</p></div>
+    <div class="card b"><span class="ipa big B">/ɪ/</span>
+      <svg viewBox="0 0 620 270" role="img" aria-label="A person with hands close together" fill="none" stroke="#D9650B" stroke-linecap="round" stroke-linejoin="round"><circle cx="310" cy="48" r="40" fill="#D9650B" stroke="none"/><path d="M270 112 H350 L338 260 H282 Z" fill="#D9650B" stroke="none"/><path d="M276 128 L218 196 L278 176" stroke-width="28"/><path d="M344 128 L402 196 L342 176" stroke-width="28"/><circle cx="284" cy="172" r="23" fill="#FDEEE0" stroke="#A84C05" stroke-width="6"/><circle cx="336" cy="172" r="23" fill="#FDEEE0" stroke="#A84C05" stroke-width="6"/><g stroke="#1E201F" stroke-width="9"><path d="M60 172 H170 M142 146 L170 172 L142 198"/><path d="M560 172 H450 M478 146 L450 172 L478 198"/></g></svg>
+      <p>Hands close</p></div>
+  </div>
+  <div class="words">
+    <div><span class="r A">see</span></div><div><span class="r B">sit</span></div><div><span class="r A">tree</span></div><div><span class="r B">fish</span></div><div><span class="r A">green</span></div><div><span class="r B">big</span></div><div><span class="r B">milk</span></div><div><span class="r A">feet</span></div>
+  </div>
+  <p class="lead" style="text-align:center;font-size:34px">Length is only one clue. Your mouth changes too.</p>
+</div>
+  <aside class="n">TIME 1:00–5:00 · Students can stay seated.
+TEACHER WORD SEQUENCE: see → sit → tree → fish → green → big → milk → feet
+
+1 Model the two sounds alone with the gestures: /iː/ hands apart, /ɪ/ hands close.
+2 Students listen and copy.
+3 Say the sounds in random order WITHOUT gesturing; students show.
+4 Move to words. Say each word twice. Students show, THEN press → to show the word (one per press).
+
+ANSWERS: /iː/ see, tree, green, feet · /ɪ/ sit, fish, big, milk
+
+CAREFUL: do not teach “long = /iː/, short = /ɪ/” as the whole rule. Real length changes with the next sound (the /ɪ/ in “big” can be as long as the /iː/ in “feet”). The tongue and mouth make the difference.
+
+BRIDGE: “Apart from length, what changes inside your mouth?”</aside>
+</section>
+
+<!-- ====== 3 ====== -->
+<section class="slide" data-label="How to make /iː/"><div class="fr">
+  <header class="head"><div><span class="tag">Notice · 4 min</span><h2>How to make <span class="ipa A">/iː/</span></h2></div><div class="badges"><span class="src">Teacher-created</span></div></header>
+  <div class="make grow">
+    <div class="card a"><h3>From the front</h3><svg data-mouth="a" data-labels></svg></div>
+    <div class="card a"><h3>From the side · dashed: <span class="ipa">/ɪ/</span></h3><svg data-sag="a" data-labels></svg></div>
+    <ol class="steps"><li><b>1</b><span>Raise the front of your tongue.</span></li><li><b>2</b><span>Keep your jaw slightly open.</span></li><li><b>3</b><span>Spread your lips slightly.</span></li><li><b>4</b><span>Sustain the sound.</span></li></ol>
+    <div class="ex"><span>Say:</span><span class="w">sheep</span><span class="w">see</span><span class="w">green</span></div>
+  </div>
+</div>
+  <aside class="n">TIME 5:00–9:00
+1 Exaggerate once: smile a little, tongue high and forward, “eeee”.
+2 Students put a finger under the chin: the jaw hardly moves.
+3 Each step: model → whole class ×3 → individuals.
+4 Words: sheep, see, green. Mirrors or phone cameras help.
+
+CCQs
+Is the front of your tongue high or low? → High.
+Is your mouth wide open? → No, only slightly.
+
+FEEDBACK: if it sounds tense and squeaky, ask for a small smile, not a big one.</aside>
+</section>
+
+<!-- ====== 4 ====== -->
+<section class="slide bside" data-label="How to make /ɪ/"><div class="fr">
+  <header class="head"><div><span class="tag">Notice · 4 min</span><h2>How to make <span class="ipa B">/ɪ/</span></h2></div><div class="badges"><span class="src">The book writes <span class="ipa">/iy/</span> for <span class="ipa A">/iː/</span></span><span class="src book">Textbook picture</span></div></header>
+  <div class="make make4 grow">
+    <div class="card b"><h3>From the front</h3><svg data-mouth="b" data-labels></svg></div>
+    <div class="card b"><h3>From the side · dashed: <span class="ipa">/iː/</span></h3><svg data-sag="b" data-labels></svg></div>
+    <ol class="steps"><li><b>1</b><span>Lower your tongue slightly.</span></li><li><b>2</b><span>Open your jaw a little more.</span></li><li><b>3</b><span>Relax your lips.</span></li><li><b>4</b><span>Make a shorter sound.</span></li></ol>
+    <div class="book"><img src="img/book-articulation.png" alt="Textbook picture comparing the mouth for /iy/ and /ɪ/, with practice instructions"></div>
+    <div class="ex"><span>Say:</span><span class="w">ship</span><span class="w">sit</span><span class="w">fish</span></div>
+  </div>
+</div>
+  <aside class="n">TIME 9:00–13:00
+Tell students: “In this book, /iy/ is the same sound as /iː/.”
+1 Start from /iː/, then let everything relax: jaw drops a little, smile goes, tongue slides down and slightly back.
+2 Students glide slowly: iː → ɪ → iː → ɪ.
+3 Words: ship, sit, fish.
+
+CCQs
+Do you smile for /ɪ/? → No.
+Which sound is more relaxed? → /ɪ/.
+
+COMMON ERROR (Vietnamese speakers): a tense, clipped “i” that is really a short /iː/. Ask for a lazy, relaxed mouth, not only a quick one.</aside>
+</section>
+
+<!-- ====== 5 ====== -->
+<section class="slide" data-label="Compare the two sounds"><div class="fr">
+  <header class="head"><div><span class="tag">Notice · 2 min</span><h2>What changes in your mouth?</h2></div><div class="badges"><span class="src book">Textbook picture</span></div></header>
+  <div class="cmp grow">
+    <table>
+      <thead><tr><th></th><th scope="col"><span class="ipa A">/iː/ sheep</span><div class="d"><svg data-mouth="a"></svg><svg data-sag="a"></svg></div></th><th scope="col"><span class="ipa B">/ɪ/ ship</span><div class="d"><svg data-mouth="b"></svg><svg data-sag="b"></svg></div></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Tongue</th><td><span class="r" data-g="1">Higher, more front</span></td><td><span class="r" data-g="1">A little lower, less front</span></td></tr>
+        <tr><th scope="row">Lips</th><td><span class="r" data-g="2">Slightly spread</span></td><td><span class="r" data-g="2">Relaxed</span></td></tr>
+        <tr><th scope="row">Jaw</th><td><span class="r" data-g="3">Less open</span></td><td><span class="r" data-g="3">A little more open</span></td></tr>
+        <tr><th scope="row">Typical length</th><td><span class="r" data-g="4">Usually longer</span></td><td><span class="r" data-g="4">Usually shorter</span></td></tr>
+      </tbody>
+    </table>
+    <div class="side"><img src="img/book-diagram.png" alt="Textbook diagram: tongue positions and two mouths for /iy/ and /ɪ/"><p>Textbook: <span class="ipa">/iy/</span> = <span class="ipa A">/iː/</span></p></div>
+  </div>
+  <p class="band">Is <span class="ipa B">/ɪ/</span> only a short <span class="ipa A">/iː/</span>? <span class="r">No! Your tongue and mouth change too.</span></p>
+</div>
+  <aside class="n">TIME 13:00–15:00
+Pairs look at the pictures first and say one difference. Then press → to fill the table row by row.
+Practise: alternate iː / ɪ three times with a partner watching the mouth.
+
+CCQs
+Which sound has a higher tongue position? → /iː/
+Which sound is more relaxed? → /ɪ/
+Is /ɪ/ simply a shorter version of /iː/? → No. (Important for Vietnamese learners.)
+Then say “sheep … ship” once more before moving on.</aside>
+</section>
+
+<!-- ====== 6 ====== -->
+<section class="slide" data-label="Minimal pairs 1: sheep/ship, seat/sit"><div class="fr">
+  <header class="head"><div><span class="tag">Produce · 3 min</span><h2>Look. What are the words?</h2></div><div class="badges"><span class="src book">Textbook pairs 1–2</span></div></header>
+  <div class="phead"><div class="ipa">/iː/</div><div class="ipa">/ɪ/</div></div>
+  <div class="pairs grow">
+    <div class="pair"><div class="frame"><img class="pic" src="img/tb-sheep.png" alt="Picture 1 left"></div><div class="word"><span class="r" data-g="1"><strong>sheep</strong><span class="ipa">/ʃiːp/</span></span></div><div class="word two"><span class="r" data-g="1"><strong>ship</strong><span class="ipa">/ʃɪp/</span></span></div><div class="frame two"><img class="pic" src="img/tb-ship.png" alt="Picture 1 right"></div></div>
+    <div class="pair"><div class="frame"><img class="pic" src="img/tb-seat.png" alt="Picture 2 left"></div><div class="word"><span class="r" data-g="2"><strong>seat</strong><span class="ipa">/siːt/</span></span></div><div class="word two"><span class="r" data-g="2"><strong>sit</strong><span class="ipa">/sɪt/</span></span></div><div class="frame two"><img class="pic" src="img/tb-sit.png" alt="Picture 2 right"></div></div>
+  </div>
+</div>
+  <aside class="n">TIME 15:00–18:00
+1 Pictures only. Elicit: “What’s this?” Accept Vietnamese or a gesture if needed.
+2 Press → once per pair to reveal the two words.
+3 MODEL each pair twice. Students REPEAT in chorus, then one by one.
+4 Say one word; students POINT to the picture.
+5 PAIRS: A says a word, B points. Swap.
+
+The arrow in the seat picture shows the part of the chair you sit on. “seat” = the thing; “sit” = the action.</aside>
+</section>
+
+<!-- ====== 7 ====== -->
+<section class="slide" data-label="Minimal pairs 2: heel/hill, feel/fill"><div class="fr">
+  <header class="head"><div><span class="tag">Produce · 3 min</span><h2>Look. What are the words?</h2></div><div class="badges"><span class="src book">Textbook pairs 3–4</span></div></header>
+  <div class="phead"><div class="ipa">/iː/</div><div class="ipa">/ɪ/</div></div>
+  <div class="pairs grow">
+    <div class="pair"><div class="frame"><img class="pic" src="img/tb-heel.png" alt="Picture 3 left"></div><div class="word"><span class="r" data-g="1"><strong>heel</strong><span class="ipa">/hiːl/</span></span></div><div class="word two"><span class="r" data-g="1"><strong>hill</strong><span class="ipa">/hɪl/</span></span></div><div class="frame two"><img class="pic" src="img/tb-hill.png" alt="Picture 3 right"></div></div>
+    <div class="pair"><div class="frame"><img class="pic" src="img/tb-feel.png" alt="Picture 4 left"></div><div class="word"><span class="r" data-g="2"><strong>feel</strong><span class="ipa">/fiːl/</span></span></div><div class="word two"><span class="r" data-g="2"><strong>fill</strong><span class="ipa">/fɪl/</span></span></div><div class="frame two"><img class="pic" src="img/tb-fill.png" alt="Picture 4 right"></div></div>
+  </div>
+</div>
+  <aside class="n">TIME 18:00–21:00
+1 Pictures only; elicit. Mime if needed: touch your heel; feel an apple; put apples in a bag.
+2 Press → once per pair to reveal.
+3 Model → repeat → point → pairs.
+
+Before /l/ the vowel can sound a bit different (“feel” may sound like “fee-ul”). Keep the tongue high for “feel/heel”, relaxed for “fill/hill”. Do not drop the final /l/.</aside>
+</section>
+
+<!-- ====== 8 ====== -->
+<section class="slide" data-label="Minimal pairs 3: sleep/slip"><div class="fr">
+  <header class="head"><div><span class="tag">Produce · 2 min</span><h2>Look. What are the words?</h2></div><div class="badges"><span class="src book">Textbook pair 5</span></div></header>
+  <div class="phead"><div class="ipa">/iː/</div><div class="ipa">/ɪ/</div></div>
+  <div class="solo grow">
+    <div class="frame"><img class="pic" src="img/tb-sleep.png" alt="Picture 5 left"></div><div class="frame two"><img class="pic" src="img/tb-slip.png" alt="Picture 5 right"></div>
+    <div class="word"><span class="r" data-g="1"><strong>sleep</strong><span class="ipa">/sliːp/</span></span></div><div class="word two"><span class="r" data-g="1"><strong>slip</strong><span class="ipa">/slɪp/</span></span></div>
+  </div>
+  <div class="how"><div><b>1</b>Listen</div><div><b>2</b>Repeat</div><div><b>3</b>Point to the picture</div><div><b>4</b>Practise in pairs</div></div>
+</div>
+  <aside class="n">TIME 21:00–23:00
+1 Elicit from pictures, then press → to reveal.
+2 Model, repeat, point.
+3 Quick review of all five pairs: say a word, students mime it.
+4 PAIRS: A says any of the ten words, B mimes or points in the book.
+
+Keep both consonants together: s-l, no extra vowel (“sơ-líp”).</aside>
+</section>
+
+<!-- ====== 9 ====== -->
+<section class="slide" data-label="Sound Detective"><div class="fr">
+  <header class="head"><div><span class="tag">Discriminate · 7 min</span><h2>Sound Detective</h2></div><div class="badges"><span class="src">Teacher-created</span></div></header>
+  <p class="lead">Listen. Show 1 for <span class="ipa A">/iː/</span> or 2 for <span class="ipa B">/ɪ/</span>.</p>
+  <div class="sig grow">
+    <div><svg viewBox="0 0 220 300" aria-label="One finger" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M110 165 V40" stroke-width="40"/><path d="M52 180 Q50 160 70 156 H150 Q172 160 170 190 L162 245 Q150 280 112 280 Q70 280 56 240 Z" fill="currentColor" stroke-width="12"/></svg><strong>1</strong><span class="ipa">/iː/</span></div>
+    <div><svg viewBox="0 0 220 300" aria-label="Two fingers" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M88 165 L58 44 M132 165 L162 44" stroke-width="40"/><path d="M52 180 Q50 160 70 156 H150 Q172 160 170 190 L162 245 Q150 280 112 280 Q70 280 56 240 Z" fill="currentColor" stroke-width="12"/></svg><strong>2</strong><span class="ipa">/ɪ/</span></div>
+  </div>
+  <div class="items" data-detective></div>
+</div>
+  <aside class="n">TIME 23:00–30:00 · Words stay hidden. Use presenter window (P) so students do not see these notes.
+Say “Number one”, read the word twice, students show fingers together on “Show!”. They record 1 or 2 on paper.
+
+1 sheep — 1      6 seat — 1
+2 fill — 2       7 slip — 2
+3 sit — 2        8 heel — 1
+4 sleep — 1      9 ship — 2
+5 hill — 2       10 feel — 1
+
+Reveal ONLY after all ten: press → once per answer.
+TARGET: at least 8/10 before the word game. Below 8: replay slides 6–8 and test five pairs again (“Same or different?”).
+Cover your mouth on a second round so students listen, not lip-read.</aside>
+</section>
+
+<!-- ====== 10 ====== -->
+<section class="slide s-sort" data-label="Word Pile Challenge"><div class="fr" style="gap:18px">
+  <header class="head"><div><span class="tag">Discriminate + Produce · 9 min</span><h2>Word Pile Challenge</h2></div><div class="badges"><span class="src">Teacher-created</span><button class="timer" data-timer="540"></button></div></header>
+  <div class="rules"><div><b>1</b>Pick a card.</div><div><b>2</b>Read the word aloud.</div><div><b>3</b>Place it under the correct sound.</div><div><b>4</b>Check with your team.</div></div>
+  <div class="sort grow">
+    <div class="zone" data-zone><h3 class="ipa A">/iː/</h3><div class="cards"></div></div>
+    <div class="pile" data-zone><h3>Mixed word pile</h3><div class="cards"></div></div>
+    <div class="zone b2" data-zone><h3 class="ipa B">/ɪ/</h3><div class="cards"></div></div>
+  </div>
+  <div class="foot">
+    <div class="score">Team A <button class="btn" data-score="-1">−</button><output>0</output><button class="btn" data-score="1">+1</button></div>
+    <p class="team">1 point: correct sound · 1 point: correct pronunciation</p>
+    <button class="btn" data-do="shuffle">Reset and shuffle</button>
+    <div class="score">Team B <button class="btn" data-score="-1">−</button><output>0</output><button class="btn" data-score="1">+1</button></div>
+  </div>
+</div>
+  <aside class="n">TIME 30:00–39:00 · The main game.
+SET UP: two teams of up to five. Each team gets one printed set of 24 cards (face down in a pile) and two labels /iː/ and /ɪ/.
+
+TURN: pick → READ ALOUD → place → teammates agree or challenge. The card must be said before it is put down, or this becomes a spelling game. Everyone takes turns.
+SCORE: 1 point classification + 1 point pronunciation. A student may correct themself before losing a point.
+
+ON SCREEN (optional, for the check or a demo): tap a card, then tap a box.
+
+“key” and “gym” show that spelling does not always tell you the sound.
+Weaker team: keep slide 5 pictures in the book/on paper. Stronger: say the card in a short phrase.</aside>
+</section>
+
+<!-- ====== 11 ====== -->
+<section class="slide" data-label="Printable word cards"><div class="fr">
+  <header class="head"><div><span class="tag">Print before class · 2 sets</span><h2>Word Cards</h2></div><div class="badges"><span class="src">Teacher-created</span><button class="btn" data-do="print">Print the cards</button></div></header>
+  <div class="grid24 grow" data-grid></div>
+</div>
+  <aside class="n">Print before class: “Print the cards” makes two A4 landscape pages = two identical sets (or open word-cards.pdf). Cut on the dashed lines.
+The cards are mixed and have no colour, so neither colour nor position gives away the answer.
+In class, skip this slide quickly (→) or use it as a 30-second warm read.</aside>
+</section>
+
+<!-- ====== 12 ====== -->
+<section class="slide" data-label="Word Pile: answer reveal"><div class="fr">
+  <header class="head"><div><span class="tag">Check · 3 min</span><h2>Word Pile: Answers</h2></div><div class="badges"><span class="src">Teacher-created</span></div></header>
+  <div class="key2 grow">
+    <div><h3 class="ipa A">/iː/</h3><ul class="r"><li>sheep</li><li>sleep</li><li>seat</li><li>heel</li><li>feel</li><li>green</li><li>tree</li><li>meet</li><li>beat</li><li>eat</li><li>these</li><li>key</li></ul></div>
+    <div><h3 class="ipa B">/ɪ/</h3><ul class="r"><li>ship</li><li>slip</li><li>sit</li><li>hill</li><li>fill</li><li>fish</li><li>milk</li><li>big</li><li>bit</li><li>it</li><li>this</li><li>gym</li></ul></div>
+  </div>
+</div>
+  <aside class="n">TIME 39:00–42:00
+Teams check their own piles first. Press → for the /iː/ list, → again for /ɪ/.
+Teams count the points. Read both lists chorally, then pick three cards that were wrong and drill them as pairs.
+
+“these” /ðiːz/ vs “this” /ðɪs/: the last sound changes too (z / s).</aside>
+</section>
+
+<!-- ====== 13 ====== -->
+<section class="slide" data-label="Minimal Pair Bingo"><div class="fr">
+  <header class="head"><div><span class="tag">Discriminate · 8 min</span><h2>Minimal Pair Bingo</h2></div><div class="badges"><span class="src">Teacher-created</span><button class="timer" data-timer="480"></button></div></header>
+  <div class="how"><div><b>1</b>Choose six words.</div><div><b>2</b>Listen and cross out the words you hear.</div><div><b>3</b>Call “Bingo!” when you complete a row.</div><div><b>4</b>Read your winning words aloud.</div></div>
+  <div class="bingo grow"><div class="bcard" aria-label="Blank bingo grid, 2 rows by 3 columns"><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="bank" data-bank></div></div>
+</div>
+  <aside class="n">TIME 42:00–50:00
+Students draw a 2 × 3 grid and write six words from the bank. A row = 3 words across.
+
+ROUND 1: teacher calls. Suggested random order:
+slip, tree, bit, seat, milk, heel, gym, sheep, it, feel, hill, eat, this, ship, key, big, sleep, fill, meet, sit, green, these, fish, beat
+Tick each word as you call it. Say each twice.
+
+ROUND 2: students take turns as caller (clear pronunciation matters now).
+CHECK: the winner reads the row aloud. A word that sounds like its partner (“ship” for “sheep”) → practise once, then confirm.</aside>
+</section>
+
+<!-- ====== 14 ====== -->
+<section class="slide" data-label="Picture Messenger"><div class="fr" style="gap:16px">
+  <header class="head"><div><span class="tag">Communicate · 7 min</span><h2>Picture Messenger</h2></div><div class="badges"><span class="src book">Textbook pictures</span><span class="src">Teacher-created sentences</span><button class="timer" data-timer="420"></button></div></header>
+  <p class="lead" style="font-size:34px">Choose a picture. Say a sentence. Your partner points to the correct picture.</p>
+  <div class="ten grow">
+    <div class="frame"><img class="pic" src="img/tb-sheep.png" alt="Picture"></div><div class="frame"><img class="pic" src="img/tb-seat.png" alt="Picture"></div><div class="frame"><img class="pic" src="img/tb-heel.png" alt="Picture"></div><div class="frame"><img class="pic" src="img/tb-feel.png" alt="Picture"></div><div class="frame"><img class="pic" src="img/tb-sleep.png" alt="Picture"></div>
+    <div class="frame"><img class="pic" src="img/tb-ship.png" alt="Picture"></div><div class="frame"><img class="pic" src="img/tb-sit.png" alt="Picture"></div><div class="frame"><img class="pic" src="img/tb-hill.png" alt="Picture"></div><div class="frame"><img class="pic" src="img/tb-fill.png" alt="Picture"></div><div class="frame"><img class="pic" src="img/tb-slip.png" alt="Picture"></div>
+    <p>Look at the sheep.<br>Look at the ship.</p><p>That is a seat.<br>Please sit here.</p><p>Look at the heel.<br>Look at the hill.</p><p>Feel the bottle.<br>Fill the bottle.</p><p>Don’t sleep.<br>Don’t slip.</p>
+  </div>
+  <div class="repair"><span>“Could you say that again?”</span><span>“Did you say ___ or ___?”</span></div>
+</div>
+  <aside class="n">TIME 50:00–57:00
+Demo once with a strong student: “Look at the ship.” – “Did you say sheep or ship?” – “I said ship.” – points.
+Pairs: A chooses secretly and says the sentence; B points. Three turns, then swap.
+
+The book’s feel/fill pictures show apples and a bag. Students may point to them for “Feel/Fill the bottle”, or you can offer “Feel the apples. / Fill the bag.” Hold up a real bottle to show the two actions.
+
+Listen for: the vowel in the key word, and final consonants (-p, -t, -l). Note two examples for feedback.</aside>
+</section>
+
+<!-- ====== 15 ====== -->
+<section class="slide" data-label="Exit ticket"><div class="fr">
+  <header class="head"><div><span class="tag">Check · 3 min</span><h2>Exit Ticket</h2></div><div class="badges"><span class="src">Teacher-created</span></div></header>
+  <div class="exit grow">
+    <button aria-pressed="false" data-press><i></i>Can you hear the difference?</button>
+    <button aria-pressed="false" data-press><i></i>Can you pronounce both sounds?</button>
+    <button aria-pressed="false" data-press><i></i>Can you explain one difference in mouth position?</button>
+  </div>
+  <p class="band">For <span class="ipa B">/ɪ/</span>, my tongue is <span class="r">a little lower.</span></p>
+</div>
+  <aside class="n">TIME 57:00–60:00
+Each student, quickly:
+1 LISTEN: you say one word of a pair; they show 1 or 2.
+2 SAY: a random pair (e.g. heel / hill).
+3 EXPLAIN: one difference (Vietnamese or gesture is fine).
+
+CHECKLIST per student: □ hears the difference □ uses a different tongue or mouth position □ produces two clearly different sounds.
+
+Support answer (press →): “For /ɪ/, my tongue is a little lower.”</aside>
+</section>
+
+<!-- ====== 16 ====== -->
+<section class="slide" data-label="After class"><div class="fr" style="gap:18px">
+  <header class="head"><div><span class="tag">After class</span><h2>Record yourself reading</h2></div><div class="badges"><span class="src">Teacher-created</span><button class="btn" data-do="vowels">Show the sounds</button></div></header>
+  <ol class="rec grow">
+    <li><span>The <u class="a">sheep</u> <u class="b">is</u> on the <u class="b">hill</u>.</span></li>
+    <li><span><u class="a">Please</u> <u class="b">sit</u> on <u class="b">this</u> <u class="a">seat</u>.</span></li>
+    <li><span><u class="b">Fill</u> the <u class="a">green</u> bottle.</span></li>
+    <li><span>Don’t <u class="b">slip</u> when you <u class="a">leave</u>.</span></li>
+    <li><span>I <u class="a">need</u> some <u class="a">sleep</u>.</span></li>
+  </ol>
+  <div class="remind"><p>Listen carefully, adjust your tongue position and relax your mouth for <span class="ipa">/ɪ/</span>.</p><img src="assets/logo-ise-lockup.png" alt="ISE"></div>
+</div>
+  <aside class="n">HOMEWORK: record the five sentences on a phone, listen once, choose ONE sound to improve and record again. Bring or send the second recording.
+“Show the sounds” underlines /iː/ in blue and /ɪ/ in orange for checking.</aside>
+</section>
+
+</main></div>
+
+<div id="sheet"></div>
+<div id="progress"></div>
+<nav id="controls" aria-label="Slide controls"><button data-k="prev" aria-label="Previous slide">‹</button><span id="count"></span><button data-k="next" aria-label="Next">›</button><button data-k="all">Answers (A)</button><button data-k="notes">Notes (N)</button><button data-k="presenter">Notes window (P)</button><button data-k="full">Full screen (F)</button></nav>
+<aside id="notes" hidden></aside>
+
+<script>
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* === DIAGRAMS: front mouth and side view, a = /iː/, b = /ɪ/ === */
+function T(x,y,s,anchor){return '<text x="'+x+'" y="'+y+'" font-size="32" font-weight="700" fill="#1E201F" stroke="none" text-anchor="'+(anchor||'middle')+'" font-family="BVP,system-ui">'+s+'</text>'}
+function lead(d){return '<path d="'+d+'" stroke="#1E201F" stroke-width="2.5" fill="none"/>'}
+function mouth(k,lab){
+  var a=k==='a', L=a?50:100, R=a?550:500, open=a?36:78, cy=190;
+  var inner='M'+L+' '+cy+' C'+(L+110)+' '+(cy-open*.75)+' '+(R-110)+' '+(cy-open*.75)+' '+R+' '+cy+' C'+(R-110)+' '+(cy+open*1.15)+' '+(L+110)+' '+(cy+open*1.15)+' '+L+' '+cy+'Z';
+  var top='M'+(L-22)+' '+cy+' C'+(L+90)+' '+(cy-80)+' '+(a?225:235)+' '+(cy-102)+' 300 '+(cy-70)+' C'+(a?375:365)+' '+(cy-102)+' '+(R-90)+' '+(cy-80)+' '+(R+22)+' '+cy;
+  var bot=' C'+(R-90)+' '+(cy+open+62)+' '+(L+90)+' '+(cy+open+62)+' '+(L-22)+' '+cy+'Z';
+  var id='m'+k+(mouth.n=(mouth.n||0)+1), teeth='';
+  for(var i=0;i<8;i++){var x=170+i*33;teeth+='<rect x="'+x+'" y="'+(cy-open*.75-8)+'" width="32" height="'+(a?32:34)+'" rx="8"/><rect x="'+x+'" y="'+(cy+open*(a?.15:.55))+'" width="32" height="'+(a?34:30)+'" rx="8"/>'}
+  var s='<path d="'+top+bot+'" fill="#C97B76" stroke="#8E4B48" stroke-width="5"/><clipPath id="'+id+'"><path d="'+inner+'"/></clipPath><path d="'+inner+'" fill="#3B1F22"/><g clip-path="url(#'+id+')" fill="#fff" stroke="#B9BDBC" stroke-width="2">'+teeth+'</g><path d="'+inner+'" fill="none" stroke="#8E4B48" stroke-width="5"/>';
+  if(a)s+='<g fill="none" stroke="#1D5FD1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M70 105 L18 90 M34 76 L18 90 L28 108"/><path d="M530 105 L582 90 M566 76 L582 90 L572 108"/></g>';
+  else s+='<g fill="none" stroke="#D9650B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M300 312 V356 M282 340 L300 358 L318 340"/></g>';
+  if(lab)s+=lead('M300 62 V'+(cy-open*.6+6))+T(300,50,'teeth')+(a?T(300,332,'lips: slightly spread')+T(300,372,'small opening'):T(300,392,'lips relaxed · jaw a bit more open'));
+  return {box:lab?'-5 15 610 395':'0 70 600 '+(a?250:300),s:s};
+}
+function sag(k,lab){
+  var a=k==='a', c=a?'#1D5FD1':'#D9650B', j=a?0:20;
+  var TA='M188 296 C196 252 238 180 316 176 C396 174 436 244 448 310 C458 366 452 404 446 442 L372 442 C362 384 326 340 266 332 C232 328 200 328 188 314 C182 308 182 302 188 296Z';
+  var TB='M190 316 C214 280 274 236 348 234 C412 236 442 290 450 340 C458 382 452 414 446 442 L372 442 C362 398 330 362 272 356 C236 352 206 350 192 336 C184 328 184 322 190 316Z';
+  var face='<g fill="none" stroke="#1E201F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M150 20 C142 60 128 90 92 138 C82 154 96 164 126 162 C130 188 118 196 114 212 C112 228 128 238 154 234"/><path d="M152 '+(288+j)+' C128 '+(282+j)+' 112 '+(292+j)+' 118 '+(308+j)+' C124 '+(322+j)+' 134 '+(324+j)+' 130 '+(340+j)+' C112 '+(372+j)+' 130 '+(402+j)+' 180 '+(408+j)+' C230 '+(414+j)+' 280 420 296 462"/><path d="M500 176 C486 250 492 360 488 462"/></g>';
+  var palate='<path d="M174 214 C196 166 268 144 336 148 C406 154 452 178 464 214 C470 234 462 252 450 244" fill="none" stroke="#8E4B48" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>';
+  var teeth='<g fill="#fff" stroke="#1E201F" stroke-width="4" stroke-linejoin="round"><path d="M154 208 L182 212 L180 252 L170 256 Z"/><path d="M158 '+(330+j)+' L186 '+(332+j)+' L182 '+(290+j)+' L172 '+(286+j)+' Z"/></g>';
+  var s=palate+'<path d="'+(a?TA:TB)+'" fill="'+c+'" fill-opacity=".85"/>';
+  if(lab)s+='<path d="'+(a?TB:TA)+'" fill="none" stroke="#1E201F" stroke-width="3" stroke-dasharray="9 9"/>';
+  s+=face+teeth;
+  if(lab){
+    s+=lead('M330 96 V142')+T(330,84,'roof of the mouth');
+    s+=lead(a?'M530 182 L300 200':'M530 182 L316 262')+T(538,190,a?'front of tongue':'lower tongue','start');
+    s+=lead('M66 254 H156')+T(58,262,'teeth','end');
+    s+=lead('M66 '+(392+j)+' L146 '+(400+j))+T(58,396+j,'jaw','end');
+  }
+  return {box:lab?'-40 52 840 426':'60 90 450 380',s:s};
+}
+$$('[data-mouth],[data-sag]').forEach(function(el){
+  var m=el.dataset.mouth, d=m?mouth(m,'labels' in el.dataset):sag(el.dataset.sag,'labels' in el.dataset);
+  el.setAttribute('viewBox',d.box);el.setAttribute('role','img');
+  el.setAttribute('aria-label',(m?'Front view of the mouth':'Side view of the tongue')+' for '+((m||el.dataset.sag)==='a'?'/iː/':'/ɪ/'));
+  el.innerHTML=d.s;
+});
+
+/* === WORDS === */
+var A='sheep sleep seat heel feel green tree meet beat eat these key'.split(' ');
+var BB='ship slip sit hill fill fish milk big bit it this gym'.split(' ');
+/* fixed mixed order, so the printed grid and the word bank show no pattern */
+var MIX='seat milk sheep gym eat ship heel bit green slip these fill big tree it sleep hill meet this feel fish key sit beat'.split(' ');
+$('[data-grid]').innerHTML=MIX.map(function(w){return '<div>'+w+'</div>'}).join('');
+$('[data-bank]').innerHTML=MIX.map(function(w){return '<span>'+w+'</span>'}).join('');
+$('#sheet').innerHTML=['Set A','Set B'].map(function(n){return '<div class="pg">'+MIX.map(function(w){return '<div>'+w+'</div>'}).join('')+'<small>ISE Pronunciation Workshop · Word Pile Challenge · '+n+' · cut on the dashed lines</small></div>'}).join('');
+$('[data-detective]').innerHTML=[['Sheep',1],['Fill',2],['Sit',2],['Sleep',1],['Hill',2],['Seat',1],['Slip',2],['Heel',1],['Ship',2],['Feel',1]].map(function(x,i){
+  return '<div><i>'+(i+1)+'.</i><span class="r '+(x[1]===1?'A':'B')+'">'+x[0]+'<small>'+x[1]+' · <span class="ipa">'+(x[1]===1?'/iː/':'/ɪ/')+'</span></small></span></div>'}).join('');
+
+/* === WORD PILE === */
+(function(){
+  var s=$('.s-sort'),Z=$$('[data-zone]',s),pile=$('.pile .cards',s),sel=null;
+  function pick(b){if(sel)sel.setAttribute('aria-pressed','false');sel=sel===b?null:b;if(sel)sel.setAttribute('aria-pressed','true')}
+  function deal(){sel=null;$$('.cards',s).forEach(function(c){c.innerHTML=''});shuffle(MIX.slice()).forEach(function(w){var b=document.createElement('button');b.className='wc';b.textContent=w;b.setAttribute('aria-pressed','false');b.style.setProperty('--t',(Math.random()*8-4).toFixed(1)+'deg');b.onclick=function(e){e.stopPropagation();pick(b)};pile.appendChild(b)})}
+  Z.forEach(function(z){z.onclick=function(){if(!sel)return;$('.cards',z).appendChild(sel);pick(sel)}});
+  $('[data-do=shuffle]',s).onclick=function(){deal();$$('output',s).forEach(function(o){o.value=0})};
+  $$('.score',s).forEach(function(d){var o=$('output',d);$$('[data-score]',d).forEach(function(b){b.onclick=function(){o.value=Math.max(0,+o.value+ +b.dataset.score)}})});
+  deal();
+})();
+
+/* === BUTTONS === */
+$$('[data-press]').forEach(function(b){b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')}});
+$('[data-do=vowels]').onclick=function(){$('.rec').classList.toggle('show')};
+function cardSheet(on){document.documentElement.classList.toggle('cardsheet',on);document.body.classList.toggle('cardsheet',on);var st=$('#pg-size');if(st)st.remove();if(on){st=document.createElement('style');st.id='pg-size';st.textContent='@page{size:A4 landscape;margin:9mm}';document.head.appendChild(st)}}
+$('[data-do=print]').onclick=function(){cardSheet(true);window.print();cardSheet(false);fit()};
+
+/* === TIMERS === */
+$$('[data-timer]').forEach(function(b){
+  var total=+b.dataset.timer,left=total,iv=null;
+  function draw(){b.textContent=Math.floor(left/60)+':'+('0'+left%60).slice(-2);b.classList.toggle('done',!left)}
+  b.onclick=function(){if(iv){clearInterval(iv);iv=null;return}if(!left)left=total;var end=Date.now()+left*1000;iv=setInterval(function(){left=Math.max(0,Math.ceil((end-Date.now())/1000));draw();if(!left){clearInterval(iv);iv=null}},250);draw()};
+  draw();
+});
+
+/* === STAGE, NAVIGATION, NOTES === */
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')'}
+addEventListener('resize',fit);fit();
+var slides=$$('.slide'),cur=0,win=null;
+function noteText(i){return (i+1)+' · '+slides[i].dataset.label+'\n\n'+$('.n',slides[i]).textContent.trim()}
+function paintWin(){var d=win.document;d.body.textContent=noteText(cur)+'\n\nNEXT SLIDE: '+(slides[cur+1]?slides[cur+1].dataset.label:'end of lesson');d.body.style.cssText='font:19px/1.55 system-ui;white-space:pre-wrap;padding:20px'}
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('active','visible');cur=i;slides[cur].classList.add('active','visible');
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  $('#count').textContent=(cur+1)+' / '+slides.length;$('#progress').style.width=(cur+1)/slides.length*100+'%';
+  $('#notes').textContent=noteText(cur);$('#notes').scrollTop=0;
+  if(win&&!win.closed)paintWin();
+  try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+}
+function next(){
+  var all=$$('.r',slides[cur]),r=all.filter(function(x){return !x.classList.contains('on')})[0];
+  if(!r)return go(cur+1);
+  if(r.dataset.g)all.forEach(function(x){if(x.dataset.g===r.dataset.g)x.classList.add('on')});else r.classList.add('on');
+}
+var K={prev:function(){go(cur-1)},next:next,skip:function(){go(cur+1)},
+  all:function(){var r=$$('.r',slides[cur]),open=r.length&&r.every(function(x){return x.classList.contains('on')});r.forEach(function(x){x.classList.toggle('on',!open)})},
+  notes:function(){$('#notes').hidden=!$('#notes').hidden},
+  presenter:function(){win=window.open('','isenotes','width=720,height=760');if(win){win.document.title='Teacher notes';win.onkeydown=keys;paintWin()}else $('#notes').hidden=false},
+  full:function(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}};
+$$('[data-k]').forEach(function(b){b.onclick=function(){K[b.dataset.k]()}});
+function keys(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  var k=e.key,onBtn=e.target&&e.target.closest&&e.target.closest('button');
+  if((k===' '||k==='Enter')&&onBtn)return;
+  var f=k==='ArrowRight'&&e.shiftKey?'skip':{ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',Enter:'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',a:'all',n:'notes',p:'presenter',f:'full'}[k.length===1?k.toLowerCase():k];
+  if(k==='Home')go(0);else if(k==='End')go(slides.length-1);else if(f)K[f]();else return;
+  e.preventDefault();
+}
+addEventListener('keydown',keys);
+var tx=0,ty=0;
+$('.deck-viewport').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('.deck-viewport').addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60&&Math.abs(d)>2*Math.abs(e.changedTouches[0].clientY-ty)){d<0?next():K.prev()}});
+var idle;function wake(){$('#controls').classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){$('#controls').classList.add('idle')},2500)}
+['mousemove','touchstart'].forEach(function(e){addEventListener(e,wake,{passive:true})});wake();
+go((+location.hash.slice(1)||1)-1);
+if(location.search==='?cards')cardSheet(true);
+</script>
+</body>
+</html>
