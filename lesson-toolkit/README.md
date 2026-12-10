@@ -26,7 +26,8 @@ lesson-toolkit/                  the front page (index.html) is the site address
   sw.js              offline copy
 ```
 
-The front page is `index.html` with `shared/home.css`, `shared/home.js` and the photo `shared/assets/lucas.webp`. Its levels and lesson
+The front page is `index.html` with `shared/home.css`, `shared/home.js` the photo `shared/assets/lucas.webp` and the footer QR code
+`shared/assets/qr.svg` (it opens lucaslittlegarden.com). Its levels and lesson
 counts come from `catalog.json`. To change the colour around the page, edit `--surround` in `shared/home.css`.
 
 Lessons today:
