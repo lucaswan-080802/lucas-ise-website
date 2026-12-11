@@ -290,6 +290,14 @@
         "subtitle": "Vocabulary in context, reference tracking and completion tasks"
       }
     ],
+    "ielts/bloom/writing": [
+      {
+        "folder": "maps-and-processes",
+        "number": "T1",
+        "title": "Maps and processes",
+        "subtitle": "Task 1: describe the big changes, not every item"
+      }
+    ],
     "ielts/basic/writing": [
       {
         "folder": "lesson-02",

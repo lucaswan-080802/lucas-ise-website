@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISE · Non-Numerical Visual Synthesis — Maps and Processes</title>
+<style>
+@font-face{font-family:'BVP';src:url(assets/BeVietnamPro-Regular.ttf);font-weight:400;font-display:swap}@font-face{font-family:'BVP';src:url(assets/BeVietnamPro-Medium.ttf);font-weight:500;font-display:swap}@font-face{font-family:'BVP';src:url(assets/BeVietnamPro-SemiBold.ttf);font-weight:600;font-display:swap}@font-face{font-family:'BVP';src:url(assets/BeVietnamPro-Bold.ttf);font-weight:700;font-display:swap}@font-face{font-family:'BVP';src:url(assets/BeVietnamPro-ExtraBold.ttf);font-weight:800;font-display:swap}
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   Include this ENTIRE file in every presentation.
+   Slides are authored at 1920×1080 and scaled as a whole.
+   =========================================== */
+
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 3. Fixed 16:9 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920×1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 7. Print one fixed-size slide per page */
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls {
+        display: none !important;
+    }
+}
+
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+/* === TOKENS: ISE classroom palette (no blue) === */
+:root{--ink:#1E201F;--body:#454847;--grey:#7A7C7B;--line:#EAECEB;--panel:#F4F5F5;--yellow:#F6CC16;--gold:#B08C06;--cream:#FFFBEA;--cream2:#FEF6DA;
+--red:#D2483B;--redbg:#FBEDEB;--green:#2f8a52;--greenbg:#E4F3E8;--orange:#C96F0E;--orangebg:#FDF0DE;--goldbg:#FCEBA3;--stage-bg:#111}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BVP','Be Vietnam Pro',system-ui,sans-serif;color:var(--ink)}
+.slide{padding:44px 90px 50px;font-size:30px;line-height:1.35}
+header{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:18px}
+h2{font-size:58px;font-weight:800;letter-spacing:-.015em;line-height:1.12}
+.tag{display:inline-block;background:var(--yellow);border-radius:999px;padding:6px 24px;font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.body{display:flex;flex-direction:column;gap:20px}
+.num{position:absolute;right:40px;bottom:16px;font-size:22px;color:var(--grey)}
+mark{background:var(--yellow);color:var(--ink);padding:0 .18em;border-radius:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.card{background:#fff;border:2px solid var(--line);border-radius:32px;box-shadow:0 12px 30px rgba(30,32,31,.08)}
+.pad{padding:30px 36px}.pad h3{font-size:36px;font-weight:800;margin-bottom:14px}
+.pad ul{padding-left:34px}.pad li{margin-bottom:10px}
+.prompt{padding:22px 30px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.prompt h4{align-self:flex-start;font-size:26px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+.prompt p{font-size:28px;font-weight:600;line-height:1.4;align-self:flex-start}
+.prompt.wide p{font-size:30px}
+.split{display:grid;gap:30px;align-items:stretch}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:1fr 1fr 1fr}
+.stack{display:flex;flex-direction:column;gap:18px;justify-content:flex-start}
+.center{display:flex;flex-direction:column;align-items:center;gap:8px}
+img.zoom{cursor:zoom-in;height:auto}
+.band{background:var(--yellow);border-radius:28px;padding:22px 36px;font-size:38px;font-weight:600;text-align:center}
+.band.small{font-size:30px;font-weight:500;text-align:left}
+.func-band{background:var(--greenbg);font-size:30px;text-align:left;border-left:14px solid var(--green)}
+.anchor-band{background:var(--panel);border-left:14px solid var(--ink);text-align:left}
+.task{font-size:34px}
+.note{font-size:28px;color:var(--grey)}
+.sticker{position:absolute;height:170px;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none}
+
+/* === colour coding === */
+.anchor{--c:var(--ink);--bg:var(--panel)}.change{--c:var(--red);--bg:var(--redbg)}.func{--c:var(--green);--bg:var(--greenbg)}
+.inp{--c:var(--gold);--bg:var(--cream2)}.trans{--c:var(--orange);--bg:var(--orangebg)}.out{--c:var(--green);--bg:var(--greenbg)}
+.legend{display:flex;gap:18px;justify-content:center}
+.legend span{font-size:26px;font-weight:700;padding:4px 20px;border-radius:999px;background:var(--bg);color:var(--c);border:3px solid var(--c)}
+.legend .hl{--c:var(--ink);--bg:var(--yellow);border-color:var(--yellow)}.legend .mat{--c:var(--green);--bg:var(--greenbg)}
+
+/* === cover === */
+.cover{background:var(--cream);padding:0}
+.cover .body{display:block}
+.logo{position:absolute;left:100px;top:70px;height:96px}
+.cover-left{position:absolute;left:100px;top:230px;width:1080px}
+.cover h1{font-size:112px;font-weight:800;line-height:1.08;letter-spacing:-.025em;margin:26px 0 8px;text-transform:uppercase}
+.cover h1 em{font-style:normal;color:var(--gold)}
+.sub{font-size:52px;font-weight:600;color:var(--body)}
+.guide{font-size:40px;font-weight:600;margin-top:44px;width:880px;line-height:1.5}
+.cover-panel{position:absolute;right:0;top:0;width:640px;height:1080px;background:var(--yellow);display:flex;flex-direction:column;justify-content:center;gap:30px;padding:0 56px}
+.ccard{background:#fff;border-radius:32px;padding:36px 40px;display:flex;flex-direction:column;gap:8px;font-size:32px;font-weight:600}
+.ccard b{font-size:30px;letter-spacing:.1em;color:var(--gold)}.ccard.tint{background:var(--cream2);font-size:28px}
+.cover .num{display:none}
+
+/* === objectives === */
+.obj{display:flex;gap:24px;align-items:flex-start}
+.obj i,.qs i,.draft>i{font-style:normal;flex:none;width:68px;height:68px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:32px}
+.obj p{font-size:33px}
+.ticks{list-style:none;padding:0!important}.ticks li{position:relative;padding-left:48px;margin-bottom:22px!important}
+.ticks li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:800}
+.ticks li.no::before{content:'✗';color:var(--red)}
+
+/* === photos === */
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.photos.arrow{grid-template-columns:1fr 90px 1fr}
+.photos figure{position:relative}
+.photos img{width:100%!important;height:600px;object-fit:cover;border-radius:28px;display:block}
+.photos figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.photos figcaption b{font-size:34px}.photos figcaption small{font-size:18px;color:var(--grey)}
+.big-arrow{font-size:90px;font-weight:800;color:var(--gold);text-align:center}
+.qs{display:flex;gap:24px}
+.qs>div{flex:1 1 auto;display:flex;gap:18px;align-items:center;background:var(--panel);border-radius:999px;padding:12px 30px 12px 12px;font-size:34px;font-weight:600}
+.qs>div b{margin:0 .1em}
+
+/* === frameworks === */
+.flow{display:flex;align-items:stretch;gap:22px;margin:70px 0 50px}
+.flow>i{font-style:normal;font-size:70px;align-self:center;color:var(--grey)}
+.fbox{flex:1;background:var(--bg);border:5px solid var(--c);border-radius:36px;padding:56px 34px;text-align:center;display:flex;flex-direction:column;gap:24px}
+.fbox b{font-size:56px;font-weight:800;color:var(--c)}.fbox span{font-size:40px;font-weight:700}.fbox small{font-size:28px;color:var(--body)}
+
+/* === tables === */
+table{border-collapse:collapse;width:100%}
+td,th{border:2px solid #C3C6C5;padding:12px 22px;vertical-align:middle;text-align:left}
+th{background:var(--cream2);font-size:28px;font-weight:800}
+.t01 td{font-size:28px;line-height:1.5}
+.t01 td.k{font-weight:800;background:var(--bg);border-left:12px solid var(--c)}
+.t01.key td{font-size:29px;line-height:1.4;padding:9px 22px}
+.t01 th{padding:8px 22px}.t01 td{padding:8px 22px}
+.blank{display:inline-block;border-bottom:5px solid var(--ink);text-align:center;font-weight:800;color:var(--green)}
+.filter th{text-align:center;font-size:32px}.filter th.p{background:var(--yellow)}
+.filter td{font-size:34px;width:50%;padding:22px 40px}.filter ul{padding-left:34px;line-height:1.7}
+.frame th{font-size:25px;text-align:center}.frame td{text-align:center;font-size:30px;height:60px;padding:6px 12px}
+.frame td.tick{cursor:pointer;font-weight:800;font-size:38px}
+.y,.tick.y{color:var(--green);background:var(--greenbg);font-weight:800}.n,.tick.n{color:var(--red);background:var(--redbg);font-weight:800}
+
+/* === plans / grids / language === */
+.plan{padding:26px 36px;background:var(--panel)}.plan h3{font-size:34px;margin:14px 0}
+.plan ul{padding-left:32px}.plan li{margin-bottom:16px;font-size:30px}
+.diag{display:flex;flex-direction:column;gap:14px}.diag p{font-size:34px;border-bottom:3px solid #C3C6C5;padding-bottom:40px}
+.pick{border:6px solid var(--green)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:20px}
+.ex{background:var(--bg,var(--panel));border-top:10px solid var(--c,var(--yellow));border-radius:22px;padding:18px 24px}
+.ex b{font-size:33px;font-weight:800;display:block;margin-bottom:8px;line-height:1.2}
+.ex p{font-size:28px}
+.grid3 .ex{padding:34px 34px;min-height:300px;background:var(--panel)}.grid3 .ex p{font-size:34px;margin:14px 0}.grid3 .ex small{font-size:26px;color:var(--grey)}
+.tense{display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:center;background:var(--panel);border-radius:24px;padding:24px 30px}
+.tense span{font-size:32px;font-weight:800}.tense small{display:block;font-size:24px;font-weight:500;color:var(--grey)}.tense p{font-size:34px}
+.weak{border-left:12px solid var(--red);background:var(--redbg);border-radius:20px;padding:16px 30px}
+.weak p{font-size:34px;font-style:italic;margin:6px 0}.weak b{font-size:28px;color:var(--red)}.weak span{display:block;font-size:28px;font-weight:700;border-bottom:3px solid var(--ink);padding-bottom:18px}
+.weak.big p{font-size:40px}.weak.big span{padding-bottom:60px}
+.model{display:flex;gap:30px;align-items:center;background:var(--greenbg);border-radius:32px;padding:44px 48px}
+.model>span{flex:none;width:76px;height:76px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:30px}
+.model p{font-size:48px;line-height:1.6;font-weight:600}
+.model.big{padding:60px 70px}.model.big p{font-size:56px}
+.model.sm{padding:16px 30px}.model.sm p{font-size:30px;line-height:1.45}.model.sm>span{width:60px;height:60px;font-size:24px}
+mark.a{background:#E2E4E3}mark.c{background:#F8D3CF}mark.h{background:var(--yellow)}
+
+/* === break === */
+.breakslide{background:var(--cream)}
+.brk{height:900px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.brk h1{font-size:150px;font-weight:800}.brk p{font-size:46px}
+.clock{font-size:170px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+
+/* === process === */
+.cards6{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:20px}
+.pz{font-family:inherit;font-weight:700;font-size:46px;line-height:1.3;min-height:250px;border-radius:32px;border:4px dashed var(--gold);background:var(--cream);color:var(--ink);cursor:pointer;position:relative;padding:20px}
+.pz.on{border-style:solid;background:var(--goldbg)}
+.pz.on::after{content:attr(data-o);position:absolute;top:16px;left:20px;width:70px;height:70px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:36px}
+.trow{display:grid;grid-template-columns:250px 1fr 60px 1fr;gap:22px;align-items:stretch}
+.trow>b{font-size:32px;align-self:center}.trow small{display:block;font-size:26px;color:var(--grey);font-weight:600}
+.trow>p{border-radius:24px;padding:40px 30px;font-size:36px;font-weight:600;display:flex;align-items:center}
+.trow .from{background:var(--orangebg);border:3px solid var(--orange)}.trow .to{background:var(--greenbg);border:3px solid var(--green)}
+.trow>i{align-self:center;font-style:normal;font-weight:800;text-align:center;color:var(--grey)}
+.pair{border:2px solid var(--line);border-radius:28px;padding:20px 34px;box-shadow:0 8px 22px rgba(30,32,31,.06)}
+.pair h4{font-size:28px;color:var(--gold);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.pair p{font-size:31px;line-height:1.5;margin:8px 0}.pair p b{display:inline-block;width:150px;font-size:26px}
+.pair .w{color:var(--body)}.pair .w b{color:var(--red)}.pair .s b{color:var(--green)}
+s.seq{text-decoration:none;color:var(--red);background:var(--redbg);font-weight:700;border-radius:6px;padding:0 6px}
+u.m{text-decoration:none;color:var(--green);border-bottom:5px solid var(--green);font-weight:700}
+
+/* === overview drafts === */
+.draft{display:flex;gap:24px;align-items:center;background:var(--panel);border-radius:24px;padding:18px 28px}
+.draft p{font-size:32px}.draft p span{display:inline-block;margin-left:14px;font-size:24px;font-weight:800;border-radius:999px;padding:0 18px;color:#fff}
+.draft.sm{padding:10px 24px}.draft.sm p{font-size:27px}.draft.sm>i{width:54px;height:54px;font-size:26px}
+.draft.good{background:var(--greenbg);border:5px solid var(--green)}.draft.good span{background:var(--green)}
+.draft.bad span{background:var(--red)}.draft s{text-decoration-color:var(--red);text-decoration-thickness:4px;background:var(--redbg)}
+.probs p{font-size:30px;margin:10px 0}
+
+/* === timed writing === */
+.gate{height:760px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;background:var(--cream);border-radius:40px}
+.gate h2{font-size:76px}.gate p{font-size:40px}
+.phases{display:flex;gap:30px}.phases div{background:#fff;border-radius:28px;padding:18px 44px;font-size:30px;text-align:center}.phases b{display:block;font-size:80px;color:var(--gold)}
+.revealed{display:none;margin-top:40px}.running .gate{display:none}.running .revealed{display:block}
+.start{font-family:inherit;font-size:40px;font-weight:800;background:var(--yellow);border:0;border-radius:999px;padding:22px 52px;cursor:pointer;color:var(--ink)}
+.phase{border:3px solid var(--line);border-radius:26px;padding:20px 30px}.phase b{font-size:38px}.phase p{font-size:30px}
+.phase.now{border-color:var(--yellow);background:var(--cream2);border-width:7px}
+.planbox{background:var(--panel);border-radius:26px;padding:22px 30px}.planbox p{margin:8px 0}
+#wt{position:absolute;right:90px;top:46px;z-index:20;background:var(--ink);color:#fff;border-radius:24px;padding:10px 30px;text-align:center;min-width:280px}
+#wt b{display:block;font-size:66px;font-variant-numeric:tabular-nums;line-height:1.1}#wt span{font-size:24px;font-weight:700;color:var(--yellow);text-transform:uppercase;letter-spacing:.08em}
+#wt[hidden]{display:none}
+
+/* === feedback === */
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.checks label{display:flex;gap:22px;align-items:center;background:var(--panel);border-radius:24px;padding:22px 28px;cursor:pointer}
+.checks input{width:44px;height:44px;flex:none;accent-color:var(--green)}.checks span{font-size:29px}.checks b{display:block;font-size:34px}
+.codes{font-size:28px;color:var(--body)}
+.sample{position:absolute;inset:40px 90px;background:#fff;border:4px solid var(--yellow);border-radius:36px;padding:36px 60px;z-index:30;box-shadow:0 30px 80px rgba(30,32,31,.3)}
+.sample[hidden]{display:none}.sample h3{font-size:38px;margin-bottom:14px}.sample h3 small{font-size:22px;color:var(--grey);font-weight:500;margin-left:12px}
+.sample p{font-size:30px;line-height:1.5;margin-bottom:16px}
+.lines div{border-bottom:3px solid #C3C6C5;height:76px}.lines p{margin-top:18px}
+.compare{display:flex;flex-direction:column;gap:40px;margin:30px 0}
+.compare h3{font-size:32px;letter-spacing:.16em;color:var(--gold);margin-bottom:12px}
+.compare p{display:flex;align-items:center;gap:26px}.compare i{font-style:normal;font-size:60px;color:var(--grey)}
+.compare span{flex:1;text-align:center;font-size:52px;font-weight:800;background:var(--bg);color:var(--c);border:5px solid var(--c);border-radius:32px;padding:44px 10px}
+
+/* === controls === */
+.chip,.ghost{font-family:inherit;cursor:pointer;border-radius:999px;font-weight:800;color:var(--ink)}
+.chip{position:absolute;right:90px;top:48px;font-size:34px;background:#fff;border:4px solid var(--yellow);padding:8px 30px;font-variant-numeric:tabular-nums;z-index:5}
+.chip.run{background:var(--yellow)}.chip.done,.clock.done{background:var(--red);color:#fff;border-color:var(--red)}
+.ghost{align-self:flex-start;font-size:24px;background:#fff;border:3px solid #DCDEDD;padding:6px 24px}
+
+/* === step reveals === */
+[data-step]{opacity:0;transform:translateY(14px);transition:opacity .28s,transform .28s cubic-bezier(.16,.84,.44,1)}
+[data-step].shown{opacity:1;transform:none}
+tr[data-step]{transform:none}
+.all [data-step]{opacity:1;transform:none;transition:none}
+
+/* === overlays === */
+#drawer{position:fixed;right:0;top:0;bottom:0;width:min(440px,80vw);overflow:auto;background:#fff;border-left:6px solid var(--yellow);padding:22px;z-index:2000;font-size:15px;line-height:1.5}
+#drawer h5,#drawer .meta b{color:var(--gold)}#drawer h5{margin:14px 0 4px;text-transform:uppercase;font-size:13px}#drawer ul{padding-left:20px}
+#drawer[hidden],#black[hidden],#lightbox[hidden]{display:none}
+#black{position:fixed;inset:0;background:#000;z-index:3000}
+#lightbox{position:fixed;inset:0;background:rgba(255,255,255,.98);z-index:2500;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+#lightbox img{width:96vw;height:96vh;object-fit:contain}
+.edit-hot{position:fixed;left:0;top:0;width:70px;height:70px;z-index:2100}
+#editbtn{position:fixed;left:10px;top:10px;z-index:2101;opacity:0;pointer-events:none;font:700 13px system-ui;background:var(--yellow);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.edit-hot:hover+#editbtn,#editbtn:hover,#editbtn.on{opacity:1;pointer-events:auto}
+@media print{.slide [data-step]{opacity:1;transform:none}.chip,#wt{display:none}}
+
+</style></head><body>
+<div class="deck-viewport"><main class="deck-stage">
+<section class="slide cover" data-n="1"><div class="body">
+<img class="logo" src="assets/logo-ise-lockup.png" alt="ISE">
+<div class="cover-left">
+  <span class="tag">IELTS Academic · Writing Task 1</span>
+  <h1>Non-Numerical<br>Visual <em>Synthesis</em></h1>
+  <p class="sub">Maps and Processes</p>
+  <p class="guide">How do you describe the <mark>big changes</mark> rather than make an item-by-item catalogue?</p>
+</div>
+<div class="cover-panel">
+  <div class="ccard"><b>MAP</b><span>Anchor → Change → Function</span></div>
+  <div class="ccard"><b>PROCESS</b><span>Input → Transformation → Output</span></div>
+  <div class="ccard tint"><span>120 minutes · B2 · Target Band 7.0–7.5</span></div>
+</div>
+<img class="sticker" src="assets/khang-01-go-khang.png" alt="" style="left:1090px;bottom:44px">
+</div><span class="num">1 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="2"><header><span class="tag">Mission</span><h2>Today you will…</h2></header><div class="body">
+<div class="split" style="grid-template-columns:1.35fr 1fr">
+<div class="stack">
+  <div class="obj"><i>1</i><p><b>Find</b> what changed and what stayed the same: separate fixed reference points (anchors) from areas that changed their use.</p></div>
+  <div class="obj"><i>2</i><p><b>Group</b> changes by purpose: put additions and removals into functional groups (e.g. removing traffic vs. new spaces for people), not by compass direction.</p></div>
+  <div class="obj"><i>3</i><p><b>Write</b> a big-picture overview: summarise the main change in a map, or the start and end of a process, without listing small details.</p></div>
+  <div class="obj"><i>4</i><p><b>Write</b> an exam-ready report: plan, write and check a full Task 1 report under exam timing.</p></div>
+</div>
+<div class="card pad">
+  <h3>Success criteria</h3>
+  <ul class="ticks">
+    <li>I can <b>justify</b> how I grouped the information.</li>
+    <li>I can describe <b>relationships</b> in a visual accurately.</li>
+    <li>My overview shows the <b>main transformation</b>.</li>
+    <li>I can write <b>150+ words</b> in 15 minutes.</li>
+  </ul>
+</div>
+</div></div><span class="num">2 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="3" data-timer="3:00"><header><span class="tag">Warm-up</span><h2>What is the real story?</h2></header><button class="chip" data-start>▶ 3:00</button><div class="body">
+<div class="photos">
+  <figure><img class="zoom" src="img/nguyen-hue-2010.jpg" alt="Nguyen Hue street in 2010 with traffic lanes"><figcaption><b>2010</b><small>Photo: Ngô Trung · CC BY 3.0</small></figcaption></figure>
+  <figure><img class="zoom" src="img/nguyen-hue-after.jpg" alt="Nguyen Hue walking street"><figcaption><b>After pedestrianisation</b><small>Photo: Tasmanian.Kris · CC BY-NC-SA 2.0</small></figcaption></figure>
+</div>
+<div class="qs">
+  <div><i>1</i><span>What changed?</span></div>
+  <div><i>2</i><span>Who uses it now?</span></div>
+  <div><i>3</i><span>Summarise the change in <mark>one sentence</mark>. No facility names.</span></div>
+</div></div><span class="num">3 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="4" data-timer="1:30"><header><span class="tag">Warm-up</span><h2>From this… to this</h2></header><button class="chip" data-start>▶ 1:30</button><div class="body">
+<div class="photos arrow">
+  <figure><img class="zoom" src="img/food-waste.jpg" alt="Food scraps in a bin"><figcaption><b>?</b><small>Photo: avlxyz · CC BY-NC 2.0</small></figcaption></figure>
+  <span class="big-arrow">→</span>
+  <figure><img class="zoom" src="img/community-garden.jpg" alt="Community vegetable garden"><figcaption><b>?</b><small>Photo: Ruth and Dave · CC BY 2.0</small></figcaption></figure>
+</div>
+<div class="qs">
+  <div class="in"><i>1</i><span>What goes <b>in</b>?</span></div>
+  <div class="tr"><i>2</i><span>What <b>happens</b> to it?</span></div>
+  <div class="out"><i>3</i><span>What comes <b>out</b>?</span></div>
+</div></div><span class="num">4 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="5" data-timer="8:00"><header><span class="tag">Task 00 · Diagnostic</span><h2>Your first openings</h2></header><button class="chip" data-start>▶ 8:00</button><div class="body">
+<p class="task">Write a brief opening (<b>40–55 words</b>) for <b>each</b> prompt: <mark>1 paraphrase sentence</mark> + <mark>1–2 overview sentences</mark>.</p>
+<div class="split two">
+  <div class="card prompt"><h4>Prompt 1</h4><p>The plans below show changes made to a central public square and community precinct between 2010 and the present day to encourage social interaction and pedestrian use. Summarize the information by selecting and reporting the main features and making comparisons where relevant. Write at least 150 words.</p><img class="zoom" src="img/square-maps.png" alt="Public square plans 2010 and present day" style="width:790px"><img class="zoom" src="img/square-key.png" alt="Map key" style="width:470px"></div>
+  <div class="card prompt"><h4>Prompt 2</h4><p>The diagram below shows how organic food waste from a city precinct is turned into compost and used in community gardens. Summarize the information by selecting and reporting the main features and making comparisons where relevant. Write at least 150 words.</p><img class="zoom" src="img/recycling.png" alt="Organic recycling process, six steps" style="width:760px"></div>
+</div></div><span class="num">5 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="6"><header><span class="tag">Maps · Framework</span><h2>Three questions for any map</h2></header><div class="body">
+<div class="flow">
+  <div class="fbox anchor"><b>Anchor</b><span>What remains?</span><small>Fixed reference points</small></div><i>→</i>
+  <div class="fbox change"><b>Change</b><span>What is different?</span><small>Removed · replaced · added</small></div><i>→</i>
+  <div class="fbox func"><b>Function</b><span>What is its new use?</span><small>What it means for people</small></div>
+</div>
+<div class="band">Start with what did <u>not</u> change, then describe the changes around it.</div></div><span class="num">6 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="7"><header><span class="tag">Maps</span><h2>Look: 2010 and the present day</h2></header><div class="body">
+<div class="card prompt wide"><p>The plans below show changes made to a central public square and community precinct between 2010 and the present day to encourage social interaction and pedestrian use. Summarize the information by selecting and reporting the main features and making comparisons where relevant. Write at least 150 words.</p></div>
+<div class="center"><img class="zoom" src="img/square-maps.png" alt="Public square plans 2010 and present day" style="width:1480px"><img class="zoom" src="img/square-key.png" alt="Map key" style="width:600px"></div></div><span class="num">7 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="8" data-timer="6:00"><header><span class="tag">Task 01A</span><h2>Look at both plans and complete the table</h2></header><button class="chip" data-start>▶ 6:00</button><div class="body">
+<div class="center"><img class="zoom" src="img/square-maps.png" alt="Public square plans 2010 and present day" style="width:900px"></div>
+<table class="t01">
+<tr><th style="width:250px">Type of change</th><th>Map features</th><th>What this means for people</th></tr>
+<tr><td class="k anchor">Stayed the same</td><td>• ______________________<br>• ______________________</td><td>• ______________________<br>• ______________________</td></tr>
+<tr><td class="k change">Removed</td><td>• ______________________<br>• ______________________</td><td>• ______________________<br>• ______________________</td></tr>
+<tr><td class="k func">Replaced by new uses</td><td>• Car park → ______________<br>• Concrete seating → ______________<br>• Open space south of the clock tower → ______________</td><td>The space changes from use by ______________ to use by ______________</td></tr>
+</table></div><span class="num">8 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="9"><header><span class="tag">Task 01A · Answers</span><h2>Check your table</h2></header><div class="body">
+<table class="t01 key">
+<tr><th style="width:250px">Type of change</th><th>Map features</th><th>What this means for people</th></tr>
+<tr data-step><td class="k anchor">Stayed the same</td><td>• Existing buildings (north)<br>• Clock tower</td><td>• The northern edge is unchanged<br>• A central landmark is kept</td></tr>
+<tr data-step><td class="k change">Removed</td><td>• Road<br>• Concrete seating</td><td>• No more traffic route through the square<br>• The old seating has gone (a circular lawn now surrounds the tower)</td></tr>
+<tr data-step><td class="k func">Replaced / new uses</td><td>• Road → <b>promenade</b><br>• Car park → <b>covered market and café</b><br>• Open space south of the clock tower → <b>children’s play area</b></td><td>The space changes from use by <b>vehicles</b> to use by <b>pedestrians</b></td></tr>
+<tr data-step><td class="k func">Added</td><td>• Two lawns<br>• Amphitheatre (with stage), west of the promenade<br>• Children’s play area</td><td>New places to relax, watch events and play</td></tr>
+</table>
+<div class="band" data-step>Macro change: <b>vehicle-oriented precinct → pedestrian-friendly community space</b></div>
+</div><span class="num">9 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="10" data-timer="5:00"><header><span class="tag">Task 01B</span><h2>Which body plan is stronger?</h2></header><button class="chip" data-start>▶ 5:00</button><div class="body">
+<div class="split two">
+  <div class="card plan"><span class="tag">Pair A defends</span><h3>Plan A (Compass/directional split)</h3>
+    <ul><li><em>Body 1:</em> everything on the <b>west</b> side (road, promenade, lawn, amphitheatre, the clock tower area).</li>
+    <li><em>Body 2:</em> everything on the <b>east</b> side (car park, market, play area, lawn, the clock tower area).</li></ul></div>
+  <div class="card plan"><span class="tag">Pair B defends</span><h3>Plan B (Grouped by purpose)</h3>
+    <ul><li><em>Body 1 (Traffic removed, walking space added):</em> the road was replaced by a promenade, and an amphitheatre and lawns were added around the clock tower.</li>
+    <li><em>Body 2 (New uses for parking and seating areas):</em> the car park became a covered market and café; the concrete seating became a play area and lawns.</li></ul></div>
+</div>
+<div class="diag">
+  <p><b>1.</b> Why does Plan A make the reader see the same kind of change twice (once on each side)?</p>
+  <p><b>2.</b> How does Plan B show the main change in the square’s use more clearly?</p>
+</div></div><span class="num">10 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="11"><header><span class="tag">Grouping</span><h2>Direction or purpose?</h2></header><div class="body">
+<div class="split two">
+  <div class="card pad" data-step><h3>Spatial: by area</h3><p>West / East</p><ul class="ticks"><li>Easy to follow on the page</li><li class="no">Here: new leisure space appears twice</li><li class="no">Main change is hidden</li></ul><p class="note">Not wrong. It works well when each area changed in its own way.</p></div>
+  <div class="card pad pick" data-step><h3>Functional: by purpose</h3><p>Recommended for <b>this</b> map</p><ul class="ticks"><li>Each paragraph has one idea</li><li>Links directly to the overview</li><li>Shows why the changes belong together</li></ul></div>
+</div>
+<div class="split two" data-step>
+  <div class="band func-band"><b>Body 1 · Pedestrianisation and public space</b><br>road → promenade · clock tower retained · lawns + amphitheatre</div>
+  <div class="band func-band"><b>Body 2 · Commercial and recreational redevelopment</b><br>car park → market + café · play area · seating removed</div>
+</div></div><span class="num">11 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="12"><header><span class="tag">Map language</span><h2>Say the relationship</h2></header><div class="body">
+<div class="center"><img class="zoom" src="img/square-maps.png" alt="Public square plans" style="width:880px"></div>
+<div class="grid4"><div class="ex change"><b>be replaced by</b><p>The road has been replaced by a promenade.</p></div><div class="ex change"><b>be converted into</b><p>The car park has been converted into a covered market and café.</p></div><div class="ex change"><b>make way for</b><p>The road has made way for a promenade.</p></div><div class="ex anchor"><b>be retained</b><p>The clock tower has been retained.</p></div><div class="ex anchor"><b>remain unchanged</b><p>The northern buildings remain unchanged.</p></div><div class="ex anchor"><b>to the east of</b><p>The market is to the east of the clock tower.</p></div><div class="ex anchor"><b>adjacent to</b><p>The amphitheatre is adjacent to the promenade.</p></div><div class="ex func"><b>shift from … to …</b><p>The square has shifted from vehicle use to pedestrian use.</p></div></div>
+<div class="legend"><span class="anchor">Anchor / location</span><span class="change">Change</span><span class="func">Whole transformation</span></div></div><span class="num">12 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="13"><header><span class="tag">Map grammar</span><h2>Choose the tense by time</h2></header><div class="body">
+<div class="split" style="grid-template-columns:1.5fr 1fr">
+<div class="stack">
+  <div class="tense"><span>Past simple<small>layout in 2010</small></span><p>In 2010, a road <mark>ran</mark> through the precinct.</p></div>
+  <div class="tense"><span>Present perfect<small>change since 2010</small></span><p>The road <mark>has been replaced</mark> by a promenade.</p></div>
+  <div class="tense"><span>Present simple<small>layout now</small></span><p>The market <mark>occupies</mark> the former car park.</p></div>
+  <div class="tense"><span>Passive<small>who built it is unknown</small></span><p>An amphitheatre <mark>has been constructed</mark> beside the promenade.</p></div>
+</div>
+<div class="stack"><img class="zoom" src="img/square-maps.png" alt="Public square plans" style="width:620px"><div class="band small"><b>Why passive?</b> The map shows <u>what</u> changed, not <u>who</u> changed it.</div></div>
+</div></div><span class="num">13 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="14" data-timer="2:30"><header><span class="tag">Task 01C</span><h2>Repair and upgrade</h2></header><button class="chip" data-start>▶ 2:30</button><div class="body">
+<p class="task">Many Band 6.0 reports use only direction phrases (“On the top left…”, “In the south…”). Rewrite using the <mark>clock tower</mark> or the <mark>promenade</mark> as a reference point.</p>
+<div class="center"><img class="zoom" src="img/square-maps.png" alt="Public square plans" style="width:900px"></div>
+<div class="weak"><b>Weak sentence 1 (direction only)</b><p>“In the east part of the map, there is now an market and café where the car park used to be.”</p><span>⇨ Upgrade (relational anchor):</span></div>
+<div class="weak"><b>Weak sentence 2 (mechanical listing)</b><p>“There is a promenade now. It is where the road used to be. There is also an amphitheatre.”</p><span>⇨ Upgrade (use the anchor + say how the space is used now):</span></div></div><span class="num">14 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="15"><header><span class="tag">Task 01C · Models</span><h2>Anchored sentences</h2></header><div class="body">
+<div class="model"><span>1</span><p><mark class="a">To the east of the retained clock tower</mark>, the former car park <mark class="c">has been converted into</mark> a covered market and café.</p></div>
+<div class="model" data-step><span>2</span><p>The former road <mark class="c">has been replaced by</mark> a pedestrian promenade, <mark class="a">alongside which</mark> an amphitheatre <mark class="c">has been constructed</mark>.</p></div>
+<div class="legend"><span class="anchor">Anchor</span><span class="change">Change</span></div>
+<div class="band" data-step>One sentence = <b>where</b> + <b>what changed</b> + <b>what it is now used for</b></div></div><span class="num">15 / 38</span><template class="notes"></template></section>
+<section class="slide breakslide" data-n="16" data-timer="5:00"><div class="body">
+<div class="brk"><h1>Break</h1><p>Back in 5 minutes. Next: <b>processes</b>.</p><button class="start" data-start>▶ Start 5:00</button><div class="clock">5:00</div></div>
+<img class="sticker" src="assets/khang-06-boba.png" alt="" style="right:150px;bottom:100px;height:260px"></div><span class="num">16 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="17"><header><span class="tag">Processes · Framework</span><h2>Three questions for any process</h2></header><div class="body">
+<div class="flow">
+  <div class="fbox inp"><b>Input</b><span>What goes in?</span><small>The starting material</small></div><i>→</i>
+  <div class="fbox trans"><b>Transformation</b><span>How does it change?</span><small>Its form, state or use</small></div><i>→</i>
+  <div class="fbox out"><b>Output</b><span>What comes out?</span><small>The result, and who benefits</small></div>
+</div>
+<div class="band">Don’t write a recipe. Group steps into <u>stages</u> and say what changes.</div></div><span class="num">17 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="18" data-timer="2:00"><header><span class="tag">Processes</span><h2>Scrambled steps</h2></header><button class="chip" data-start>▶ 2:00</button><div class="body">
+<p class="task">Put the six steps in order. Click the cards in sequence.</p>
+<div class="cards6">
+  <button class="pz">Maturation and testing</button><button class="pz">Public input</button><button class="pz">Community harvest</button>
+  <button class="pz">Sorting and shredding</button><button class="pz">Soil regeneration</button><button class="pz">Aerobic breakdown</button>
+</div>
+<button class="ghost" data-reset>Reset</button></div><span class="num">18 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="19"><header><span class="tag">Processes</span><h2>Check your sequence</h2></header><div class="body">
+<div class="center"><img class="zoom" src="img/recycling.png" alt="The Public Closed-Loop Organic Recycling Process" style="width:1440px"></div></div><span class="num">19 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="20" data-timer="2:00"><header><span class="tag">Task 02A</span><h2>Two phases, two paragraphs</h2></header><button class="chip" data-start>▶ 2:00</button><div class="body">
+<p class="task">Group the 6 micro-steps into <mark>two functional phases</mark>. Complete the table.</p>
+<div class="center"><img class="zoom" src="img/recycling.png" alt="Six-step recycling process" style="width:850px"></div>
+<table class="t01">
+<tr><th>Stage</th><th style="width:360px">Steps</th><th>What this stage does</th></tr>
+<tr><td class="k trans"><b>Stage 1:</b> Collecting and breaking down the waste</td><td>Steps: <span class="blank" style="min-width:200px"><span data-step>1, 2, 3</span></span></td><td>Turns food waste from public bins into decomposing compost</td></tr>
+<tr><td class="k out"><b>Phase 2:</b> Checking and using the compost</td><td>Steps: <span class="blank" style="min-width:200px"><span data-step>4, 5, 6</span></span></td><td>Makes sure the compost is ready and uses it to grow food in community gardens</td></tr>
+</table></div><span class="num">20 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="21" data-timer="2:00"><header><span class="tag">Task 02B</span><h2>What changes between steps?</h2></header><button class="chip" data-start>▶ 2:00</button><div class="body">
+<p class="task">Show <mark>what changes</mark> about the material or its use at each transition.</p>
+<div class="stack">
+  <div class="trow"><b>Transition A<small>Step 1 → 2</small></b><p class="from">from mixed food waste in public bins</p><i>to</i><p class="to"><span data-step>sorted and shredded organic material</span></p></div>
+  <div class="trow"><b>Transition B<small>Step 3 → 4</small></b><p class="from">from actively decomposing material</p><i>to</i><p class="to"><span data-step>mature and tested compost</span></p></div>
+  <div class="trow"><b>Transition C<small>Step 5 → 6</small></b><p class="from">from compost mixed into garden soil</p><i>to</i><p class="to"><span data-step>crops grown and harvested</span></p></div>
+</div></div><span class="num">21 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="22"><header><span class="tag">Process grammar</span><h2>Join steps, don’t stack them</h2></header><div class="body">
+<div class="grid3">
+  <div class="ex"><b>Passive voice</b><p>The waste <mark>is shredded</mark>.</p><small>Focus on the material</small></div>
+  <div class="ex"><b>before being + past participle</b><p>The waste is sorted <mark>before being shredded</mark>.</p><small>Join two actions</small></div>
+  <div class="ex"><b>after which</b><p>It is broken down for four weeks, <mark>after which</mark> it is moved to covered bays.</p><small>Link two stages</small></div>
+  <div class="ex"><b>once + clause</b><p><mark>Once</mark> the compost has matured, it is tested.</p><small>A condition is complete</small></div>
+  <div class="ex"><b>where + clause</b><p>The waste goes into rotating drums, <mark>where</mark> it is broken down.</p><small>Add a place or machine</small></div>
+  <div class="ex"><b>be used to + verb</b><p>The compost <mark>is used to enrich</mark> garden soil.</p><small>State the purpose</small></div>
+</div></div><span class="num">22 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="23"><header><span class="tag">Task 02C</span><h2>From recipe to stages</h2></header><div class="body">
+<p class="task">Notice how the stronger version joins two steps and shows what happens to the material, without “First… Then… After that…”.</p>
+<div class="pair"><h4>Pair 1 · Steps 1 &amp; 2 (Collection &amp; mechanical preparation)</h4>
+  <p class="w"><b>Weaker</b> “<s class="seq">First</s>, citizens deposit food waste into bins. <s class="seq">Then</s>, the waste is taken away and machines sort it to remove plastic, and <s class="seq">after that</s> it is crushed.”</p>
+  <p class="s"><b>Stronger</b> “The process begins when <u class="m">food waste</u> is collected from public bins in the precinct, <mark>and it is then</mark> sorted to remove items such as plastic <mark>before being shredded</mark>.”</p></div>
+<div class="pair"><h4>Pair 2 · Steps 3 &amp; 4 (Decomposition &amp; quality control)</h4>
+  <p class="w"><b>Weaker</b> “<s class="seq">Next</s>, the waste is put in drums with oxygen for four weeks. <s class="seq">After this stage is finished</s>, workers move it to bays and they check the pH level.”</p>
+  <p class="s"><b>Stronger</b> “<u class="m">The shredded waste</u> is broken down in rotating drums with oxygen for four weeks, <mark>after which</mark> it is moved to covered bays <mark>to mature and be tested</mark>.”</p></div>
+<div class="legend"><span class="hl">Linking structure</span><span class="mat">Material word</span><span class="change">Mechanical sequencing</span></div></div><span class="num">23 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="24" data-timer="2:30"><header><span class="tag">Task 02C · Your turn</span><h2>Repair this one</h2></header><button class="chip" data-start>▶ 2:30</button><div class="body">
+<div class="center"><img class="zoom" src="img/recycling-5-6.png" alt="Steps 5 and 6: soil regeneration and community harvest" style="width:1150px"></div>
+<div class="weak big"><b>Pair 3 · Steps 5 &amp; 6. Weaker:</b><p>“Next, workers put the compost on the garden beds. After that, people grow vegetables and pick them.”</p><span>Your stronger version:</span></div></div><span class="num">24 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="25"><header><span class="tag">Task 02C · Model</span><h2>One purposeful sentence</h2></header><div class="body">
+<div class="model big"><p>“<mark class="h">Once</mark> the compost is ready for use, it is incorporated into garden soil <mark class="h">to support</mark> the cultivation of crops, <mark class="h">which are subsequently</mark> harvested by local residents.”</p></div>
+<div class="band" data-step>Sequencing words are fine when they <b>mean something</b>. Avoid repeating them mechanically.</div>
+<div class="split three" data-step>
+  <div class="card pad"><h3>Once…</h3><p>readiness condition</p></div>
+  <div class="card pad"><h3>to support…</h3><p>purpose</p></div>
+  <div class="card pad"><h3>which are subsequently…</h3><p>next step, one sentence</p></div>
+</div></div><span class="num">25 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="26"><header><span class="tag">Overview clinic</span><h2>Big picture or detail?</h2></header><div class="body">
+<table class="filter">
+<tr><th colspan="2">The macro-selection filter</th></tr>
+<tr><th class="p">Primary features → Overview</th><th>Secondary features → Body only</th></tr>
+<tr><td><ul><li>the overall change in use</li><li>what stayed the same</li><li>where the process starts and ends</li></ul></td><td><ul><li>individual buildings or facilities</li><li>machines and tools</li><li>times such as “four weeks”</li></ul></td></tr>
+</table>
+<div class="split two">
+  <div class="card pad"><h3>One-corner rule</h3><p>If something appears in only one corner of a map or one step of a process, it goes in the body.</p></div>
+  <div class="card pad"><h3>Quick test</h3><p>Could someone who has not seen the visual understand the main change from your overview alone?</p></div>
+</div></div><span class="num">26 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="27" data-timer="2:00"><header><span class="tag">Task 03A</span><h2>Be the examiner</h2></header><button class="chip" data-start>▶ 2:00</button><div class="body">
+<p class="task">Identify the defect in each draft, then pick the Band 7.5 overview.</p>
+<div class="draft"><i>A</i><p>Overall, the town centre underwent a wonderful modernisation, making the area far more pleasant for citizens because they were tired of cars driving through their neighbourhood.</p></div><div class="draft"><i>B</i><p>Overall, the square changed from an area dominated by a road and a car park into a space for pedestrians and community activities, while the clock tower remained at its centre.</p></div><div class="draft"><i>C</i><p>Overall, the map changed a lot because the road was removed, while a promenade, an amphitheatre, two lawns, a covered market and café, and a children’s play area were all built.</p></div>
+<div class="probs">
+  <p>____ <b>Problem 1: The shopping list.</b> Names many single items instead of the overall change.</p>
+  <p>____ <b>Problem 2: Opinion and guessing.</b> Adds feelings or reasons not shown on the map.</p>
+  <p>____ <b>Strong overview.</b> Gives the overall change in use, mentions what stayed, and stays objective.</p>
+</div></div><span class="num">27 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="28"><header><span class="tag">Task 03A · Answers</span><h2>A, B or C?</h2></header><div class="body">
+<div class="draft bad"><i>A</i><p>Overall, the town centre underwent a <s>wonderful</s> modernisation, making the area <s>far more pleasant</s> for citizens <s>because they were tired of cars</s> driving through their neighbourhood.<span>Opinion and speculation</span></p></div>
+<div class="draft good" data-step><i>B</i><p>Overall, the square changed from an area dominated by a road and a car park into a space for pedestrians and community activities, while the clock tower remained at its centre.<span>Strong: change in use + anchor + objective</span></p></div>
+<div class="draft bad" data-step><i>C</i><p>Overall, the map changed a lot because the road was removed, while <s>a promenade, an amphitheatre, two lawns, a covered market and café, and a children’s play area</s> were all built.<span>Shopping list</span></p></div></div><span class="num">28 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="29" data-timer="2:30"><header><span class="tag">Task 03B</span><h2>Check the frame</h2></header><button class="chip" data-start>▶ 2:30</button><div class="body">
+<p class="task">Match each overview to its label, then tick (✓) or cross (✗). <b>A</b> Too vague · <b>B</b> Too detailed · <b>C</b> Strong</p>
+<div class="draft sm"><i>1</i><p>Overall, the diagram shows how food waste is collected from public bins, sorted, shredded, broken down in drums for four weeks, matured and tested in bays, added to garden soil, and finally picked by local people.</p></div><div class="draft sm"><i>2</i><p>Overall, there are several stages in this useful community process, which turns city waste into something much better for everyone through various modern techniques.</p></div><div class="draft sm"><i>3</i><p>Overall, the process is a closed loop in which food waste from public bins is turned into compost and then used to grow food in community gardens.</p></div>
+<table class="frame"><tr><th>Overview</th><th>Label</th><th>Says what kind of process</th><th>Says what goes in</th><th>Says what comes out / who benefits</th><th>Free of step-by-step detail</th></tr><tr><td>1</td><td class="tick"></td><td class="tick"></td><td class="tick"></td><td class="tick"></td><td class="tick"></td></tr><tr><td>2</td><td class="tick"></td><td class="tick"></td><td class="tick"></td><td class="tick"></td><td class="tick"></td></tr><tr><td>3</td><td class="tick"></td><td class="tick"></td><td class="tick"></td><td class="tick"></td><td class="tick"></td></tr></table></div><span class="num">29 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="30"><header><span class="tag">Task 03B · Answers</span><h2>Fix only what is broken</h2></header><div class="body">
+<table class="frame"><tr><th>Overview</th><th>Label</th><th>Says what kind of process</th><th>Says what goes in</th><th>Says what comes out / who benefits</th><th>Free of step-by-step detail</th></tr><tr data-step><td>1</td><td><b>B · Too detailed</b></td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td></tr><tr data-step><td>2</td><td><b>A · Too vague</b></td><td class="n">✗</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr><tr data-step><td>3</td><td><b>C · Strong</b></td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr></table>
+<div class="model sm" data-step><span>1↑</span><p>Overall, this is a cyclical recycling process in which food scraps from public bins become organic fertiliser, which then helps local people grow crops in community gardens.</p></div>
+<div class="model sm" data-step><span>2↑</span><p>Overall, this recycling cycle converts discarded food from public bins into a soil-enriching material that is used to grow produce in community gardens.</p></div>
+<div class="band small" data-step><b>Your turn.</b> Fix ONLY the parts marked ✗. <b>1:</b> cut the step-by-step details and add what kind of process it is. <b>2:</b> replace “city waste”, “something much better”, “various modern techniques” with what actually goes in and comes out. Don’t copy Overview 3 or reuse “closed loop” or “is turned into compost”.</div></div><span class="num">30 / 38</span><template class="notes"></template></section>
+<section class="slide gateslide" data-n="31"><header><span class="tag">Task 04 · Timed performance</span><h2>2005 and today</h2></header><div class="body">
+<div class="gate"><h2>New map. Pens ready.</h2><p>Don’t look at it until the timer starts.</p>
+<div class="phases"><div><b>3</b>min plan</div><div><b>10</b>min write</div><div><b>2</b>min check</div></div>
+<button class="start" data-go>▶ Start the 15-minute timer</button></div>
+<div class="revealed"><div class="center"><img class="zoom" src="img/school.png" alt="Primary school in 2005 and today" style="width:1620px"></div></div></div><span class="num">31 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="32"><header><span class="tag">Task 04A</span><h2>Your 3-minute plan</h2></header><div class="body">
+<div class="split" style="grid-template-columns:1fr 1fr">
+<div class="stack">
+  <div class="phase" data-ph="plan"><b>0:00–3:00 Plan</b><p>Write down (1) what stayed the same, (2) your Body 1 group, (3) your Body 2 group.</p></div>
+  <div class="phase" data-ph="write"><b>3:00–13:00 Write</b><p>Introduction, overview, two body paragraphs.</p></div>
+  <div class="phase" data-ph="check"><b>13:00–15:00 Check</b><p>Run the Section 05 checklist. Minimum 150 words.</p></div>
+  <div class="planbox"><p>☐ 1. What stayed the same: ………………</p><p>☐ 2. Body 1 group: ………………</p><p>☐ 3. Body 2 group: ………………</p></div>
+</div>
+<div class="stack"><img class="zoom" src="img/school.png" alt="Primary school in 2005 and today" style="width:840px"><p class="note">The exam allows 20 minutes; we practise with 15 to build speed.</p></div>
+</div></div><span class="num">32 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="33"><header><span class="tag">Task 04B</span><h2>Write your report · at least 150 words</h2></header><div class="body">
+<div class="card prompt wide"><p>The maps below show a primary school in 2005 and today. Summarise the information by selecting and reporting the main features and make comparisons where relevant. Write at least 150 words.</p></div>
+<div class="center"><img class="zoom" src="img/school.png" alt="Primary school in 2005 and today" style="width:1460px"></div></div><span class="num">33 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="34"><header><span class="tag">Feedback</span><h2>One way to group it</h2></header><div class="body">
+<div class="band anchor-band"><b>Anchor:</b> main school building and main entrance</div>
+<div class="split two">
+  <div class="card pad" data-step><h3>Body 1 · New educational and sports facilities</h3><ul><li>New classroom block where the row of trees (and part of the playground) was</li><li>Sports hall where the grass field was</li><li>Library in the north of the former car park area</li></ul></div>
+  <div class="card pad" data-step><h3>Body 2 · Outdoor space and transport</h3><ul><li>Playground made smaller</li><li>Vegetable garden east of the playground</li><li>Staff car park removed; bike racks in the south of that area</li></ul></div>
+</div>
+<div class="center"><img class="zoom" src="img/school.png" alt="Primary school in 2005 and today" style="width:760px"></div></div><span class="num">34 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="35" data-timer="2:00"><header><span class="tag">Task 05A · Final self-audit</span><h2>Check your report</h2></header><button class="chip" data-start>▶ 2:00</button><div class="body"><div class="checks"><label><input type="checkbox"><span><b>Overview</b>I give the main change, without listing items.</span></label><label><input type="checkbox"><span><b>Grouping</b>Each body paragraph has one clear purpose.</span></label><label><input type="checkbox"><span><b>Anchors</b>I use what stayed the same to locate changes, not only ‘on the top left’.</span></label><label><input type="checkbox"><span><b>Visual accuracy</b>Every claim can be seen on the maps.</span></label><label><input type="checkbox"><span><b>Grammar</b>My tenses and passives are correct; no ‘firstly, secondly, next, then’ chain.</span></label><label><input type="checkbox"><span><b>Objectivity</b>No opinions or guessed reasons.</span></label><label><input type="checkbox"><span><b>Word count</b>At least 150 words.</span></label></div><div class="codes">Feedback codes: <b>OV</b> overview · <b>GR</b> grouping · <b>AN</b> anchor · <b>TR</b> transformation · <b>SP</b> speculation · <b>T</b> tense · <b>PV</b> passive</div><button class="ghost" data-model>Show sample report (M)</button><div class="sample" hidden><h3>Teacher’s sample report <small>161 words · illustrative, not an officially scored response</small></h3><p>The maps illustrate how the layout of a primary school has changed since 2005.</p><p>Overall, the school has undergone considerable redevelopment, with several new educational and recreational facilities introduced at the expense of open space and car parking. However, the main school building and entrance have remained in their original positions.</p><p>The western section of the school has been significantly modified. A new classroom block now occupies the area previously lined with trees, while the grass field in the southwestern corner has been replaced by a sports hall. The main school building, located along the northern boundary, has been retained.</p><p>Meanwhile, the playground has been reduced in size, and a vegetable garden has been established immediately to its east. The former staff car park on the eastern side has been redeveloped to accommodate a library in the north and bicycle racks further south. Despite these changes, access to the school is still provided through the main entrance along the southern boundary.</p><button class="ghost" data-model>Close</button></div></div><span class="num">35 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="36" data-timer="1:30"><header><span class="tag">Task 05B · Exit ticket</span><h2>Back to your start</h2></header><button class="chip" data-start>▶ 1:30</button><div class="body">
+<p class="task">Look at your two Task 00 overviews. Rewrite the <mark>weaker</mark> one using what you learned today.</p>
+<div class="lines"><p><b>Original:</b></p><div></div><p><b>Improved:</b></p><div></div><div></div></div>
+<div class="split two"><div class="card pad"><p>When describing a <b>map</b>, I should focus on ______.</p></div><div class="card pad"><p>When describing a <b>process</b>, I should focus on ______.</p></div></div></div><span class="num">36 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="37"><header><span class="tag">Takeaway</span><h2>Relationships before sentences</h2></header><div class="body">
+<div class="compare">
+  <div><h3>MAP</h3><p><span class="anchor">Anchor</span><i>→</i><span class="change">Change</span><i>→</i><span class="func">Function</span></p></div>
+  <div><h3>PROCESS</h3><p><span class="inp">Input</span><i>→</i><span class="trans">Transformation</span><i>→</i><span class="out">Output</span></p></div>
+</div>
+<div class="band small">When describing visuals without numbers, focus on how things connect rather than just listing them in order. For maps, describe changes in relation to landmarks that stay the same and group areas by their purpose. For processes, link steps by showing how the material changes at each stage, rather than just using words like <em>first</em>, <em>next</em>, and <em>then</em>.</div></div><span class="num">37 / 38</span><template class="notes"></template></section>
+<section class="slide " data-n="38"><header><span class="tag">Homework</span><h2>Full task transfer</h2></header><div class="body">
+<div class="split" style="grid-template-columns:1fr 1.25fr">
+<div class="stack">
+  <div class="card prompt"><p>The diagram below shows how rainwater is collected and reused at a school. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.</p></div>
+  <div class="band">Write <b>one complete report</b> of <b>150–180 words</b>.<br>Recommended: <b>20 minutes</b>.</div>
+  <p class="note">Later, optional: try it again in 15 minutes for speed.</p>
+</div>
+<div><img class="zoom" src="img/rainwater.png" alt="Rainwater reuse at a school" style="width:1000px"></div>
+</div>
+<img class="sticker" src="assets/khang-12-you-can.png" alt="" style="right:90px;bottom:40px"></div><span class="num">38 / 38</span><template class="notes"></template></section>
+<div id="wt" hidden></div>
+</main></div>
+<div id="drawer" hidden></div><div id="black" hidden></div><div id="lightbox" hidden><img alt=""></div>
+<div class="edit-hot"></div><button id="editbtn">Edit (E)</button>
+<script>
+/* === STAGE, NAVIGATION, TIMERS, NOTES === */
+const slides=[...document.querySelectorAll('.slide')], stage=document.querySelector('.deck-stage');
+const $=id=>document.getElementById(id);
+let cur=0, presenter=null, editing=false;
+
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);
+  stage.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`;}
+addEventListener('resize',fit);fit();
+
+const steps=s=>[...s.querySelectorAll('[data-step]')];
+function show(i,back){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,n)=>s.classList.toggle('active',n===cur));
+  steps(slides[cur]).forEach(e=>e.classList.toggle('shown',!!back));
+  if(!location.hash.endsWith('all'))history.replaceState(null,'','#'+(cur+1));
+  paintWriting();renderNotes();
+}
+function next(){const e=steps(slides[cur]).find(e=>!e.classList.contains('shown'));
+  if(e){e.classList.add('shown');renderNotes();} else if(cur<slides.length-1)show(cur+1);}
+function prev(){const done=steps(slides[cur]).filter(e=>e.classList.contains('shown'));
+  if(done.length)done.pop().classList.remove('shown'); else if(cur>0)show(cur-1,true);}
+
+/* task timers: one per slide */
+const mmss=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+const secs=v=>{const [m,s]=v.split(':').map(Number);return m*60+s;};
+function toggleTimer(s){
+  const total=s.dataset.timer; if(!total)return;
+  const face=s.querySelector('.clock')||s.querySelector('.chip');
+  if(s._id){clearInterval(s._id);s._id=null;face.classList.remove('run');return;}
+  if(s._end===0||s._left===undefined)s._left=secs(total);
+  s._end=Date.now()+s._left*1000;face.classList.add('run');face.classList.remove('done');
+  const tick=()=>{s._left=Math.max(0,Math.ceil((s._end-Date.now())/1000));
+    face.textContent=(face.classList.contains('chip')?'⏱ ':'')+mmss(s._left);
+    if(!s._left){clearInterval(s._id);s._id=null;s._end=0;face.classList.add('done');beep();}};
+  tick();s._id=setInterval(tick,250);
+}
+function beep(){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=660;g.gain.value=.08;o.start();o.stop(a.currentTime+.5);}catch(e){}}
+
+/* 15-minute writing timer, shared by slides 31-35 */
+const WRITE=900; let wStart=0, wId=null, last='';
+function startWriting(){if(wStart)return;wStart=Date.now();wId=setInterval(paintWriting,250);slides[30].classList.add('running');paintWriting();}
+function resetWriting(){wStart=0;clearInterval(wId);last='';slides[30].classList.remove('running');paintWriting();
+  document.querySelectorAll('.phase').forEach(p=>p.classList.remove('now'));}
+function paintWriting(){
+  const box=$('wt'), n=cur+1;
+  if(!wStart){box.hidden=true;return;}
+  const el=Math.floor((Date.now()-wStart)/1000), left=Math.max(0,WRITE-el);
+  const ph=el<180?'plan':el<780?'write':el<900?'check':'stop';
+  if(ph!==last){if(last)beep();last=ph;document.querySelectorAll('.phase').forEach(p=>p.classList.toggle('now',p.dataset.ph===ph));}
+  box.hidden=!(n>=31&&n<=33);
+  box.innerHTML=`<span>${{plan:'Plan',write:'Write',check:'Check',stop:'Pens down'}[ph]}</span><b>${mmss(left)}</b>`;
+  if(!left)clearInterval(wId);
+}
+
+/* notes drawer + presenter window */
+const notesOf=i=>slides[i].querySelector('template.notes').innerHTML;
+function renderNotes(){
+  $('drawer').innerHTML=notesOf(cur);
+  if(presenter&&!presenter.closed){const nx=slides[cur+1];
+    presenter.document.body.innerHTML=notesOf(cur)+`<hr><p><i>Next: ${nx?nx.querySelector('template.notes').content.querySelector('.meta').childNodes[0].textContent:'end'}</i></p>`;}
+}
+function openPresenter(){presenter=open('','ise-notes','width=560,height=800');if(!presenter)return;
+  presenter.document.head.innerHTML='<title>Teacher notes</title><style>body{font:17px/1.55 system-ui;padding:20px;color:#1E201F}h5{margin:16px 0 4px;text-transform:uppercase;color:#B08C06;font-size:13px}ul{padding-left:20px}</style>';
+  presenter.addEventListener('keydown',onKey);renderNotes();}
+
+function toggleSample(){const s=document.querySelector('.sample');s.hidden=!s.hidden;}
+function toggleEdit(){editing=!editing;$('editbtn').classList.toggle('on',editing);$('editbtn').textContent=editing?'Editing — Ctrl+S saves':'Edit (E)';
+  document.querySelectorAll('.slide .body,.slide header').forEach(e=>e.contentEditable=editing);}
+function save(){if(editing)toggleEdit();const c=document.documentElement.cloneNode(true);
+  c.querySelectorAll('.active,.shown,.running').forEach(e=>e.classList.remove('active','shown','running'));
+  c.querySelector('.deck-stage').removeAttribute('style');c.querySelector('#drawer').innerHTML='';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+c.outerHTML],{type:'text/html'}));a.download='index.html';a.click();}
+
+function onKey(e){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save();return;}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(editing){if(e.key==='Escape')toggleEdit();return;}
+  const k=e.key.toLowerCase();
+  if([' ','arrowright','pagedown','arrowdown','enter'].includes(k)){e.preventDefault();if(document.activeElement)document.activeElement.blur();next();}
+  else if(['arrowleft','pageup','arrowup'].includes(k)){e.preventDefault();prev();}
+  else if(k==='home')show(0); else if(k==='end')show(slides.length-1);
+  else if(k==='t')toggleTimer(slides[cur]);
+  else if(k==='g'){if(e.shiftKey)resetWriting();else{startWriting();}}
+  else if(k==='m'&&cur===34)toggleSample();
+  else if(k==='b')$('black').hidden=!$('black').hidden;
+  else if(k==='f')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+  else if(k==='e')toggleEdit();
+  else if(k==='escape'){$('lightbox').hidden=true;$('drawer').hidden=true;}
+}
+addEventListener('keydown',onKey);
+
+let order=0, tx=null;
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('#editbtn')){toggleEdit();return;}
+  if(editing)return;
+  if(t.closest('#lightbox')){$('lightbox').hidden=true;return;}
+  if(t.matches('img.zoom')){$('lightbox').querySelector('img').src=t.src;$('lightbox').hidden=false;return;}
+  if(t.closest('[data-start]')){toggleTimer(t.closest('.slide'));t.closest('button').blur();}
+  else if(t.closest('[data-go]'))startWriting();
+  else if(t.closest('[data-model]'))toggleSample();
+  else if(t.matches('.pz')){if(!t.classList.contains('on')){t.dataset.o=++order;t.classList.add('on');}}
+  else if(t.closest('[data-reset]')){order=0;document.querySelectorAll('.pz').forEach(p=>p.classList.remove('on'));}
+  else if(t.matches('td.tick')){const v=t.textContent;t.textContent=v===''?'✓':v==='✓'?'✗':'';t.classList.toggle('y',t.textContent==='✓');t.classList.toggle('n',t.textContent==='✗');}
+});
+addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)d<0?next():prev();tx=null;},{passive:true});
+
+const m=location.hash.match(/^#(\d+)(all)?/);
+if(m&&m[2])document.body.classList.add('all');
+show(m?+m[1]-1:0,!!(m&&m[2]));
+if(m&&m[2]&&+m[1]===31&&location.search.includes('go'))startWriting();
+
+</script></body></html>

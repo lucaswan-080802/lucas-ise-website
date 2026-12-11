@@ -65,6 +65,7 @@ How to add lessons, the `content.json` format, keyboard keys and settings are in
 | 16 · Neighbours & neighbourhoods | IELTS › Build › Speaking |
 | L7 · Map listening | IELTS › Boost › Listening |
 | 05 · Prepositions & phrasal verbs | IELTS › Basic › Writing |
+| T1 · Maps and processes | IELTS › Bloom › Writing |
 
 ## Put it online
 
