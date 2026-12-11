@@ -1,0 +1,160 @@
+{
+  "lesson": {
+    "number": "15",
+    "title": "*Holiday* plans",
+    "subtitle": "Talk about holiday plans with who, which, that and where",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "complete",
+    "unjumble",
+    "quiz",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "speaking": {
+      "seconds": 60
+    }
+  },
+  "vocab": [
+    {
+      "word": "take a vacation",
+      "meaning_vi": "đi nghỉ mát",
+      "definition_en": "To go on holiday.",
+      "example": "We're planning on taking a vacation."
+    },
+    {
+      "word": "hang out at home",
+      "meaning_vi": "thư giãn ở nhà",
+      "definition_en": "To spend relaxed time at home.",
+      "example": "I'll hang out at home."
+    },
+    {
+      "word": "be off work",
+      "meaning_vi": "được nghỉ làm",
+      "definition_en": "To not have to work.",
+      "example": "I'm off work next Monday."
+    },
+    {
+      "word": "take a rest",
+      "meaning_vi": "nghỉ ngơi",
+      "definition_en": "To stop and relax.",
+      "example": "I'm going to take a rest."
+    },
+    {
+      "word": "make holiday plans",
+      "meaning_vi": "lên kế hoạch cho kỳ nghỉ",
+      "definition_en": "To decide what to do on a holiday.",
+      "example": "Let's make holiday plans together."
+    },
+    {
+      "word": "make a reservation",
+      "meaning_vi": "đặt chỗ trước",
+      "definition_en": "To book a room or a table.",
+      "example": "We need to make a reservation."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "I'm planning on visiting my family.",
+      "gapWord": "visiting"
+    },
+    {
+      "full": "We want to stay at a hotel that has a swimming pool.",
+      "gapWord": "that"
+    },
+    {
+      "full": "Let's find a beach where we can relax.",
+      "gapWord": "where"
+    },
+    {
+      "full": "I'd love to travel with someone who likes hiking.",
+      "gapWord": "who"
+    },
+    {
+      "full": "I'm going to hang out at home.",
+      "gapWord": "hang"
+    },
+    {
+      "full": "We need to make a reservation.",
+      "gapWord": "make"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "I'd like a hotel ___ has a swimming pool.",
+      "options": [
+        "who",
+        "where",
+        "that"
+      ],
+      "answer": "that",
+      "explanation": "A hotel is a thing, and it does the verb \"has\": that (or which)."
+    },
+    {
+      "prompt": "Let's visit a town ___ we can try local food.",
+      "options": [
+        "which",
+        "where",
+        "who"
+      ],
+      "answer": "where",
+      "explanation": "We try food in the town: a new subject (we) follows, so use where."
+    },
+    {
+      "prompt": "I need a friend ___ enjoys travelling.",
+      "options": [
+        "who",
+        "which",
+        "where"
+      ],
+      "answer": "who",
+      "explanation": "A friend is a person: who (or that)."
+    },
+    {
+      "prompt": "We want an activity ___ is suitable for children.",
+      "options": [
+        "where",
+        "who",
+        "which"
+      ],
+      "answer": "which",
+      "explanation": "An activity is a thing: which (or that)."
+    },
+    {
+      "prompt": "Let's find a restaurant ___ we can have dinner.",
+      "options": [
+        "where",
+        "which",
+        "who"
+      ],
+      "answer": "where",
+      "explanation": "We have dinner at the restaurant: where."
+    },
+    {
+      "prompt": "Are you planning on ___ home for the holidays?",
+      "options": [
+        "go",
+        "going",
+        "to go"
+      ],
+      "answer": "going",
+      "explanation": "plan on + verb-ing."
+    }
+  ],
+  "speakingPrompts": [
+    "When was your last holiday? What did you do?",
+    "Do you enjoy making holiday plans? Why or why not?",
+    "What are you doing for the next holiday?",
+    "Describe a place where you would like to stay. Use that or where.",
+    "Who would you like to travel with? Use someone who…"
+  ]
+}

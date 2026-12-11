@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 15: Holiday Plans · Pre Get Up to Speed 2</title>
+<!-- ISE English · Pre Get Up to Speed 2, Lesson 15 (p. 87–91) · A2–B1 · 60 min · 1–4 adults.
+     Edit _build/index.src.html, then run: python3 "Lesson 15 - Holiday Plans/_build/build.py"
+     Labels: yellow "Textbook p. X" = wording copied from the book. "Teacher-created" = added for this class. -->
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;src:url(assets/BeVietnamPro-Medium.ttf)}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;src:url(assets/BeVietnamPro-Bold.ttf)}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;src:url(assets/BeVietnamPro-ExtraBold.ttf)}
+/* Cream, ISE yellow, ink and warm orange. No blue. */
+:root{--y:#F6CC16;--cream:#FFFBEA;--y100:#FEF6DA;--or:#F28A2E;--or-t:#A94F0B;--or50:#FDEBDA;
+--g50:#F4F1EA;--g200:#E4DFD2;--g700:#4D4A44;--ink:#1E201F;--green:#2F7D4A;--red:#C23B2E;--ease:cubic-bezier(.16,.84,.44,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--ink)}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);font-weight:500}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--ink)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--cream)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--cream)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,svg{max-width:100%;max-height:100%}
+b{font-weight:800}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,[contenteditable]:focus-visible{outline:5px solid var(--or);outline-offset:3px}
+@media print{html,body{width:1920px;height:auto;overflow:visible}.deck-viewport{position:static;overflow:visible}.deck-stage{position:static;width:auto;height:auto;transform:none!important}.slide{position:relative;visibility:visible!important;opacity:1!important;break-after:page}.deck-controls,.progress,.notes{display:none!important}.r{visibility:visible!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* === MAGAZINE FRAME === */
+.fr{position:absolute;inset:0;padding:30px 90px 50px;display:flex;flex-direction:column;gap:22px}
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-top:6px solid var(--ink);border-bottom:2px solid var(--ink);padding:8px 2px;font-size:23px;font-weight:700;flex:none}
+.mast b{font-size:25px;color:var(--or-t)}
+.mast span:last-child{text-align:right}
+.head{display:flex;align-items:center;justify-content:space-between;gap:30px;flex:none}
+.t{font-size:66px;line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.row{display:flex;align-items:center;gap:16px}
+.src{display:inline-block;font-size:24px;font-weight:700;border-radius:999px;padding:7px 22px;line-height:1.3;white-space:nowrap;background:#fff;border:3px solid var(--g200)}
+.src.book{background:var(--y);border-color:var(--y)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-size:27px;font-weight:700;background:#fff;border:3px solid var(--g200);border-radius:999px;padding:9px 26px;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn[aria-pressed=true]{background:var(--y);border-color:var(--y)}
+.grow{flex:1;min-height:0}
+.lead{font-size:38px;font-weight:700;line-height:1.35;flex:none}
+.card{background:#fff;border:2px solid var(--g200);border-radius:30px;box-shadow:0 10px 26px rgba(30,32,31,.07)}
+.disc{width:62px;height:62px;border-radius:50%;background:var(--or);color:var(--ink);display:grid;place-items:center;font-size:31px;font-weight:800;flex:none}
+.pic{position:relative;overflow:hidden;background:var(--y100);min-width:0;min-height:0;margin:0;display:block}
+.pic img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.band{background:var(--or50);border-radius:26px;padding:18px 34px;font-size:36px;font-weight:700;line-height:1.35;flex:none}
+.hl{background:var(--y);border-radius:.16em;padding:0 .14em}
+/* progressive reveals: .r hides until shown; .h highlights when shown */
+.r{visibility:hidden}
+.r.on{visibility:visible;animation:rise .28s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.h{border-radius:.16em;transition:background .25s,color .25s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.h.on{background:var(--y)}
+.h.cl.on{background:var(--or50);color:var(--or-t);text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:8px;text-decoration-color:var(--or)}
+.ans{display:block;font-size:34px;font-weight:800;color:var(--or-t);line-height:1.3}
+.gap{display:inline-grid;min-width:170px;text-align:center;border-bottom:5px solid currentColor;line-height:1.15;padding:0 10px;font-weight:800;margin:0 6px}
+.gap .r{color:var(--or-t);white-space:nowrap}
+.tag{position:absolute;left:18px;top:18px;z-index:2;background:var(--ink);color:#fff;font-size:28px;font-weight:800;border-radius:999px;padding:6px 24px}
+
+/* 1 cover */
+.cv .logo{position:absolute;left:90px;top:56px;height:88px}
+.cv .ct{position:absolute;left:90px;top:190px;width:880px}
+.cv .lv{font-size:29px;font-weight:700;color:var(--or-t);margin-bottom:10px}
+.cv h1{font-size:132px;line-height:1.02;font-weight:800;letter-spacing:-.035em}
+.cv .by{font-size:30px;font-weight:700;margin:44px 0 18px;color:var(--g700)}
+.cv ol{list-style:none;display:grid;gap:18px}
+.cv li{display:flex;align-items:center;gap:22px;font-size:34px;font-weight:700;line-height:1.3}
+.cv .ph{position:absolute;right:0;top:0;width:900px;height:1080px;display:grid;grid-template-rows:1.25fr 1fr;grid-template-columns:1fr 1fr;gap:10px;background:#fff;padding-left:10px}
+.cv .ph .pic:first-child{grid-column:1/3}
+
+/* 2 choose */
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.two2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:22px}
+.ph-b{position:relative;overflow:hidden;border-radius:28px;border:8px solid #fff;box-shadow:0 10px 26px rgba(30,32,31,.12);display:block;width:100%;height:100%;padding:0}
+.ph-b .pic{position:absolute;inset:0}
+.ph-b b{position:absolute;left:0;right:0;bottom:0;background:rgba(30,32,31,.86);color:#fff;font-size:40px;padding:14px 28px}
+.ph-b[aria-pressed=true]{border-color:var(--y)}
+.ph-b[aria-pressed=true] b{background:var(--y);color:var(--ink)}
+.stem{font-size:40px;font-weight:700;background:#fff;border:3px solid var(--g200);border-radius:999px;padding:14px 36px;flex:none;align-self:flex-start}
+
+/* 3 talk */
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:40px}
+.stack{display:flex;flex-direction:column;gap:20px;min-height:0}
+.q{display:flex;align-items:center;gap:26px;padding:26px 36px}
+.q p{font-size:44px;font-weight:700;line-height:1.3}
+.ph1{border-radius:30px}
+
+/* 4 dialogue */
+.dl{display:grid;grid-template-columns:230px 1fr 230px;gap:26px}
+.av{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.av svg{width:230px;height:230px;flex:none}
+.av b{font-size:34px}
+.chat{display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.ln{display:flex;flex-direction:column;align-self:flex-start;align-items:flex-start;max-width:1120px}
+.ln .who{font-size:20px;font-weight:800;line-height:1.2;color:var(--g700);padding:0 16px}
+.ln p{font-size:32px;font-weight:700;line-height:1.25;border-radius:30px 30px 30px 6px;padding:7px 28px;background:var(--y);cursor:pointer}
+.ln.m{align-self:flex-end;align-items:flex-end}
+.ln.m p{background:#fff;border:3px solid var(--or);border-radius:30px 30px 6px 30px}
+
+/* 5 comprehension */
+.qa{display:flex;align-items:center;gap:24px;padding:18px 30px;flex:1;width:100%}
+.qa p{font-size:36px;font-weight:700;line-height:1.28}
+.qa .ans{font-size:31px;margin-top:6px}
+.colh{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:34px;font-weight:800;flex:none}
+
+/* 6 expressions */
+.six{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:20px}
+.ex{display:flex;flex-direction:column;overflow:hidden;padding:0;width:100%;min-height:0}
+.ex .pic{flex:1;width:100%}
+.ex .bx{padding:8px 22px 10px;flex:none}
+.ex h3{font-size:36px;font-weight:800;line-height:1.3}
+.ex .st{border-bottom:7px solid var(--or);text-transform:uppercase}
+.ex .eg{font-size:26px;font-weight:700;color:var(--g700);line-height:1.3}
+.ex .mf{font-size:23px;line-height:1.3;margin-top:5px;background:var(--y100);border-radius:12px;padding:5px 12px;display:block}
+
+/* 7 match */
+.mt{display:grid;grid-template-columns:1.35fr 1fr .6fr;gap:40px}
+.mrow{display:flex;align-items:center;gap:22px;padding:0 28px;font-size:44px;font-weight:800;flex:1}
+.mrow .fill{color:var(--or-t);border-bottom:5px solid var(--g200);flex:1}
+.mrow .fill span{display:block}
+.opt{display:flex;align-items:center;gap:22px;padding:0 28px;font-size:40px;font-weight:700;flex:1;background:var(--y100);border-radius:24px}
+.opt .disc{background:#fff;border:3px solid var(--g200)}
+.opt.used{background:var(--g50);color:#8B877E}
+.opt.used .disc{background:var(--or);border-color:var(--or);color:var(--ink)}
+.strip{display:flex;flex-direction:column;gap:18px}
+.strip .pic{flex:1;border-radius:24px}
+
+/* 8 future plans */
+.talk{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.talk .col{display:flex;flex-direction:column;gap:14px}
+.say{display:flex;align-items:center;padding:0 32px;font-size:35px;font-weight:700;line-height:1.28;flex:1;width:100%;border-radius:24px;background:#fff;border:3px solid var(--g200)}
+.say.rp{background:var(--y100);border-color:var(--y100)}
+.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;flex:none}
+.forms div{border-radius:24px;background:var(--ink);color:#fff;padding:16px 28px}
+.forms h3{font-size:34px;color:var(--y);font-weight:800}
+.forms p{font-size:27px;line-height:1.35;margin-top:4px}
+
+/* 9 why */
+.band-ph{height:300px;border-radius:30px;flex:none}
+.ba{position:relative;flex:none;padding:6px 0}
+.ba small{display:inline-block;width:150px;font-size:28px;font-weight:800;color:var(--g700)}
+.ba p{font-size:50px;font-weight:700;line-height:1.4;white-space:nowrap}
+.ba .after{margin-top:48px}
+.noun{background:var(--y);border-radius:12px;padding:2px 12px}
+.clause{background:var(--or50);color:var(--or-t);border-bottom:7px solid var(--or);border-radius:12px;padding:2px 12px}
+.arrow{position:absolute;left:0;top:0;width:100%;height:100%;max-height:none;overflow:visible;pointer-events:none}
+.ccqs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ccq{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:16px 30px}
+.ccq p{font-size:33px;font-weight:700;line-height:1.3}
+
+/* 10 cards */
+.wc{display:flex;flex-direction:column;overflow:hidden}
+.wc h3{font-size:60px;font-weight:800;padding:14px 28px;line-height:1.2}
+.wc h3 small{display:block;font-size:27px;font-weight:700;line-height:1.3;min-height:70px}
+.wc .pic{flex:1}
+.wc p{font-size:36px;font-weight:700;line-height:1.5;padding:18px 28px;min-height:190px}
+.wc.w1 h3{background:var(--y)}.wc.w2 h3{background:var(--or)}.wc.w3 h3{background:var(--ink);color:#fff}.wc.w4 h3{background:var(--or50)}
+
+/* 11 compare */
+.cmp{display:grid;grid-template-columns:260px 1fr 1fr;grid-template-rows:auto 1fr 1fr 1fr;gap:16px 22px}
+.cmp .hd{font-size:36px;font-weight:800;border-radius:20px;padding:10px 28px;background:var(--or)}
+.cmp .hd+.hd{background:var(--y)}
+.cmp .pic{border-radius:22px}
+.cmp .cell{display:flex;align-items:center;padding:0 28px;font-size:33px;font-weight:700;line-height:1.9}
+.sv{display:inline-block;position:relative;line-height:1.25;border-bottom:5px solid transparent}
+.sv i{position:absolute;left:0;right:0;top:calc(100% + 2px);text-align:center;font-style:normal;font-size:19px;font-weight:800;line-height:1.2;visibility:hidden;white-space:nowrap}
+.cmp .h.on{background:none}
+.cmp .on .sv{border-color:var(--ink)}.cmp .on .sv.v{border-color:var(--or)}
+.cmp .on .sv i{visibility:visible}
+
+/* 12 grammar note */
+.gn{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.gn .col{display:flex;flex-direction:column;gap:14px;border:6px solid var(--y);border-radius:30px;background:#fff;padding:18px 30px}
+.gn p{font-size:37px;font-weight:700;line-height:1.5;flex:1;display:flex;align-items:center}
+.gn .h.on{background:var(--or50);color:var(--or-t)}
+
+/* 13 sticky ball */
+.sb{display:grid;grid-template-columns:1fr 520px;gap:30px;flex:none;height:360px}
+.sb .card{display:flex;flex-direction:column;justify-content:center;gap:20px;padding:30px 50px}
+.sb .sent{font-size:58px;font-weight:800;line-height:1.35}
+.sb .pic{border-radius:30px}
+.targets{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;align-items:center;justify-items:center}
+.tg{position:relative;border-radius:50%;width:350px;height:350px;display:grid;place-items:center;text-align:center;font-size:64px;font-weight:800;background:radial-gradient(circle,#fff 0 55%,var(--or) 55.5% 68%,#fff 68.5% 82%,var(--or) 82.5%)}
+.tg.yes{background:radial-gradient(circle,var(--y) 0 55%,var(--green) 55.5% 68%,#fff 68.5% 82%,var(--green) 82.5%)}
+.tg.no{animation:shake .35s}
+.tg.hit::after{content:"";position:absolute;right:16%;top:14%;width:56px;height:56px;border-radius:50%;background:var(--ink);border:6px dotted var(--y)}
+@keyframes shake{25%{transform:translateX(-14px)}75%{transform:translateX(14px)}}
+.dots{display:flex;gap:10px}
+.dots button{width:52px;height:52px;border-radius:50%;background:#fff;border:3px solid var(--g200);text-align:center;font-size:24px;font-weight:800}
+.dots button[aria-current=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* 14 sentences */
+.sl{display:grid;grid-template-rows:repeat(8,1fr);gap:8px}
+.sl button{display:flex;align-items:center;gap:22px;padding:0 26px;background:#fff;border:2px solid var(--g200);border-radius:20px;width:100%;font-size:34px;font-weight:700;white-space:nowrap}
+.sl .disc{width:48px;height:48px;font-size:25px}
+.sl .gap{min-width:340px;font-size:30px}
+.sl small{margin-left:auto;font-size:23px;color:var(--or-t);font-weight:800}
+
+/* 15, 16 */
+.pc{display:flex;flex-direction:column;overflow:hidden;padding:0;width:100%;min-height:0;border:7px solid #fff;border-radius:30px;background:#fff;box-shadow:0 10px 26px rgba(30,32,31,.1);position:relative}
+.pc .pic{flex:1;width:100%}
+.pc h3{font-size:36px;font-weight:800;padding:12px 24px 4px;line-height:1.25}
+.pc ul{list-style:none;padding:0 24px 16px}
+.pc li{font-size:29px;font-weight:700;line-height:1.55;color:var(--g700)}
+.pc[aria-pressed=true]{border-color:var(--y);background:var(--y100)}
+.pc .who{position:absolute;right:14px;top:14px;z-index:2;background:var(--y);font-size:26px;font-weight:800;border-radius:999px;padding:4px 18px}
+.stems{display:flex;gap:20px;flex:none}
+.stems .stem{font-size:36px;padding:12px 32px}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:none}
+.qs button{font-size:30px;font-weight:700;background:#fff;border:3px solid var(--g200);border-radius:20px;padding:10px 26px;width:100%}
+.qs button[aria-pressed=true]{background:var(--y);border-color:var(--y)}
+
+/* 17 planner */
+.pl{display:grid;grid-template-columns:1fr 540px;gap:26px}
+.form{display:grid;grid-template-rows:repeat(6,1fr);gap:10px}
+.f{display:grid;grid-template-columns:350px 1fr;align-items:center;gap:18px;background:#fff;border:2px solid var(--g200);border-radius:22px;padding:6px 22px;min-height:0}
+.f label{font-size:28px;font-weight:800;line-height:1.25}
+.f label small{display:block;font-size:23px;color:var(--or-t);font-weight:800}
+.f [contenteditable]{font-size:30px;font-weight:700;border-bottom:4px dashed var(--or);min-height:46px;max-height:84px;overflow:auto;line-height:1.35;outline-offset:4px}
+.f [contenteditable]:empty::before{content:attr(data-ph);color:#8B877E;font-weight:500}
+.tool{background:var(--ink);color:#fff;border-radius:30px;padding:22px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.tool h3{font-size:32px;color:var(--y);font-weight:800}
+.tool p{font-size:28px;font-weight:700;line-height:1.3;border-top:2px solid rgba(255,255,255,.18);padding-top:8px}
+
+/* 18, 19, 20, 21 */
+.pitch{display:grid;grid-template-columns:600px 1fr;gap:30px}
+.chk{display:flex;align-items:center;gap:20px;font-size:32px;font-weight:700;line-height:1.3;background:#fff;border:3px solid var(--g200);border-radius:24px;padding:16px 24px;width:100%}
+.chk i{width:38px;height:38px;border:4px solid var(--ink);border-radius:10px;flex:none}
+.chk[aria-pressed=true]{background:var(--y);border-color:var(--y)}
+.chk[aria-pressed=true] i{background:var(--ink)}
+.plan{padding:24px 38px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:0;overflow:auto}
+.plan p{font-size:34px;font-weight:700;line-height:1.4}
+.plan p span{color:var(--or-t)}
+.fix{display:grid;grid-template-columns:330px 1fr;overflow:hidden;width:100%;flex:1;min-height:0;padding:0}
+.fix .tx{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:12px 40px}
+.fix p{font-size:42px;font-weight:700;line-height:1.3}
+.fix .wrong{text-decoration:underline wavy var(--red) 4px;text-underline-offset:10px}
+.fix .ans{font-size:42px;color:var(--green)}
+.fix .ans u{text-decoration:none;background:var(--y);color:var(--ink);border-radius:8px;padding:0 8px}
+.stems4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:20px}
+.stems4 .card{display:grid;grid-template-columns:300px 1fr;overflow:hidden}
+.stems4 p{font-size:44px;font-weight:800;line-height:1.3;align-self:center;padding:0 30px}
+.crit{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;flex:none}
+.crit .chk{font-size:25px;padding:10px 18px;gap:14px;min-height:96px}
+.hw{display:grid;grid-template-columns:1fr 720px;gap:36px}
+
+/* chrome */
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--or);z-index:900}
+.deck-controls{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:1000;display:flex;align-items:center;gap:4px;background:rgba(30,32,31,.94);color:#fff;font-size:15px;font-weight:700;padding:5px 10px;border-radius:999px;transition:opacity .25s;white-space:nowrap}
+.deck-controls.idle{opacity:0;pointer-events:none}
+.deck-controls:focus-within{opacity:1;pointer-events:auto}
+.deck-controls button{min-height:36px;padding:0 12px;border-radius:999px}
+.deck-controls button:hover{background:rgba(255,255,255,.16)}
+.deck-controls output{min-width:66px;text-align:center}
+.notes{position:fixed;left:20px;bottom:72px;width:min(640px,calc(100vw - 40px));max-height:72vh;overflow:auto;background:#fff;font-size:17px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002;white-space:pre-line}
+.notes b{display:block;margin-bottom:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="deck-viewport"><main class="deck-stage" id="stage"></main></div>
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button data-k="prev">Back</button><output id="count"></output>
+  <button data-k="next">Next</button><button data-k="skip">Skip slide</button><button data-k="all">Show all</button>
+  <button data-k="notes">Notes</button><button data-k="presenter">Notes window</button><button data-k="full">Full screen</button>
+</div>
+<aside class="notes" id="notes" hidden></aside>
+<script>
+var EMBED={};
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function pic(f,alt,cls,css){return '<figure class="pic '+(cls||'')+'"><img src="'+(EMBED[f+'.jpg']||'img/'+f+'.jpg')+'" alt="'+esc(alt)+'"'+(css?' style="'+css+'"':'')+'></figure>'}
+function mast(a,b){return '<div class="mast"><span>'+a+'</span><b>Holiday Plans</b><span>'+b+'</span></div>'}
+function book(p){return '<span class="src book">Textbook p. '+p+'</span>'}
+var TC='<span class="src">Teacher-created</span>';
+function head(t,right){return '<div class="head"><h2 class="t">'+t+'</h2><div class="row">'+(right||'')+'</div></div>'}
+function gp(a){return '<span class="gap"><span class="r">'+a+'</span></span>'}
+function N(o){return 'TIME: '+o.time+'\nSOURCE: '+o.src+'\n\nTEACHER: '+o.t+'\n\nSTUDENTS: '+o.s+(o.ccq?'\n\nCCQs: '+o.ccq:'')+(o.a?'\n\nANSWERS: '+o.a:'')+(o.f?'\n\nFEEDBACK / SUPPORT: '+o.f:'')+(o.n?'\n\nNEXT: '+o.n:'')}
+var SL=[];
+function S(label,cls,html,notes){SL.push('<section class="slide '+cls+'" data-label="'+esc(label)+'" data-notes="'+esc(notes)+'">'+html+'</section>')}
+function F(label,cls,html,notes){S(label,cls,'<div class="fr">'+html+'</div>',notes)}
+
+/* 1 · COVER */
+S('Holiday Plans','cv','<img class="logo" src="assets/logo-ise-lockup.png" alt="I Study English"><div class="ct"><p class="lv">Pre Get Up to Speed 2 · Lesson 15</p><h1>Holiday<br>Plans</h1><p class="by">Today you will:</p><ol>'+['Make holiday plans.','Ask and answer questions about holiday plans.','Describe people, places and things using adjective clauses.','Plan a holiday with your friends.'].map(function(x,i){return '<li><span class="disc">'+(i+1)+'</span>'+x+'</li>'}).join('')+'</ol></div><div class="ph">'+[['danang','Da Nang','The beach at Da Nang'],['dalat','Da Lat','A lake and mountain in Da Lat'],['hoian','Hoi An','A street with lanterns in Hoi An']].map(function(x){return '<div class="pic"><span class="tag">'+x[1]+'</span>'+pic(x[0],x[2]).replace('<figure class="pic ">','').replace('</figure>','')+'</div>'}).join('')+'</div>',
+ N({time:'0:00–0:30',src:'Lesson title: textbook, Lesson 15, p. 87. Objectives and photos: teacher-created (p. 87 lists “make holiday plans” and “discuss holiday plans using relative clauses”).',t:'Welcome the class. Point at the three photos: “Da Nang, Da Lat, Hoi An. Which one do you know?” Read the four objectives once. Say: “Adjective clauses are the same as relative clauses in your book.”',s:'One quick word or sentence each.',
+ n:'Stand up (or point). Listen and choose a holiday.\n\nKEYS: → or Space shows the next item, then moves on. Shift + → skips the rest of a slide. ← goes back. A shows everything. N notes. P notes in a separate window, so students do not see them. F full screen.\n\nLESSON MAP (60 min): slides 1–3 warm-up 0–6 · 4–5 dialogue 6–13 · 6–8 expressions and future forms 13–20 · 9–12 adjective clauses 20–29 · 13 sticky ball 29–33 · 14 sentence building 33–38 · 15–18 plan and pitch 38–55 · 19 mistakes 55–57 · 20 exit ticket 57–60 · 21 homework (after class).'}));
+
+/* 2 · CHOOSE YOUR HOLIDAY */
+var HOL=[['beach','A. Beach holiday','A sandy beach and the sea'],['adventure','B. Adventure holiday','Friends hiking on a mountain'],['citybreak','C. City break','Two friends exploring a city'],['staycation','D. Staycation','A woman relaxing on a sofa at home']];
+F('Choose Your Holiday','s2',mast('Warm-up','4 min')+head('Choose Your Holiday',TC)+'<p class="lead">Listen. <span class="hl">Move</span> or <span class="hl">point</span>.</p><div class="four grow">'+HOL.map(function(x){return '<button class="ph-b" data-press aria-pressed="false">'+pic(x[0],x[2])+'<b>'+x[1]+'</b></button>'}).join('')+'</div><p class="stem r">I’d like to go on a … because …</p>',
+ N({time:'0:30–4:00 (model 0.5, instructions 2, reasons 1)',src:'Teacher-created TPR warm-up.',t:'Optional: put four signs in the corners A–D.\n1 MODEL instruction 1: read it, walk or point to the photo.\n2 Read instructions 2–4 in RANDOM order, with no gestures. Watch every learner before you confirm. Tap a photo to highlight the answer.\n3 Finish with instruction 5. Press → to show the sentence stem. Each learner explains their choice.\n\nINSTRUCTIONS TO READ:\n1. Go to a place where you can swim in the sea.\n2. Choose a holiday that involves hiking.\n3. Find a place where you can try local food and go sightseeing.\n4. Choose a holiday that doesn’t require travelling.\n5. Go to the place where you would most like to spend your next holiday.',s:'Move or point. No speaking until instruction 5.',ccq:'staycation: Do you travel far? → No. Do you stay at or near home? → Yes.',a:'1 = A · 2 = B · 3 = C · 4 = D · 5 = learners’ own choice.',f:'A learner may defend another picture if the reason works. Model: “I’d like to go on a beach holiday because I want to relax.”',n:'Sit down and talk about your last holiday.'}));
+
+/* 3 · LET'S TALK */
+F('Let’s Talk','',mast('Warm-up','2 min')+head('Let’s Talk',book('87'))+'<div class="split grow"><div class="stack">'+['When was your last holiday? What did you do?','Do you enjoy making holiday plans? Why or why not?'].map(function(x,i){return '<div class="card q"><span class="disc">'+(i+1)+'</span><p>'+x+'</p></div>'}).join('')+'<div class="band r" style="margin-top:auto">a place <span class="h cl">where you can swim</span><br>a holiday <span class="h cl">that involves hiking</span></div><p class="lead r">What do the coloured words tell us? <span class="ans r">Which place? Which holiday?</span></p></div>'+pic('map','Friends looking at a map together','ph1')+'</div>',
+ N({time:'4:00–6:00 (talk 1.5, noticing 0.5)',src:'Questions 1–2: ORIGINAL TEXTBOOK, p. 87. The noticing phrases come from the teacher-created warm-up instructions.',t:'1 Pairs ask and answer questions 1–2. With one learner, you are the partner.\n2 Press → : the two phrases from slide 2 appear. Press → twice to colour the clauses.\n3 Press → : ask “What do these words tell us?” Press → for the answer. Do not teach the rule yet.',s:'Answer, then notice the extra information.',ccq:'“a place where you can swim”: Which word is the thing? → a place. What do the other words do? → tell us which place.',a:'Answers vary. The clauses give extra information: they say which place / which holiday.',f:'Note past-tense slips for later; do not stop the conversation.',n:'Listen to Sebastian and Molly.'}));
+
+/* 4 · DIALOGUE */
+var D=[['Sebastian','Are you planning on taking a vacation for the holidays?'],['Molly','No, I’m just going to hang out at home while I’m off work.'],['Sebastian','That sounds very restful.'],['Molly','What are you doing for New Year’s Eve?'],['Sebastian','My cousin is having a big party.'],['Molly','That sounds fun.'],['Sebastian','You should come, too.'],['Molly','Are you sure? I’d hate to invite myself along.']];
+function avatar(m){return '<svg viewBox="0 0 200 200" role="img" aria-label="'+(m?'Illustration of Molly':'Illustration of Sebastian')+'"><circle cx="100" cy="100" r="98" fill="'+(m?'#FDEBDA':'#F6CC16')+'"/>'+(m?'<path d="M48 92c0-72 104-72 104 0v62H48z" fill="#6B3A1E"/>':'')+'<path d="M40 182c6-40 34-54 60-54s54 14 60 54a98 98 0 01-120 0z" fill="'+(m?'#F28A2E':'#1E201F')+'"/><rect x="88" y="108" width="24" height="30" rx="10" fill="#E8B48A"/><ellipse cx="100" cy="86" rx="38" ry="42" fill="#F3C7A0"/>'+(m?'<path d="M60 82c4-46 74-48 80 0-28-4-46-14-56-26-4 14-12 22-24 26z" fill="#6B3A1E"/>':'<path d="M60 80c-6-52 86-54 80 0-6-14-10-20-14-22-22 10-46 6-54-2-6 4-10 12-12 24z" fill="#2B211C"/>')+'<circle cx="86" cy="90" r="4" fill="#1E201F"/><circle cx="114" cy="90" r="4" fill="#1E201F"/><path d="M86 107q14 12 28 0" stroke="#1E201F" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'}
+F('What’s Their Holiday Plan?','',mast('Dialogue practice','4 min')+head('What’s Their Holiday Plan?','<button class="btn" data-all>Show all</button>'+book('89'))+'<div class="dl grow"><div class="av">'+avatar(0)+'<b>Sebastian</b></div><div class="chat">'+D.map(function(x){var m=x[0]==='Molly';return '<div class="r ln'+(m?' m':'')+'"><span class="who">'+x[0]+'</span><p data-say="'+x[1]+'">'+x[1]+'</p></div>'}).join('')+'</div><div class="av">'+avatar(1)+'<b>Molly</b></div></div><p class="lead r">What are they talking about? <span class="r hl">Their holiday plans.</span></p>',
+ N({time:'6:00–10:00 (listen 1, topic 0.5, pair reading 2.5)',src:'ORIGINAL TEXTBOOK DIALOGUE, p. 89, word for word. Illustrations and the topic question: teacher-created.',t:'1 Books closed. Read the dialogue once naturally. Ask: “What are they talking about?”\n2 Press → line by line (or “Show all”). Students read as they listen. Tap a line to hear a computer voice.\n3 After the lines, press → twice to show the topic.\n4 Pairs practise: one is Sebastian, one is Molly. Then switch roles.',s:'Listen or read, say the topic, practise in pairs, switch roles.',ccq:'“I’d hate to invite myself along.” Does Molly want to be rude? → No. Is Molly checking that the invitation is real? → Yes.',a:'Topic: plans for the holidays and New Year’s Eve.',f:'Drill “Are you planning on…?” and “I’m just going to…” with natural linking.',n:'Check what you understood.'}));
+
+/* 5 · COMPREHENSION + NOTICING */
+function qa(n,q,a){return '<button class="card qa" data-tap><span class="disc">'+n+'</span><p>'+q+'<span class="ans r">'+a+'</span></p></button>'}
+F('Comprehension and Noticing','',mast('Dialogue practice','3 min')+'<div class="split grow" style="grid-template-columns:1fr 1fr"><div class="stack"><div class="colh"><span>Comprehension Questions</span>'+book('89')+'</div>'+[['What will Molly be doing for the holiday?','She will be hanging out at home while she is off work.'],['What season do you think the conversation is taking place?','Probably winter in the Northern Hemisphere.'],['What might they talk about next?','The party location, time, guests or what Molly should bring.']].map(function(x,i){return qa(i+1,x[0],x[1])}).join('')+'</div><div class="stack"><div class="colh"><span>Find an expression…</span>'+TC+'</div>'+[['asking about future plans.','“Are you planning on taking a vacation for the holidays?” · “What are you doing for New Year’s Eve?”'],['describing a holiday plan.','“I’m just going to hang out at home while I’m off work.”'],['inviting someone.','“You should come, too.”']].map(function(x,i){return qa('ABC'[i],'…'+x[0],x[1])}).join('')+'</div></div>',
+ N({time:'10:00–13:00 (questions 1.5, noticing 1.5)',src:'Questions 1–3: ORIGINAL TEXTBOOK, p. 89. Answers and noticing task: teacher-created.',t:'1 Pairs answer questions 1–3. Press → or tap a card to reveal.\n2 Noticing: students find and underline expressions A–C in the dialogue (go back with ← if needed). Then reveal.',s:'Answer in pairs, then underline three expressions.',ccq:'Is New Year’s Eve 31 December? → Yes.',a:'1 She will be hanging out at home while she is off work. 2 Probably winter in the Northern Hemisphere. 3 The party location, time, guests or what Molly should bring.\nA the two questions · B “I’m just going to hang out at home while I’m off work.” (also “My cousin is having a big party.”) · C “You should come, too.”',f:'Accept any sensible answer to question 3.',n:'Six expressions for talking about holidays.'}));
+
+/* 6 · EXPRESSIONS */
+var EX=[['vacation','A traveller with a suitcase','take a va<span class="st">ca</span>tion','We’re planning on taking a vacation.','go on holiday · <b>take + a vacation</b>'],['hangout','A woman reading on her sofa','hang <span class="st">out</span> at <span class="st">home</span>','I’ll hang out at home.','relax there (informal) · <b>phrasal verb + at home</b>'],['offwork','A woman outdoors on a free day','be <span class="st">off</span> <span class="st">work</span>','I’m off work next Monday.','not working that day · <b>be + off work</b>'],['rest','A woman resting','take a <span class="st">rest</span>','I’m going to take a rest.','stop and relax · <b>take + a rest</b>'],['plans','Two people planning a trip on a map','make <span class="st">hol</span>iday <span class="st">plans</span>','Let’s make holiday plans together.','decide what to do · <b>make + plans</b> (not “do”)'],['reservation','A traveller booking online with a suitcase','make a reser<span class="st">va</span>tion','We need to make a reservation.','book a room or table · <b>make + a reservation</b>']];
+F('Holiday Expressions','',mast('Meaning · Form · Use','3 min')+head('Holiday Expressions',TC)+'<div class="six grow">'+EX.map(function(x){return '<button class="card ex" data-say="'+x[3]+'">'+pic(x[0],x[1],'',x[0]==='reservation'||x[0]==='offwork'?'object-position:50% 12%':'')+'<span class="bx" style="display:block"><h3>'+x[2]+'</h3><span class="eg" style="display:block">'+x[3]+'</span><span class="mf r">'+x[4]+'</span></span></button>'}).join('')+'</div>',
+ N({time:'13:00–16:00 (about 30 seconds each)',src:'Teacher-created examples, built on language from p. 89–90.',t:'For each picture: say the expression, students repeat with the stress, ask the CCQ, then press → to show meaning and form. Tap a card to hear the example (computer voice; your model is better).',s:'Repeat, answer the CCQ, say one true sentence.',ccq:'take a vacation: Are you working? → No.\nhang out at home: Is it formal? → No. Do you have a busy plan? → No.\nbe off work: Do you go to work that day? → No.\ntake a rest: Are you doing something tiring? → No.\nmake holiday plans: Is the holiday finished? → No, it is in the future.\nmake a reservation: Do you book before or after you arrive? → Before.',a:'Main stress: va-CA-tion · hang OUT at HOME · OFF WORK · REST · HOL-i-day PLANS · reser-VA-tion.',f:'Common slips: “do a plan” → “make a plan”; “I’m off from my work” → “I’m off work”.',n:'Match the two halves.'}));
+
+/* 7 · MATCH */
+var LEFT=['Take','Hang out','Be','Take','Make holiday','Make a'],RIGHT=['Plans','Off work','Reservation','A vacation','At home','A rest'],KEY=[3,4,1,5,0,2];
+F('Match the Collocations','s7',mast('Meaning · Form · Use','2 min')+head('Match the Collocations',TC)+'<div class="mt grow"><div class="stack" style="gap:14px">'+LEFT.map(function(x,i){return '<div class="card mrow"><span class="disc">'+(i+1)+'</span><span style="min-width:300px">'+x+'</span><span class="fill"><span class="r" data-m="'+KEY[i]+'">'+RIGHT[KEY[i]].toLowerCase()+'</span></span></div>'}).join('')+'</div><div class="stack" style="gap:14px">'+RIGHT.map(function(x,i){return '<div class="opt" data-o="'+i+'"><span class="disc">'+'ABCDEF'[i]+'</span>'+x+'</div>'}).join('')+'</div><div class="strip">'+pic('vacation','A traveller with a suitcase')+pic('rest','A woman resting')+pic('reservation','Booking a room online')+'</div></div>',
+ N({time:'16:00–18:00',src:'Teacher-created.',t:'Pairs match 1–6 with A–F orally (1 minute). Then press → to reveal one answer at a time. Students say the full expression after each reveal.',s:'Say matches, e.g. “One, D: take a vacation.”',a:'1 D take a vacation · 2 E hang out at home · 3 B be off work · 4 F take a rest · 5 A make holiday plans · 6 C make a reservation.',f:'Fast pairs: make one true sentence with each.',n:'Use them to ask about plans.'}));
+
+/* 8 · FUTURE PLANS */
+function sayb(t,c){return '<button class="say '+(c||'')+'" data-say="'+t+'">'+t+'</button>'}
+F('Talking About Future Plans','',mast('Speaking patterns','2 min')+head('Talking About Future Plans',book('90')+TC)+'<div class="talk grow"><div class="col"><div class="colh">Ask '+book('90')+'</div>'+['What are you doing for New Year’s?','Are you planning on going home for the holidays?','Are you planning on taking a vacation for the holidays?'].map(function(x){return sayb(x)}).join('')+'</div><div class="col"><div class="colh">Respond '+TC+'</div>'+['I’m going to visit my family.','Yes, I’m planning on going home.','No, I’m going to hang out at home.'].map(function(x){return sayb(x,'rp r')}).join('')+'</div></div><div class="forms"><div class="r"><h3>plan on + V-ing</h3><p>I’m planning on <b>going</b> home.</p></div><div class="r"><h3>be going to + base verb</h3><p>I’m going to <b>visit</b> my family.</p></div><div class="r"><h3>be + V-ing (arranged)</h3><p>My cousin <b>is having</b> a big party.</p></div></div>',
+ N({time:'18:00–20:00 (model 0.5, interviews 1.5)',src:'The three questions: textbook speaking patterns, p. 90. Responses and form boxes: teacher-created (the third example is from the p. 89 dialogue).',t:'1 Drill the three questions.\n2 Press → three times for the responses, then three times for the forms.\n3 Students interview each other about Christmas, New Year’s Eve or Tết. With one learner, interview each other.',s:'Ask two questions and answer with a true plan.',ccq:'“I’m planning on going home.” Is it past or future? → Future. Is it 100% fixed? → Not necessarily.\n“My cousin is having a party.” Arranged? → Yes.',a:'Answers vary.',f:'Listen for “planning on go” → “planning on going”.',n:'Now: how do we say WHICH hotel we want?'}));
+
+/* 9 · WHY */
+F('Why Use Adjective Clauses?','s9',mast('Adjective clauses · Discover','3 min')+head('Why Use Adjective Clauses?',TC)+pic('pool','A hotel swimming pool by the sea','band-ph')+'<div class="ba"><p><small>Before</small>I want to stay at a hotel. The hotel has a swimming pool.</p><p class="after r"><small>After</small>I want to stay at <span class="noun">a hotel</span> <span class="clause">that has a swimming pool</span>.</p><svg class="arrow" aria-hidden="true"><g class="r"><path fill="none" stroke="#F28A2E" stroke-width="7" stroke-linecap="round"/><polygon fill="#F28A2E"/></g></svg></div><div class="ccqs grow">'+[['What are we describing?','A hotel.'],['What extra information do we give?','It has a swimming pool.'],['Are we talking about any hotel?','No.']].map(function(x){return '<button class="card ccq" data-tap><p>'+x[0]+'</p><span class="ans r">'+x[1]+'</span></button>'}).join('')+'</div>',
+ N({time:'20:00–23:00',src:'Teacher-created.',t:'1 Read the two “Before” sentences. Ask: “Can we make one sentence?” Take ideas.\n2 Press → to show “After”, press → again for the arrow.\n3 Ask the three CCQs; press → for each answer.\n4 Say: an adjective clause is like a long adjective. It comes AFTER the noun.',s:'Try to join the sentences, then answer the CCQs.',ccq:'What are we describing? → A hotel. What extra information? → It has a swimming pool. Any hotel? → No.',a:'I want to stay at a hotel that has a swimming pool.',f:'Check nobody says “a hotel that it has”: “that” replaces “the hotel / it”.',n:'Four words that start the clause.'}));
+
+/* 10 · WHO WHICH THAT WHERE */
+F('Who, Which, That, Where','',mast('Adjective clauses · Meaning and form','2.5 min')+head('Who · Which · That · Where',TC)+'<div class="four grow">'+[['WHO','people','guide','A tour guide leading a group','A tour guide <span class="h cl">who speaks English</span>.'],['WHICH','things','transport','A bus waiting at an airport','A hotel <span class="h cl">which offers free transport</span>.'],['THAT','people or things','activity','Two people kayaking','An activity <span class="h cl">that sounds exciting</span>.'],['WHERE','a place in which something happens','cafe','People at a café watching the sunset','A café <span class="h cl">where we can watch the sunset</span>.']].map(function(x,i){return '<div class="card wc w'+(i+1)+'"><h3>'+x[0]+'<small>'+x[1]+'</small></h3>'+pic(x[2],x[3])+'<p>'+x[4]+'</p></div>'}).join('')+'</div>',
+ N({time:'23:00–25:30',src:'Teacher-created examples.',t:'For each card: say the example, students find the noun and the extra information, then press → to colour the clause.',s:'Say the noun and the clause. Give one own example for WHO and WHERE.',ccq:'A guide is a person or a thing? → A person → who / that.\nTransport is offered by a hotel. Hotel = thing → which / that.\nCan something happen IN the café? → Yes: we can watch the sunset there → where.',a:'Own examples vary: “a friend who likes hiking”, “a town where we can try local food”.',f:'In speaking, “that” is very common for both people and things.',n:'The difficult one: which/that or where?'}));
+
+/* 11 · WHICH/THAT OR WHERE */
+function sv(w,t){return '<span class="sv '+w+'">'+t+'<i>'+(w==='s'?'subject':'verb')+'</i></span>'}
+var CMP=[['pool','A hotel pool',['A hotel','that','has','a swimming pool.'],['A hotel','where','we','can swim','.']],['seafood','A seafood dish',['A restaurant','which','serves','seafood.'],['A restaurant','where','we','can eat','seafood.']],['beachpeople','People on a beach',['A beach','that','attracts','tourists.'],['A beach','where','tourists','can relax','.']]];
+F('Which/That or Where?','',mast('Adjective clauses · Form','2 min')+head('Which/That or Where?',TC)+'<div class="cmp grow"><span></span><span class="hd">which / that + verb</span><span class="hd">where + subject + verb</span>'+CMP.map(function(x){var a=x[2],b=x[3];return pic(x[0],x[1])+'<div class="card cell"><span class="h" data-sv>'+a[0]+' '+sv('s',a[1])+' '+sv('v',a[2])+' '+a[3]+'</span></div><div class="card cell"><span class="h" data-sv>'+b[0]+' where '+sv('s',b[2])+' '+sv('v',b[3])+(b[4]==='.'?'.':' '+b[4])+'</span></div>'}).join('')+'</div>',
+ N({time:'25:30–27:30',src:'Teacher-created.',t:'1 Show the six phrases. Ask: “After the first word, is there a new subject?”\n2 Press → to mark subject and verb, one phrase at a time (row by row).\n3 Explain: WHERE means “in/at that place” inside the clause. WHICH/THAT can be the subject or the object of the clause. A place does not automatically need where: look at the job inside the clause.\nExample on the board: “a hotel that we like” (object) vs “a hotel where we can swim”.',s:'Say which word is the subject and which is the verb.',ccq:'The hotel HAS a pool. Is the hotel doing the verb? → Yes → that / which.\nWe swim AT the hotel. New subject “we”? → Yes → where.',a:'Left: that/which is the subject. Right: we / tourists are the subject; where = there.',f:'Typical error: “a hotel where has a pool”.',n:'See the examples in your book.'}));
+
+/* 12 · GRAMMAR NOTE */
+function gn(a){return '<div class="col">'+a.map(function(x){return '<p><span>'+x.replace('[','<span class="h">').replace(']','</span>')+'</span></p>'}).join('')+'</div>'}
+F('Textbook Grammar Note','',mast('Grammar Note','1.5 min')+head('Relative Clauses',book('88'))+'<div class="gn grow">'+gn(['This is the resort [where we will be going].','Here is my friend [who I’m meeting for dinner].','My friend [who planned to visit] had to work on the holiday.','The festival [that will be downtown] will start at 9:00.'])+gn(['I made plans with my friend [whom I know from college].','The children [who live in our neighborhood] will come to the Christmas party.','The woman [who runs the restaurant] took the day off.','The store [that is next door] closed for the holiday.'])+'</div>',
+ N({time:'27:30–29:00',src:'ORIGINAL TEXTBOOK GRAMMAR NOTE, p. 88, word for word.',t:'Students read and find the clause in each sentence. Press → to colour one clause at a time (or A for all). Briefly explain: whom is a more formal object form of who (“my friend whom I know” = “my friend who I know”). Students do NOT need to produce whom today.',s:'Find the noun and its clause.',ccq:'“I made plans with my friend whom I know from college.” Very common in speaking? → No, “who” or nothing is more usual.',a:'The coloured part in each sentence is the adjective (relative) clause.',n:'Sticky Ball Challenge.'}));
+
+/* 13 · STICKY BALL */
+var SB=[['I’d like a hotel','has a swimming pool.',['which','that'],'pool'],['Let’s visit a town','we can try local food.',['where'],'market'],['I need a friend','enjoys travelling.',['who','that'],'friends'],['We want an activity','is suitable for children.',['which','that'],'activity'],['Let’s find a restaurant','we can have dinner.',['where'],'seafood'],['I’d like a tour guide','can speak Vietnamese.',['who','that'],'guide']];
+F('Sticky Ball Challenge','s13',mast('Controlled practice','4 min')+head('Sticky Ball Challenge','<span class="dots">'+SB.map(function(x,i){return '<button data-i="'+i+'">'+(i+1)+'</button>'}).join('')+'</span>'+TC)+'<div class="sb"><div class="card"><p class="sent"></p><p class="lead">Throw or point. Then <span class="hl">say the whole sentence</span>.</p></div>'+pic('pool','Photo prompt')+'</div><div class="targets grow">'+['who','which','that','where'].map(function(w){return '<button class="tg" data-w="'+w+'">'+w.toUpperCase()+'</button>'}).join('')+'</div>',
+ N({time:'29:00–33:00 (about 40 seconds each)',src:'Teacher-created.',t:'Show one sentence. A learner throws a soft sticky ball at a target (on screen, a board or paper), or points. Tap the chosen target: green = correct, shake = try again. Or press → to reveal, and → again for the next sentence. The numbers jump to any sentence.',s:'Take turns. After each answer, say the completed sentence aloud.',ccq:'After a wrong choice: “Is it a person, a thing, or a place where we do something?”',a:'1 which / that · 2 where · 3 who / that · 4 which / that · 5 where · 6 who / that. Accept every grammatically correct answer.',f:'Praise self-correction. If “where” is chosen for 1: “Who does the verb has?”',n:'Open the books: page 88, Sentence Building.'}));
+
+/* 14 · SENTENCE BUILDING */
+var SBU=[['The party','our neighbor is having starts at 9:00.','that / which / —'],['The restaurant','we wanted to go was closed for Christmas.','where'],['The grocery','that is near us closed today.','store','vocabulary gap'],['I made plans to meet some friends','I know from the gym.','who / whom / that / —'],['The movie','we plan to see has good reviews.','which / that / —'],['The resort','we made a reservation is supposed to be great.','where'],['There is my friend','is waiting for me.','who / that'],['I’ve never been to a celebration','was so big.','which / that']];
+F('Sentence Building','',mast('Controlled practice','5 min')+head('Sentence Building',book('88'))+'<div class="sl grow">'+SBU.map(function(x,i){return '<button data-tap><span class="disc">'+(i+1)+'</span><span>'+x[0]+' '+gp(x[2])+' '+x[1]+'</span>'+(x[3]?'<small class="r">'+x[3]+'</small>':'')+'</button>'}).join('')+'</div>',
+ N({time:'33:00–38:00 (write 2.5, pair check 1, feedback 1.5)',src:'ORIGINAL TEXTBOOK SENTENCES, p. 88 (“Complete the sentences by filling in the blanks”). Answer key: teacher-created.',t:'Students write in their books, then check in pairs. Reveal ONLY after pair checking: → one at a time, or tap a sentence. “—” means you can leave the word out.',s:'Complete 1–8, compare, read the full sentence aloud.',ccq:'Sentence 1: “our neighbor” is the subject of the clause. Can we drop that? → Yes. Sentence 7: can we drop who? → No, it is the subject.',a:'1 that / which / omission · 2 where · 3 store (vocabulary gap, not a relative pronoun) · 4 who / whom / that / omission · 5 which / that / omission · 6 where · 7 who / that · 8 which / that.',f:'Sentence 3 is a vocabulary gap: “grocery store”.',n:'Time to plan your own holiday.'}));
+
+/* 15 · TRAVEL PERSONALITY */
+var TP=[['rest','A woman resting','Relaxed Traveller',['peaceful destination','comfortable accommodation','time to rest']],['adventure','Friends hiking','Adventurer',['outdoor activities','beautiful scenery','new experiences']],['market','A Vietnamese market','Foodie',['local food','interesting restaurants','local markets']],['pine','Walking in a pine forest, a free activity','Budget Traveller',['affordable accommodation','free activities','low travel costs']]];
+function pcard(x,attr){return '<button class="pc" '+attr+' aria-pressed="false">'+pic(x[0],x[1])+'<h3>'+x[2]+'</h3><ul>'+x[3].map(function(y){return '<li>• '+y+'</li>'}).join('')+'</ul></button>'}
+F('Plan Your Dream Holiday','s15',mast('Speaking task · Step 1','3 min')+head('Plan Your Dream Holiday','<button class="btn" data-deal>Deal cards</button>'+TC)+'<p class="lead">You and your friends have <span class="hl">three days off</span> during the upcoming holiday. Organise a trip that everybody will enjoy.</p><div class="four grow">'+TP.map(function(x){return pcard(x,'data-press').replace('</button>','<span class="who" hidden></span></button>')}).join('')+'</div><div class="stems"><p class="stem">I’m looking for a place where…</p><p class="stem">I’d like activities that…</p></div>',
+ N({time:'38:00–41:00',src:'Teacher-created task.',t:'Read the scenario. Press “Deal cards” (random) or hand out paper cards: one personality each. Learners have 30 seconds to prepare, then introduce their preferences with the two stems. With 1 learner, you take a different card.',s:'“I’m looking for a place where I can relax.” “I’d like activities that don’t cost too much.”',ccq:'“three days off”: Do you work? → No. How long? → Three days.\nDo you all need the same thing? → No, but the trip must suit everybody.',a:'Answers vary.',f:'Note good clauses and errors; do not interrupt.',n:'Look at three destinations.'}));
+
+/* 16 · DESTINATION */
+var DS=[['danang','The beach at Da Nang','Da Nang',['Beach activities','Seafood restaurants','Coastal accommodation']],['dalat','A lake and mountain in Da Lat','Da Lat',['Cool mountain scenery','Coffee shops','Outdoor activities']],['hoian','A street in Hoi An','Hoi An',['Sightseeing','Local cuisine','Cultural experiences']]];
+F('Choose Your Destination','s16',mast('Speaking task · Step 2','4 min')+head('Choose Your Destination',TC)+'<div class="four grow" style="grid-template-columns:repeat(3,1fr)">'+DS.map(function(x){return pcard(x,'data-dest="'+x[2]+'"')}).join('')+'</div><div class="qs">'+['Which place would you like to visit?','What kind of accommodation are you looking for?','What activities would you like to do?','What kind of people would you like to travel with?'].map(function(x){return '<button data-press aria-pressed="false">'+x+'</button>'}).join('')+'</div>',
+ N({time:'41:00–45:00',src:'Teacher-created. Destination details are simple classroom prompts, not a travel guide.',t:'Learners discuss the four questions and agree on ONE destination. Tap a question to highlight it. Tap the chosen destination card: it is copied into the planner on the next slide.',s:'Discuss, disagree politely, agree.',ccq:'Do you choose one place or three? → One. Must everyone agree? → Yes.',a:'Answers vary.',f:'Feed in: “That sounds like a great idea.” “I’m not sure about that. I’d rather…”',n:'Write the three-day plan.'}));
+
+/* 17 · PLANNER */
+var FIELDS=[['dest','Destination','','Da Nang, Da Lat or Hoi An'],['acc','Accommodation','A hotel that…','has a …'],['comp','Travel companion','Someone who…','enjoys …'],['d1','Day 1','Visit a place where…','we can …'],['d2','Day 2','Try an activity that…','is …'],['d3','Day 3','Eat at a restaurant which…','serves …']];
+F('Our Three-Day Holiday','s17',mast('Speaking task · Step 3','6 min')+head('Our Three-Day Holiday','<button class="btn" data-clear>Clear</button>'+TC)+'<div class="pl grow"><div class="form">'+FIELDS.map(function(x){return '<div class="f"><label>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</label><div contenteditable="true" role="textbox" aria-label="'+x[1]+'" data-f="'+x[0]+'" data-ph="'+x[3]+'"></div></div>'}).join('')+'</div><div class="tool"><h3>Useful expressions</h3>'+['What are you planning on doing?','How about visiting…?','I’m looking for a place where…','I’d prefer a hotel that…','That sounds like a great idea.','I’m not sure about that. I’d rather…','So, shall we make a reservation?'].map(function(x){return '<p>'+x+'</p>'}).join('')+'</div></div>',
+ N({time:'45:00–51:00',src:'Teacher-created planning task.',t:'Learners negotiate and complete the six lines. Click a line and type, or let them write on paper. Every learner adds at least one idea. 1 learner: you are the travel companion. 3 learners: one group, take turns to lead each line.',s:'Negotiate in English and finish with “So, shall we make a reservation?”',ccq:'Do you only write, or talk first? → Talk first. Who gives ideas? → Everybody.',a:'Example: A hotel that is near the beach · someone who likes seafood · a place where we can swim · an activity that is not expensive · a restaurant which serves fresh fish.',f:'Delayed correction: collect errors for slide 19.',n:'Present your plan.'}));
+
+/* 18 · PITCH */
+F('Pitch Your Holiday','s18',mast('Speaking task · Step 4','4 min')+head('Pitch Your Holiday','<button class="btn" data-model aria-pressed="false">Need support?</button>'+TC)+'<p class="lead">Present your itinerary. Listen to the other group and ask <span class="hl">one follow-up question</span>.</p><div class="pitch grow"><div class="stack">'+['3 adjective clauses','2 holiday expressions','1 follow-up question'].map(function(x){return '<button class="chk" data-press aria-pressed="false"><i></i>'+x+'</button>'}).join('')+pic('friends','Friends talking together','ph1 grow')+'</div><div class="card plan" data-plan></div></div>',
+ N({time:'51:00–55:00',src:'Task and model: teacher-created.',t:'Each pair or learner presents for about one minute. The right side shows what was typed in the planner. Press “Need support?” ONLY if learners are stuck: it shows the model. Listeners ask one follow-up question and may suggest one improvement. One learner or one group: you listen and ask the questions.',s:'Speak from the plan, not by reading every word. Ask one question.',ccq:'How many adjective clauses? → At least three. Holiday expressions? → Two.',a:'Follow-up questions vary: “Why did you choose that hotel?” “What will you do if it rains?”',f:'Tick the boxes as you hear the language.',n:'Fix three common mistakes.'}));
+
+/* 19 · MISTAKES */
+var FX=[['pool','A hotel pool','I want to stay at a hotel <span class="wrong">where has</span> a swimming pool.','I want to stay at a hotel <u>that/which has</u> a swimming pool.'],['adventure','Friends hiking','I’m travelling with a friend <span class="wrong">which</span> likes hiking.','I’m travelling with a friend <u>who/that</u> likes hiking.'],['dalat','A lake in Da Lat','We are planning on <span class="wrong">visit</span> Da Lat.','We are planning on <u>visiting</u> Da Lat.']];
+F('Fix the Mistakes','',mast('Feedback','2 min')+head('Fix the Mistakes',TC)+'<div class="stack grow">'+FX.map(function(x,i){return '<button class="card fix" data-tap>'+pic(x[0],x[1])+'<span class="tx" style="display:flex"><p>'+(i+1)+'. '+x[2]+'</p><span class="ans r">'+x[3]+'</span></span></button>'}).join('')+'</div>',
+ N({time:'55:00–57:00',src:'Teacher-created.',t:'Students correct the three sentences orally, then reveal. Afterwards, write 2–3 real errors from the role-play on the board (no names) and correct them together. Do not interrupt the role-play itself: use delayed correction.',s:'Say the correct sentence.',ccq:'1: Is there a new subject after “where”? → No → that / which. 2: A friend is a person or a thing? → Person. 3: After “on”, which form? → V-ing.',a:'1 that/which has · 2 who/that likes · 3 visiting.',n:'Exit ticket.'}));
+
+/* 20 · EXIT TICKET */
+F('Exit Ticket','',mast('Assessment','3 min')+head('Exit Ticket',TC)+'<div class="stems4 grow">'+[['plans','Planning a trip','I’m planning on…'],['lanterns','Lanterns in Hoi An','I’d like to visit a place where…'],['resort','A resort pool','I’d like to stay at a hotel that…'],['friends','Friends together','I’d love to travel with someone who…']].map(function(x){return '<div class="card">'+pic(x[0],x[1])+'<p>'+x[2]+'</p></div>'}).join('')+'</div><div class="crit">'+['Asks and answers questions about holiday plans.','Uses plan on + V-ing accurately.','Uses three accurate adjective clauses.','Uses two holiday expressions.','Contributes to the group plan.'].map(function(x){return '<button class="chk" data-press aria-pressed="false"><i></i>'+x+'</button>'}).join('')+'</div>',
+ N({time:'57:00–60:00',src:'Teacher-created.',t:'Each learner completes the four stems about a REAL future holiday, speaking without help. Assess one learner at a time with the five criteria (tap to tick, and tap again to clear for the next learner).',s:'Four sentences each.',a:'Example: I’m planning on visiting my parents. I’d like to visit a place where I can see mountains. I’d like to stay at a hotel that has a pool. I’d love to travel with someone who enjoys food.',f:'Give one strength and one next step to each learner.',n:'Set the homework.'}));
+
+/* 21 · HOMEWORK */
+F('Homework','',mast('After class','Homework')+head('Invite a Friend on Holiday',TC)+'<div class="hw grow"><div class="stack"><p class="lead">Write an <span class="hl">80–100-word</span> message inviting a friend on a holiday. Include:</p>'+['the destination and dates','accommodation','two activities','three adjective clauses','two target holiday expressions'].map(function(x){return '<button class="chk" data-press aria-pressed="false" style="flex:1"><i></i>'+x+'</button>'}).join('')+'</div>'+pic('message','A woman writing a message on her phone','ph1')+'</div>',
+ N({time:'After class (set it in 30 seconds)',src:'Teacher-created.',t:'Show the checklist. Learners send the message before the next lesson. Stronger learners: use “whom” or leave out an object relative pronoun correctly.',s:'Write 80–100 words and tick the checklist.',a:'Model (teacher only): Hi Linh! Are you free from 30 April to 2 May? I’m off work, and I’m planning on taking a vacation in Hoi An. I found a hotel that has a small pool. We can walk in the old town, where there are lots of lanterns, and join a cooking class which looks fun. I’d love to travel with someone who enjoys food as much as I do! We need to make a reservation soon. What do you think? Write back!'}));
+
+$('#stage').innerHTML=SL.join('');
+
+/* === STAGE SCALING === */
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')'}
+addEventListener('resize',fit);fit();
+
+/* === INTERACTIONS === */
+function press(b,v){b.setAttribute('aria-pressed',!!v)}
+function isOn(b){return b.getAttribute('aria-pressed')==='true'}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function steps(s){return $$('.r,.h',s)}
+$$('[data-press]').forEach(function(b){b.onclick=function(){press(b,!isOn(b))}});
+$$('[data-tap]').forEach(function(b){b.addEventListener('click',function(){var r=$$('.r',b),on=r.every(function(x){return x.classList.contains('on')});r.forEach(function(x){x.classList.toggle('on',!on)})})});
+$$('[data-say]').forEach(function(b){b.addEventListener('click',function(){speak(b.dataset.say)})});
+$$('[data-all]').forEach(function(b){b.onclick=function(){all()}});
+/* slide 7: grey out used endings */
+function paintMatch(){var s=$('.s7');$$('.opt',s).forEach(function(o){o.classList.toggle('used',!!$('.r.on[data-m="'+o.dataset.o+'"]',s))})}
+/* slide 9: arrow from the clause back to the noun */
+function drawArrow(){var s=$('.s9'),box=$('.ba',s),n=$('.noun',s),c=$('.clause',s);
+ function pos(el){var x=el.offsetLeft,y=el.offsetTop,p=el.offsetParent;while(p&&p!==box){x+=p.offsetLeft;y+=p.offsetTop;p=p.offsetParent}return{x:x+el.offsetWidth/2,y:y}}
+ var a=pos(c),b=pos(n),top=Math.min(a.y,b.y)-66;
+ $('path',s).setAttribute('d','M'+a.x+' '+(a.y-4)+' C '+a.x+' '+top+', '+b.x+' '+top+', '+b.x+' '+(b.y-18));
+ $('polygon',s).setAttribute('points',(b.x-15)+','+(b.y-24)+' '+(b.x+15)+','+(b.y-24)+' '+b.x+','+(b.y-2))}
+/* slide 13: one sentence at a time */
+var sbS=$('.s13'),sbI=0,sbDone=false;
+function sbShow(i){sbI=i;sbDone=false;var x=SB[i];
+ $('.sent',sbS).innerHTML=(i+1)+'. '+x[0]+' <span class="gap" style="min-width:260px"><span class="a">&nbsp;</span></span> '+x[1];
+ $('.sb img',sbS).src=EMBED[x[3]+'.jpg']||'img/'+x[3]+'.jpg';
+ $$('.tg',sbS).forEach(function(t){t.classList.remove('yes','no','hit')});
+ $$('.dots button',sbS).forEach(function(d,j){d.setAttribute('aria-current',j===i)})}
+function sbReveal(w){sbDone=true;var x=SB[sbI];$('.a',sbS).textContent=w||x[2].join(' / ');$('.a',sbS).style.color='var(--or-t)';
+ $$('.tg',sbS).forEach(function(t){if(x[2].indexOf(t.dataset.w)>-1)t.classList.add('yes')})}
+$$('.tg',sbS).forEach(function(t){t.onclick=function(){$$('.tg',sbS).forEach(function(u){u.classList.remove('hit','no')});void t.offsetWidth;t.classList.add('hit');if(SB[sbI][2].indexOf(t.dataset.w)>-1)sbReveal(t.dataset.w);else t.classList.add('no')}});
+$$('.dots button',sbS).forEach(function(d){d.onclick=function(){sbShow(+d.dataset.i)}});sbShow(0);
+/* slide 15: deal one personality card to each student */
+(function(){var s=$('.s15'),W=$$('.pc .who',s);$('[data-deal]',s).onclick=function(){shuffle(['Student 1','Student 2','Student 3','Student 4']).forEach(function(n,i){W[i].textContent=n;W[i].hidden=false})}})();
+/* planner: saved in this browser, and shown again on the pitch slide */
+var PLAN={};try{PLAN=JSON.parse(localStorage.getItem('ise-l15-plan'))||{}}catch(e){}
+function save(){try{localStorage.setItem('ise-l15-plan',JSON.stringify(PLAN))}catch(e){}}
+function fillPlanner(){$$('.s17 [data-f]').forEach(function(f){f.textContent=PLAN[f.dataset.f]||''})}
+$$('.s17 [data-f]').forEach(function(f){f.oninput=function(){PLAN[f.dataset.f]=f.textContent.trim();save()}});
+$('.s17 [data-clear]').onclick=function(){PLAN={};save();fillPlanner();$$('.s16 [data-dest]').forEach(function(b){press(b,false)})};
+fillPlanner();
+$$('.s16 [data-dest]').forEach(function(b){press(b,PLAN.dest===b.dataset.dest);b.onclick=function(){$$('.s16 [data-dest]').forEach(function(o){press(o,o===b)});PLAN.dest=b.dataset.dest;save();fillPlanner()}});
+var MODEL='<h3 style="font-size:28px;color:var(--or-t)">Model (teacher-created)</h3><p>“We’re planning on taking a vacation in Da Nang. We’re going to stay at a hotel <span>that has a swimming pool</span>. On the first day, we’ll visit a beach <span>where we can relax</span>. On the second day, we’ll try an activity <span>which everyone can enjoy</span>. We’d like to travel with friends <span>who enjoy exploring new places</span>.”</p>';
+function paintPlan(){var s=$('.s18'),m=isOn($('[data-model]',s));
+ function v(k){return '<span>'+(PLAN[k]?esc(PLAN[k]):'…')+'</span>'}
+ $('[data-plan]',s).innerHTML=m?MODEL:'<h3 style="font-size:28px;color:var(--or-t)">Our plan</h3><p>Destination: '+v('dest')+'</p><p>A hotel that '+v('acc')+'</p><p>Someone who '+v('comp')+'</p><p>Day 1: a place where '+v('d1')+'</p><p>Day 2: an activity that '+v('d2')+'</p><p>Day 3: a restaurant which '+v('d3')+'</p>'}
+$('.s18 [data-model]').onclick=function(){press(this,!isOn(this));paintPlan()};
+
+/* === NAVIGATION, NOTES, NOTES WINDOW === */
+var slides=$$('.slide'),cur=0,win=null;
+function go(i){
+ i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('active','visible');cur=i;var s=slides[cur];s.classList.add('active','visible');
+ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+ if(s.classList.contains('s9'))drawArrow();if(s.classList.contains('s18'))paintPlan();
+ $('#count').textContent=(cur+1)+' / '+slides.length;$('#progress').style.width=(cur+1)/slides.length*100+'%';
+ var h='<b>'+(cur+1)+' · '+esc(s.dataset.label)+'</b>'+esc(s.dataset.notes);$('#notes').innerHTML=h;$('#notes').scrollTop=0;
+ if(win&&!win.closed)paintWin(h);
+ try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+}
+function next(){
+ if(slides[cur]===sbS){if(!sbDone)return sbReveal();if(sbI<SB.length-1)return sbShow(sbI+1);return go(cur+1)}
+ var r=steps(slides[cur]).filter(function(x){return !x.classList.contains('on')})[0];
+ if(!r)return go(cur+1);
+ r.classList.add('on');paintMatch();
+}
+function prev(){go(cur-1)}
+function all(){if(slides[cur]===sbS)return sbReveal();var r=steps(slides[cur]),open=r.length&&r.every(function(x){return x.classList.contains('on')});r.forEach(function(x){x.classList.toggle('on',!open)});paintMatch()}
+function paintWin(h){var nx=slides[cur+1];win.document.body.innerHTML='<div style="font:20px/1.5 system-ui;white-space:pre-line;padding:20px;max-width:760px">'+h.replace('</b>','</b>\n\n')+'\n\n<b>Next slide:</b> '+(nx?esc(nx.dataset.label):'End of lesson')+'</div>'}
+var K={prev:prev,next:next,skip:function(){go(cur+1)},all:all,
+ notes:function(){$('#notes').hidden=!$('#notes').hidden},
+ presenter:function(){win=window.open('','isenotes','width=720,height=760');if(win){win.document.title='Teacher notes';win.onkeydown=keys;paintWin($('#notes').innerHTML)}else $('#notes').hidden=false},
+ full:function(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}};
+$$('[data-k]').forEach(function(b){b.onclick=function(){K[b.dataset.k]()}});
+function keys(e){
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ var t=e.target;if(t&&t.isContentEditable){if(e.key==='Escape'||e.key==='Enter'){t.blur();e.preventDefault()}return}
+ var k=e.key,onBtn=t&&t.closest&&t.closest('button');
+ if((k===' '||k==='Enter')&&onBtn)return;
+ var f=k==='ArrowRight'&&e.shiftKey?'skip':{ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',Enter:'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',a:'all',n:'notes',p:'presenter',f:'full'}[k.length===1?k.toLowerCase():k];
+ if(k==='Home')go(0);else if(k==='End')go(slides.length-1);else if(f)K[f]();else return;
+ e.preventDefault();
+}
+addEventListener('keydown',keys);
+var tx=0,ty=0;
+$('.deck-viewport').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('.deck-viewport').addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60&&Math.abs(d)>2*Math.abs(e.changedTouches[0].clientY-ty)){d<0?next():prev()}});
+var idle;function wake(){$('#controls').classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){$('#controls').classList.add('idle')},2500)}
+['mousemove','touchstart'].forEach(function(e){addEventListener(e,wake,{passive:true})});wake();
+go((+location.hash.slice(1)||1)-1);
+if(document.fonts)document.fonts.ready.then(drawArrow);
+</script>
+</body>
+</html>

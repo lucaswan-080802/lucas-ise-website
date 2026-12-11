@@ -29,6 +29,7 @@ no build step, no framework, nothing to install to use it.
 | [`Lesson 04 - This Is My Favorite Song/`](<Lesson 04 - This Is My Favorite Song/>) | Class deck for Pre-intermediate · KB Lesson 04 (up to 4 students, 60 min, 28 slides): likes and dislikes, eight adjectives, Housewarming Party Challenge. Edit `_build/index.src.html`, then run `python3 "Lesson 04 - This Is My Favorite Song/_build/build.py"`: it writes `index.html` and the hub copy, each one file that works offline. Notes: N; notes window: P. Picture sources: `CREDITS.md`. |
 | [`Lab 07 - Map Listening/`](<Lab 07 - Map Listening/>) | Class deck for IELTS Boost · Listening Lab 7 (Band 6.0+, up to 4 students, 120 min, 30 slides): Human GPS, direction signals, 5 × 5 direction chains, four map practices cropped from the ISE lab PDF (`img/`), error mapping. One `index.html`, works offline (fonts and logo in `assets/`). Copy `index.html` to `lesson-toolkit/ielts/boost/listening/lab-07/slides.html` (with `img/` and `assets/`) after editing. No audio is linked: play the ISE recordings from your own device. Notes: N; notes window: P. |
 | [`Pronunciation - Sheep or Ship/`](<Pronunciation - Sheep or Ship/>) | Pronunciation workshop deck, /iː/ vs. /ɪ/ (A1–A2 adults, up to 10, 60 min, 16 slides): mouth diagrams, five textbook minimal pairs, Sound Detective, Word Pile Challenge, Bingo, Picture Messenger; `word-cards.pdf` (two sets). Edit `_build/index.src.html`, then run `python3 "Pronunciation - Sheep or Ship/_build/build.py"`: it writes `index.html` and the hub copy, each one file that works offline. Notes: N; notes window: P. Sources: `CREDITS.md`. |
+| [`Lesson 15 - Holiday Plans/`](<Lesson 15 - Holiday Plans/>) | Class deck for Pre Get Up to Speed 2 · Lesson 15 (A2–B1 adults, 1–4, 60 min, 21 slides): holiday plans and adjective clauses (who, which, that, where). Edit `_build/index.src.html`, then run `python3 "Lesson 15 - Holiday Plans/_build/build.py"`: it writes `index.html` and the hub copy, each one file that works offline. Notes: N; notes window: P. Sources: `CREDITS.md`. |
 | `.github/workflows/pages.yml` | Publishes `lesson-toolkit/` to GitHub Pages on every push to `main`. |
 
 How to add lessons, the `content.json` format, keyboard keys and settings are in
@@ -50,6 +51,7 @@ How to add lessons, the `content.json` format, keyboard keys and settings are in
 | U10 · Would you like to go out for dinner? | Communication › Elementary › KB |
 | 02 · Where can I put this? | Communication › Pre-intermediate › KB |
 | 04 · This is my favorite song! | Communication › Pre-intermediate › KB |
+| 15 · Holiday plans | Communication › Pre-intermediate › KB |
 | 24 · Books & films | Communication › Pre-intermediate › Vocabulary workshop |
 | TV · Newspaper & television | Communication › Pre-intermediate › Vocabulary workshop |
 | P4 · Process paragraphs | Communication › Intermediate › Advanced grammar for writing |

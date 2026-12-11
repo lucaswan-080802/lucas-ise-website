@@ -7,6 +7,7 @@
   'use strict';
 
   var BASE = document.currentScript.src.replace(/[^/]*$/, ''); // …/shared/
+  var FEEDBACK = 'https://forms.gle/emBwrXCsozvFK2Zi7'; // class feedback form, shown at the end of every lesson
   document.head.appendChild(Object.assign(document.createElement('script'), { src: BASE + 'search.js' })); // search bar
 
   // Every activity the toolkit knows. `uses` is the content.json key it reads.
@@ -243,6 +244,14 @@
             h('small', null, countLabel(a) + ' · ' + a.blurb)),
           h('span', { class: 'go', 'aria-hidden': 'true' }, '›')));
       })),
+      // end of every lesson: the class feedback form (hide it with "feedback": false in content.json)
+      data.feedback !== false && h('a', { class: 'feedback-card', href: FEEDBACK, target: '_blank', rel: 'noopener' },
+        h('span', { class: 'act-text' },
+          h('span', { class: 'eyebrow' }, 'Final step'),
+          h('strong', null, 'Give feedback on this class'),
+          h('small', null, 'A short Google Form. Be honest! · Không bắt buộc, nhưng giúp lớp học tốt hơn.')),
+        h('img', { class: 'feedback-qr', src: BASE + 'assets/feedback-qr.svg', width: 37, height: 37, alt: 'QR code for the feedback form' }),
+        h('span', { class: 'go', 'aria-hidden': 'true' }, '↗')),
       h('footer', { class: 'foot' },
         h('span', null, ['ISE English', L.teacher].filter(Boolean).join(' · ')),
         h('button', { class: 'chip', onclick: function (e) {
