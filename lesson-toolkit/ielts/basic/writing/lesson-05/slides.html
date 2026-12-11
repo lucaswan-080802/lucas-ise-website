@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISE · Small Words, Big Differences — Prepositions &amp; Phrasal Verbs</title>
+<style>
+@font-face{font-family:'BVP';src:url(assets/BeVietnamPro-Regular.ttf);font-weight:400;font-display:swap}@font-face{font-family:'BVP';src:url(assets/BeVietnamPro-Medium.ttf);font-weight:500;font-display:swap}@font-face{font-family:'BVP';src:url(assets/BeVietnamPro-SemiBold.ttf);font-weight:600;font-display:swap}@font-face{font-family:'BVP';src:url(assets/BeVietnamPro-Bold.ttf);font-weight:700;font-display:swap}@font-face{font-family:'BVP';src:url(assets/BeVietnamPro-ExtraBold.ttf);font-weight:800;font-display:swap}
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   Include this ENTIRE file in every presentation.
+   Slides are authored at 1920×1080 and scaled as a whole.
+   =========================================== */
+
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 3. Fixed 16:9 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920×1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 7. Print one fixed-size slide per page */
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls {
+        display: none !important;
+    }
+}
+
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+/* === TOKENS: ISE classroom palette (no blue) === */
+:root{--ink:#1E201F;--body:#454847;--grey:#7A7C7B;--line:#EAECEB;--panel:#F4F5F5;--yellow:#F6CC16;--gold:#B08C06;--cream:#FFFBEA;--cream2:#FEF6DA;
+--red:#D2483B;--redbg:#FBEDEB;--green:#2f8a52;--greenbg:#E4F3E8;--orange:#C96F0E;--orangebg:#FDF0DE;--goldbg:#FCEBA3;--stage-bg:#111}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BVP','Be Vietnam Pro',system-ui,sans-serif;color:var(--ink)}
+.slide{padding:44px 90px 50px;font-size:30px;line-height:1.35}
+header{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:18px}
+h2{font-size:58px;font-weight:800;letter-spacing:-.015em;line-height:1.12}
+.tag{display:inline-block;background:var(--yellow);border-radius:999px;padding:6px 24px;font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.body{display:flex;flex-direction:column;gap:20px}
+.num{position:absolute;right:40px;bottom:16px;font-size:22px;color:var(--grey)}
+mark{background:var(--yellow);color:var(--ink);padding:0 .18em;border-radius:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.card{background:#fff;border:2px solid var(--line);border-radius:32px;box-shadow:0 12px 30px rgba(30,32,31,.08)}
+.pad{padding:30px 36px}.pad h3{font-size:36px;font-weight:800;margin-bottom:14px}
+.pad ul{padding-left:34px}.pad li{margin-bottom:10px}
+.prompt{padding:22px 30px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.prompt h4{align-self:flex-start;font-size:26px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+.prompt p{font-size:28px;font-weight:600;line-height:1.4;align-self:flex-start}
+.prompt.wide p{font-size:30px}
+.split{display:grid;gap:30px;align-items:stretch}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:1fr 1fr 1fr}
+.stack{display:flex;flex-direction:column;gap:18px;justify-content:flex-start}
+.center{display:flex;flex-direction:column;align-items:center;gap:8px}
+img.zoom{cursor:zoom-in;height:auto}
+.band{background:var(--yellow);border-radius:28px;padding:22px 36px;font-size:38px;font-weight:600;text-align:center}
+.band.small{font-size:30px;font-weight:500;text-align:left}
+.func-band{background:var(--greenbg);font-size:30px;text-align:left;border-left:14px solid var(--green)}
+.anchor-band{background:var(--panel);border-left:14px solid var(--ink);text-align:left}
+.task{font-size:34px}
+.note{font-size:28px;color:var(--grey)}
+.sticker{position:absolute;height:170px;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none}
+
+/* === colour coding === */
+.anchor{--c:var(--ink);--bg:var(--panel)}.change{--c:var(--red);--bg:var(--redbg)}.func{--c:var(--green);--bg:var(--greenbg)}
+.inp{--c:var(--gold);--bg:var(--cream2)}.trans{--c:var(--orange);--bg:var(--orangebg)}.out{--c:var(--green);--bg:var(--greenbg)}
+.legend{display:flex;gap:18px;justify-content:center}
+.legend span{font-size:26px;font-weight:700;padding:4px 20px;border-radius:999px;background:var(--bg);color:var(--c);border:3px solid var(--c)}
+.legend .hl{--c:var(--ink);--bg:var(--yellow);border-color:var(--yellow)}.legend .mat{--c:var(--green);--bg:var(--greenbg)}
+
+/* === cover === */
+.cover{background:var(--cream);padding:0}
+.cover .body{display:block}
+.logo{position:absolute;left:100px;top:70px;height:96px}
+.cover-left{position:absolute;left:100px;top:230px;width:1080px}
+.cover h1{font-size:112px;font-weight:800;line-height:1.08;letter-spacing:-.025em;margin:26px 0 8px;text-transform:uppercase}
+.cover h1 em{font-style:normal;color:var(--gold)}
+.sub{font-size:52px;font-weight:600;color:var(--body)}
+.guide{font-size:40px;font-weight:600;margin-top:44px;width:880px;line-height:1.5}
+.cover-panel{position:absolute;right:0;top:0;width:640px;height:1080px;background:var(--yellow);display:flex;flex-direction:column;justify-content:center;gap:30px;padding:0 56px}
+.ccard{background:#fff;border-radius:32px;padding:36px 40px;display:flex;flex-direction:column;gap:8px;font-size:32px;font-weight:600}
+.ccard b{font-size:30px;letter-spacing:.1em;color:var(--gold)}.ccard.tint{background:var(--cream2);font-size:28px}
+.cover .num{display:none}
+
+/* === objectives === */
+.obj{display:flex;gap:24px;align-items:flex-start}
+.obj i,.qs i,.draft>i{font-style:normal;flex:none;width:68px;height:68px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:32px}
+.obj p{font-size:33px}
+.ticks{list-style:none;padding:0!important}.ticks li{position:relative;padding-left:48px;margin-bottom:22px!important}
+.ticks li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:800}
+.ticks li.no::before{content:'✗';color:var(--red)}
+
+/* === photos === */
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.photos.arrow{grid-template-columns:1fr 90px 1fr}
+.photos figure{position:relative}
+.photos img{width:100%!important;height:600px;object-fit:cover;border-radius:28px;display:block}
+.photos figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.photos figcaption b{font-size:34px}.photos figcaption small{font-size:18px;color:var(--grey)}
+.big-arrow{font-size:90px;font-weight:800;color:var(--gold);text-align:center}
+.qs{display:flex;gap:24px}
+.qs>div{flex:1 1 auto;display:flex;gap:18px;align-items:center;background:var(--panel);border-radius:999px;padding:12px 30px 12px 12px;font-size:34px;font-weight:600}
+.qs>div b{margin:0 .1em}
+
+/* === frameworks === */
+.flow{display:flex;align-items:stretch;gap:22px;margin:70px 0 50px}
+.flow>i{font-style:normal;font-size:70px;align-self:center;color:var(--grey)}
+.fbox{flex:1;background:var(--bg);border:5px solid var(--c);border-radius:36px;padding:56px 34px;text-align:center;display:flex;flex-direction:column;gap:24px}
+.fbox b{font-size:56px;font-weight:800;color:var(--c)}.fbox span{font-size:40px;font-weight:700}.fbox small{font-size:28px;color:var(--body)}
+
+/* === tables === */
+table{border-collapse:collapse;width:100%}
+td,th{border:2px solid #C3C6C5;padding:12px 22px;vertical-align:middle;text-align:left}
+th{background:var(--cream2);font-size:28px;font-weight:800}
+.t01 td{font-size:28px;line-height:1.5}
+.t01 td.k{font-weight:800;background:var(--bg);border-left:12px solid var(--c)}
+.t01.key td{font-size:29px;line-height:1.4;padding:9px 22px}
+.t01 th{padding:8px 22px}.t01 td{padding:8px 22px}
+.blank{display:inline-block;border-bottom:5px solid var(--ink);text-align:center;font-weight:800;color:var(--green)}
+.filter th{text-align:center;font-size:32px}.filter th.p{background:var(--yellow)}
+.filter td{font-size:34px;width:50%;padding:22px 40px}.filter ul{padding-left:34px;line-height:1.7}
+.frame th{font-size:25px;text-align:center}.frame td{text-align:center;font-size:30px;height:60px;padding:6px 12px}
+.frame td.tick{cursor:pointer;font-weight:800;font-size:38px}
+.y,.tick.y{color:var(--green);background:var(--greenbg);font-weight:800}.n,.tick.n{color:var(--red);background:var(--redbg);font-weight:800}
+
+/* === plans / grids / language === */
+.plan{padding:26px 36px;background:var(--panel)}.plan h3{font-size:34px;margin:14px 0}
+.plan ul{padding-left:32px}.plan li{margin-bottom:16px;font-size:30px}
+.diag{display:flex;flex-direction:column;gap:14px}.diag p{font-size:34px;border-bottom:3px solid #C3C6C5;padding-bottom:40px}
+.pick{border:6px solid var(--green)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:20px}
+.ex{background:var(--bg,var(--panel));border-top:10px solid var(--c,var(--yellow));border-radius:22px;padding:18px 24px}
+.ex b{font-size:33px;font-weight:800;display:block;margin-bottom:8px;line-height:1.2}
+.ex p{font-size:28px}
+.grid3 .ex{padding:34px 34px;min-height:300px;background:var(--panel)}.grid3 .ex p{font-size:34px;margin:14px 0}.grid3 .ex small{font-size:26px;color:var(--grey)}
+.tense{display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:center;background:var(--panel);border-radius:24px;padding:24px 30px}
+.tense span{font-size:32px;font-weight:800}.tense small{display:block;font-size:24px;font-weight:500;color:var(--grey)}.tense p{font-size:34px}
+.weak{border-left:12px solid var(--red);background:var(--redbg);border-radius:20px;padding:16px 30px}
+.weak p{font-size:34px;font-style:italic;margin:6px 0}.weak b{font-size:28px;color:var(--red)}.weak span{display:block;font-size:28px;font-weight:700;border-bottom:3px solid var(--ink);padding-bottom:18px}
+.weak.big p{font-size:40px}.weak.big span{padding-bottom:60px}
+.model{display:flex;gap:30px;align-items:center;background:var(--greenbg);border-radius:32px;padding:44px 48px}
+.model>span{flex:none;width:76px;height:76px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:30px}
+.model p{font-size:48px;line-height:1.6;font-weight:600}
+.model.big{padding:60px 70px}.model.big p{font-size:56px}
+.model.sm{padding:16px 30px}.model.sm p{font-size:30px;line-height:1.45}.model.sm>span{width:60px;height:60px;font-size:24px}
+mark.a{background:#E2E4E3}mark.c{background:#F8D3CF}mark.h{background:var(--yellow)}
+
+/* === break === */
+.breakslide{background:var(--cream)}
+.brk{height:900px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.brk h1{font-size:150px;font-weight:800}.brk p{font-size:46px}
+.clock{font-size:170px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+
+/* === process === */
+.cards6{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:20px}
+.pz{font-family:inherit;font-weight:700;font-size:46px;line-height:1.3;min-height:250px;border-radius:32px;border:4px dashed var(--gold);background:var(--cream);color:var(--ink);cursor:pointer;position:relative;padding:20px}
+.pz.on{border-style:solid;background:var(--goldbg)}
+.pz.on::after{content:attr(data-o);position:absolute;top:16px;left:20px;width:70px;height:70px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:36px}
+.trow{display:grid;grid-template-columns:250px 1fr 60px 1fr;gap:22px;align-items:stretch}
+.trow>b{font-size:32px;align-self:center}.trow small{display:block;font-size:26px;color:var(--grey);font-weight:600}
+.trow>p{border-radius:24px;padding:40px 30px;font-size:36px;font-weight:600;display:flex;align-items:center}
+.trow .from{background:var(--orangebg);border:3px solid var(--orange)}.trow .to{background:var(--greenbg);border:3px solid var(--green)}
+.trow>i{align-self:center;font-style:normal;font-weight:800;text-align:center;color:var(--grey)}
+.pair{border:2px solid var(--line);border-radius:28px;padding:20px 34px;box-shadow:0 8px 22px rgba(30,32,31,.06)}
+.pair h4{font-size:28px;color:var(--gold);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.pair p{font-size:31px;line-height:1.5;margin:8px 0}.pair p b{display:inline-block;width:150px;font-size:26px}
+.pair .w{color:var(--body)}.pair .w b{color:var(--red)}.pair .s b{color:var(--green)}
+s.seq{text-decoration:none;color:var(--red);background:var(--redbg);font-weight:700;border-radius:6px;padding:0 6px}
+u.m{text-decoration:none;color:var(--green);border-bottom:5px solid var(--green);font-weight:700}
+
+/* === overview drafts === */
+.draft{display:flex;gap:24px;align-items:center;background:var(--panel);border-radius:24px;padding:18px 28px}
+.draft p{font-size:32px}.draft p span{display:inline-block;margin-left:14px;font-size:24px;font-weight:800;border-radius:999px;padding:0 18px;color:#fff}
+.draft.sm{padding:10px 24px}.draft.sm p{font-size:27px}.draft.sm>i{width:54px;height:54px;font-size:26px}
+.draft.good{background:var(--greenbg);border:5px solid var(--green)}.draft.good span{background:var(--green)}
+.draft.bad span{background:var(--red)}.draft s{text-decoration-color:var(--red);text-decoration-thickness:4px;background:var(--redbg)}
+.probs p{font-size:30px;margin:10px 0}
+
+/* === timed writing === */
+.gate{height:760px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;background:var(--cream);border-radius:40px}
+.gate h2{font-size:76px}.gate p{font-size:40px}
+.phases{display:flex;gap:30px}.phases div{background:#fff;border-radius:28px;padding:18px 44px;font-size:30px;text-align:center}.phases b{display:block;font-size:80px;color:var(--gold)}
+.revealed{display:none;margin-top:40px}.running .gate{display:none}.running .revealed{display:block}
+.start{font-family:inherit;font-size:40px;font-weight:800;background:var(--yellow);border:0;border-radius:999px;padding:22px 52px;cursor:pointer;color:var(--ink)}
+.phase{border:3px solid var(--line);border-radius:26px;padding:20px 30px}.phase b{font-size:38px}.phase p{font-size:30px}
+.phase.now{border-color:var(--yellow);background:var(--cream2);border-width:7px}
+.planbox{background:var(--panel);border-radius:26px;padding:22px 30px}.planbox p{margin:8px 0}
+#wt{position:absolute;right:90px;top:46px;z-index:20;background:var(--ink);color:#fff;border-radius:24px;padding:10px 30px;text-align:center;min-width:280px}
+#wt b{display:block;font-size:66px;font-variant-numeric:tabular-nums;line-height:1.1}#wt span{font-size:24px;font-weight:700;color:var(--yellow);text-transform:uppercase;letter-spacing:.08em}
+#wt[hidden]{display:none}
+
+/* === feedback === */
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.checks label{display:flex;gap:22px;align-items:center;background:var(--panel);border-radius:24px;padding:22px 28px;cursor:pointer}
+.checks input{width:44px;height:44px;flex:none;accent-color:var(--green)}.checks span{font-size:29px}.checks b{display:block;font-size:34px}
+.codes{font-size:28px;color:var(--body)}
+.sample{position:absolute;inset:40px 90px;background:#fff;border:4px solid var(--yellow);border-radius:36px;padding:36px 60px;z-index:30;box-shadow:0 30px 80px rgba(30,32,31,.3)}
+.sample[hidden]{display:none}.sample h3{font-size:38px;margin-bottom:14px}.sample h3 small{font-size:22px;color:var(--grey);font-weight:500;margin-left:12px}
+.sample p{font-size:30px;line-height:1.5;margin-bottom:16px}
+.lines div{border-bottom:3px solid #C3C6C5;height:76px}.lines p{margin-top:18px}
+.compare{display:flex;flex-direction:column;gap:40px;margin:30px 0}
+.compare h3{font-size:32px;letter-spacing:.16em;color:var(--gold);margin-bottom:12px}
+.compare p{display:flex;align-items:center;gap:26px}.compare i{font-style:normal;font-size:60px;color:var(--grey)}
+.compare span{flex:1;text-align:center;font-size:52px;font-weight:800;background:var(--bg);color:var(--c);border:5px solid var(--c);border-radius:32px;padding:44px 10px}
+
+/* === controls === */
+.chip,.ghost{font-family:inherit;cursor:pointer;border-radius:999px;font-weight:800;color:var(--ink)}
+.chip{position:absolute;right:90px;top:48px;font-size:34px;background:#fff;border:4px solid var(--yellow);padding:8px 30px;font-variant-numeric:tabular-nums;z-index:5}
+.chip.run{background:var(--yellow)}.chip.done,.clock.done{background:var(--red);color:#fff;border-color:var(--red)}
+.ghost{align-self:flex-start;font-size:24px;background:#fff;border:3px solid #DCDEDD;padding:6px 24px}
+
+/* === step reveals === */
+[data-step]{opacity:0;transform:translateY(14px);transition:opacity .28s,transform .28s cubic-bezier(.16,.84,.44,1)}
+[data-step].shown{opacity:1;transform:none}
+tr[data-step]{transform:none}
+.all [data-step]{opacity:1;transform:none;transition:none}
+
+/* === overlays === */
+#drawer{position:fixed;right:0;top:0;bottom:0;width:min(440px,80vw);overflow:auto;background:#fff;border-left:6px solid var(--yellow);padding:22px;z-index:2000;font-size:15px;line-height:1.5}
+#drawer h5,#drawer .meta b{color:var(--gold)}#drawer h5{margin:14px 0 4px;text-transform:uppercase;font-size:13px}#drawer ul{padding-left:20px}
+#drawer[hidden],#black[hidden],#lightbox[hidden]{display:none}
+#black{position:fixed;inset:0;background:#000;z-index:3000}
+#lightbox{position:fixed;inset:0;background:rgba(255,255,255,.98);z-index:2500;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+#lightbox img{width:96vw;height:96vh;object-fit:contain}
+.edit-hot{position:fixed;left:0;top:0;width:70px;height:70px;z-index:2100}
+#editbtn{position:fixed;left:10px;top:10px;z-index:2101;opacity:0;pointer-events:none;font:700 13px system-ui;background:var(--yellow);border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.edit-hot:hover+#editbtn,#editbtn:hover,#editbtn.on{opacity:1;pointer-events:auto}
+@media print{.slide [data-step]{opacity:1;transform:none}.chip,#wt{display:none}}
+
+/* === Lesson 5: colour code === prepositions yellow, collocations green, errors red, multi-word verbs orange */
+.p{background:var(--yellow);border-radius:.18em;padding:0 .14em;font-weight:800}
+.g{background:var(--greenbg);border-bottom:4px solid var(--green);font-weight:700;border-radius:.15em;padding:0 .08em}
+.e{background:var(--redbg);color:var(--red);font-weight:700;border-radius:.18em;padding:0 .14em}
+.o{background:var(--orangebg);border-bottom:4px solid var(--orange);font-weight:700;border-radius:.15em;padding:0 .08em}
+.plainstep .g,.off .g{background:none;border-bottom-color:transparent}.off .g .p,.off .p{background:none}
+.off .g,.off .p{transition:background .3s,border-color .3s}
+.off.lit .g{background:var(--greenbg);border-bottom-color:var(--green)}.off.lit .p{background:var(--yellow)}
+.legend .lp{--c:var(--ink);--bg:var(--yellow);border-color:var(--yellow)}.legend .lg{--c:var(--green);--bg:var(--greenbg)}
+.legend .le{--c:var(--red);--bg:var(--redbg)}.legend .lo{--c:var(--orange);--bg:var(--orangebg)}
+.rows{display:flex;flex-direction:column;gap:14px}
+.row{display:grid;grid-template-columns:62px 1fr;gap:22px;align-items:center;background:var(--panel);border-radius:22px;padding:16px 28px;font-size:36px;font-weight:600}
+.row>i{font-style:normal;width:56px;height:56px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-weight:800;font-size:28px}
+.row.wide{grid-template-columns:62px 1fr 700px}
+.row.q{font-size:34px;padding:22px 28px}
+.ans{font-size:30px}.ans b.v{display:inline-block;border-radius:999px;padding:0 18px;color:#fff;background:var(--green);margin-right:12px;font-size:26px}.ans b.v.x{background:var(--red)}
+.cat{display:inline-block;font-size:24px;font-weight:800;color:#fff;background:var(--red);border-radius:999px;padding:2px 18px;margin-right:14px}
+.cat.okc{background:var(--green)}
+.formula{display:flex;align-items:center;justify-content:center;gap:34px;margin:24px 0 20px;font-size:54px;font-weight:800}
+.formula span{border-radius:32px;padding:34px 52px;border:5px solid var(--gold);background:var(--cream)}
+.formula span:first-child{background:var(--yellow);border-color:var(--yellow)}
+.ex4{display:grid;grid-template-columns:1fr 1fr;gap:22px}.ex4 div{background:var(--panel);border-radius:26px;padding:36px 40px;font-size:44px;font-weight:600}
+.big-q{font-size:96px;font-weight:800;line-height:1.15;text-align:center;margin:50px 0 30px}
+.ref th{font-size:26px;padding:8px 22px}.ref td{font-size:30px;padding:9px 22px}.ref td:first-child{font-weight:700}
+.ref.tall td{padding:17px 24px;font-size:32px}
+.compare2{display:grid;grid-template-columns:1fr 1.35fr;gap:30px}
+.resp{border-radius:32px;padding:44px;font-size:46px;line-height:1.6;font-weight:600}
+.resp h4{font-size:28px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:18px;color:var(--gold)}
+.bank{display:flex;gap:18px;justify-content:center}.bank span{font-size:34px;font-weight:800;background:var(--cream2);border:3px solid var(--yellow);border-radius:999px;padding:6px 34px}
+.blank{min-width:200px;color:var(--ink)}.blank [data-step]{display:inline-block}
+.spec{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:30px}
+.spec div{padding:50px 40px;text-align:center;min-height:430px;display:flex;flex-direction:column;gap:24px;justify-content:center}
+.spec div:nth-child(1){background:var(--cream2);border-radius:40px 0 0 40px}.spec div:nth-child(2){background:#E6E8E7}.spec div:nth-child(3){background:#CFE9D6;border-radius:0 40px 40px 0}
+.spec b{font-size:44px}.spec p{font-size:32px}.spec em{font-style:normal;font-size:44px;font-weight:800;background:#fff;border-radius:999px;padding:12px 20px}
+.axis{height:14px;border-radius:9px;background:linear-gradient(90deg,var(--yellow),#9a9d9c,var(--green));margin-top:24px}
+.axis-l{display:flex;justify-content:space-between;font-size:28px;font-weight:700;color:var(--grey)}
+.sorts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:20px}
+.sort{font-family:inherit;color:var(--ink);font-size:42px;font-weight:800;min-height:180px;border-radius:30px;border:4px dashed var(--gold);background:var(--cream);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.sort::after{font-size:22px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.sort[data-g="1"]{border-style:solid;background:var(--cream2);border-color:var(--yellow)}.sort[data-g="1"]::after{content:'Conversational';color:var(--gold)}
+.sort[data-g="2"]{border-style:solid;background:#E6E8E7;border-color:#8d908f}.sort[data-g="2"]::after{content:'Neutral';color:var(--body)}
+.sort[data-g="3"]{border-style:solid;background:var(--greenbg);border-color:var(--green)}.sort[data-g="3"]::after{content:'Academic-friendly';color:var(--green)}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px}
+.col{border-radius:32px;padding:30px;display:flex;flex-direction:column;gap:18px}
+.col h3{font-size:36px;text-align:center}.col p{background:#fff;border-radius:20px;padding:24px;font-size:40px;font-weight:800;text-align:center}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.reading{display:grid;grid-template-columns:760px 1fr;gap:50px;align-items:start}
+.reading figure img{width:760px;height:700px!important;object-fit:cover;border-radius:36px;display:block}
+.reading figcaption{font-size:18px;color:var(--grey);margin-top:6px}
+.reading h3{font-size:50px;font-weight:800;line-height:1.2;margin:10px 0 28px}.reading .txt{font-size:44px;line-height:1.75}
+.lab{display:grid;grid-template-columns:790px 1fr;gap:36px;align-items:start}
+.lab .ref td{font-size:31px;padding:14px 22px}
+.vf{font-size:27px;background:var(--panel);border-radius:20px;padding:16px 24px;margin-top:16px}
+.lab .row{font-size:31px;padding:18px 24px;grid-template-columns:56px 1fr}
+.board{display:grid;grid-template-columns:900px 1fr;gap:34px}
+.deckm{display:grid;grid-template-columns:260px 130px 1fr;gap:16px}
+.deckm div{display:flex;flex-direction:column;gap:14px}
+.mag{font-family:inherit;color:var(--ink);font-size:29px;font-weight:800;height:84px;border-radius:20px;border:4px solid #C3C6C5;background:#fff;cursor:pointer;box-shadow:0 6px 14px rgba(30,32,31,.1)}
+.mag[data-t=p]{background:var(--yellow);border-color:var(--yellow)}
+.mag.sel{outline:6px solid var(--ink)}.mag.used{opacity:.18;box-shadow:none}
+.tray{display:flex;flex-direction:column;gap:14px}
+.mrow{height:84px;border:4px dashed #C3C6C5;border-radius:20px;display:flex;align-items:center;gap:16px;padding:0 22px;font-size:29px;cursor:pointer}
+.mrow u{text-decoration:none;background:var(--yellow);border-radius:8px;padding:0 10px;font-weight:800}.mrow i{margin-left:auto;font-style:normal;font-size:38px;font-weight:800}
+.mrow.ok{border:4px solid var(--green);background:var(--greenbg)}.mrow.bad{border:4px solid var(--red);background:var(--redbg)}
+.tools{display:flex;gap:20px;align-items:center;font-size:36px;font-weight:800}
+.theme{background:var(--panel);border-radius:32px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.theme img{width:100%;height:230px!important;object-fit:cover;border-radius:22px}
+.theme h3{font-size:36px}.theme p{font-size:29px}.theme .line{border-bottom:3px solid #9a9d9c;height:62px}
+.cats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px}
+.catc{border-radius:32px;border:3px solid var(--line);padding:40px;display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center}
+.catc b{font-size:50px}.catc p{font-size:44px;font-weight:700}.catc small{font-size:26px;color:var(--grey)}
+.codes2{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}.codes2 span{font-size:25px;border:3px solid #C3C6C5;border-radius:999px;padding:6px 20px}.codes2 b{color:var(--red)}
+.chart{background:#fff;border:2px solid var(--line);border-radius:32px;padding:16px 24px}
+.chart svg{display:block}.chart text{font-family:'BVP',sans-serif;fill:var(--ink)}
+.chart h4{font-size:28px;font-weight:800;margin:6px 8px}
+.src{font-size:24px;color:var(--grey)}
+.dia{background:#fff;border:2px solid var(--line);border-radius:32px;padding:20px}.dia svg{display:block;width:100%;height:auto}
+.dia text{font-family:'BVP',sans-serif;font-weight:800;fill:var(--ink)}
+.build{display:grid;grid-template-columns:1fr 1.15fr 1fr 1.45fr;gap:20px}
+.build div{border-radius:26px;padding:30px 24px;text-align:center;display:flex;flex-direction:column;gap:18px;border:4px solid var(--c);background:var(--bg)}
+.build small{font-size:23px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--c)}.build b{font-size:38px;line-height:1.3}
+.triple{display:flex;flex-direction:column;gap:24px}
+.sent{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:center;background:var(--panel);border-radius:28px;padding:30px 36px;font-size:38px;line-height:1.55}
+.sent>b{font-size:30px;text-transform:uppercase;color:var(--gold)}
+.topic{display:grid;grid-template-columns:340px 1fr;gap:32px;align-items:center;background:var(--panel);border-radius:30px;padding:18px}
+.topic img{width:340px;height:220px!important;object-fit:cover;border-radius:20px}
+.topic b{font-size:30px;text-transform:uppercase;color:var(--gold);letter-spacing:.06em}.topic p{font-size:40px;font-weight:600;line-height:1.35}
+.para{font-size:40px;line-height:1.85;background:#fff;border:3px solid var(--line);border-radius:32px;padding:36px 52px}
+.timerbox{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.timerbox .clock{font-size:230px;line-height:1.1;text-align:center}
+.timerbox .left{display:flex;flex-direction:column;align-items:center;gap:20px;background:var(--cream);border-radius:40px;padding:40px}
+.tlist{font-size:30px;background:var(--panel);border-radius:24px;padding:18px 28px}.tlist p{margin:8px 0}
+.count{color:var(--green)}
+.hw{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;align-items:stretch}
+.hw .card{padding:30px;display:flex;flex-direction:column;gap:18px;font-size:31px}
+.hw h3{font-size:34px}.hw ul{padding-left:30px}
+.weak span.e{display:inline;border:0;padding:0 .14em;font-size:inherit}
+.off:not(.lit) .g,.off:not(.lit) .p{background:none;border-color:transparent;font-weight:inherit;padding:0}
+.topic{padding:14px 18px}.topic img{height:196px!important}
+.hw .chart-s svg{width:100%;height:auto}
+
+</style></head><body>
+<div class="deck-viewport"><main class="deck-stage">
+<section class="slide cover" data-n="1"><div class="body">
+<img class="logo" src="assets/logo-ise-lockup.png" alt="ISE">
+<div class="cover-left">
+  <span class="tag">IELTS Academic Writing · Task 1 &amp; 2</span>
+  <h1>Small Words,<br><em>Big Differences</em></h1>
+  <p class="sub">Prepositions &amp; Phrasal Verbs</p>
+  <p class="guide">How can small words make academic writing more <mark>accurate, precise and natural</mark>?</p>
+</div>
+<div class="cover-panel">
+  <div class="ccard"><b>LESSON 5</b><span>Grammar &amp; Lexical Resource</span></div>
+  <div class="ccard"><b>SMALL WORDS</b><span>from · to · by · in · for · on</span></div>
+  <div class="ccard tint"><span>120 minutes · B2 · 1–4 students</span></div>
+</div>
+<img class="sticker" src="assets/khang-01-go-khang.png" alt="" style="left:1090px;bottom:44px"></div><span class="num">1 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="2"><header><span class="tag">Mission</span><h2>By the end of today you can…</h2></header><div class="body">
+<div class="rows">
+ <div class="row"><i>1</i><span>Use prepositional phrases to describe <b>trends, comparisons, locations and processes</b> (Task 1).</span></div>
+ <div class="row"><i>2</i><span>Tell <b>conversational</b> phrasal verbs from those suitable for <b>academic writing</b>.</span></div>
+ <div class="row"><i>3</i><span>Apply <b>18 collocations</b> about health, education and the environment.</span></div>
+ <div class="row"><i>4</i><span>Identify and correct at least <b>80%</b> of common preposition errors.</span></div>
+ <div class="row"><i>5</i><span>Write accurate Task 1 descriptions and a short Task 2 <b>body paragraph</b>.</span></div>
+</div>
+<div class="band small">Assessment focus: <b>Grammatical Range and Accuracy</b> · <b>Lexical Resource</b></div></div><span class="num">2 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="3" data-timer="1:30"><header><span class="tag">Warm-up</span><h2>Six diagnostic sentences</h2></header><button class="chip" data-start>▶ 1:30</button><div class="body"><p class="task">Correct or incorrect? Decide, then <b>fix the mistakes</b>.</p><div class="rows"><div class="row q"><i>1</i><span>The unemployment rate increased to 15%.</span></div><div class="row q"><i>2</i><span>The government should invest on public transport.</span></div><div class="row q"><i>3</i><span>Smoking can lead to serious health problems.</span></div><div class="row q"><i>4</i><span>Many students struggle with academic pressure.</span></div><div class="row q"><i>5</i><span>The number of graduates rose from 20% by 30%.</span></div><div class="row q"><i>6</i><span>Air pollution is harmful for human health.</span></div></div></div><span class="num">3 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="4"><header><span class="tag">Warm-up · Answers</span><h2>Check and explain</h2></header><div class="body"><div class="rows"><div class="row wide"><i>1</i><span>The unemployment rate increased to 15%.</span><span class="ans" data-step><b class="v">✓</b>Correct. <span class="p">to</span> 15% = the final figure.</span></div><div class="row wide"><i>2</i><span>The government should invest on public transport.</span><span class="ans" data-step><b class="v x">✗</b>invest <span class="p">in</span> public transport</span></div><div class="row wide"><i>3</i><span>Smoking can lead to serious health problems.</span><span class="ans" data-step><b class="v">✓</b>Correct. <span class="g">lead <span class="p">to</span></span> + noun</span></div><div class="row wide"><i>4</i><span>Many students struggle with academic pressure.</span><span class="ans" data-step><b class="v">✓</b>Correct. <span class="g">struggle <span class="p">with</span></span> + noun</span></div><div class="row wide"><i>5</i><span>The number of graduates rose from 20% by 30%.</span><span class="ans" data-step><b class="v x">✗</b>The proportion of graduates rose <span class="p">from</span> 20% <span class="p">to</span> 30%.</span></div><div class="row wide"><i>6</i><span>Air pollution is harmful for human health.</span><span class="ans" data-step><b class="v x">✗</b><span class="g">harmful <span class="p">to</span></span> human health</span></div></div><div class="band small" data-step>All these mistakes involve <b>very small words</b>. Changing one preposition can completely change the meaning.</div></div><span class="num">4 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="5"><header><span class="tag">Prepositions · Form</span><h2>Preposition + something</h2></header><div class="body">
+<div class="formula"><span>Preposition</span><b>+</b><span>noun / pronoun / V-ing</span></div>
+<div class="ex4"><div><span class="p">in</span> developing countries</div><div><span class="p">between</span> urban and rural areas</div><div><span class="p">by</span> invest<mark>ing</mark> in education</div><div><span class="p">without</span> increas<mark>ing</mark> costs</div></div>
+<div class="legend"><span class="lp">Preposition</span><span class="lg">Correct collocation</span><span class="lo">Multi-word verb</span><span class="le">Error</span></div></div><span class="num">5 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="6"><header><span class="tag">Task 1 · Data</span><h2>From, to and by</h2></header><div class="body">
+<div class="mini" style="grid-template-columns:1.2fr 1fr">
+<div class="chart"><h4>Households with internet access <span class="src">(illustrative data)</span></h4>
+<svg viewBox="0 0 800 500" width="100%"><g><rect x="80" y="286" width="190" height="144" rx="8" fill="#6B6E6D"/><text x="175" y="271" text-anchor="middle" font-size="48">20%</text><text x="175" y="475" text-anchor="middle" font-size="30">starting point</text></g><g><rect x="500" y="70" width="190" height="360" rx="8" fill="#F6CC16"/><text x="595" y="55" text-anchor="middle" font-size="48">50%</text><text x="595" y="475" text-anchor="middle" font-size="30">final figure</text></g><path d="M280 286H470M280 70H470" stroke="#9a9d9c" stroke-width="3" stroke-dasharray="10 10"/><path d="M375 280V82m-18 26l18-28 18 28" stroke="#B08C06" stroke-width="9" fill="none"/>
+<text x="375" y="40" text-anchor="middle" font-size="30" style="fill:#B08C06">+30 percentage points</text></svg></div>
+<div class="stack">
+<div class="band small" data-step>Rose <span class="p">from</span> 20% = <b>starting point</b></div>
+<div class="band small" data-step>Increased <span class="p">to</span> 50% = <b>final figure</b></div>
+<div class="band small" data-step>Increased <span class="p">by</span> 30 percentage points = <b>amount of change</b></div>
+<div class="weak" data-step><p>A rise from 20% to 50% is <span class="e">not</span> “50 percentage points”, and it is not “30%”.</p><b>20% → 50% = +30 percentage points = a 150% increase</b></div></div></div></div><span class="num">6 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="7"><header><span class="tag">Task 1 · Reference</span><h2>Nine functions, small words</h2></header><div class="body"><table class="ref tall"><tr><th>Function</th><th>Preposition</th><th>Task 1 example</th></tr><tr><td>Starting figure</td><td><span class="p">from</span></td><td>Rose <span class="p">from</span> 20%.</td></tr><tr><td>Final figure</td><td><span class="p">to</span></td><td>Increased <span class="p">to</span> 50%.</td></tr><tr><td>Amount of change</td><td><span class="p">by</span></td><td>Increased <span class="p">by</span> 30 percentage points.</td></tr><tr><td>Noun + change</td><td><span class="p">in</span></td><td>An increase <span class="p">in</span> internet access.</td></tr><tr><td>Magnitude</td><td><span class="p">of</span></td><td>An increase <span class="p">of</span> 30 percentage points.</td></tr><tr><td>Time period</td><td><span class="p">between</span> / <span class="p">over</span></td><td><span class="p">Between</span> 2010 and 2020.</td></tr><tr><td>Fixed figure</td><td><span class="p">at</span></td><td>Stood <span class="p">at</span> 50%.</td></tr><tr><td>Proportion</td><td><span class="p">of</span></td><td>50% <span class="p">of</span> households.</td></tr><tr><td>Comparison</td><td><span class="p">with</span> / <span class="p">to</span></td><td>Compared <span class="p">with</span> the 2010 figure.</td></tr></table></div><span class="num">7 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="8"><header><span class="tag">Task 1 · Maps & processes</span><h2>Place, movement and change</h2></header><div class="body"><table class="ref tall"><tr><th>Function</th><th>Example</th></tr><tr><td>Location</td><td>A library is situated <span class="p">to the north of</span> the park.</td></tr><tr><td>Replacement</td><td>The factory was replaced <span class="p">with</span> a residential area.</td></tr><tr><td>Movement</td><td>Water flows <span class="p">through</span> a filtration system.</td></tr><tr><td>Method</td><td>The mixture is heated <span class="p">by means of</span> an electric heater.</td></tr><tr><td>Transformation</td><td>Waste is converted <span class="p">into</span> electricity.</td></tr></table></div><span class="num">8 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="9"><header><span class="tag">Task 2 · Development</span><h2>One idea, two levels</h2></header><div class="body">
+<div class="compare2">
+<div class="resp" style="background:var(--panel)"><h4>Basic</h4><p>Governments should improve education. This helps poor children.</p></div>
+<div class="resp" style="background:var(--greenbg)" data-step><h4>More developed</h4><p><b><span class="p">By</span> investing in</b> public education, governments can improve <span class="g">access <span class="p">to</span></span> schools <b><span class="p">for</span></b> disadvantaged children.</p></div>
+</div>
+<div class="band" data-step>Prepositional phrases show <b>how</b>, <b>to what</b> and <b>for whom</b>: they develop the idea.</div></div><span class="num">9 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="10"><header><span class="tag">Task 2 · Logic</span><h2>Seven relationships</h2></header><div class="body"><table class="ref tall"><tr><th>Relationship</th><th>Target phrase</th><th>Example</th></tr><tr><td>Cause</td><td><span class="p">due to</span></td><td>Due to rising tuition fees</td></tr><tr><td>Method</td><td><span class="p">by</span> + V-ing</td><td>By providing financial assistance</td></tr><tr><td>Benefit</td><td><span class="p">for</span></td><td>For low-income families</td></tr><tr><td>Contrast</td><td><span class="p">despite</span></td><td>Despite financial difficulties</td></tr><tr><td>Alternative</td><td><span class="p">instead of</span></td><td>Instead of using private vehicles</td></tr><tr><td>Addition</td><td><span class="p">in addition to</span></td><td>In addition to improving infrastructure</td></tr><tr><td>Purpose</td><td><span class="p">with the aim of</span></td><td>With the aim of reducing emissions</td></tr></table></div><span class="num">10 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="11" data-timer="2:00"><header><span class="tag">Quick practice</span><h2>Complete the sentences</h2></header><button class="chip" data-start>▶ 2:00</button><div class="body"><p class="task">Complete the sentences. Some words can be used more than once.</p><div class="bank"><span>by</span><span>to</span><span>from</span><span>in</span><span>despite</span><span>instead of</span></div><div class="rows"><div class="row q"><i>1</i><span>The rate declined <span class="blank"></span> 45% <span class="blank"></span> 30%.</span></div><div class="row q"><i>2</i><span>There was a significant increase <span class="blank"></span> demand for public transport.</span></div><div class="row q"><i>3</i><span>Governments can reduce pollution <span class="blank"></span> investing in renewable energy.</span></div><div class="row q"><i>4</i><span><span class="blank"></span> its high costs, higher education remains valuable.</span></div><div class="row q"><i>5</i><span>People should use public transport <span class="blank"></span> travelling by car.</span></div></div></div><span class="num">11 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="12"><header><span class="tag">Quick practice · Answers</span><h2>Check your answers</h2></header><div class="body"><div class="bank"><span>by</span><span>to</span><span>from</span><span>in</span><span>despite</span><span>instead of</span></div><div class="rows"><div class="row q"><i>1</i><span>The rate declined <span class="blank"><span data-step><span class="p">from</span></span></span> 45% <span class="blank"><span data-step><span class="p">to</span></span></span> 30%.</span></div><div class="row q"><i>2</i><span>There was a significant increase <span class="blank"><span data-step><span class="p">in</span></span></span> demand for public transport.</span></div><div class="row q"><i>3</i><span>Governments can reduce pollution <span class="blank"><span data-step><span class="p">by</span></span></span> investing in renewable energy.</span></div><div class="row q"><i>4</i><span><span class="blank"><span data-step><span class="p">Despite</span></span></span> its high costs, higher education remains valuable.</span></div><div class="row q"><i>5</i><span>People should use public transport <span class="blank"><span data-step><span class="p">instead of</span></span></span> travelling by car.</span></div></div><div class="band small" data-step>After most prepositions, a verb takes the <b>-ing</b> form: <b>by investing</b>, <b>instead of travelling</b>.</div></div><span class="num">12 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="13"><header><span class="tag">Register switch</span><h2>Guiding question</h2></header><div class="body">
+<p class="big-q">Are phrasal verbs always<br><mark>informal</mark>?</p>
+<div class="mini"><div class="band small">Let's <b>hang out</b> after class.</div><div class="band small">Researchers <b>carried out</b> a study.</div></div>
+<div class="band" data-step><b>No.</b> Ask: is it precise, natural and appropriate for this context?</div></div><span class="num">13 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="14"><header><span class="tag">Register</span><h2>A spectrum, not two boxes</h2></header><div class="body">
+<div class="spec"><div><b>Conversational</b><em>hang out with</em><p>Chatting with friends</p></div>
+<div><b>Neutral</b><em>drop out of</em><p>Fine in IELTS when the meaning fits</p></div>
+<div><b>Academic-friendly</b><em>carry out</em><p>Natural in reports and essays</p></div></div>
+<div class="axis"></div><div class="axis-l"><span>← more informal</span><span>more formal →</span></div>
+<p class="note" style="text-align:center">Register depends on context. It is a guide, not a strict grammar rule.</p></div><span class="num">14 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="15" data-timer="2:00"><header><span class="tag">Activity 1 · Sorting game</span><h2>Sort the 12 expressions</h2></header><button class="chip" data-start>▶ 2:00</button><div class="body"><p class="task">Conversational, neutral or academic-friendly? <b>Click a card</b> to change its group.</p><div class="sorts"><button class="sort">hang out with</button><button class="sort">account for</button><button class="sort">come down with</button><button class="sort">fall behind</button><button class="sort">carry out</button><button class="sort">figure out</button><button class="sort">phase out</button><button class="sort">drop out of</button><button class="sort">get over</button><button class="sort">give off</button><button class="sort">bring about</button><button class="sort">cut down on</button></div></div><span class="num">15 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="16"><header><span class="tag">Activity 1 · Answers</span><h2>One reasonable classification</h2></header><div class="body"><div class="cols3"><div class="col" style="background:var(--cream2)" data-step><h3>Conversational</h3><p>hang out with</p><p>come down with</p><p>figure out</p><p>get over</p></div><div class="col" style="background:#E6E8E7" data-step><h3>Neutral / context-dependent</h3><p>fall behind</p><p>drop out of</p><p>cut down on</p><p>give off</p></div><div class="col" style="background:var(--greenbg)" data-step><h3>Academic-friendly</h3><p>account for</p><p>carry out</p><p>phase out</p><p>bring about</p></div></div><p class="note">Suggested classification. A neutral verb can be perfectly natural in IELTS, and a one-word alternative is not automatically better.</p></div><span class="num">16 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="17"><header><span class="tag">Activity 2</span><h2>Upgrade the register</h2></header><div class="body"><div class="mini"><table class="ref tall"><tr><th>Expression</th><th>Academic alternative</th></tr><tr><td>go up</td><td><span data-step style="display:block"><span class="g">increase</span></span></td></tr><tr><td>go down</td><td><span data-step style="display:block"><span class="g">decrease</span></span></td></tr><tr><td>get rid of</td><td><span data-step style="display:block"><span class="g">eliminate</span></span></td></tr><tr><td>look into</td><td><span data-step style="display:block"><span class="g">investigate</span></span></td></tr><tr><td>figure out</td><td><span data-step style="display:block"><span class="g">determine / identify</span></span></td></tr></table><table class="ref tall"><tr><th>Expression</th><th>Academic alternative</th></tr><tr><td>put up with</td><td><span data-step style="display:block"><span class="g">tolerate</span></span></td></tr><tr><td>get over an illness</td><td><span data-step style="display:block"><span class="g">recover from an illness</span></span></td></tr><tr><td>give off harmful gases</td><td><span data-step style="display:block"><span class="g">emit harmful gases</span></span></td></tr><tr><td>cut down on consumption</td><td><span data-step style="display:block"><span class="g">reduce consumption</span></span></td></tr><tr><td>set up a programme</td><td><span data-step style="display:block"><span class="g">establish a programme</span></span></td></tr></table></div><p class="note">These are useful options, not a ban on the expressions on the left.</p></div><span class="num">17 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="18"><header><span class="tag">Worth keeping</span><h2>Academic multi-word verbs</h2></header><div class="body"><table class="ref tall"><tr><th>Expression</th><th>Use</th><th>Example</th></tr><tr><td><span class="o">account for</span></td><td>Task 1</td><td>Transport <span class="o">accounted for</span> 30% of total expenditure.</td></tr><tr><td><span class="o">make up</span></td><td>Task 1</td><td>Female students <span class="o">made up</span> 60% of enrolments.</td></tr><tr><td><span class="o">carry out</span></td><td>Task 2</td><td>Governments should <span class="o">carry out</span> further research.</td></tr><tr><td><span class="o">result in</span></td><td>Task 2</td><td>Excessive screen time may <span class="o">result in</span> sleep disorders.</td></tr><tr><td><span class="o">phase out</span></td><td>Task 2</td><td>Countries should gradually <span class="o">phase out</span> fossil fuels.</td></tr><tr><td><span class="o">bring about</span></td><td>Task 2</td><td>Educational reform can <span class="o">bring about</span> positive changes.</td></tr></table><p class="note">“Multi-word verbs” includes different types, such as phrasal verbs and prepositional verbs.</p></div><span class="num">18 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="19" data-timer="2:30"><header><span class="tag">Sentence challenge</span><h2>Four rewrites</h2></header><button class="chip" data-start>▶ 2:30</button><div class="body"><p class="task">Rewrite each sentence to suit academic writing.</p><div class="rows"><div class="row q" style="padding:38px 28px"><i>1</i><span>The number of university students <b class='o'>went up</b> dramatically.</span></div><div class="row q" style="padding:38px 28px"><i>2</i><span>Scientists need to <b class='o'>figure out</b> why obesity is increasing.</span></div><div class="row q" style="padding:38px 28px"><i>3</i><span>Factories <b class='o'>give off</b> harmful gases.</span></div><div class="row q" style="padding:38px 28px"><i>4</i><span>The government should <b class='o'>get rid of</b> unnecessary single-use plastics.</span></div></div></div><span class="num">19 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="20"><header><span class="tag">Sentence challenge · Answers</span><h2>Suggested rewrites</h2></header><div class="body"><div class="rows"><div class="row q" style="padding:38px 28px" data-step><i>1</i><span>The number of university students <span class='g'>increased</span> dramatically.</span></div><div class="row q" style="padding:38px 28px" data-step><i>2</i><span>Scientists need to <span class='g'>identify the reasons behind</span> rising obesity rates.</span></div><div class="row q" style="padding:38px 28px" data-step><i>3</i><span>Factories <span class='g'>emit</span> harmful gases.</span></div><div class="row q" style="padding:38px 28px" data-step><i>4</i><span>The government should <span class='g'>eliminate</span> unnecessary single-use plastics.</span></div></div><p class="note">Other accurate answers are possible.</p></div><span class="num">20 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="21"><header><span class="tag">Station A · Health</span><h2>Read and notice</h2></header><div class="body"><div class="reading"><figure><img class="zoom" src="img/health.jpg" alt="Health"><figcaption>Photo: Pexels</figcaption></figure>
+<div><h3>Can governments make people healthier?</h3><p class="txt off">Many people <span class="g">suffer <span class="p">from</span></span> preventable diseases because they are unaware of the risks <span class="g">associated <span class="p">with</span></span> unhealthy lifestyles. Governments can <span class="g">invest <span class="p">in</span></span> healthcare services and introduce measures to <span class="g">protect citizens <span class="p">from</span></span> serious illnesses.</p><span data-step class="lightup"></span></div></div></div><span class="num">21 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="22"><header><span class="tag">Station A · Health</span><h2>Learn the chunk, then use it</h2></header><div class="body"><div class="lab"><div><table class="ref"><tr><th>Six collocations</th><th>Topic vocabulary</th></tr><tr><td><span class="g">suffer <span class="p">from</span></span></td><td>chronic diseases</td></tr><tr><td><span class="g">harmful <span class="p">to</span></span></td><td>physical health</td></tr><tr><td><span class="g">aware <span class="p">of</span></span></td><td>health risks</td></tr><tr><td><span class="g">associated <span class="p">with</span></span></td><td>a sedentary lifestyle</td></tr><tr><td><span class="g">protect someone <span class="p">from</span></span></td><td>infectious diseases</td></tr><tr><td><span class="g">recover <span class="p">from</span></span></td><td>an illness</td></tr></table>
+<p class="vf"><b>Vocabulary focus:</b> chronic disease · sedentary lifestyle · preventive healthcare · physical inactivity</p></div><div class="rows"><div class="row"><i>1</i><span>Physical inactivity is closely associated <span class="blank"><span data-step><span class=p>with</span></span></span> obesity.</span></div><div class="row"><i>2</i><span>Many individuals suffer <span class="blank"><span data-step><span class=p>from</span></span></span> chronic diseases.</span></div><div class="row"><i>3</i><span>Vaccination can protect vulnerable groups <span class="blank"><span data-step><span class=p>from</span></span></span> infectious diseases.</span></div><div class="row"><i>4</i><span>Excessive sugar consumption can be harmful <span class="blank"><span data-step><span class=p>to</span></span></span> dental health.</span></div></div></div></div><span class="num">22 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="23"><header><span class="tag">Station B · Education</span><h2>Read and notice</h2></header><div class="body"><div class="reading"><figure><img class="zoom" src="img/education.jpg" alt="Education"><figcaption>Photo: Pexels</figcaption></figure>
+<div><h3>Should education be accessible to everyone?</h3><p class="txt off">Students from disadvantaged backgrounds often <span class="g">struggle <span class="p">with</span></span> tuition fees and <span class="g">depend <span class="p">on</span></span> financial assistance. By <span class="g">investing <span class="p">in</span></span> public education, governments can ensure that more students <span class="g">benefit <span class="p">from</span></span> high-quality learning opportunities.</p><span data-step class="lightup"></span></div></div></div><span class="num">23 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="24"><header><span class="tag">Station B · Education</span><h2>Learn the chunk, then use it</h2></header><div class="body"><div class="lab"><div><table class="ref"><tr><th>Six collocations</th><th>Topic vocabulary</th></tr><tr><td><span class="g">invest <span class="p">in</span></span></td><td>public education</td></tr><tr><td><span class="g">benefit <span class="p">from</span></span></td><td>vocational training</td></tr><tr><td><span class="g">struggle <span class="p">with</span></span></td><td>academic pressure</td></tr><tr><td><span class="g">participate <span class="p">in</span></span></td><td>extracurricular activities</td></tr><tr><td><span class="g">eligible <span class="p">for</span></span></td><td>financial assistance</td></tr><tr><td><span class="g">capable <span class="p">of</span></span></td><td>independent learning</td></tr></table>
+<p class="vf"><b>Vocabulary focus:</b> tuition fees · educational inequality · vocational training · disadvantaged students</p></div><div class="rows"><div class="row"><i>1</i><span>Students from low-income families may be eligible <span class="blank"><span data-step><span class=p>for</span></span></span> scholarships.</span></div><div class="row"><i>2</i><span>Children can benefit <span class="blank"><span data-step><span class=p>from</span></span></span> high-quality early education.</span></div><div class="row"><i>3</i><span>Governments should invest <span class="blank"><span data-step><span class=p>in</span></span></span> vocational training.</span></div><div class="row"><i>4</i><span>Universities should encourage students to participate <span class="blank"><span data-step><span class=p>in</span></span></span> extracurricular activities.</span></div></div></div></div><span class="num">24 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="25"><header><span class="tag">Station C · Environment</span><h2>Read and notice</h2></header><div class="body"><div class="reading"><figure><img class="zoom" src="img/environment.jpg" alt="Environment"><figcaption>Phan Rang, Vietnam · Photo: Pexels</figcaption></figure>
+<div><h3>How can cities become more sustainable?</h3><p class="txt off">Modern cities are heavily <span class="g">dependent <span class="p">on</span></span> fossil fuels, which <span class="g">contribute <span class="p">to</span></span> climate change. Local authorities should <span class="g">focus <span class="p">on</span></span> sustainable development and be <span class="g">responsible <span class="p">for</span></span> implementing effective environmental policies.</p><span data-step class="lightup"></span></div></div></div><span class="num">25 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="26"><header><span class="tag">Station C · Environment</span><h2>Learn the chunk, then use it</h2></header><div class="body"><div class="lab"><div><table class="ref"><tr><th>Six language chunks</th><th>Topic vocabulary</th></tr><tr><td><span class="g">contribute <span class="p">to</span></span></td><td>climate change</td></tr><tr><td><span class="g">depend <span class="p">on</span></span></td><td>fossil fuels</td></tr><tr><td><span class="g">focus <span class="p">on</span></span></td><td>sustainable development</td></tr><tr><td><span class="g">responsible <span class="p">for</span></span></td><td>waste management</td></tr><tr><td><span class="g">rich <span class="p">in</span></span></td><td>natural resources</td></tr><tr><td><span class="g">reduce reliance <span class="p">on</span></span></td><td>non-renewable energy*</td></tr></table><p class="src">*Verb + noun + preposition chunk: an extra academic expression.</p>
+<p class="vf"><b>Vocabulary focus:</b> carbon emissions · renewable energy · waste management · fossil fuels</p></div><div class="rows"><div class="row"><i>1</i><span>Industrial activities contribute <span class="blank"><span data-step><span class=p>to</span></span></span> climate change.</span></div><div class="row"><i>2</i><span>Many countries still depend <span class="blank"><span data-step><span class=p>on</span></span></span> fossil fuels.</span></div><div class="row"><i>3</i><span>Local authorities are responsible <span class="blank"><span data-step><span class=p>for</span></span></span> waste management.</span></div><div class="row"><i>4</i><span>Governments should focus <span class="blank"><span data-step><span class=p>on</span></span></span> developing renewable energy.</span></div></div></div></div><span class="num">26 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="27" data-timer="4:00"><header><span class="tag">Collocation challenge</span><h2>Collocation Magnet</h2></header><button class="chip" data-start>▶ 4:00</button><div class="body"><p class="task">Click a <b>verb/adjective</b>, a <mark>preposition</mark> and a <b>noun phrase</b>. Click a row to undo it.</p>
+<div class="board"><div class="deckm"><div><button class="mag" data-t="v" data-k="0" data-prep="to">contribute</button><button class="mag" data-t="v" data-k="1" data-prep="for">eligible</button><button class="mag" data-t="v" data-k="2" data-prep="to">harmful</button><button class="mag" data-t="v" data-k="3" data-prep="of">capable</button><button class="mag" data-t="v" data-k="4" data-prep="on">depend</button><button class="mag" data-t="v" data-k="5" data-prep="from">suffer</button></div><div><button class="mag" data-t="p">on</button><button class="mag" data-t="p">of</button><button class="mag" data-t="p">to</button><button class="mag" data-t="p">from</button><button class="mag" data-t="p">for</button><button class="mag" data-t="p">to</button></div><div><button class="mag" data-t="n" data-k="3">independent learning</button><button class="mag" data-t="n" data-k="5">chronic diseases</button><button class="mag" data-t="n" data-k="0">climate change</button><button class="mag" data-t="n" data-k="4">fossil fuels</button><button class="mag" data-t="n" data-k="2">human health</button><button class="mag" data-t="n" data-k="1">financial assistance</button></div></div>
+<div class="tray"><div class="mrow"></div><div class="mrow"></div><div class="mrow"></div><div class="mrow"></div><div class="mrow"></div><div class="mrow"></div></div></div>
+<div class="tools">Score: <span id="score" class="count">0 / 6</span><button class="ghost" data-reset>Reset</button><button class="ghost" data-key>Reveal answers</button></div></div><span class="num">27 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="28" data-timer="3:00"><header><span class="tag">Production challenge</span><h2>Three themes, three sentences</h2></header><button class="chip" data-start>▶ 3:00</button><div class="body"><p class="task">Write <b>one sentence for each theme</b>, using <mark>three different collocations</mark>.</p><div class="cols3"><div class="theme"><img src="img/health.jpg" alt="Health"><h3>Health</h3><p>suffer from · aware of · protect someone from…</p><div class="line"></div><div class="line"></div></div><div class="theme"><img src="img/education.jpg" alt="Education"><h3>Education</h3><p>benefit from · eligible for · participate in…</p><div class="line"></div><div class="line"></div></div><div class="theme"><img src="img/environment.jpg" alt="Environment"><h3>Environment</h3><p>contribute to · depend on · responsible for…</p><div class="line"></div><div class="line"></div></div></div><div class="band small"><b>Example:</b> Students from disadvantaged backgrounds may <span class="g">benefit <span class="p">from</span></span> vocational training because it provides them with practical skills.</div></div><span class="num">28 / 51</span><template class="notes"></template></section>
+<section class="slide breakslide" data-n="29" data-timer="5:00"><div class="body"><div class="brk"><h1>Break</h1><p>Back in 5 minutes. Next: <b>be the IELTS editor</b>.</p><button class="start" data-start>▶ Start 5:00</button><div class="clock">5:00</div></div>
+<img class="sticker" src="assets/khang-06-boba.png" alt="" style="right:150px;bottom:100px;height:260px"></div><span class="num">29 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="30"><header><span class="tag">IELTS editor</span><h2>Wrong, missing or unnecessary?</h2></header><div class="body"><div class="cats">
+<div class="catc"><b>Wrong</b><p>focus <span class="e">in</span></p><p>focus <span class="p">on</span></p><small>Another preposition is needed.</small></div>
+<div class="catc"><b>Missing</b><p><span class="e">access ∧ education</span></p><p>access <span class="p">to</span> education</p><small>As a noun phrase: “access to education”.</small></div>
+<div class="catc"><b>Unnecessary</b><p>discuss <span class="e">about</span></p><p>discuss</p><small>The verb takes a direct object.</small></div></div>
+<div class="codes2"><span><b>PREP-W</b> wrong preposition</span><span><b>PREP-M</b> missing preposition</span><span><b>PREP-U</b> unnecessary preposition</span><span><b>VF</b> verb form</span><span><b>REG</b> register</span></div></div><span class="num">30 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="31" data-timer="2:00"><header><span class="tag">Editing worksheet 1 of 3</span><h2>Sentences 1–4</h2></header><button class="chip" data-start>▶ 2:00</button><div class="body"><p class="task">Some sentences are correct. Name the error type and correct it.</p><div class="rows"><div class="row q" style="padding:48px 30px;font-size:38px"><i>1</i><span>Governments should focus in improving public healthcare.</span></div><div class="row q" style="padding:48px 30px;font-size:38px"><i>2</i><span>Many children are deprived from educational opportunities.</span></div><div class="row q" style="padding:48px 30px;font-size:38px"><i>3</i><span>An increase of air pollution has affected urban residents.</span></div><div class="row q" style="padding:48px 30px;font-size:38px"><i>4</i><span>Some students are unable to cope with academic pressure.</span></div></div><div class="codes2"><span><b>PREP-W</b></span><span><b>PREP-M</b></span><span><b>PREP-U</b></span><span><b>VF</b></span><span><b>REG</b></span><span><b>✓</b> correct</span></div></div><span class="num">31 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="32" data-timer="2:00"><header><span class="tag">Editing worksheet 2 of 3</span><h2>Sentences 5–8</h2></header><button class="chip" data-start>▶ 2:00</button><div class="body"><p class="task">Some sentences are correct. Name the error type and correct it.</p><div class="rows"><div class="row q" style="padding:48px 30px;font-size:38px"><i>5</i><span>People should spend more time on doing physical activities.</span></div><div class="row q" style="padding:48px 30px;font-size:38px"><i>6</i><span>The number of patients rose by 20% to 25%.</span></div><div class="row q" style="padding:48px 30px;font-size:38px"><i>7</i><span>Governments should discuss about environmental policies.</span></div><div class="row q" style="padding:48px 30px;font-size:38px"><i>8</i><span>Developing countries depend of imported fuel.</span></div></div><div class="codes2"><span><b>PREP-W</b></span><span><b>PREP-M</b></span><span><b>PREP-U</b></span><span><b>VF</b></span><span><b>REG</b></span><span><b>✓</b> correct</span></div></div><span class="num">32 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="33" data-timer="2:00"><header><span class="tag">Editing worksheet 3 of 3</span><h2>Sentences 9–12</h2></header><button class="chip" data-start>▶ 2:00</button><div class="body"><p class="task">Some sentences are correct. Name the error type and correct it.</p><div class="rows"><div class="row q" style="padding:48px 30px;font-size:38px"><i>9</i><span>This policy may result to unemployment.</span></div><div class="row q" style="padding:48px 30px;font-size:38px"><i>10</i><span>All children should have access quality education.</span></div><div class="row q" style="padding:48px 30px;font-size:38px"><i>11</i><span>The government should prevent factories from polluting rivers.</span></div><div class="row q" style="padding:48px 30px;font-size:38px"><i>12</i><span>By invest in renewable energy, countries can reduce emissions.</span></div></div><div class="codes2"><span><b>PREP-W</b></span><span><b>PREP-M</b></span><span><b>PREP-U</b></span><span><b>VF</b></span><span><b>REG</b></span><span><b>✓</b> correct</span></div></div><span class="num">33 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="34"><header><span class="tag">Answers 1 of 3</span><h2>Sentences 1–4: answers</h2></header><div class="body"><div class="rows"><div class="row q" style="padding:26px 30px"><i>1</i><span><span style="color:var(--grey);font-size:28px">Governments should focus in improving public healthcare.</span><br><span data-step style="display:block;font-size:36px"><span class="cat">PREP-W</span>Governments should <span class="g">focus <span class="p">on</span></span> improving public healthcare.</span></span></div><div class="row q" style="padding:26px 30px"><i>2</i><span><span style="color:var(--grey);font-size:28px">Many children are deprived from educational opportunities.</span><br><span data-step style="display:block;font-size:36px"><span class="cat">PREP-W</span>Many children are <span class="g">deprived <span class="p">of</span></span> educational opportunities.</span></span></div><div class="row q" style="padding:26px 30px"><i>3</i><span><span style="color:var(--grey);font-size:28px">An increase of air pollution has affected urban residents.</span><br><span data-step style="display:block;font-size:36px"><span class="cat">PREP-W</span>An <span class="g">increase <span class="p">in</span></span> air pollution has affected urban residents.</span></span></div><div class="row q" style="padding:26px 30px"><i>4</i><span><span style="color:var(--grey);font-size:28px">Some students are unable to cope with academic pressure.</span><br><span data-step style="display:block;font-size:36px"><span class="cat okc">✓ Correct</span><span class="g">cope <span class="p">with</span></span> + noun is accurate.</span></span></div></div></div><span class="num">34 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="35"><header><span class="tag">Answers 2 of 3</span><h2>Sentences 5–8: answers</h2></header><div class="body"><div class="rows"><div class="row q" style="padding:26px 30px"><i>5</i><span><span style="color:var(--grey);font-size:28px">People should spend more time on doing physical activities.</span><br><span data-step style="display:block;font-size:36px"><span class="cat">PREP-U</span>People should spend more time doing physical activities.</span></span></div><div class="row q" style="padding:26px 30px"><i>6</i><span><span style="color:var(--grey);font-size:28px">The number of patients rose by 20% to 25%.</span><br><span data-step style="display:block;font-size:36px"><span class="cat">PREP-W</span>The proportion of patients rose <span class="p">from</span> 20% <span class="p">to</span> 25%.</span></span></div><div class="row q" style="padding:26px 30px"><i>7</i><span><span style="color:var(--grey);font-size:28px">Governments should discuss about environmental policies.</span><br><span data-step style="display:block;font-size:36px"><span class="cat">PREP-U</span>Governments should discuss environmental policies.</span></span></div><div class="row q" style="padding:26px 30px"><i>8</i><span><span style="color:var(--grey);font-size:28px">Developing countries depend of imported fuel.</span><br><span data-step style="display:block;font-size:36px"><span class="cat">PREP-W</span>Developing countries <span class="g">depend <span class="p">on</span></span> imported fuel.</span></span></div></div></div><span class="num">35 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="36"><header><span class="tag">Answers 3 of 3</span><h2>Sentences 9–12: answers</h2></header><div class="body"><div class="rows"><div class="row q" style="padding:26px 30px"><i>9</i><span><span style="color:var(--grey);font-size:28px">This policy may result to unemployment.</span><br><span data-step style="display:block;font-size:36px"><span class="cat">PREP-W</span>This policy may <span class="g">result <span class="p">in</span></span> unemployment.</span></span></div><div class="row q" style="padding:26px 30px"><i>10</i><span><span style="color:var(--grey);font-size:28px">All children should have access quality education.</span><br><span data-step style="display:block;font-size:36px"><span class="cat">PREP-M</span>All children should have <span class="g">access <span class="p">to</span></span> quality education.</span></span></div><div class="row q" style="padding:26px 30px"><i>11</i><span><span style="color:var(--grey);font-size:28px">The government should prevent factories from polluting rivers.</span><br><span data-step style="display:block;font-size:36px"><span class="cat okc">✓ Correct</span><span class="g">prevent … <span class="p">from</span></span> + V-ing is accurate.</span></span></div><div class="row q" style="padding:26px 30px"><i>12</i><span><span style="color:var(--grey);font-size:28px">By invest in renewable energy, countries can reduce emissions.</span><br><span data-step style="display:block;font-size:36px"><span class="cat">VF</span><b><span class="p">By</span> investing</b> in renewable energy, countries can reduce emissions.</span></span></div></div></div><span class="num">36 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="37"><header><span class="tag">Task 1 · Model data</span><h2>Read the chart</h2></header><div class="body"><div class="center"><div class="chart"><h4>Electricity generated from renewable sources (%)</h4><svg width="1560" height="650" viewBox="0 0 1560 650" role="img" aria-label="Electricity from renewable sources, 2010 and 2020"><line x1="76" x2="1560" y1="594.0" y2="594.0" stroke="#DCDEDD" stroke-width="2"/><text x="64" y="602.0" text-anchor="end" font-size="22">0%</text><line x1="76" x2="1560" y1="459.0" y2="459.0" stroke="#DCDEDD" stroke-width="2"/><text x="64" y="467.0" text-anchor="end" font-size="22">15%</text><line x1="76" x2="1560" y1="324.0" y2="324.0" stroke="#DCDEDD" stroke-width="2"/><text x="64" y="332.0" text-anchor="end" font-size="22">30%</text><line x1="76" x2="1560" y1="189.0" y2="189.0" stroke="#DCDEDD" stroke-width="2"/><text x="64" y="197.0" text-anchor="end" font-size="22">45%</text><line x1="76" x2="1560" y1="54.0" y2="54.0" stroke="#DCDEDD" stroke-width="2"/><text x="64" y="62.0" text-anchor="end" font-size="22">60%</text><path d="M210.33333333333337 594.0V420.0q0-6 6-6h98q6 0 6 6V594.0z" fill="#6B6E6D"/><text x="265.33333333333337" y="404.0" text-anchor="middle" font-size="28" font-weight="800">20%</text><path d="M326.33333333333337 594.0V195.0q0-6 6-6h98q6 0 6 6V594.0z" fill="#F6CC16"/><text x="381.33333333333337" y="179.0" text-anchor="middle" font-size="28" font-weight="800">45%</text><text x="323.33333333333337" y="634" text-anchor="middle" font-size="28" font-weight="700">Country A</text><path d="M705.0000000000001 594.0V285.0q0-6 6-6h98q6 0 6 6V594.0z" fill="#6B6E6D"/><text x="760.0000000000001" y="269.0" text-anchor="middle" font-size="28" font-weight="800">35%</text><path d="M821.0000000000001 594.0V240.0q0-6 6-6h98q6 0 6 6V594.0z" fill="#F6CC16"/><text x="876.0000000000001" y="224.0" text-anchor="middle" font-size="28" font-weight="800">40%</text><text x="818.0000000000001" y="634" text-anchor="middle" font-size="28" font-weight="700">Country B</text><path d="M1199.6666666666667 594.0V510.0q0-6 6-6h98q6 0 6 6V594.0z" fill="#6B6E6D"/><text x="1254.6666666666667" y="494.0" text-anchor="middle" font-size="28" font-weight="800">10%</text><path d="M1315.6666666666667 594.0V330.0q0-6 6-6h98q6 0 6 6V594.0z" fill="#F6CC16"/><text x="1370.6666666666667" y="314.0" text-anchor="middle" font-size="28" font-weight="800">30%</text><text x="1312.6666666666667" y="634" text-anchor="middle" font-size="28" font-weight="700">Country C</text><rect x="76" y="8" width="26" height="26" rx="6" fill="#6B6E6D"/><text x="112" y="30" font-size="26">2010</text><rect x="216" y="8" width="26" height="26" rx="6" fill="#F6CC16"/><text x="252" y="30" font-size="26">2020</text></svg><p class="src">Illustrative, teacher-created practice data. Not an official IELTS question.</p></div></div></div><span class="num">37 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="38" data-timer="3:00"><header><span class="tag">Activity 1</span><h2>Four transformations</h2></header><button class="chip" data-start>▶ 3:00</button><div class="body"><p class="task">Rewrite using the word given. <b>Do not change the meaning.</b></p><div class="rows"><div class="row q" style="padding:34px 28px;grid-template-columns:62px 1fr 330px"><i>1</i><span>Renewable energy in Country A rose from 20% to 45%.</span><span class="band small" style="text-align:center;padding:10px"><b>by</b></span></div><div class="row q" style="padding:34px 28px;grid-template-columns:62px 1fr 330px"><i>2</i><span>Country B’s figure was 40% in 2020.</span><span class="band small" style="text-align:center;padding:10px"><b>stood</b></span></div><div class="row q" style="padding:34px 28px;grid-template-columns:62px 1fr 330px"><i>3</i><span>Country C’s figure rose by 20 percentage points.</span><span class="band small" style="text-align:center;padding:10px"><b>increase (noun)</b></span></div><div class="row q" style="padding:34px 28px;grid-template-columns:62px 1fr 330px"><i>4</i><span>Renewable energy represented 45% of electricity in Country A in 2020.</span><span class="band small" style="text-align:center;padding:10px"><b>accounted</b></span></div></div></div><span class="num">38 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="39"><header><span class="tag">Activity 1 · Answer key</span><h2>Check your sentences</h2></header><div class="body"><div class="rows"><div class="row q" style="padding:40px 30px" data-step><i>1</i><span>The proportion of electricity generated from renewable sources in Country A increased <span class="p">by</span> 25 percentage points.</span></div><div class="row q" style="padding:40px 30px" data-step><i>2</i><span>The figure for Country B stood <span class="p">at</span> 40% in 2020.</span></div><div class="row q" style="padding:40px 30px" data-step><i>3</i><span>There was an increase <span class="p">of</span> 20 percentage points <span class="p">in</span> Country C’s renewable energy share.</span></div><div class="row q" style="padding:40px 30px" data-step><i>4</i><span>Renewable sources <span class="o">accounted <span class="p">for</span></span> 45% of electricity generation in Country A in 2020.</span></div></div></div><span class="num">39 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="40" data-timer="2:00"><header><span class="tag">Activity 2</span><h2>Map and process sentences</h2></header><button class="chip" data-start>▶ 2:00</button><div class="body"><div class="mini">
+<div class="stack"><div class="dia"><svg viewBox="0 0 800 420" role="img" aria-label="Library east of a park, north of Main Road">
+<rect x="40" y="60" width="330" height="240" rx="22" fill="#E4F3E8" stroke="#2f8a52" stroke-width="4"/><text x="205" y="192" text-anchor="middle" font-size="40">Park</text>
+<circle cx="100" cy="110" r="22" fill="#2f8a52" opacity=".5"/><circle cx="310" cy="250" r="26" fill="#2f8a52" opacity=".5"/><circle cx="110" cy="250" r="18" fill="#2f8a52" opacity=".5"/>
+<rect x="450" y="120" width="250" height="180" rx="14" fill="#FCEBA3" stroke="#B08C06" stroke-width="4"/><text x="575" y="222" text-anchor="middle" font-size="40">Library</text>
+<rect x="0" y="330" width="800" height="70" fill="#454847"/><text x="400" y="377" text-anchor="middle" font-size="34" style="fill:#fff">Main Road</text>
+<path d="M750 90V30M750 30l-14 22M750 30l14 22" stroke="#1E201F" stroke-width="6" fill="none"/><text x="750" y="122" text-anchor="middle" font-size="30">N</text></svg></div><div class="band small"><b>Map:</b> Describe the location of the library using <b>two prepositional phrases</b>.</div>
+<div class="model sm" data-step><p>The library is located <span class="p">to the east of</span> the park, <span class="p">on the northern side of</span> Main Road.</p></div></div>
+<div class="stack"><div class="dia"><svg viewBox="0 0 800 420" role="img" aria-label="Waste paper is mixed with water and becomes paper pulp">
+<g stroke="#B08C06" stroke-width="4" fill="#FFFBEA"><rect x="20" y="120" width="210" height="170" rx="20"/><rect x="295" y="120" width="210" height="170" rx="20"/><rect x="570" y="120" width="210" height="170" rx="20" fill="#E4F3E8" stroke="#2f8a52"/></g>
+<text x="125" y="196" text-anchor="middle" font-size="34">Waste</text><text x="125" y="240" text-anchor="middle" font-size="34">paper</text>
+<text x="400" y="218" text-anchor="middle" font-size="34">Mixer</text><text x="675" y="196" text-anchor="middle" font-size="34">Paper</text><text x="675" y="240" text-anchor="middle" font-size="34">pulp</text>
+<path d="M236 205h50m-18-16l20 16-20 16M511 205h50m-18-16l20 16-20 16M400 62v48m-16-18l16 20 16-20" stroke="#1E201F" stroke-width="7" fill="none"/>
+<text x="400" y="46" text-anchor="middle" font-size="34">+ water</text></svg></div><div class="band small"><b>Process:</b> Describe how waste paper is transformed.</div>
+<div class="model sm" data-step><p>Waste paper is mixed <span class="p">with</span> water and converted <span class="p">into</span> paper pulp.</p></div></div></div>
+<p class="note">Teacher-created, illustrative diagrams.</p></div><span class="num">40 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="41" data-timer="4:00"><header><span class="tag">Independent challenge</span><h2>Write four sentences</h2></header><button class="chip" data-start>▶ 4:00</button><div class="body"><div class="mini" style="grid-template-columns:1.25fr 1fr"><div class="chart"><h4>Electricity generated from renewable sources (%)</h4><svg width="900" height="540" viewBox="0 0 900 540" role="img" aria-label="Electricity from renewable sources, 2010 and 2020"><line x1="76" x2="900" y1="484.0" y2="484.0" stroke="#DCDEDD" stroke-width="2"/><text x="64" y="492.0" text-anchor="end" font-size="22">0%</text><line x1="76" x2="900" y1="376.5" y2="376.5" stroke="#DCDEDD" stroke-width="2"/><text x="64" y="384.5" text-anchor="end" font-size="22">15%</text><line x1="76" x2="900" y1="269.0" y2="269.0" stroke="#DCDEDD" stroke-width="2"/><text x="64" y="277.0" text-anchor="end" font-size="22">30%</text><line x1="76" x2="900" y1="161.5" y2="161.5" stroke="#DCDEDD" stroke-width="2"/><text x="64" y="169.5" text-anchor="end" font-size="22">45%</text><line x1="76" x2="900" y1="54.0" y2="54.0" stroke="#DCDEDD" stroke-width="2"/><text x="64" y="62.0" text-anchor="end" font-size="22">60%</text><path d="M127.93333333333334 484.0V346.66666666666663q0-6 6-6h70.4q6 0 6 6V484.0z" fill="#6B6E6D"/><text x="169.13333333333333" y="330.66666666666663" text-anchor="middle" font-size="28" font-weight="800">20%</text><path d="M216.33333333333334 484.0V167.5q0-6 6-6h70.4q6 0 6 6V484.0z" fill="#F6CC16"/><text x="257.53333333333336" y="151.5" text-anchor="middle" font-size="28" font-weight="800">45%</text><text x="213.33333333333334" y="524" text-anchor="middle" font-size="28" font-weight="700">Country A</text><path d="M402.6 484.0V239.16666666666666q0-6 6-6h70.4q6 0 6 6V484.0z" fill="#6B6E6D"/><text x="443.8" y="223.16666666666666" text-anchor="middle" font-size="28" font-weight="800">35%</text><path d="M491.0 484.0V203.33333333333331q0-6 6-6h70.4q6 0 6 6V484.0z" fill="#F6CC16"/><text x="532.2" y="187.33333333333331" text-anchor="middle" font-size="28" font-weight="800">40%</text><text x="488.0" y="524" text-anchor="middle" font-size="28" font-weight="700">Country B</text><path d="M677.2666666666668 484.0V418.3333333333333q0-6 6-6h70.4q6 0 6 6V484.0z" fill="#6B6E6D"/><text x="718.4666666666668" y="402.3333333333333" text-anchor="middle" font-size="28" font-weight="800">10%</text><path d="M765.6666666666667 484.0V275.0q0-6 6-6h70.4q6 0 6 6V484.0z" fill="#F6CC16"/><text x="806.8666666666668" y="259.0" text-anchor="middle" font-size="28" font-weight="800">30%</text><text x="762.6666666666667" y="524" text-anchor="middle" font-size="28" font-weight="700">Country C</text><rect x="76" y="8" width="26" height="26" rx="6" fill="#6B6E6D"/><text x="112" y="30" font-size="26">2010</text><rect x="216" y="8" width="26" height="26" rx="6" fill="#F6CC16"/><text x="252" y="30" font-size="26">2020</text></svg><p class="src">Illustrative, teacher-created practice data. Not an official IELTS question.</p></div>
+<div class="stack"><div class="row"><i>1</i><span>One <b>overview</b> sentence about the chart.</span></div>
+<div class="row"><i>2</i><span>Two sentences <b>comparing</b> the countries.</span></div>
+<div class="row"><i>3</i><span>One sentence using the <b>map</b> or the <b>process</b>.</span></div>
+<div class="mini" style="gap:14px;width:600px;align-self:center"><div class="dia"><svg viewBox="0 0 800 420" role="img" aria-label="Library east of a park, north of Main Road">
+<rect x="40" y="60" width="330" height="240" rx="22" fill="#E4F3E8" stroke="#2f8a52" stroke-width="4"/><text x="205" y="192" text-anchor="middle" font-size="40">Park</text>
+<circle cx="100" cy="110" r="22" fill="#2f8a52" opacity=".5"/><circle cx="310" cy="250" r="26" fill="#2f8a52" opacity=".5"/><circle cx="110" cy="250" r="18" fill="#2f8a52" opacity=".5"/>
+<rect x="450" y="120" width="250" height="180" rx="14" fill="#FCEBA3" stroke="#B08C06" stroke-width="4"/><text x="575" y="222" text-anchor="middle" font-size="40">Library</text>
+<rect x="0" y="330" width="800" height="70" fill="#454847"/><text x="400" y="377" text-anchor="middle" font-size="34" style="fill:#fff">Main Road</text>
+<path d="M750 90V30M750 30l-14 22M750 30l14 22" stroke="#1E201F" stroke-width="6" fill="none"/><text x="750" y="122" text-anchor="middle" font-size="30">N</text></svg></div><div class="dia"><svg viewBox="0 0 800 420" role="img" aria-label="Waste paper is mixed with water and becomes paper pulp">
+<g stroke="#B08C06" stroke-width="4" fill="#FFFBEA"><rect x="20" y="120" width="210" height="170" rx="20"/><rect x="295" y="120" width="210" height="170" rx="20"/><rect x="570" y="120" width="210" height="170" rx="20" fill="#E4F3E8" stroke="#2f8a52"/></g>
+<text x="125" y="196" text-anchor="middle" font-size="34">Waste</text><text x="125" y="240" text-anchor="middle" font-size="34">paper</text>
+<text x="400" y="218" text-anchor="middle" font-size="34">Mixer</text><text x="675" y="196" text-anchor="middle" font-size="34">Paper</text><text x="675" y="240" text-anchor="middle" font-size="34">pulp</text>
+<path d="M236 205h50m-18-16l20 16-20 16M511 205h50m-18-16l20 16-20 16M400 62v48m-16-18l16 20 16-20" stroke="#1E201F" stroke-width="7" fill="none"/>
+<text x="400" y="46" text-anchor="middle" font-size="34">+ water</text></svg></div></div>
+<div class="model sm" data-step><p><b>Model overview:</b> Overall, the proportion of electricity generated <span class="p">from</span> renewable sources increased in all three countries, with Country A experiencing the greatest growth.</p></div></div></div></div><span class="num">41 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="42"><header><span class="tag">Task 2 · Guided construction</span><h2>Four blocks, one strong sentence</h2></header><div class="body"><div class="build"><div class="anchor"><small>Subject</small><b>Governments</b></div><div class="func"><small>Verb + preposition</small><b>should invest <span class="p">in</span></b></div><div class="inp"><small>Topic vocabulary</small><b>renewable energy</b></div><div class="trans"><small>Development</small><b>to reduce their reliance on fossil fuels.</b></div></div><div class="model big" data-step><p>Governments should <span class="g">invest <span class="p">in</span></span> renewable energy to reduce their <span class="g">reliance <span class="p">on</span></span> fossil fuels.</p></div></div><span class="num">42 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="43"><header><span class="tag">Task 2 · Examples</span><h2>One sentence per theme</h2></header><div class="body"><div class="triple">
+<div class="sent" data-step><b>Health</b><p>Governments + should <span class="g">invest <span class="p">in</span></span> + preventive healthcare + to <span class="g">protect citizens <span class="p">from</span></span> serious illnesses.</p></div>
+<div class="sent" data-step><b>Education</b><p>Students from disadvantaged backgrounds + may <span class="g">benefit <span class="p">from</span></span> + vocational training + because it provides them with practical skills.</p></div>
+<div class="sent" data-step><b>Environment</b><p>Governments + should <span class="g">invest <span class="p">in</span></span> + renewable energy + to reduce their <span class="g">reliance <span class="p">on</span></span> fossil fuels.</p></div></div></div><span class="num">43 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="44"><header><span class="tag">Independent writing</span><h2>Choose your topic</h2></header><div class="body"><p class="task">Choose <b>one</b> topic. Write a <mark>70–90-word body paragraph</mark>.</p><div class="topic"><img src="img/health.jpg" alt=""><div><b>Topic 1 · Health</b><p>Governments should spend more money on preventing diseases rather than treating them. To what extent do you agree or disagree?</p></div></div><div class="topic"><img src="img/education.jpg" alt=""><div><b>Topic 2 · Education</b><p>University education should be free for all students. To what extent do you agree or disagree?</p></div></div><div class="topic"><img src="img/environment.jpg" alt=""><div><b>Topic 3 · Environment</b><p>Governments should invest more heavily in renewable energy. To what extent do you agree or disagree?</p></div></div><button class="start" data-go style="align-self:center;font-size:30px;padding:12px 40px">▶ Start the 9-minute timer (G)</button></div><span class="num">44 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="45"><header><span class="tag">Writing requirements</span><h2>Your paragraph needs…</h2></header><div class="body"><div class="rows"><div class="row q" style="padding:34px 30px"><i>✓</i><span>A clear <b>topic sentence</b>.</span></div><div class="row q" style="padding:34px 30px"><i>✓</i><span>At least <b>three</b> target collocations.</span></div><div class="row q" style="padding:34px 30px"><i>✓</i><span>At least <b>one</b> appropriate academic multi-word verb.</span></div><div class="row q" style="padding:34px 30px"><i>✓</i><span>At least <b>two</b> prepositional phrases.</span></div><div class="row q" style="padding:34px 30px"><i>✓</i><span>Logical <b>explanation or supporting example</b>.</span></div></div></div><span class="num">45 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="46"><header><span class="tag">9-minute challenge</span><h2>Write now</h2></header><div class="body"><div class="timerbox"><div class="left"><div class="clock" id="bigclock">9:00</div><button class="start" data-go>▶ Start 9:00</button></div>
+<div class="stack"><div class="phase" data-ph="plan"><b>Minute 1 · Plan</b><p>Choose a topic. Note one reason and three collocations.</p></div>
+<div class="phase" data-ph="write"><b>Minutes 2–8 · Write</b><p>70–90 words. Topic sentence first.</p></div>
+<div class="phase" data-ph="check"><b>Minute 9 · Check</b><p>Prepositions, -ing forms, word count.</p></div>
+<div class="tlist"><p><b>Health:</b> preventing vs treating disease</p><p><b>Education:</b> free university</p><p><b>Environment:</b> renewable energy</p></div></div></div></div><span class="num">46 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="47"><header><span class="tag">Model · Environment</span><h2>See the target language</h2></header><div class="body"><div class="para"><span class="p">By</span> investing <span class="p">in</span> renewable energy, governments can <span class="g">reduce their dependence <span class="p">on</span></span> fossil fuels and address environmental challenges. The burning <span class="p">of</span> coal and oil <span class="g">contributes <span class="p">to</span></span> climate change, which is <span class="g">associated <span class="p">with</span></span> extreme weather events. Therefore, governments should <span class="g">focus <span class="p">on</span></span> developing sustainable alternatives, such as solar and wind power. <span class="p">In addition to</span> reducing carbon emissions, these investments could <span class="o">bring about</span> long-term economic benefits <span class="p">by</span> creating employment opportunities <span class="p">in</span> clean energy industries.</div>
+<div class="legend"><span class="lp">Prepositions</span><span class="lg">Collocations</span><span class="lo">Academic multi-word verb</span></div></div><span class="num">47 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="48" data-timer="2:00"><header><span class="tag">Peer review</span><h2>Check your partner’s paragraph</h2></header><button class="chip" data-start>▶ 2:00</button><div class="body"><p class="task">Swap paragraphs. Tick what you can <b>prove</b>.  <b><span class="count">0</span> of 5</b> criteria achieved</p><div class="checks" style="grid-template-columns:1fr"><label><input type="checkbox"><span>The paragraph has a clear central argument.</span></label><label><input type="checkbox"><span>At least three collocations are used accurately.</span></label><label><input type="checkbox"><span>Prepositional phrases express the intended relationships.</span></label><label><input type="checkbox"><span>Multi-word verbs are appropriate for academic writing.</span></label><label><input type="checkbox"><span>The paragraph contains a developed explanation or example.</span></label></div><div class="band small">Give your partner <b>one positive comment</b> and <b>one specific language correction</b>.</div></div><span class="num">48 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="49" data-timer="1:30"><header><span class="tag">Exit ticket</span><h2>Four quick questions</h2></header><button class="chip" data-start>▶ 1:30</button><div class="body"><div class="rows"><div class="row q" style="padding:46px 30px;font-size:40px"><i>1</i><span><p>Spending increased from $20 million to $35 million. Rewrite using <b>by</b>.</p></span></div><div class="row q" style="padding:46px 30px;font-size:40px"><i>2</i><span><p>Governments should focus ___ improving access ___ education.</p></span></div><div class="row q" style="padding:46px 30px;font-size:40px"><i>3</i><span><p>Replace the conversational expression: Factories <b>give off</b> harmful gases.</p></span></div><div class="row q" style="padding:46px 30px;font-size:40px"><i>4</i><span><p>Write one sentence about health using <b>associated with</b>.</p></span></div></div><p class="note">Success: at least <b>3 out of 4</b> correct.</p></div><span class="num">49 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="50"><header><span class="tag">Exit ticket · Answers</span><h2>How many out of four?</h2></header><div class="body"><div class="rows"><div class="row q" style="padding:46px 30px;font-size:40px" data-step><i>1</i><span>Spending increased <b><span class="p">by</span> $15 million</b>.</span></div><div class="row q" style="padding:46px 30px;font-size:40px" data-step><i>2</i><span>Governments should <span class="g">focus <span class="p">on</span></span> improving <span class="g">access <span class="p">to</span></span> education.</span></div><div class="row q" style="padding:46px 30px;font-size:40px" data-step><i>3</i><span>Factories <span class="g">emit</span> harmful gases.</span></div><div class="row q" style="padding:46px 30px;font-size:40px" data-step><i>4</i><span>A sedentary lifestyle is <span class="g">associated <span class="p">with</span></span> several chronic diseases. <small>(sample)</small></span></div></div></div><span class="num">50 / 51</span><template class="notes"></template></section>
+<section class="slide " data-n="51"><header><span class="tag">Homework</span><h2>Three tasks</h2></header><div class="body"><div class="hw">
+<div class="card"><h3>A · Vocabulary retrieval</h3><p>Write <b>six original sentences</b>:</p><ul><li>two about health</li><li>two about education</li><li>two about the environment</li></ul><p>Use different target collocations in each sentence.</p></div>
+<div class="card"><h3>B · Writing Task 1</h3><p>Write a complete report of <b>at least 150 words</b> about the renewable energy chart.</p><p>Include starting figures, final figures, changes and comparisons.</p><div class="chart-s"><svg width="760" height="500" viewBox="0 0 760 500" role="img" aria-label="Electricity from renewable sources, 2010 and 2020"><line x1="76" x2="760" y1="444.0" y2="444.0" stroke="#DCDEDD" stroke-width="2"/><text x="64" y="452.0" text-anchor="end" font-size="22">0%</text><line x1="76" x2="760" y1="346.5" y2="346.5" stroke="#DCDEDD" stroke-width="2"/><text x="64" y="354.5" text-anchor="end" font-size="22">15%</text><line x1="76" x2="760" y1="249.0" y2="249.0" stroke="#DCDEDD" stroke-width="2"/><text x="64" y="257.0" text-anchor="end" font-size="22">30%</text><line x1="76" x2="760" y1="151.5" y2="151.5" stroke="#DCDEDD" stroke-width="2"/><text x="64" y="159.5" text-anchor="end" font-size="22">45%</text><line x1="76" x2="760" y1="54.0" y2="54.0" stroke="#DCDEDD" stroke-width="2"/><text x="64" y="62.0" text-anchor="end" font-size="22">60%</text><path d="M118.60000000000001 444.0V320.0q0-6 6-6h56.39999999999999q6 0 6 6V444.0z" fill="#6B6E6D"/><text x="152.8" y="304.0" text-anchor="middle" font-size="28" font-weight="800">20%</text><path d="M193.0 444.0V157.5q0-6 6-6h56.39999999999999q6 0 6 6V444.0z" fill="#F6CC16"/><text x="227.2" y="141.5" text-anchor="middle" font-size="28" font-weight="800">45%</text><text x="190.0" y="484" text-anchor="middle" font-size="28" font-weight="700">Country A</text><path d="M346.6 444.0V222.5q0-6 6-6h56.39999999999999q6 0 6 6V444.0z" fill="#6B6E6D"/><text x="380.8" y="206.5" text-anchor="middle" font-size="28" font-weight="800">35%</text><path d="M421.0 444.0V190.0q0-6 6-6h56.39999999999999q6 0 6 6V444.0z" fill="#F6CC16"/><text x="455.2" y="174.0" text-anchor="middle" font-size="28" font-weight="800">40%</text><text x="418.0" y="484" text-anchor="middle" font-size="28" font-weight="700">Country B</text><path d="M574.6 444.0V385.0q0-6 6-6h56.39999999999999q6 0 6 6V444.0z" fill="#6B6E6D"/><text x="608.8000000000001" y="369.0" text-anchor="middle" font-size="28" font-weight="800">10%</text><path d="M649.0 444.0V255.0q0-6 6-6h56.39999999999999q6 0 6 6V444.0z" fill="#F6CC16"/><text x="683.2" y="239.0" text-anchor="middle" font-size="28" font-weight="800">30%</text><text x="646.0" y="484" text-anchor="middle" font-size="28" font-weight="700">Country C</text><rect x="76" y="8" width="26" height="26" rx="6" fill="#6B6E6D"/><text x="112" y="30" font-size="26">2010</text><rect x="216" y="8" width="26" height="26" rx="6" fill="#F6CC16"/><text x="252" y="30" font-size="26">2020</text></svg></div><p class="src">Illustrative data</p></div>
+<div class="card"><h3>C · Writing Task 2</h3><p>Choose a <b>different topic</b> from today’s and write a <b>90–120-word</b> body paragraph.</p><p>Highlight:</p><p><span class="p">Prepositions in yellow</span></p><p><span class="g">Topic collocations in green</span></p><p><span class="o">Academic multi-word verbs in orange</span></p></div></div></div><span class="num">51 / 51</span><template class="notes"></template></section>
+<div id="wt" hidden></div>
+</main></div>
+<div id="drawer" hidden></div><div id="black" hidden></div><div id="lightbox" hidden><img alt=""></div>
+<div class="edit-hot"></div><button id="editbtn">Edit (E)</button>
+<script>
+/* === STAGE, NAVIGATION, TIMERS, NOTES === */
+const slides=[...document.querySelectorAll('.slide')], stage=document.querySelector('.deck-stage');
+const $=id=>document.getElementById(id);
+let cur=0, presenter=null, editing=false;
+
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);
+  stage.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`;}
+addEventListener('resize',fit);fit();
+
+const steps=s=>[...s.querySelectorAll('[data-step]')];
+function show(i,back){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,n)=>s.classList.toggle('active',n===cur));
+  steps(slides[cur]).forEach(e=>e.classList.toggle('shown',!!back));
+  if(!location.hash.endsWith('all'))history.replaceState(null,'','#'+(cur+1));
+  paintWriting();renderNotes();
+}
+function next(){const e=steps(slides[cur]).find(e=>!e.classList.contains('shown'));
+  if(e){e.classList.add('shown');renderNotes();} else if(cur<slides.length-1)show(cur+1);}
+function prev(){const done=steps(slides[cur]).filter(e=>e.classList.contains('shown'));
+  if(done.length)done.pop().classList.remove('shown'); else if(cur>0)show(cur-1,true);}
+
+/* task timers: one per slide */
+const mmss=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+const secs=v=>{const [m,s]=v.split(':').map(Number);return m*60+s;};
+function toggleTimer(s){
+  const total=s.dataset.timer; if(!total)return;
+  const face=s.querySelector('.clock')||s.querySelector('.chip');
+  if(s._id){clearInterval(s._id);s._id=null;face.classList.remove('run');return;}
+  if(s._end===0||s._left===undefined)s._left=secs(total);
+  s._end=Date.now()+s._left*1000;face.classList.add('run');face.classList.remove('done');
+  const tick=()=>{s._left=Math.max(0,Math.ceil((s._end-Date.now())/1000));
+    face.textContent=(face.classList.contains('chip')?'⏱ ':'')+mmss(s._left);
+    if(!s._left){clearInterval(s._id);s._id=null;s._end=0;face.classList.add('done');beep();}};
+  tick();s._id=setInterval(tick,250);
+}
+function beep(){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=660;g.gain.value=.08;o.start();o.stop(a.currentTime+.5);}catch(e){}}
+
+/* 9-minute writing timer, shared by slides 44-46 */
+const WRITE=540; let wStart=0, wId=null, last='';
+function startWriting(){if(wStart)return;wStart=Date.now();wId=setInterval(paintWriting,250);paintWriting();}
+function resetWriting(){wStart=0;clearInterval(wId);last='';$('bigclock').textContent='9:00';$('bigclock').classList.remove('done');
+  document.querySelectorAll('.phase').forEach(p=>p.classList.remove('now'));paintWriting();}
+function paintWriting(){
+  const box=$('wt'), n=cur+1;
+  if(!wStart){box.hidden=true;return;}
+  const el=Math.floor((Date.now()-wStart)/1000), left=Math.max(0,WRITE-el);
+  const ph=el<60?'plan':el<480?'write':el<540?'check':'stop';
+  if(ph!==last){if(last)beep();last=ph;document.querySelectorAll('.phase').forEach(p=>p.classList.toggle('now',p.dataset.ph===ph));}
+  box.hidden=!(n===44||n===45||n===47);
+  box.innerHTML=`<span>${{plan:'Plan',write:'Write',check:'Check',stop:'Pens down'}[ph]}</span><b>${mmss(left)}</b>`;
+  $('bigclock').textContent=mmss(left);$('bigclock').classList.toggle('done',!left);
+  if(!left)clearInterval(wId);
+}
+
+/* notes drawer + presenter window */
+const notesOf=i=>slides[i].querySelector('template.notes').innerHTML;
+function renderNotes(){
+  $('drawer').innerHTML=notesOf(cur);
+  if(presenter&&!presenter.closed){const nx=slides[cur+1];
+    presenter.document.body.innerHTML=notesOf(cur)+`<hr><p><i>Next: ${nx?nx.querySelector('template.notes').content.querySelector('.meta').childNodes[0].textContent:'end'}</i></p>`;}
+}
+function openPresenter(){presenter=open('','ise-notes','width=560,height=800');if(!presenter)return;
+  presenter.document.head.innerHTML='<title>Teacher notes</title><style>body{font:17px/1.55 system-ui;padding:20px;color:#1E201F}h5{margin:16px 0 4px;text-transform:uppercase;color:#B08C06;font-size:13px}ul{padding-left:20px}</style>';
+  presenter.addEventListener('keydown',onKey);renderNotes();}
+
+function toggleEdit(){editing=!editing;$('editbtn').classList.toggle('on',editing);$('editbtn').textContent=editing?'Editing — Ctrl+S saves':'Edit (E)';
+  document.querySelectorAll('.slide .body,.slide header').forEach(e=>e.contentEditable=editing);}
+function save(){if(editing)toggleEdit();const c=document.documentElement.cloneNode(true);
+  c.querySelectorAll('.active,.shown,.running').forEach(e=>e.classList.remove('active','shown','running'));
+  c.querySelector('.deck-stage').removeAttribute('style');c.querySelector('#drawer').innerHTML='';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+c.outerHTML],{type:'text/html'}));a.download='index.html';a.click();}
+
+function onKey(e){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save();return;}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(editing){if(e.key==='Escape')toggleEdit();return;}
+  const k=e.key.toLowerCase();
+  if([' ','arrowright','pagedown','arrowdown','enter'].includes(k)){e.preventDefault();if(document.activeElement)document.activeElement.blur();next();}
+  else if(['arrowleft','pageup','arrowup'].includes(k)){e.preventDefault();prev();}
+  else if(k==='home')show(0); else if(k==='end')show(slides.length-1);
+  else if(k==='t')toggleTimer(slides[cur]);
+  else if(k==='g'){if(e.shiftKey)resetWriting();else{startWriting();}}
+  else if(k==='b')$('black').hidden=!$('black').hidden;
+  else if(k==='f')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+  else if(k==='e')toggleEdit();
+  else if(k==='escape'){$('lightbox').hidden=true;$('drawer').hidden=true;}
+}
+addEventListener('keydown',onKey);
+
+let tx=null;
+/* collocation magnet board */
+const pick={v:null,p:null,n:null};
+const rows=()=>[...document.querySelectorAll('.mrow')];
+function score(){$('score').textContent=rows().filter(r=>r.classList.contains('ok')).length+' / 6';}
+function magnet(b){
+  if(b.classList.contains('used'))return;
+  const t=b.dataset.t; if(pick[t])pick[t].classList.remove('sel'); pick[t]=b; b.classList.add('sel');
+  if(pick.v&&pick.p&&pick.n){
+    const r=rows().find(r=>!r.dataset.full); if(!r)return;
+    const ok=pick.v.dataset.k===pick.n.dataset.k && pick.p.textContent===pick.v.dataset.prep;
+    r.dataset.full=1; r.classList.add(ok?'ok':'bad');
+    r.innerHTML=`<b>${pick.v.textContent}</b><u>${pick.p.textContent}</u><b>${pick.n.textContent}</b><i>${ok?'✓':'✗'}</i>`;
+    r.used=[pick.v,pick.p,pick.n];
+    for(const k in pick){pick[k].classList.remove('sel');pick[k].classList.add('used');pick[k]=null;}
+    score();
+  }
+}
+function clearRow(r){(r.used||[]).forEach(b=>b.classList.remove('used'));r.className='mrow';delete r.dataset.full;r.innerHTML='';r.used=null;score();}
+function resetBoard(){rows().forEach(clearRow);for(const k in pick){if(pick[k])pick[k].classList.remove('sel');pick[k]=null;}}
+function showKey(){resetBoard();document.querySelectorAll('.mag[data-t=v]').forEach(v=>{
+  const n=[...document.querySelectorAll('.mag[data-t=n]')].find(n=>n.dataset.k===v.dataset.k);
+  const p=[...document.querySelectorAll('.mag[data-t=p]:not(.used)')].find(p=>p.textContent===v.dataset.prep);
+  magnet(v);magnet(p);magnet(n);});}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('#editbtn')){toggleEdit();return;}
+  if(editing)return;
+  if(t.closest('#lightbox')){$('lightbox').hidden=true;return;}
+  if(t.matches('img.zoom')){$('lightbox').querySelector('img').src=t.src;$('lightbox').hidden=false;return;}
+  const btn=t.closest('button'); if(btn)btn.blur();
+  if(t.closest('[data-start]'))toggleTimer(t.closest('.slide'));
+  else if(t.closest('[data-go]'))startWriting();
+  else if(t.closest('.mag'))magnet(t.closest('.mag'));
+  else if(t.closest('.mrow'))clearRow(t.closest('.mrow'));
+  else if(t.closest('[data-key]'))showKey();
+  else if(t.closest('[data-reset]'))resetBoard();
+  else if(t.closest('.sort')){const c=t.closest('.sort');c.dataset.g=((+c.dataset.g||0)+1)%4;}
+  else if(t.closest('.checks')){const box=t.closest('.slide');setTimeout(()=>box.querySelector('.count').textContent=box.querySelectorAll('input:checked').length,0);}
+});
+addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)d<0?next():prev();tx=null;},{passive:true});
+
+const m=location.hash.match(/^#(\d+)(all)?/);
+if(m&&m[2])document.body.classList.add('all');
+show(m?+m[1]-1:0,!!(m&&m[2]));
+
+new MutationObserver(()=>document.querySelectorAll('.lightup').forEach(l=>l.previousElementSibling.classList.toggle('lit',l.classList.contains('shown')||document.body.classList.contains('all')))).observe(stage,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:false});document.querySelectorAll('.lightup').forEach(l=>l.previousElementSibling.classList.toggle('lit',document.body.classList.contains('all')));
+
+</script></body></html>
