@@ -22,30 +22,53 @@ BEGIN, END = '<!-- ise-feedback-slide -->', '<!-- /ise-feedback-slide -->'
 JS_BEGIN, JS_END = '/*ise-feedback-slide*/', '/*/ise-feedback-slide*/'
 
 CSS = """
-.ise-fb{position:absolute;inset:0;container-type:size;background:#FFFBEA;color:#1E201F;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
- display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5cqw;padding:7cqh 7cqw;text-align:left;z-index:0;overflow:hidden;line-height:1.3}
+.ise-fb{position:absolute;inset:0;container-type:size;background:#FFFBEA;color:#1E201F;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;z-index:0;overflow:hidden;line-height:1.3}
 .ise-fb::before{content:"";position:absolute;right:-14cqw;top:-25cqh;width:60cqw;height:150cqh;background:#F6CC16;border-radius:50%;z-index:-1}
 .ise-fb *{margin:0;box-sizing:border-box}
+.ise-fb-in{height:100%;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5cqw;padding:7cqh 7cqw}
 .ise-fb .ise-fb-tag{display:inline-block;background:#1E201F;color:#F6CC16;font:700 2.2cqh/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;padding:1.2cqh 1.6cqh;text-transform:uppercase}
-.ise-fb h2{font-size:9cqh;line-height:1.02;font-weight:800;letter-spacing:-.03em;margin:3cqh 0 4cqh;color:#1E201F;text-transform:none}
+.ise-fb h2{font-size:min(9cqh,5.4cqw);line-height:1.02;font-weight:800;letter-spacing:-.03em;margin:3cqh 0 4cqh;color:#1E201F;text-transform:none}
 .ise-fb ol{list-style:none;padding:0;display:grid;gap:2.2cqh}
-.ise-fb li{display:flex;align-items:center;gap:2.2cqh;font-size:3.9cqh;font-weight:700;line-height:1.2;color:#1E201F}
+.ise-fb li{display:flex;align-items:center;gap:2.2cqh;font-size:min(3.9cqh,2.5cqw);font-weight:700;line-height:1.2;color:#1E201F}
 .ise-fb li::before{content:none}
 .ise-fb li b{flex:none;width:6.4cqh;height:6.4cqh;border-radius:50%;background:#F6CC16;border:.35cqh solid #1E201F;display:grid;place-items:center;font-size:3cqh}
-.ise-fb .ise-fb-note{margin-top:4cqh;font-size:2.5cqh;line-height:1.45;color:#454847;max-width:34em;border-left:.6cqh solid #F6CC16;padding-left:2cqh}
+.ise-fb .ise-fb-note{margin-top:4cqh;font-size:min(2.5cqh,1.7cqw);line-height:1.45;color:#454847;max-width:34em;border-left:.6cqh solid #F6CC16;padding-left:2cqh}
 .ise-fb .ise-fb-qr{justify-self:center;display:grid;justify-items:center;gap:2.6cqh;text-decoration:none;color:#1E201F}
 .ise-fb .ise-fb-qr svg{width:min(56cqh,38cqw);height:auto;display:block;background:#fff;border:.4cqh solid #1E201F;box-shadow:2cqh 2cqh 0 #1E201F}
-.ise-fb .ise-fb-qr span{font-size:2.5cqh;font-weight:700;background:#fff;border:.3cqh solid #1E201F;padding:1cqh 2cqh;border-radius:99px}
+.ise-fb .ise-fb-qr span{font-size:min(2.5cqh,1.8cqw);font-weight:700;background:#fff;border:.3cqh solid #1E201F;padding:1cqh 2cqh;border-radius:99px;white-space:nowrap}
+@container (max-aspect-ratio: 1/1){
+ .ise-fb::before{right:-40cqw;top:auto;bottom:-30cqh;width:180cqw;height:75cqh}
+ .ise-fb-in{grid-template-columns:1fr;align-content:center;gap:4cqh;padding:5cqh 7cqw}
+ .ise-fb h2{font-size:10cqw;margin:2cqh 0 2.5cqh}
+ .ise-fb li{font-size:5cqw}.ise-fb li b{width:8cqw;height:8cqw;font-size:4cqw}
+ .ise-fb .ise-fb-note{display:none}
+ .ise-fb .ise-fb-qr svg{width:min(62cqw,36cqh)}
+ .ise-fb .ise-fb-qr span{font-size:3.6cqw}
+}
 @media print{.ise-fb::before{display:none}}
+.ise-fb-slide .ise-fb-hide{display:none!important}
 """
 
-def slide_html():
+NOTE = 'FINAL STEP: show the QR code. Students scan it, give honest feedback and press SEND. It is optional, but it helps the class.'
+
+def slide_html(prev=''):
+    """prev: the opening tag of the deck's last slide. Decks read different things from every slide
+    (a stage number, minutes, a title...), so the feedback slide copies or fills in the same ones."""
+    attrs = ''
+    for name in ('data-stage', 'data-sec'):
+        m = re.search(r'\s' + name + r'="([^"]*)"', prev)
+        if m:
+            attrs += ' %s="%s"' % (name, m.group(1))
+    for name, value in (('data-min', '2'), ('data-time', 'Feedback · 2 min'), ('data-title', 'Feedback'),
+                        ('data-do', 'Scan the QR code and give feedback.')):
+        if re.search(r'\s' + name + '=', prev):
+            attrs += ' %s="%s"' % (name, value)
     return (BEGIN +
-        '<section class="slide ise-fb-slide" data-label="Feedback" aria-label="Feedback" '
-        'data-notes="FINAL STEP: show the QR code. Students scan it, give honest feedback and press SEND. '
-        'It is optional, but it helps the class.">'
+        '<section class="slide ise-fb-slide" data-label="Feedback" aria-label="Feedback" data-notes="' + NOTE + '"' + attrs + '>'
         '<style>' + CSS + '</style>'
-        '<div class="ise-fb">'
+        # teacher notes in the other forms decks read them from (hidden on the slide)
+        '<div class="n nt tnotes ise-fb-hide">' + NOTE + '</div><template class="notes"><p>' + NOTE + '</p></template>'
+        '<div class="ise-fb"><div class="ise-fb-in">'
         '<div>'
         '<p class="ise-fb-tag">Final step</p>'
         '<h2>One more step to go!</h2>'
@@ -57,7 +80,7 @@ def slide_html():
         '<svg viewBox="-2 -2 %d %d" shape-rendering="crispEdges" role="img" aria-label="QR code for the feedback form">'
         '<path fill="#1E201F" d="%s"/></svg>' % (QR_N + 4, QR_N + 4, QR_PATH) +
         '<span>' + FORM_LABEL + ' ↗</span></a>'
-        '</div></section>' + END)
+        '</div></div></section>' + END)
 
 def strip(s):
     s = re.sub(r'\n?' + re.escape(BEGIN) + '.*?' + re.escape(END), '', s, flags=re.S)
@@ -99,7 +122,43 @@ def add(s):
     ends = slide_ends(s)
     if not ends:
         return None, 'no slides found'
-    return s[:ends[-1]] + '\n' + slide_html() + s[ends[-1]:], 'html'
+    b = blank_code(s)[:ends[-1]]
+    start = max(m.start() for m in re.finditer(r'<(?:section|div|article)\b[^>]*\bclass="(?:[^"]*\s)?slide(?:\s[^"]*)?"', b))
+    prev = s[start:s.find('>', start) + 1]
+    s = s[:ends[-1]] + '\n' + slide_html(prev) + s[ends[-1]:]
+    # decks that look up notes with NOTES[+slide.dataset.n]: add an entry and point the slide at it
+    if re.search(r'NOTES\[\+[\w.\[\]]*dataset\.n\]', s):
+        m = re.search(r'\b(?:const|var|let)\s+NOTES\s*=\s*\[', s)
+        end = js_array_end(s, m.end() - 1) if m else -1
+        if end < 0:
+            return None, 'NOTES list not found'
+        semi = s.find(';', end)
+        entry = {'t': 'Feedback', 'do': [NOTE], 'ans': '', 'ccq': [], 'tr': ''}
+        push = (JS_BEGIN + "(function(){var s=document.querySelector('.ise-fb-slide');if(s)s.dataset.n=NOTES.push("
+                + json.dumps(entry, ensure_ascii=False) + ')-1})();' + JS_END)
+        s = s[:semi + 1] + push + s[semi + 1:]
+    return s, 'html'
+
+def js_array_end(s, i):
+    """Offset just after the ] that closes the [ at s[i], skipping JavaScript strings."""
+    depth, q = 0, None
+    while i < len(s):
+        c = s[i]
+        if q:
+            if c == '\\':
+                i += 1
+            elif c == q:
+                q = None
+        elif c in '"\'`':
+            q = c
+        elif c in '[{(':
+            depth += 1
+        elif c in ']})':
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    return -1
 
 def decks(root):
     out = sorted(glob.glob(os.path.join(root, 'lesson-toolkit', '**', 'slides.html'), recursive=True))
