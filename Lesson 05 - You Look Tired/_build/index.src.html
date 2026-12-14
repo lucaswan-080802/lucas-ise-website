@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 05: You look tired · Pre Get Up To Speed 1</title>
+<!-- ISE English · Pre Get Up To Speed 1, Lesson 05 (textbook p. 32–35) · A2 · 60 min · 1–4 adults.
+     Edit _build/index.src.html, then run: python3 "Lesson 05 - You Look Tired/_build/build.py"
+     Yellow tag "Textbook p. X" = wording copied from the book. Orange tag "Teacher-created" = added for this class.
+     Keys: ← → move · N teacher notes · F fullscreen. Everything works offline. -->
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;src:url(assets/BeVietnamPro-Medium.ttf)}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;src:url(assets/BeVietnamPro-Bold.ttf)}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;src:url(assets/BeVietnamPro-ExtraBold.ttf)}
+/* ISE palette: ink, yellow, cream, warm orange. No blue. */
+:root{--y:#F6CC16;--y100:#FEF6DA;--cream:#FFFBEA;--or:#F28A2E;--ort:#A94F0B;--or50:#FDEBDA;--ink:#1E201F;
+--g50:#F4F1EA;--g200:#E4DFD2;--g500:#8A867C;--g700:#4D4A44;--green:#2F7D4A;--green50:#E3F2E7;--red:#C23B2E;--red50:#FBE4E0;
+--mono:ui-monospace,Menlo,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--ink)}
+body{font-family:"Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;font-weight:500;color:var(--ink)}
+b,strong{font-weight:800}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,.rv:focus-visible,input:focus-visible{outline:5px solid var(--or);outline-offset:3px}
+#view{position:fixed;left:0;top:0;right:0;bottom:var(--nh,0px);overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--cream);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:40px 90px 90px}
+.slide.cur{display:flex}
+.tn{display:none}
+svg{display:block}
+
+/* frame */
+.hd{display:flex;align-items:center;gap:16px;flex:none}
+.kick{font:700 21px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--y);padding:10px 16px}
+.tag{font-size:22px;font-weight:700;border-radius:99px;padding:6px 20px;line-height:1.3;white-space:nowrap;border:3px solid var(--g200);background:#fff}
+.tag.book{background:var(--y);border-color:var(--y)}
+.tag.tc{background:var(--or50);border-color:var(--or);color:var(--ort)}
+.tag.time{margin-left:auto;background:transparent;border-color:transparent;color:var(--g700)}
+h1{font-size:60px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:16px 0 4px;flex:none}
+h1 small{font-size:30px;font-weight:700;color:var(--g700);letter-spacing:0;margin-left:14px}
+.bd{flex:1;min-height:0;position:relative;margin-top:14px}
+.ft{position:absolute;left:90px;right:90px;bottom:26px;display:flex;align-items:center;gap:28px;font-size:20px;font-weight:700;color:var(--g700)}
+.ticks{flex:1;display:flex;gap:5px}
+.ticks i{flex:1;height:9px;border-radius:5px;background:var(--g200);cursor:pointer}
+.ticks i.done{background:var(--ink)}.ticks i.now{background:var(--or)}
+.ft .num{font:800 26px/1 var(--mono);color:var(--ink)}
+
+/* common bits */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:26px;font-weight:700;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:12px 26px;line-height:1.2;box-shadow:0 5px 0 var(--ink);text-align:center}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.btn.pri{background:var(--y)}
+.btn.sm{font-size:22px;padding:8px 18px;box-shadow:0 4px 0 var(--ink)}
+.btn.on{background:var(--ink);color:var(--y)}
+.row{display:flex;align-items:center;gap:16px}
+.col{display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:26px;padding:26px 32px}
+.card.y{background:var(--y100)}
+.lbl{font:700 20px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ort)}
+.q{font-size:40px;font-weight:700;line-height:1.25}
+ul.qs{list-style:none;display:flex;flex-direction:column;gap:14px}
+ul.qs li{font-size:38px;font-weight:700;line-height:1.25;padding-left:60px;position:relative}
+ul.qs li::before{content:attr(data-n);position:absolute;left:0;top:2px;width:42px;height:42px;border-radius:50%;background:var(--y);border:3px solid var(--ink);font-size:24px;display:grid;place-items:center;font-weight:800}
+ul.dots{list-style:none;display:flex;flex-direction:column;gap:12px}
+ul.dots li{font-size:34px;font-weight:600;padding-left:40px;position:relative;line-height:1.3}
+ul.dots li::before{content:"";position:absolute;left:4px;top:.55em;width:16px;height:16px;border-radius:50%;background:var(--or)}
+mark{background:none;color:inherit}
+.art{display:block}
+.art svg{width:100%;height:auto}
+
+/* reveal rows */
+.rv{display:block;width:100%;background:#fff;border:3px solid var(--g200);border-radius:20px;padding:14px 130px 14px 26px;font-size:34px;line-height:1.3;cursor:pointer;position:relative}
+.rv:hover{border-color:var(--ink)}
+.rv .a{display:block;max-height:0;overflow:hidden;opacity:0;color:var(--ort);font-weight:700;transition:max-height .2s,opacity .2s,margin .2s}
+.rv .h{position:absolute;right:20px;top:14px;font:700 18px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g500)}
+.rv.shown{background:var(--or50);border-color:var(--or)}
+.rv.shown .a{max-height:260px;opacity:1;margin-top:8px}
+.rv.shown .h{display:none}
+.rv .q2{font-weight:700}
+.rv .bad{color:var(--red);text-decoration:line-through;text-decoration-thickness:3px}
+.bar{font-size:20px;color:var(--g700);font-weight:700}
+
+/* magnets / chips */
+.chip{display:inline-block;font-size:30px;font-weight:700;background:#fff;border:3px solid var(--ink);border-radius:99px;padding:8px 24px;line-height:1.25;cursor:pointer;user-select:none}
+.chip.used{background:var(--y);text-decoration:none}
+.chip.sel{background:var(--ink);color:var(--y)}
+</style>
+<style>
+/* slide-specific */
+/* 1 */
+.s1{display:grid;grid-template-columns:860px 1fr;gap:56px;height:100%;align-items:center}
+.s1 .big{font-size:128px;line-height:.98;font-weight:800;letter-spacing:-.04em}
+.s1 .big span{background:linear-gradient(transparent 62%,var(--y) 62%)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 28px}
+.meta .tag{font-size:21px}
+/* 2 */
+.tpr{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;width:1160px}
+.act{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:14px 14px 18px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.act .art{width:230px}
+.act b{font-size:34px}
+.act.sel{background:var(--y);box-shadow:0 8px 0 var(--ink);transform:translateY(-4px)}
+.tprside{flex:1;display:flex;flex-direction:column;gap:22px;margin-left:44px}
+.cmd{font-size:84px;font-weight:800;line-height:1;letter-spacing:-.03em;min-height:92px}
+/* 3 */
+.s3{display:grid;grid-template-columns:900px 1fr;gap:56px;align-items:center;height:100%}
+/* 4 */
+.dlg{display:flex;flex-direction:column;gap:12px;width:1190px}
+.dl{display:flex;align-items:center;gap:20px;border-radius:20px;padding:11px 24px 11px 14px;font-size:36px;line-height:1.28;font-weight:600}
+.dl .who{flex:none;width:150px;text-align:center;font-size:25px;font-weight:800;border-radius:99px;padding:8px 0}
+.dl.a{background:var(--y100);border:3px solid var(--y)}
+.dl.a .who{background:var(--ink);color:var(--y)}
+.dl.m{background:var(--or50);border:3px solid var(--or);margin-left:60px}
+.dl.m .who{background:var(--or);color:var(--ink)}
+.dlg.v .pv{background:var(--y);box-shadow:0 0 0 4px var(--y);border-radius:4px;font-weight:800}
+.dlg.q .pq{border-bottom:6px solid var(--or);padding-bottom:1px}
+.legend{display:flex;flex-direction:column;gap:18px;flex:1;margin-left:44px}
+.sw{display:inline-block;width:34px;height:22px;border-radius:5px;vertical-align:middle;margin-right:10px}
+/* 5 */
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{display:flex;align-items:center;gap:20px;font-size:36px;font-weight:700;background:#fff;border:3px solid var(--g200);border-radius:20px;padding:14px 24px;width:100%}
+.opt b{width:50px;height:50px;border-radius:50%;background:var(--g50);border:3px solid var(--ink);display:grid;place-items:center;flex:none;font-size:26px}
+.opt.sel{border-color:var(--ink);background:var(--y100)}
+.opt.ok{background:var(--green50);border-color:var(--green)}.opt.ok b{background:var(--green);color:#fff}
+.opt.no{background:var(--red50);border-color:var(--red)}
+/* 6 */
+.sn{display:flex;flex-direction:column;gap:14px;width:1280px}
+.sent{display:flex;align-items:center;gap:20px;background:#fff;border:3px solid var(--g200);border-radius:20px;padding:18px 28px;font-size:46px;font-weight:700;cursor:pointer;text-align:left;width:100%;min-height:104px}
+.sent:hover{border-color:var(--ink)}
+.sent .tg{margin-left:auto;font:700 20px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ort);visibility:hidden;text-align:right}
+.sent.hi{border-color:var(--ink)}.sent.hi .tg{visibility:visible}
+.sent.hi.isq{background:var(--or50);border-color:var(--or)}
+.sent.hi.isa{background:var(--y100);border-color:var(--y)}
+.sent.hi .dd{background:var(--or);border-radius:8px;padding:0 8px}
+.sent.hi .v1{box-shadow:inset 0 -8px 0 var(--green)}
+.sent.hi .v2{background:var(--y);border-radius:8px;padding:0 8px}
+/* 7 */
+.tl{position:relative;height:330px}
+.tl .axis{position:absolute;left:0;right:0;top:120px;height:12px;border-radius:6px;background:var(--g200)}
+.tl .past{position:absolute;left:0;width:60%;top:120px;height:12px;border-radius:6px 0 0 6px;background:var(--y)}
+.tl .zone{position:absolute;left:0;width:60%;top:20px;height:290px;background:var(--y100);border-radius:22px;opacity:.7}
+.tl .zlbl{position:absolute;left:24px;top:30px;font:800 22px/1 var(--mono);letter-spacing:.12em;color:var(--ort)}
+.stop{position:absolute;top:96px;width:240px;margin-left:-120px;text-align:center}
+.stop .dot{width:60px;height:60px;border-radius:50%;margin:0 auto;border:5px solid var(--ink);background:#fff}
+.stop.pastS .dot{background:var(--y)}
+.stop.nowS .dot{background:var(--ink)}
+.stop h3{font-size:34px;font-weight:800;margin-top:6px}
+.slot{min-height:100px;margin-top:6px;display:flex;flex-direction:column;gap:6px;align-items:center;border:3px dashed var(--g500);border-radius:16px;padding:6px;cursor:pointer}
+.slot.shake{animation:sk .3s}
+@keyframes sk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tray{display:flex;gap:16px;flex-wrap:wrap}
+.tray .chip{font-size:36px}
+.msg{font-size:28px;font-weight:700;min-height:40px;color:var(--ort)}
+/* 8 */
+.pats{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;height:100%}
+.pat{display:flex;flex-direction:column;gap:14px}
+.pat h3{font-size:34px;font-weight:800}
+.blocks{display:flex;gap:8px;flex-wrap:wrap}
+.bk{font-size:30px;font-weight:800;padding:12px 18px;border:3px solid var(--ink);border-radius:14px;line-height:1.1;text-align:center}
+.bk small{display:block;font:700 15px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-top:4px;opacity:.75}
+.bk.wh{background:var(--or)}.bk.aux{background:var(--ink);color:var(--y)}.bk.sub{background:#fff}.bk.vb{background:var(--y)}.bk.v2b{background:var(--y)}.bk.det{background:var(--g50);border-style:dashed}
+.ex{font-size:32px;font-weight:700;line-height:1.3;padding-left:22px;border-left:8px solid var(--y)}
+.ex u{text-decoration:none;background:var(--y);border-radius:4px;padding:0 5px}
+.ex i{font-style:normal;background:var(--or);border-radius:4px;padding:0 5px}
+.ex em{font-style:normal;box-shadow:inset 0 -7px 0 var(--green)}
+/* 9 */
+.fcs{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.fc{height:268px;border:3px solid var(--ink);border-radius:22px;background:#fff;text-align:center;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 7px 0 var(--ink)}
+.fc .w{font-size:56px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.fc .ex2{font-size:25px;font-weight:700;color:var(--g700);display:none}
+.fc .hint{font:700 17px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--g500)}
+.fc .back{display:none;flex-direction:column;gap:10px;align-items:center}
+.fc.flip{background:var(--y);}
+.fc.flip.reg{background:var(--or50);border-color:var(--or)}
+.fc.flip .front{display:none}.fc.flip .back{display:flex}
+.fc .back .w{font-size:58px}
+.fc .back .ex2{display:block}
+.grp{font-size:28px;font-weight:800;margin:0 0 8px;display:flex;gap:14px;align-items:center}
+.grp span{font-size:22px;font-weight:700;color:var(--g700)}
+/* 10 */
+.trees{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.tree{display:grid;grid-template-columns:250px 1fr 250px;gap:8px;align-items:center;padding:56px 20px}
+.tree .mid{text-align:center}
+.tree .mid h3{font-size:56px;font-weight:800;margin-top:6px}
+.br{display:flex;flex-direction:column;gap:14px}
+.br .lbl{text-align:center;margin-bottom:2px}
+.wd{display:block;width:100%;text-align:center;font-size:32px;font-weight:800;border:3px dashed var(--g500);border-radius:16px;padding:12px 6px;background:var(--g50);color:var(--g500);cursor:pointer;min-height:66px}
+.wd.shown{background:var(--y);color:var(--ink);border:3px solid var(--ink)}
+.wd.opp.shown{background:var(--or)}
+.wd.blank{cursor:default;font-size:22px;font-weight:700;border-color:var(--g200);color:var(--g500)}
+/* 11 */
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;width:1240px}
+.pairs .h{font-size:24px;font-weight:800;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ort)}
+.nw{white-space:nowrap}.pc{font-size:38px;font-weight:700;background:#fff;border:3px solid var(--g200);border-radius:18px;padding:12px 24px;line-height:1.2}
+.pc .ing{background:var(--or);border-radius:8px;padding:0 6px}
+.pc .ed{background:var(--y);border-radius:8px;padding:0 6px}
+.blank-w{display:inline-block;min-width:170px;border-bottom:5px solid var(--ink);text-align:center;color:var(--ort);font-weight:800}
+.blank-w:empty::after{content:"\00a0"}
+/* 12 */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.snd{border:3px solid var(--ink);border-radius:26px;padding:20px 24px;background:#fff;text-align:center}
+.snd .ph{font-size:78px;font-weight:800;line-height:1.1;font-family:Georgia,"Times New Roman",serif}
+.snd.x{background:var(--y)}
+.snd .wds{display:flex;flex-direction:column;gap:6px;font-size:40px;font-weight:800;margin-top:6px}
+.snd .wds small{font-size:23px;font-weight:700;color:var(--g700);display:block}
+.snd .rule{font-size:23px;font-weight:700;margin-top:6px;background:var(--g50);border-radius:10px;padding:5px 8px}
+.snd.x .rule{background:var(--ink);color:var(--y)}
+.say{font-size:38px;font-weight:700;padding:10px 0 10px 22px;border-left:8px solid var(--y)}
+.say u{text-decoration:none;background:var(--y);border-radius:6px;padding:0 4px}
+.rh{font-size:44px;font-weight:700;color:var(--g500);line-height:1.4}
+.rh b{color:var(--or);font-size:60px;font-weight:800}
+/* 13 */
+.bc{display:grid;grid-template-columns:1fr 520px;gap:40px;height:100%}
+.bigcard{border:4px solid var(--ink);border-radius:36px;background:#fff;box-shadow:0 12px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:30px}
+.bigcard .w{font-size:190px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.bigcard .p{font-size:190px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ort);visibility:hidden}
+.bigcard.rev .p{visibility:visible}
+.bigcard .t{font-size:34px;color:var(--g700);font-weight:700}
+.timer{font:800 120px/1 var(--mono);letter-spacing:-.04em;text-align:center}
+.timer.end{color:var(--red)}
+/* 14 */
+.sb{display:grid;grid-template-columns:1fr 650px;gap:36px;height:100%}
+.sl{display:flex;flex-direction:column;gap:6px}
+.sr{display:flex;align-items:center;gap:12px;font-size:38px;font-weight:700;line-height:1.2;padding:5px 0;flex-wrap:wrap}
+.sr .n{font-weight:800;color:var(--ort);width:36px}
+.bl{display:inline-flex;align-items:center;justify-content:center;min-width:196px;height:62px;border:4px dashed var(--g500);border-radius:14px;background:#fff;padding:0 6px;vertical-align:middle;cursor:pointer}
+.bl.has{border-style:solid;border-color:var(--ink);background:var(--y100)}
+.bl.ok{border-color:var(--green);background:var(--green50)}
+.bl.no{border-color:var(--red);background:var(--red50)}
+.bl.over{background:var(--y)}
+.bl input{width:190px;height:54px;border:0;background:transparent;font:800 36px/1 inherit;font-family:inherit;text-align:center;outline-offset:2px}
+.kv{font-size:24px;color:var(--green);font-weight:800;display:none}
+.showkey .kv{display:inline}
+.bank{display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start;min-height:300px;padding:18px;border:3px dashed var(--g500);border-radius:22px;background:var(--g50)}
+.mg{font-size:34px;font-weight:800;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:6px 18px;box-shadow:0 4px 0 var(--ink);cursor:grab;line-height:1.25;user-select:none}
+.mg.sel{background:var(--ink);color:var(--y)}
+.bl .mg{box-shadow:none;border:0;background:transparent;padding:0 8px;font-size:36px;cursor:pointer}
+.sc{font-size:30px;font-weight:800}
+/* 16 */
+.loop{position:relative;height:100%}
+.lc{position:absolute;width:700px;height:300px;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:22px 30px;display:flex;flex-direction:column;gap:6px}
+.lc .nb{position:absolute;left:-18px;top:-22px;width:60px;height:60px;border-radius:50%;background:var(--y);border:4px solid var(--ink);font-size:32px;font-weight:800;display:grid;place-items:center}
+.lc h3{font-size:30px;font-weight:800;color:var(--ort);margin-left:30px}
+.lc .big{font-size:46px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.lc .alt{font-size:24px;color:var(--g700);font-weight:700;margin-top:auto}
+.lc.on{background:var(--y)}
+.lc{cursor:pointer}
+/* 17-18 */
+.sb2{display:grid;grid-template-columns:1000px 1fr;gap:40px;height:100%;align-items:start}
+.bub{position:relative;background:#fff;border:4px solid var(--ink);border-radius:30px;padding:16px 26px;font-size:36px;font-weight:700;line-height:1.25;min-height:110px;display:flex;align-items:center;gap:16px}
+.bub .sp{font:800 20px/1 var(--mono);letter-spacing:.08em;flex:none;background:var(--ink);color:var(--y);padding:7px 12px;border-radius:8px;text-transform:uppercase}
+.bub.open{background:var(--y)}
+.bub.empty{border-style:dashed;border-color:var(--g500);color:var(--g500);background:transparent;font-weight:600;font-size:30px}
+.drawer{position:absolute;inset:0;background:var(--cream);z-index:5;display:none;flex-direction:column;gap:20px;border:4px solid var(--ink);border-radius:28px;padding:28px 36px}
+.drawer.open{display:flex}
+.drawer .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;flex:1}
+.pb{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:20px 24px}
+.pb h4{font-size:40px;font-weight:800;color:var(--ort);margin-bottom:12px}
+.pb p{font-size:32px;font-weight:700;line-height:1.35;padding:8px 0;border-top:2px solid var(--g200)}
+/* 19 */
+.rc{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;height:640px}
+.rcard{perspective:none;position:relative;cursor:pointer}
+.rcard .face{position:absolute;inset:0;border:4px solid var(--ink);border-radius:28px;padding:22px 24px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 0 var(--ink)}
+.rcard .bk2{background:var(--y);align-items:center;justify-content:center;text-align:center;gap:16px}
+.rcard .bk2 b{font-size:150px;line-height:1}
+.rcard .bk2 span{font-size:32px;font-weight:800}
+.rcard .fr{background:#fff;display:none}
+.rcard.show .fr{display:flex}.rcard.show .bk2{display:none}
+.rcard .fr h3{font-size:36px;font-weight:800;line-height:1.1}
+.rcard .fr ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.rcard .fr li{font-size:29px;font-weight:600;line-height:1.25;padding-left:26px;position:relative}
+.rcard .fr li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--or)}
+.rcard .fr .art{width:150px;margin:0 auto}
+.rcard .fr .fel{margin-top:auto;font-size:30px;font-weight:800;background:var(--y);border-radius:12px;padding:8px 14px;text-align:center}
+/* 20 */
+.s20{display:grid;grid-template-columns:1fr 700px;gap:40px;height:100%}
+.qbank{display:flex;flex-direction:column;gap:10px}
+.qbank .chip{font-size:34px;border-radius:18px;cursor:default}
+.hidep .qbank,.hidep .stem,.hidep .chips{visibility:hidden}
+/* 21 */
+.s21{display:grid;grid-template-columns:1fr 1fr;gap:34px;height:100%;align-content:start}
+.ck{display:flex;align-items:center;gap:20px;font-size:34px;font-weight:700;line-height:1.25;background:#fff;border:3px solid var(--g200);border-radius:18px;padding:12px 20px;width:100%}
+.ck i{flex:none;width:44px;height:44px;border:4px solid var(--ink);border-radius:10px;display:grid;place-items:center;background:#fff;font-style:normal;font-size:30px;font-weight:800}
+.ck.done{background:var(--green50);border-color:var(--green)}.ck.done i{background:var(--green);color:#fff}.ck.done i::after{content:"✓"}
+
+/* chrome */
+#ctl{position:fixed;right:18px;bottom:calc(var(--nh,0px) + 16px);display:flex;gap:8px;z-index:20;opacity:0;transition:opacity .25s}
+#ctl.show,#ctl:hover,#ctl:focus-within{opacity:1}
+#ctl button{background:var(--ink);color:var(--y);border:2px solid var(--y);border-radius:10px;padding:10px 16px;font-size:18px;font-weight:700;font-family:var(--mono)}
+#ctl button.on{background:var(--y);color:var(--ink)}
+#notes{position:fixed;left:0;right:0;bottom:0;height:var(--nhv,0px);background:var(--ink);color:var(--cream);overflow:auto;padding:0 40px;font-size:19px;line-height:1.5;display:none;z-index:15;border-top:6px solid var(--y)}
+body.notes #notes{display:block;padding:14px 40px}
+#notes h2{font:700 15px/1.2 var(--mono);letter-spacing:.1em;color:var(--y);text-transform:uppercase;margin-bottom:6px}
+#notes p{margin:3px 0}#notes b{color:var(--y)}
+#notes .cols{columns:2;column-gap:40px}
+@media print{html,body{overflow:visible;height:auto}#view{position:static}#stage{position:static;transform:none!important;height:auto}.slide{position:relative;display:flex;height:1080px;break-after:page}#ctl,#notes{display:none!important}}
+</style>
+</head>
+<body>
+<div id="view"><div id="stage">
+
+<!-- ============ 1 ============ -->
+<section class="slide" data-title="You look tired!">
+<div class="hd"><span class="kick">Lesson 05 · Warm-up</span><span class="tag book">Textbook p. 32–35</span><span class="tag time">Slides 1–2 · 6 min</span></div>
+<div class="bd"><div class="s1">
+ <div class="art" data-art="tired"></div>
+ <div>
+  <div class="big"><span>You look</span><br>tired!</div>
+  <div class="meta"><span class="tag">ISE · Pre Get Up To Speed 1</span><span class="tag">Lesson 05</span><span class="tag">A2 · Pre-intermediate 1</span><span class="tag">Knowledge Basic · 60 min</span></div>
+  <div class="card y" style="margin-bottom:22px"><div class="lbl">Talk to your partner</div>
+   <ul class="qs" style="margin-top:12px"><li data-n="1">How are you feeling today?</li><li data-n="2">What did you do last night?</li></ul></div>
+  <div class="lbl" style="margin-bottom:8px">Today I can…</div>
+  <ul class="dots"><li>Ask about recent activities.</li><li>Answer using past-tense verbs.</li><li>Keep a conversation going.</li></ul>
+ </div></div></div>
+<div class="tn"><p><b>Time:</b> 1 min of the 6-minute warm-up block.</p><p><b>Do:</b> Greet students and let them look at the picture first. Ask both opening questions to the group; accept any answer (they have not been taught the past tense yet in this lesson).</p><p><b>Listen for:</b> Who already says “I watched / I went…”? Note it for the diagnostic check on slide 2.</p><p><b>Objectives:</b> ask about recent activities · use regular and irregular past verbs · describe experiences · keep a conversation going with reactions and follow-up questions.</p><p><b>Source:</b> theme and title from textbook p. 32 (Lesson 05: You look tired). Opening questions are teacher-created.</p></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="slide" data-title="TPR: Do it, then tell me!">
+<div class="hd"><span class="kick">02 · Warm-up · TPR</span><span class="tag tc">Teacher-created</span><span class="tag time">Slides 1–2 · 6 min</span></div>
+<h1>Do it, then tell me!</h1>
+<div class="bd"><div class="row" style="align-items:flex-start;height:100%">
+ <div class="tpr" id="tpr">
+  <button class="act" data-c="Watch TV!" data-p="watched TV"><div class="art" data-art="i-tv"></div><b>Watch TV</b></button>
+  <button class="act" data-c="Cook dinner!" data-p="cooked dinner"><div class="art" data-art="i-cook"></div><b>Cook dinner</b></button>
+  <button class="act" data-c="Go to bed!" data-p="went to bed"><div class="art" data-art="i-bed"></div><b>Go to bed</b></button>
+  <button class="act" data-c="Meet a friend!" data-p="met a friend"><div class="art" data-art="i-meet"></div><b>Meet a friend</b></button>
+  <button class="act" data-c="Clean your room!" data-p="cleaned my room"><div class="art" data-art="i-clean"></div><b>Clean your room</b></button>
+  <button class="act" data-c="Eat dinner!" data-p="ate dinner"><div class="art" data-art="i-eat"></div><b>Eat dinner</b></button>
+ </div>
+ <div class="tprside">
+  <button class="btn pri" id="tprRand" style="font-size:34px;padding:18px 30px">🎲 Random activity</button>
+  <div class="cmd" id="tprCmd" aria-live="polite">&nbsp;</div>
+  <div class="rv" tabindex="0" role="button" id="tprPast"><span class="h">Show</span><span>Past tense?</span><span class="a" id="tprPastA"></span></div>
+  <div class="card y"><div class="lbl">Then ask</div><div class="q" style="margin-top:8px">What did you do last night?</div></div>
+  <button class="btn sm" data-act="tpr-clear" style="align-self:flex-start">Reset</button>
+ </div></div></div>
+<div class="tn"><p><b>Time:</b> 5 min.</p><p><b>1 min – model:</b> say each command and do the action: “Watch TV! Cook dinner!” Students copy. Students can stay seated: they mime with hands.</p><p><b>2 min – randomise:</b> press <b>Random activity</b>. Say the command with no modelling. Students mime or point to the card.</p><p><b>2 min – tell me:</b> one student mimes; ask “What did he/she do?” They guess in the past tense where they can. Then ask everyone: <b>“What did you do last night?”</b></p><p><b>Diagnostic:</b> can they already produce <i>watched, cooked, went, met, ate</i>? The “Past tense?” button is for you: reveal it only after students have tried.</p></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="slide" data-title="Set the scene">
+<div class="hd"><span class="kick">03 · Dialogue · Lead-in</span><span class="tag tc">Teacher-created</span><span class="tag time">Slides 3–5 · 8 min</span></div>
+<h1>Set the scene</h1>
+<div class="bd"><div class="s3">
+ <div class="art" data-art="restaurant"></div>
+ <div class="col" style="gap:28px">
+  <div class="lbl">Look and talk · 1 minute</div>
+  <ul class="qs"><li data-n="1">Where are they?</li><li data-n="2">What are they doing?</li><li data-n="3">Did you eat out last weekend?</li></ul>
+ </div></div></div>
+<div class="tn"><p><b>Time:</b> 1–2 min.</p><p><b>Do:</b> Let students describe the picture in their own words. Feed in “restaurant”, “pasta”, “friends”. Question 3 uses <i>did</i>: do not correct yet, just notice who answers with a past form.</p><p><b>Bridge:</b> “Michelle and Andrew are talking about a weekend dinner. Listen for what Michelle did.”</p><p><b>Source:</b> illustration is original SVG; the textbook p. 34 shows pasta in a restaurant.</p></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="slide" data-title="Dialogue practice">
+<div class="hd"><span class="kick">04 · Dialogue practice</span><span class="tag book">Textbook p. 34</span><span class="tag time">Slides 3–5 · 8 min</span></div>
+<h1>Andrew and Michelle</h1>
+<div class="bd"><div class="row" style="align-items:flex-start">
+ <div class="dlg" id="dlg">
+  <div class="dl a"><span class="who">Andrew</span><p>Hi Michelle, <span class="pq">how <span class="pv">was</span> your weekend?</span> <span class="pq">Did you see Carol?</span></p></div>
+  <div class="dl m"><span class="who">Michelle</span><p>Yes, I <span class="pv">saw</span> her after work. We <span class="pv">met</span> for dinner.</p></div>
+  <div class="dl a"><span class="who">Andrew</span><p><span class="pq">What did you eat?</span></p></div>
+  <div class="dl m"><span class="who">Michelle</span><p>We <span class="pv">went</span> to a nice Italian restaurant.</p></div>
+  <div class="dl a"><span class="who">Andrew</span><p>That sounds like fun.</p></div>
+  <div class="dl m"><span class="who">Michelle</span><p>The food <span class="pv">was</span> so good! Do you like pasta?</p></div>
+  <div class="dl a"><span class="who">Andrew</span><p>Yes, I do.</p></div>
+  <div class="dl m"><span class="who">Michelle</span><p>We should go there together next time.</p></div>
+ </div>
+ <div class="legend">
+  <div class="lbl">Notice the language</div>
+  <button class="btn" data-act="dlg-v" style="font-size:30px"><span class="sw" style="background:var(--y)"></span>Past-tense verbs</button>
+  <button class="btn" data-act="dlg-q" style="font-size:30px"><span class="sw" style="background:var(--or);height:8px;border-radius:2px"></span>Past-tense questions</button>
+  <div class="card y" style="font-size:27px;font-weight:700;line-height:1.4">Read it aloud or give each student a role. Read it twice: first to understand, then to notice.</div>
+ </div></div></div>
+<div class="tn"><p><b>Time:</b> 3 min of the 8-minute block (slides 3–5).</p><p><b>Do:</b> Read aloud once while students listen (books closed, if possible). Then read again, or assign Andrew / Michelle. Keep the dialogue exactly as printed: do not paraphrase.</p><p><b>Highlight:</b> use the two toggles only <i>after</i> students have tried to find the past forms. Verbs: was, saw, met, went, was. Questions: how was your weekend? · Did you see Carol? · What did you eat?</p><p><b>Language noticing:</b> three past verbs <i>saw, met, went</i>; two questions about past activities <i>Did you see Carol? What did you eat?</i>; one expression showing interest <i>That sounds like fun.</i></p><p><b>Source:</b> textbook p. 34, Dialogue Practice, word for word.</p></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="slide" data-title="Comprehension check">
+<div class="hd"><span class="kick">05 · Comprehension</span><span class="tag book">Textbook p. 34 · Q1–3</span><span class="tag tc">Gist + Q4 teacher-created</span><span class="tag time">Slides 3–5 · 8 min</span></div>
+<h1>Comprehension check</h1>
+<div class="bd"><div class="row" style="align-items:flex-start;gap:44px">
+ <div style="width:780px" class="col">
+  <div class="lbl">First listening · gist</div>
+  <div class="q" style="font-size:36px">What are Andrew and Michelle talking about?</div>
+  <div class="opts" id="gist">
+   <button class="opt" data-o="A"><b>A</b>Their future holiday</button>
+   <button class="opt" data-o="B"><b>B</b>Michelle's recent activities</button>
+   <button class="opt" data-o="C"><b>C</b>Andrew's favourite restaurant</button>
+  </div>
+  <div class="row"><button class="btn pri sm" data-act="gist-check">Check answer</button><button class="btn sm" data-act="gist-reset">Reset</button></div>
+ </div>
+ <div style="flex:1" class="col" id="cq">
+  <div class="lbl">Second listening · questions</div>
+  <div class="rv" tabindex="0" role="button"><span class="h">Answer</span><span class="q2">1. What are they talking about?</span><span class="a">Michelle's weekend and dinner with Carol.</span></div>
+  <div class="rv" tabindex="0" role="button"><span class="h">Answer</span><span class="q2">2. Who did Michelle meet?</span><span class="a">She met Carol.</span></div>
+  <div class="rv" tabindex="0" role="button"><span class="h">Answer</span><span class="q2">3. Where do you think Michelle and Andrew will go the next time they meet?</span><span class="a">Probably the Italian restaurant.</span></div>
+  <div class="rv" tabindex="0" role="button"><span class="h">Answer</span><span class="q2">4. Did Michelle enjoy the food? <span class="tag tc" style="font-size:16px;padding:2px 12px">teacher-created</span></span><span class="a">Yes, she did.</span></div>
+  <button class="btn sm" data-act="rv-reset" style="align-self:flex-start">Reset answers</button>
+ </div></div></div>
+<div class="tn"><p><b>Time:</b> 4 min.</p><p><b>Gist (1 min):</b> students choose A, B or C <i>before</i> you press Check answer. Answer: <b>B</b>.</p><p><b>Questions (3 min):</b> pairs discuss, then call on a student, then tap the row to confirm. Q1–3 are the textbook questions; Q4 is added for checking inference (“The food was so good!”).</p><p><b>Expected answers:</b> 1 Michelle's weekend and dinner with Carol · 2 She met Carol · 3 Probably the Italian restaurant · 4 Yes, she did.</p><p><b>Q3 is opinion:</b> accept any reasonable answer with a reason.</p></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="slide" data-title="Grammar detective: notice the pattern">
+<div class="hd"><span class="kick">06 · Notice</span><span class="tag book">Sentences from p. 34</span><span class="tag tc">Task teacher-created</span><span class="tag time">Slides 6–11 · 10 min</span></div>
+<h1>Grammar detective: notice the pattern</h1>
+<div class="bd"><div class="row" style="align-items:flex-start;gap:40px">
+ <div class="sn" id="sn">
+  <button class="sent isq" data-t="Question<br>did + base verb"><span><span class="dd">Did</span> you <span class="v1">see</span> Carol?</span><span class="tg">Question<br>did + base verb</span></button>
+  <button class="sent isq"><span>What <span class="dd">did</span> you <span class="v1">eat</span>?</span><span class="tg">Question<br>did + base verb</span></button>
+  <button class="sent isa"><span>I <span class="v2">saw</span> her after work.</span><span class="tg">Answer<br>past-tense verb</span></button>
+  <button class="sent isa"><span>We <span class="v2">met</span> for dinner.</span><span class="tg">Answer<br>past-tense verb</span></button>
+  <button class="sent isa"><span>We <span class="v2">went</span> to a nice Italian restaurant.</span><span class="tg">Answer<br>past-tense verb</span></button>
+ </div>
+ <div class="col" style="flex:1;gap:20px">
+  <div class="card y"><div class="lbl">Your job</div><ul class="dots" style="margin-top:12px"><li style="font-size:30px">Which are <b>questions</b>?</li><li style="font-size:30px">Find the <b>past-tense verbs</b>.</li><li style="font-size:30px">What happens to the verb after <b>did</b>?</li></ul></div>
+  <div style="font-size:26px;font-weight:700;color:var(--g700)">Tap a sentence to check it.</div>
+  <button class="btn sm" data-act="sent-all" style="align-self:flex-start">Show all</button>
+  <button class="btn sm" data-act="sent-clear" style="align-self:flex-start">Clear</button>
+ </div></div></div>
+<div class="tn"><p><b>Time:</b> 2 min.</p><p><b>Do:</b> students decide first (pairs, 45 seconds). Then tap each sentence: orange = <i>did</i>, green underline = base verb after did, yellow = past-tense verb.</p><p><b>Guiding questions:</b> “Which sentences are questions? Which are answers? After <i>did</i>, do we say <i>saw</i> or <i>see</i>?”</p><p><b>Key discovery:</b> the question has <i>did</i> + base verb; the answer has the past form (saw, met, went). Only one past marker per sentence.</p></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="slide" data-title="Meaning: When did it happen?">
+<div class="hd"><span class="kick">07 · Meaning</span><span class="tag tc">Teacher-created</span><span class="tag time">Slides 6–11 · 10 min</span></div>
+<h1>Meaning: When did it happen?</h1>
+<div class="bd">
+ <div class="tl" id="tl">
+  <div class="zone"></div><div class="zlbl">PAST · FINISHED</div>
+  <div class="axis"></div><div class="past"></div>
+  <div class="stop pastS" style="left:12%" data-z="past"><div class="dot"></div><h3>Last weekend</h3><div class="slot"></div></div>
+  <div class="stop pastS" style="left:41%" data-z="past"><div class="dot"></div><h3>Yesterday</h3><div class="slot"></div></div>
+  <div class="stop nowS" style="left:68%" data-z="now"><div class="dot"></div><h3>Now</h3><div class="slot"></div></div>
+  <div class="stop" style="left:90%" data-z="future"><div class="dot"></div><h3>Future</h3><div class="slot"></div></div>
+ </div>
+ <div class="row" style="align-items:flex-start;gap:44px;margin-top:6px">
+  <div class="col" style="width:760px;gap:12px">
+   <div class="lbl">Put the sentences on the timeline</div>
+   <div class="tray" id="tray"><span class="chip" data-s="1">I met Carol.</span><span class="chip" data-s="2">I went out.</span></div>
+   <div class="msg" id="tlMsg">Tap a sentence, then tap a time.</div>
+   <button class="btn sm" data-act="tl-reset" style="align-self:flex-start">Reset</button>
+  </div>
+  <div class="col" style="flex:1;gap:12px"><div class="lbl">Check the meaning</div>
+   <div class="rv" tabindex="0" role="button" style="font-size:30px;padding:10px 22px"><span class="h">Answer</span>Did Michelle meet Carol in the past?<span class="a">Yes.</span></div>
+   <div class="rv" tabindex="0" role="button" style="font-size:30px;padding:10px 22px"><span class="h">Answer</span>Is she meeting Carol now?<span class="a">No.</span></div>
+   <div class="rv" tabindex="0" role="button" style="font-size:30px;padding:10px 22px"><span class="h">Answer</span>Is the dinner finished?<span class="a">Yes.</span></div>
+  </div></div></div>
+<div class="tn"><p><b>Time:</b> 2 min.</p><p><b>Do:</b> tap “I met Carol.” then tap a time. In the past → it stays; in Now / Future → it will not stay (the timeline shakes). Let students argue before you accept a placement.</p><p><b>CCQs:</b> Did Michelle meet Carol in the past? Yes. Is she meeting Carol now? No. Is the dinner finished? Yes.</p><p><b>Concept:</b> past simple = completed actions or states in the past. Time words: last weekend, yesterday, last night.</p></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="slide" data-title="Three essential grammar patterns">
+<div class="hd"><span class="kick">08 · Form</span><span class="tag book">Grammar note p. 33</span><span class="tag tc">Patterns teacher-created</span><span class="tag time">Slides 6–11 · 10 min</span></div>
+<h1>Three essential patterns</h1>
+<div class="bd"><div class="pats">
+ <div class="card pat"><h3>① Ask about an activity</h3>
+  <div class="blocks"><div class="bk wh">Wh-word<small>what / where</small></div><div class="bk aux">did</div><div class="bk sub">subject<small>you</small></div><div class="bk vb">base verb<small>eat / go</small></div><div class="bk" style="border:0;padding:12px 0">?</div></div>
+  <div class="ex"><i>What</i> did you <u>eat</u>?</div><div class="ex"><i>Where</i> did you <u>go</u>?</div>
+  <div class="lbl" style="margin-top:6px">Yes / no question</div>
+  <div class="blocks"><div class="bk aux">Did</div><div class="bk sub">subject</div><div class="bk vb">base verb</div><div class="bk" style="border:0;padding:12px 0">?</div></div>
+  <div class="ex">Did you <u>see</u> Carol?</div></div>
+ <div class="card pat"><h3>② Answer about an activity</h3>
+  <div class="blocks"><div class="bk sub">Subject<small>I / we</small></div><div class="bk v2b">past-tense verb<small>ate / went</small></div><div class="bk det">details<small>what / where</small></div></div>
+  <div class="ex">I <u>ate</u> pasta.</div><div class="ex">I <u>went</u> to an Italian restaurant.</div>
+  <div class="card" style="background:var(--g50);border-width:2px;font-size:26px;font-weight:700;line-height:1.35;margin-top:auto">After <b>did</b> → base verb.<br>In the answer → past form.</div></div>
+ <div class="card pat"><h3>③ Ask about an experience</h3>
+  <div class="blocks"><div class="bk wh">How</div><div class="bk aux">was</div><div class="bk sub">your weekend</div><div class="bk" style="border:0;padding:12px 0">?</div></div>
+  <div class="ex"><i>How</i> was your weekend?</div><div class="ex">It was <em>interesting</em>.</div>
+  <div class="card" style="background:var(--g50);border-width:2px;font-size:26px;font-weight:700;line-height:1.35;margin-top:auto">No <b>did</b> here: <b>was</b> is already past.</div></div>
+</div></div>
+<div class="tn"><p><b>Time:</b> 3 min.</p><p><b>Do:</b> build each pattern from the colour blocks. Orange = Wh-word, black = did/was, white = subject, yellow = verb.</p><p><b>Check:</b> “What did you eat?” Which verb form after did? Base. “I ate pasta.” Which verb form? Past.</p><p><b>Source:</b> textbook p. 33 Grammar Note (<i>I went, What did you do, He visited, I cooked, Where did you go, We watched…</i>); the three-pattern framing is teacher-created.</p><p>Keep it quick: protect time for speaking later.</p></div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="slide" data-title="Regular and irregular verbs">
+<div class="hd"><span class="kick">09 · Verbs</span><span class="tag book">Verbs from p. 33–34</span><span class="tag tc">Flashcards teacher-created</span><span class="tag time">Slides 6–11 · 10 min</span></div>
+<h1>Regular and irregular verbs</h1>
+<div class="bd" id="s9">
+ <div class="grp">Irregular <span>the whole word changes</span></div>
+ <div class="fcs" style="margin-bottom:26px">
+  <button class="fc" data-p="went" data-e="I went to the park."><span class="front"><span class="w">go</span><br><span class="hint">tap</span></span><span class="back"><span class="w">went</span><span class="ex2">I went to the park.</span></span></button>
+  <button class="fc" data-p="saw" data-e="I saw Carol."><span class="front"><span class="w">see</span><br><span class="hint">tap</span></span><span class="back"><span class="w">saw</span><span class="ex2">I saw Carol.</span></span></button>
+  <button class="fc" data-p="met" data-e="I met a friend."><span class="front"><span class="w">meet</span><br><span class="hint">tap</span></span><span class="back"><span class="w">met</span><span class="ex2">I met a friend.</span></span></button>
+  <button class="fc" data-p="ate"><span class="front"><span class="w">eat</span><br><span class="hint">tap</span></span><span class="back"><span class="w">ate</span><span class="ex2">I ate pasta.</span></span></button>
+  <button class="fc" data-p="drove"><span class="front"><span class="w">drive</span><br><span class="hint">tap</span></span><span class="back"><span class="w">drove</span><span class="ex2">I drove home.</span></span></button>
+  <button class="fc" data-p="made"><span class="front"><span class="w">make</span><br><span class="hint">tap</span></span><span class="back"><span class="w">made</span><span class="ex2">I made dinner.</span></span></button>
+ </div>
+ <div class="grp">Regular <span>add -ed · -d · -ied</span></div>
+ <div class="fcs" style="margin-bottom:18px">
+  <button class="fc reg"><span class="front"><span class="w">watch</span><br><span class="hint">tap</span></span><span class="back"><span class="w">watched</span><span class="ex2">I watched TV.</span></span></button>
+  <button class="fc reg"><span class="front"><span class="w">visit</span><br><span class="hint">tap</span></span><span class="back"><span class="w">visited</span><span class="ex2">I visited my grandmother.</span></span></button>
+  <button class="fc reg"><span class="front"><span class="w">cook</span><br><span class="hint">tap</span></span><span class="back"><span class="w">cooked</span><span class="ex2">I cooked dinner.</span></span></button>
+  <button class="fc reg"><span class="front"><span class="w">clean</span><br><span class="hint">tap</span></span><span class="back"><span class="w">cleaned</span><span class="ex2">I cleaned my room.</span></span></button>
+  <button class="fc reg"><span class="front"><span class="w">prepare</span><br><span class="hint">tap</span></span><span class="back"><span class="w">prepared</span><span class="ex2">I prepared a presentation.</span></span></button>
+  <button class="fc reg"><span class="front"><span class="w">study*</span><br><span class="hint">tap</span></span><span class="back"><span class="w">studied</span><span class="ex2">I studied English.</span></span></button>
+ </div>
+ <div class="row"><button class="btn sm" data-act="fc-reset">Reset cards</button><span class="bar">* supplementary verb: practises the -y → -ied spelling</span></div>
+</div>
+<div class="tn"><p><b>Time:</b> 2 min.</p><p><b>Do:</b> students say the past form, then you tap to check. Do irregular first, then regular. Cards start on the base form only.</p><p><b>Spelling flags:</b> prepare → prepared (add d only); study → studied (y → ied).</p><p><b>Source:</b> go/see/meet/eat are in the p. 34 dialogue; watch, visit, cook, clean, prepare, make, drive come from the p. 33 grammar note and sentence-building. <i>Study</i> is supplementary.</p><p>If students struggle: keep this slide as a visible verb bank for the rest of the lesson. If they do well: hide it later.</p></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="slide" data-title="Vocatree: Describe your experience">
+<div class="hd"><span class="kick">10 · Vocabulary</span><span class="tag book">Vocatree p. 33</span><span class="tag tc">Selection teacher-created</span><span class="tag time">Slides 6–11 · 10 min</span></div>
+<h1>Vocatree: describe your experience</h1>
+<div class="bd" id="s10"><div class="trees">
+ <div class="card tree">
+  <div class="br"><div class="lbl">Similar</div><button class="wd">exciting</button><button class="wd">fun</button><div class="wd blank">+ your idea</div></div>
+  <div class="mid"><div class="art" data-art="v-coaster" style="width:300px;margin:0 auto"></div><h3>Interesting</h3></div>
+  <div class="br"><div class="lbl">Opposite</div><button class="wd opp">boring</button><div class="wd blank">+ your idea</div></div>
+ </div>
+ <div class="card tree">
+  <div class="br"><div class="lbl">Similar</div><button class="wd">exhausting</button><div class="wd blank">+ your idea</div></div>
+  <div class="mid"><div class="art" data-art="v-tired" style="width:260px;margin:0 auto"></div><h3>Tiring</h3></div>
+  <div class="br"><div class="lbl">Contrasting</div><button class="wd opp">relaxing</button><button class="wd opp">refreshing</button><div class="wd blank">+ your idea</div></div>
+ </div></div>
+ <div class="row" style="margin-top:22px"><div class="card y" style="flex:1;font-size:28px;font-weight:700;padding:16px 26px">These are <b>contextual</b> similarities and contrasts: the words are close in <i>this</i> situation, not exact equivalents in every situation.</div><button class="btn sm" data-act="vt-reset">Reset words</button></div>
+</div>
+<div class="tn"><p><b>Time:</b> 3 min.</p><p><b>Do:</b> students brainstorm synonyms and antonyms first (book p. 33, Vocatree). Tap a box only to confirm. Dashed “your idea” boxes are for students' own words (accept <i>amazing, fascinating, great</i> for interesting; <i>boring, dull</i> for opposites).</p><p><b>Explain briefly:</b> “relaxing” is the opposite of “tiring” in the context of a weekend, but not the opposite of every meaning of tiring.</p><p><b>Source:</b> textbook p. 33 Vocatree uses the words <i>Interesting</i> and <i>Tiring</i>. The specific word selection is teacher-chosen to limit load.</p></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="slide" data-title="Tired or tiring?">
+<div class="hd"><span class="kick">11 · Adjectives</span><span class="tag tc">Teacher-created</span><span class="tag time">Slides 6–11 · 10 min</span></div>
+<h1>Tired or tiring?</h1>
+<div class="bd"><div class="row" style="align-items:flex-start;gap:40px">
+ <div class="pairs">
+  <div class="h">-ing = describes the activity</div><div class="h">-ed = describes how you feel</div>
+  <div class="pc">The activity was <span class="nw">tir<span class="ing">ing</span></span>.</div><div class="pc">I was <span class="nw">tir<span class="ed">ed</span></span>.</div>
+  <div class="pc">The movie was <span class="nw">interest<span class="ing">ing</span></span>.</div><div class="pc">I was <span class="nw">interest<span class="ed">ed</span></span>.</div>
+  <div class="pc">The party was <span class="nw">excit<span class="ing">ing</span></span>.</div><div class="pc">I was <span class="nw">excit<span class="ed">ed</span></span>.</div>
+  <div class="pc">The lesson was <span class="nw">bor<span class="ing">ing</span></span>.</div><div class="pc">I was <span class="nw">bor<span class="ed">ed</span></span>.</div>
+  <div class="pc">The holiday was <span class="nw">relax<span class="ing">ing</span></span>.</div><div class="pc">I was <span class="nw">relax<span class="ed">ed</span></span>.</div>
+ </div>
+ <div class="col" style="flex:1;gap:20px">
+  <div class="card y"><div class="lbl">Quick check</div>
+   <div class="q" style="margin-top:12px;line-height:1.7">Yesterday, I worked for 12 hours. It was <span class="blank-w" id="qc1"></span>, so I felt <span class="blank-w" id="qc2"></span>.</div></div>
+  <div class="row"><button class="btn pri sm" data-act="qc-show">Show answer</button><button class="btn sm" data-act="qc-reset">Reset</button></div>
+ </div></div></div>
+<div class="tn"><p><b>Time:</b> 2 min.</p><p><b>Rule:</b> -ing describes the thing, event or person that causes the feeling; -ed describes how a person feels.</p><p><b>Quick check:</b> students answer aloud, then press Show answer: <b>tiring, tired</b>.</p><p><b>Common problem:</b> “I was tiring after work” (see the Grammar detective on slide 15).</p></div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section class="slide" data-title="Pronunciation station">
+<div class="hd"><span class="kick">12 · Pronunciation</span><span class="tag tc">Teacher-created</span><span class="tag time">Slide 12 · 4 min</span></div>
+<h1>Pronunciation station: the -ed ending</h1>
+<div class="bd"><div class="cols3" style="margin-bottom:22px">
+ <div class="snd"><div class="ph">/t/</div><div class="wds"><span>watched<small>/wɒtʃt/</small></span><span>cooked<small>/kʊkt/</small></span></div><div class="rule">no extra syllable</div></div>
+ <div class="snd"><div class="ph">/d/</div><div class="wds"><span>cleaned<small>/kliːnd/</small></span><span>prepared<small>/prɪˈpeəd/</small></span></div><div class="rule">no extra syllable</div></div>
+ <div class="snd x"><div class="ph">/ɪd/</div><div class="wds"><span>visited<small>/ˈvɪzɪtɪd/</small></span><span>wanted*<small>/ˈwɒntɪd/</small></span></div><div class="rule">+1 syllable: vis-i-ted</div></div>
+ </div>
+ <div class="row" style="align-items:flex-start;gap:50px">
+  <div class="col" style="flex:1.1;gap:10px"><div class="lbl">Repeat after your teacher</div>
+   <div class="say">I <u>watched</u> TV last night.</div><div class="say">I <u>cleaned</u> my room yesterday.</div><div class="say">I <u>visited</u> my grandmother last weekend.</div></div>
+  <div class="col" style="flex:1;gap:8px"><div class="lbl">Question rhythm</div>
+   <div class="rh">What did you <b>DO</b> last <b>NIGHT</b>?</div><div class="rh">Where did you <b>GO</b> last <b>WEEKEND</b>?</div></div>
+ </div>
+ <div class="bar" style="margin-top:6px">* wanted: supplementary example. Teacher models; no recorded audio on this slide.</div>
+</div>
+<div class="tn"><p><b>Time:</b> 4 min total.</p><p><b>1.</b> Say each group, students repeat (1 min). <b>2.</b> The only rule they need: /ɪd/ adds a syllable after t or d sounds (visit-ed, want-ed). <b>3.</b> Repeat the three sentences (1.5 min). <b>4.</b> Question rhythm: clap the stressed words DO and NIGHT / GO and WEEKEND (1 min).</p><p><b>Goal:</b> make endings audible in conversation, not a phonetics lecture. Do not over-correct /t/ vs /d/ if the message is clear; focus on /ɪd/.</p></div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section class="slide" data-title="Beat the clock">
+<div class="hd"><span class="kick">13 · Verb retrieval</span><span class="tag tc">Teacher-created</span><span class="tag time">Slides 13–15 · 10 min</span></div>
+<h1>Beat the clock <small>say the past form, then make a sentence</small></h1>
+<div class="bd"><div class="bc">
+ <div class="bigcard" id="bcCard"><div class="t" id="bcCnt">Card 1 / 12</div><div class="w" id="bcW">go</div><div class="p" id="bcP">went</div><div class="t" id="bcT">Say it. Then use it in a sentence.</div></div>
+ <div class="col" style="gap:22px">
+  <div class="row" style="flex-wrap:wrap"><button class="btn pri" data-act="bc-rev" style="font-size:32px">Reveal</button><button class="btn" data-act="bc-next" style="font-size:32px">Next ›</button><button class="btn" data-act="bc-reset" style="font-size:32px">Reset</button></div>
+  <div class="card"><div class="lbl">Optional timer</div><div class="timer" id="bcTime">60</div>
+   <div class="row" style="margin-top:12px"><button class="btn sm" data-act="bc-t">Start / pause</button><button class="btn sm" data-act="bc-t0">Reset timer</button></div>
+   <div class="bar" style="margin-top:10px" id="bcTMsg">No speed penalties. Nobody is out.</div></div>
+ </div></div></div>
+<div class="tn"><p><b>Time:</b> 3 min.</p><p><b>Do:</b> students take turns. A base verb appears; the student says the past form and makes a sentence (“I went to the park”). Other students mime the action or check. Press <b>Reveal</b> only after the answer; <b>Next</b> for the next card; <b>Reset</b> reshuffles all 12 verbs.</p><p><b>Timer:</b> optional 60-second countdown for the whole round. No elimination, no points lost. If time ends, just finish the sentence.</p><p><b>Support:</b> accept short sentences. <b>Stretch:</b> require an extra detail (“I went to the park <i>with my friend</i>”).</p></div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section class="slide" data-title="Sentence building">
+<div class="hd"><span class="kick">14 · Sentence building</span><span class="tag book">Textbook p. 33</span><span class="tag tc">Magnets + key teacher-created</span><span class="tag time">Slides 13–15 · 10 min</span></div>
+<h1>Sentence building <small>fill the blanks</small></h1>
+<div class="bd"><div class="sb" id="sb">
+ <div class="col" style="gap:10px">
+  <div class="sl" id="sl"></div>
+  <div class="row" style="margin-top:6px"><button class="btn pri sm" data-act="sb-check">Check</button><button class="btn sm" data-act="sb-key">Show key</button><button class="btn sm" data-act="sb-reset">Reset</button><span class="sc" id="sbScore"></span></div>
+ </div>
+ <div class="col" style="gap:14px"><div class="row"><button class="btn sm on" data-act="sb-mode" data-m="mag">Magnets</button><button class="btn sm" data-act="sb-mode" data-m="open">Open answer</button></div>
+  <div id="sbBankWrap"><div class="bank" id="bank"></div><div class="bar" style="margin-top:10px">Tap a word, then tap a blank (or drag it). Tap a placed word to send it back. Some words are distractors.</div></div>
+  <div id="sbOpenNote" class="card y" style="display:none;font-size:28px;font-weight:700;line-height:1.4">Open-answer mode: type your own verb. Any correct past form is accepted (e.g. <i>cooked</i> in 7).</div>
+ </div></div></div>
+<div class="tn"><p><b>Time:</b> 4 min.</p><p><b>Source:</b> the eight sentences are the textbook p. 33 Sentence Building exercise. Magnets, distractors and key are teacher-created.</p><p><b>Do:</b> students try with magnets, then check. Use <b>Open answer</b> for stronger students. <b>Show key</b> displays the suggested answers only for blanks you choose to show.</p><p><b>Key:</b> 1 went · 2 watched · 3 met · 4 visited · 5 did · 6 cleaned · 7 made (cooked also accepted in open mode) · 8 drove. Other natural answers are also accepted in the check (e.g. “drove” in 1).</p><p><b>Distractors:</b> go, watch, meet, visit, does, clean, make, drive. Ask: “Why not <i>does</i> in 5?” (past question needs did).</p></div>
+</section>
+
+<!-- ============ 15 ============ -->
+<section class="slide" data-title="Grammar detective">
+<div class="hd"><span class="kick">15 · Correct the mistakes</span><span class="tag tc">Teacher-created</span><span class="tag time">Slides 13–15 · 10 min</span></div>
+<h1>Grammar detective: find the mistake</h1>
+<div class="bd"><div class="col" style="gap:14px;width:1500px" id="gd">
+  <div class="rv" tabindex="0" role="button"><span class="h">Correct</span><span class="q2">1. <span class="bad">What did you ate last night?</span></span><span class="a">What did you eat last night? <small style="font-size:24px;color:var(--g700)">After did → base verb.</small></span></div>
+  <div class="rv" tabindex="0" role="button"><span class="h">Correct</span><span class="q2">2. <span class="bad">I go to the park yesterday.</span></span><span class="a">I went to the park yesterday. <small style="font-size:24px;color:var(--g700)">Yesterday → past form.</small></span></div>
+  <div class="rv" tabindex="0" role="button"><span class="h">Correct</span><span class="q2">3. <span class="bad">Did you watched a movie?</span></span><span class="a">Did you watch a movie? <small style="font-size:24px;color:var(--g700)">Did already shows the past.</small></span></div>
+  <div class="rv" tabindex="0" role="button"><span class="h">Correct</span><span class="q2">4. <span class="bad">How did your weekend?</span></span><span class="a">How was your weekend? <small style="font-size:24px;color:var(--g700)">Use was, not did.</small></span></div>
+  <div class="rv" tabindex="0" role="button"><span class="h">Correct</span><span class="q2">5. <span class="bad">I was tiring after work.</span></span><span class="a">I was tired after work. <small style="font-size:24px;color:var(--g700)">-ed = how I feel.</small></span></div>
+  <button class="btn sm" data-act="rv-reset" style="align-self:flex-start">Reset</button>
+ </div></div>
+<div class="tn"><p><b>Time:</b> 3 min.</p><p><b>Do:</b> ask students to say <i>why</i> each sentence is wrong before you tap to reveal the correction. These mistakes are teacher-created and based on typical errors with this grammar.</p><p><b>Corrections:</b> 1 What did you eat last night? · 2 I went to the park yesterday. · 3 Did you watch a movie? · 4 How was your weekend? · 5 I was tired after work.</p></div>
+</section>
+
+<!-- ============ 16 ============ -->
+<section class="slide" data-title="Keep the conversation going">
+<div class="hd"><span class="kick">16 · Conversation loop</span><span class="tag tc">Teacher-created</span><span class="tag time">Slides 16–18 · 7 min</span></div>
+<h1>Keep the conversation going</h1>
+<div class="bd"><div class="loop" id="loop">
+ <svg width="100%" height="100%" viewBox="0 0 1740 790" style="position:absolute;inset:0;pointer-events:none"><defs><marker id="ah" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto"><path d="M0 0L10 6L0 12Z" fill="#1E201F"/></marker></defs>
+  <g fill="none" stroke="#1E201F" stroke-width="7" stroke-linecap="round" marker-end="url(#ah)">
+   <path d="M720 170H1020" marker-end="url(#ah)"/><path d="M1390 332V428"/><path d="M1020 600H720"/><path d="M350 428V332"/></g>
+  <circle cx="870" cy="385" r="86" fill="#F6CC16" stroke="#1E201F" stroke-width="5"/><text x="870" y="378" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">Repeat</text><text x="870" y="414" text-anchor="middle" font-size="24" font-weight="700" fill="#1E201F">to keep going</text></svg>
+ <div class="lc" style="left:0;top:20px"><div class="nb">1</div><h3>Open</h3><div class="big">How was your weekend?</div><div class="alt">or: What did you do last night?</div></div>
+ <div class="lc" style="left:1040px;top:20px"><div class="nb">2</div><h3>Answer + detail</h3><div class="big">It was fun. I met my friends.</div><div class="alt">or: It was tiring. I cleaned my room.</div></div>
+ <div class="lc" style="left:1040px;top:440px"><div class="nb">3</div><h3>React</h3><div class="big">That sounds like fun!</div><div class="alt">or: Really? · Oh no! · Nice!</div></div>
+ <div class="lc" style="left:0;top:440px"><div class="nb">4</div><h3>Follow up</h3><div class="big">Where did you go?</div><div class="alt">or: Who did you meet? · What did you eat?</div></div>
+</div></div>
+<div class="tn"><p><b>Time:</b> 2 min.</p><p><b>Do:</b> demonstrate once with a strong student: Open → Answer + detail → React → Follow up → back to Open with the roles swapped. Tap a card to highlight the step you are on.</p><p><b>Why:</b> students often answer in one word and stop. The loop gives them four moves that keep a conversation alive for 60–90 seconds.</p><p><b>Source:</b> “That sounds like fun” is from the p. 34 dialogue; the loop is teacher-created.</p></div>
+</section>
+
+<!-- ============ 17 ============ -->
+<section class="slide" data-title="Storyboard: You look tired">
+<div class="hd"><span class="kick">17 · Storyboard 01</span><span class="tag book">Textbook p. 34 · Situation 01</span><span class="tag tc">Prompts teacher-created</span><span class="tag time">Slides 16–18 · 7 min</span></div>
+<h1>Situation 01: You look tired</h1>
+<div class="bd" id="s17"><div class="sb2">
+ <div class="art" data-art="colleagues"></div>
+ <div class="col" style="gap:14px">
+  <div class="bub open"><span class="sp">A</span>“How was your night? You look tired.”</div>
+  <div class="bub empty"><span class="sp" style="background:var(--g500)">B</span>Your turn…</div>
+  <div class="bub empty"><span class="sp" style="background:var(--g500)">A</span>React + follow-up question…</div>
+  <div class="lbl" style="margin-top:6px">Optional prompts</div>
+  <div class="chips row" style="flex-wrap:wrap;gap:10px"><span class="chip">Stayed up late</span><span class="chip">Watched a movie</span><span class="chip">Went to bed late</span><span class="chip">Met friends</span></div>
+  <button class="btn sm" data-act="toggle-hide" data-t="#s17" style="align-self:flex-start">Hide / show prompts</button>
+ </div></div></div>
+<div class="tn"><p><b>Time:</b> 3 min (with slide 18).</p><p><b>Source:</b> textbook p. 34, Storyboard Situation 01. The first speech bubble is the book's: “How was your night? You look tired.” Students complete the conversation themselves.</p><p><b>Do:</b> pairs, 2 min, then switch roles. Tap prompt chips to mark ideas used. Encourage the four-step loop from slide 16. Monitor and note one good sentence and one priority error per student for delayed feedback.</p><p><b>Stronger students:</b> hide prompts and ask for a surprise follow-up question.</p></div>
+</section>
+
+<!-- ============ 18 ============ -->
+<section class="slide" data-title="Storyboard: Back from vacation">
+<div class="hd"><span class="kick">18 · Storyboard 02</span><span class="tag book">Textbook p. 34 · Situation 02 · p. 35</span><span class="tag tc">Prompts teacher-created</span><span class="tag time">Slides 16–18 · 7 min</span></div>
+<h1>Situation 02: Back from vacation</h1>
+<div class="bd" id="s18"><div class="sb2">
+ <div class="art" data-art="hotel"></div>
+ <div class="col" style="gap:14px">
+  <div class="bub open"><span class="sp">A</span>“How was your vacation? Where did you go?”</div>
+  <div class="bub empty"><span class="sp" style="background:var(--g500)">B</span>Your turn…</div>
+  <div class="lbl" style="margin-top:6px">Optional prompts</div>
+  <div class="chips row" style="flex-wrap:wrap;gap:10px"><span class="chip">Went to Da Nang</span><span class="chip">Visited tourist attractions</span><span class="chip">Ate seafood</span><span class="chip">Met friends</span></div>
+  <div class="row"><button class="btn sm" data-act="toggle-hide" data-t="#s18">Hide / show prompts</button><button class="btn pri sm" data-act="drawer">Speaking pattern bank</button></div>
+ </div></div>
+ <div class="drawer" id="drawer18"><div class="row"><div class="lbl" style="font-size:24px">Speaking patterns · textbook p. 35</div><span class="tag book">Textbook p. 35</span><button class="btn sm" data-act="drawer" style="margin-left:auto">Close ✕</button></div>
+  <div class="g3">
+   <div class="pb"><h4>I … after work.</h4><p>I met a friend after work.</p><p>I went home after work.</p><p>I watched a movie after work.</p></div>
+   <div class="pb"><h4>We met for …</h4><p>We met for coffee.</p><p>We met for dinner.</p><p>We met for drinks.</p></div>
+   <div class="pb"><h4>How was your …?</h4><p>How was your weekend?</p><p>How was your night?</p><p>How was your vacation?</p></div>
+  </div></div></div>
+<div class="tn"><p><b>Time:</b> 4 min (with slide 17).</p><p><b>Source:</b> textbook p. 34 Situation 02 (“How was your vacation? Where did you go?”) and the Speaking Patterns on p. 35 (open the pattern bank when students need support).</p><p><b>Do:</b> pairs again with fewer prompts. Switch roles. For one student alone, you are the partner.</p><p><b>Feedback:</b> quick pronunciation and grammar feedback between rounds. Listen for did + base verb and past forms.</p></div>
+</section>
+
+<!-- ============ 19 ============ -->
+<section class="slide" data-title="Secret role cards">
+<div class="hd"><span class="kick">19 · Secret role cards</span><span class="tag tc">Teacher-created</span><span class="tag time">Slides 19–20 · 12 min</span></div>
+<h1>Secret role cards <small>ask questions to find out what your partner did</small></h1>
+<div class="bd"><div class="rc" id="rc">
+ <div class="rcard" data-o="1"><div class="face bk2"><b>?</b><span>Secret card · tap</span></div><div class="face fr"><div class="art" data-art="i-party"></div><h3>The party animal</h3><ul><li>Went to a birthday party</li><li>Met some old friends</li><li>Ate pizza</li><li>Went home at 2 a.m.</li></ul><div class="fel">Exciting but tiring</div></div></div>
+ <div class="rcard" data-o="2"><div class="face bk2"><b>?</b><span>Secret card · tap</span></div><div class="face fr"><div class="art" data-art="i-home"></div><h3>The homebody</h3><ul><li>Stayed at home</li><li>Watched a movie</li><li>Cooked dinner</li><li>Cleaned the room</li></ul><div class="fel">Relaxing</div></div></div>
+ <div class="rcard" data-o="3"><div class="face bk2"><b>?</b><span>Secret card · tap</span></div><div class="face fr"><div class="art" data-art="i-trip"></div><h3>The traveller</h3><ul><li>Went to Da Lat</li><li>Visited a coffee shop</li><li>Ate local food</li><li>Took some photos</li></ul><div class="fel">Interesting</div></div></div>
+ <div class="rcard" data-o="4"><div class="face bk2"><b>?</b><span>Secret card · tap</span></div><div class="face fr"><div class="art" data-art="i-work"></div><h3>The workaholic</h3><ul><li>Worked all weekend</li><li>Prepared a presentation</li><li>Met a client</li><li>Went to bed late</li></ul><div class="fel">Exhausting</div></div></div>
+</div>
+<div class="row" style="margin-top:34px;flex-wrap:wrap"><button class="btn pri" data-act="rc-shuffle">🔀 Shuffle</button><button class="btn" data-act="rc-hide">Hide cards</button><button class="btn" data-act="rc-show">Reveal all</button><button class="btn" data-act="rc-reset">Reset</button></div></div>
+<div class="tn"><p><b>Time:</b> 5 min (Round 1 of the 12-minute block).</p><p><b>Do:</b> shuffle; each student taps one card, reads it silently (turn the screen away or hold up a phone), then hides it. Partners ask questions to find out what the card says: “Where did you go?” “Did you eat out?” “How was your weekend?” Students <b>answer in character</b>.</p><p><b>Reveal all</b> only at the end so partners can check. Cards are teacher-created: not from the textbook.</p><p><b>Listen for:</b> did + base verb in questions; correct past forms in answers; adjectives (exciting, tiring, relaxing, interesting, exhausting).</p></div>
+</section>
+
+<!-- ============ 20 ============ -->
+<section class="slide" data-title="Monday morning catch-up">
+<div class="hd"><span class="kick">20 · Monday morning catch-up</span><span class="tag tc">Teacher-created</span><span class="tag time">Slides 19–20 · 12 min</span></div>
+<h1>Monday morning catch-up <small>talk about your real weekend</small></h1>
+<div class="bd" id="s20"><div class="s20">
+ <div class="col"><div class="lbl">Question bank</div>
+  <div class="qbank"><span class="chip">How was your weekend?</span><span class="chip">What did you do last night?</span><span class="chip">Where did you go?</span><span class="chip">Who did you meet?</span><span class="chip">What did you eat?</span><span class="chip">What time did you go home?</span><span class="chip">Were you tired?</span></div></div>
+ <div class="col" style="gap:20px">
+  <div class="card y"><div class="lbl">Challenge</div><div class="q" style="font-size:34px;margin-top:8px">Who had the most <b>exciting</b>, <b>relaxing</b> or <b>tiring</b> weekend? Then report one thing about your partner.</div></div>
+  <div class="card"><div class="lbl">Example</div><div style="font-size:30px;font-weight:700;margin-top:8px;line-height:1.35">Anna had a tiring weekend. She went to a party and went home very late.</div><div class="stem bar" style="margin-top:10px;font-size:24px">Stem: ___ had a ___ weekend. He / She ___ and ___.</div></div>
+  <button class="btn pri" data-act="toggle-hide" data-t="#s20" style="align-self:flex-start">Hide / show prompts</button>
+ </div></div></div>
+<div class="tn"><p><b>Time:</b> 7 min speaking + 2 min feedback, with slide 19 = 12 min.</p><p><b>Round 2 (5 min):</b> students change partners and talk about their <i>actual</i> recent experiences. Press <b>Hide prompts</b> to push them to spontaneous questions and follow-ups.</p><p><b>Report (1 min):</b> each student says one sentence about their partner (“Anna had a tiring weekend…”).</p><p><b>Delayed feedback (2 min):</b> note errors while they talk; do not interrupt. Give each student one successful feature and one priority error. Use the checklist on the next slide.</p><p><b>Struggling?</b> keep the verb bank (slide 9) and question stems visible. <b>Strong?</b> hide prompts and require unplanned follow-up questions.</p></div>
+</section>
+
+<!-- ============ 21 ============ -->
+<section class="slide" data-title="Feedback and exit ticket">
+<div class="hd"><span class="kick">21 · Feedback + exit ticket</span><span class="tag tc">Teacher-created</span><span class="tag time">Slide 21 · 3 min</span></div>
+<h1>Feedback and exit ticket</h1>
+<div class="bd"><div class="s21">
+ <div class="col" style="gap:10px" id="ck"><div class="lbl">Teacher checklist</div>
+  <button class="ck"><i></i><span>Asked three past-tense questions.</span></button>
+  <button class="ck"><i></i><span>Used four correct past-tense verbs.</span></button>
+  <button class="ck"><i></i><span>Used <b>did + base verb</b> correctly.</span></button>
+  <button class="ck"><i></i><span>Described an experience using an adjective.</span></button>
+  <button class="ck"><i></i><span>Reacted and asked a follow-up question.</span></button>
+  <button class="btn sm" data-act="ck-reset" style="align-self:flex-start;margin-top:4px">Reset checklist</button></div>
+ <div class="col" style="gap:12px"><div class="lbl">Exit ticket · no verb bank</div>
+  <div class="rv" tabindex="0" role="button" style="font-size:32px"><span class="h">Answer</span>1. Where ___ you ___ yesterday? (go)<span class="a">Where did you go yesterday?</span></div>
+  <div class="card" style="font-size:32px;font-weight:700;line-height:1.3;padding:16px 26px">2. What did you do after work yesterday?</div>
+  <div class="card" style="font-size:32px;font-weight:700;line-height:1.3;padding:16px 26px">3. Ask your teacher a question about their last weekend.</div></div>
+ <div class="card y" style="grid-column:1/3;display:flex;align-items:center;gap:30px"><div class="lbl" style="font-size:24px">Homework</div><div style="font-size:32px;font-weight:700;line-height:1.3">Record a 45–60-second voice message about your last weekend using at least <b>five</b> past-tense verbs.</div></div>
+</div></div>
+<div class="tn"><p><b>Time:</b> 3 min.</p><p><b>Checklist:</b> tick for the whole class or privately per student: three past-tense questions · four correct past verbs · did + base verb · an adjective · a reaction and a follow-up. Success criterion: a 60–90-second conversation about a recent experience.</p><p><b>Exit ticket:</b> students write answers without the verb bank. Q1 answer: <b>Where did you go yesterday?</b> Q2 and Q3 assess independent production. Tap Q1 only after they have written.</p><p><b>Homework:</b> a 45–60-second voice message about last weekend: when, where, who, what, how they felt. At least five past-tense verbs.</p><p><b>Feedback:</b> give one success and one priority error for each student.</p></div>
+</section>
+</div></div>
+
+<div id="ctl"><button data-nav="-1" title="Previous (←)">‹</button><button data-nav="1" title="Next (→)">›</button><button id="bn" title="Teacher notes (N)">Notes</button><button id="bf" title="Fullscreen (F)">⛶</button></div>
+<div id="notes"></div>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var INK='#1E201F',Y='#F6CC16',OR='#F28A2E',RED='#C23B2E',GRN='#2F7D4A';
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ---------- ART (inline SVG, no images) ---------- */
+var S='stroke="'+INK+'" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+function P(x,y,s,o){
+ o=Object.assign({skin:'#F2C9A0',hair:'#2B211C',st:'short',shirt:OR,mood:'neutral',hat:0,glasses:0,bow:0,sweat:0},o||{});
+ var st='stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"',g='<g transform="translate('+x+' '+y+') scale('+s+')">';
+ if(o.st==='long')g+='<path d="M-54 -6C-60 -66 60 -66 54 -6L60 64Q0 76 -60 64Z" fill="'+o.hair+'" '+S+'/>';
+ g+='<rect x="-15" y="34" width="30" height="42" rx="10" fill="'+o.skin+'" '+S+'/>';
+ g+='<path d="M-84 210Q-84 78 0 72Q84 78 84 210Z" fill="'+o.shirt+'" '+S+'/>';
+ g+=o.bow?'<path d="M-26 74L0 130L26 74Z" fill="#fff" '+S+'/><path d="M-20 84L0 94L-20 104ZM20 84L0 94L20 104Z" fill="'+RED+'" '+S+'/>':'<path d="M-18 74L0 98L18 74Z" fill="'+o.skin+'" '+S+'/>';
+ g+='<circle cx="-46" cy="2" r="9" fill="'+o.skin+'" '+S+'/><circle cx="46" cy="2" r="9" fill="'+o.skin+'" '+S+'/><circle r="46" fill="'+o.skin+'" '+S+'/>';
+ if(o.st!=='bald')g+='<path d="M-47 -6C-56 -62 56 -62 47 -6C42 -30 22 -38 0 -36C-22 -38 -42 -30 -47 -6Z" fill="'+o.hair+'" '+S+'/>';
+ if(o.st==='bun')g+='<circle cy="-62" r="17" fill="'+o.hair+'" '+S+'/>';
+ if(o.hat)g+='<path d="M-38 -34L-30 -66H30L38 -34Z" fill="'+RED+'" '+S+'/><path d="M-36 -42H36" stroke="'+Y+'" stroke-width="7"/>';
+ var m={
+  neutral:'<circle cx="-17" cy="-2" r="4.5" fill="'+INK+'"/><circle cx="17" cy="-2" r="4.5" fill="'+INK+'"/><path d="M-12 22Q0 29 12 22" fill="none" '+st+'/>',
+  happy:'<path d="M-26 0Q-17 -11 -8 0M8 0Q17 -11 26 0" fill="none" '+st+'/><path d="M-17 14Q0 38 17 14Z" fill="#7A2A22" '+st+'/>',
+  tired:'<path d="M-26 -4H-8M8 -4H26" fill="none" '+st+'/><path d="M-24 7Q-17 13 -10 7M10 7Q17 13 24 7" fill="none" stroke="#B5775F" stroke-width="3.5" stroke-linecap="round"/><path d="M-28 -15L-9 -10M28 -15L9 -10" fill="none" '+st+'/><path d="M-10 25H10" fill="none" '+st+'/>',
+  yawn:'<path d="M-26 -4Q-17 5 -8 -4M8 -4Q17 5 26 -4" fill="none" '+st+'/><path d="M-28 -15L-9 -12M28 -15L9 -12" fill="none" '+st+'/><ellipse cy="26" rx="15" ry="20" fill="#7A2A22" '+st+'/><rect x="-34" y="34" width="66" height="36" rx="18" fill="'+o.skin+'" '+S+'/><path d="M-14 38V54M2 38V54M18 38V54" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/>',
+  think:'<circle cx="-17" cy="-2" r="4.5" fill="'+INK+'"/><circle cx="17" cy="-2" r="4.5" fill="'+INK+'"/><path d="M-26 -14Q-17 -20 -9 -14" fill="none" '+st+'/><circle cy="25" r="6" fill="none" '+st+'/>'
+ };
+ g+=m[o.mood];
+ if(o.glasses)g+='<circle cx="-17" cy="-2" r="12" fill="#fff" fill-opacity=".4" stroke="'+INK+'" stroke-width="3"/><circle cx="17" cy="-2" r="12" fill="#fff" fill-opacity=".4" stroke="'+INK+'" stroke-width="3"/><path d="M-5 -2H5" stroke="'+INK+'" stroke-width="3"/>';
+ if(o.sweat)g+='<path d="M60 -36Q52 -20 60 -14Q68 -20 60 -36Z" fill="#fff" '+S+'/>';
+ return g+'</g>';
+}
+function cup(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><path d="M-22 -34H22L16 26H-16Z" fill="#fff" '+S+'/><path d="M-20 -14H20L18 2H-18Z" fill="'+OR+'" '+S+'/><path d="M-26 -34H26V-44H-26Z" fill="'+INK+'" '+S+'/></g>';}
+function svg(w,h,body,bg){return '<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg" role="img">'+(bg||'')+body+'</svg>'}
+var ART={
+ tired:function(){
+  var b='<rect width="900" height="700" rx="40" fill="#FEF6DA"/><rect x="560" y="70" width="260" height="230" rx="10" fill="#fff" '+S+'/><path d="M690 70V300M560 185H820" '+S+'/><circle cx="760" cy="130" r="28" fill="'+Y+'"/>';
+  b+='<circle cx="130" cy="140" r="54" fill="#fff" '+S+'/><path d="M130 140V104M130 140L158 140" '+S+' stroke-width="6"/><text x="130" y="218" text-anchor="middle" font-size="26" font-weight="800" fill="'+INK+'">3:00 p.m.</text>';
+  b+='<path d="M40 560H130L120 640H50Z" fill="'+OR+'" '+S+'/><path d="M85 560Q40 500 60 450Q90 500 85 560ZM85 560Q130 490 120 440Q95 500 85 560ZM85 560Q10 520 20 480Q70 500 85 560Z" fill="'+GRN+'" '+S+'/>';
+  b+=P(450,278,1.9,{mood:'yawn',glasses:1,shirt:'#F7F2E3',hair:'#3A2A22'});
+  b+='<text x="600" y="214" font-size="64" font-weight="800" fill="'+OR+'">Z</text><text x="650" y="168" font-size="46" font-weight="800" fill="'+OR+'">z</text><text x="688" y="132" font-size="34" font-weight="800" fill="'+OR+'">z</text>';
+  b+='<rect x="50" y="500" width="800" height="60" rx="12" fill="#D9A25A" '+S+'/><rect x="90" y="560" width="30" height="130" fill="#C98B4B" '+S+'/><rect x="780" y="560" width="30" height="130" fill="#C98B4B" '+S+'/>';
+  b+='<rect x="600" y="398" width="190" height="104" rx="8" fill="#8A867C" '+S+'/><circle cx="695" cy="450" r="10" fill="#fff"/>'+cup(190,500,1.1);
+  b+='<path d="M170 436Q160 420 172 408Q184 396 172 384M205 436Q195 420 207 408" fill="none" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round" opacity=".5"/>';
+  return svg(900,700,b);},
+ restaurant:function(){
+  var b='<defs><pattern id="chk" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#fff"/><rect width="22" height="22" fill="#F0A79D"/><rect x="22" y="22" width="22" height="22" fill="#F0A79D"/></pattern></defs>';
+  b+='<rect width="900" height="620" rx="40" fill="#FEF6DA"/><rect x="250" y="20" width="400" height="64" rx="10" fill="'+INK+'"/><text x="450" y="64" text-anchor="middle" font-size="40" font-weight="800" fill="'+Y+'" letter-spacing="5">RISTORANTE</text>';
+  var cl=['#2F7D4A','#fff','#C23B2E'],i,x;for(i=0;i<12;i++){x=40+i*70;b+='<path d="M'+x+' 104L'+(x+60)+' 104L'+(x+30)+' 150Z" fill="'+cl[i%3]+'" '+S+' stroke-width="3"/>';}
+  b+='<path d="M40 104H860" '+S+'/><path d="M200 84V210M700 84V210" '+S+' stroke-width="3"/><path d="M170 232Q200 190 230 232Z" fill="'+Y+'" '+S+'/><path d="M670 232Q700 190 730 232Z" fill="'+Y+'" '+S+'/>';
+  b+=P(160,300,1.1,{st:'long',hair:'#6B3E26',shirt:RED,mood:'happy'})+P(365,300,1.1,{st:'bun',hair:'#D9A441',shirt:GRN,mood:'happy',skin:'#F6D3B3'})+P(560,300,1.1,{shirt:'#D9A21B',mood:'happy',skin:'#C98F63'})+P(760,300,1.1,{glasses:1,shirt:'#8A867C',mood:'happy',hair:'#4A3A32'});
+  b+='<path d="M20 440H880L930 620H-30Z" fill="url(#chk)" '+S+'/>';
+  [[160,500],[365,520],[560,510],[760,500]].forEach(function(p){b+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="68" ry="22" fill="#fff" '+S+'/><ellipse cx="'+p[0]+'" cy="'+(p[1]-4)+'" rx="44" ry="13" fill="#F2D46B" '+S+' stroke-width="3"/><circle cx="'+(p[0]-8)+'" cy="'+(p[1]-6)+'" r="7" fill="'+RED+'"/>';});
+  b+='<path d="M262 430L274 470H250Z M262 470V500" fill="#8A1F2B" '+S+' stroke-width="3"/><path d="M462 430L474 470H450Z M462 470V500" fill="#8A1F2B" '+S+' stroke-width="3"/><rect x="437" y="470" width="26" height="40" rx="4" fill="#fff" '+S+' stroke-width="3"/><path d="M450 470V458" '+S+' stroke-width="3"/><path d="M450 440Q442 452 450 458Q458 452 450 440Z" fill="'+Y+'"/>';
+  return svg(900,620,b);},
+ colleagues:function(){
+  var b='<rect width="1000" height="560" rx="36" fill="#FEF6DA"/><rect x="0" y="470" width="1000" height="90" fill="#E4DFD2"/><rect x="40" y="60" width="140" height="330" rx="8" fill="#fff" '+S+'/><circle cx="160" cy="230" r="8" fill="'+INK+'"/><rect x="830" y="80" width="130" height="150" rx="8" fill="#fff" '+S+'/><path d="M830 155H960" '+S+'/>';
+  b+=P(250,248,1.5,{shirt:GRN,mood:'neutral',hair:'#4A3A32'})+'<g transform="rotate(5 500 400)">'+P(500,262,1.5,{shirt:OR,mood:'tired',glasses:1,sweat:0,hair:'#2B211C'})+'</g>'+P(760,248,1.5,{st:'bun',shirt:'#8A867C',mood:'think',hair:'#6B3E26'});
+  [[250,470],[500,486],[760,470]].forEach(function(p,k){b+='<circle cx="'+(p[0]-34)+'" cy="'+(p[1]+6)+'" r="17" fill="#F2C9A0" '+S+'/>'+cup(p[0]-34,p[1]-6,.9);});
+  b+='<text x="640" y="150" font-size="52" font-weight="800" fill="'+OR+'">Z</text><text x="690" y="108" font-size="38" font-weight="800" fill="'+OR+'">z</text>';
+  return svg(1000,560,b);},
+ hotel:function(){
+  var b='<rect width="1000" height="560" rx="36" fill="#FEF6DA"/><rect x="380" y="40" width="240" height="64" rx="10" fill="'+INK+'"/><text x="500" y="86" text-anchor="middle" font-size="40" font-weight="800" fill="'+Y+'" letter-spacing="8">HOTEL</text>';
+  b+='<rect x="60" y="130" width="150" height="190" rx="8" fill="#fff" '+S+'/><path d="M135 130V320M60 225H210" '+S+'/><circle cx="145" cy="190" r="30" fill="'+Y+'" opacity=".8"/>';
+  b+='<path d="M870 470V330" '+S+'/><path d="M870 340Q820 290 800 330Q840 320 870 340ZM870 340Q930 290 950 330Q910 320 870 340ZM870 330Q860 270 830 270Q850 300 870 330Z" fill="'+GRN+'" '+S+'/>';
+  b+=P(300,250,1.5,{st:'long',hair:'#2B211C',shirt:INK,bow:1,hat:1,mood:'think'})+P(700,250,1.5,{shirt:INK,bow:1,hat:1,mood:'happy',skin:'#C98F63',hair:'#2B211C'});
+  b+='<rect x="0" y="420" width="1000" height="140" fill="#D9A25A" '+S+'/><path d="M0 440H1000" '+S+' stroke-width="3"/><path d="M445 420Q445 380 485 380Q525 380 525 420Z" fill="'+Y+'" '+S+'/><path d="M485 380V368" '+S+'/><rect x="840" y="400" width="90" height="70" rx="10" fill="'+OR+'" '+S+'/><path d="M868 400V385H902V400" fill="none" '+S+'/>';
+  return svg(1000,560,b);},
+ 'i-tv':function(){return svg(160,160,'<rect x="16" y="34" width="128" height="86" rx="12" fill="#fff" '+S+'/><rect x="28" y="46" width="104" height="62" rx="6" fill="#FEF6DA" '+S+' stroke-width="3"/><path d="M70 62V92L98 77Z" fill="'+OR+'" '+S+' stroke-width="3"/><path d="M62 34L50 12M98 34L110 12M44 120L38 142M116 120L122 142" '+S+'/>');},
+ 'i-cook':function(){return svg(160,160,'<rect x="12" y="108" width="136" height="38" rx="8" fill="#8A867C" '+S+'/><path d="M36 64H124V102Q124 110 116 110H44Q36 110 36 102Z" fill="'+OR+'" '+S+'/><rect x="30" y="54" width="100" height="14" rx="7" fill="'+Y+'" '+S+'/><path d="M22 78H36M124 78H138" '+S+'/><path d="M60 40Q52 30 60 22Q68 14 60 6M100 40Q92 30 100 22Q108 14 100 6" fill="none" '+S+' stroke-width="3.5"/>');},
+ 'i-bed':function(){return svg(160,160,'<rect x="10" y="68" width="14" height="80" rx="5" fill="#C98B4B" '+S+'/><rect x="14" y="98" width="132" height="34" rx="8" fill="'+OR+'" '+S+'/><rect x="30" y="80" width="46" height="24" rx="11" fill="#fff" '+S+'/><path d="M86 98V132M136 132V146M20 132V146" '+S+'/><path d="M112 14A24 24 0 1 0 136 48A19 19 0 0 1 112 14Z" fill="'+Y+'" '+S+'/><text x="80" y="64" font-size="30" font-weight="800" fill="'+INK+'">z</text><text x="100" y="42" font-size="22" font-weight="800" fill="'+INK+'">z</text>');},
+ 'i-meet':function(){return svg(160,160,P(46,70,.4,{st:'long',hair:'#6B3E26',shirt:GRN,mood:'happy'})+P(114,70,.4,{shirt:OR,mood:'happy',skin:'#C98F63'})+'<path d="M80 40C62 26 66 10 80 20C94 10 98 26 80 40Z" fill="'+RED+'" '+S+' stroke-width="3"/><path d="M26 144H134" '+S+'/>');},
+ 'i-clean':function(){return svg(160,160,'<path d="M118 14L66 106" '+S+' stroke-width="7"/><path d="M48 104L90 114L78 150L30 138Z" fill="'+Y+'" '+S+'/><path d="M46 124L64 128M58 114L72 118" '+S+' stroke-width="3"/><path d="M122 70L127 85L142 90L127 95L122 110L117 95L102 90L117 85Z" fill="'+OR+'" '+S+' stroke-width="3"/><path d="M130 130L134 140L144 144L134 148L130 158L126 148L116 144L126 140Z" fill="'+Y+'" '+S+' stroke-width="3"/>');},
+ 'i-eat':function(){return svg(160,160,'<circle cx="80" cy="84" r="48" fill="#fff" '+S+'/><circle cx="80" cy="84" r="32" fill="#FEF6DA" '+S+' stroke-width="3"/><path d="M62 86Q80 58 98 86Q80 108 62 86" fill="none" stroke="'+Y+'" stroke-width="7" stroke-linecap="round"/><circle cx="80" cy="84" r="8" fill="'+RED+'"/><path d="M14 36V66M22 36V66M30 36V66M14 66Q22 78 30 66M22 78V140M146 36Q156 62 146 92V140" fill="none" '+S+' stroke-width="3.5"/>');},
+ 'i-party':function(){return svg(160,160,'<path d="M52 142L80 42L108 142Z" fill="'+OR+'" '+S+'/><circle cx="80" cy="34" r="11" fill="'+Y+'" '+S+'/><circle cx="76" cy="96" r="6" fill="'+Y+'"/><circle cx="90" cy="122" r="6" fill="'+Y+'"/><ellipse cx="24" cy="52" rx="16" ry="20" fill="'+RED+'" '+S+'/><path d="M24 72V112" '+S+' stroke-width="3"/><ellipse cx="136" cy="62" rx="16" ry="20" fill="'+GRN+'" '+S+'/><path d="M136 82V122" '+S+' stroke-width="3"/><path d="M110 20L118 30M130 30L124 40M38 20L30 30" '+S+' stroke-width="4"/>');},
+ 'i-home':function(){return svg(160,160,'<path d="M16 84L80 28L144 84Z" fill="'+OR+'" '+S+'/><rect x="32" y="84" width="96" height="62" fill="#FEF6DA" '+S+'/><rect x="68" y="104" width="26" height="42" fill="'+Y+'" '+S+'/><rect x="40" y="98" width="20" height="20" fill="#fff" '+S+' stroke-width="3"/><path d="M114 100C106 92 110 84 114 90C118 84 122 92 114 100Z" fill="'+RED+'"/>');},
+ 'i-trip':function(){return svg(160,160,'<rect x="28" y="60" width="104" height="78" rx="12" fill="'+OR+'" '+S+'/><path d="M62 60V44Q62 36 70 36H90Q98 36 98 44V60" fill="none" '+S+'/><path d="M52 60V138M108 60V138" '+S+' stroke-width="3"/><circle cx="80" cy="100" r="14" fill="'+Y+'" '+S+' stroke-width="3"/><path d="M110 18L150 28L120 46Z" fill="#fff" '+S+' stroke-width="3"/>');},
+ 'i-work':function(){return svg(160,160,'<rect x="16" y="44" width="88" height="60" rx="6" fill="#fff" '+S+'/><path d="M34 92V76M52 92V64M70 92V72M88 92V58" stroke="'+OR+'" stroke-width="9" stroke-linecap="round"/><path d="M6 108H114L106 122H14Z" fill="#8A867C" '+S+'/><circle cx="124" cy="40" r="22" fill="#fff" '+S+'/><path d="M124 40V26M124 40L134 46" '+S+' stroke-width="3.5"/><rect x="112" y="92" width="34" height="36" rx="6" fill="'+Y+'" '+S+'/><path d="M146 100H154V116H146" fill="none" '+S+' stroke-width="3.5"/>');},
+ 'v-coaster':function(){return svg(300,220,'<path d="M20 204H280" '+S+'/><path d="M40 204V150M90 204V110M140 204V80M200 204V130M250 204V120" '+S+' stroke="#8A867C"/><path d="M10 170C60 170 80 60 140 60C190 60 190 140 230 140C262 140 270 100 292 90" fill="none" stroke="'+INK+'" stroke-width="12" stroke-linecap="round"/><path d="M10 170C60 170 80 60 140 60C190 60 190 140 230 140C262 140 270 100 292 90" fill="none" stroke="'+OR+'" stroke-width="5" stroke-linecap="round"/><rect x="112" y="38" width="56" height="26" rx="8" fill="'+Y+'" '+S+'/><circle cx="127" cy="30" r="9" fill="#F2C9A0" '+S+' stroke-width="3"/><circle cx="153" cy="30" r="9" fill="#C98F63" '+S+' stroke-width="3"/><path d="M120 36L110 14M160 36L170 14" '+S+' stroke-width="3.5"/><path d="M40 40L44 52L56 56L44 60L40 72L36 60L24 56L36 52Z" fill="'+Y+'" '+S+' stroke-width="3"/><path d="M240 30L243 38L251 41L243 44L240 52L237 44L229 41L237 38Z" fill="'+OR+'" '+S+' stroke-width="3"/>');},
+ 'v-tired':function(){return svg(260,220,P(130,100,.95,{mood:'tired',shirt:'#8A867C',sweat:1,glasses:0})+'<text x="190" y="40" font-size="40" font-weight="800" fill="'+OR+'">Z</text><text x="222" y="18" font-size="26" font-weight="800" fill="'+OR+'">z</text>');}
+};
+$$('[data-art]').forEach(function(el){el.innerHTML=ART[el.dataset.art]()});
+
+/* ---------- deck: slides, footer, notes, navigation ---------- */
+var slides=$$('.slide'),N=slides.length,cur=0,stage=$('#stage'),notesEl=$('#notes');
+slides.forEach(function(s,i){
+ var ft=document.createElement('div');ft.className='ft';
+ ft.innerHTML='<span>ISE · Pre Get Up To Speed 1 · Lesson 05</span><span class="ticks">'+slides.map(function(_,k){return '<i data-go="'+k+'"></i>'}).join('')+'</span><span class="num">'+(i+1)+' / '+N+'</span>';
+ s.appendChild(ft);
+});
+function fit(){
+ var nh=document.body.classList.contains('notes')?Math.round(innerHeight*.3):0;
+ document.documentElement.style.setProperty('--nh',nh+'px');document.documentElement.style.setProperty('--nhv',nh+'px');
+ var v=$('#view'),w=v.clientWidth,h=v.clientHeight,sc=Math.min(w/1920,h/1080);
+ stage.style.transform='translate('+(w-1920*sc)/2+'px,'+(h-1080*sc)/2+'px) scale('+sc+')';
+}
+function go(i){
+ cur=Math.max(0,Math.min(N-1,i));
+ slides.forEach(function(s,k){s.classList.toggle('cur',k===cur)});
+ $$('.ticks i',slides[cur]).forEach(function(t,k){t.className=k<cur?'done':k===cur?'now':''});
+ var tn=$('.tn',slides[cur]),blk=$('.tag.time',slides[cur]);
+ notesEl.innerHTML='<h2>Slide '+(cur+1)+' / '+N+' · '+slides[cur].dataset.title+(blk?' · '+blk.textContent:'')+'</h2><div class="cols">'+(tn?tn.innerHTML:'')+'</div>';
+ history.replaceState(null,'','#'+(cur+1));
+}
+function toggleNotes(){document.body.classList.toggle('notes');$('#bn').classList.toggle('on',document.body.classList.contains('notes'));fit()}
+function fs(){var d=document;if(d.fullscreenElement)d.exitFullscreen();else if(d.documentElement.requestFullscreen)d.documentElement.requestFullscreen()}
+addEventListener('resize',fit);
+addEventListener('keydown',function(e){
+ var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ var k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'){go(cur+1);e.preventDefault()}
+ else if(k==='ArrowLeft'||k==='PageUp'){go(cur-1);e.preventDefault()}
+ else if(k==='Home')go(0);else if(k==='End')go(N-1);
+ else if(k==='n'||k==='N')toggleNotes();else if(k==='f'||k==='F')fs();
+});
+var idle;addEventListener('mousemove',function(){var c=$('#ctl');c.classList.add('show');clearTimeout(idle);idle=setTimeout(function(){c.classList.remove('show')},2500)});
+$('#bn').onclick=toggleNotes;$('#bf').onclick=fs;
+
+/* ---------- generic actions ---------- */
+function curSlide(){return slides[cur]}
+function rvToggle(el){el.classList.toggle('shown')}
+document.addEventListener('click',function(e){
+ var t=e.target,g=t.closest('[data-go]');if(g){go(+g.dataset.go);return}
+ var nv=t.closest('[data-nav]');if(nv){go(cur+ +nv.dataset.nav);return}
+ var rv=t.closest('.rv');if(rv){rvToggle(rv);return}
+ var a=t.closest('[data-act]');if(a)act(a);
+});
+document.addEventListener('keydown',function(e){
+ if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('rv')){e.preventDefault();rvToggle(e.target)}
+});
+var acts={};
+function act(el){var f=acts[el.dataset.act];if(f)f(el)}
+acts['rv-reset']=function(){$$('.rv',curSlide()).forEach(function(r){r.classList.remove('shown')})};
+acts['toggle-hide']=function(el){var t=$(el.dataset.t);t.classList.toggle('hidep')};
+acts['drawer']=function(){$('#drawer18').classList.toggle('open')};
+
+/* 2 TPR */
+var tpr=$('#tpr'),tprAct=$$('.act',tpr),tprLast=-1;
+function tprSel(i){
+ tprLast=i;tprAct.forEach(function(a,k){a.classList.toggle('sel',k===i)});
+ $('#tprCmd').textContent=tprAct[i].dataset.c;$('#tprPast').classList.remove('shown');$('#tprPastA').textContent='I '+tprAct[i].dataset.p+'.';
+}
+tprAct.forEach(function(a,i){a.onclick=function(){tprSel(i)}});
+$('#tprRand').onclick=function(){var i;do{i=Math.floor(Math.random()*tprAct.length)}while(i===tprLast);tprSel(i)};
+acts['tpr-clear']=function(){tprLast=-1;tprAct.forEach(function(a){a.classList.remove('sel')});$('#tprCmd').innerHTML='&nbsp;';$('#tprPast').classList.remove('shown');$('#tprPastA').textContent=''};
+
+/* 4 dialogue */
+acts['dlg-v']=function(el){$('#dlg').classList.toggle('v');el.classList.toggle('on')};
+acts['dlg-q']=function(el){$('#dlg').classList.toggle('q');el.classList.toggle('on')};
+
+/* 5 gist */
+var opts=$$('#gist .opt');
+opts.forEach(function(o){o.onclick=function(){opts.forEach(function(x){x.classList.remove('sel','ok','no')});o.classList.add('sel')}});
+acts['gist-check']=function(){var s=opts.filter(function(o){return o.classList.contains('sel')})[0];opts.forEach(function(o){o.classList.remove('ok','no')});if(s&&s.dataset.o!=='B')s.classList.add('no');opts.filter(function(o){return o.dataset.o==='B'})[0].classList.add('ok')};
+acts['gist-reset']=function(){opts.forEach(function(x){x.classList.remove('sel','ok','no')})};
+
+/* 6 sentences */
+$$('#sn .sent').forEach(function(s){s.onclick=function(){s.classList.toggle('hi')}});
+acts['sent-all']=function(){$$('#sn .sent').forEach(function(s){s.classList.add('hi')})};
+acts['sent-clear']=function(){$$('#sn .sent').forEach(function(s){s.classList.remove('hi')})};
+
+/* 7 timeline */
+var tlSel=null,tray=$('#tray'),msg=$('#tlMsg');
+$$('#tl .stop').forEach(function(st){st.onclick=function(e){
+ var ch=e.target.closest('.chip');
+ if(ch&&ch.parentNode.classList.contains('slot')){tray.appendChild(ch);ch.classList.remove('used');msg.textContent='Tap a sentence, then tap a time.';return}
+ if(!tlSel){msg.textContent='First tap a sentence below.';return}
+ var slot=$('.slot',st);
+ if(st.dataset.z==='past'){slot.appendChild(tlSel);tlSel.classList.remove('sel');tlSel.classList.add('used');msg.textContent='Yes: it is finished, so we use the past simple.';tlSel=null}
+ else{slot.classList.remove('shake');void slot.offsetWidth;slot.classList.add('shake');msg.textContent=st.dataset.z==='now'?'Not now: it is not happening at this moment.':'Not the future: it already happened.'}
+}});
+tray.onclick=function(e){var c=e.target.closest('.chip');if(!c)return;if(tlSel===c){c.classList.remove('sel');tlSel=null}else{if(tlSel)tlSel.classList.remove('sel');tlSel=c;c.classList.add('sel');msg.textContent='Now tap a time on the timeline.'}};
+acts['tl-reset']=function(){$$('#tl .chip').forEach(function(c){tray.appendChild(c);c.classList.remove('sel','used')});tlSel=null;msg.textContent='Tap a sentence, then tap a time.'};
+
+/* 9 flashcards */
+$$('#s9 .fc').forEach(function(c){c.onclick=function(){c.classList.toggle('flip')}});
+acts['fc-reset']=function(){$$('#s9 .fc').forEach(function(c){c.classList.remove('flip')})};
+
+/* 10 vocatree */
+var wds=$$('#s10 .wd:not(.blank)');
+wds.forEach(function(w){w.dataset.w=w.textContent;w.textContent='?';w.onclick=function(){var s=w.classList.toggle('shown');w.textContent=s?w.dataset.w:'?'}});
+acts['vt-reset']=function(){wds.forEach(function(w){w.classList.remove('shown');w.textContent='?'})};
+
+/* 11 quick check */
+acts['qc-show']=function(){$('#qc1').textContent='tiring';$('#qc2').textContent='tired'};
+acts['qc-reset']=function(){$('#qc1').textContent='';$('#qc2').textContent=''};
+
+/* 13 beat the clock */
+var VERBS=[['go','went','irregular'],['see','saw','irregular'],['meet','met','irregular'],['eat','ate','irregular'],['drive','drove','irregular'],['make','made','irregular'],['watch','watched','regular: + ed'],['visit','visited','regular: + ed (extra syllable)'],['cook','cooked','regular: + ed'],['clean','cleaned','regular: + ed'],['prepare','prepared','regular: + d'],['study','studied','regular: y → ied']];
+var deck=shuffle(VERBS),di=0,done=false,tm=60,tInt=null;
+function bcRender(){
+ var card=$('#bcCard');card.classList.remove('rev');
+ if(done){$('#bcCnt').textContent='All 12 done';$('#bcW').textContent='★';$('#bcP').textContent='';$('#bcT').textContent='Great work. Press Reset to shuffle and go again.';return}
+ $('#bcCnt').textContent='Card '+(di+1)+' / 12';$('#bcW').textContent=deck[di][0];$('#bcP').textContent=deck[di][1];$('#bcT').textContent='Say it. Then use it in a sentence.';
+}
+acts['bc-rev']=function(){if(done)return;var c=$('#bcCard');c.classList.toggle('rev');$('#bcT').textContent=c.classList.contains('rev')?deck[di][2]:'Say it. Then use it in a sentence.'};
+acts['bc-next']=function(){if(done)return;di++;if(di>=12){done=true}bcRender()};
+function tmShow(){var e=$('#bcTime');e.textContent=tm;e.classList.toggle('end',tm===0)}
+function tmStop(){clearInterval(tInt);tInt=null}
+acts['bc-t']=function(){
+ if(tInt){tmStop();return}
+ if(tm===0)tm=60;$('#bcTMsg').textContent='No speed penalties. Nobody is out.';tmShow();
+ tInt=setInterval(function(){tm--;tmShow();if(tm<=0){tm=0;tmShow();tmStop();$('#bcTMsg').textContent='Time! Finish your sentence. Nobody is out.'}},1000);
+};
+acts['bc-t0']=function(){tmStop();tm=60;tmShow();$('#bcTMsg').textContent='No speed penalties. Nobody is out.'};
+acts['bc-reset']=function(){deck=shuffle(VERBS);di=0;done=false;bcRender();acts['bc-t0']()};
+bcRender();
+
+/* 14 sentence building */
+var SB=[['Last Sunday, I','to the park.',['went','drove']],['After dinner, I','television.',['watched']],['I','my friend for coffee.',['met']],['My brother and I','my grandmother.',['visited']],['What','you eat last night?',['did']],['I','my room last night.',['cleaned']],['My mother','breakfast for us.',['made','cooked']],['My friend','me home after the movie.',['drove']]];
+var WORDS=['went','watched','met','visited','did','cleaned','made','drove','go','watch','meet','visit','does','clean','make','drive'];
+var sb=$('#sb'),bank=$('#bank'),sbMode='mag',sbSel=null,sbDrag=null;
+$('#sl').innerHTML=SB.map(function(r,i){return '<div class="sr"><span class="n">'+(i+1)+'.</span><span>'+r[0]+'</span><span class="bl" data-i="'+i+'"></span><span>'+r[1]+'</span><span class="kv">\u2713 '+r[2].join(' / ')+'</span></div>'}).join('');
+function mkMagnets(){bank.innerHTML='';shuffle(WORDS).forEach(function(w){var m=document.createElement('button');m.className='mg';m.textContent=w;m.dataset.w=w;m.draggable=true;bank.appendChild(m)})}
+mkMagnets();
+function marks(){$$('#sl .bl').forEach(function(b){b.classList.remove('ok','no');b.classList.toggle('has',!!b.querySelector('.mg'))});$('#sbScore').textContent=''}
+function place(m,bl){var old=bl.querySelector('.mg');if(old)bank.appendChild(old);bl.appendChild(m);m.classList.remove('sel');sbSel=null;marks()}
+sb.addEventListener('click',function(e){
+ if(sbMode!=='mag')return;
+ var mg=e.target.closest('.mg'),bl=e.target.closest('.bl');
+ if(mg){
+  if(mg.parentNode.classList.contains('bl')){bank.appendChild(mg);if(sbSel===mg)sbSel=null;mg.classList.remove('sel');marks();return}
+  if(sbSel===mg){mg.classList.remove('sel');sbSel=null}else{if(sbSel)sbSel.classList.remove('sel');sbSel=mg;mg.classList.add('sel')}
+  return;
+ }
+ if(bl&&sbSel)place(sbSel,bl);
+});
+sb.addEventListener('dragstart',function(e){var m=e.target.closest('.mg');if(m){sbDrag=m;e.dataTransfer.setData('text/plain',m.dataset.w)}});
+sb.addEventListener('dragover',function(e){if(e.target.closest('.bl,#bank'))e.preventDefault()});
+sb.addEventListener('drop',function(e){if(!sbDrag)return;var bl=e.target.closest('.bl');e.preventDefault();if(bl)place(sbDrag,bl);else if(e.target.closest('#bank')){bank.appendChild(sbDrag);marks()}sbDrag=null});
+function sbVal(b){var m=b.querySelector('.mg'),i=b.querySelector('input');return (m?m.dataset.w:i?i.value:'').trim().toLowerCase()}
+acts['sb-check']=function(){
+ var n=0,f=0;$$('#sl .bl').forEach(function(b,i){var v=sbVal(b);b.classList.remove('ok','no');if(!v)return;f++;if(SB[i][2].indexOf(v)>-1){b.classList.add('ok');n++}else b.classList.add('no')});
+ $('#sbScore').textContent=n+' / 8 correct'+(f<8?' ('+(8-f)+' empty)':'');
+};
+acts['sb-key']=function(){sb.classList.toggle('showkey')};
+acts['sb-reset']=function(){sb.classList.remove('showkey');sbSel=null;$$('#sl .bl').forEach(function(b){b.innerHTML='';b.className='bl'});if(sbMode==='mag')mkMagnets();else $$('#sl .bl').forEach(function(b){b.innerHTML='<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer">'});$('#sbScore').textContent=''};
+acts['sb-mode']=function(el){
+ sbMode=el.dataset.m;$$('[data-act="sb-mode"]').forEach(function(b){b.classList.toggle('on',b===el)});
+ $('#sbBankWrap').style.display=sbMode==='mag'?'':'none';$('#sbOpenNote').style.display=sbMode==='open'?'':'none';
+ acts['sb-reset']();
+};
+
+/* 16 loop */
+$$('#loop .lc').forEach(function(c){c.onclick=function(){var on=c.classList.contains('on');$$('#loop .lc').forEach(function(x){x.classList.remove('on')});if(!on)c.classList.add('on')}});
+
+/* 17-18 chips */
+$$('#s17 .chip,#s18 .chip').forEach(function(c){c.onclick=function(){c.classList.toggle('used')}});
+
+/* 19 role cards */
+var rc=$('#rc'),rcs=$$('.rcard',rc);
+rcs.forEach(function(c){c.onclick=function(){c.classList.toggle('show')}});
+acts['rc-hide']=function(){rcs.forEach(function(c){c.classList.remove('show')})};
+acts['rc-show']=function(){rcs.forEach(function(c){c.classList.add('show')})};
+acts['rc-shuffle']=function(){acts['rc-hide']();shuffle(rcs).forEach(function(c){rc.appendChild(c)})};
+acts['rc-reset']=function(){acts['rc-hide']();rcs.slice().sort(function(a,b){return a.dataset.o-b.dataset.o}).forEach(function(c){rc.appendChild(c)})};
+
+/* 21 checklist */
+$$('#ck .ck').forEach(function(c){c.onclick=function(){c.classList.toggle('done')}});
+acts['ck-reset']=function(){$$('#ck .ck').forEach(function(c){c.classList.remove('done')})};
+
+var h=parseInt((location.hash||'').slice(1),10);
+fit();go(h>=1&&h<=N?h-1:0);
+addEventListener('hashchange',function(){var n=parseInt((location.hash||'').slice(1),10);if(n>=1&&n<=N&&n-1!==cur)go(n-1)});
+})();
+</script>
+</body>
+</html>
