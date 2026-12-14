@@ -1,0 +1,194 @@
+{
+  "lesson": {
+    "number": "05",
+    "title": "You *look* tired",
+    "subtitle": "Ask and answer about recent activities with the past simple",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "complete",
+    "unjumble",
+    "quiz",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "speaking": {
+      "seconds": 60
+    }
+  },
+  "vocab": [
+    {
+      "word": "go",
+      "meaning_vi": "đi",
+      "definition_en": "Past simple: went.",
+      "example": "I went to the park."
+    },
+    {
+      "word": "see",
+      "meaning_vi": "nhìn thấy, gặp",
+      "definition_en": "Past simple: saw.",
+      "example": "I saw her after work."
+    },
+    {
+      "word": "meet",
+      "meaning_vi": "gặp",
+      "definition_en": "Past simple: met.",
+      "example": "We met for dinner."
+    },
+    {
+      "word": "eat",
+      "meaning_vi": "ăn",
+      "definition_en": "Past simple: ate.",
+      "example": "I ate pasta."
+    },
+    {
+      "word": "drive",
+      "meaning_vi": "lái xe",
+      "definition_en": "Past simple: drove.",
+      "example": "My friend drove me home."
+    },
+    {
+      "word": "make",
+      "meaning_vi": "làm, nấu",
+      "definition_en": "Past simple: made.",
+      "example": "My mother made breakfast for us."
+    },
+    {
+      "word": "watch",
+      "meaning_vi": "xem",
+      "definition_en": "Past simple: watched.",
+      "example": "I watched TV last night."
+    },
+    {
+      "word": "visit",
+      "meaning_vi": "thăm",
+      "definition_en": "Past simple: visited.",
+      "example": "I visited my grandmother."
+    },
+    {
+      "word": "cook",
+      "meaning_vi": "nấu ăn",
+      "definition_en": "Past simple: cooked.",
+      "example": "I cooked dinner."
+    },
+    {
+      "word": "clean",
+      "meaning_vi": "dọn dẹp",
+      "definition_en": "Past simple: cleaned.",
+      "example": "I cleaned my room last night."
+    },
+    {
+      "word": "prepare",
+      "meaning_vi": "chuẩn bị",
+      "definition_en": "Past simple: prepared.",
+      "example": "I prepared for my presentation."
+    },
+    {
+      "word": "study",
+      "meaning_vi": "học",
+      "definition_en": "Past simple: studied.",
+      "example": "I studied English yesterday."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "Last Sunday, I went to the park.",
+      "gapWord": "went"
+    },
+    {
+      "full": "After dinner, I watched television.",
+      "gapWord": "watched"
+    },
+    {
+      "full": "I met my friend for coffee.",
+      "gapWord": "met"
+    },
+    {
+      "full": "My brother and I visited my grandmother.",
+      "gapWord": "visited"
+    },
+    {
+      "full": "What did you eat last night?",
+      "gapWord": "did"
+    },
+    {
+      "full": "I cleaned my room last night.",
+      "gapWord": "cleaned"
+    },
+    {
+      "full": "My mother made breakfast for us.",
+      "gapWord": "made"
+    },
+    {
+      "full": "My friend drove me home after the movie.",
+      "gapWord": "drove"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What ___ you eat last night?",
+      "options": [
+        "did",
+        "does",
+        "ate"
+      ],
+      "answer": "did",
+      "explanation": "In a past question use did + the base verb: What did you eat?"
+    },
+    {
+      "prompt": "I ___ to the park yesterday.",
+      "options": [
+        "go",
+        "went",
+        "did go"
+      ],
+      "answer": "went",
+      "explanation": "Yesterday is finished, so use the past form: went."
+    },
+    {
+      "prompt": "Did you ___ a movie?",
+      "options": [
+        "watch",
+        "watched",
+        "watching"
+      ],
+      "answer": "watch",
+      "explanation": "After did, use the base verb: Did you watch?"
+    },
+    {
+      "prompt": "___ was your weekend?",
+      "options": [
+        "How",
+        "Did",
+        "What did"
+      ],
+      "answer": "How",
+      "explanation": "How was your weekend? asks about an experience."
+    },
+    {
+      "prompt": "The movie was boring. I was ___.",
+      "options": [
+        "bored",
+        "boring",
+        "bore"
+      ],
+      "answer": "bored",
+      "explanation": "-ed describes how you feel; -ing describes the thing."
+    }
+  ],
+  "speakingPrompts": [
+    "How was your weekend? What did you do?",
+    "What did you do last night?",
+    "Where did you go last weekend? Who did you meet?",
+    "What did you eat yesterday? Was it good?",
+    "Describe a tiring, relaxing or exciting day. Use was and past verbs."
+  ]
+}

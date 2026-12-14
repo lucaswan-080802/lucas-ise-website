@@ -40,6 +40,7 @@ Lessons today:
 `communication/pre-intermediate/vocabulary-workshop/newspaper-television` (Newspaper & television),
 `communication/pre-intermediate/kb/lesson-03` (It's a housewarming party!),
 `communication/pre-intermediate/kb/lesson-04` (This is my favorite song!),
+`communication/pre-intermediate/kb/lesson-05` (You look tired),
 `communication/pre-intermediate/kb/lesson-15` (Holiday plans),
 `communication/intermediate/kb/lesson-01` (Introducing people),
 `communication/intermediate/kb/lesson-02` (What should we do?),
