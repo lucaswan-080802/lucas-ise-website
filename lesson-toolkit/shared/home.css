@@ -61,6 +61,9 @@
 .about li { padding: 14px 0; border-bottom: 1px solid var(--ink); font-size: 19px; }
 .about li:first-child { padding-top: 0; }
 .about li:last-child { border: 0; padding-bottom: 0; }
+.about-intro p:not(.home-foot-tag) { max-width: 34ch; font-size: 18px; color: var(--grey); }
+.about-intro .home-foot-tag { margin-top: 26px; }
+.about-intro .cta { margin-top: 18px; }
 
 @media (hover: hover) {
   .home-dock a:not(.go-all):hover, .course a:hover { background: var(--yellow); }

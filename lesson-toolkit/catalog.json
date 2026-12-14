@@ -55,6 +55,9 @@
       "id": "ielts",
       "title": "IELTS",
       "blurb": "Reading, listening, speaking and writing for the exam",
+      "shared": [
+        { "levels": ["basic", "build"], "folders": ["reading", "listening", "speaking"] }
+      ],
       "levels": [
         {
           "id": "basic",

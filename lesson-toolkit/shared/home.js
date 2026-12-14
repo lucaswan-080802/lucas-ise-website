@@ -30,7 +30,12 @@
       h.append(el('a', c.title, ROOT + c.id + '/'));
       c.levels.forEach(function (l) {
         var key = c.id + '/' + l.id + '/', n = 0;
-        Object.keys(cat.lessons).forEach(function (k) { if (k.indexOf(key) === 0) n += cat.lessons[k].length; });
+        // a class that several levels share (same book) counts for each of them
+        c.folders.forEach(function (f) {
+          if (f.levels && f.levels.indexOf(l.id) < 0) return;
+          var g = (c.shared || []).find(function (s) { return s.levels.indexOf(l.id) > -1 && s.folders.indexOf(f.id) > -1; });
+          (g ? g.levels : [l.id]).forEach(function (id) { n += (cat.lessons[c.id + '/' + id + '/' + f.id] || []).length; });
+        });
         var a = el('a', l.title, ROOT + key), li = el('li');
         a.append(el('small', [l.note, n ? n + (n === 1 ? ' lesson' : ' lessons') : 'Coming soon'].filter(Boolean).join(' · ')));
         li.append(a); ul.append(li);

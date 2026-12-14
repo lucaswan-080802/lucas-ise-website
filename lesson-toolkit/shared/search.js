@@ -35,6 +35,11 @@
         var level = (course.levels || []).find(function (l) { return l.id === p[1]; }) || {};
         var folder = (course.folders || []).find(function (f) { return f.id === p[2]; }) || {};
         if (level.folderTitles && level.folderTitles[p[2]]) folder = { title: level.folderTitles[p[2]] };
+        // a class that several levels share (same book): "IELTS · Basic & Build · Speaking"
+        var g = (course.shared || []).find(function (s) { return s.levels.indexOf(p[1]) > -1 && s.folders.indexOf(p[2]) > -1; });
+        if (g) level = Object.assign({}, level, { title: g.levels.map(function (id) {
+          return ((course.levels || []).find(function (l) { return l.id === id; }) || { title: id }).title;
+        }).join(' & ') });
         cat.lessons[key].forEach(function (l) {
           if (!l.title || !level.title) console.warn('[search] lesson missing a title or level:', key, l.folder);
           var item = {

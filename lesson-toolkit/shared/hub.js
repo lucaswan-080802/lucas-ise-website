@@ -38,6 +38,27 @@
     var known = [true, !!course, !!level, !!folder][parts.length];
     if (parts.length > 3 || !known) return notFound();
 
+    // levels that use the same book share a class: "shared": [{ "levels": ["basic", "build"], "folders": ["reading"] }]
+    function sharedLevels(levelId, folderId) {
+      var g = (course.shared || []).find(function (s) { return s.levels.indexOf(levelId) > -1 && s.folders.indexOf(folderId) > -1; });
+      return g ? g.levels : [levelId];
+    }
+    function others(levelId, folderId) {
+      return sharedLevels(levelId, folderId).filter(function (id) { return id !== levelId; })
+        .map(function (id) { return course.levels.find(function (l) { return l.id === id; }).title; });
+    }
+    // every lesson in a class, with the folder it lives in, in lesson-number order
+    function lessonsIn(levelId, folderId) {
+      var list = [];
+      sharedLevels(levelId, folderId).forEach(function (id) {
+        var key = course.id + '/' + id + '/' + folderId;
+        (cat.lessons[key] || []).forEach(function (l) { list.push(Object.assign({ key: key }, l)); });
+      });
+      if (list.length > 1 && sharedLevels(levelId, folderId).length > 1) list.sort(function (a, b) {
+        return String(a.number || '').localeCompare(String(b.number || ''), 'en', { numeric: true });
+      });
+      return list;
+    }
     function count(prefix) {
       return Object.keys(cat.lessons || {}).reduce(function (n, k) {
         return k === prefix || k.indexOf(prefix + '/') === 0 ? n + cat.lessons[k].length : n;
@@ -55,7 +76,8 @@
     } else if (parts.length === 1) {
       tag = course.title; title = ['Choose your ', h('span', { class: 'hl' }, 'level')];
       items = course.levels.map(function (l, i) {
-        var n = count(course.id + '/' + l.id);
+        var n = folders.filter(function (f) { return !f.levels || f.levels.indexOf(l.id) > -1; })
+          .reduce(function (s, f) { return s + lessonsIn(l.id, f.id).length; }, 0);
         return { href: link(course.id + '/' + l.id), disc: i + 1, title: l.title,
           small: [l.note, n ? plural(n, 'lesson') : 'Coming soon'].filter(Boolean).join(' · '), empty: !n };
       });
@@ -63,14 +85,17 @@
       tag = course.title + ' · ' + level.title; title = ['Choose your ', h('span', { class: 'hl' }, 'class')];
       lead = level.note;
       items = folders.map(named).map(function (f) {
-        var n = count(path + '/' + f.id);
-        return { href: link(path + '/' + f.id), disc: f.title.charAt(0), title: f.title, small: n ? plural(n, 'lesson') : 'Coming soon', empty: !n };
+        var n = lessonsIn(level.id, f.id).length, also = others(level.id, f.id);
+        var small = [n ? plural(n, 'lesson') : 'Coming soon', also.length ? 'same book as ' + also.join(' & ') : ''].filter(Boolean).join(' · ');
+        return { href: link(path + '/' + f.id), disc: f.title.charAt(0), title: f.title, small: small, empty: !n };
       });
     } else {
       tag = level.title + ' · ' + folder.title; title = ['Your ', h('span', { class: 'hl' }, 'lessons')];
-      lead = 'Choose a lesson: class slides and practice activities are inside.';
-      items = (cat.lessons[path] || []).map(function (l) {
-        return { href: link(path + '/' + l.folder), disc: l.number || '•', title: l.title, small: l.subtitle };
+      var also = others(level.id, folder.id);
+      lead = 'Choose a lesson: class slides and practice activities are inside.' +
+        (also.length ? ' ' + level.title + ' and ' + also.join(' & ') + ' use the same ' + folder.title.toLowerCase() + ' book, so these lessons are for both classes.' : '');
+      items = lessonsIn(level.id, folder.id).map(function (l) {
+        return { href: link(l.key + '/' + l.folder), disc: l.number || '•', title: l.title, small: l.subtitle };
       });
     }
     if (course) crumbs.push(['ISE English', link('')]);

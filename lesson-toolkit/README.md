@@ -86,6 +86,10 @@ A level can give a class its own name without changing its folder: add
 `"folderTitles": { "vocabulary-workshop": "Critical thinking", "grammar-workshop": "Advanced grammar for writing" }`
 to that level in `catalog.json` (Intermediate and Upper-intermediate do this).
 A class shows at every level of its course unless it lists some: `"levels": ["elementary"]` on the folder.
+
+Levels that use the same book can share a class. IELTS Basic and Build use the same reading, listening and speaking book (only writing is different), so the IELTS course has:
+`"shared": [{ "levels": ["basic", "build"], "folders": ["reading", "listening", "speaking"] }]`
+A lesson in a shared class shows at both levels, in lesson-number order, so add it once, under either level (for example `ielts/build/speaking`). Writing is not shared: Basic and Build each keep their own writing lessons.
 To add a level or class, add it to `catalog.json`, then make the folder with a copy of any menu page's
 `index.html` (for example `communication/elementary/kb/index.html`, which works at that depth).
 
