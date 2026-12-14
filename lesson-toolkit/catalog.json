@@ -290,6 +290,14 @@
         "subtitle": "Vocabulary in context, reference tracking and completion tasks"
       }
     ],
+    "ielts/bloom/speaking": [
+      {
+        "folder": "gifts-and-homes",
+        "number": "S1",
+        "title": "Gifts and living spaces",
+        "subtitle": "Part 1 and Part 3: main answer, explain, example with Priority, Trade-off and Context Shift"
+      }
+    ],
     "ielts/bloom/writing": [
       {
         "folder": "maps-and-processes",
