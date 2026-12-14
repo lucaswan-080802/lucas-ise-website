@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFBEA">
+  <meta name="description" content="A free 30-minute English level check: two short writing tasks, a speaking task and a self-check against CEFR levels A1 to B2.">
+  <title>Free English level check · ISE English</title>
+  <link rel="stylesheet" href="../shared/styles.css">
+  <link rel="stylesheet" href="placement.css">
+  <script src="placement.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="back" href="../" aria-label="Back to home">‹</a>
+    <span class="bar-title">Free English level check</span>
+    <span class="stat" id="step-stat">Start</span>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+</header>
+
+<main class="wrap stage">
+  <noscript><p class="card panel">This level check needs JavaScript. Please turn it on and reload.</p></noscript>
+
+  <!-- 0 · intro -->
+  <section class="step card panel" data-step="0">
+    <span class="tag">Free · 30 minutes</span>
+    <h1 class="title">Find your <span class="hl">English level</span></h1>
+    <p class="lead">Do two short writing tasks and one speaking task. Then compare your own work with simple “I can” descriptions and get a CEFR level, from A1 to B2.</p>
+    <ul class="plan">
+      <li><b>1</b><span><strong>Writing 1</strong> · 10 min · a message to a classmate</span></li>
+      <li><b>2</b><span><strong>Writing 2</strong> · 10 min · a recommendation</span></li>
+      <li><b>3</b><span><strong>Speaking</strong> · 10 min · four short parts</span></li>
+      <li><b>4</b><span><strong>Self-check</strong> · 5 min · your level</span></li>
+    </ul>
+    <h2 class="sub">Before you start</h2>
+    <ul class="rules">
+      <li>Work alone, without a dictionary, translator or AI. You are checking <em>your</em> English.</li>
+      <li>Use a quiet place. For Speaking you need to speak out loud.</li>
+      <li>Be honest. If you are not sure between two levels, choose the lower one.</li>
+      <li>Your writing stays on this device. Nothing is sent anywhere.</li>
+    </ul>
+    <div class="actions"><button class="btn primary" data-go="1">Start Writing 1</button><a class="btn" href="../cefr/">What are CEFR levels?</a></div>
+  </section>
+
+  <!-- 1 · writing 1 -->
+  <section class="step card panel" data-step="1" hidden>
+    <p class="eyebrow">Writing 1 · Message to a classmate</p>
+    <p class="prompt">Your English classmate Alex asks you to practise English together on Friday at 6 p.m. You are busy at that time. Write a message to Alex.</p>
+    <ul class="tasklist">
+      <li>Tell Alex you cannot meet at that time and say why.</li>
+      <li>Suggest another day or time and a place to meet.</li>
+      <li>Ask Alex if your plan is OK.</li>
+    </ul>
+    <p class="hint">Write as much as you can. About <strong>40–60 words</strong> is a guide. You may invent personal details.</p>
+    <div class="timer" data-timer="w1"><span class="clock" aria-live="off">10:00</span><button class="btn dark" type="button" data-start>Start 10-minute timer</button></div>
+    <textarea id="w1" rows="8" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Your message to Alex" placeholder="Hi Alex, …"></textarea>
+    <p class="count"><span id="w1-count">0</span> words</p>
+    <div class="actions"><button class="btn" data-go="0">Back</button><button class="btn primary" data-go="2">Finish and go to Writing 2</button></div>
+  </section>
+
+  <!-- 2 · writing 2 -->
+  <section class="step card panel" data-step="2" hidden>
+    <p class="eyebrow">Writing 2 · Recommendation to ISE</p>
+    <p class="prompt">ISE can offer one free practice activity each week.</p>
+    <table class="opt-table">
+      <thead><tr><th>Option</th><th>How it works</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A. Online practice</th><td>Students can practise any time. A teacher checks the work the next day.</td></tr>
+        <tr><th scope="row">B. Practice at ISE</th><td>Students practise together and get help straight away. Everyone meets at the same time.</td></tr>
+      </tbody>
+    </table>
+    <p class="prompt small">Write a short recommendation for the ISE course coordinator.</p>
+    <ul class="tasklist">
+      <li>Choose one option and explain why.</li>
+      <li>Give a specific example of how it could help a student.</li>
+      <li>Explain one benefit of the other option or one problem with your choice.</li>
+    </ul>
+    <p class="hint">If you have time, suggest when your recommendation might change. If you can only write a few sentences, start with your choice and one reason. About <strong>70–110 words</strong> is a guide.</p>
+    <div class="timer" data-timer="w2"><span class="clock">10:00</span><button class="btn dark" type="button" data-start>Start 10-minute timer</button></div>
+    <textarea id="w2" rows="12" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Your recommendation" placeholder="I recommend option …"></textarea>
+    <p class="count"><span id="w2-count">0</span> words</p>
+    <div class="actions"><button class="btn" data-go="1">Back</button><button class="btn primary" data-go="3">Finish and go to Speaking</button></div>
+  </section>
+
+  <!-- 3 · speaking -->
+  <section class="step card panel" data-step="3" hidden>
+    <p class="eyebrow">Speaking · about 10 minutes</p>
+    <p class="lead">Speak out loud for each part. Press <strong>Record</strong> if you want to listen to yourself afterwards (the recording stays on this device). Take your time: think first, then speak.</p>
+    <div id="speaking"></div>
+    <div class="actions"><button class="btn" data-go="2">Back</button><button class="btn primary" data-go="4">Go to the self-check</button></div>
+  </section>
+
+  <!-- 4 · self-check -->
+  <section class="step card panel" data-step="4" hidden>
+    <p class="eyebrow">Self-check</p>
+    <h2 class="title small">How did you do?</h2>
+    <p class="lead">Read your writing again and, if you recorded it, listen to your speaking. For each line choose the <strong>highest level that is true most of the time</strong>, not just once. If you did not say or write enough to judge, choose “Not enough evidence”.</p>
+    <details class="peek"><summary>Show my writing</summary>
+      <h3>Writing 1</h3><p class="mine" id="peek-w1"></p><h3>Writing 2</h3><p class="mine" id="peek-w2"></p>
+    </details>
+    <form id="check" novalidate>
+      <fieldset class="group"><legend>Writing <small>(use both tasks together)</small></legend><div id="grp-writing"></div></fieldset>
+      <fieldset class="group"><legend>Speaking</legend><div id="grp-speaking"></div></fieldset>
+      <p class="warn" id="check-warn" hidden></p>
+      <div class="actions"><button class="btn" type="button" data-go="3">Back</button><button class="btn primary" type="submit">Show my level</button></div>
+    </form>
+  </section>
+
+  <!-- 5 · result -->
+  <section class="step card panel" data-step="5" hidden>
+    <p class="eyebrow">Your result</p>
+    <div class="levels">
+      <div class="lv"><small>Writing</small><b id="res-w">–</b></div>
+      <div class="lv"><small>Speaking</small><b id="res-s">–</b></div>
+    </div>
+    <p class="lead" id="res-text"></p>
+    <div class="next" id="res-next"></div>
+    <p class="hint">This is a self-assessment, so treat it as a good estimate, not an official result. Learners often rate themselves a little higher or lower than a teacher would. For a second opinion, show your writing and your result to Lucas.</p>
+    <div class="actions">
+      <a class="btn primary" href="../cefr/">Read what each level means</a>
+      <button class="btn dark" type="button" id="send" hidden>Send to Lucas</button>
+      <button class="btn dark" type="button" id="copy">Copy my result</button>
+      <button class="btn" type="button" data-go="4">Change my answers</button>
+      <button class="btn" type="button" id="reset">Start again</button>
+    </div>
+    <div class="next" id="zalo" hidden>
+      <p><strong>Want feedback on your speaking?</strong></p>
+      <p>After you send the form, record your answers to the four speaking parts on your phone. Send the audio file to Lucas on Zalo<span id="zalo-link"></span>. Your self-check only shows what you wrote, so a teacher needs to hear you speak.</p>
+    </div>
+    <p class="hint" id="sendnote" hidden>Your result is copied and the form is open in a new tab. Paste it into the big answer box, then press Submit.</p>
+    <p class="hint" id="copied" hidden>Copied. Paste it into the form (or a message to Lucas).</p>
+  </section>
+</main>
+</body>
+</html>

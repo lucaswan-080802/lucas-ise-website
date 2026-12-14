@@ -1,0 +1,35 @@
+/* ISE English · CEFR explainer (loaded after shared/styles.css) */
+.hero-block { padding-block: .8rem 0; }
+.jump { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1.2rem 0 0; }
+.jump a { background: #fff; border: 2px solid var(--line2); border-radius: 999px; padding: .4em 1em; font-weight: 700; font-size: .9rem; }
+.sec { font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; margin: 2.2rem 0 .8rem; scroll-margin-top: 4rem; }
+section[id] { scroll-margin-top: 4rem; }
+.band-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .4rem; margin-bottom: .8rem; text-align: center; font-weight: 800; font-size: .82rem; }
+.band-row span { padding: .5rem .3rem; border-radius: .8rem; }
+.band-row small { font-weight: 700; opacity: .75; }
+.b1 { background: var(--yellow-soft); } .b2 { background: var(--yellow); } .b3 { background: var(--ink); color: #fff; }
+.levels-list { display: grid; gap: .8rem; }
+.lvl { display: grid; grid-template-columns: 4rem 1fr; gap: 1rem; padding: 1rem; align-items: start; }
+.lvl .badge { width: 4rem; height: 4rem; border-radius: 1.1rem; background: var(--yellow); display: grid; place-items: center; font-size: 1.5rem; font-weight: 800; }
+.lvl.c .badge { background: var(--ink); color: #fff; }
+.lvl.a .badge { background: var(--yellow-soft); border: 2px solid var(--yellow); }
+.lvl h3 { font-size: 1.15rem; font-weight: 800; }
+.lvl .sum { color: var(--grey); font-size: .9rem; margin-bottom: .4rem; }
+.lvl ul { margin: .4rem 0 0; padding-left: 1.1rem; display: grid; gap: .3rem; font-size: .95rem; }
+.lvl .ise { margin-top: .6rem; font-size: .85rem; font-weight: 700; }
+.lvl .ise a { text-decoration: underline; text-underline-offset: .2em; }
+.src { font-size: .8rem; color: var(--muted); margin-top: .8rem; }
+.src a { text-decoration: underline; }
+.chips { display: flex; gap: .5rem; flex-wrap: wrap; margin: .8rem 0; }
+.chips button { min-width: 3.4rem; min-height: 2.8rem; padding: .3rem 1rem; border-radius: 999px; background: #fff; border: 2px solid var(--line2); font-weight: 800; text-align: center; }
+.chips button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.detail { padding: 1.1rem 1.2rem; }
+.detail dl { margin: 0; display: grid; gap: .9rem; }
+.detail dt { font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--deep); }
+.detail dd { margin: .15rem 0 0; }
+.detail .ref { font-size: .85rem; color: var(--muted); margin-top: 1rem; }
+.q { background: #fff; border: 2px solid var(--line); border-radius: 1rem; padding: .8rem 1rem; margin-bottom: .6rem; }
+.q summary { font-weight: 800; cursor: pointer; }
+.q p { margin-top: .6rem; color: var(--grey); }
+.actions.end { margin-top: 2rem; }
+@media (min-width: 700px) { .lvl { grid-template-columns: 5rem 1fr; } .lvl .badge { width: 5rem; height: 5rem; } }
