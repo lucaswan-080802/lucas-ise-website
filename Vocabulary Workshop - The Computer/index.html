@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Computer – ISE Vocabulary Workshop</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1E201F;--y:#F4C900;--gold:#B08C06;--acc:var(--gold);--cream:#FFFBEA;--cream2:#FEF6DA;--grey:#E4E2D5;--red:#D2483B;--green:#1f6b3a;--gbg:#E4F3E8;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html,body{height:100%;background:var(--ink);font-family:var(--sans);color:var(--ink);overflow:hidden}
+button{font-family:inherit;color:inherit}
+#view{position:fixed;inset:0 0 56px 0}
+body.idle #view{bottom:0}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;background:var(--cream);transform-origin:center center;overflow:hidden;border-radius:6px}
+.bar{position:absolute;top:0;left:0;right:0;height:44px;background:var(--ink);color:var(--y);display:flex;align-items:center;gap:14px;padding:0 16px;font:700 18px var(--mono);z-index:5}
+.bar .dots i{display:inline-block;width:14px;height:14px;border:2px solid var(--y);margin-right:6px}
+.bar .dots i:first-child{background:var(--y)}
+.bar .tag{margin-left:auto;background:var(--y);color:var(--ink);padding:3px 12px;border-radius:4px;font-size:16px}
+.task{position:absolute;bottom:0;left:0;right:0;height:44px;background:var(--grey);border-top:3px solid var(--ink);display:flex;align-items:center;gap:16px;padding:0 14px;font:700 18px var(--mono);z-index:5}
+.task .start{background:var(--y);border:3px solid var(--ink);padding:0 14px;border-radius:6px;height:30px;display:flex;align-items:center}
+.prog{flex:1;height:18px;border:3px solid var(--ink);background:#fff;border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--y) 0 14px,transparent 14px 18px);width:0;transition:width .3s}
+.slide{position:absolute;left:0;right:0;top:44px;bottom:44px;padding:18px 40px;display:none;background-image:radial-gradient(#e8dfae 1.5px,transparent 1.5px);background-size:26px 26px;font-size:20px}
+.slide.on{display:block}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:14px;height:46px}
+.head h2{font:800 38px var(--mono);letter-spacing:-1px}
+.chip{display:inline-block;background:var(--ink);color:var(--y);font:700 15px var(--mono);padding:4px 10px;border-radius:4px;white-space:nowrap}
+.chip.sup{background:#fff;color:var(--ink);border:2px dashed var(--ink)}
+.chip.src{background:var(--y);color:var(--ink);border:2px solid var(--ink)}
+.chip.time{margin-left:auto}
+.win{background:#fff;border:3px solid var(--ink);border-radius:8px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.win>.tb{background:var(--y);border-bottom:3px solid var(--ink);padding:5px 12px;font:700 17px var(--mono);display:flex;align-items:center;gap:8px}
+.win>.tb::before{content:"";width:12px;height:12px;border:2px solid var(--ink);background:#fff;flex:none}
+.btn{font:700 19px var(--sans);background:var(--y);border:3px solid var(--ink);border-radius:8px;padding:7px 16px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:#fff}
+.btn.sm{font-size:16px;padding:4px 12px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+i[data-ic]{display:inline-block;width:var(--s,56px);height:var(--s,56px);flex:none}
+i[data-ic] svg{width:100%;height:100%;display:block}
+/* hidden answers */
+.rv{display:inline-block;padding:0 8px;border-radius:6px;min-width:3.5em;min-height:1.3em;vertical-align:middle;cursor:pointer;position:relative}
+.rv:not(.on){color:transparent!important;background:var(--grey);user-select:none}
+.rv:not(.on)>*{visibility:hidden}
+.rv:not(.on)::after{content:attr(data-ph);position:absolute;left:8px;top:50%;transform:translateY(-50%);font:600 .78em var(--sans);color:#8a8670;white-space:nowrap}
+.rv.on{background:var(--gbg);color:var(--green);font-weight:700}
+.rv.blk{display:block}
+.rvg:not(.on){display:none}
+/* slide 1 */
+.desk{position:relative;height:100%}
+.dicons{position:absolute;left:0;top:30px;display:flex;flex-direction:column;gap:22px}
+.dicon{background:none;border:3px solid transparent;border-radius:8px;width:190px;padding:8px;cursor:pointer;text-align:center;font:700 18px var(--sans);position:relative}
+.dicon.sel{background:var(--cream2);border-color:var(--ink)}
+.dicon.sel::after{content:"✓";position:absolute;top:2px;right:8px;background:var(--y);border:2px solid var(--ink);border-radius:50%;width:28px;height:28px;font-size:17px;line-height:23px}
+.dicon span{display:block;margin-top:4px}
+.hero{position:absolute;left:250px;top:20px;width:640px}
+.hero .bd{padding:26px 34px 30px}
+.hero h1{font:800 76px var(--mono);letter-spacing:-3px;line-height:1}
+.hero .sub{font-size:28px;margin:14px 0 22px;font-weight:600}
+.hero .load{font:700 18px var(--mono);margin-bottom:6px}
+.slide.on .auto{animation:fill 3.2s steps(12) forwards}
+@keyframes fill{to{width:100%}}
+.hero .lo{margin-top:20px;font-size:22px;background:var(--cream2);border:2px dashed var(--ink);border-radius:8px;padding:10px 16px}
+.cursor{position:absolute;left:760px;top:330px;width:46px}
+.acc{position:absolute;right:0;top:20px;display:grid;grid-template-columns:repeat(2,100px);gap:20px 30px}
+.acc div{text-align:center;font:700 16px var(--mono)}
+/* slide 2 */
+.tpr{display:grid;grid-template-columns:1fr 250px;gap:26px}
+.cmd{text-align:center;padding:22px 20px;height:352px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cmd .big{font:800 50px var(--mono);margin:12px 0 10px;letter-spacing:-1px;line-height:1.1}
+.cmd .hint{font-size:22px}
+.cnt{font:700 22px var(--mono);margin-bottom:6px}
+.dots8{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.dots8 b{height:40px;border:3px solid var(--ink);border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;font:700 18px var(--mono)}
+.dots8 b.done{background:var(--y)}
+.dots8 b.cur{background:var(--ink);color:var(--y)}
+.mode{display:inline-block;background:var(--ink);color:var(--y);padding:4px 12px;border-radius:4px;font:700 17px var(--mono)}
+.trans{margin-top:16px;font-size:26px;font-weight:700;display:block;padding:8px 16px}
+/* slide 3 chat */
+.chatwrap{display:grid;grid-template-columns:1fr 210px;gap:22px}
+.chat{height:520px;display:flex;flex-direction:column}
+.chat .body{flex:1;overflow:auto;padding:12px 16px;background:var(--cream);display:flex;flex-direction:column;gap:7px}
+.msg{display:none;max-width:84%;gap:10px;align-items:flex-end}
+.msg.in{display:flex}
+.msg.sam{align-self:flex-end;flex-direction:row-reverse}
+.av{width:42px;height:42px;border-radius:50%;border:3px solid var(--ink);font:800 19px var(--mono);display:flex;align-items:center;justify-content:center;flex:none}
+.alex .av{background:var(--y)}.sam .av{background:var(--ink);color:var(--y)}
+.bub{border:3px solid var(--ink);border-radius:14px;padding:4px 14px;font-size:20px;line-height:1.3;background:#fff}
+.alex .bub{border-bottom-left-radius:2px}.sam .bub{background:var(--cream2);border-bottom-right-radius:2px}
+.msg b.nm{display:none}
+.v{border-radius:4px;padding:0 2px}
+.hl .v{background:var(--y);box-shadow:0 0 0 2px var(--y)}
+.side{display:flex;flex-direction:column;gap:12px}
+.side .btn{text-align:center}
+/* slide 4 */
+.rd{display:grid;grid-template-columns:480px 1fr;gap:24px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:8px;padding:8px 14px;font-size:21px;margin-top:9px;cursor:pointer}
+.opt.sel{background:var(--y)}
+.qs{display:flex;flex-direction:column;gap:10px}
+.qs .q{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--ink);border-radius:8px;padding:8px 14px;font-size:21px}
+.qs .q b{background:var(--ink);color:var(--y);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 17px var(--mono);flex:none}
+.qs .q span:first-of-type{flex:1}
+.qs .q .rv{min-width:210px;max-width:330px}
+.note{background:var(--cream2);border:2px dashed var(--ink);border-radius:8px;padding:10px 14px;font-size:19px;margin-top:14px}
+.under{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--gold);text-underline-offset:3px}
+.circ{border:2.5px solid var(--ink);border-radius:20px;padding:0 8px}
+.keychips span{display:inline-block;margin:3px 3px}
+/* slide 5 */
+.lab5{display:grid;grid-template-columns:700px 1fr;gap:24px}
+.lab5 svg{width:700px;height:424px;background:#fff;border:3px solid var(--ink);border-radius:8px}
+.hs{cursor:pointer}.hs circle{fill:var(--y);stroke:var(--ink);stroke-width:3}.hs text{font:800 15px var(--mono);text-anchor:middle;fill:var(--ink)}
+.hs.on circle{fill:#9fd8a8}
+.llist{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.llist div{display:flex;align-items:center;gap:8px;font-size:20px}
+.llist b{background:var(--ink);color:var(--y);min-width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 15px var(--mono)}
+.llist .rv{flex:1;min-width:0}
+.prompts{margin-top:14px;font-size:21px;line-height:1.5}
+.prompts li{margin-left:22px}
+.prompts em{background:var(--y);font-style:normal;padding:0 6px;border-radius:4px;display:inline-block;margin-top:8px}
+/* slide 6 / 8 cards */
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);padding:10px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.card b{font-size:20px;line-height:1.15}
+.card .rv{font-size:17px;font-weight:600;width:100%;display:block;padding:2px 6px}
+.card.tip{grid-column:span 2;background:var(--y);align-items:flex-start;text-align:left;justify-content:center;font-size:20px;font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid3 .card{padding:16px 14px;gap:8px;height:244px;justify-content:center}
+.grid3 .card b{font-size:28px}
+.grid3 .card .rv{font-size:22px;padding:6px 10px}
+/* slide 7 */
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cmpc{background:#fff;border:3px solid var(--ink);border-radius:8px;padding:8px 12px 10px}
+.cmpc h3{font:800 19px var(--mono);margin-bottom:6px;text-align:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.demo{position:relative;height:114px;border:2px dashed var(--ink);background:var(--cream);border-radius:8px;overflow:hidden}
+.demo .tgt{position:absolute;right:6px;top:6px;bottom:24px;width:74px;text-align:center;font:700 12px var(--mono);border:2px dashed var(--ink);border-radius:6px;background:#fff;padding:2px;display:flex;align-items:flex-end;justify-content:center}
+.demo .tgt i{--s:34px;opacity:.28;position:absolute;top:10px;left:16px}
+.demo .org,.demo .mv{position:absolute;top:22px;left:10px;--s:40px;transition:opacity .5s}
+.demo .mv{transition:transform 1s ease-in-out;left:var(--l,10px)}
+.demo.play .mv{transform:translateX(var(--dx))}
+.demo.play .org.gone{opacity:.15}
+.chipt{background:var(--y);border:2px solid var(--ink);border-radius:6px;font:700 15px var(--mono);padding:6px 8px;display:inline-block}
+.demo .res{position:absolute;bottom:3px;left:0;right:0;text-align:center;font:700 13px var(--mono);opacity:0}
+.demo.play .res{opacity:1;transition:opacity .4s 1s}
+.dcap{font-size:16px;margin-top:5px;line-height:1.25}
+.cmpc .row{justify-content:center;margin-top:5px}
+.ccq{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;margin-top:10px;font-size:19px}
+.ccq div{display:flex;gap:8px;align-items:center}
+.ccq b{font:700 15px var(--mono);background:var(--ink);color:var(--y);padding:2px 7px;border-radius:4px}
+.ccq .rv{min-width:70px}
+/* slide 9 */
+.form9{display:grid;grid-template-columns:1fr 470px;gap:22px}
+.chunk{background:#fff;border:3px solid var(--ink);border-radius:8px;padding:8px 14px;margin-bottom:10px}
+.chunk h4{font:700 16px var(--mono);color:var(--gold);margin-bottom:4px}
+.chunk span{display:inline-block;background:var(--y);border:2px solid var(--ink);border-radius:6px;padding:3px 10px;margin:3px 6px 3px 0;font-size:21px;font-weight:600}
+.pron{list-style:none}
+.pron li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:2px dashed var(--grey);font-size:24px}
+.pron li b{font-size:26px;flex:1}
+.pron em{font:600 22px var(--sans);color:#454847;font-style:normal}
+.pron .st{background:var(--y);padding:0 3px;border-radius:3px}
+.cont{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.cont div{border:3px solid var(--ink);border-radius:8px;padding:8px 14px;font-size:23px;background:#fff}
+.cont small{display:block;font:700 14px var(--mono);color:var(--gold)}
+.cont u{text-decoration-color:var(--y);text-decoration-thickness:5px}
+/* slide 10 */
+.mag{display:grid;grid-template-columns:560px 1fr;gap:28px}
+.slots{display:flex;flex-direction:column;gap:11px}
+.slot{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:700}
+.slot .vb{width:200px;text-align:right}
+.slot .sl{flex:1;height:54px;border:3px dashed var(--ink);border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:700;cursor:pointer}
+.slot .sl.over{background:var(--cream2)}
+.slot .sl.ok{border-style:solid;background:var(--gbg);color:var(--green)}
+.slot .sl.bad{border-style:solid;background:#FBEDEB;color:var(--red)}
+.pool{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;min-height:250px;align-content:start}
+.magnet{background:var(--y);border:3px solid var(--ink);border-radius:12px;box-shadow:3px 4px 0 var(--ink);font:700 23px var(--sans);padding:11px 8px;cursor:grab}
+.magnet:nth-child(odd){transform:rotate(-1.5deg)}.magnet:nth-child(even){transform:rotate(1.2deg)}
+.magnet.sel{background:var(--ink);color:var(--y)}
+.slot .sl .magnet{padding:4px 14px;font-size:22px;transform:none;box-shadow:none;border-width:2px;border-radius:8px}
+.score{font:700 22px var(--mono);min-height:30px}
+/* slide 11 */
+.mis{display:grid;grid-template-columns:600px 1fr;gap:26px}
+.mcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mcard{background:#fff;border:3px solid var(--ink);border-radius:8px;padding:10px 12px;text-align:left;cursor:pointer;font-size:20px;font-weight:600;min-height:112px;display:flex;flex-direction:column;gap:2px}
+.mcard i{--s:34px}
+.mcard small{font:700 14px var(--mono);color:var(--gold)}
+.mcard.sel{background:var(--y);box-shadow:4px 4px 0 var(--ink)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.role{border:3px solid var(--ink);border-radius:8px;padding:10px 14px;font-size:20px;background:#fff}
+.role b{display:block;font:800 22px var(--mono)}
+.role.a{background:var(--cream2)}
+.model p{font-size:24px;line-height:1.7}
+.model .sq{background:var(--y);border:2px solid var(--ink);border-radius:6px;padding:1px 9px;font-weight:800}
+.mcur{font:700 20px var(--mono);margin-top:12px}
+/* slide 12 */
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dcard{background:#fff;border:3px solid var(--ink);border-radius:8px;padding:8px 14px 10px;min-height:225px;display:flex;flex-direction:column}
+.dcard h4{font:800 17px var(--mono);margin-bottom:4px}
+.dcard p{font-size:20px;line-height:1.55}
+.dcard input{font:600 20px var(--sans);width:112px;border:none;border-bottom:3px solid var(--ink);background:var(--cream2);padding:0 4px;text-align:center}
+.dcard input.ok{background:var(--gbg);border-color:var(--green);color:var(--green)}
+.dcard input.bad{background:#FBEDEB;border-color:var(--red);color:var(--red)}
+.dcard .ansrow{margin-top:auto;padding-top:6px;display:flex;gap:8px;align-items:center;font-size:20px}
+/* slide 13 */
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:2px}
+.scard{background:#fff;border:3px solid var(--ink);border-radius:8px;padding:10px 14px;display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:opacity .15s}
+.scard i{--s:76px}
+.scard h4{font:800 22px var(--mono)}
+.scard p{font-size:19px;margin:3px 0 6px}
+.kw{display:inline-block;background:var(--cream2);border:2px solid var(--ink);border-radius:20px;padding:0 10px;margin:2px 4px 2px 0;font:600 16px var(--sans)}
+.scard.dim{opacity:.3}.scard.pick{background:var(--y);box-shadow:6px 6px 0 var(--ink)}
+.scard.pick .kw{background:#fff}
+/* slide 14 */
+.plan{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.plan span{background:#fff;border:3px solid var(--ink);border-radius:8px;padding:6px 12px;font:700 17px var(--mono)}
+.timer{margin-left:auto;display:flex;align-items:center;gap:12px}
+.digits{font:800 54px var(--mono);background:var(--ink);color:var(--y);padding:0 16px;border-radius:8px;min-width:150px;text-align:center}
+.digits.end{background:var(--red);color:#fff}
+.lang{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.lang ul{list-style:none;padding:14px 20px 14px}
+.lang li{font-size:25px;padding:7px 0;border-bottom:2px dashed var(--grey);font-weight:600}
+.lang.off li{visibility:hidden}
+.lang.off ul::before{content:"Language support hidden – speak freely!";display:block;position:absolute;font:700 20px var(--mono);color:#8a8670;padding:10px}
+.lang .win{position:relative}
+.tbar{height:10px;background:#fff;border:2px solid var(--ink);border-radius:4px;overflow:hidden;margin-top:12px}
+.tbar i{display:block;height:100%;background:var(--y);width:100%}
+/* slide 15 */
+.dis{display:grid;grid-template-columns:1fr 360px;gap:20px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.step{background:#fff;border:3px solid var(--ink);border-radius:8px;padding:8px 12px;font-size:19px}
+.step h4{font:800 20px var(--mono);display:flex;gap:8px;align-items:center}
+.step h4 b{background:var(--y);border:2px solid var(--ink);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.big15{background:var(--ink);color:var(--y);border-radius:8px;padding:10px 18px;font:800 28px var(--mono);margin-bottom:12px}
+.crit li{list-style:none;padding:5px 0;font-size:19px;cursor:pointer;display:flex;gap:8px}
+.crit li::before{content:"";width:22px;height:22px;border:3px solid var(--ink);border-radius:4px;background:#fff;flex:none;margin-top:2px}
+.crit li.sel::before{background:var(--y);content:"✓";font-size:16px;line-height:16px;text-align:center}
+.sample{font-size:20px;line-height:1.4;margin-top:10px}
+/* slide 16 */
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qc{background:#fff;border:3px solid var(--ink);border-radius:8px;padding:8px 14px 10px}
+.qc h4{font-size:20px;line-height:1.25}
+.qc .opt{font-size:19px;padding:5px 12px;margin-top:6px}
+.qc .opt.ok{background:var(--gbg);border-color:var(--green)}
+.qc .opt.bad{background:#FBEDEB;border-color:var(--red)}
+.qc .fb{font-size:16px;margin-top:5px;min-height:20px;font-weight:600}
+.scorebox{font:800 30px var(--mono);margin-left:auto}
+/* slide 17 */
+.boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.bx{height:200px;background:var(--y);border:3px solid var(--ink);border-radius:8px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;font-size:23px;font-weight:700;padding:10px 12px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative}
+.bx .n{font:800 72px var(--mono)}
+.bx .q{display:none;line-height:1.25}
+.bx.on{background:#fff;box-shadow:2px 2px 0 var(--ink)}
+.bx.on .n{display:none}.bx.on .q{display:block}
+.bx small{position:absolute;top:6px;right:8px;font:700 13px var(--mono);background:var(--ink);color:var(--y);border-radius:4px;padding:1px 6px;display:none}
+.bx.on small.faq{display:block}
+/* slide 18 */
+.hw{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.hw ul{padding:12px 18px;list-style:none}
+.hw li{display:flex;align-items:center;gap:12px;font-size:21px;padding:4px 0}
+.hw li i{--s:34px}
+.keys{padding:10px 14px;font-size:19px;line-height:1.5;display:block;width:100%}
+/* controls */
+#tools{position:fixed;left:0;right:0;bottom:0;height:56px;background:#111;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;z-index:30;transition:opacity .3s}
+body.idle #tools{opacity:0}
+body.idle #tools:hover{opacity:1}
+#tools button{font:700 15px var(--sans);background:var(--y);color:var(--ink);border:2px solid var(--y);border-radius:6px;padding:7px 12px;cursor:pointer}
+#tools button.g{background:transparent;color:var(--y)}
+#tools .cnt2{color:var(--y);font:700 15px var(--mono);min-width:64px;text-align:center}
+#notes{position:fixed;right:0;top:0;bottom:56px;width:420px;max-width:92vw;background:var(--cream);border-left:4px solid var(--ink);z-index:20;transform:translateX(105%);transition:transform .2s;overflow:auto;padding:16px 20px 24px;font-size:16px;line-height:1.45}
+body.idle #notes{bottom:0}
+#notes.open{transform:none}
+#notes h3{font:800 20px var(--mono);background:var(--ink);color:var(--y);padding:6px 10px;border-radius:6px;margin-bottom:10px}
+#notes h4{font:800 14px var(--mono);margin:12px 0 4px;color:var(--gold);text-transform:uppercase}
+#notes ul{margin-left:20px}#notes li{margin:2px 0}
+#notes .lesson{background:#fff;border:2px dashed var(--ink);border-radius:6px;padding:8px 10px;margin-top:14px;font-size:14px}
+</style>
+</head>
+<body>
+<div id="view"><div id="stage">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span><span id="ttl">the_computer.exe</span><span class="tag" id="timeTag"></span></div>
+
+<!-- 1 -->
+<section class="slide on" id="s1" data-t="Slides 1–2 · 6 min" data-title="Welcome">
+ <div class="desk">
+  <div class="dicons">
+   <button class="dicon"><i data-ic="folder" style="--s:70px"></i><span>Name computer components</span></button>
+   <button class="dicon"><i data-ic="folder" style="--s:70px"></i><span>Give computer instructions</span></button>
+   <button class="dicon"><i data-ic="folder" style="--s:70px"></i><span>Talk about computer problems</span></button>
+  </div>
+  <div class="win hero"><div class="tb">welcome_to_class.exe</div><div class="bd">
+   <h1>THE COMPUTER</h1>
+   <p class="sub">Can you survive a day without technology?</p>
+   <div class="load">Loading lesson…</div><div class="prog"><i class="auto"></i></div>
+   <p class="lo"><b>By the end of today you can:</b> click each folder to read an outcome.</p>
+  </div></div>
+  <svg class="cursor" viewBox="0 0 32 40"><path d="M4 2v28l7-7 5 11 5-2-5-11h9z" fill="#1E201F" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+  <div class="acc">
+   <div><i data-ic="mouse" style="--s:84px"></i><br>mouse</div>
+   <div><i data-ic="keyboard" style="--s:84px"></i><br>keyboard</div>
+   <div><i data-ic="mic" style="--s:84px"></i><br>microphone</div>
+   <div><i data-ic="stick" style="--s:84px"></i><br>memory stick</div>
+   <div><i data-ic="print" style="--s:84px"></i><br>printer</div>
+   <div><i data-ic="webcam" style="--s:84px"></i><br>webcam</div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2" data-t="Slides 1–2 · 6 min" data-title="TPR: Human Computer">
+ <div class="head"><h2>TPR: Human Computer</h2><span class="chip">Stand or sit – act it out!</span></div>
+ <div class="tpr">
+  <div>
+   <div class="win cmd"><div class="cnt" id="cCnt"></div><i id="cIcon" data-ic="power" style="--s:120px"></i><div class="big" id="cText"></div><div class="hint">Action: <span class="rv" id="cHint" data-ph="click to reveal"></span></div></div>
+   <div class="row" style="margin-top:16px"><button class="btn" id="cNext">Next Command ▶</button><button class="btn alt" id="cShuf">⇄ Shuffle</button><button class="btn alt" data-reset>↺ Reset</button><span class="mode" id="cMode"></span></div>
+  </div>
+  <div><div class="cnt">Commands</div><div class="dots8" id="cDots"></div>
+   <p class="note" style="font-size:18px">Model first. Then shuffle and give commands <b>without</b> acting.</p></div>
+ </div>
+ <span class="rv trans" data-ph="Transition question – click to reveal">What happens if your computer suddenly stops working?</span>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3" data-t="Slides 3–4 · 8 min" data-title="My Computer Crashed!">
+ <div class="head"><h2>My Computer Crashed!</h2><span class="chip sup">Teacher-created supplementary dialogue</span></div>
+ <div class="chatwrap">
+  <div class="win chat" id="chat"><div class="tb">chat.exe — Alex &amp; Sam</div><div class="body">
+   <div class="msg alex"><div class="av">A</div><div class="bub"><b class="nm">Alex</b>I have a problem. My computer <span class="v">crashed</span> this morning.</div></div>
+   <div class="msg sam"><div class="av">S</div><div class="bub"><b class="nm">Sam</b>Oh no! Did you <span class="v">save</span> your <span class="v">document</span>?</div></div>
+   <div class="msg alex"><div class="av">A</div><div class="bub"><b class="nm">Alex</b>Yes, but now I can't <span class="v">log in</span>.</div></div>
+   <div class="msg sam"><div class="av">S</div><div class="bub"><b class="nm">Sam</b>Are you sure you <span class="v">entered</span> the correct <span class="v">password</span>?</div></div>
+   <div class="msg alex"><div class="av">A</div><div class="bub"><b class="nm">Alex</b>Yes. I think my computer has a <span class="v">virus</span>.</div></div>
+   <div class="msg sam"><div class="av">S</div><div class="bub"><b class="nm">Sam</b>Have you <span class="v">installed</span> any <span class="v">anti-virus software</span>?</div></div>
+   <div class="msg alex"><div class="av">A</div><div class="bub"><b class="nm">Alex</b>No, I haven't.</div></div>
+   <div class="msg sam"><div class="av">S</div><div class="bub"><b class="nm">Sam</b>You should <span class="v">install</span> some <span class="v">anti-virus software</span> and remember to <span class="v">back up</span> your <span class="v">files</span> regularly.</div></div>
+   <div class="msg alex"><div class="av">A</div><div class="bub"><b class="nm">Alex</b>Good idea. I don't want to lose all my work!</div></div>
+  </div></div>
+  <div class="side">
+   <button class="btn" id="chNext">Next message ▶</button>
+   <button class="btn alt" id="chAll">Show all</button>
+   <button class="btn alt" id="chHl">✎ Highlight vocabulary</button>
+   <button class="btn alt" data-reset>↺ Reset</button>
+   <p class="note" style="font-size:17px">1st reading: no highlights. Then highlight the target vocabulary.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4" data-t="Slides 3–4 · 8 min" data-title="Reading comprehension">
+ <div class="head"><h2>Reading comprehension</h2><button class="btn alt sm" data-reset style="margin-left:auto">↺ Reset</button></div>
+ <div class="rd">
+  <div>
+   <div class="win"><div class="tb">gist.exe</div><div style="padding:10px 14px 14px"><b style="font-size:22px">What is the conversation mainly about?</b>
+    <button class="opt">A. Buying a new computer</button><button class="opt">B. Solving a computer problem</button><button class="opt">C. Learning how to print a document</button>
+    <div style="margin-top:10px;font-size:21px">Answer: <span class="rv" data-ph="reveal">B. Solving a computer problem</span></div></div></div>
+   <div class="note"><b>Noticing:</b> <span class="under">Underline</span> the computer-related <b>verbs</b> and <span class="circ">circle</span> the computer-related <b>nouns</b>.
+    <div style="margin-top:6px"><span class="rv blk keychips" data-ph="Noticing key – click to reveal"><span class="under">crash</span> <span class="under">save</span> <span class="under">log in</span> <span class="under">enter</span> <span class="under">install</span> <span class="under">back up</span> · <span class="circ">document</span> <span class="circ">password</span> <span class="circ">virus</span> <span class="circ">anti-virus software</span> <span class="circ">files</span></span></div></div>
+  </div>
+  <div class="qs">
+   <div class="q"><b>1</b><span>What happened to Alex's computer?</span><span class="rv" data-ph="click to reveal">It crashed.</span></div>
+   <div class="q"><b>2</b><span>Did Alex save the document?</span><span class="rv" data-ph="click to reveal">Yes.</span></div>
+   <div class="q"><b>3</b><span>What can't Alex do now?</span><span class="rv" data-ph="click to reveal">Log in.</span></div>
+   <div class="q"><b>4</b><span>What does Alex think caused the problem?</span><span class="rv" data-ph="click to reveal">A virus.</span></div>
+   <div class="q"><b>5</b><span>What two things does Sam recommend?</span><span class="rv" data-ph="click to reveal">Install anti-virus software and back up files.</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="s5" data-t="Slides 5–9 · 13 min (this slide ≈ 4)" data-title="Label the computer">
+ <div class="head"><h2>Label the computer</h2><button class="btn alt sm" data-reset style="margin-left:auto">↺ Reset</button></div>
+ <div class="lab5">
+  <svg id="diagram" viewBox="0 0 760 460"></svg>
+  <div>
+   <div class="llist" id="llist"></div>
+   <ul class="prompts"><b>Speaking prompts</b>
+    <li>We use a ___ to ___.</li><li>A ___ helps us ___.</li><li>You can use a ___ when you want to ___.</li>
+    <em>Example: We use a microphone to record our voice.</em></ul>
+  </div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6" data-t="Slides 5–9 · 13 min (6–8 ≈ 6)" data-title="Computer actions">
+ <div class="head"><h2>Computer actions</h2><span class="chip">Click a card for the meaning</span><button class="btn alt sm" data-reset style="margin-left:auto">↺ Reset</button></div>
+ <div class="grid5" id="g6"></div>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="s7" data-t="Slides 5–9 · 13 min (6–8 ≈ 6)" data-title="Same or different?">
+ <div class="head"><h2>Same or different?</h2><span class="chip">Press ▶ Play to see it</span><button class="btn alt sm" data-reset style="margin-left:auto">↺ Reset all</button></div>
+ <div class="cmp" id="cmp"></div>
+ <div class="ccq" id="ccq"></div>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="s8" data-t="Slides 5–9 · 13 min (6–8 ≈ 6)" data-title="Problems and systems">
+ <div class="head"><h2>Computer problems and systems</h2><button class="btn alt sm" data-reset style="margin-left:auto">↺ Reset</button></div>
+ <div class="grid3" id="g8"></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" id="s9" data-t="Slides 5–9 · 13 min (this slide ≈ 3)" data-title="Form and pronunciation">
+ <div class="head"><h2>Form and pronunciation</h2><span class="chip">Learn chunks, not single words</span></div>
+ <div class="form9">
+  <div>
+   <div class="chunk"><h4>VERB + NOUN</h4><span>Enter a password.</span><span>Install software.</span></div>
+   <div class="chunk"><h4>PHRASAL VERB + NOUN</h4><span>Back up files.</span><span>Print out a document.</span></div>
+   <div class="chunk"><h4>VERB + PREPOSITION</h4><span>Log in to an account.</span><span>Double-click on an icon.</span></div>
+   <div class="cont"><div><small>VERB (two words)</small>I <u>back up</u> my files.</div><div><small>NOUN (one word)</small>I always make a <u>backup</u>.</div></div>
+  </div>
+  <div class="win"><div class="tb">pronunciation.exe</div><ul class="pron" style="padding:6px 16px">
+   <li><b><span class="st">KEY</span>board</b><em>/ˈkiːbɔːd/</em><button class="btn sm alt" data-say="keyboard">🔊</button></li>
+   <li><b><span class="st">SOFT</span>ware</b><em>/ˈsɒftweə/</em><button class="btn sm alt" data-say="software">🔊</button></li>
+   <li><b><span class="st">PASS</span>word</b><em>/ˈpɑːswɜːd/</em><button class="btn sm alt" data-say="password">🔊</button></li>
+   <li><b>Crash</b><em>/kræʃ/</em><button class="btn sm alt" data-say="crash">🔊</button></li>
+   <li><b>Virus</b><em>/ˈvaɪrəs/</em><button class="btn sm alt" data-say="virus">🔊</button></li>
+  </ul></div>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" id="s10" data-t="Games &amp; practice · 13 min (this slide 5)" data-title="Word Magnet Challenge">
+ <div class="head"><h2>Word Magnet Challenge</h2><span class="chip">Click a magnet, then click a verb – or drag</span></div>
+ <div class="mag">
+  <div class="slots" id="slots"></div>
+  <div>
+   <div class="pool" id="pool"></div>
+   <div class="row" style="margin-top:14px"><button class="btn" id="mChk">✔ Check</button><button class="btn alt" id="mShuf">⇄ Shuffle</button><button class="btn alt" data-reset>↺ Reset</button></div>
+   <div class="score" id="mScore" style="margin-top:10px"></div>
+   <div style="margin-top:6px;font-size:19px">Answers: <span class="rv" data-ph="click to reveal">Enter a password · Double-click on an icon · Create a document · Back up files · Install software · Print out a hard copy</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" id="s11" data-t="Games &amp; practice · 13 min (this slide 4)" data-title="You Are My Computer">
+ <div class="head"><h2>You Are My Computer</h2><span class="chip sup">Teacher-created game</span><button class="btn alt sm" data-reset style="margin-left:auto">↺ Reset</button></div>
+ <div class="mis">
+  <div>
+   <div class="mcards" id="mcards">
+    <button class="mcard"><small>MISSION 1</small>Create and print a new document.</button>
+    <button class="mcard"><small>MISSION 2</small>Copy information from one document to another.</button>
+    <button class="mcard"><small>MISSION 3</small>Log in and open an application.</button>
+    <button class="mcard"><small>MISSION 4</small>Protect your files before a computer problem occurs.</button>
+   </div>
+   <div class="mcur" id="mCur">Pick a mission card ▲</div>
+   <div class="roles"><div class="role a"><b id="rA">Student A</b><span id="rAt">Give computer instructions.</span></div><div class="role"><b id="rB">Student B</b><span id="rBt">Perform the actions.</span></div></div>
+   <div class="row" style="margin-top:10px"><button class="btn" id="swap">⇄ Switch roles</button></div>
+  </div>
+  <div class="win model"><div class="tb">model_instructions.txt</div><div style="padding:14px 22px">
+   <p><span class="sq">First,</span> switch on your computer.</p>
+   <p><span class="sq">Next,</span> log in and open an application.</p>
+   <p><span class="sq">Then,</span> create a new document.</p>
+   <p><span class="sq">Finally,</span> save it and print it out.</p>
+   <p class="note" style="font-size:19px;margin-top:10px">Student A gives instructions. Student B performs the actions. Switch roles after one mission.</p>
+  </div></div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" id="s12" data-t="Games &amp; practice · 13 min (this slide 4)" data-title="Complete the dialogues">
+ <div class="head"><h2>Complete the dialogues</h2><span class="chip src">Source: ISE textbook, The Computer, Exercise 5</span></div>
+ <div class="dg" id="dg"></div>
+ <div class="row" style="margin-top:10px"><button class="btn" id="dChk">✔ Check</button><button class="btn alt" id="dRev">Reveal all</button><button class="btn alt" data-reset>↺ Reset</button></div>
+</section>
+
+<!-- 13 -->
+<section class="slide" id="s13" data-t="Slides 13–14 · 9 min" data-title="The IT Help Desk">
+ <div class="head"><h2>The IT Help Desk</h2><span class="chip sup">Teacher-created scenarios</span>
+  <span class="row" style="margin-left:auto"><button class="btn" id="scRnd">🎲 Random scenario</button><button class="btn alt" data-reset>↺ Reset</button></span></div>
+ <div class="sc" id="sc"></div>
+</section>
+
+<!-- 14 -->
+<section class="slide" id="s14" data-t="Slides 13–14 · 9 min" data-title="Role-play language support">
+ <div class="head"><h2>Role-play language support</h2></div>
+ <div class="plan"><span>1 min prepare</span><span>3 min role-play</span><span>3 min switch roles</span><span>2 min feedback</span>
+  <div class="timer"><div class="digits" id="tDig">3:00</div><button class="btn" id="tGo">▶ Start</button><button class="btn alt" data-reset>↺</button></div></div>
+ <div class="tbar"><i id="tBar"></i></div>
+ <div class="lang" id="lang" style="margin-top:14px">
+  <div class="win"><div class="tb">customer.exe</div><ul><li class="phr">I have a problem with...</li><li class="phr">I can't...</li><li class="phr">My computer suddenly...</li><li class="phr">What should I do?</li><li class="phr">How do I do that?</li><li class="phr">Thank you for your help.</li></ul></div>
+  <div class="win"><div class="tb">it_support.exe</div><ul><li class="phr">What's the problem?</li><li class="phr">Have you tried...?</li><li class="phr">Did you...?</li><li class="phr">First, you need to...</li><li class="phr">Next, you should...</li><li class="phr">Finally, remember to...</li></ul></div>
+ </div>
+ <div class="row" style="margin-top:12px"><button class="btn alt" id="hideLang">Hide Language Support</button></div>
+</section>
+
+<!-- 15 -->
+<section class="slide" id="s15" data-t="Production · 16 min (this slide 7)" data-title="My Technology Disaster">
+ <div class="head"><h2>My Technology Disaster</h2><button class="btn alt sm" data-reset style="margin-left:auto">↺ Reset</button></div>
+ <div class="big15">Tell me about a time when you had a computer problem.</div>
+ <div class="dis">
+  <div>
+   <div class="steps">
+    <div class="step"><h4><b>1</b>Background</h4>When did it happen? What were you doing?</div>
+    <div class="step"><h4><b>2</b>Problem</h4>What went wrong with your computer?</div>
+    <div class="step"><h4><b>3</b>Solution</h4>What did you do to solve the problem?</div>
+    <div class="step"><h4><b>4</b>Lesson</h4>What did you learn from the experience?</div>
+   </div>
+   <div class="sample"><b>Sample answer:</b> <span class="rv blk" data-ph="Sample answer – click to reveal">Last year, I was working on an important assignment when my computer suddenly crashed. Unfortunately, I forgot to save my document. I switched on my computer again, but I couldn't find my file. I had to create a new document and start again. Since then, I have always saved my documents and backed up my files regularly.</span></div>
+  </div>
+  <div>
+   <div class="win"><div class="tb">follow_up.txt</div><ul style="padding:8px 14px 8px 32px;font-size:19px;line-height:1.45"><li>How did you feel?</li><li>Did you lose any important files?</li><li>Did anyone help you?</li><li>How often do you back up your files now?</li></ul></div>
+   <div class="win" style="margin-top:12px"><div class="tb">success_criteria.exe</div><ul class="crit" style="padding:6px 12px"><li>Use at least four target expressions.</li><li>Explain the problem and solution.</li><li>Ask one follow-up question.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" id="s16" data-t="Exit ticket · 4 min" data-title="Exit ticket">
+ <div class="head"><h2>Exit ticket</h2><span class="scorebox" id="qScore"></span></div>
+ <div class="quiz" id="quiz"></div>
+ <div class="row" style="margin-top:12px"><button class="btn" id="qSub">Submit answers</button><button class="btn alt" data-reset>↺ Reset</button>
+  <span style="font-size:20px;margin-left:10px"><b>Final oral check:</b> Tell me two things you should do to avoid losing important files. <span class="rv" data-ph="expected answer">Save your files regularly and back them up.</span></span></div>
+</section>
+
+<!-- 17 -->
+<section class="slide" id="s17" data-t="Optional · not in the 60 minutes" data-title="Bonus: Open the Box">
+ <div class="head"><h2>Bonus game: Open the Box</h2><span class="chip">Optional early-finisher / post-class</span><button class="btn alt sm" data-reset style="margin-left:auto">↺ Reset</button></div>
+ <div class="boxes" id="boxes"></div>
+</section>
+
+<!-- 18 -->
+<section class="slide" id="s18" data-t="Homework" data-title="Homework">
+ <div class="head"><h2>Homework</h2><span class="chip">Optional consolidation</span></div>
+ <div class="hw">
+  <div class="win"><div class="tb">textbook_exercises</div><ul>
+   <li><i data-ic="doc"></i>Exercise 1 – Match the words</li><li><i data-ic="doc"></i>Exercise 2 – Complete these words</li><li><i data-ic="doc"></i>Exercise 3 – Test your knowledge (icons)</li><li><i data-ic="doc"></i>Exercise 4 – Complete the definitions</li><li><i data-ic="doc"></i>Exercise 6 – Over to you (FAQs)</li></ul></div>
+  <div class="win"><div class="tb">writing_challenge.doc</div><div style="padding:12px 18px;font-size:22px;line-height:1.45"><b>Writing challenge</b><br>Write <b>60–80 words</b> explaining how to create, save and print a document.<br>Use <span class="chip">first</span> <span class="chip">next</span> <span class="chip">then</span> <span class="chip">finally</span></div></div>
+ </div>
+ <div style="margin-top:16px"><span class="rv keys" data-ph="🔒 Teacher: textbook answer keys – click to reveal"><b>Exercise 1:</b> 1e, 2h, 3a, 4g, 5b, 6d, 7f, 8c · <b>Exercise 2:</b> software, laptop, keyboard, spacebar, username, password · <b>Exercise 3:</b> open a new document, paste, copy, print, cut, open an existing document, save · <b>Exercise 4:</b> operating system, hard drive / hard disk, virus, laptop, password · <b>Exercise 5:</b> exit; back up; stored / backup; install; create / menu; virus / anti-virus</span></div>
+</section>
+
+<div class="task"><span class="start">ISE</span><div class="prog"><i id="pf"></i></div><span id="num">1 / 18</span></div>
+</div></div>
+
+<div id="tools">
+ <button class="g" id="bPrev">◀ Prev</button><span class="cnt2" id="cnt2">1 / 18</span><button class="g" id="bNext">Next ▶</button>
+ <button id="bRev">👁 Reveal (R)</button><button class="g" id="bRes">↺ Reset slide</button>
+ <button class="g" id="bNotes">📝 Notes (N)</button><button class="g" id="bFs">⛶ Fullscreen (F)</button>
+</div>
+<aside id="notes"></aside>
+
+<script>
+const Y='#F4C900',K='#1E201F';
+const IC={
+power:`<circle cx="32" cy="34" r="24" fill="${Y}"/><path d="M32 14v18M21 22a15 15 0 1 0 22 0"/>`,
+pass:`<rect x="5" y="18" width="54" height="30" rx="5" fill="#fff"/><circle cx="17" cy="33" r="3.5" fill="${K}"/><circle cx="28" cy="33" r="3.5" fill="${K}"/><circle cx="39" cy="33" r="3.5" fill="${K}"/><circle cx="50" cy="33" r="3.5" fill="${K}"/>`,
+mouse:`<rect x="18" y="6" width="28" height="50" rx="14" fill="#fff"/><path d="M32 6v22H18v-8a14 14 0 0 1 14-14z" fill="${Y}"/><path d="M18 28h28"/>`,
+dbl:`<rect x="14" y="10" width="26" height="46" rx="13" fill="#fff"/><path d="M27 10v20H14v-7a13 13 0 0 1 13-13z" fill="${Y}"/><path d="M14 30h26M47 14l4-5M50 24h8M47 34l4 5"/>`,
+screen:`<rect x="5" y="8" width="54" height="38" rx="4" fill="#fff"/><rect x="11" y="14" width="42" height="26" fill="${Y}" stroke="none"/><path d="M22 56h20M32 46v10"/>`,
+mic:`<rect x="23" y="5" width="18" height="30" rx="9" fill="${Y}"/><path d="M14 28a18 18 0 0 0 36 0M32 46v10M21 56h22"/>`,
+space:`<rect x="4" y="20" width="56" height="26" rx="4" fill="#fff"/><rect x="14" y="30" width="36" height="8" rx="2" fill="${Y}"/>`,
+print:`<rect x="16" y="6" width="32" height="16" fill="#fff"/><rect x="5" y="22" width="54" height="24" rx="4" fill="${Y}"/><rect x="16" y="38" width="32" height="18" fill="#fff"/>`,
+doc:`<path d="M14 5h26l12 12v42H14z" fill="#fff"/><path d="M40 5v12h12M21 30h24M21 38h24M21 46h14"/>`,
+save:`<path d="M6 6h42l10 10v42H6z" fill="${Y}"/><rect x="17" y="6" width="26" height="17" fill="#fff"/><rect x="15" y="34" width="34" height="24" fill="#fff"/>`,
+copy:`<path d="M6 5h22l9 9v24H6z" fill="#fff"/><path d="M26 22h22l10 10v26H26z" fill="${Y}"/>`,
+paste:`<rect x="8" y="12" width="42" height="46" rx="4" fill="${Y}"/><rect x="19" y="5" width="20" height="13" rx="3" fill="#fff"/><rect x="28" y="28" width="28" height="30" fill="#fff"/>`,
+cut:`<circle cx="17" cy="47" r="8" fill="#fff"/><circle cx="47" cy="47" r="8" fill="#fff"/><path d="M22 41L46 6M42 41L18 6"/>`,
+folder:`<path d="M4 14h20l6 7h30v35H4z" fill="${Y}"/>`,
+login:`<rect x="30" y="7" width="27" height="50" rx="3" fill="#fff"/><path d="M5 32h31M26 21l11 11-11 11" /><circle cx="43" cy="32" r="0"/>`,
+logout:`<rect x="7" y="7" width="27" height="50" rx="3" fill="#fff"/><path d="M26 32h31M47 21l11 11-11 11"/>`,
+exit:`<rect x="5" y="10" width="54" height="42" rx="4" fill="#fff"/><rect x="5" y="10" width="54" height="12" fill="${Y}"/><path d="M26 30l12 14M38 30L26 44"/>`,
+app:`<rect x="5" y="10" width="54" height="44" rx="4" fill="#fff"/><rect x="5" y="10" width="54" height="13" fill="${Y}"/><path d="M15 34h34M15 43h20"/>`,
+install:`<rect x="6" y="36" width="52" height="22" rx="3" fill="${Y}"/><path d="M32 5v30M21 25l11 11 11-11"/>`,
+backup:`<rect x="5" y="8" width="36" height="28" rx="3" fill="#fff"/><rect x="23" y="28" width="36" height="28" rx="3" fill="${Y}"/>`,
+crash:`<rect x="5" y="8" width="54" height="38" rx="4" fill="#fff"/><path d="M22 18l20 18M42 18L22 36" stroke="#D2483B" stroke-width="5"/><path d="M22 56h20M32 46v10"/>`,
+virus:`<circle cx="32" cy="32" r="14" fill="#D2483B"/><path d="M32 6v10M32 48v10M6 32h10M48 32h10M14 14l7 7M43 43l7 7M50 14l-7 7M21 43l-7 7"/><circle cx="27" cy="29" r="2.5" fill="#fff" stroke="none"/><circle cx="37" cy="29" r="2.5" fill="#fff" stroke="none"/>`,
+shield:`<path d="M32 5l22 8v17c0 14-10 24-22 29C20 54 10 44 10 30V13z" fill="${Y}"/><path d="M22 32l8 8 14-16"/>`,
+os:`<circle cx="32" cy="32" r="13" fill="${Y}"/><circle cx="32" cy="32" r="4" fill="#fff"/><path d="M32 5v10M32 49v10M5 32h10M49 32h10M13 13l7 7M44 44l7 7M51 13l-7 7M20 44l-7 7"/>`,
+drive:`<rect x="5" y="18" width="54" height="30" rx="4" fill="#fff"/><path d="M5 38h54"/><rect x="12" y="24" width="22" height="7" fill="${Y}"/><circle cx="50" cy="43" r="2" fill="${K}"/>`,
+run:`<rect x="5" y="10" width="54" height="44" rx="4" fill="#fff"/><path d="M25 20l18 12-18 12z" fill="${Y}"/>`,
+user:`<circle cx="32" cy="20" r="11" fill="${Y}"/><path d="M10 58c0-13 10-19 22-19s22 6 22 19z" fill="#fff"/>`,
+stick:`<rect x="6" y="20" width="38" height="24" rx="3" fill="${Y}"/><rect x="44" y="26" width="14" height="12" fill="#fff"/><circle cx="18" cy="32" r="3.5" fill="#fff"/>`,
+webcam:`<circle cx="32" cy="21" r="16" fill="#fff"/><circle cx="32" cy="21" r="7" fill="${Y}"/><path d="M32 37v12M20 57h24M32 49v8"/>`,
+keyboard:`<rect x="3" y="16" width="58" height="32" rx="4" fill="#fff"/><path d="M11 25h4M21 25h4M31 25h4M41 25h4M51 25h2M11 33h4M21 33h4M31 33h4M41 33h4M51 33h2"/><rect x="17" y="39" width="30" height="4" fill="${Y}"/>`,
+lock:`<rect x="12" y="28" width="40" height="30" rx="4" fill="${Y}"/><path d="M20 28v-8a12 12 0 0 1 24 0v8"/><circle cx="32" cy="43" r="3.5" fill="${K}"/>`,
+clock:`<circle cx="32" cy="32" r="26" fill="#fff"/><path d="M32 14v18l11 7"/><circle cx="32" cy="32" r="2" fill="${K}"/>`
+};
+const ic=n=>`<svg viewBox="0 0 64 64" fill="none" stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${IC[n]}</svg>`;
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fill=()=>$$('[data-ic]').forEach(e=>{if(!e.firstChild)e.innerHTML=ic(e.dataset.ic)});
+
+/* ---------- reveal ---------- */
+function setRv(el,on){el.classList.toggle('on',on);el.closest('.slide').dispatchEvent(new Event('rvchange'))}
+document.addEventListener('click',e=>{const r=e.target.closest('.rv');if(r&&!r.matches('input'))setRv(r,!r.classList.contains('on'))});
+
+/* ---------- slides & nav ---------- */
+const slides=$$('.slide');let cur=0;const RESET={};
+function resetSlide(s){
+ $$('.rv.on',s).forEach(e=>e.classList.remove('on'));
+ $$('input[type=text]',s).forEach(i=>{i.value='';i.classList.remove('ok','bad')});
+ $$('.sel,.ok,.bad,.play,.dim,.pick',s).forEach(e=>e.classList.remove('sel','ok','bad','play','dim','pick'));
+ (RESET[s.id]||(()=>{}))(s);s.dispatchEvent(new Event('rvchange'));
+}
+function revealNext(){const s=slides[cur];const el=$$('.rv:not(.on)',s).find(e=>e.offsetParent!==null||e.getClientRects().length);if(el)setRv(el,true)}
+function go(n){
+ n=Math.max(0,Math.min(slides.length-1,n));slides[cur].classList.remove('on');cur=n;slides[cur].classList.add('on');
+ const t=`${n+1} / ${slides.length}`;$('#num').textContent=t;$('#cnt2').textContent=t;
+ $('#pf').style.width=((n+1)/slides.length*100)+'%';
+ $('#timeTag').innerHTML=slides[n].dataset.t;$('#ttl').textContent='the_computer.exe — '+slides[n].dataset.title;
+ renderNotes();history.replaceState(null,'','#'+(n+1));
+ if(n===0){const a=$('.auto');a.style.animation='none';a.offsetWidth;a.style.animation=''}
+}
+function fit(){const v=$('#view');const s=Math.min(v.clientWidth/1280,v.clientHeight/720);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);
+
+/* ---------- notes ---------- */
+const NOTES=[
+{t:'Slides 1–2 share 6 minutes (≈1 min here).',s:['Welcome students. Click each folder to read the three learning outcomes aloud.','Ask: Can you survive a day without technology? Pairs, 30 seconds, then one or two ideas to the class.']},
+{t:'≈5 min (slides 1–2 = 6 min).',s:['Slide opens in listed order for modelling. Model the first four commands with actions; students imitate.','Introduce commands 5–8 with actions.','Press Shuffle: random order. Show each command, give it WITHOUT modelling. Students respond.','Pairs: students give commands to partners (two each). All actions can be done seated.','Click the transition question to finish.'],a:['Switch on → press an imaginary power button','Type your password → pretend to type','Move your mouse → move an imaginary mouse','Double-click on the icon → tap twice','Look at the screen → point to an imaginary screen','Speak into the microphone → pretend to speak into one','Press the spacebar → tap with the thumb','Print out your document → pretend to collect paper'],c:['Transition: What happens if your computer suddenly stops working?']},
+{t:'Slides 3–4 = 8 minutes (≈3 here). Teacher-created supplementary dialogue.',s:['Gist reading first: use Next message / Show all with highlights OFF.','After the first reading, press Highlight vocabulary and let students notice the target words.','Pairs read the dialogue aloud as Alex and Sam, then swap roles.'],c:['Where are Alex and Sam? (We do not know. A chat/phone call.)','Is Alex happy? (No.)']},
+{t:'≈5 min.',s:['Gist: students choose A, B or C, then click the answer bar to confirm.','Students answer questions 1–5 in pairs. Reveal answers one by one.','Noticing: students underline computer verbs and circle computer nouns, then reveal the key.'],a:['Gist: B – Solving a computer problem','1 It crashed.','2 Yes.','3 Log in.','4 A virus.','5 Install anti-virus software and back up files.','Verbs: crash, save, log in, enter, install, back up. Nouns: document, password, virus, anti-virus software, files.']},
+{t:'4 min. Focus on recognition and function.',s:['Students name the numbered parts. Click a number (or the grey bar) to reveal each label.','Use the three sentence frames to say what each part is for.'],a:['1 Screen · 2 Keyboard · 3 Mouse · 4 Mouse mat · 5 Webcam · 6 Microphone · 7 Printer · 8 Memory stick · 9 Spacebar · 10 Escape key','Model: We use a microphone to record our voice.','Possible functions (supplementary): screen – see; keyboard – type; mouse – move the cursor; webcam – video calls; printer – print out documents; memory stick – carry files; escape key – exit.'],c:['Do we use a microphone to see or to speak? (Speak/record.)']},
+{t:'≈2 min of the 6 minutes for meaning (slides 6–8).',s:['Students say each phrase and guess the meaning before clicking the card.','Reveal all with R if short of time.'],c:['Switch on a computer: is the computer off or on before? (Off.)','Log in: do we enter or leave an account? (Enter.)','Back up files: do we have one copy or two? (Two.)','Exit an application: do we start or stop? (Stop.)']},
+{t:'≈3 min. Press ▶ Play on each comparison, then ask the CCQs.',s:['Play a comparison, ask students to describe what happened.','Ask the CCQs and reveal the answer after students respond.'],c:['1 If I back up a file, do I have an extra copy? Yes.','2 If I save a file, do I automatically have a backup? No.','3 If I copy a sentence, does the original disappear? No.','4 If I cut a sentence, is it removed from its original position? Yes.','5 Do I log in before or after using my account? Before.','6 Does installing software mean the same as opening software? No.']},
+{t:'≈1 min.',s:['Click each card to show the definition. Students try to explain the word first.'],a:['Computer crashes: the computer suddenly stops working.','Virus: a harmful computer program.','Anti-virus software: software that protects against computer viruses.','Operating system: software that controls how a computer works.','Hard drive: a computer component that stores information.','Run an application: use an application.'],c:['If a computer crashes, can you keep working? (No.)','Does anti-virus software help or harm a computer? (Help.)']},
+{t:'3 min. (Slides 5–9: 4 min components, 6 min meaning, 3 min form and pronunciation = 13 min.)',s:['Point out the chunks, not single words. Drill the stress and sounds. 🔊 uses the device voice (needs an English voice installed).','Contrast: I back up my files (verb, two words). I always make a backup (noun, one word).']},
+{t:'5 min. Two teams of five.',s:['Each student contributes one match and says one sentence.','Click a noun magnet, then click a verb slot (or drag). Check shows ✔/✘ only. Reset clears.','Acknowledge other grammatical combinations where appropriate, but each noun can be used once.'],a:['Enter a password · Double-click on an icon · Create a document · Back up files · Install software · Print out a hard copy','Distractors: a microphone, a virus']},
+{t:'4 min.',s:['Pairs choose a mission card. Student A gives instructions, Student B performs the actions.','Switch roles after one mission. Encourage first, next, then, finally.'],c:['Which word do we use for the last step? (Finally.)']},
+{t:'4 min. Source: ISE textbook, The Computer, Exercise 5 (wording unchanged).',s:['Students fill in the blanks in pairs. Press Check, then reveal answers.'],a:['1 exit','2 back up','3 stored / backup','4 install','5 create / menu','6 virus / anti-virus']},
+{t:'Slides 13–14 = 9 minutes. Teacher-created scenarios.',s:['Assign a scenario with Random scenario, or let pairs choose a card.'],a:['Keywords per scenario are on the cards.'],c:['Who has the problem – customer or IT support? (Customer.)']},
+{t:'9 minutes in total for slides 13–14.',s:['Five pairs: 1 min prepare, 3 min role-play (press Start), 3 min with roles switched and a new scenario, 2 min feedback.','Hide Language Support for stronger students. Assess language, not professional IT knowledge.']},
+{t:'7 min.',s:['Students plan with the four-step framework, then tell their stories in pairs. Partner asks one follow-up question.','Reveal the sample answer for a model. Tick the success criteria together.'],a:['Success: at least four target expressions · explain problem and solution · ask one follow-up question.']},
+{t:'4 min.',s:['Students answer individually. Press Submit answers: score out of 4 and corrective feedback appear.','Final oral question: reveal the expected answer.'],a:['1 B · 2 A · 3 B · 4 B','Oral: Save your files regularly and back them up.']},
+{t:'Optional early-finisher / post-class. Not in the 60-minute timing.',s:['Click a box to open a question; students ask and answer in pairs.','Questions 1, 3 and 8 come from the textbook FAQs; the rest are supplementary.']},
+{t:'Homework.',s:['Textbook Exercises 1, 2, 3, 4 and 6. Writing challenge: 60–80 words with first, next, then, finally.','Click the grey bar on the slide to show the answer keys.'],a:['Ex 1: 1e, 2h, 3a, 4g, 5b, 6d, 7f, 8c','Ex 2: software, laptop, keyboard, spacebar, username, password','Ex 3: open a new document, paste, copy, print, cut, open an existing document, save','Ex 4: operating system, hard drive/hard disk, virus, laptop, password','Ex 5: exit; back up; stored/backup; install; create/menu; virus/anti-virus']}
+];
+function renderNotes(){const n=NOTES[cur];const l=x=>x&&x.length?'<ul>'+x.map(i=>`<li>${i}</li>`).join('')+'</ul>':'';
+ $('#notes').innerHTML=`<h3>Teacher notes · Slide ${cur+1}</h3><h4>Timing</h4><p>${n.t}</p><h4>Instructions</h4>${l(n.s)}${n.a?'<h4>Expected answers</h4>'+l(n.a):''}${n.c?'<h4>CCQs / questions</h4>'+l(n.c):''}
+ <div class="lesson"><b>60-minute map:</b> Slides 1–2 = 6 · 3–4 = 8 · 5–9 = 13 · 10–12 = 13 · 13–15 = 16 · 16 = 4. Slides 17–18 optional.</div>`}
+
+/* ---------- init: slide 1 ---------- */
+$$('.dicon').forEach(b=>b.onclick=()=>b.classList.toggle('sel'));
+RESET.s1=()=>{};
+
+/* ---------- slide 2 TPR ---------- */
+(()=>{const C=[["Switch on your computer.","power","Press an imaginary power button."],["Type your password.","pass","Pretend to type."],["Move your mouse.","mouse","Move an imaginary mouse."],["Double-click on the icon.","dbl","Tap twice."],["Look at the screen.","screen","Point towards an imaginary screen."],["Speak into the microphone.","mic","Pretend to speak into a microphone."],["Press the spacebar.","space","Tap with the thumb."],["Print out your document.","print","Pretend to collect paper."]];
+ let order=[...C.keys()],i=0,rnd=false;const done=new Set();
+ const render=()=>{const c=C[order[i]];$('#cText').textContent=c[0];$('#cIcon').innerHTML=ic(c[1]);const h=$('#cHint');h.textContent=c[2];h.classList.remove('on');
+  $('#cCnt').textContent=`Command ${i+1} of 8`;$('#cMode').textContent=rnd?'Random order':'Model order';
+  $('#cDots').innerHTML=order.map((_,k)=>`<b class="${k<i?'done':k==i?'cur':''}">${k+1}</b>`).join('')};
+ $('#cNext').onclick=()=>{i++;if(i>=8){i=0;if(rnd)order=shuffle(order)}render()};
+ $('#cShuf').onclick=()=>{rnd=true;order=shuffle([...C.keys()]);i=0;render()};
+ RESET.s2=()=>{rnd=false;order=[...C.keys()];i=0;render()};render();
+})();
+
+/* ---------- slide 3 chat ---------- */
+(()=>{const m=$$('#chat .msg');const chat=$('#chat');
+ const show=()=>{const x=m.find(e=>!e.classList.contains('in'));if(x){x.classList.add('in');const b=$('.body',chat);b.scrollTop=b.scrollHeight}};
+ $('#chNext').onclick=show;$('#chAll').onclick=()=>m.forEach(e=>e.classList.add('in'));
+ $('#chHl').onclick=()=>chat.classList.toggle('hl');
+ RESET.s3=()=>{m.forEach(e=>e.classList.remove('in'));chat.classList.remove('hl')};
+})();
+
+/* ---------- slide 4 gist ---------- */
+$$('#s4 .opt').forEach(o=>o.onclick=()=>{$$('#s4 .opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel')});
+
+/* ---------- slide 5 diagram ---------- */
+(()=>{const L=['Screen','Keyboard','Mouse','Mouse mat','Webcam','Microphone','Printer','Memory stick','Spacebar','Escape key'];
+ const HS=[[400,140],[590,330],[674,371],[735,415],[440,34],[150,285],[675,150],[128,148],[370,436],[232,318]];
+ let k='';const ky=(x,y,w,f)=>`<rect x="${x}" y="${y}" width="${w}" height="10" rx="2" fill="${f||'#fff'}" stroke="${K}" stroke-width="1.5"/>`;
+ for(let r=0;r<3;r++){const n=r==2?11:12;for(let c=0;c<n;c++)k+=ky(220+c*30+(r==2?15:0),338+r*14,24,(r==0&&c==0)?Y:null)}
+ k+=ky(300,386,140,Y);
+ const sv=`<g stroke="${K}" stroke-width="3" stroke-linejoin="round">
+ <rect x="250" y="50" width="300" height="180" rx="8" fill="${K}"/><rect x="264" y="64" width="272" height="150" fill="#FEF6DA"/>
+ <rect x="276" y="76" width="30" height="24" fill="${Y}" stroke-width="2"/><rect x="276" y="112" width="30" height="24" fill="${Y}" stroke-width="2"/><rect x="340" y="84" width="150" height="90" fill="#fff" stroke-width="2"/><rect x="340" y="84" width="150" height="16" fill="${Y}" stroke-width="2"/>
+ <rect x="382" y="230" width="36" height="34" fill="#fff"/><rect x="340" y="264" width="120" height="12" rx="3" fill="#fff"/>
+ <rect x="384" y="32" width="32" height="18" rx="4" fill="#fff"/><circle cx="400" cy="41" r="5" fill="${Y}"/>
+ <rect x="210" y="326" width="380" height="88" rx="8" fill="#E4E2D5"/>${k.replace(/stroke-width="1.5"/g,'stroke-width="1.5"')}
+ <rect x="620" y="326" width="112" height="90" rx="12" fill="#454847"/><rect x="657" y="345" width="34" height="54" rx="17" fill="#fff"/><path d="M674 345v24M657 369h34"/>
+ <ellipse cx="110" cy="410" rx="42" ry="9" fill="#fff"/><path d="M110 404V312"/><rect x="98" y="262" width="24" height="54" rx="12" fill="${K}"/><path d="M104 276h12M104 286h12M104 296h12" stroke="${Y}" stroke-width="2"/>
+ <rect x="610" y="116" width="130" height="76" rx="8" fill="#fff"/><rect x="630" y="84" width="90" height="36" fill="#fff"/><rect x="630" y="186" width="90" height="34" fill="${Y}"/><path d="M640 200h70M640 208h50" stroke-width="2"/>
+ <rect x="84" y="168" width="68" height="30" rx="4" fill="${Y}"/><rect x="152" y="175" width="20" height="16" fill="#fff"/>
+ </g>`;
+ const lead=[[null],[null],[null],[null],[[420,41]],[[122,288]],[null],[[128,168]],[[370,402]],[[232,338]]];
+ let h='';HS.forEach((p,i)=>{const ld=lead[i][0];h+=`<g class="hs" data-n="${i}">${ld?`<path d="M${p[0]} ${p[1]}L${ld[0]} ${ld[1]}" stroke="${K}" stroke-width="2.5"/>`:''}<circle cx="${p[0]}" cy="${p[1]}" r="14"/><text x="${p[0]}" y="${p[1]+5}">${i+1}</text></g>`});
+ $('#diagram').innerHTML=sv+h;
+ $('#llist').innerHTML=L.map((n,i)=>`<div><b>${i+1}</b><span class="rv" data-ph="?" data-n="${i}">${n}</span></div>`).join('');
+ const sync=()=>$$('#diagram .hs').forEach(g=>g.classList.toggle('on',$(`#llist .rv[data-n="${g.dataset.n}"]`).classList.contains('on')));
+ $$('#diagram .hs').forEach(g=>g.onclick=()=>{const r=$(`#llist .rv[data-n="${g.dataset.n}"]`);setRv(r,!r.classList.contains('on'))});
+ $('#s5').addEventListener('rvchange',sync);RESET.s5=sync;
+})();
+
+/* ---------- slide 6 & 8 cards ---------- */
+(()=>{const A=[["Switch on a computer","power","turn on a computer"],["Log in","login","enter an account"],["Log out","logout","leave an account"],["Enter a password","pass","type a secret password"],["Double-click on an icon","dbl","click twice quickly"],["Open an application","app","start using a program"],["Create a document","doc","make a new document"],["Save a file","save","keep changes to a file"],["Copy and paste","copy","duplicate and insert information"],["Back up files","backup","make extra copies of files"],["Print out a document","print","produce a paper copy"],["Install software","install","put a new program on a computer"],["Exit an application","exit","stop using a program"]];
+ $('#g6').innerHTML=A.map(a=>`<div class="card"><i data-ic="${a[1]}" style="--s:50px"></i><b>${a[0]}</b><span class="rv" data-ph="meaning?">${a[2]}</span></div>`).join('')+`<div class="card tip">Tip: say the phrase, guess the meaning, then click the card.</div>`;
+ const B=[["Computer crashes","crash","the computer suddenly stops working"],["Virus","virus","a harmful computer program"],["Anti-virus software","shield","software that protects against computer viruses"],["Operating system","os","software that controls how a computer works"],["Hard drive","drive","a computer component that stores information"],["Run an application","run","use an application"]];
+ $('#g8').innerHTML=B.map(a=>`<div class="card"><i data-ic="${a[1]}" style="--s:76px"></i><b>${a[0]}</b><span class="rv" data-ph="click for definition">${a[2]}</span></div>`).join('');
+ fill();
+})();
+
+/* ---------- slide 7 comparisons ---------- */
+(()=>{const D=(o)=>`<div><div class="demo" style="--dx:${o.dx}px;--l:${o.l||10}px">
+ <div class="tgt"><i data-ic="${o.ti}"></i>${o.tl}</div>${o.org?`<i class="org ${o.gone?'gone':''}" data-ic="${o.org}"></i>`:''}<i class="mv" data-ic="${o.mv}"></i><div class="res">${o.res}</div></div>
+ <p class="dcap"><b>${o.n}</b> ${o.cap}</p></div>`;
+ const chipI=(t)=>`<span class="chipt">${t}</span>`;
+ const C=[{t:'Save a file vs Back up a file',d:[{n:'Save a file:',cap:'keep the changes.',org:'',mv:'doc',ti:'drive',tl:'Drive',dx:96,res:'changes kept'},{n:'Back up a file:',cap:'make an extra copy.',org:'doc',mv:'doc',ti:'stick',tl:'Stick',dx:94,res:'2 copies ✔'}]},
+ {t:'Cut vs Copy',d:[{n:'Cut:',cap:'remove it so you can move it.',org:'doc',gone:1,mv:'cut',ti:'paste',tl:'New place',dx:94,res:'original gone'},{n:'Copy:',cap:'duplicate – original stays.',org:'doc',mv:'copy',ti:'paste',tl:'New place',dx:94,res:'original stays'}]},
+ {t:'Log in vs Log out',d:[{n:'Log in:',cap:'enter your account.',org:'',mv:'user',ti:'app',tl:'Account',dx:94,res:'you are in'},{n:'Log out:',cap:'leave your account.',org:'',mv:'user',ti:'app',tl:'Account',dx:-94,l:104,res:'you are out'}]}];
+ $('#cmp').innerHTML=C.map((c,i)=>`<div class="cmpc" data-i="${i}"><h3>${c.t}</h3><div class="pair">${c.d.map(D).join('')}</div><div class="row"><button class="btn sm" data-play>▶ Play</button><button class="btn sm alt" data-rs>↺ Reset</button></div></div>`).join('');
+ $$('#cmp [data-play]').forEach(b=>b.onclick=()=>$$('.demo',b.closest('.cmpc')).forEach(d=>d.classList.add('play')));
+ $$('#cmp [data-rs]').forEach(b=>b.onclick=()=>$$('.demo',b.closest('.cmpc')).forEach(d=>d.classList.remove('play')));
+ const Q=[['If I back up a file, do I have an extra copy?','Yes.'],['If I save a file, do I automatically have a backup?','No.'],['If I copy a sentence, does the original disappear?','No.'],['If I cut a sentence, is it removed from its original position?','Yes.'],['Do I log in before or after using my account?','Before.'],['Does installing software mean the same as opening software?','No.']];
+ $('#ccq').innerHTML=Q.map((q,i)=>`<div><b>${i+1}</b><span>${q[0]}</span><span class="rv" data-ph="?">${q[1]}</span></div>`).join('');
+ fill();
+})();
+
+/* ---------- slide 9 pronunciation ---------- */
+$$('[data-say]').forEach(b=>b.onclick=()=>{try{const u=new SpeechSynthesisUtterance(b.dataset.say);u.lang='en-GB';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}});
+
+/* ---------- slide 10 magnets ---------- */
+(()=>{const V=['Enter','Double-click on','Create','Back up','Install','Print out'];
+ const OK={'Enter':'A password','Double-click on':'An icon','Create':'A document','Back up':'Files','Install':'Software','Print out':'A hard copy'};
+ const N0=['Software','An icon','A password','A document','Files','A hard copy','A microphone','A virus'];
+ let nouns=N0.slice(),slot={},sel=null,checked=false;
+ const mg=(n)=>`<button class="magnet ${sel===n?'sel':''}" draggable="true" data-n="${n}">${n}</button>`;
+ function render(){const placed=Object.values(slot);
+  $('#pool').innerHTML=nouns.filter(n=>!placed.includes(n)).map(mg).join('');
+  $('#slots').innerHTML=V.map(v=>{const n=slot[v];const cls=checked&&n?(OK[v]===n?'ok':'bad'):'';return `<div class="slot"><span class="vb">${v}</span><div class="sl ${cls}" data-v="${v}">${n?mg(n):''}</div></div>`}).join('');
+  $$('#s10 .magnet').forEach(m=>{m.onclick=e=>{e.stopPropagation();const n=m.dataset.n;const inSlot=m.closest('.sl');if(inSlot){const v=inSlot.dataset.v;delete slot[v];sel=null;checked=false;render();return}sel=sel===n?null:n;render()};
+   m.ondragstart=e=>{e.dataTransfer.setData('text/plain',m.dataset.n)}});
+  $$('#s10 .sl').forEach(s=>{const put=n=>{const v=s.dataset.v;if(slot[v]&&slot[v]!==n){/* old returns to pool */}
+    for(const k in slot)if(slot[k]===n)delete slot[k];slot[v]=n;sel=null;checked=false;$('#mScore').textContent='';render()};
+   s.onclick=()=>{if(sel)put(sel)};s.ondragover=e=>{e.preventDefault();s.classList.add('over')};s.ondragleave=()=>s.classList.remove('over');
+   s.ondrop=e=>{e.preventDefault();put(e.dataTransfer.getData('text/plain'))}});
+ }
+ $('#mChk').onclick=()=>{checked=true;render();const ok=V.filter(v=>slot[v]===OK[v]).length;const f=Object.keys(slot).length;$('#mScore').textContent=f<6?`${ok} / 6 correct so far · ${6-f} empty`:`${ok} / 6 correct`+(ok==6?' 🎉':' – try again!')};
+ $('#mShuf').onclick=()=>{nouns=shuffle(nouns);render()};
+ RESET.s10=()=>{nouns=N0.slice();slot={};sel=null;checked=false;$('#mScore').textContent='';render()};render();
+})();
+
+/* ---------- slide 11 missions ---------- */
+(()=>{const M=$$('#mcards .mcard');let swapped=false;
+ M.forEach((m,i)=>m.onclick=()=>{M.forEach(x=>x.classList.remove('sel'));m.classList.add('sel');$('#mCur').textContent='Mission '+(i+1)+': '+m.lastChild.textContent});
+ const roles=()=>{$('#rA').textContent=swapped?'Student B':'Student A';$('#rB').textContent=swapped?'Student A':'Student B'};
+ $('#swap').onclick=()=>{swapped=!swapped;roles()};
+ RESET.s11=()=>{swapped=false;roles();$('#mCur').textContent='Pick a mission card ▲'};
+})();
+
+/* ---------- slide 12 dialogues ---------- */
+(()=>{const T=[
+ [['A','What do I do when I finish?'],['B','You can press the escape key to ___.']],
+ [['A','How often do you ___ your files?'],['B','At the end of every day if I can remember.']],
+ [['A','Is the data ___ on the hard disk?'],['B','Yes, but I always make a ___.']],
+ [['A','Did you ___ the software yourself?'],['B','No, I don’t understand anything about computers. My wife did it for me.']],
+ [['A','How do I ___ a new document?'],['B','Just select new from the File ___.']],
+ [['A','There was a warning on the news this morning about a new computer ___.'],['B','Well, I should be OK. I’ve got ___ software.']]];
+ const AN=[['exit'],['back up'],['stored','backup'],['install'],['create','menu'],['virus','anti-virus|antivirus|anti virus']];
+ const SH=['exit','back up','stored / backup','install','create / menu','virus / anti-virus'];
+ 
+ $('#dg').innerHTML=T.map((d,i)=>{let b=0;return `<div class="dcard"><h4>${i+1}</h4>${d.map(l=>`<p><b>${l[0]}:</b> ${l[1].replace(/___/g,()=>`<input type="text" autocomplete="off" spellcheck="false" data-a="${AN[i][b++%AN[i].length]}">`)}</p>`).join('')}<div class="ansrow"><button class="btn sm alt" data-rv>Reveal</button><span class="rv" data-ph="answer">${SH[i]}</span></div></div>`}).join('');
+ const norm=s=>s.toLowerCase().trim().replace(/\s+/g,' ');
+ $$('#dg [data-rv]').forEach(x=>x.onclick=()=>{const r=$('.rv',x.closest('.dcard'));setRv(r,!r.classList.contains('on'))});
+ $('#dChk').onclick=()=>$$('#dg input').forEach(i=>{i.classList.remove('ok','bad');if(!i.value.trim())return;i.classList.add(i.dataset.a.split('|').includes(norm(i.value))?'ok':'bad')});
+ $('#dRev').onclick=()=>$$('#dg .rv').forEach(r=>setRv(r,true));
+ RESET.s12=()=>{};
+ $$('#dg input').forEach(i=>i.addEventListener('input',()=>i.classList.remove('ok','bad')));
+})();
+
+/* ---------- slide 13 scenarios ---------- */
+(()=>{const S=[['The frozen computer','crash','Your computer crashed while you were working. You are not sure whether you saved your document.',['crash','save','back up']],
+ ['The forgotten password','lock','You cannot log in to your account because you cannot remember your password.',['log in','username','password']],
+ ['The urgent document','clock','You need to create and print a document for a meeting in ten minutes.',['create','copy','paste','save','print out']],
+ ['The computer virus','virus','Your computer is running slowly. You think it might have a virus.',['virus','software','install','back up']]];
+ $('#sc').innerHTML=S.map((s,i)=>`<div class="scard"><i data-ic="${s[1]}"></i><div><h4>Scenario ${i+1}: ${s[0]}</h4><p>${s[2]}</p>${s[3].map(k=>`<span class="kw">${k}</span>`).join('')}</div></div>`).join('');fill();
+ const cards=$$('#sc .scard');let last=-1,tm;
+ const pick=i=>cards.forEach((c,j)=>{c.classList.toggle('pick',j===i);c.classList.toggle('dim',j!==i)});
+ cards.forEach((c,i)=>c.onclick=()=>{clearInterval(tm);last=i;pick(i)});
+ $('#scRnd').onclick=()=>{clearInterval(tm);let n=0,f;do f=Math.random()*4|0;while(f===last);tm=setInterval(()=>{n++;if(n>=12){clearInterval(tm);last=f;pick(f)}else{cards.forEach(c=>c.classList.remove('pick','dim'));cards[n%4].classList.add('pick')}},110)};
+ RESET.s13=()=>{clearInterval(tm);last=-1};
+})();
+
+/* ---------- slide 14 timer ---------- */
+(()=>{let t=180,iv=null;const dig=$('#tDig'),bar=$('#tBar');
+ const show=()=>{dig.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');bar.style.width=(t/180*100)+'%';dig.classList.toggle('end',t===0)};
+ const beep=()=>{try{const c=new(window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();c.close()},600)}catch(e){}};
+ const stop=()=>{clearInterval(iv);iv=null;$('#tGo').textContent='▶ Start'};
+ $('#tGo').onclick=()=>{if(iv){stop();return}if(t===0)t=180;$('#tGo').textContent='❚❚ Pause';iv=setInterval(()=>{t--;show();if(t<=0){stop();beep()}},1000);show()};
+ $('#hideLang').onclick=()=>{const l=$('#lang');l.classList.toggle('off');$('#hideLang').textContent=l.classList.contains('off')?'Show Language Support':'Hide Language Support'};
+ RESET.s14=()=>{stop();t=180;show();$('#lang').classList.remove('off');$('#hideLang').textContent='Hide Language Support'};
+})();
+
+/* ---------- slide 15 criteria ---------- */
+$$('#s15 .crit li').forEach(l=>l.onclick=()=>l.classList.toggle('sel'));
+
+/* ---------- slide 16 quiz ---------- */
+(()=>{const Q=[['You want to make an extra copy of an important file.',['Save the file','Back up the file','Exit the file'],1,'Back up = make an extra copy. Saving only keeps your changes.'],
+ ['Your computer suddenly stops working.',['It crashes.','It logs out.','It prints out.'],0,'When a computer crashes, it suddenly stops working.'],
+ ['You want to put a new program on your computer.',['Enter software','Install software','Create software'],1,'You install software to put a new program on your computer.'],
+ ['You want to duplicate text without removing the original.',['Cut and paste','Copy and paste','Log in and log out'],1,'Copy and paste duplicates text. Cut removes the original.']];
+ let done=false;
+ $('#quiz').innerHTML=Q.map((q,i)=>`<div class="qc" data-i="${i}"><h4>${i+1}. ${q[0]}</h4>${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${'ABC'[j]}. ${o}</button>`).join('')}<div class="fb"></div></div>`).join('');
+ $$('#quiz .opt').forEach(o=>o.onclick=()=>{if(done)return;$$('.opt',o.parentNode).forEach(x=>x.classList.remove('sel'));o.classList.add('sel')});
+ $('#qSub').onclick=()=>{done=true;let s=0;$$('#quiz .qc').forEach((c,i)=>{const sel=$('.opt.sel',c);const right=+Q[i][2];const ch=sel?+sel.dataset.j:-1;
+  $$('.opt',c)[right].classList.add('ok');if(ch===right)s++;else if(sel)sel.classList.add('bad');
+  $('.fb',c).innerHTML=(ch===right?'✔ Correct! ':ch<0?'No answer. ':'✘ Not quite. ')+Q[i][3]});
+  $('#qScore').textContent=`Score: ${s} / 4`};
+ RESET.s16=()=>{done=false;$$('#quiz .fb').forEach(f=>f.textContent='');$('#qScore').textContent=''};
+})();
+
+/* ---------- slide 17 boxes ---------- */
+(()=>{const Q=['What operating system are you using?','How often do you back up your files?','Have you installed any new software recently?','Do you prefer a PC or a laptop? Why?','What do you use a webcam for?','What is the difference between saving and backing up?','Has your computer ever crashed?','What software applications are you running?'];
+ $('#boxes').innerHTML=Q.map((q,i)=>`<div class="bx" tabindex="0"><span class="n">${i+1}</span><span class="q">${q}</span>${[0,2,7].includes(i)?'<small class="faq">textbook FAQ</small>':''}</div>`).join('');
+ $$('#boxes .bx').forEach(b=>{b.onclick=()=>b.classList.toggle('on');b.onkeydown=e=>{if(e.key==='Enter'){b.classList.toggle('on')}}});
+ RESET.s17=()=>$$('#boxes .bx').forEach(b=>b.classList.remove('on'));
+})();
+
+/* ---------- global buttons ---------- */
+document.addEventListener('click',e=>{const r=e.target.closest('[data-reset]');if(r)resetSlide(r.closest('.slide'));if(e.target.matches('button'))e.target.blur()});
+$('#bPrev').onclick=()=>go(cur-1);$('#bNext').onclick=()=>go(cur+1);
+$('#bRev').onclick=revealNext;$('#bRes').onclick=()=>resetSlide(slides[cur]);
+const toggleNotes=()=>$('#notes').classList.toggle('open');
+$('#bNotes').onclick=toggleNotes;
+const fs=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+$('#bFs').onclick=fs;
+document.addEventListener('fullscreenchange',()=>{setTimeout(fit,100);if(!document.fullscreenElement)document.body.classList.remove('idle')});
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,textarea'))return;if(e.metaKey||e.ctrlKey||e.altKey)return;
+ const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!e.target.matches('button'))){e.preventDefault();go(cur+1)}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+ else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
+ else if(k==='f'||k==='F')fs();else if(k==='n'||k==='N')toggleNotes();
+ else if(k==='r'||k==='R')revealNext();else if(k==='Escape')$('#notes').classList.remove('open');
+});
+let idleT;document.addEventListener('mousemove',()=>{document.body.classList.remove('idle');clearTimeout(idleT);if(document.fullscreenElement)idleT=setTimeout(()=>{document.body.classList.add('idle');fit()},2800)});
+fill();fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

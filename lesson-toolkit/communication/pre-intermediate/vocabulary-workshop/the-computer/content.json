@@ -1,0 +1,102 @@
+{
+  "lesson": {
+    "number": "PC",
+    "title": "The *computer*",
+    "subtitle": "Computer parts, actions and problems",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "links": [
+    {
+      "href": "slides.html#17",
+      "title": "Bonus: Open the Box",
+      "note": "Speaking questions to practise at home"
+    }
+  ],
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "matchup"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    }
+  },
+  "vocab": [
+    {
+      "word": "switch on",
+      "meaning_vi": "bật (máy)",
+      "definition_en": "Turn on a computer.",
+      "example": "Switch on your computer."
+    },
+    {
+      "word": "log in",
+      "meaning_vi": "đăng nhập",
+      "definition_en": "Enter an account.",
+      "example": "I can't log in."
+    },
+    {
+      "word": "log out",
+      "meaning_vi": "đăng xuất",
+      "definition_en": "Leave an account.",
+      "example": "Remember to log out."
+    },
+    {
+      "word": "password",
+      "meaning_vi": "mật khẩu",
+      "definition_en": "A secret word you type into a computer.",
+      "example": "Enter your password."
+    },
+    {
+      "word": "double-click",
+      "meaning_vi": "nhấp đúp",
+      "definition_en": "Click twice quickly.",
+      "example": "Double-click on the icon."
+    },
+    {
+      "word": "create a document",
+      "meaning_vi": "tạo tài liệu",
+      "definition_en": "Make a new document.",
+      "example": "Create a new document."
+    },
+    {
+      "word": "save",
+      "meaning_vi": "lưu",
+      "definition_en": "Keep changes to a file.",
+      "example": "Remember to save your file."
+    },
+    {
+      "word": "back up",
+      "meaning_vi": "sao lưu",
+      "definition_en": "Make extra copies of files.",
+      "example": "I back up my files every week."
+    },
+    {
+      "word": "print out",
+      "meaning_vi": "in ra",
+      "definition_en": "Produce a paper copy.",
+      "example": "Can you print it out?"
+    },
+    {
+      "word": "install",
+      "meaning_vi": "cài đặt",
+      "definition_en": "Put a new program on a computer.",
+      "example": "I installed new software."
+    },
+    {
+      "word": "crash",
+      "meaning_vi": "bị treo / sập",
+      "definition_en": "Suddenly stop working.",
+      "example": "My computer crashed this morning."
+    },
+    {
+      "word": "virus",
+      "meaning_vi": "vi-rút",
+      "definition_en": "A harmful computer program.",
+      "example": "I think my computer has a virus."
+    }
+  ]
+}

@@ -144,6 +144,12 @@
         "number": "TV",
         "title": "Newspaper & television",
         "subtitle": "News, TV programmes and recommending something to watch"
+      },
+      {
+        "folder": "the-computer",
+        "number": "PC",
+        "title": "The computer",
+        "subtitle": "Computer parts, actions and problems"
       }
     ],
     "communication/intermediate/kb": [
