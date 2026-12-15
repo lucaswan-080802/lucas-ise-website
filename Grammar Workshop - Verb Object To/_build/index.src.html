@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammar Workshop — Verb + Object + To</title>
+<!-- SOURCE FILE. Edit this, then run: perl _build/build.pl  (inlines the images in _build/assets into ../index.html) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   ISE TOKENS
+   =========================================== */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+  /* Icons: simple line drawings used as masks (no downloads, work offline) */
+  --i-timer:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l2.5 2M9 2.5h6'/></svg>");
+  --i-sound:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9v6h4l5 4V5L8 9z'/><path d='M16.5 9a4 4 0 0 1 0 6M19.5 6a8 8 0 0 1 0 12'/></svg>");
+  --i-eye:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/></svg>");
+  --i-shuffle:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3'/></svg>");
+  --i-check:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7'/></svg>");
+  --i-x:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'><path d='M6 6l12 12M18 6L6 18'/></svg>");
+  --i-mark:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 20h8M14.5 3.5l6 6-9 9H5.5v-6z'/></svg>");
+  --i-retry:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5'/></svg>");
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .deck-controls,.progress,.notes{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ===========================================
+   ISE CLASSROOM: SHARED COMPONENTS (1920×1080)
+   =========================================== */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.35)}
+.fr{position:absolute;inset:0;padding:60px 110px 64px;display:flex;flex-direction:column;gap:28px}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.t{font-size:84px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:16px}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:44px;line-height:1.35;color:var(--gray-700)}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:36px;box-shadow:var(--shadow-card)}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--ise-yellow);display:grid;place-items:center;font-size:44px;font-weight:800;flex:none}
+.disc.sm{width:60px;height:60px;font-size:30px}
+.band{background:var(--ise-yellow);border-radius:30px;font-size:44px;font-weight:600;padding:28px 44px;line-height:1.25}
+.pill{display:inline-block;font-size:36px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:12px 32px}
+.hl{background:var(--ise-yellow);padding:0 .2em;border-radius:.2em}
+.ic{display:inline-block;flex:none;width:44px;height:44px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none;right:70px;top:36px;height:170px}
+.logo-sm{position:absolute;right:70px;bottom:44px;height:70px}
+.grow{flex:1;min-height:0}
+
+/* Entrance: modest rise + stagger */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+
+.lift{transition:transform .12s var(--ease-out),box-shadow .2s var(--ease-out)}
+.lift:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(30,32,31,.16)}
+.lift:active{transform:scale(.98)}
+
+/* Buttons (teacher controls on the slide) */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:14px 32px;transition:background .2s,border-color .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn .ic{width:34px;height:34px}
+.btn.dark{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.yel,.btn.open{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.btn.sm{font-size:24px;padding:10px 22px}
+.note{font-size:24px;font-weight:600;color:var(--gray-500)}
+
+/* Flip card: front ↔ back, cross-fade */
+.flip{position:relative;border-radius:36px;box-shadow:0 14px 30px rgba(30,32,31,.12)}
+.flip .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 50px;text-align:center;transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.flip .back{opacity:0;transform:translateY(16px);pointer-events:none}
+.flip.open .front,.flip.peek .front{opacity:0;transform:translateY(-16px)}
+.flip.open .back,.flip.peek .back{opacity:1;transform:none}
+.num-hint{position:absolute;top:20px;right:26px;font-size:22px;font-weight:800;opacity:.35}
+
+/* Reveal blank: empty until tapped (answers live in KEY, in the script) */
+.gap{display:inline-block;min-width:180px;min-height:1.2em;padding:0 14px;border-bottom:6px solid var(--gray-900);text-align:center;color:var(--yellow-700);border-radius:6px 6px 0 0;line-height:1.15;vertical-align:bottom}
+.gap:hover{background:var(--yellow-100)}
+
+/* Timer pill: tap (or T) to start/pause; R resets */
+.timer{display:inline-flex;align-items:center;gap:16px;font-size:44px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:14px 36px 14px 28px;font-variant-numeric:tabular-nums;transition:background .2s}
+.timer .ic{width:44px;height:44px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+
+/* Choice chips: instant right / wrong */
+.ch{display:inline-flex;align-items:center;font-size:28px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:10px 26px;transition:background .2s,border-color .2s}
+.ch:hover{border-color:var(--gray-500)}
+.ch.ok{background:var(--green-50);border-color:var(--green);color:#1f6b3a}
+.ch.no{background:var(--red-50);border-color:var(--red);color:#9d2f25}
+.chs{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Typed answers (teacher or student types; Check compares with KEY) */
+.inp{font:inherit;font-weight:700;color:var(--gray-900);background:var(--yellow-50);border:0;border-bottom:5px solid var(--gray-900);border-radius:8px 8px 0 0;padding:2px 14px;width:260px;transition:background .2s,border-color .2s}
+.inp.ok{background:var(--green-50);border-color:var(--green)}
+.inp.no{background:var(--red-50);border-color:var(--red)}
+.inp:disabled{background:none;font-style:italic;color:var(--gray-600);border-color:var(--gray-200)}
+.fix{font-weight:700;color:var(--green)}
+
+/* Q + revealed answer card (tap, or keys 1–9) */
+.qa{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 24px;width:100%}
+.qa .q{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:700;line-height:1.25}
+.qa .a{font-size:26px;font-weight:600;color:var(--yellow-700);min-height:1.3em;padding-left:78px;line-height:1.3}
+.qa:not(.open) .a::before{content:"Tap to reveal";color:var(--gray-200);font-weight:600}
+
+
+
+/* ===========================================
+   GRAMMAR WORKSHOP (VERB + OBJECT + TO): THIS DECK ONLY
+   =========================================== */
+a{color:inherit;text-decoration-thickness:3px;text-underline-offset:5px}
+.fr{padding-bottom:84px}
+.logo-sm{height:56px;right:56px;bottom:18px}
+.t.sm{font-size:68px}
+.t.xs{font-size:60px}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:30px}
+.tm{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.tm .actions{justify-content:flex-end;gap:10px}
+.small-cap{font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.src{font-size:26px;font-weight:600;color:var(--gray-600)}
+.lab{display:inline-block;font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--gray-900);color:#fff;border-radius:10px;padding:3px 14px;vertical-align:middle}
+.lab.ise{background:var(--ise-yellow);color:var(--gray-900)}
+.rnd{font-size:38px;font-weight:600;line-height:1.3;color:var(--gray-700)}
+.rnd b{color:var(--gray-900);font-weight:800}
+.cols{display:grid;gap:36px;flex:1;min-height:0}
+.stack{display:flex;flex-direction:column;gap:22px}
+/* colour code: first verb / person / second action (Slides on the three patterns, same everywhere) */
+.cv{background:var(--gray-900);color:#fff;border-radius:.22em;padding:0 .2em}
+.co{background:var(--ise-yellow);color:var(--gray-900);border-radius:.22em;padding:0 .2em}
+.ca{color:#1f6b3a;background:var(--green-50);border-bottom:.1em solid var(--green);border-radius:.15em .15em 0 0;padding:0 .14em}
+.bad{color:var(--red);text-decoration:line-through;text-decoration-thickness:.1em}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:28px;font-weight:700;align-items:center}
+.codable:not(.open) .cv,.codable:not(.open) .co,.codable:not(.open) .ca{background:none;color:inherit;border:0;padding:0}
+.plain{font-weight:600}
+.revs:not(.open) .big-a{visibility:hidden}
+.tap.open>.hint{display:none}
+
+/* Slide 1: action cards */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:34px 20px 30px;text-align:center}
+.act svg{width:230px;height:230px}
+.act b{font-size:54px;font-weight:800;letter-spacing:.02em}
+.say{display:flex;flex-direction:column;gap:18px}
+.bubble{font-size:64px;font-weight:800;line-height:1.2;padding:26px 44px}
+.big-a{font-size:56px;font-weight:700;line-height:1.3}
+.kq{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 30px;width:100%}
+.kq .q{display:flex;align-items:center;gap:20px;font-size:40px;font-weight:700;line-height:1.25}
+.kq .a{font-size:40px;font-weight:800;color:var(--yellow-700);padding-left:80px;line-height:1.3;display:none}
+.kq .hint{font-size:28px;font-weight:600;color:var(--gray-500);padding-left:80px}
+.kq.open .a{display:block}.kq.open .hint{display:none}
+.kq.sm .q{font-size:34px}.kq.sm .a{font-size:34px}
+
+/* sentence lists */
+.sent{display:flex;flex-direction:column;gap:6px;padding:28px 44px;width:100%}
+.sent .r{display:flex;gap:24px;align-items:center;font-size:56px;font-weight:600;line-height:1.55}
+.sent .r b{font-size:32px;color:var(--gray-500);width:36px;flex:none}
+.formula{font-size:52px;font-weight:800;line-height:1.3;padding:22px 40px;text-align:center}
+.formula.s{font-size:46px}
+.ex2{padding:20px 40px;display:flex;flex-direction:column;gap:4px;font-size:44px;font-weight:600;line-height:1.4}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.cbox{padding:20px 36px;display:flex;flex-direction:column;gap:8px;font-size:44px;font-weight:700;line-height:1.25}
+.cbox small{font-size:34px;font-weight:700;color:var(--gray-600)}
+.cbox .res{display:none;font-size:42px;font-weight:800;color:var(--yellow-700)}
+.cbox.open .res{display:block}
+.cbox.dark{background:var(--gray-900);color:#fff}
+.cbox.dark small{color:var(--gray-200)}
+.cbox.dark .res{color:var(--ise-yellow)}
+.watch{display:flex;align-items:center;gap:26px;padding:16px 36px;font-size:40px;font-weight:700;background:var(--red-50);border-color:#f3cfca}
+.chunks{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.chunks .pill{font-size:52px;padding:10px 38px;font-weight:700}
+.chunks .pill b{color:var(--yellow-700)}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px}
+.gd{display:flex;align-items:center;gap:26px;padding:20px 34px;min-height:150px}
+.gd b{font-size:54px;font-weight:800;width:250px;flex:none}
+.gd span{font-size:42px;font-weight:600;line-height:1.2;color:var(--gray-700)}
+
+/* vocabulary slides */
+.vw{display:flex;align-items:baseline;gap:34px;flex-wrap:wrap}
+.vw .w{font-size:150px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.vw .ipa{font-size:60px;font-weight:600;color:var(--gray-600)}
+.pos{display:inline-block;font-size:28px;font-weight:800;background:var(--ise-yellow);border-radius:999px;padding:4px 20px;vertical-align:middle}
+.mean{font-size:60px;font-weight:700;line-height:1.2}
+.mean .vi{font-weight:600;color:var(--gray-600)}
+.exb{padding:26px 44px;font-size:56px;font-weight:600;line-height:1.35}
+.pat{font-size:46px;font-weight:800;padding:22px 40px;text-align:center}
+
+/* Practice A / B / C */
+.pa{display:flex;align-items:center;gap:26px;padding:8px 32px;width:100%;height:106px}
+.pa .body{flex:1;display:flex;flex-direction:column;gap:2px}
+.pa .scr{font-size:40px;font-weight:700;color:var(--gray-700)}
+.pa .ans{font-size:46px;font-weight:700;display:none}
+.pa .hint{font-size:26px;font-weight:600;color:var(--gray-500);white-space:nowrap}
+.pa.open .ans{display:block}.pa.open .hint{display:none}
+.pa.open .scr{font-size:28px;color:var(--gray-500);font-weight:600}
+.pa.plain-row{height:112px}
+.pa.plain-row .scr{font-size:46px}
+.crop{position:relative;width:100%;aspect-ratio:760/200;overflow:hidden;border-radius:20px;border:2px solid var(--gray-100);background:#fff}
+.crop img{position:absolute;display:block;width:114%;left:-8%;top:-153%;max-width:none;max-height:none}
+.crop .mk{position:absolute;left:0;right:0;border:5px solid var(--ise-yellow);border-radius:10px;background:rgba(246,204,22,.16)}
+.pc{display:grid;grid-template-columns:84px 1fr 1fr;align-items:center;gap:26px;padding:16px 34px;width:100%;min-height:196px}
+.pc .qt{font-size:46px;font-weight:600;line-height:1.3}
+.pc .qt i{font-style:normal;font-weight:800;color:var(--gray-600)}
+.pc .ky{font-size:46px;font-weight:700;line-height:1.3;display:none}
+.pc .hint{font-size:28px;font-weight:600;color:var(--gray-500)}
+.pc.open .ky{display:block}.pc.open .hint{display:none}
+.pc.solo{min-height:240px}
+.pc.solo .qt,.pc.solo .ky{font-size:56px}
+.chips{display:flex;flex-wrap:wrap;gap:14px}
+.chips .pill{font-size:34px;padding:10px 28px}
+.chips .pill.y{background:var(--yellow-50);border-color:var(--yellow-100)}
+.chips .pill.k{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+
+/* speaking and writing */
+.bul{display:flex;flex-direction:column;gap:10px;font-size:42px;font-weight:600;line-height:1.28}
+.bul li{list-style:none;display:block;position:relative;padding-left:46px}
+.bul li::before{content:"";position:absolute;left:0;top:.48em;width:22px;height:22px;border-radius:50%;background:var(--ise-yellow);border:3px solid var(--gray-900)}
+.checks{display:flex;flex-direction:column;gap:12px}
+.checks .ck{display:flex;align-items:center;gap:22px;font-size:40px;font-weight:700;padding:16px 30px}
+.checks .ck .ic{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;padding:12px;-webkit-mask:none;mask:none;display:grid;place-items:center;flex:none}
+.checks .ck .ic::after{content:"";width:30px;height:30px;background:#fff;-webkit-mask:var(--i-check) center/contain no-repeat;mask:var(--i-check) center/contain no-repeat}
+.brief{padding:34px 44px;display:flex;flex-direction:column;gap:18px}
+.brief h3{font-size:50px;font-weight:800;line-height:1.1}
+.brief .bul{font-size:46px}
+.brief.hid{align-items:center;justify-content:center;text-align:center;border:4px dashed var(--gray-200);box-shadow:none;background:var(--yellow-50);gap:10px;min-height:340px}
+.brief .tag{align-self:flex-start}
+.s-brief:not(.shown) .brief.live{display:none}
+.s-brief.shown .brief.hid{display:none}
+.frames{display:flex;flex-direction:column;gap:14px}
+.frames .pill{font-size:46px;font-weight:700;background:var(--yellow-50);border-color:var(--yellow-100);align-self:flex-start;padding:14px 38px}
+.fu{display:flex;flex-direction:column;gap:12px;padding:26px 40px;font-size:46px;font-weight:600;line-height:1.35}
+.facts{display:flex;flex-direction:column;gap:16px}
+.fact{display:flex;align-items:center;gap:26px;padding:16px 32px;font-size:42px;font-weight:600;line-height:1.28}
+.fact .disc{flex:none}
+.fact b{font-weight:800}
+.model{padding:30px 44px;font-size:42px;font-weight:600;line-height:1.5}
+.model p{display:inline}
+.ex{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px 40px;width:100%;min-height:200px}
+.ex .q{display:flex;gap:22px;align-items:flex-start;font-size:50px;font-weight:600;line-height:1.3}
+.ex .q .disc{margin-top:-2px}
+.ex .a{display:none;font-size:50px;font-weight:800;color:#1f6b3a;padding-left:106px;line-height:1.3}
+.ex .hint{font-size:28px;font-weight:600;color:var(--gray-500);padding-left:106px}
+.ex.open .a{display:block}.ex.open .hint{display:none}
+.hw{padding:30px 44px;display:flex;flex-direction:column;gap:14px;font-size:44px;font-weight:600;line-height:1.35}
+.hw i{font-style:italic;font-weight:600}
+.email{padding:30px 44px;font-size:44px;font-weight:500;line-height:1.5}
+.email em{font-style:normal;font-weight:800}
+.flags{display:flex;flex-direction:column;gap:12px}
+.flags .pill{font-size:36px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s}
+.flags .pill.on{background:var(--ise-yellow);border-color:var(--ise-yellow);font-weight:800}
+.timerbar{display:flex;align-items:center;gap:22px;padding:14px 30px;flex-wrap:wrap}
+.timerbar .actions{gap:10px}
+.timerbar .timer{font-size:56px;padding:10px 32px 10px 24px}
+.notes{max-width:780px}
+.s-bw:not(:has(.b-model.open)) .p-model{display:none}
+.s-bw:has(.b-model.open) .p-peer{display:none}
+.s6a:not(:has(.coded-btn.open)) .cdd{}
+/* ===========================================
+   PRESENTER CHROME (outside the slide)
+   =========================================== */
+.deck-controls{display:flex;align-items:center;gap:10px;background:rgba(30,32,31,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:14px;letter-spacing:.06em}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.notes{position:fixed;left:20px;bottom:76px;max-width:600px;max-height:70vh;overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:17px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002}
+.notes b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+.help{font-size:13px;color:var(--gray-500);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<!-- ===================== 01 · Move if you hear it: the three actions ===================== -->
+<section class="slide " id="s1" data-label="Move if you hear it: the three actions" data-notes="00–06 min · Move if you hear it. Teacher-created. Show SEND AN EMAIL, CALL A TAXI and BUY SOME MILK. Model first: point to the email, mime the call, point to the milk. Then repeat in random order WITHOUT modeling and check each learner&#x27;s response (every learner responds every time). Students can point or gesture while seated. Next slide: say the sentences.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Warm-up</span><h2 class="t ">Move if you <em>hear it</em></h2></div><span class="lab">Teacher-created</span></div><p class="lead rv d2" style="font-size:42px">Listen. Point, mime or gesture. You can stay seated.</p><div class="acts"><div class="card act lift rv d2"><svg viewBox="0 0 120 120" fill="none" stroke="#1E201F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="26" width="96" height="68" rx="10" fill="#F6CC16"/><path d="M14 32l46 36 46-36"/></svg><b>SEND AN EMAIL</b></div><div class="card act lift rv d3"><svg viewBox="0 0 120 120" fill="none" stroke="#1E201F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="14" width="28" height="14" rx="4" fill="#F6CC16"/><path d="M26 62l10-26h48l10 26" fill="#FFFBEA"/><rect x="10" y="60" width="100" height="32" rx="12" fill="#F6CC16"/><circle cx="34" cy="94" r="11" fill="#1E201F"/><circle cx="86" cy="94" r="11" fill="#1E201F"/><path d="M60 38v22M42 60V42M78 60V42"/></svg><b>CALL A TAXI</b></div><div class="card act lift rv d4"><svg viewBox="0 0 120 120" fill="none" stroke="#1E201F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 44l16-28h20l16 28z" fill="#F6CC16"/><rect x="34" y="44" width="52" height="64" rx="4" fill="#fff"/><path d="M34 70h52" /><text x="60" y="96" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="17" fill="#1E201F" stroke="none">MILK</text></svg><b>BUY SOME MILK</b></div></div><p class="rnd rv d5" style="text-align:center">Teacher: point to the email · mime the call · point to the milk.</p>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 02 · Move if you hear it: who does the action? ===================== -->
+<section class="slide " id="s2" data-label="Move if you hear it: who does the action?" data-notes="00–06 min · Move if you hear it. Teacher-created. Tell one learner “Please call a taxi.” Let them act. Then say “I asked [name] to call a taxi.” CCQ: “Who makes the call?” Answer: [name], the learner I asked (not the teacher). Tap the sentence to colour-code it: first verb, person, second action. This is the whole lesson in one sentence: the person after the verb does the action.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Warm-up</span><h2 class="t ">Who makes <em>the call?</em></h2></div><span class="lab">Teacher-created</span></div><div class="say"><div class="band bubble rv d2"><span class="small-cap" style="display:block;font-size:28px;margin-bottom:6px">Teacher says to a learner</span>“Please call a taxi.”</div><button class="card rv d3 tap revs" style="padding:30px 44px;width:100%;min-height:200px"><span class="small-cap" style="display:block;margin-bottom:8px">Teacher says to the class</span><span class="big-a codable-s">I <span class="cv">asked</span> <span class="co">[name]</span> <span class="ca">to call a taxi</span>.</span><span class="hint" style="display:block;font-size:28px;color:var(--gray-500);font-weight:600;margin-top:8px">Tap to reveal</span></button><button class="card kq rv d4 tap"><span class="q"><span class="disc sm">?</span>Who makes the call?</span><span class="a">[name], the learner.</span><span class="hint">Tap to reveal</span></button></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 03 · Who does the action? ISE examples ===================== -->
+<section class="slide " id="s3" data-label="Who does the action? ISE examples" data-notes="06–17 min · Who does the action? ISE screenshot 1, original examples. Learners circle the first verb, box the person and underline the second action on paper, then tap the card to colour-code. Same colours on every slide from here: first verb = black, person = yellow, second action = green. Do not teach the grammar yet; let learners notice that the person after the verb does the second action.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Notice</span><h2 class="t ">Who does <em>the action?</em></h2></div><span class="lab ise">ISE screenshot 1 · original examples</span></div><p class="rnd rv d2">Circle the <b>first verb</b>. Box the <b>person</b>. Underline the <b>second action</b>. Then tap to check.</p><button class="card sent codable rv d3 tap"><div class="r"><b>1</b><span>I <span class="cv">want</span> <span class="co">you</span> <span class="ca">to come</span> with me.</span></div><div class="r"><b>2</b><span>Would you <span class="cv">like</span> <span class="co">me</span> <span class="ca">to help</span> you?</span></div><div class="r"><b>3</b><span>The teacher <span class="cv">told</span> <span class="co">us</span> <span class="ca">not to use</span> our phones.</span></div><div class="r"><b>4</b><span>My parents <span class="cv">let</span> <span class="co">me</span> <span class="ca">stay</span> out late.</span></div><div class="r"><b>5</b><span>The film <span class="cv">made</span> <span class="co">me</span> <span class="ca">cry</span>.</span></div></button><div class="rv d4"><div class="legend"><span class="cv">first verb</span><span class="co">person</span><span class="ca">second action</span></div></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 04 · Who does the action? Check with questions ===================== -->
+<section class="slide " id="s4" data-label="Who does the action? Check with questions" data-notes="06–17 min · Who does the action? CCQs from the plan. “Who comes with me?” (you) “Who should keep their phones away?” (the students) “Did the parents give permission?” (yes). Elicit full answers: “You come with me.” / “The students keep their phones away.” Learners point to the person in the sentence on the previous slide if they need help.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Notice</span><h2 class="t ">Who does <em>the action?</em></h2></div><span class="lab">Teacher-created</span></div><div class="stack rv d2" style="gap:24px"><button class="card kq tap"><span class="q"><span class="disc sm">1</span>“I want you to come with me.” Who comes with me?</span><span class="a">you</span><span class="hint">Tap to reveal</span></button><button class="card kq tap"><span class="q"><span class="disc sm">2</span>“The teacher told us not to use our phones.” Who should keep their phones away?</span><span class="a">the students</span><span class="hint">Tap to reveal</span></button><button class="card kq tap"><span class="q"><span class="disc sm">3</span>“My parents let me stay out late.” Did the parents give permission?</span><span class="a">yes</span><span class="hint">Tap to reveal</span></button></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 05 · Pattern 1: want / would like + person + to ===================== -->
+<section class="slide " id="s5" data-label="Pattern 1: want / would like + person + to" data-notes="06–17 min · Who does the action? Board pattern 1. Contrast “I want to help” (I help) with “I want you to help” (you help). Tap the two cards to reveal who helps. ISE ‘Watch out!’: we do not say “I want that you come.” Review me, him, her, us and them as needed: a quick drill, “I want ___ to help” with me / him / her / us / them. Source: ISE screenshot 1, Grammar Focus 1.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Pattern 1</span><h2 class="t "><em>want</em> / <em>would like</em></h2></div><span class="lab ise">ISE screenshot 1 · Grammar Focus 1</span></div><div class="band formula rv d2"><span class="cv">want / would like</span> + <span class="co">somebody</span> + <span class="ca">to + verb</span></div><div class="card ex2 rv d3"><span>I <span class="cv">want</span> <span class="co">you</span> <span class="ca">to come</span> with me.</span><span>Would you <span class="cv">like</span> <span class="co">me</span> <span class="ca">to help</span> you?</span></div><div class="contrast rv d4"><button class="card cbox tap"><small>Compare</small><span>I want to help.</span><span class="res">I help.</span></button><button class="card cbox dark tap"><small>Compare</small><span>I want <span class="co">you</span> to help.</span><span class="res">You help.</span></button></div><div class="card watch rv d5"><span class="lab ise">ISE: Watch out!</span><span class="bad">I want that you come.</span><span>→ I want you to come.</span></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 06 · Pattern 2: ask / tell / remind / invite + person + (not) to ===================== -->
+<section class="slide " id="s6" data-label="Pattern 2: ask / tell / remind / invite + person + (not) to" data-notes="06–17 min · Who does the action? Board pattern 2. Drill “told us not to USE” in chunks: tell the chunks one by one, learners repeat, stress the last word. Source examples: ISE screenshot 1, Grammar Focus 2. Check the negative: not goes BEFORE to.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Pattern 2</span><h2 class="t xs"><em>ask</em> / <em>tell</em> / <em>remind</em> / <em>invite</em></h2></div><span class="lab ise">ISE screenshot 1 · Grammar Focus 2</span></div><div class="band formula s rv d2"><span class="cv">ask / tell / remind / invite</span> + <span class="co">somebody</span> + (not) <span class="ca">to + verb</span></div><div class="card ex2 rv d3" style="font-size:44px"><span>My boss <span class="cv">asked</span> <span class="co">me</span> <span class="ca">to send</span> the email.</span><span>The teacher <span class="cv">told</span> <span class="co">us</span> <span class="ca">not to use</span> our phones.</span><span>Please <span class="cv">remind</span> <span class="co">me</span> <span class="ca">to buy</span> some milk.</span></div><p class="small-cap rv d4">Drill in chunks · tap each line</p><div class="chunks rv d4" style="flex-direction:row;flex-wrap:wrap"><span class="pill">told us</span><span class="pill">told us <b>not</b></span><span class="pill">told us not <b>to</b></span><span class="pill">told us not to <b>USE</b></span></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 07 · Pattern 3: make / let + person + verb ===================== -->
+<section class="slide " id="s7" data-label="Pattern 3: make / let + person + verb" data-notes="06–17 min · Who does the action? Board pattern 3. Key point: NO “to” after make or let. Learners say the sentences without “to”. Contrast with patterns 1 and 2. let = permission, make = require or cause. Source: ISE screenshot 1, Grammar Focus 3. Quick check: “After let?” → a base verb, no to.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Pattern 3</span><h2 class="t "><em>make</em> and <em>let</em></h2></div><span class="lab ise">ISE screenshot 1 · Grammar Focus 3</span></div><div class="band formula rv d2"><span class="cv">make / let</span> + <span class="co">somebody</span> + <span class="ca">verb</span> <span style="font-size:36px;color:var(--gray-700)">(no “to”)</span></div><div class="card ex2 rv d3"><span>My parents <span class="cv">let</span> <span class="co">me</span> <span class="ca">stay</span> out late.</span><span>The film <span class="cv">made</span> <span class="co">me</span> <span class="ca">cry</span>.</span></div><div class="card watch rv d4"><span class="lab">Not this</span><span class="bad">My parents let me to stay out late.</span></div><div class="contrast rv d5"><button class="card cbox tap"><small>let means</small>permission<span class="res">My parents said yes.</span></button><button class="card cbox dark tap"><small>make means</small>require or cause<span class="res">The film caused the crying.</span></button></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 08 · Which verb do we need? ===================== -->
+<section class="slide " id="s8" data-label="Which verb do we need?" data-notes="06–17 min · Who does the action? Teacher-created summary of the plan’s guidance: ask for a request, tell for an instruction, remind to help someone remember, invite to ask someone to join, let for permission, make for requiring or causing an action. Elicit an example for each from the learners’ own lives before moving on.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Choose</span><h2 class="t ">Which <em>verb?</em></h2></div><span class="lab">Teacher-created</span></div><div class="guide rv d2"><div class="card gd lift"><b>ask</b><span>= a request</span></div><div class="card gd lift"><b>tell</b><span>= an instruction</span></div><div class="card gd lift"><b>remind</b><span>= help someone remember</span></div><div class="card gd lift"><b>invite</b><span>= ask someone to join</span></div><div class="card gd lift"><b>let</b><span>= permission</span></div><div class="card gd lift"><b>make</b><span>= require or cause an action</span></div></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 09 · Verb: want ===================== -->
+<section class="slide " id="s9" data-label="Verb: want" data-notes="06–17 min · Who does the action? Vocabulary, one slide per word. Say the word, learners repeat (Listen button). Read the meaning from ISE screenshot 1 and the example. CCQ (teacher-created): “I want you to come. Who comes?” Answer: you. No picture slide here: add a word picture if you have one. Source: ISE screenshot 1. Verbs from the ISE vocabulary table: want, ask, tell, expect, remind, invite, let, persuade (B1).">
+  <div class="fr" style="gap:20px">
+<div class="hd rv d1"><div><span class="tag">Verb with an object</span></div><span class="lab ise">ISE screenshot 1</span></div><div class="vw rv d2"><span class="w">want</span><span class="ipa">/wɒnt/</span><button class="btn sm" onclick="speak('want')"><i class="ic" style="--m:var(--i-sound)"></i>Listen</button></div><p class="mean rv d3">= wish for something</p><div class="card exb rv d3">I <span class="cv">want</span> <span class="co">you</span> <span class="ca">to come</span> with me.</div><div class="band pat rv d4">want + somebody + to + verb</div><button class="card kq sm rv d5 tap"><span class="q"><span class="disc sm">?</span>I want you to come. Who comes?</span><span class="a">you</span><span class="hint">Tap to reveal</span></button>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 10 · Verb: ask ===================== -->
+<section class="slide " id="s10" data-label="Verb: ask" data-notes="06–17 min · Who does the action? Vocabulary, one slide per word. Say the word, learners repeat (Listen button). Read the meaning from ISE screenshot 1 and the example. CCQ (teacher-created): “My boss asked me to send the email. Who sends it? Is it an order or a request?” Answer: me · a request. No picture slide here: add a word picture if you have one. Source: ISE screenshot 1. Verbs from the ISE vocabulary table: want, ask, tell, expect, remind, invite, let, persuade (B1).">
+  <div class="fr" style="gap:20px">
+<div class="hd rv d1"><div><span class="tag">Verb with an object</span></div><span class="lab ise">ISE screenshot 1</span></div><div class="vw rv d2"><span class="w">ask</span><span class="ipa">/ɑːsk/</span><button class="btn sm" onclick="speak('ask')"><i class="ic" style="--m:var(--i-sound)"></i>Listen</button></div><p class="mean rv d3">= say a question or a request</p><div class="card exb rv d3">My boss <span class="cv">asked</span> <span class="co">me</span> <span class="ca">to send</span> the email.</div><div class="band pat rv d4">ask + somebody + (not) to + verb</div><button class="card kq sm rv d5 tap"><span class="q"><span class="disc sm">?</span>My boss asked me to send the email. Who sends it? Is it an order or a request?</span><span class="a">me · a request</span><span class="hint">Tap to reveal</span></button>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 11 · Verb: tell ===================== -->
+<section class="slide " id="s11" data-label="Verb: tell" data-notes="06–17 min · Who does the action? Vocabulary, one slide per word. Say the word, learners repeat (Listen button). Read the meaning from ISE screenshot 1 and the example. CCQ (teacher-created): “Can we use our phones?” Answer: no. No picture slide here: add a word picture if you have one. Source: ISE screenshot 1. Verbs from the ISE vocabulary table: want, ask, tell, expect, remind, invite, let, persuade (B1).">
+  <div class="fr" style="gap:20px">
+<div class="hd rv d1"><div><span class="tag">Verb with an object</span></div><span class="lab ise">ISE screenshot 1</span></div><div class="vw rv d2"><span class="w">tell</span><span class="ipa">/tel/</span><button class="btn sm" onclick="speak('tell')"><i class="ic" style="--m:var(--i-sound)"></i>Listen</button></div><p class="mean rv d3">= say something to somebody</p><div class="card exb rv d3">The teacher <span class="cv">told</span> <span class="co">us</span> <span class="ca">not to use</span> our phones.</div><div class="band pat rv d4">tell + somebody + (not) to + verb</div><button class="card kq sm rv d5 tap"><span class="q"><span class="disc sm">?</span>Can we use our phones?</span><span class="a">no</span><span class="hint">Tap to reveal</span></button>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 12 · Verb: expect ===================== -->
+<section class="slide " id="s12" data-label="Verb: expect" data-notes="06–17 min · Who does the action? Vocabulary, one slide per word. Say the word, learners repeat (Listen button). Read the meaning from ISE screenshot 1 and the example. CCQ (teacher-created): “Has he arrived now? Do I think he will arrive?” Answer: not yet · yes, I think so. No picture slide here: add a word picture if you have one. Source: ISE screenshot 3 · Extra (B1). Verbs from the ISE vocabulary table: want, ask, tell, expect, remind, invite, let, persuade (B1).">
+  <div class="fr" style="gap:20px">
+<div class="hd rv d1"><div><span class="tag">Verb with an object</span></div><span class="lab ise">ISE screenshot 3 · Extra (B1)</span></div><div class="vw rv d2"><span class="w">expect</span><span class="ipa">/ɪkˈspekt/</span><span class="pos">B1</span><button class="btn sm" onclick="speak('expect')"><i class="ic" style="--m:var(--i-sound)"></i>Listen</button></div><p class="mean rv d3">= think something will happen</p><div class="card exb rv d3">I <span class="cv">expect</span> <span class="co">him</span> <span class="ca">to arrive</span> at 9 a.m.</div><div class="band pat rv d4">expect + somebody + to + verb</div><button class="card kq sm rv d5 tap"><span class="q"><span class="disc sm">?</span>Has he arrived now? Do I think he will arrive?</span><span class="a">not yet · yes, I think so</span><span class="hint">Tap to reveal</span></button>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 13 · Verb: remind ===================== -->
+<section class="slide " id="s13" data-label="Verb: remind" data-notes="06–17 min · Who does the action? Vocabulary, one slide per word. Say the word, learners repeat (Listen button). Read the meaning from ISE screenshot 1 and the example. CCQ (teacher-created): “Who buys the milk? Who helps me remember?” Answer: me · you (the person I ask). No picture slide here: add a word picture if you have one. Source: ISE screenshot 1. Verbs from the ISE vocabulary table: want, ask, tell, expect, remind, invite, let, persuade (B1).">
+  <div class="fr" style="gap:20px">
+<div class="hd rv d1"><div><span class="tag">Verb with an object</span></div><span class="lab ise">ISE screenshot 1</span></div><div class="vw rv d2"><span class="w">remind</span><span class="ipa">/rɪˈmaɪnd/</span><button class="btn sm" onclick="speak('remind')"><i class="ic" style="--m:var(--i-sound)"></i>Listen</button></div><p class="mean rv d3">= help somebody remember</p><div class="card exb rv d3">Please <span class="cv">remind</span> <span class="co">me</span> <span class="ca">to buy</span> some milk.</div><div class="band pat rv d4">remind + somebody + to + verb</div><button class="card kq sm rv d5 tap"><span class="q"><span class="disc sm">?</span>Who buys the milk? Who helps me remember?</span><span class="a">me · you (the person I ask)</span><span class="hint">Tap to reveal</span></button>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 14 · Verb: invite ===================== -->
+<section class="slide " id="s14" data-label="Verb: invite" data-notes="06–17 min · Who does the action? Vocabulary, one slide per word. Say the word, learners repeat (Listen button). Read the meaning from ISE screenshot 1 and the example. CCQ (teacher-created): “Who has dinner? Did we have to come?” Answer: we do · no, it is an invitation. No picture slide here: add a word picture if you have one. Source: ISE screenshot 2 · Practice A (key). Verbs from the ISE vocabulary table: want, ask, tell, expect, remind, invite, let, persuade (B1).">
+  <div class="fr" style="gap:20px">
+<div class="hd rv d1"><div><span class="tag">Verb with an object</span></div><span class="lab ise">ISE screenshot 2 · Practice A (key)</span></div><div class="vw rv d2"><span class="w">invite</span><span class="ipa">/ɪnˈvaɪt/</span><button class="btn sm" onclick="speak('invite')"><i class="ic" style="--m:var(--i-sound)"></i>Listen</button></div><p class="mean rv d3">= ask somebody to come</p><div class="card exb rv d3">She <span class="cv">invited</span> <span class="co">us</span> <span class="ca">to have</span> dinner.</div><div class="band pat rv d4">invite + somebody + to + verb</div><button class="card kq sm rv d5 tap"><span class="q"><span class="disc sm">?</span>Who has dinner? Did we have to come?</span><span class="a">we do · no, it is an invitation</span><span class="hint">Tap to reveal</span></button>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 15 · Verb: let ===================== -->
+<section class="slide " id="s15" data-label="Verb: let" data-notes="06–17 min · Who does the action? Vocabulary, one slide per word. Say the word, learners repeat (Listen button). Read the meaning from ISE screenshot 1 and the example. CCQ (teacher-created): “Did my parents give permission?” Answer: yes. No picture slide here: add a word picture if you have one. Source: ISE screenshot 1. Verbs from the ISE vocabulary table: want, ask, tell, expect, remind, invite, let, persuade (B1).">
+  <div class="fr" style="gap:20px">
+<div class="hd rv d1"><div><span class="tag">Verb with an object</span></div><span class="lab ise">ISE screenshot 1</span></div><div class="vw rv d2"><span class="w">let</span><span class="ipa">/let/</span><button class="btn sm" onclick="speak('let')"><i class="ic" style="--m:var(--i-sound)"></i>Listen</button></div><p class="mean rv d3">= allow</p><div class="card exb rv d3">My parents <span class="cv">let</span> <span class="co">me</span> <span class="ca">stay</span> out late.</div><div class="band pat rv d4">let + somebody + verb (no “to”)</div><button class="card kq sm rv d5 tap"><span class="q"><span class="disc sm">?</span>Did my parents give permission?</span><span class="a">yes</span><span class="hint">Tap to reveal</span></button>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 16 · Verb: persuade ===================== -->
+<section class="slide " id="s16" data-label="Verb: persuade" data-notes="06–17 min · Who does the action? Vocabulary, one slide per word. Say the word, learners repeat (Listen button). Read the meaning from ISE screenshot 1 and the example. CCQ (teacher-created): “Did I agree to join? Did she give me reasons?” Answer: yes · yes. No picture slide here: add a word picture if you have one. Source: ISE screenshot 3 · Extra (B1). Verbs from the ISE vocabulary table: want, ask, tell, expect, remind, invite, let, persuade (B1).">
+  <div class="fr" style="gap:20px">
+<div class="hd rv d1"><div><span class="tag">Verb with an object</span></div><span class="lab ise">ISE screenshot 3 · Extra (B1)</span></div><div class="vw rv d2"><span class="w">persuade</span><span class="ipa">/pəˈsweɪd/</span><span class="pos">B1</span><button class="btn sm" onclick="speak('persuade')"><i class="ic" style="--m:var(--i-sound)"></i>Listen</button></div><p class="mean rv d3">= make somebody agree</p><div class="card exb rv d3">She <span class="cv">persuaded</span> <span class="co">me</span> <span class="ca">to join</span> the gym.</div><div class="band pat rv d4">persuade + somebody + to + verb</div><button class="card kq sm rv d5 tap"><span class="q"><span class="disc sm">?</span>Did I agree to join? Did she give me reasons?</span><span class="a">yes · yes</span><span class="hint">Tap to reveal</span></button>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 17 · Practice A: put the words in order ===================== -->
+<section class="slide " id="s17" data-label="Practice A: put the words in order" data-notes="17–26 min · Build it and check it. ISE screenshot 2, Practice A, instruction “Put the words in the correct order.” Timing: 3 minutes alone, then 2 minutes in pairs. Use the timer buttons. Learners write the five sentences on paper. Do not reveal yet; the next slide has the key.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Practice A</span><h2 class="t ">Build <em>it</em></h2></div><div class="tm"><button class="timer" data-sec="180"><i class="ic" style="--m:var(--i-timer)"></i><span>3:00</span></button><div class="actions" data-presets><button class="btn sm" data-sec="180">Alone 3:00</button><button class="btn sm" data-sec="120">Pairs 2:00</button></div></div></div><div class="rnd rv d2"><span class="lab ise">ISE screenshot 2 · Practice A</span>&nbsp; <b>Put the words in the correct order.</b></div><div class="stack rv d3" style="gap:14px"><div class="card pa plain-row"><span class="disc sm">1</span><div class="body"><span class="scr">wants / to / the manager / me / work on Saturday</span></div></div><div class="card pa plain-row"><span class="disc sm">2</span><div class="body"><span class="scr">she / us / invited / have dinner / to</span></div></div><div class="card pa plain-row"><span class="disc sm">3</span><div class="body"><span class="scr">told / the doctor / him / to / rest</span></div></div><div class="card pa plain-row"><span class="disc sm">4</span><div class="body"><span class="scr">you / like / would / me / to / call a taxi / ?</span></div></div><div class="card pa plain-row"><span class="disc sm">5</span><div class="body"><span class="scr">not / asked / I / them / make noise / to</span></div></div></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 18 · Practice A: check the key ===================== -->
+<section class="slide " id="s18" data-label="Practice A: check the key" data-notes="17–26 min · Build it and check it. 2 minutes to reveal and correct. Tap each row to show the key, colour-coded. Learners correct their own papers. Key: 1 The manager wants me to work on Saturday. 2 She invited us to have dinner. 3 The doctor told him to rest. 4 Would you like me to call a taxi? 5 I asked them not to make noise. Ask “Who does the action?” for any wrong order.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Practice A</span><h2 class="t ">Check <em>it</em></h2></div><div class="tm"><button class="timer" data-sec="120"><i class="ic" style="--m:var(--i-timer)"></i><span>2:00</span></button><div class="actions" data-presets><button class="btn sm" data-sec="120">Reveal 2:00</button></div></div></div><div class="rnd rv d2"><span class="lab ise">ISE screenshot 2 · Practice A</span>&nbsp; Tap a row to reveal. Correct your sentence.</div><div class="stack rv d3" style="gap:14px"><button class="card pa tap"><span class="disc sm">1</span><div class="body"><span class="scr">wants / to / the manager / me / work on Saturday</span><span class="ans">The manager <span class="cv">wants</span> <span class="co">me</span> <span class="ca">to work</span> on Saturday.</span></div><span class="hint">Tap to reveal</span></button><button class="card pa tap"><span class="disc sm">2</span><div class="body"><span class="scr">she / us / invited / have dinner / to</span><span class="ans">She <span class="cv">invited</span> <span class="co">us</span> <span class="ca">to have</span> dinner.</span></div><span class="hint">Tap to reveal</span></button><button class="card pa tap"><span class="disc sm">3</span><div class="body"><span class="scr">told / the doctor / him / to / rest</span><span class="ans">The doctor <span class="cv">told</span> <span class="co">him</span> <span class="ca">to rest</span>.</span></div><span class="hint">Tap to reveal</span></button><button class="card pa tap"><span class="disc sm">4</span><div class="body"><span class="scr">you / like / would / me / to / call a taxi / ?</span><span class="ans">Would you <span class="cv">like</span> <span class="co">me</span> <span class="ca">to call</span> a taxi?</span></div><span class="hint">Tap to reveal</span></button><button class="card pa tap"><span class="disc sm">5</span><div class="body"><span class="scr">not / asked / I / them / make noise / to</span><span class="ans">I <span class="cv">asked</span> <span class="co">them</span> <span class="ca">not to make</span> noise.</span></div><span class="hint">Tap to reveal</span></button></div><div class="rv d4"><div class="legend"><span class="cv">first verb</span><span class="co">person</span><span class="ca">second action</span></div></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 19 · Practice B: items 2 and 4 (original) ===================== -->
+<section class="slide " id="s19" data-label="Practice B: items 2 and 4 (original)" data-notes="17–26 min · Build it and check it. 2 minutes for original Practice B items 2 and 4. Project the screenshot and complete only these two items. Both answers are “to”: “I asked him to wait outside.” “She reminded me to bring my passport.” Items 1, 3 and 5 are not used here; they are make/let items (no “to”) and appear on the next slide. If the image does not show: open ISE Practice B and complete items 2 and 4.">
+  <div class="fr" style="gap:18px">
+<div class="hd rv d1"><div><span class="tag">Practice B</span><h2 class="t ">Complete <em>2 and 4</em></h2></div><div class="tm"><button class="timer" data-sec="120"><i class="ic" style="--m:var(--i-timer)"></i><span>2:00</span></button><div class="actions" data-presets><button class="btn sm" data-sec="120">Practice B 2:00</button></div></div></div><div class="rnd rv d2"><span class="lab ise">ISE screenshot 2 · Practice B</span>&nbsp; <b>Complete the sentences with to or – (nothing). Then check with a partner.</b></div><div class="crop rv d3" style="width:1100px;height:300px;aspect-ratio:auto;align-self:center"><img src="@@assets/ise-practice-screenshot-2.png@@" alt="Open ISE Practice B and complete items 2 and 4." style="width:1254px;left:-79px;top:-471px"><span class="mk" style="top:82px;height:42px"></span><span class="mk" style="top:164px;height:42px"></span></div><p class="small-cap rv d4">Only items 2 and 4 now. Tap to check.</p><div class="contrast rv d4"><button class="card cbox tap"><small>Item 2</small><span>I asked him ______ wait outside.</span><span class="res">I asked him to wait outside.</span></button><button class="card cbox dark tap"><small>Item 4</small><span>She reminded me ______ bring my passport.</span><span class="res">She reminded me to bring my passport.</span></button></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 20 · Practice B: to or no to? ===================== -->
+<section class="slide " id="s20" data-label="Practice B: to or no to?" data-notes="17–26 min · Build it and check it. Contrast the two answers (“to”) with the original make/let examples from screenshot 1: “My parents let me stay out late.” “The film made me cry.” Ask “After let?” → base verb. “After asked?” → to. Elicit the rule: ask / tell / remind / invite + person + to; make / let + person + nothing. Source: ISE screenshot 1 and 2.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Contrast</span><h2 class="t "><em>to</em> or <em>nothing?</em></h2></div><span class="lab ise">ISE screenshots 1 and 2</span></div><div class="contrast rv d2" style="flex:1;min-height:0"><div class="card cbox" style="justify-content:center;gap:22px"><small>WITH “to”</small><span>I <span class="cv">asked</span> <span class="co">him</span> <span class="ca">to wait</span> outside.</span><span>She <span class="cv">reminded</span> <span class="co">me</span> <span class="ca">to bring</span> my passport.</span></div><div class="card cbox dark" style="justify-content:center;gap:22px"><small>NO “to”</small><span>My parents <span class="cv">let</span> <span class="co">me</span> <span class="ca">stay</span> out late.</span><span>The film <span class="cv">made</span> <span class="co">me</span> <span class="ca">cry</span>.</span></div></div><div class="rv d3"><div class="legend"><span class="cv">first verb</span><span class="co">person</span><span class="ca">second action</span></div></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 21 · Report the message: model item 1 ===================== -->
+<section class="slide " id="s21" data-label="Report the message: model item 1" data-notes="26–33 min · Report the message. ISE screenshot 2, Practice C. Model item 1 aloud: the teacher said “Don&#x27;t be late” to us. Use tell. The person who heard it (us) comes right after told. The command goes after: not to be late. Key: The teacher told us not to be late. Check pronouns and not to. Learners say it chorally, then individually.">
+  <div class="fr" style="gap:20px">
+<div class="hd rv d1"><div><span class="tag">Practice C</span><h2 class="t ">Report <em>the message</em></h2></div><span class="lab ise">ISE screenshot 2 · Practice C</span></div><p class="rnd rv d2"><b>Work in pairs. Report what the people said. Use the verb in brackets.</b></p><div class="rv d3"><div class="band" style="font-size:36px;padding:14px 36px;background:var(--gray-900);color:#fff">Model · item 1</div></div><div class="rv d3"><button class="card pc tap solo"><span class="disc">1</span><span class="qt">“Don't be late,” the teacher said to us. (tell)</span><span class="ky">The teacher <span class="cv">told</span> <span class="co">us</span> <span class="ca">not to be</span> late.</span><span class="hint">Tap to reveal</span></button></div><div class="rv d4"><div class="legend"><span class="cv">first verb</span><span class="co">person</span><span class="ca">second action</span></div></div><div class="chips rv d4"><span class="pill y">pronouns: us</span><span class="pill y">not to</span></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 22 · Report the message: items 2 and 3 ===================== -->
+<section class="slide " id="s22" data-label="Report the message: items 2 and 3" data-notes="26–33 min · Report the message. Pairs alternate items 2 and 3, each saying the report, partner checks pronouns and not to. CCQ: “Who helps whom in item 2?” Answer: Lan helps Nam. Key: 2 Nam asked Lan to help him. 3 Mai invited me to come to her house for lunch. Source: ISE screenshot 2, Practice C.">
+  <div class="fr" style="gap:18px">
+<div class="hd rv d1"><div><span class="tag">Practice C</span><h2 class="t ">Items <em>2 and 3</em></h2></div><span class="lab ise">ISE screenshot 2 · Practice C</span></div><p class="rnd rv d2"><b>Pair work.</b> Take turns. Tap to check.</p><div class="stack rv d3" style="gap:18px"><button class="card pc tap "><span class="disc">2</span><span class="qt">“Can you help me?” Nam said to Lan. (ask)</span><span class="ky">Nam <span class="cv">asked</span> <span class="co">Lan</span> <span class="ca">to help</span> <span class="co">him</span>.</span><span class="hint">Tap to reveal</span></button><button class="card pc tap "><span class="disc">3</span><span class="qt">“Come to my house for lunch,” Mai said to me. (invite)</span><span class="ky">Mai <span class="cv">invited</span> <span class="co">me</span> <span class="ca">to come</span> to her house for lunch.</span><span class="hint">Tap to reveal</span></button></div><button class="card kq sm rv d4 tap"><span class="q"><span class="disc sm">?</span>Who helps whom in item 2?</span><span class="a">Lan helps Nam.</span><span class="hint">Tap to reveal</span></button>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 23 · Report the message: say item 1 again ===================== -->
+<section class="slide " id="s23" data-label="Report the message: say item 1 again" data-notes="26–33 min · Report the message. Pairs report item 1 again from memory, without looking. Cover the key. Listen for: told, us, not to be late. Fast check by walking round; praise accurate pronouns. Key: The teacher told us not to be late.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Practice C</span><h2 class="t ">Say <em>item 1</em> again</h2></div><span class="lab">Teacher-created</span></div><p class="rnd rv d2"><b>Close the book. Report item 1 from memory.</b></p><div class="rv d3"><button class="card pc tap solo"><span class="disc">1</span><span class="qt">“Don't be late,” the teacher said to us. (tell)</span><span class="ky">The teacher <span class="cv">told</span> <span class="co">us</span> <span class="ca">not to be</span> late.</span><span class="hint">Tap to reveal</span></button></div><div class="chips rv d4"><span class="pill k">told</span><span class="pill k">us</span><span class="pill k">not to</span><span class="pill k">be late</span></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 24 · Speaking challenge: the task ===================== -->
+<section class="slide " id="s24" data-label="Speaking challenge: the task" data-notes="33–45 min · Speaking challenge: The event handover. Teacher-created. 2 minutes to explain and model a follow-up. Your teammate missed the meeting. Give a 45–60 second handover with all three facts: a request or reminder, a negative instruction and a permission statement. The listener asks ONE follow-up and checks the three facts. Swap roles and briefs. At ten learners, make five pairs; for a trio, rotate speaker, teammate and observer so all three speak. Model a follow-up with a volunteer.">
+  <div class="fr" style="gap:20px">
+<div class="hd rv d1"><div><span class="tag">Speak</span><h2 class="t ">The event <em>handover</em></h2></div><div class="tm"><button class="timer" data-sec="120"><i class="ic" style="--m:var(--i-timer)"></i><span>2:00</span></button><div class="actions" data-presets><button class="btn sm" data-sec="120">Explain 2:00</button></div></div></div><p class="lead rv d2" style="font-size:42px;color:var(--gray-900);font-weight:600">Your teammate missed the meeting. Give them a <b>45–60 second</b> handover with <b>all three facts</b>.</p><div class="cols rv d3" style="grid-template-columns:1fr 1fr;gap:36px;flex:none"><div class="card" style="padding:30px 40px"><p class="small-cap" style="margin-bottom:10px">Speaker uses</p><ul class="bul"><li>a request or reminder</li><li>a negative instruction</li><li>a permission statement</li></ul></div><div class="card" style="padding:30px 40px"><p class="small-cap" style="margin-bottom:10px">Listener</p><ul class="bul"><li>asks one follow-up</li><li>checks the three facts</li><li>then swap roles and briefs</li></ul></div></div><div class="checks rv d4"><div class="card ck"><i class="ic"></i>Success: three accurate details</div><div class="card ck"><i class="ic"></i>Three correct target patterns</div><div class="card ck"><i class="ic"></i>One response to a follow-up</div></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 25 · Speaking: Brief A, school open day ===================== -->
+<section class="slide s5a" id="s25" data-label="Speaking: Brief A, school open day" data-notes="33–45 min · Speaking challenge: The event handover. 6 minutes for rotations in total: use 3 minutes for each brief (one speaker round each). Show Brief A first and let pairs prepare, then press ‘Hide brief’ after preparation so learners speak without reading; the success checklist stays visible. Listener asks one follow-up, e.g. “When do you need to send it?” and checks the three facts. Targets: asked me to send / told us not to open / lets volunteers use. Trio: rotate speaker, teammate, observer.">
+  <div class="fr" style="gap:20px">
+<div class="hd rv d1"><div><span class="tag">Speak</span><h2 class="t ">Brief <em>A</em></h2></div><div class="tm"><button class="timer" data-sec="180"><i class="ic" style="--m:var(--i-timer)"></i><span>3:00</span></button><div class="actions" data-presets><button class="btn sm" data-sec="60">Prepare 1:00</button><button class="btn sm" data-sec="180">Speak 3:00</button></div></div></div><div class="s-brief shown" style="display:contents"><div class="card brief live rv d2"><span class="tag" style="background:var(--gray-900);color:#fff">School open day</span><ul class="bul"><li>The manager asks you to send the final schedule by 5 p.m.</li><li>The coordinator tells the team not to open the doors before 9 a.m.</li><li>The school lets volunteers use the staff room.</li></ul></div><div class="card brief hid"><b style="font-size:52px">Brief hidden</b><span style="font-size:36px;font-weight:600;color:var(--gray-600)">Speak from memory. Use your notes only if you must.</span></div></div><div class="actions rv d3"><button class="btn tap hide-br"><i class="ic" style="--m:var(--i-eye)"></i>Hide brief after preparation</button></div><div class="checks rv d4" style="flex-direction:row;gap:14px"><div class="card ck" style="flex:1;font-size:32px;padding:12px 22px"><i class="ic" style="width:44px;height:44px"></i>3 accurate details</div><div class="card ck" style="flex:1;font-size:32px;padding:12px 22px"><i class="ic" style="width:44px;height:44px"></i>3 target patterns</div><div class="card ck" style="flex:1;font-size:32px;padding:12px 22px"><i class="ic" style="width:44px;height:44px"></i>1 follow-up answered</div></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 26 · Speaking: Brief B, film night ===================== -->
+<section class="slide s5b" id="s26" data-label="Speaking: Brief B, film night" data-notes="33–45 min · Speaking challenge: The event handover. Swap roles and briefs. Show Brief B, let pairs prepare, then hide it. Listener asks one follow-up and checks the three facts. Targets: reminded me to bring / told us not to move / lets us bring. Walk round and note errors for the feedback slide.">
+  <div class="fr" style="gap:20px">
+<div class="hd rv d1"><div><span class="tag">Speak</span><h2 class="t ">Brief <em>B</em></h2></div><div class="tm"><button class="timer" data-sec="180"><i class="ic" style="--m:var(--i-timer)"></i><span>3:00</span></button><div class="actions" data-presets><button class="btn sm" data-sec="60">Prepare 1:00</button><button class="btn sm" data-sec="180">Speak 3:00</button></div></div></div><div class="s-brief shown" style="display:contents"><div class="card brief live rv d2"><span class="tag" style="background:var(--gray-900);color:#fff">Film night</span><ul class="bul"><li>The organizer reminds you to bring the tickets.</li><li>The venue manager tells the team not to move the chairs.</li><li>The venue lets the team bring snacks.</li></ul></div><div class="card brief hid"><b style="font-size:52px">Brief hidden</b><span style="font-size:36px;font-weight:600;color:var(--gray-600)">Speak from memory. Use your notes only if you must.</span></div></div><div class="actions rv d3"><button class="btn tap hide-br"><i class="ic" style="--m:var(--i-eye)"></i>Hide brief after preparation</button></div><div class="checks rv d4" style="flex-direction:row;gap:14px"><div class="card ck" style="flex:1;font-size:32px;padding:12px 22px"><i class="ic" style="width:44px;height:44px"></i>3 accurate details</div><div class="card ck" style="flex:1;font-size:32px;padding:12px 22px"><i class="ic" style="width:44px;height:44px"></i>3 target patterns</div><div class="card ck" style="flex:1;font-size:32px;padding:12px 22px"><i class="ic" style="width:44px;height:44px"></i>1 follow-up answered</div></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 27 · Speaking: support frames and follow-up questions ===================== -->
+<section class="slide " id="s27" data-label="Speaking: support frames and follow-up questions" data-notes="33–45 min · Speaking challenge: The event handover. Offer the frames only as needed. Frames: “The manager asked me to … / The coordinator told us not to … / They let us …”. Follow-up examples: “When do you need to send it?” / “Who can use the staff room?” Success means three accurate details, three correct target patterns and one response to a follow-up. Hide the frames on the retry slide.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Support</span><h2 class="t ">Frames and <em>follow-ups</em></h2></div><span class="lab">Teacher-created</span></div><p class="small-cap rv d2">Sentence frames</p><div class="frames rv d3"><span class="pill">The manager asked me to …</span><span class="pill">The coordinator told us not to …</span><span class="pill">They let us …</span></div><p class="small-cap rv d4">Follow-up examples</p><div class="card fu rv d4"><span>“When do you need to send it?”</span><span>“Who can use the staff room?”</span></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 28 · Speaking: feedback and retry one line ===================== -->
+<section class="slide " id="s28" data-label="Speaking: feedback and retry one line" data-notes="33–45 min · Speaking challenge: The event handover. 2 minutes for feedback, 2 minutes to retry one line from memory. Frames are HIDDEN now. Give feedback on target patterns first (to / not to / base verb after let), then on details. Each learner retries one line from memory, correcting one error. Use “Who does the action?” to cue a person and “After let?” to cue deleting “to”.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Feedback</span><h2 class="t ">Retry <em>one line</em></h2></div><div class="tm"><button class="timer" data-sec="120"><i class="ic" style="--m:var(--i-timer)"></i><span>2:00</span></button><div class="actions" data-presets><button class="btn sm" data-sec="120">Feedback 2:00</button><button class="btn sm" data-sec="120">Retry 2:00</button></div></div></div><div class="card" style="padding:40px 50px;display:flex;flex-direction:column;gap:22px"><ul class="bul" style="font-size:48px"><li>Fix one error from your handover.</li><li>Say one line again from memory.</li><li>Use the correct pattern: <b>to</b>, <b>not to</b> or a base verb.</li></ul></div><div class="checks rv d4"><div class="card ck"><i class="ic"></i>Frames are hidden on the retry</div></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 29 · Writing: the four facts ===================== -->
+<section class="slide " id="s29" data-label="Writing: the four facts" data-notes="45–56 min · Writing challenge: Message the team. Teacher-created. Write a 45–60 word update for a teammate who missed the open-day briefing. Include all four facts. 5 minutes to write (timer). Fact 2 must be reported using not to (told us not to open…). Fast finishers add a natural would like or expect sentence. Note the colour code is shown only as support on this slide; learners write plain sentences. Circulate; cue with “Who does the action?” and “After let?”.">
+  <div class="fr" style="gap:16px">
+<div class="hd rv d1"><div><span class="tag">Write</span><h2 class="t ">Message <em>the team</em></h2></div><div class="tm"><button class="timer" data-sec="300"><i class="ic" style="--m:var(--i-timer)"></i><span>5:00</span></button><div class="actions" data-presets><button class="btn sm" data-sec="300">Write 5:00</button></div></div></div><p class="rnd rv d2" style="font-size:36px"><b>Write a 45–60 word update for a teammate who missed the open-day briefing. Include all four facts.</b></p><div class="facts rv d3"><div class="card fact"><span class="disc sm">1</span><span>The manager <span class="cv">asked</span> <span class="co">you</span> <span class="ca">to send</span> the schedule by 5 p.m.</span></div><div class="card fact"><span class="disc sm">2</span><span>The coordinator <span class="cv">told</span> <span class="co">everyone</span> <span class="ca">to keep</span> the doors closed until 9 a.m. Report this using <b>not to</b>.</span></div><div class="card fact"><span class="disc sm">3</span><span>The school <span class="cv">lets</span> <span class="co">volunteers</span> <span class="ca">use</span> the staff room.</span></div><div class="card fact"><span class="disc sm">4</span><span>The coordinator <span class="cv">makes</span> <span class="co">every volunteer</span> <span class="ca">wear</span> a badge.</span></div></div><div class="band rv d4" style="font-size:34px;padding:16px 36px">Fast finishers: add a natural <b>would like</b> or <b>expect</b> sentence.</div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 30 · Writing: peer check ===================== -->
+<section class="slide " id="s30" data-label="Writing: peer check" data-notes="45–56 min · Writing challenge: Message the team. 2 minutes for peer check. Learners swap papers. Underline the four patterns, box the person after each first verb, and check to, not to, or a base verb after let and make. Cue questions: “Who does the action?” for an object correction; “After let?” for deleting an extra to.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Check</span><h2 class="t ">Peer <em>check</em></h2></div><div class="tm"><button class="timer" data-sec="120"><i class="ic" style="--m:var(--i-timer)"></i><span>2:00</span></button><div class="actions" data-presets><button class="btn sm" data-sec="120">Peer check 2:00</button></div></div></div><div class="stack rv d2" style="gap:18px"><div class="card hw" style="font-size:46px"><ul class="bul" style="font-size:46px"><li><b>Underline</b> the four patterns.</li><li><b>Box</b> the person after each first verb.</li><li>Check <b>to</b>, <b>not to</b>, or a <b>base verb</b> after <b>let</b> and <b>make</b>.</li></ul></div><div class="contrast"><div class="card cbox" style="font-size:40px"><small>Cue</small>Who does the action?</div><div class="card cbox dark" style="font-size:40px"><small>Cue</small>After let?</div></div></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 31 · Writing: revise, feedback and model ===================== -->
+<section class="slide s-bw" id="s31" data-label="Writing: revise, feedback and model" data-notes="45–56 min · Writing challenge: Message the team. 2 minutes to revise, 2 minutes for feedback. Keep the model HIDDEN until after revision, then tap to reveal. Model (48 words): Hi team, the manager asked me to send the final schedule by 5 p.m. The coordinator told us not to open the doors before 9 a.m. The school lets us use the staff room during breaks. The coordinator makes every volunteer wear a badge. See you on Saturday! Compare with learners’ own versions; accept other accurate wording.">
+  <div class="fr" style="gap:18px">
+<div class="hd rv d1"><div><span class="tag">Revise</span><h2 class="t ">Revise <em>and compare</em></h2></div><div class="tm"><button class="timer" data-sec="120"><i class="ic" style="--m:var(--i-timer)"></i><span>2:00</span></button><div class="actions" data-presets><button class="btn sm" data-sec="120">Revise 2:00</button><button class="btn sm" data-sec="120">Feedback 2:00</button></div></div></div><div class="actions rv d2"><button class="btn tap b-model"><i class="ic" style="--m:var(--i-eye)"></i>Show model (after revision)</button></div><div class="s-b" style="display:contents"><div class="card hw p-peer rv d3" style="font-size:46px"><b>Revise your message.</b><ul class="bul" style="font-size:44px"><li>Fix every <b>to</b> / <b>not to</b> / base-verb error.</li><li>Keep it 45–60 words.</li><li>Check all four facts are in.</li></ul></div><div class="card model p-model rv d3">Hi team, the manager <span class="cv">asked</span> <span class="co">me</span> <span class="ca">to send</span> the final schedule by 5 p.m. The coordinator <span class="cv">told</span> <span class="co">us</span> <span class="ca">not to open</span> the doors before 9 a.m. The school <span class="cv">lets</span> <span class="co">us</span> <span class="ca">use</span> the staff room during breaks. The coordinator <span class="cv">makes</span> <span class="co">every volunteer</span> <span class="ca">wear</span> a badge. See you on Saturday!</div></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 32 · Exit ticket ===================== -->
+<section class="slide " id="s32" data-label="Exit ticket" data-notes="56–60 min · Exit ticket and homework. Teacher-created. Learners correct both sentences independently and hand them in. HIDE the key until after collection, then tap to reveal. Key: The teacher told us not to use our phones. / The school lets us use the staff room. Target 2/2. Ask learners to flag the pattern they still need to practise (next slide).">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Exit ticket</span><h2 class="t ">Correct <em>both</em></h2></div><span class="lab">Teacher-created</span></div><p class="rnd rv d2"><b>Correct both sentences. Hand them in.</b></p><div class="stack rv d3"><button class="card ex tap"><span class="q"><span class="disc sm">1</span><span>The teacher told us <span class="bad">not use</span> our phones.</span></span><span class="a">The teacher told us not to use our phones.</span><span class="hint">Key: show after collecting</span></button><button class="card ex tap"><span class="q"><span class="disc sm">2</span><span>The school lets us <span class="bad">to use</span> the staff room.</span></span><span class="a">The school lets us use the staff room.</span><span class="hint">Key: show after collecting</span></button></div><div class="band rv d4" style="font-size:40px">Target: 2 / 2</div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 33 · Flag your pattern ===================== -->
+<section class="slide " id="s33" data-label="Flag your pattern" data-notes="56–60 min · Exit ticket and homework. Ask learners to flag the pattern they still need to practise: tap a pattern to highlight it (or put a star on their exit ticket). Use the flags to plan the next lesson’s warm-up. Source: patterns from ISE screenshot 1.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Reflect</span><h2 class="t ">Which pattern <em>is hard?</em></h2></div><span class="lab">Teacher-created</span></div><div class="flags rv d2" style="gap:22px"><div class="card" style="padding:26px 40px"><span class="pill" style="font-size:44px;width:100%;text-align:center;border:3px solid var(--gray-200)" onclick="this.classList.toggle('on')"><span class="cv">want / would like</span> + <span class="co">person</span> + <span class="ca">to + base verb</span></span></div><div class="card" style="padding:26px 40px"><span class="pill" style="font-size:44px;width:100%;text-align:center;border:3px solid var(--gray-200)" onclick="this.classList.toggle('on')"><span class="cv">ask / tell / remind / invite</span> + <span class="co">person</span> + (not) <span class="ca">to + base verb</span></span></div><div class="card" style="padding:26px 40px"><span class="pill" style="font-size:44px;width:100%;text-align:center;border:3px solid var(--gray-200)" onclick="this.classList.toggle('on')"><span class="cv">make / let</span> + <span class="co">person</span> + <span class="ca">base verb</span></span></div></div><p class="rnd rv d3" style="text-align:center">Tap the pattern you still need to practise.</p>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 34 · Homework: Writing Practice B ===================== -->
+<section class="slide " id="s34" data-label="Homework: Writing Practice B" data-notes="56–60 min · Exit ticket and homework. Assign original Writing Practice B from ISE screenshot 3. Write 50–70 words, title “Rules at My Workplace” or “Rules at My School”. Use tell, ask, let and make. Collect next lesson.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">Homework</span><h2 class="t "><em>Rules</em> at home</h2></div><span class="lab ise">ISE screenshot 3 · Writing Practice B</span></div><div class="card hw rv d2"><span><i>B. At home: write a paragraph (50–70 words) with the title “Rules at My Workplace” or “Rules at My School”.</i></span><ul class="bul" style="font-size:44px"><li>Use tell, ask, let and make.</li></ul></div><div class="chips rv d3"><span class="pill k">tell</span><span class="pill k">ask</span><span class="pill k">let</span><span class="pill k">make</span></div><div class="band rv d4" style="font-size:44px">50–70 words · one title only</div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 35 · Homework: error correction email ===================== -->
+<section class="slide " id="s35" data-label="Homework: error correction email" data-notes="56–60 min · Exit ticket and homework. Optional homework. ISE screenshot 3, Homework: Error Correction: “Read the email below. Find and correct five mistakes with verb forms.” Key (hidden): wants us to finish / asked me to send / remind your colleagues not to forget / doesn’t let us use / Let me know. Reveal only after homework is returned.">
+  <div class="fr" style="gap:18px">
+<div class="hd rv d1"><div><span class="tag">Homework</span><h2 class="t ">Find <em>five mistakes</em></h2></div><span class="lab ise">ISE screenshot 3 · Error Correction</span></div><p class="rnd rv d2"><i>Read the email below. Find and correct five mistakes with verb forms.</i></p><div class="card email rv d3">Dear Team, our manager wants that we finish the report today. She asked me send you the new template. Please remind your colleagues not forget the deadline. Also, the company doesn’t let us to use personal USBs on office computers. Let me to know if you have questions.<br>Thanks, Hoa.</div><button class="card kq rv d4 tap"><span class="q" style="font-size:34px;font-weight:700">Key · tap after homework is returned</span><span class="a" style="padding-left:0;font-size:36px">wants us to finish · asked me to send · remind your colleagues not to forget · doesn’t let us use · Let me know</span></button>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<!-- ===================== 36 · Extra B1: expect, persuade, allow ===================== -->
+<section class="slide " id="s36" data-label="Extra B1: expect, persuade, allow" data-notes="56–60 min · Exit ticket and homework. Optional B1 extension from ISE screenshot 3, Extra (B1): expect / persuade / allow + somebody + to + verb. Examples: “I expect him to arrive at 9 a.m.” “She persuaded me to join the gym.” Ask learners to write one sentence with each. see / hear + somebody + verb or verb-ing is on the same page but is not part of this lesson.">
+  <div class="fr" style="gap:22px">
+<div class="hd rv d1"><div><span class="tag">B1 extension</span><h2 class="t xs"><em>expect</em>, <em>persuade</em>, <em>allow</em></h2></div><span class="lab ise">ISE screenshot 3 · Extra (B1)</span></div><div class="band formula s rv d2"><span class="cv">expect / persuade / allow</span> + <span class="co">somebody</span> + <span class="ca">to + verb</span></div><div class="card ex2 rv d3"><span>I <span class="cv">expect</span> <span class="co">him</span> <span class="ca">to arrive</span> at 9 a.m.</span><span>She <span class="cv">persuaded</span> <span class="co">me</span> <span class="ca">to join</span> the gym.</span></div><p class="rnd rv d4"><b>Your turn:</b> write one sentence with <b>expect</b>, one with <b>persuade</b> and one with <b>allow</b>.</p>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+<!-- ise-feedback-slide --><section class="slide ise-fb-slide" data-label="Feedback" aria-label="Feedback" data-notes="FINAL STEP: show the QR code. Students scan it, give honest feedback and press SEND. It is optional, but it helps the class."><style>
+.ise-fb{position:absolute;inset:0;container-type:size;background:#FFFBEA;color:#1E201F;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;z-index:0;overflow:hidden;line-height:1.3}
+.ise-fb::before{content:"";position:absolute;right:-14cqw;top:-25cqh;width:60cqw;height:150cqh;background:#F6CC16;border-radius:50%;z-index:-1}
+.ise-fb *{margin:0;box-sizing:border-box}
+.ise-fb-in{height:100%;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5cqw;padding:7cqh 7cqw}
+.ise-fb .ise-fb-tag{display:inline-block;background:#1E201F;color:#F6CC16;font:700 2.2cqh/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;padding:1.2cqh 1.6cqh;text-transform:uppercase}
+.ise-fb h2{font-size:min(9cqh,5.4cqw);line-height:1.02;font-weight:800;letter-spacing:-.03em;margin:3cqh 0 4cqh;color:#1E201F;text-transform:none}
+.ise-fb ol{list-style:none;padding:0;display:grid;gap:2.2cqh}
+.ise-fb li{display:flex;align-items:center;gap:2.2cqh;font-size:min(3.9cqh,2.5cqw);font-weight:700;line-height:1.2;color:#1E201F}
+.ise-fb li::before{content:none}
+.ise-fb li b{flex:none;width:6.4cqh;height:6.4cqh;border-radius:50%;background:#F6CC16;border:.35cqh solid #1E201F;display:grid;place-items:center;font-size:3cqh}
+.ise-fb .ise-fb-note{margin-top:4cqh;font-size:min(2.5cqh,1.7cqw);line-height:1.45;color:#454847;max-width:34em;border-left:.6cqh solid #F6CC16;padding-left:2cqh}
+.ise-fb .ise-fb-qr{justify-self:center;display:grid;justify-items:center;gap:2.6cqh;text-decoration:none;color:#1E201F}
+.ise-fb .ise-fb-qr svg{width:min(56cqh,38cqw);height:auto;display:block;background:#fff;border:.4cqh solid #1E201F;box-shadow:2cqh 2cqh 0 #1E201F}
+.ise-fb .ise-fb-qr span{font-size:min(2.5cqh,1.8cqw);font-weight:700;background:#fff;border:.3cqh solid #1E201F;padding:1cqh 2cqh;border-radius:99px;white-space:nowrap}
+@container (max-aspect-ratio: 1/1){
+ .ise-fb::before{right:-40cqw;top:auto;bottom:-30cqh;width:180cqw;height:75cqh}
+ .ise-fb-in{grid-template-columns:1fr;align-content:center;gap:4cqh;padding:5cqh 7cqw}
+ .ise-fb h2{font-size:10cqw;margin:2cqh 0 2.5cqh}
+ .ise-fb li{font-size:5cqw}.ise-fb li b{width:8cqw;height:8cqw;font-size:4cqw}
+ .ise-fb .ise-fb-note{display:none}
+ .ise-fb .ise-fb-qr svg{width:min(62cqw,36cqh)}
+ .ise-fb .ise-fb-qr span{font-size:3.6cqw}
+}
+@media print{.ise-fb::before{display:none}}
+.ise-fb-slide .ise-fb-hide{display:none!important}
+</style><div class="n nt tnotes ise-fb-hide">FINAL STEP: show the QR code. Students scan it, give honest feedback and press SEND. It is optional, but it helps the class.</div><template class="notes"><p>FINAL STEP: show the QR code. Students scan it, give honest feedback and press SEND. It is optional, but it helps the class.</p></template><div class="ise-fb"><div class="ise-fb-in"><div><p class="ise-fb-tag">Final step</p><h2>One more step to go!</h2><ol><li><b>1</b>Scan the QR code</li><li><b>2</b>Give feedback. Be honest!</li><li><b>3</b>Press SEND</li></ol><p class="ise-fb-note">Việc đánh giá là không bắt buộc. Tuy nhiên, nếu bạn có thể đánh giá cho thầy, điều đó sẽ giúp lớp học cải thiện tốt hơn, phù hợp hơn với tâm tư nguyện vọng của mọi người!</p></div><a class="ise-fb-qr" href="https://forms.gle/emBwrXCsozvFK2Zi7" target="_blank" rel="noopener"><svg viewBox="-2 -2 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code for the feedback form"><path fill="#1E201F" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM32 9h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM26 11h1v1h-1zM29 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM22 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM1 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM31 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM4 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM3 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM17 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM15 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM27 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1z"/></svg><span>forms.gle/emBwrXCsozvFK2Zi7 ↗</span></a></div></div></section><!-- /ise-feedback-slide -->
+
+</div>
+</div>
+
+<!-- Presenter chrome -->
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 36</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="notesBtn" aria-label="Toggle teacher notes">NOTES</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle">Notes</b><div id="notesText"></div><div class="help">← → or Space: slides · 1–9: reveal · T: timer · R: reset slide · N: notes · F: full screen</div></div>
+<script>
+/* ===========================================
+   STAGE SCALING: fit 1920×1080 to the window
+   =========================================== */
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){
+    var s=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')';
+  }
+  addEventListener('resize',fit);fit();
+})();
+
+/* ===========================================
+   HELPERS
+   =========================================== */
+function $(sel,root){return (root||document).querySelector(sel)}
+function $$(sel,root){return [].slice.call((root||document).querySelectorAll(sel))}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function norm(s){return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\bit's\b/g,'it is').replace(/\bdon't\b/g,'do not').replace(/[.,!?;:"]/g,'').replace(/\s+/g,' ').trim()}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function onReset(s,fn){s.addEventListener('deck-reset',fn)}
+
+/* ===========================================
+
+
+/* ===========================================
+   SLIDE WIDGETS
+   =========================================== */
+$$('.s5a,.s5b').forEach(function(s){
+  var wrap=$('.s-brief',s),btn=$('.hide-br',s);
+  btn.addEventListener('click',function(){wrap.classList.toggle('shown',btn.classList.contains('open'))});
+  onReset(s,function(){wrap.classList.add('shown')});
+});
+addEventListener('load',function(){
+  $$('[data-presets]').forEach(function(box){
+    var t=$('.timer',box.parentNode);
+    $$('.btn',box).forEach(function(b){b.onclick=function(){t.dataset.sec=b.dataset.sec;t.reset()}});
+  });
+});
+$$('.flags .pill').forEach(function(p){});
+onReset=onReset;
+/* ===========================================
+   DECK ENGINE: navigation, reveals, timers, notes
+   =========================================== */
+(function(){
+  var slides=$$('.slide'),cur=0;
+  var count=$('#count'),progress=$('#progress');
+  var notes=$('#notes'),notesText=$('#notesText'),notesTitle=$('#notesTitle');
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    slides[cur].classList.remove('active','visible');
+    cur=i;
+    var s=slides[cur];
+    s.classList.add('active');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){s.classList.add('visible')})});
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    notesTitle.textContent=(cur+1)+' · '+(s.dataset.label||'');
+    notesText.textContent=s.dataset.notes||'';
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+
+  /* Reveal toggles: any .tap; .tap[data-key] fills its answer from KEY */
+  function toggle(el,force){
+    var open=typeof force==='boolean'?force:!el.classList.contains('open');
+    el.classList.toggle('open',open);
+    el.setAttribute('aria-pressed',open);
+    if(el.dataset.key){var a=$('.a',el)||el;a.textContent=''}
+  }
+  $$('.tap').forEach(function(el){
+    el.setAttribute('aria-pressed','false');
+    el.addEventListener('click',function(){toggle(el)});
+  });
+
+  /* Timers */
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  $$('.timer').forEach(function(t){
+    t.label=t.querySelector('span');
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){
+        t.left--;t.label.textContent=fmt(t.left);
+        if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done')}
+      },1000);
+    };
+    t.reset();
+    t.addEventListener('click',t.toggle);
+  });
+
+  function resetSlide(s){
+    $$('.tap',s).forEach(function(el){toggle(el,false)});
+    $$('.timer',s).forEach(function(t){t.reset()});
+    s.dispatchEvent(new Event('deck-reset'));
+  }
+
+  /* Keyboard (ignored while typing in an answer box; Esc leaves the box) */
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){if(e.key==='Escape')e.target.blur();return}
+    var k=e.key,s=slides[cur];
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=$$('.tap',s)[+k-1];if(t)toggle(t)}
+    else if(k==='r'||k==='R')resetSlide(s);
+    else if(k==='t'||k==='T'){var tm=$('.timer',s);if(tm)tm.toggle()}
+    else if(k==='n'||k==='N')notes.hidden=!notes.hidden;
+    else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  });
+
+  $('#prev').onclick=function(){show(cur-1)};
+  $('#next').onclick=function(){show(cur+1)};
+  $('#notesBtn').onclick=function(){notes.hidden=!notes.hidden};
+
+  /* Swipe (ignored when the swipe starts on a control) */
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,input,a,.passage')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+
+  var controls=$('#controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);wake();
+
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(start>0?start-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>
