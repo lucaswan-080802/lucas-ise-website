@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Critical Thinking — Why Can’t We Give Up Fast Food?</title>
+<!-- SOURCE FILE. Edit this, then run: perl _build/build.pl  (inlines the images in _build/assets into ../index.html) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   ISE TOKENS
+   =========================================== */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+  /* Icons: simple line drawings used as masks (no downloads, work offline) */
+  --i-timer:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l2.5 2M9 2.5h6'/></svg>");
+  --i-sound:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9v6h4l5 4V5L8 9z'/><path d='M16.5 9a4 4 0 0 1 0 6M19.5 6a8 8 0 0 1 0 12'/></svg>");
+  --i-eye:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/></svg>");
+  --i-shuffle:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3'/></svg>");
+  --i-check:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7'/></svg>");
+  --i-x:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'><path d='M6 6l12 12M18 6L6 18'/></svg>");
+  --i-mark:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 20h8M14.5 3.5l6 6-9 9H5.5v-6z'/></svg>");
+  --i-retry:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5'/></svg>");
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .deck-controls,.progress,.notes{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ===========================================
+   ISE CLASSROOM: SHARED COMPONENTS (1920×1080)
+   =========================================== */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.35)}
+.fr{position:absolute;inset:0;padding:60px 110px 64px;display:flex;flex-direction:column;gap:28px}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.t{font-size:84px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:16px}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:44px;line-height:1.35;color:var(--gray-700)}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:36px;box-shadow:var(--shadow-card)}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--ise-yellow);display:grid;place-items:center;font-size:44px;font-weight:800;flex:none}
+.disc.sm{width:60px;height:60px;font-size:30px}
+.band{background:var(--ise-yellow);border-radius:30px;font-size:44px;font-weight:600;padding:28px 44px;line-height:1.25}
+.pill{display:inline-block;font-size:36px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:12px 32px}
+.hl{background:var(--ise-yellow);padding:0 .2em;border-radius:.2em}
+.ic{display:inline-block;flex:none;width:44px;height:44px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none;right:70px;top:36px;height:170px}
+.logo-sm{position:absolute;right:70px;bottom:44px;height:70px}
+.grow{flex:1;min-height:0}
+
+/* Entrance: modest rise + stagger */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+
+.lift{transition:transform .12s var(--ease-out),box-shadow .2s var(--ease-out)}
+.lift:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(30,32,31,.16)}
+.lift:active{transform:scale(.98)}
+
+/* Buttons (teacher controls on the slide) */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:14px 32px;transition:background .2s,border-color .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn .ic{width:34px;height:34px}
+.btn.dark{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.yel,.btn.open{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.btn.sm{font-size:24px;padding:10px 22px}
+.note{font-size:24px;font-weight:600;color:var(--gray-500)}
+
+/* Flip card: front ↔ back, cross-fade */
+.flip{position:relative;border-radius:36px;box-shadow:0 14px 30px rgba(30,32,31,.12)}
+.flip .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 50px;text-align:center;transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.flip .back{opacity:0;transform:translateY(16px);pointer-events:none}
+.flip.open .front,.flip.peek .front{opacity:0;transform:translateY(-16px)}
+.flip.open .back,.flip.peek .back{opacity:1;transform:none}
+.num-hint{position:absolute;top:20px;right:26px;font-size:22px;font-weight:800;opacity:.35}
+
+/* Reveal blank: empty until tapped (answers live in KEY, in the script) */
+.gap{display:inline-block;min-width:180px;min-height:1.2em;padding:0 14px;border-bottom:6px solid var(--gray-900);text-align:center;color:var(--yellow-700);border-radius:6px 6px 0 0;line-height:1.15;vertical-align:bottom}
+.gap:hover{background:var(--yellow-100)}
+
+/* Timer pill: tap (or T) to start/pause; R resets */
+.timer{display:inline-flex;align-items:center;gap:16px;font-size:44px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:14px 36px 14px 28px;font-variant-numeric:tabular-nums;transition:background .2s}
+.timer .ic{width:44px;height:44px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+
+/* Choice chips: instant right / wrong */
+.ch{display:inline-flex;align-items:center;font-size:28px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:10px 26px;transition:background .2s,border-color .2s}
+.ch:hover{border-color:var(--gray-500)}
+.ch.ok{background:var(--green-50);border-color:var(--green);color:#1f6b3a}
+.ch.no{background:var(--red-50);border-color:var(--red);color:#9d2f25}
+.chs{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Typed answers (teacher or student types; Check compares with KEY) */
+.inp{font:inherit;font-weight:700;color:var(--gray-900);background:var(--yellow-50);border:0;border-bottom:5px solid var(--gray-900);border-radius:8px 8px 0 0;padding:2px 14px;width:260px;transition:background .2s,border-color .2s}
+.inp.ok{background:var(--green-50);border-color:var(--green)}
+.inp.no{background:var(--red-50);border-color:var(--red)}
+.inp:disabled{background:none;font-style:italic;color:var(--gray-600);border-color:var(--gray-200)}
+.fix{font-weight:700;color:var(--green)}
+
+/* Q + revealed answer card (tap, or keys 1–9) */
+.qa{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 24px;width:100%}
+.qa .q{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:700;line-height:1.25}
+.qa .a{font-size:26px;font-weight:600;color:var(--yellow-700);min-height:1.3em;padding-left:78px;line-height:1.3}
+.qa:not(.open) .a::before{content:"Tap to reveal";color:var(--gray-200);font-weight:600}
+
+
+/* ===========================================
+   FAST FOOD DECK: THIS DECK ONLY
+   =========================================== */
+a{color:inherit;text-decoration-thickness:3px;text-underline-offset:5px}
+.t.sm{font-size:68px}
+.small-cap{font-size:28px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.src{font-size:30px;font-weight:600;color:var(--gray-600)}
+.lead2{font-size:40px;font-weight:600;line-height:1.3;color:var(--gray-700)}
+.cols{display:grid;gap:36px;min-height:0}
+.photo{position:relative;border-radius:36px;overflow:hidden;box-shadow:var(--shadow-card);background:var(--gray-100)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;max-height:none}
+.hd{flex:none;display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+
+/* S1 */
+.op{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.op-card{padding:34px 44px;display:flex;flex-direction:column;gap:20px;min-height:360px}
+.op-card.l{background:var(--yellow-50)}
+.op-head{display:flex;align-items:center;gap:22px}
+.op-name{font-size:52px;font-weight:800}
+.op-dir{margin-left:auto;font-size:30px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-600);border:3px solid var(--gray-200);border-radius:999px;padding:6px 24px;background:#fff}
+.op-q{font-size:56px;font-weight:700;line-height:1.25}
+
+/* S2 */
+.def{padding:30px 44px;display:flex;gap:32px;align-items:center;font-size:48px;font-weight:600;line-height:1.3}
+.k1,.k2,.k3,.k4{border:4px solid var(--gray-200);background:#fff}
+.k2{background:var(--yellow-50);border-color:var(--yellow-100)}
+.k3{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.k4{border:4px dashed var(--gray-500)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cat{border-radius:30px;padding:14px 18px;text-align:center;font-size:34px;font-weight:800;line-height:1.15;min-height:96px;display:grid;place-items:center}
+.pcs{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.pc{padding:26px 28px 24px;display:flex;flex-direction:column;gap:12px;min-height:340px;text-align:left}
+.pc .nm{font-size:44px;font-weight:800;line-height:1.12}
+.pc .ing{font-size:34px;font-weight:600;color:var(--gray-600);line-height:1.25}
+.pc .bd{margin-top:auto;font-size:30px;font-weight:800;border-radius:30px;padding:8px 14px;text-align:center;line-height:1.15;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.pc.open .bd{opacity:1;transform:none}
+.pc .hintx{margin-top:auto;font-size:28px;font-weight:600;color:var(--gray-500);text-align:center}
+.pc.open .hintx{display:none}
+.pc .bd{position:relative}
+.pc:not(.open) .bd{display:none}
+
+/* S3 */
+.vr{display:flex;align-items:center;gap:26px;padding:14px 30px;min-height:104px;font-size:46px;font-weight:700;line-height:1.2}
+.vr .tx{flex:1}
+.say{width:68px;height:68px;border-radius:50%;background:var(--ise-yellow);display:grid;place-items:center;flex:none;transition:transform .12s}
+.say:active{transform:scale(.94)}
+.say .ic{width:36px;height:36px}
+.bank{padding:14px 30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.bank .pill{font-size:34px;padding:8px 26px;background:var(--yellow-50);border-color:var(--yellow-100)}
+.t2rows{display:flex;flex-direction:column;gap:12px}
+.t2{display:flex;align-items:center;gap:26px;padding:14px 34px;width:100%;min-height:88px}
+.t2 .s{font-size:44px;font-weight:600;line-height:1.25;flex:1}
+.t2 .s .gap{min-width:330px}
+.t2 .s .gap::before{content:""}
+.t2.open .gap::before{content:attr(data-a)}
+.t2 .hintr{font-size:28px;font-weight:600;color:var(--gray-500)}
+.t2.open .hintr{display:none}
+
+/* S4 */
+.bar{display:flex;align-items:center;gap:36px;padding:22px 40px;flex-wrap:nowrap}
+.bar .times{display:flex;align-items:center;gap:22px;font-size:68px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.bar .times small{display:block;font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600);margin-bottom:6px}
+.bar .times i{font-style:normal;color:var(--gray-500)}
+.bar .go{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.bar .url{font-size:28px;font-weight:600;color:var(--gray-600)}
+.btn.big{font-size:36px;padding:16px 38px;text-decoration:none}
+.qk{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px 32px;width:100%}
+.qk .q{display:flex;align-items:flex-start;gap:20px;font-size:40px;font-weight:700;line-height:1.25}
+.qk .q .disc{margin-top:-4px}
+.qk .a{display:none;font-size:38px;font-weight:700;color:var(--yellow-700);padding-left:80px;line-height:1.3}
+.qk .hint{font-size:28px;font-weight:600;color:var(--gray-500);padding-left:80px}
+.qk.open .a{display:block}.qk.open .hint{display:none}
+.qs{display:flex;flex-direction:column;gap:20px}
+
+/* S5 */
+.tb{width:100%;border-collapse:separate;border-spacing:0;border:3px solid var(--gray-900);border-radius:30px;overflow:hidden;background:#fff}
+.tb th{background:var(--ise-yellow);font-size:46px;font-weight:800;padding:16px 28px;text-align:left;border-right:3px solid var(--gray-900);width:33.33%}
+.tb td{font-size:42px;font-weight:600;padding:24px 28px;border-right:3px solid var(--gray-900);vertical-align:top;line-height:1.3}
+.tb th:last-child,.tb td:last-child{border-right:0}
+.tb.fillt td{height:130px;font-size:34px;font-weight:700;color:var(--yellow-700)}
+.s5b:has(.b-model.open) .fillt td span::before{content:attr(data-a)}
+.ex{padding:20px 28px 22px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.ex .photo{height:250px;flex:none}
+.ex .exl{font-size:38px;font-weight:700;line-height:1.25}
+.ex .hint{font-size:28px;font-weight:600;color:var(--gray-500)}
+.ex.open .hint{display:none}
+.chain{display:none;flex-direction:column;gap:8px;font-size:34px;font-weight:700;line-height:1.25}
+.ex.open .chain{display:flex}
+.chain div{display:flex;gap:14px;align-items:baseline}
+.chain b{flex:none;font-size:24px;letter-spacing:.06em;text-transform:uppercase;background:var(--gray-900);color:#fff;border-radius:10px;padding:2px 12px;width:150px;text-align:center}
+
+/* S6 */
+.opt{padding:26px 32px;display:flex;gap:24px;align-items:flex-start;font-size:42px;font-weight:700;line-height:1.25}
+.step{padding:18px 28px;display:flex;align-items:center;gap:22px;font-size:42px;font-weight:700;line-height:1.2}
+.chal{padding:20px 28px;font-size:36px;font-weight:700;line-height:1.25}
+.tbox{padding:22px 30px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.tbox .timer{font-size:84px;padding:18px 48px 18px 36px}
+.tbox .timer .ic{width:68px;height:68px}
+.tbox .actions{justify-content:center;gap:12px}
+.tbox .btn.sm{font-size:26px}
+
+/* S7 */
+.eq{padding:24px 36px;display:flex;gap:26px;align-items:flex-start;font-size:46px;font-weight:600;line-height:1.3}
+.blank{display:inline-block;min-width:150px;border-bottom:5px solid var(--gray-900);height:1em;vertical-align:bottom}
+.hw{background:var(--gray-900);color:#fff;border-color:var(--gray-900)}
+.hw .disc{background:var(--ise-yellow);color:var(--gray-900)}
+.notes{max-width:780px}
+@media print{.zoom{display:none!important}}
+/* ===========================================
+   PRESENTER CHROME (outside the slide)
+   =========================================== */
+.deck-controls{display:flex;align-items:center;gap:10px;background:rgba(30,32,31,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:14px;letter-spacing:.06em}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.notes{position:fixed;left:20px;bottom:76px;max-width:600px;max-height:70vh;overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:17px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002}
+.notes b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+.help{font-size:13px;color:var(--gray-500);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<!-- ===================== 1 · TWO OPINIONS ===================== -->
+<section class="slide" id="s1" data-label="1 · Two opinions (00–05)" data-notes="00–05 min. Aim: by the end, each learner can explain one repeated food choice using Cause → Behaviour → Solution, support it with a detail from the video or case, and defend a realistic change. Listen for two natural target chunks, a specific cause, a repeated behaviour, a solution that addresses the cause, and a response to a challenge. Prep: open the video at 02:44 and 05:11, turn on English captions for replay, and prepare the four product cards and the fictional office case. Keep the original ISE handout available. Tell students they can use fictional examples throughout. Procedure: pairs give one reason each, then ask “Can you give an example?” For 1 learner, take the other side. Elicit taste, time, price and availability. Record these as possible causes to test later.">
+  <div class="fr" style="gap:22px">
+    <div class="hd rv d1"><div><span class="tag">Warm-up</span><h2 class="t">Two <em>opinions</em></h2></div><div class="photo" style="width:640px;height:210px;margin-right:230px"><img src="@@assets/takeaway-drinks.jpg@@" alt="Takeaway food boxes and iced drinks on a small table"></div></div>
+    <p class="lead2 rv d2">Point left for Liam or right for Sophia. You can also say a name.</p>
+    <div class="op rv d3">
+      <div class="card op-card l"><div class="op-head"><span class="disc">L</span><span class="op-name">Liam</span><span class="op-dir">← Left</span></div><p class="op-q">“Fast food is unhealthy. People should stop eating it.”</p></div>
+      <div class="card op-card"><div class="op-head"><span class="disc">S</span><span class="op-name">Sophia</span><span class="op-dir">Right →</span></div><p class="op-q">“Everyone knows it’s unhealthy, but it’s cheap, fast and delicious.”</p></div>
+    </div>
+    <div class="band rv d4" style="font-size:42px">Why do people keep choosing fast food? Is it a personal choice or a social problem?</div>
+    <p class="src rv d5">Source: ISE handout §1.</p>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="ISE">
+</section>
+
+<!-- ===================== 2a · DEFINITIONS ===================== -->
+<section class="slide" id="s2a" data-label="2 · What does processed mean? (05–13)" data-notes="05–13 min (definitions). Read the three statements aloud. The handout’s §2 definition is broadened here, and the blanket health claim in §3 becomes a question about when frequent consumption of particular products matters. Teacher line: “Plain frozen peas are processed by freezing and can be part of a balanced diet. Many ultra-processed products are high in salt, sugar or saturated fat, so look at the specific product and how often it is eaten.” Nutrition wording adapted from NHS, https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/what-are-processed-foods/ and British Nutrition Foundation, https://www.nutrition.org.uk/creating-a-healthy-diet/ultra-processed-foods/.">
+  <div class="fr" style="gap:26px">
+    <div class="rv d1"><span class="tag">Definitions</span><h2 class="t">What does <em>processed</em> mean?</h2></div>
+    <div class="card def rv d2"><span class="disc">1</span><span>Fast food describes <span class="hl">how quickly a meal is served</span>.</span></div>
+    <div class="card def rv d3"><span class="disc">2</span><span>Processing means <span class="hl">changing a food</span>, for example by freezing or fermenting it.</span></div>
+    <div class="card def rv d4"><span class="disc">3</span><span>Ultra-processed foods are typically <span class="hl">industrial formulations</span>. Many are high in salt, added sugar or saturated fat. Ingredients and nutrition can vary by product.</span></div>
+  </div>
+</section>
+
+<!-- ===================== 2b · SORT ===================== -->
+<section class="slide" id="s2b" data-label="2 · Sort the cards (05–13)" data-notes="05–13 min (sort). Pairs sort, then reveal A minimally processed, B processed, C likely ultra-processed, D need more information. D illustrates fast food as a service description. Ask “Can a frozen vegetable be a nutritious choice?” Yes. “What would help classify the burger?” Ingredient and preparation details, including its components. Key to the questions: D describes speed (fast food is a service description); for C, the ingredient list (sugar, oil, flavourings, emulsifiers) is the useful detail. Ingredients and nutrition can vary by product. The four product cards are teacher-created. Reveal: tap a card (keys 1–4).">
+  <div class="fr" style="gap:20px">
+    <div class="rv d1"><span class="tag">Sort</span><h2 class="t sm">Sort the <em>cards</em></h2></div>
+    <p class="lead2 rv d2" style="font-size:38px">Sort into minimally processed, processed, likely ultra-processed, or need more information.</p>
+    <div class="cats rv d2"><div class="cat k1">minimally processed</div><div class="cat k2">processed</div><div class="cat k3">likely ultra-processed</div><div class="cat k4">need more information</div></div>
+    <div class="pcs rv d3">
+      <button class="card pc tap"><span class="disc sm">A</span><span class="nm">Frozen peas</span><span class="ing">(peas)</span><span class="hintx">Tap to reveal</span><span class="bd k1">minimally processed</span></button>
+      <button class="card pc tap"><span class="disc sm">B</span><span class="nm">Canned chickpeas</span><span class="ing">(chickpeas, water, salt)</span><span class="hintx">Tap to reveal</span><span class="bd k2">processed</span></button>
+      <button class="card pc tap"><span class="disc sm">C</span><span class="nm">Packaged snack cakes</span><span class="ing">(flour, sugar, oil, flavourings, emulsifiers)</span><span class="hintx">Tap to reveal</span><span class="bd k3">likely ultra-processed</span></button>
+      <button class="card pc tap"><span class="disc sm">D</span><span class="nm">A burger sold quickly</span><span class="ing">(no recipe or label provided)</span><span class="hintx">Tap to reveal</span><span class="bd k4">need more information</span></button>
+    </div>
+    <div class="band rv d4" style="font-size:40px">Which card describes speed? Which detail helped you place C?</div>
+  </div>
+</section>
+
+<!-- ===================== 3a · VOCAB CHUNKS ===================== -->
+<section class="slide" id="s3a" data-label="3 · Useful vocabulary (13–21)" data-notes="13–21 min (chunks). Examples from ISE §2. Clarify meaning, form and use in context: con-VEN-ient (adj., easy or time-saving; convenient for someone), a CRA-ving for + noun (a strong desire), become a HAB-it (a repeated routine), in mode-RA-tion (in limited amounts), SELF con-TROL (ability to manage an impulse; uncountable, takes self-control to + verb). Drill stress and link craving‿for. CCQs: “Is a craving a strong feeling?” Yes. “If it’s a habit, does it happen regularly?” Yes. “In moderation: every meal?” No. The speaker buttons read each sentence aloud.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Vocabulary</span><h2 class="t sm">Useful <em>vocabulary</em></h2></div>
+    <div class="cols rv d2" style="grid-template-columns:1fr 560px;flex:1">
+      <div style="display:flex;flex-direction:column;gap:14px;justify-content:space-between">
+        <div class="card vr"><span class="tx">Delivery apps are very <span class="hl">convenient</span>.</span><button class="say" data-say="Delivery apps are very convenient." aria-label="Listen"><i class="ic" style="--m:var(--i-sound)"></i></button></div>
+        <div class="card vr"><span class="tx">I have a <span class="hl">craving</span> for fried chicken.</span><button class="say" data-say="I have a craving for fried chicken." aria-label="Listen"><i class="ic" style="--m:var(--i-sound)"></i></button></div>
+        <div class="card vr"><span class="tx">Eating at my desk has become a <span class="hl">habit</span>.</span><button class="say" data-say="Eating at my desk has become a habit." aria-label="Listen"><i class="ic" style="--m:var(--i-sound)"></i></button></div>
+        <div class="card vr"><span class="tx">Fast food is OK <span class="hl">in moderation</span>.</span><button class="say" data-say="Fast food is OK in moderation." aria-label="Listen"><i class="ic" style="--m:var(--i-sound)"></i></button></div>
+        <div class="card vr"><span class="tx">It takes <span class="hl">self-control</span> to skip dessert.</span><button class="say" data-say="It takes self-control to skip dessert." aria-label="Listen"><i class="ic" style="--m:var(--i-sound)"></i></button></div>
+      </div>
+      <div class="photo"><img src="@@assets/lunch-box-desk.jpg@@" alt="A metal lunch box of rice-paper salad, pork and a meatball beside a keyboard"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3b · GAP-FILL ===================== -->
+<section class="slide" id="s3b" data-label="3 · Fill the gaps (13–21)" data-notes="13–21 min (practice). Key: 1 craving, 2 convenient, 3 habit, 4 in moderation, 5 self-control. Teacher-created gap-fill. Reveal: tap a row (keys 1–5). Speaking: learners tell a partner about a busy day using two chunks and ask one follow-up. §2 extension if quick: “A food habit I want to change is …”">
+  <div class="fr" style="gap:18px">
+    <div class="rv d1"><span class="tag">Fill the gaps</span><h2 class="t sm">Fill the <em>gaps</em></h2></div>
+    <div class="card bank rv d2"><span class="small-cap">Word bank</span><span class="pill">convenient</span><span class="pill">craving</span><span class="pill">habit</span><span class="pill">in moderation</span><span class="pill">self-control</span></div>
+    <div class="t2rows rv d3">
+      <button class="card t2 tap"><span class="disc sm">1</span><span class="s">I have a <span class="gap" data-a="craving"></span> for pizza.</span><span class="hintr">Tap to reveal</span></button>
+      <button class="card t2 tap"><span class="disc sm">2</span><span class="s">Ordering on the app is <span class="gap" data-a="convenient"></span> when I work late.</span><span class="hintr">Tap to reveal</span></button>
+      <button class="card t2 tap"><span class="disc sm">3</span><span class="s">Buying lunch there has become a <span class="gap" data-a="habit"></span>.</span><span class="hintr">Tap to reveal</span></button>
+      <button class="card t2 tap"><span class="disc sm">4</span><span class="s">I enjoy sweet drinks <span class="gap" data-a="in moderation"></span>.</span><span class="hintr">Tap to reveal</span></button>
+      <button class="card t2 tap"><span class="disc sm">5</span><span class="s">It takes <span class="gap" data-a="self-control"></span> to pause before ordering.</span><span class="hintr">Tap to reveal</span></button>
+    </div>
+    <div class="band rv d4" style="font-size:40px">Tell your partner about a busy day using two chunks. Ask one follow-up.</div>
+  </div>
+</section>
+
+<!-- ===================== 4a · CLIP A ===================== -->
+<section class="slide" id="s4a" data-label="4 · Video, Clip A (21–34)" data-notes="21–34 min (Clip A). Set a gist question before the first play: “What makes the meal easy to buy?” Learners jot keywords, compare, then replay with captions. Key: 1 any two such as rice balls, boiled eggs, roasted chicken, fish or salad. 2 Access to a wider range of ready-to-eat foods gives hurried shoppers more options. Examples illustrate possible influences. Base classroom answers on the supplied transcript. Treat national statistics and the creator’s broader health claims as outside this viewing task. If playback fails, read this teacher paraphrase twice: “At the shops shown, shoppers can quickly pick up rice balls, eggs or salad. Having these meals ready can affect what you buy when you’re in a hurry.”">
+  <div class="fr" style="gap:24px">
+    <div class="rv d1"><span class="tag">Video · Clip A</span><h2 class="t sm">What shapes the <em>choice</em>?</h2></div>
+    <div class="card bar rv d2">
+      <div class="times"><div><small>Start</small>02:44</div><i>→</i><div><small>Stop</small>03:32</div></div>
+      <div class="go"><a class="btn dark big" href="https://www.youtube.com/watch?v=TH6Wq4KWu7M&amp;t=164s" target="_blank" rel="noopener">▶ Clip A · 02:44–03:32</a><a class="url" href="https://www.youtube.com/watch?v=TH6Wq4KWu7M&amp;t=164s" target="_blank" rel="noopener">youtube.com/watch?v=TH6Wq4KWu7M&amp;t=164s</a></div>
+    </div>
+    <div class="qs rv d3" style="gap:28px">
+      <button class="card qk tap" style="padding:30px 36px"><span class="q"><span class="disc sm">1</span>Which two foods does the speaker mention in Japanese convenience stores?</span><span class="hint">Tap to reveal</span><span class="a">Any two, such as rice balls, boiled eggs, roasted chicken, fish or salad.</span></button>
+      <button class="card qk tap" style="padding:30px 36px"><span class="q"><span class="disc sm">2</span>How could the range of quick meals affect what a busy person buys?</span><span class="hint">Tap to reveal</span><span class="a">Access to a wider range of ready-to-eat foods gives hurried shoppers more options.</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 4b · CLIP B ===================== -->
+<section class="slide" id="s4b" data-label="4 · Video, Clip B (21–34)" data-notes="21–34 min (Clip B). Set a gist question before the first play: “What changes: taste expectations, drink sizes, or both?” Learners jot keywords, compare, then replay with captions. Key: 3 he says sweets first tasted insufficiently sweet and later tasted sweet enough. 4 He compares two McDonald’s cup sizes and says the US small shown is slightly larger than the Japanese large shown. Personal experience is his change in taste. Ask “Would one store represent a whole country?” Elicit a local check such as comparing nearby shops, price or stock. Base classroom answers on the supplied transcript. If playback fails, read this teacher paraphrase twice: “The speaker says sweets in Japan initially tasted less sweet than he expected. Over time they tasted sweet enough. He also shows two takeaway cups with different sizes.” The photo is an ordinary Vietnamese convenience store, not a frame from the video.">
+  <div class="fr" style="gap:20px">
+    <div class="rv d1"><span class="tag">Video · Clip B</span><h2 class="t sm">What shapes the <em>choice</em>?</h2></div>
+    <div class="card bar rv d2" style="padding:16px 36px">
+      <div class="times" style="font-size:60px"><div><small>Start</small>05:11</div><i>→</i><div><small>Stop</small>06:12</div></div>
+      <div class="go"><a class="btn dark big" href="https://www.youtube.com/watch?v=TH6Wq4KWu7M&amp;t=311s" target="_blank" rel="noopener">▶ Clip B · 05:11–06:12</a><a class="url" href="https://www.youtube.com/watch?v=TH6Wq4KWu7M&amp;t=311s" target="_blank" rel="noopener">youtube.com/watch?v=TH6Wq4KWu7M&amp;t=311s</a></div>
+    </div>
+    <div class="cols rv d3" style="grid-template-columns:1fr 520px;gap:32px">
+      <div class="qs" style="gap:16px">
+        <button class="card qk tap"><span class="q"><span class="disc sm">3</span>According to the speaker, how did his reaction to sweets change over time?</span><span class="hint">Tap to reveal</span><span class="a">Sweets first tasted insufficiently sweet and later tasted sweet enough.</span></button>
+        <button class="card qk tap"><span class="q"><span class="disc sm">4</span>What contrast does he show with drink sizes?</span><span class="hint">Tap to reveal</span><span class="a">Two McDonald’s cup sizes: the US small shown is slightly larger than the Japanese large shown.</span></button>
+      </div>
+      <div class="photo"><img src="@@assets/circle-k-night.jpg@@" alt="A convenience store on a street corner at night with motorbikes parked outside"></div>
+    </div>
+    <div class="cols rv d4" style="grid-template-columns:1fr 1fr;gap:24px">
+      <button class="card qk tap" style="padding:14px 28px"><span class="q" style="font-size:36px">Which detail is a personal experience?</span><span class="hint" style="padding-left:0">Tap to reveal</span><span class="a" style="padding-left:0;font-size:36px">His change in taste.</span></button>
+      <div class="card qk" style="padding:14px 28px;justify-content:center"><span class="q" style="font-size:36px">What could you check at a convenience store near you?</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5a · TOOLBOX ===================== -->
+<section class="slide" id="s5a" data-label="5 · Thinker’s Toolbox (34–42)" data-notes="34–42 min (toolbox). Use ISE §§3–4. Model both chains: quick meals nearby → shoppers pick them repeatedly → stock similarly quick options at work. Cheap upgrade → some shoppers regularly order large drinks → offer a smaller size at a price they find fair. Tap an example to show its chain (keys 1–2). The café example is teacher-created.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Thinker’s Toolbox</span><h2 class="t sm">Cause → Behaviour → <em>Solution</em></h2></div>
+    <table class="tb rv d2"><thead><tr><th>Cause</th><th>Behaviour</th><th>Solution</th></tr></thead><tbody><tr><td>People choose it because …</td><td>It becomes a habit when …</td><td>As a small change, they could …</td></tr></tbody></table>
+    <div class="cols rv d3" style="grid-template-columns:1fr 1fr;gap:32px">
+      <button class="card ex tap"><span class="photo"><img src="@@assets/circle-k-night.jpg@@" alt="A convenience store at night"></span><span class="exl">Example 1. A store stocks several quick lunch options.</span><span class="hint">Tap to show the chain</span><span class="chain"><div><b>Cause</b>quick meals nearby</div><div><b>Behaviour</b>shoppers pick them repeatedly</div><div><b>Solution</b>stock similarly quick options at work</div></span></button>
+      <button class="card ex tap"><span class="photo"><img src="@@assets/takeaway-drinks.jpg@@" alt="Two iced drinks in plastic cups"></span><span class="exl">Example 2. A café offers a much larger drink for a small extra charge.</span><span class="hint">Tap to show the chain</span><span class="chain"><div><b>Cause</b>cheap upgrade</div><div><b>Behaviour</b>some shoppers regularly order large drinks</div><div><b>Solution</b>offer a smaller size at a price they find fair</div></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5b · OFFICE LUNCHES ===================== -->
+<section class="slide s5b" id="s5b" data-label="5 · Office Lunches (34–42)" data-notes="34–42 min (task). Learners work alone for 1 minute, compare for 2, then share. Expected office chain: time pressure/queue → repeat takeaway orders → pre-order or add a pickup counter (button 1 fills the table). Ask “Would a nutrition workshop shorten the queue?” Learners explain which cause it could address instead. The office details are teacher-created. Timer buttons: 1:00 alone, 2:00 compare.">
+  <div class="fr" style="gap:20px">
+    <div class="hd rv d1"><div><span class="tag">Thinker’s Toolbox</span><h2 class="t sm">Office <em>lunches</em></h2></div>
+      <div class="card tbox" style="flex-direction:row;padding:14px 26px;gap:20px;margin-right:230px"><button class="timer" data-sec="60" style="font-size:56px;padding:10px 30px 10px 22px"><i class="ic" style="--m:var(--i-timer)" ></i><span>1:00</span></button><div class="actions" data-presets><button class="btn sm" data-sec="60">Alone 1:00</button><button class="btn sm" data-sec="120">Compare 2:00</button></div></div></div>
+    <div class="cols rv d2" style="grid-template-columns:520px 1fr;gap:36px;flex:1">
+      <div class="photo"><img src="@@assets/takeaway-banh-cuon.jpg@@" alt="A takeaway box of rice rolls with fried shallots and salad"></div>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="card" style="padding:26px 36px;font-size:40px;font-weight:600;line-height:1.3"><p>Staff have 20 minutes for lunch. The takeaway across the street is quick. The canteen queue takes 15 minutes.</p></div>
+        <p class="lead2" style="font-size:40px;color:var(--gray-900);font-weight:700">Write one cause, one habit and one solution.</p>
+        <table class="tb fillt"><thead><tr><th>Cause</th><th>Behaviour</th><th>Solution</th></tr></thead><tbody><tr><td><span data-a="time pressure/queue"></span></td><td><span data-a="repeat takeaway orders"></span></td><td><span data-a="pre-order or add a pickup counter"></span></td></tr></tbody></table>
+        <div class="actions"><button class="btn tap b-model"><i class="ic" style="--m:var(--i-eye)"></i>Model chain</button></div>
+      </div>
+    </div>
+    <div class="band rv d3" style="font-size:42px">Which part of the situation does your solution change?</div>
+  </div>
+</section>
+
+<!-- ===================== 6a · CASE ===================== -->
+<section class="slide" id="s6a" data-label="6 · The Company Lunch Programme (42–56)" data-notes="42–56 min (case). Adapted from ISE §§5–6. Give 2 minutes to read and think. Grouping: with 4, make two pairs. With 3, two present and one challenges, then rotate the challenger for a quick second pitch. With 2, have learners pick and defend individually. With 1, teacher chairs the meeting. B can work if lack of information is supported by evidence. C can be defended if staff already have satisfactory options, with a survey to test that assumption. The added case details are teacher-created.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Case</span><h2 class="t sm">The Company <em>Lunch Programme</em></h2></div>
+    <div class="cols rv d2" style="grid-template-columns:1fr 520px;gap:36px">
+      <div class="card" style="padding:30px 38px;font-size:38px;font-weight:600;line-height:1.35;display:flex;align-items:center"><p>A company is deciding how to respond to staff buying fast food most days. Staff have 20 minutes for lunch. Takeaway is fast. The canteen queue takes 15 minutes. Some staff prefer bringing their own lunch. The company has a small budget for a two-week trial.</p></div>
+      <div class="photo"><img src="@@assets/packed-lunch.jpg@@" alt="A tiered metal lunch carrier with rice, greens and braised chicken"></div>
+    </div>
+    <div class="cols rv d3" style="grid-template-columns:repeat(3,1fr);gap:28px;margin-top:20px">
+      <div class="card opt" style="padding:36px 36px;font-size:46px"><span class="disc">A</span><span>Provide healthy meals at lower prices.</span></div>
+      <div class="card opt"><span class="disc">B</span><span>Run health workshops.</span></div>
+      <div class="card opt"><span class="disc">C</span><span>Do nothing. Food is a personal choice.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6b · PITCH ===================== -->
+<section class="slide" id="s6b" data-label="6 · Pitch and challenge (42–56)" data-notes="42–56 min (pitch). Timings: 2 minutes to read and think, 4 minutes to prepare, 5 minutes for pitches and questions, 3 minutes for revision and feedback (timer buttons). Ensure every learner speaks. Example: trial A with optional pre-orders for 2 weeks. It lowers price and reduces queue time. Risk: unsold meals. Take orders by 10 a.m. and compare pickup waits and uptake. Listen for a cause linked to a solution. During feedback recast “a craving of” as “a craving for,” “very convenience” as “very convenient,” and “eat in moderate” as “eat in moderation.” Ask each pair to deliver one corrected sentence.">
+  <div class="fr" style="gap:20px">
+    <div class="rv d1"><span class="tag">Pitch</span><h2 class="t sm">Prepare a <em>60-second pitch</em></h2></div>
+    <p class="lead2 rv d2" style="color:var(--gray-900);font-weight:700">Choose one option and adapt it if needed.</p>
+    <div class="cols rv d2" style="grid-template-columns:1fr 600px;gap:32px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="card step"><span class="disc sm">1</span>Your decision</div>
+        <div class="card step"><span class="disc sm">2</span>Two reasons</div>
+        <div class="card step"><span class="disc sm">3</span>One risk</div>
+        <div class="card step"><span class="disc sm">4</span>A way to reduce it</div>
+      </div>
+      <div class="card tbox"><button class="timer" data-sec="120"><i class="ic" style="--m:var(--i-timer)"></i><span>2:00</span></button><div class="actions" data-presets><button class="btn sm" data-sec="120">Read 2:00</button><button class="btn sm" data-sec="240">Prepare 4:00</button><button class="btn sm" data-sec="300">Pitch 5:00</button><button class="btn sm" data-sec="180">Revise 3:00</button></div></div>
+    </div>
+    <div class="band rv d3" style="font-size:40px">Ask the other team one question.</div>
+    <div class="rv d4"><p class="small-cap" style="margin-bottom:10px">Challenges</p>
+      <div class="cols" style="grid-template-columns:repeat(3,1fr);gap:24px">
+        <div class="card chal">Would this work for someone with only 20 minutes?</div>
+        <div class="card chal">Does it preserve choice?</div>
+        <div class="card chal">How would you know if it worked?</div>
+      </div></div>
+  </div>
+</section>
+
+<!-- ===================== 7a · EXIT TICKET ===================== -->
+<section class="slide" id="s7a" data-label="7 · Exit ticket (56–60)" data-notes="56–60 min (exit ticket). Give 2 minutes to write and 2 minutes to share. Sample: frozen peas. “Workers often choose takeaway because the canteen queue takes 15 minutes. A realistic change would be to let them pre-order.” Assess processing knowledge, a feasible cause-linked solution and use of a concrete detail separately from vocabulary accuracy. Self-check: “Did my solution address my cause? Did I use two target chunks today?” Support: keep sentence frames visible and give a 15-second rehearsal. Stretch: identify who might be left out of the trial and adapt the plan. The exit ticket is teacher-created.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Exit ticket</span><h2 class="t">Exit <em>ticket</em></h2></div>
+    <div class="cols rv d2" style="grid-template-columns:1fr 560px;gap:36px">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="card eq"><span class="disc">1</span><span>Give one example of a food changed by processing that can fit into a balanced diet.</span></div>
+        <div class="card eq"><span class="disc">2</span><span>Finish: “People often choose <span class="blank"></span> because <span class="blank"></span>. A realistic change would be <span class="blank"></span>.”</span></div>
+        <div class="card eq"><span class="disc">3</span><span>Which detail from the clip or case helped you decide?</span></div>
+      </div>
+      <div class="card tbox" style="align-self:flex-start"><button class="timer" data-sec="120"><i class="ic" style="--m:var(--i-timer)"></i><span>2:00</span></button><div class="actions" data-presets><button class="btn sm" data-sec="120">Write 2:00</button><button class="btn sm" data-sec="120">Share 2:00</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7b · AFTER CLASS ===================== -->
+<section class="slide" id="s7b" data-label="7 · After class" data-notes="Homework, kept separate from the exit ticket. After class: compare two quick lunch options near home or work, then write four sentences. Learners can use fictional examples. Sources: ISE “Why Can’t We Give Up Fast Food?” supplied screenshots, §§1–6. Product cards, gap-fill, viewing questions, added case details and exit ticket are teacher-created. Video timings checked against the supplied transcript and YouTube chapter information. Nutrition wording adapted from NHS, https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/what-are-processed-foods/ and British Nutrition Foundation, https://www.nutrition.org.uk/creating-a-healthy-diet/ultra-processed-foods/.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">After class</span><h2 class="t">After <em>class</em></h2></div>
+    <div class="cols rv d2" style="grid-template-columns:1fr 560px;gap:36px;flex:1;margin-bottom:60px">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="band" style="font-size:42px">Compare two quick lunch options near home or work.</div>
+        <p class="small-cap">Write four sentences covering</p>
+        <div class="card eq hw" style="padding:18px 34px"><span class="disc sm">1</span><span>price or wait time</span></div>
+        <div class="card eq hw" style="padding:18px 34px"><span class="disc sm">2</span><span>what people might choose and why</span></div>
+        <div class="card eq hw" style="padding:18px 34px"><span class="disc sm">3</span><span>one repeated habit</span></div>
+        <div class="card eq hw" style="padding:18px 34px"><span class="disc sm">4</span><span>one change that could make a different choice easier</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div class="photo" style="flex:1"><img src="@@assets/takeaway-banh-cuon.jpg@@" alt="A takeaway lunch box"></div>
+        <div class="photo" style="flex:1"><img src="@@assets/circle-k-night.jpg@@" alt="A convenience store at night"></div>
+      </div>
+    </div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="ISE" style="right:70px;bottom:20px;height:56px">
+</section>
+
+</div>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 13</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="notesBtn" aria-label="Toggle teacher notes">NOTES</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle">Notes</b><div id="notesText"></div><div class="help">← → or Space: slides · 1–9: reveal · T: timer · R: reset slide · N: notes · F: full screen</div></div>
+<script>
+
+/* ===========================================
+   STAGE SCALING: fit 1920×1080 to the window
+   =========================================== */
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){
+    var s=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')';
+  }
+  addEventListener('resize',fit);fit();
+})();
+
+/* ===========================================
+   HELPERS
+   =========================================== */
+function $(sel,root){return (root||document).querySelector(sel)}
+function $$(sel,root){return [].slice.call((root||document).querySelectorAll(sel))}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function norm(s){return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\bit's\b/g,'it is').replace(/\bdon't\b/g,'do not').replace(/[.,!?;:"]/g,'').replace(/\s+/g,' ').trim()}
+function get(path){return path.split('.').reduce(function(o,k){return o&&o[k]},KEY)}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function onReset(s,fn){s.addEventListener('deck-reset',fn)}
+
+/* ===========================================
+
+/* Listen buttons */
+$$('.say').forEach(function(b){b.onclick=function(){speak(b.dataset.say)}});
+/* Timer presets: run after the engine has built the timers */
+addEventListener('load',function(){
+  $$('[data-presets]').forEach(function(box){
+    var t=$('.timer',box.parentNode);
+    $$('.btn',box).forEach(function(b){b.onclick=function(){t.dataset.sec=b.dataset.sec;t.reset()}});
+  });
+});
+
+/* ===========================================
+   DECK ENGINE: navigation, reveals, timers, notes
+   =========================================== */
+(function(){
+  var slides=$$('.slide'),cur=0;
+  var count=$('#count'),progress=$('#progress');
+  var notes=$('#notes'),notesText=$('#notesText'),notesTitle=$('#notesTitle');
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    slides[cur].classList.remove('active','visible');
+    cur=i;
+    var s=slides[cur];
+    s.classList.add('active');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){s.classList.add('visible')})});
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    notesTitle.textContent=(cur+1)+' · '+(s.dataset.label||'');
+    notesText.textContent=s.dataset.notes||'';
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+
+  /* Reveal toggles: any .tap; .tap[data-key] fills its answer from KEY */
+  function toggle(el,force){
+    var open=typeof force==='boolean'?force:!el.classList.contains('open');
+    el.classList.toggle('open',open);
+    el.setAttribute('aria-pressed',open);
+    if(el.dataset.key){var a=$('.a',el)||el;a.textContent=open?get(el.dataset.key):''}
+  }
+  $$('.tap').forEach(function(el){
+    el.setAttribute('aria-pressed','false');
+    el.addEventListener('click',function(){toggle(el)});
+  });
+
+  /* Timers */
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  $$('.timer').forEach(function(t){
+    t.label=t.querySelector('span');
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){
+        t.left--;t.label.textContent=fmt(t.left);
+        if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done')}
+      },1000);
+    };
+    t.reset();
+    t.addEventListener('click',t.toggle);
+  });
+
+  function resetSlide(s){
+    $$('.tap',s).forEach(function(el){toggle(el,false)});
+    $$('.timer',s).forEach(function(t){t.reset()});
+    s.dispatchEvent(new Event('deck-reset'));
+  }
+
+  /* Keyboard (ignored while typing in an answer box; Esc leaves the box) */
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){if(e.key==='Escape')e.target.blur();return}
+    var k=e.key,s=slides[cur];
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=$$('.tap',s)[+k-1];if(t)toggle(t)}
+    else if(k==='r'||k==='R')resetSlide(s);
+    else if(k==='t'||k==='T'){var tm=$('.timer',s);if(tm)tm.toggle()}
+    else if(k==='n'||k==='N')notes.hidden=!notes.hidden;
+    else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  });
+
+  $('#prev').onclick=function(){show(cur-1)};
+  $('#next').onclick=function(){show(cur+1)};
+  $('#notesBtn').onclick=function(){notes.hidden=!notes.hidden};
+
+  /* Swipe (ignored when the swipe starts on a control) */
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,input,a,.passage')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+
+  var controls=$('#controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);wake();
+
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(start>0?start-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>
