@@ -1,0 +1,155 @@
+{
+  "lesson": {
+    "number": "V+O+to",
+    "title": "Verb + object + *to*",
+    "subtitle": "I want you to… · ask, tell, remind, invite, let, make",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "unjumble",
+    "quiz",
+    "complete"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    }
+  },
+  "vocab": [
+    {
+      "word": "want",
+      "meaning_vi": "muốn",
+      "definition_en": "Wish for something.",
+      "example": "I want you to come with me."
+    },
+    {
+      "word": "ask",
+      "meaning_vi": "hỏi, nhờ",
+      "definition_en": "Say a question or a request.",
+      "example": "My boss asked me to send the email."
+    },
+    {
+      "word": "tell",
+      "meaning_vi": "bảo, nói",
+      "definition_en": "Say something to somebody.",
+      "example": "The teacher told us not to use our phones."
+    },
+    {
+      "word": "expect",
+      "meaning_vi": "mong đợi",
+      "definition_en": "Think something will happen.",
+      "example": "I expect him to arrive at 9 a.m."
+    },
+    {
+      "word": "remind",
+      "meaning_vi": "nhắc",
+      "definition_en": "Help somebody remember.",
+      "example": "Please remind me to buy some milk."
+    },
+    {
+      "word": "invite",
+      "meaning_vi": "mời",
+      "definition_en": "Ask somebody to come.",
+      "example": "She invited us to have dinner."
+    },
+    {
+      "word": "let",
+      "meaning_vi": "cho phép",
+      "definition_en": "Allow.",
+      "example": "My parents let me stay out late."
+    },
+    {
+      "word": "persuade",
+      "meaning_vi": "thuyết phục",
+      "definition_en": "Make somebody agree.",
+      "example": "She persuaded me to join the gym."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "The manager wants me to work on Saturday.",
+      "gapWord": "wants"
+    },
+    {
+      "full": "She invited us to have dinner.",
+      "gapWord": "invited"
+    },
+    {
+      "full": "The doctor told him to rest.",
+      "gapWord": "told"
+    },
+    {
+      "full": "Would you like me to call a taxi?",
+      "gapWord": "like"
+    },
+    {
+      "full": "I asked them not to make noise.",
+      "gapWord": "asked"
+    },
+    {
+      "full": "My parents let me stay out late.",
+      "gapWord": "let"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "My mother made me ___ my room.",
+      "options": [
+        "clean",
+        "to clean"
+      ],
+      "answer": "clean",
+      "explanation": "make + person + verb (no to)."
+    },
+    {
+      "prompt": "I asked him ___ wait outside.",
+      "options": [
+        "to",
+        "–"
+      ],
+      "answer": "to",
+      "explanation": "ask + person + to + verb."
+    },
+    {
+      "prompt": "Let me ___ carry your bag.",
+      "options": [
+        "–",
+        "to"
+      ],
+      "answer": "–",
+      "explanation": "let + person + verb (no to)."
+    },
+    {
+      "prompt": "She reminded me ___ bring my passport.",
+      "options": [
+        "to",
+        "–"
+      ],
+      "answer": "to",
+      "explanation": "remind + person + to + verb."
+    },
+    {
+      "prompt": "The teacher told us ___ use our phones.",
+      "options": [
+        "not to",
+        "not"
+      ],
+      "answer": "not to",
+      "explanation": "tell + person + not to + verb."
+    },
+    {
+      "prompt": "I want ___ to come with me.",
+      "options": [
+        "you",
+        "that you"
+      ],
+      "answer": "you",
+      "explanation": "want + person + to + verb (not “want that you”)."
+    }
+  ]
+}
