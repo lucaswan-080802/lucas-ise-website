@@ -1,0 +1,18 @@
+{
+  "lesson": { "number": "O3", "title": "Opinion *paragraphs 3*", "subtitle": "Free university for all? Plan and write your opinion paragraph", "teacher": "Lucas Nguyen" },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards"],
+  "settings": { "flashcards": { "mixed": true } },
+  "vocab": [
+    { "word": "debt", "meaning_vi": "khoản nợ", "definition_en": "The amount of money that you owe.", "example": "Free tuition could reduce student debt." },
+    { "word": "obtain", "meaning_vi": "đạt được, có được", "definition_en": "To get or acquire through effort.", "example": "Students obtain a university degree after several years." },
+    { "word": "occupation", "meaning_vi": "nghề nghiệp", "definition_en": "A job, career.", "example": "Plumber is a useful occupation." },
+    { "word": "propose", "meaning_vi": "đề xuất", "definition_en": "To suggest a plan of action.", "example": "Some people propose free university classes." },
+    { "word": "proposal", "meaning_vi": "đề xuất, kế hoạch", "definition_en": "A plan that someone suggests.", "example": "This proposal could reduce student debt." },
+    { "word": "benefit", "meaning_vi": "mang lại lợi ích; lợi ích", "definition_en": "To help someone; a good result.", "example": "The plan could benefit students from low-income families." },
+    { "word": "beneficial", "meaning_vi": "có lợi", "definition_en": "Helpful or good for someone.", "example": "Free tuition could be beneficial to many families." }
+  ]
+}

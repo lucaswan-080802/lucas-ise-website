@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting a Haircut: print view (request cards, stylist cards, exit check)</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--yellow:#F6CC16;--cream:#FFFBEA;--gold:#B08C06;--ink:#1E201F;--g200:#DCDEDD;--g500:#7A7C7B;--g700:#454847}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#EAECEB;padding:20px}
+.page{width:210mm;min-height:297mm;background:#fff;margin:0 auto 20px;padding:14mm 14mm 12mm;page-break-after:always;break-after:page}
+.tag{display:inline-block;background:var(--yellow);border-radius:999px;font-size:11pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 14px}
+.tc{display:inline-block;margin-left:8px;border:2px solid var(--gold);color:var(--gold);border-radius:999px;font-size:9pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:1px 10px}
+h1{font-size:26pt;font-weight:800;margin:6px 0 4px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--gold)}
+p.sub{font-size:11pt;color:var(--g700);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:6mm}
+.card{border:2px dashed var(--g500);border-radius:6mm;padding:7mm;min-height:60mm;display:flex;flex-direction:column;gap:3mm;background:var(--cream)}
+.card .letter{width:13mm;height:13mm;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:18pt;font-weight:800}
+.card b.k{font-size:9pt;letter-spacing:.12em;text-transform:uppercase;color:var(--g500)}
+.card p{font-size:17pt;font-weight:700;line-height:1.25}
+.card p em{font-style:normal;background:var(--yellow);border-radius:3px;padding:0 4px}
+.card.st{background:#fff}
+.note{font-size:10pt;color:var(--g700);margin-top:6mm;line-height:1.5}
+.paper{border:2px solid var(--ink);border-radius:5mm;padding:6mm;margin-top:6mm}
+.paper h3{font-size:11pt;letter-spacing:.1em;text-transform:uppercase;color:var(--g500);margin-bottom:3mm}
+.paper .l{display:flex;gap:4mm;align-items:flex-end;font-size:15pt;font-weight:700;margin:5mm 0}
+.paper .l i{flex:1;border-bottom:2px solid var(--ink);height:1em}
+table{width:100%;border-collapse:collapse;margin-top:6mm;font-size:11pt}
+th,td{border:2px solid var(--g200);padding:3mm 3mm;text-align:left;vertical-align:middle}
+th{background:var(--cream);font-size:10pt;letter-spacing:.04em}
+td.c{text-align:center;width:24mm}
+tr{height:12mm}
+.model{background:var(--yellow);border-radius:5mm;padding:5mm 6mm;font-size:12pt;font-weight:600;line-height:1.5;margin-top:6mm}
+.cut{font-size:9pt;color:var(--g500);margin-top:2mm}
+@media print{body{background:#fff;padding:0}.page{margin:0;box-shadow:none;width:auto;min-height:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.model,th,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:12mm}}
+</style>
+</head>
+<body>
+
+<section class="page">
+  <span class="tag">Lesson 03 · Slide 7</span><span class="tc">Teacher-created</span>
+  <h1>Customer <em>request cards</em></h1>
+  <p class="sub">Cut out. Give each CUSTOMER one card. The stylist does not see it. Draw a new card when you switch roles.</p>
+  <div class="grid">
+    <div class="card"><span class="letter">A</span><b class="k">Ends</b><p>Take off <em>2 cm</em>. Keep enough length for a ponytail.</p></div>
+    <div class="card"><span class="letter">B</span><b class="k">Top</b><p>Take off about <em>1 cm</em>. Keep the sides the same.</p></div>
+    <div class="card"><span class="letter">C</span><b class="k">Sides</b><p>Make them <em>shorter</em>. Keep the top long.</p></div>
+    <div class="card"><span class="letter">D</span><b class="k">Bangs</b><p>Trim them to just <em>above the eyebrows</em>. Keep the rest the same.</p></div>
+  </div>
+  <p class="note"><b>Correction cues (for you):</b> “cut off two centimeters” for the amount removed · “keep the top long” for what stays · “Actually, just two, please” for a polite correction. Correct after the speaking turn unless the meaning breaks down.</p>
+</section>
+
+<section class="page">
+  <span class="tag">Lesson 03 · Slide 7</span><span class="tc">Teacher-created</span>
+  <h1>Stylist <em>cards</em></h1>
+  <p class="sub">Cut out. Give each STYLIST the card that matches the customer’s letter, face down. The stylist suggests this different amount or area BEFORE reading the plan back.</p>
+  <div class="grid">
+    <div class="card st"><span class="letter">A</span><b class="k">Your private suggestion</b><p>Suggest <em>4 cm</em> off the ends.</p></div>
+    <div class="card st"><span class="letter">B</span><b class="k">Your private suggestion</b><p>Suggest <em>2 cm</em> off the top.</p></div>
+    <div class="card st"><span class="letter">C</span><b class="k">Your private suggestion</b><p>Suggest cutting the <em>top</em> shorter too.</p></div>
+    <div class="card st"><span class="letter">D</span><b class="k">Your private suggestion</b><p>Suggest cutting the bangs <em>shorter</em>, to the eyebrows.</p></div>
+  </div>
+  <div class="paper">
+    <h3>Stylist’s paper (copy for each stylist)</h3>
+    <div class="l">CUT <i></i></div>
+    <div class="l">KEEP <i></i></div>
+    <div class="l">Read back: “So, about ___ off ___?” <i></i></div>
+  </div>
+</section>
+
+<section class="page">
+  <span class="tag">Lesson 03 · Slide 8</span><span class="tc">Teacher-created</span>
+  <h1>Exit check <em>score sheet</em></h1>
+  <p class="sub">Scenario: “You want 1 cm off the ends. Keep your bangs as they are.” Read back: “Two centimeters off the ends?” (30–40 seconds each.) One point per box; 4/4 = success.</p>
+  <table>
+    <tr><th>Learner</th><th class="c">Polite request</th><th class="c">Area and amount</th><th class="c">Keep instruction</th><th class="c">Correction, then confirmation</th><th class="c">/ 4</th></tr>
+    <tr><td></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+    <tr><td></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+  </table>
+  <div class="model">
+    <b>Model answer (after assessment):</b><br>
+    “Could you take one centimeter off the ends, please? Keep my bangs the same.”<br>
+    “Actually, just one centimeter, please.”<br>
+    “Yes, that’s right.”
+  </div>
+  <p class="note">Then ask each learner to name one phrase they can use at a real salon.<br><b>Homework:</b> send a 30-second voice note describing your own cut, what to keep, and how you would correct one misunderstanding.</p>
+</section>
+
+</body>
+</html>

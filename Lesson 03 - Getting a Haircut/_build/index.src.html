@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 03 — Getting a Haircut</title>
+<!-- SOURCE FILE. Edit this, then run: perl _build/build.pl  (inlines the images in _build/assets into ../index.html) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   ISE TOKENS
+   =========================================== */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB; --teal:#B08C06; --teal-50:#FFFBEA;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+  /* Icons: simple line drawings used as masks (no downloads, work offline) */
+  --i-timer:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l2.5 2M9 2.5h6'/></svg>");
+  --i-sound:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9v6h4l5 4V5L8 9z'/><path d='M16.5 9a4 4 0 0 1 0 6M19.5 6a8 8 0 0 1 0 12'/></svg>");
+  --i-eye:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/></svg>");
+  --i-shuffle:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3'/></svg>");
+  --i-check:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7'/></svg>");
+  --i-x:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'><path d='M6 6l12 12M18 6L6 18'/></svg>");
+  --i-mark:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 20h8M14.5 3.5l6 6-9 9H5.5v-6z'/></svg>");
+  --i-retry:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5'/></svg>");
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .deck-controls,.progress,.notes{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ===========================================
+   ISE CLASSROOM: SHARED COMPONENTS (1920×1080)
+   =========================================== */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.35)}
+.fr{position:absolute;inset:0;padding:60px 110px 64px;display:flex;flex-direction:column;gap:28px}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.t{font-size:84px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:16px}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:44px;line-height:1.35;color:var(--gray-700)}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:36px;box-shadow:var(--shadow-card)}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--ise-yellow);display:grid;place-items:center;font-size:44px;font-weight:800;flex:none}
+.disc.sm{width:60px;height:60px;font-size:30px}
+.band{background:var(--ise-yellow);border-radius:30px;font-size:44px;font-weight:600;padding:28px 44px;line-height:1.25}
+.pill{display:inline-block;font-size:36px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:12px 32px}
+.hl{background:var(--ise-yellow);padding:0 .2em;border-radius:.2em}
+.ic{display:inline-block;flex:none;width:44px;height:44px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none;right:70px;top:36px;height:170px}
+.logo-sm{position:absolute;right:70px;bottom:44px;height:70px}
+.grow{flex:1;min-height:0}
+
+/* Entrance: modest rise + stagger */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+
+.lift{transition:transform .12s var(--ease-out),box-shadow .2s var(--ease-out)}
+.lift:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(30,32,31,.16)}
+.lift:active{transform:scale(.98)}
+
+/* Buttons (teacher controls on the slide) */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:14px 32px;transition:background .2s,border-color .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn .ic{width:34px;height:34px}
+.btn.dark{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.yel,.btn.open{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.btn.sm{font-size:24px;padding:10px 22px}
+.note{font-size:24px;font-weight:600;color:var(--gray-500)}
+
+/* Flip card: front ↔ back, cross-fade */
+.flip{position:relative;border-radius:36px;box-shadow:0 14px 30px rgba(30,32,31,.12)}
+.flip .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 50px;text-align:center;transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.flip .back{opacity:0;transform:translateY(16px);pointer-events:none}
+.flip.open .front,.flip.peek .front{opacity:0;transform:translateY(-16px)}
+.flip.open .back,.flip.peek .back{opacity:1;transform:none}
+.num-hint{position:absolute;top:20px;right:26px;font-size:22px;font-weight:800;opacity:.35}
+
+/* Reveal blank: empty until tapped (answers live in KEY, in the script) */
+.gap{display:inline-block;min-width:180px;min-height:1.2em;padding:0 14px;border-bottom:6px solid var(--gray-900);text-align:center;color:var(--yellow-700);border-radius:6px 6px 0 0;line-height:1.15;vertical-align:bottom}
+.gap:hover{background:var(--yellow-100)}
+
+/* Timer pill: tap (or T) to start/pause; R resets */
+.timer{display:inline-flex;align-items:center;gap:16px;font-size:44px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:14px 36px 14px 28px;font-variant-numeric:tabular-nums;transition:background .2s}
+.timer .ic{width:44px;height:44px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+
+/* Choice chips: instant right / wrong */
+.ch{display:inline-flex;align-items:center;font-size:28px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:10px 26px;transition:background .2s,border-color .2s}
+.ch:hover{border-color:var(--gray-500)}
+.ch.ok{background:var(--green-50);border-color:var(--green);color:#1f6b3a}
+.ch.no{background:var(--red-50);border-color:var(--red);color:#9d2f25}
+.chs{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Typed answers (teacher or student types; Check compares with KEY) */
+.inp{font:inherit;font-weight:700;color:var(--gray-900);background:var(--yellow-50);border:0;border-bottom:5px solid var(--gray-900);border-radius:8px 8px 0 0;padding:2px 14px;width:260px;transition:background .2s,border-color .2s}
+.inp.ok{background:var(--green-50);border-color:var(--green)}
+.inp.no{background:var(--red-50);border-color:var(--red)}
+.inp:disabled{background:none;font-style:italic;color:var(--gray-600);border-color:var(--gray-200)}
+.fix{font-weight:700;color:var(--green)}
+
+/* Q + revealed answer card (tap, or keys 1–9) */
+.qa{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 24px;width:100%}
+.qa .q{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:700;line-height:1.25}
+.qa .a{font-size:26px;font-weight:600;color:var(--yellow-700);min-height:1.3em;padding-left:78px;line-height:1.3}
+.qa:not(.open) .a::before{content:"Tap to reveal";color:var(--gray-200);font-weight:600}
+
+/* ===========================================
+   COVER
+   =========================================== */
+.cover{background:var(--yellow-50)}
+.cover .logo{position:absolute;left:110px;top:70px;height:96px}
+.lesson-no{display:inline-block;margin-left:14px;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-700);background:#fff;border:3px solid var(--gray-100);border-radius:999px;padding:5px 24px}
+.title-block{position:absolute;left:110px;top:240px;width:980px}
+.cover .title{font-size:150px;line-height:1;font-weight:800;letter-spacing:-.02em;margin:34px 0 34px;text-transform:uppercase}
+.cover .title em{font-style:normal;color:var(--yellow-700)}
+.cover .sub{font-size:52px;font-weight:500;color:var(--gray-700);line-height:1.3}
+.photos{position:absolute;right:0;top:0;bottom:0;width:760px;background:var(--ise-yellow);display:grid;grid-template-columns:400px 220px;gap:20px;align-content:center;justify-content:center}
+.photos figure{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 14px 30px rgba(30,32,31,.18);background:#fff}
+.photos img{display:block;width:100%;height:100%;object-fit:cover;max-height:none}
+.photos figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 18px;font-size:22px;font-weight:700}
+.photos .tall{grid-row:span 2;height:760px}
+/* ===========================================
+   DIALOGUE
+   =========================================== */
+.dlg-grid{display:grid;grid-template-columns:1fr 700px;gap:44px;flex:1;min-height:0}
+.dlg{display:flex;flex-direction:column;gap:16px}
+.ln{display:flex;align-items:flex-start;gap:18px}
+.who{width:84px;height:64px;border-radius:32px;display:grid;place-items:center;font-size:24px;font-weight:800;flex:none}
+.ln.a .who{background:var(--ise-yellow)}.ln.b .who{background:var(--gray-900);color:#fff}
+.bub{font-size:31px;font-weight:600;padding:12px 28px;border-radius:28px;line-height:1.35}
+.ln.a .bub{background:var(--yellow-100)}.ln.b .bub{background:var(--gray-50)}
+.kl{border-radius:.2em;padding:0 .12em;transition:background .25s var(--ease-out)}
+.s-dlg:has(.kl-btn.open) .kl{background:var(--ise-yellow)}
+.qbox{padding:26px 32px;display:flex;flex-direction:column;gap:12px}
+.qbox h3{font-size:24px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500)}
+.qbox .qt{font-size:28px;font-weight:700;line-height:1.25}
+.qbox .chs{gap:10px}
+.qbox .chs.wrap{flex-direction:row}
+.qbox .ch{font-size:24px;padding:7px 18px}
+/* ===========================================
+   PRESENTER CHROME (outside the slide)
+   =========================================== */
+.deck-controls{display:flex;align-items:center;gap:10px;background:rgba(30,32,31,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:14px;letter-spacing:.06em}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.notes{position:fixed;left:20px;bottom:76px;max-width:600px;max-height:70vh;overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:17px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002}
+.notes b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+.help{font-size:13px;color:var(--gray-500);margin-top:10px}
+
+/* ===========================================
+   GETTING A HAIRCUT: deck-specific components (ISE palette only, no blue)
+   =========================================== */
+.t{font-size:88px}
+.fr{padding:56px 110px 84px;gap:24px}
+.logo-sm{height:56px;right:70px;bottom:26px;z-index:2}
+#notesText{white-space:pre-line}
+.src-chip{display:inline-block;margin-left:14px;font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow-700);background:#fff;border:3px solid var(--yellow-700);border-radius:999px;padding:4px 20px;vertical-align:middle}
+.src-chip.book{color:var(--gray-700);border-color:var(--gray-200)}
+.cap{font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.tapnote{font-size:24px;font-weight:600;color:var(--gray-500)}
+
+/* ---- Head diagram ---- */
+.hd{width:100%;height:100%;display:block;font-family:inherit}
+.hd .z{transition:fill .3s}
+.hd [data-z=top]{fill:#F6CC16}
+.hd [data-z=sides]{fill:#FBE27A}
+.hd [data-z=ends]{fill:#B08C06}
+.hd [data-z=bangs]{fill:#F6CC16}
+.hd[data-mode=state] .z{fill:#D5D7D6}
+.hd[data-mode=state] .z[data-s=cut]{fill:#F6CC16}
+.hd[data-mode=state] .z[data-s=keep]{fill:#BFE3CA}
+.hd .lab rect{fill:#fff;stroke:#1E201F;stroke-width:4;transition:fill .3s,opacity .3s}
+.hd .lab text{font-size:30px;font-weight:800;fill:#1E201F;text-anchor:middle}
+.hd .lab line{stroke:#1E201F;stroke-width:4;stroke-linecap:round}
+.hd .lab{transition:opacity .3s}
+.hd .lab.off{opacity:0}
+.hd .lab.cut rect{fill:#F6CC16}
+.hd .lab.keep rect{fill:#BFE3CA;stroke:#3E9C5E}
+.hd .layers{opacity:0;transition:opacity .3s}
+.hd[data-layers] .layers{opacity:1}
+.hd .layers path{fill:none;stroke:#1E201F;stroke-width:4;stroke-dasharray:3 14;stroke-linecap:round}
+
+/* ---- 1 Point, pinch, keep ---- */
+.s1-grid{display:grid;grid-template-columns:1fr 780px;gap:40px;flex:1;min-height:0}
+.headcard{padding:6px 16px;min-height:0}
+.s1-right{display:flex;flex-direction:column;gap:14px;min-height:0}
+.cmd{display:flex;align-items:center;gap:22px;padding:0 30px 0 20px;font-size:48px;font-weight:700;flex:1;min-height:0;border-radius:30px}
+.ruler{padding:4px 14px;flex:1.5;min-height:0}
+.ruler svg{width:100%;height:100%;display:block}
+.lastq{width:100%;font-size:44px;text-align:center;flex:none;transition:background .25s,color .25s}
+.lastq:not(.open){background:var(--gray-100);color:var(--gray-500)}
+.lastq:not(.open) .lq{display:none}
+.lastq:not(.open)::before{content:"Last question (tap or press 1)"}
+
+/* ---- 2 Same style or a change? ---- */
+.s2-grid{display:grid;grid-template-columns:700px 1fr;gap:40px;flex:1;min-height:0}
+.s2-left,.s2-right{display:flex;flex-direction:column;gap:18px;min-height:0}
+.pics{display:flex;justify-content:center;align-items:center;gap:20px;padding:16px;height:380px;flex:none;position:relative}
+.pics img{height:100%;width:auto;max-height:none;max-width:none;border-radius:20px;box-shadow:0 8px 20px rgba(30,32,31,.18)}
+.q22{padding:26px 32px;display:flex;flex-direction:column;gap:14px;flex:1;min-height:0}
+.whats{font-size:58px;font-weight:800;line-height:1.05}
+.bq{font-size:34px;font-weight:600;line-height:1.3;background:var(--yellow-50);border-radius:24px;padding:16px 24px}
+.s2-box{padding:14px}
+.s2-box img{width:100%;display:block;border-radius:18px;max-height:none}
+.buzz{display:flex;align-items:center;gap:24px;padding:14px 28px;flex:1;min-height:150px;width:100%;font-size:34px;font-weight:700}
+.buzz .bz-a{display:none;align-items:center;gap:24px;font-size:32px;font-weight:600;line-height:1.3}
+.buzz .bz-a b{font-size:44px;font-weight:800;display:block}
+.buzz.open .bz-a{display:flex}
+.buzz.open .bz-q{display:none}
+.buzz img{height:120px;width:120px;object-fit:cover;border-radius:20px;max-height:none;flex:none}
+
+/* ---- 3 Just a Trim, Please ---- */
+.trim-grid{display:grid;grid-template-columns:1fr 650px;gap:40px;flex:1;min-height:0}
+.trim-left{display:flex;flex-direction:column;min-height:0;padding:16px;gap:12px}
+.tl-bar{display:flex;align-items:center;gap:14px;flex:none;min-height:50px}
+.tl-bar .tapnote{margin-left:auto}
+.tl-stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
+.tl-stage img{max-height:100%;max-width:100%;border-radius:22px;display:block}
+.tl-stage1 img{width:100%;height:100%;object-fit:cover;max-height:none}
+.tl-stage2,.typed{display:none}
+.s-trim:has(.stage-btn.open) .tl-stage1{display:none}
+.s-trim:has(.stage-btn.open) .tl-stage2{display:flex}
+.s-trim:not(:has(.stage-btn.open)) .typed-btn{display:none}
+.s-trim:has(.typed-btn.open) .orig{display:none}
+.s-trim:has(.typed-btn.open) .typed{display:flex}
+.typed{flex-direction:column;gap:7px;width:100%;height:100%;justify-content:flex-start;align-self:flex-start}
+.typed .bub{font-size:27px;padding:5px 18px;line-height:1.25}
+.typed .who{width:118px;font-size:20px;height:42px;border-radius:20px}
+.typed .ln{gap:12px;align-items:center}
+.stage-btn{font-size:36px;padding:18px 38px;justify-content:center}
+.trim-right{display:flex;flex-direction:column;gap:16px;min-height:0}
+.st2{display:none;flex-direction:column;gap:16px;min-height:0}
+.s-trim:has(.stage-btn.open) .st1{display:none}
+.s-trim:has(.stage-btn.open) .st2{display:flex}
+.st1{display:flex;flex-direction:column;gap:22px}
+.q1{padding:36px 34px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.q1 p{font-size:58px;font-weight:800;line-height:1.1}
+.qr{display:flex;align-items:center;gap:18px;padding:8px 22px 8px 14px;font-size:30px;font-weight:700;line-height:1.2}
+.taskband{font-size:29px;padding:12px 26px;border-radius:26px}
+.gl{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.gl-chips{display:flex;gap:10px;flex-wrap:wrap}
+.gl-chips .btn{font-size:24px;padding:8px 18px}
+.gl-box{display:flex;align-items:center;gap:18px;min-height:116px;font-size:28px;font-weight:600;line-height:1.3;background:var(--yellow-50);border-radius:22px;padding:10px 20px}
+.gl-box svg{height:104px;width:auto;flex:none}
+.gl-box b{display:block;font-size:34px;font-weight:800}
+
+/* ---- 4 What should the stylist do? ---- */
+.s4-grid{display:grid;grid-template-columns:810px 1fr;gap:40px;flex:1;min-height:0}
+.s4-left{display:flex;flex-direction:column;gap:12px;min-height:0}
+.xb{display:flex;align-items:center;gap:20px;padding:0 24px 0 16px;flex:1;min-height:0;font-size:37px;font-weight:700;line-height:1.2;width:100%;border-radius:28px;transition:background .2s,border-color .2s}
+.xb .sp{margin-left:auto;font-size:19px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-500);flex:none;text-align:right;line-height:1.15}
+.xb.open{background:var(--yellow-100);border-color:var(--ise-yellow)}
+.xb.open .disc{background:var(--gray-900);color:var(--ise-yellow)}
+.st{background:var(--ise-yellow);border-radius:.2em;padding:0 .12em}
+.s4-right{display:flex;flex-direction:column;gap:16px;min-height:0}
+.s4-head{flex:1.55;min-height:0;padding:6px 10px}
+.s4-strips{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.strip{padding:12px 16px 8px;display:flex;flex-direction:column;gap:4px;min-height:0}
+.strip .sq{font-size:25px;font-weight:700;line-height:1.2}
+.strip .sq b{color:var(--red)}
+.strip svg{flex:1;min-height:0;width:100%}
+
+/* ---- 5 Say the request ---- */
+.s5-rows{display:flex;flex-direction:column;gap:16px;flex:1;min-height:0}
+.srow{display:grid;grid-template-columns:84px 1fr 1fr;align-items:center;gap:28px;padding:0 30px 0 22px;flex:1;min-height:0;width:100%;border-radius:32px}
+.srow .cue{font-size:38px;font-weight:600;line-height:1.25;color:var(--gray-700)}
+.srow .a{font-size:42px;font-weight:800;line-height:1.2;border-radius:24px;padding:16px 26px;min-height:96px;display:flex;align-items:center;transition:background .25s}
+.srow:not(.open) .a{background:var(--gray-50);color:var(--gray-200)}
+.srow:not(.open) .a::before{content:"Tap to reveal"}
+.srow.open .a{background:var(--ise-yellow)}
+.pairs{display:flex;align-items:center;gap:14px;flex:none;flex-wrap:wrap}
+.pairs .pill{font-size:30px;padding:8px 24px}
+.pairs .arr{font-size:34px;font-weight:800;color:var(--gray-500)}
+
+/* ---- 6 First visit to a salon ---- */
+.s6-top{display:grid;grid-template-columns:1250px 1fr;gap:34px;flex:none}
+.s6-img{padding:14px}
+.s6-img img{width:100%;display:block;border-radius:18px;max-height:none}
+.s6-side{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.s6-side .timer{justify-content:center;font-size:48px}
+.s6-side .tl{font-size:26px;font-weight:700;color:var(--gray-600);margin-bottom:-6px}
+.plan{display:flex;flex-direction:column;gap:6px}
+.plan div{display:flex;gap:12px;align-items:center;font-size:26px;font-weight:700}
+.plan .disc{width:42px;height:42px;font-size:22px}
+.s6-help{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;min-height:0;font-size:inherit;color:inherit;margin:0}
+.lane{padding:16px 22px 14px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.lane h4{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.lane h4 span{display:inline-block;border-radius:999px;padding:4px 20px;background:var(--gray-900);color:#fff}
+.lane.cust h4 span{background:var(--ise-yellow);color:var(--gray-900)}
+.lane .pill{font-size:30px;padding:8px 24px;border-width:3px;align-self:flex-start;line-height:1.2}
+
+/* ---- 7 Confirm before you cut ---- */
+.s7-grid{display:grid;grid-template-columns:930px 1fr;gap:40px;flex:1;min-height:0}
+.s7-steps{display:flex;flex-direction:column;gap:14px;min-height:0}
+.step7{display:flex;align-items:center;gap:24px;padding:0 30px 0 20px;flex:1;min-height:0;font-size:40px;font-weight:700;line-height:1.2;border-radius:30px}
+.step7 b{background:var(--ise-yellow);border-radius:.2em;padding:0 .15em}
+.s7-right{display:flex;flex-direction:column;gap:16px;min-height:0}
+.banner{height:180px;flex:none;border-radius:28px;overflow:hidden;box-shadow:var(--shadow-card)}
+.banner img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;max-height:none;display:block}
+.paper{background:var(--yellow-50);padding:20px 30px;display:flex;flex-direction:column;gap:10px;transform:rotate(-.8deg)}
+.paper h4{font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.paper p{font-size:34px;font-weight:700;display:flex;gap:14px;align-items:flex-end}
+.paper i{flex:1;border-bottom:4px solid var(--gray-900);height:1.1em}
+.frames{padding:18px 26px;display:flex;flex-direction:column;gap:8px;transition:opacity .3s;flex:1;min-height:0}
+.frames h4{font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-500)}
+.frames p{font-size:30px;font-weight:600;line-height:1.25}
+.s-gap:has(.fade-btn.open) .frames p{opacity:.12}
+.s7-actions{display:flex;gap:16px;align-items:center;flex:none}
+
+/* ---- 8 Your turn ---- */
+.s8-grid{display:grid;grid-template-columns:1fr 760px;gap:40px;flex:1;min-height:0}
+.s8-left{display:flex;flex-direction:column;gap:18px;min-height:0}
+.scn{padding:34px 44px;display:flex;flex-direction:column;gap:16px}
+.scn p{font-size:62px;font-weight:800;line-height:1.12}
+.scn p em{font-style:normal;background:var(--ise-yellow);border-radius:.2em;padding:0 .15em}
+.scn .ask{font-size:46px;font-weight:700;color:var(--gray-700)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checks .pill{font-size:28px;padding:10px 22px;text-align:left;line-height:1.2;border-radius:24px}
+.model{font-size:34px;font-weight:700;line-height:1.3;width:100%;transition:background .25s}
+.model:not(.open){background:var(--gray-100);color:var(--gray-500);font-size:30px;padding:20px 40px}
+.model:not(.open) .mq{display:none}
+.model:not(.open)::before{content:"Teacher: model answer, after assessment (tap or press 1)"}
+.s8-head{padding:6px 10px;min-height:0}
+@media print{.hd .lab,.hd .z{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.tl-stage2 .orig{height:100%;width:auto;max-width:100%;object-fit:contain}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<!-- ===================== 00 · COVER ===================== -->
+<section class="slide cover" data-label="Getting a Haircut" data-notes="Objective: by the end, each learner can tell a stylist what kind of haircut they want, say what to cut and what to keep, and confirm or correct the stylist’s understanding.&#10;Success = 4/4 on the exit check (slide 9).&#10;Prerequisites: short/long, basic body-part language, simple requests. Check them with gestures and recast as needed.&#10;Prep: Lesson 03 pp. 22–25 open or on screen, ruler and paper, request cards printed (open request-cards.html and print it), blank paper for the stylist.&#10;Flow: 1 Point, pinch, keep (6) · 2 Same style or a change? (6) · 3 Just a Trim, Please (10) · 4 What should the stylist do? (7) · 5 Say the request (5) · 6 First visit to a salon (11) · 7 Confirm before you cut (11) · 8 Your turn (4).&#10;Keys: ← → slides · 1–9 reveal · T timer · R reset slide · N notes · F full screen.">
+  <img class="logo rv d1" src="@@assets/logo-ise-lockup.png@@" alt="ISE: I Study English">
+  <div class="title-block">
+    <div class="rv d2"><span class="tag">Functional speaking</span><span class="lesson-no">Lesson 03</span></div>
+    <h1 class="title rv d3" style="font-size:130px">Getting a <em>Haircut</em></h1>
+    <p class="sub rv d4">Ask for the cut you want</p>
+  </div>
+  <div class="band rv d5" style="position:absolute;left:110px;bottom:96px;width:980px">Can you say what to cut, and what to keep?</div>
+  <div class="photos">
+    <figure class="rv d2" style="height:360px"><img src="@@assets/salon-chairs.jpg@@" alt="Empty salon chairs facing a long mirror"><figcaption>At the salon</figcaption></figure>
+    <figure class="rv d4 tall"><img src="@@assets/thinning-shears.jpg@@" alt="A barber trimming hair with a comb and thinning shears" style="object-position:50% 40%"><figcaption>A trim</figcaption></figure>
+    <figure class="rv d3" style="height:380px"><img src="@@assets/highlights.jpg@@" alt="A stylist applying highlights with foil"><figcaption>Highlights</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===================== 01 · POINT, PINCH, KEEP ===================== -->
+<section class="slide" id="s1" data-label="1 · Point, pinch, keep (00–06)" data-notes="0–6 min · Teacher-created TPR.&#10;1 Model each cue with gestures: ‘Point to the top.’ ‘Point to the sides.’ ‘Show me a little.’ (pinch a small gap) ‘Show me two centimeters.’ (hold your fingers apart, then compare with the ruler).&#10;2 Repeat with the class. Seated pointing, at their own head or at the picture, is fine.&#10;3 Remove your gestures and randomize the cues. Do not demonstrate. Check each learner on one cue.&#10;4 With four learners, scan all four responses and ask for one simultaneous top/sides check. With one learner, alternate cues with them.&#10;5 Press 1 for the last question: ‘If you say “a little”, how much will the stylist cut?’ Take quick guesses. Bridge: ‘a little’ is different for everybody, so we need clear words.">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">00–06 · Warm-up</span><span class="src-chip">Teacher-created</span><h2 class="t">Point, pinch, <em>keep</em></h2></div>
+    <div class="s1-grid">
+      <div class="card headcard rv d2"><div class="headhost" data-head="s1" style="height:100%"></div></div>
+      <div class="s1-right rv d3">
+        <div class="card cmd"><span class="disc sm">1</span>Point to the top.</div>
+        <div class="card cmd"><span class="disc sm">2</span>Point to the sides.</div>
+        <div class="card cmd"><span class="disc sm">3</span>Show me a little.</div>
+        <div class="card cmd"><span class="disc sm">4</span>Show me two centimeters.</div>
+        <div class="card ruler">
+          <svg viewBox="0 0 700 170" role="img" aria-label="A ruler from 0 to 6 centimeters with the first 2 centimeters highlighted">
+            <path d="M50 42v-14h200v14" fill="none" stroke="#1E201F" stroke-width="4" stroke-linejoin="round"/>
+            <text x="150" y="20" text-anchor="middle" font-size="28" font-weight="800" fill="#1E201F">2 cm</text>
+            <rect x="12" y="50" width="676" height="100" rx="12" fill="#FFFBEA" stroke="#1E201F" stroke-width="4"/>
+            <rect x="50" y="52" width="200" height="96" fill="#F6CC16"/>
+            <g stroke="#1E201F" stroke-width="4" stroke-linecap="round">
+              <path d="M50 52v52M150 52v52M250 52v52M350 52v52M450 52v52M550 52v52M650 52v52"/>
+              <path d="M100 52v30M200 52v30M300 52v30M400 52v30M500 52v30M600 52v30" stroke-width="3"/>
+            </g>
+            <g font-size="26" font-weight="800" fill="#1E201F" text-anchor="middle"><text x="50" y="136">0</text><text x="150" y="136">1</text><text x="250" y="136">2</text><text x="350" y="136">3</text><text x="450" y="136">4</text><text x="550" y="136">5</text><text x="650" y="136">6</text></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <button class="band tap lastq rv d5" aria-label="Show the last question"><span class="lq">If you say “a little”, how much will the stylist cut?</span></button>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="ISE">
+</section>
+
+<!-- ===================== 02 · SAME STYLE OR A CHANGE? ===================== -->
+<section class="slide" id="s2" data-label="2 · Same style or a change? (06–12)" data-notes="6–12 min · Textbook pp. 22–23.&#10;1 Point at the p. 22 photos: ‘What’s happening?’ Then the book’s question: ‘When you go to a hair salon or barber, what do you usually have done?’ Press T for 20 seconds of thinking time, then each learner shares one preference.&#10;2 Point to the p. 23 Useful Expressions box. Learners match A–D to 1–4 on their own, then check in pairs.&#10;KEY (by meaning):&#10;A Take a little off the top → 3 I want it shorter on top.&#10;B I just want a trim → 1 I’d just like the dead ends chopped off, please.&#10;C I want to get some layers → 4 Cut my hair at an angle, so it has more body.&#10;D Give me a buzz cut → 2 Just shave it all off. (The book’s closest option is the shave-it-off line.)&#10;3 Keep ‘buzz cut’ receptive. Press 1 to show the photo: a buzz cut is very short hair, cut with clippers.&#10;If the page image does not show, open Lesson 03 p. 23 in the book.">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">06–12 · Notice</span><span class="src-chip book">Textbook pp. 22–23</span><h2 class="t">Same style or a <em>change</em>?</h2></div>
+    <div class="s2-grid">
+      <div class="s2-left">
+        <div class="card pics rv d2">
+          <img src="@@assets/p22-photo.jpg@@" alt="Textbook p. 22: a woman smiling behind a comb"><img src="@@assets/p22-inset.jpg@@" alt="Textbook p. 22: a stylist cutting hair, seen in a mirror">
+        </div>
+        <div class="card q22 rv d3">
+          <div class="whats">What’s happening?</div>
+          <p class="bq">When you go to a hair salon or barber, what do you usually have done?</p>
+          <div class="actions"><span class="timer" data-sec="20"><i class="ic" style="--m:var(--i-timer)"></i><span>0:20</span></span><span class="tapnote">Think, then share (T)</span></div>
+        </div>
+      </div>
+      <div class="s2-right rv d3">
+        <div class="cap">Textbook p. 23 · Useful Expressions</div>
+        <div class="card s2-box"><img src="@@assets/p23-useful.jpg@@" alt="Textbook p. 23, 2. Useful Expressions: match A–D to 1–4"></div>
+        <button class="card buzz tap" aria-label="What is a buzz cut?">
+          <span class="bz-q">Tap: what is a buzz cut?</span>
+          <span class="bz-a"><img src="@@assets/buzz-cut.jpg@@" alt="A man with a very short buzz cut"><span><b>buzz cut</b>very short hair, cut all over with clippers</span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="ISE">
+</section>
+
+<!-- ===================== 03 · JUST A TRIM, PLEASE ===================== -->
+<section class="slide s-trim" id="s3" data-label="3 · Just a Trim, Please (12–22)" data-notes="12–22 min · Textbook p. 23, Key Conversation.&#10;Stage 1 (books down): read the dialogue aloud or press Listen. Ask: ‘Does Miranda get the big chop?’ KEY: No.&#10;Then press 1 (Show the dialogue).&#10;Stage 2 (original page, or press 2 for typed text): ask the three questions.&#10;KEY: What style does Prescott suggest? → a short, chin-length bob. What does Miranda actually ask for? → a trim. What else does she agree to? → highlights.&#10;Pairs underline where Miranda changes her mind (‘on second thought’), then read the dialogue twice, switching roles. With a solo learner, you play the other role.&#10;A2: gloss big chop, chin-length bob and highlights with the pictures (tap the chips). B1: ask what made her reconsider (her hair is flat, and it might make her face look too long).&#10;The original page is the wording reference. Typed text (same wording):&#10;Prescott: What will it be today, Miranda?&#10;Miranda: I’m thinking of doing a big chop for the summer. What do you think?&#10;Prescott: You could definitely pull off a short, chin-length bob.&#10;Miranda: My hair is so flat, though. It might make my face look too long.&#10;Prescott: Nah, I’ll add some layers to create some body and soften up your look.&#10;Miranda: Hmm...on second thought, I think I’ll just get a trim today.&#10;Prescott: Miss Conservative. Well, what about letting me add some highlights?&#10;Miranda: Yeah, I need something to cover this stupid gray.&#10;Prescott: It’s not too bad! I think that will freshen up your look.&#10;Miranda: Thanks. OK, make me beautiful!">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">12–22 · Dialogue</span><span class="src-chip book">Textbook p. 23</span><h2 class="t">Just a <em>Trim</em>, Please</h2></div>
+    <div class="trim-grid">
+      <div class="card trim-left rv d2">
+        <div class="tl-bar">
+          <button class="btn sm" data-do="listen"><i class="ic" style="--m:var(--i-sound)"></i>Listen</button>
+          <button class="btn sm tap typed-btn"><i class="ic" style="--m:var(--i-eye)"></i>Typed text</button>
+          <span class="tapnote">Key Conversation · Prescott and Miranda</span>
+        </div>
+        <div class="tl-stage tl-stage1"><img src="@@assets/stylist-cape.jpg@@" alt="A smiling stylist putting a black cape on a client in a salon" style="object-position:50% 40%"></div>
+        <div class="tl-stage tl-stage2">
+          <img class="orig" src="@@assets/p23-dialogue.jpg@@" alt="Textbook p. 23: the dialogue Just a Trim, Please">
+          <div class="typed">
+            <div class="ln a"><span class="who">Prescott</span><span class="bub">What will it be today, Miranda?</span></div>
+            <div class="ln b"><span class="who">Miranda</span><span class="bub">I’m thinking of doing a big chop for the summer. What do you think?</span></div>
+            <div class="ln a"><span class="who">Prescott</span><span class="bub">You could definitely pull off a short, chin-length bob.</span></div>
+            <div class="ln b"><span class="who">Miranda</span><span class="bub">My hair is so flat, though. It might make my face look too long.</span></div>
+            <div class="ln a"><span class="who">Prescott</span><span class="bub">Nah, I’ll add some layers to create some body and soften up your look.</span></div>
+            <div class="ln b"><span class="who">Miranda</span><span class="bub">Hmm...on second thought, I think I’ll just get a trim today.</span></div>
+            <div class="ln a"><span class="who">Prescott</span><span class="bub">Miss Conservative. Well, what about letting me add some highlights?</span></div>
+            <div class="ln b"><span class="who">Miranda</span><span class="bub">Yeah, I need something to cover this stupid gray.</span></div>
+            <div class="ln a"><span class="who">Prescott</span><span class="bub">It’s not too bad! I think that will freshen up your look.</span></div>
+            <div class="ln b"><span class="who">Miranda</span><span class="bub">Thanks. OK, make me beautiful!</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="trim-right rv d3">
+        <div class="st1">
+          <div class="card q1"><span class="disc">?</span><p>Does Miranda get the big chop?</p></div>
+          <div class="lead" style="font-size:36px">Books down. Listen once.</div>
+          <button class="btn dark tap stage-btn">Show the dialogue ›</button>
+        </div>
+        <div class="st2">
+          <div class="card qr"><span class="disc sm">1</span>What style does Prescott suggest?</div>
+          <div class="card qr"><span class="disc sm">2</span>What does Miranda actually ask for?</div>
+          <div class="card qr"><span class="disc sm">3</span>What else does she agree to?</div>
+          <div class="band taskband">Mark where she changes her mind. Read it twice. Switch roles.</div>
+          <div class="card gl">
+            <div class="gl-chips"><span class="cap" style="align-self:center;font-size:20px">Need help?</span><button class="btn sm" data-g="chop">big chop</button><button class="btn sm" data-g="bob">chin-length bob</button><button class="btn sm" data-g="hl">highlights</button></div>
+            <div class="gl-box" data-gbox><span style="color:var(--gray-500)">Tap a word. Teacher-created pictures.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="ISE">
+</section>
+
+<!-- ===================== 04 · WHAT SHOULD THE STYLIST DO? ===================== -->
+<section class="slide" id="s4" data-label="4 · What should the stylist do? (22–29)" data-notes="22–29 min · Textbook p. 23 phrases + teacher-created requests.&#10;Tap an expression (or press 1–5): the head shows what the stylist cuts and what stays. Use the ruler and the two small drawings to show the difference between the AMOUNT REMOVED (‘take off 2 cm’) and the FINAL LENGTH (‘cut it to shoulder length’). Draw it on the board with a ruler.&#10;Quick checks (answer after learners say it):&#10;I just want a trim. → Same style? Yes.&#10;Take a little off the top. → Sides too? No.&#10;I want to get some layers. → All the same length? No.&#10;Could you take off about two centimeters, please? → Two centimeters removed or left? Removed.&#10;Could you keep the sides the same? → Do they cut the sides shorter? No.&#10;Drill the stress: TRIM, TOP, TWO, SAME. Choral once, then individual requests.&#10;The first three phrases are from p. 23. The last two are teacher-created.">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">22–29 · Language</span><span class="src-chip book">Textbook p. 23 + teacher-created</span><h2 class="t">What should the <em>stylist</em> do?</h2></div>
+    <div class="s4-grid">
+      <div class="s4-left rv d2">
+        <button class="card xb" data-x="trim"><span class="disc sm">1</span><span>I just want a <span class="st">TRIM</span>.</span><span class="sp">p. 23</span></button>
+        <button class="card xb" data-x="top"><span class="disc sm">2</span><span>Take a little off the <span class="st">TOP</span>.</span><span class="sp">p. 23</span></button>
+        <button class="card xb" data-x="layers"><span class="disc sm">3</span><span>I want to get some layers.</span><span class="sp">p. 23</span></button>
+        <button class="card xb" data-x="twocm"><span class="disc sm">4</span><span>Could you take off about <span class="st">TWO</span> centimeters, please?</span><span class="sp">Teacher-<br>created</span></button>
+        <button class="card xb" data-x="keep"><span class="disc sm">5</span><span>Could you keep the sides the <span class="st">SAME</span>?</span><span class="sp">Teacher-<br>created</span></button>
+      </div>
+      <div class="s4-right rv d3">
+        <div class="card s4-head"><div class="headhost" data-head="s4" style="height:100%"></div></div>
+        <div class="s4-strips">
+          <div class="card strip">
+            <div class="sq">“take off 2 cm” = the amount <b>removed</b></div>
+            <svg viewBox="0 0 430 150" role="img" aria-label="A strand of hair 10 centimeters long. The last 2 centimeters are removed, 8 centimeters are left.">
+              <g stroke="#1E201F" stroke-width="3" stroke-linecap="round"><path d="M20 22h380"/><path d="M20 14v16M58 14v16M96 14v16M134 14v16M172 14v16M210 14v16M248 14v16M286 14v16M324 14v16M362 14v16M400 14v16"/></g>
+              <rect x="20" y="52" width="304" height="44" rx="22" fill="#F6CC16"/>
+              <rect x="324" y="52" width="76" height="44" rx="22" fill="#FBEDEB" stroke="#D2483B" stroke-width="4" stroke-dasharray="9 7"/>
+              <path d="M324 40v68" stroke="#D2483B" stroke-width="4" stroke-dasharray="5 6"/>
+              <text x="362" y="128" text-anchor="middle" font-size="24" font-weight="800" fill="#D2483B">2 cm off</text>
+              <text x="172" y="128" text-anchor="middle" font-size="24" font-weight="800" fill="#1E201F">8 cm left</text>
+            </svg>
+          </div>
+          <div class="card strip">
+            <div class="sq">“cut it to shoulder length” = the <b>final</b> length</div>
+            <svg viewBox="0 0 430 150" role="img" aria-label="A person with hair cut to the shoulders">
+              <path d="M20 150Q30 112 125 106Q220 112 230 150Z" fill="#454847"/>
+              <path d="M74 56C74 14 176 14 176 56L186 106H64Z" fill="#F6CC16"/>
+              <rect x="64" y="106" width="122" height="34" fill="none" stroke="#D2483B" stroke-width="3" stroke-dasharray="7 6" rx="6"/>
+              <ellipse cx="125" cy="64" rx="34" ry="40" fill="#E8B592"/>
+              <path d="M74 48C96 24 154 24 176 48C156 40 94 40 74 48Z" fill="#F6CC16"/>
+              <text x="250" y="78" font-size="24" font-weight="800" fill="#1E201F">final length</text>
+              <text x="250" y="108" font-size="24" font-weight="800" fill="#1E201F">= shoulders</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="ISE">
+</section>
+
+<!-- ===================== 05 · SAY THE REQUEST ===================== -->
+<section class="slide" id="s5" data-label="5 · Say the request (29–34)" data-notes="29–34 min · Teacher-created.&#10;Partner A reads the cue, partner B says the request, then swap. Show the cues first; reveal each response (tap or press 1–4) only after learners have tried.&#10;1 Same overall style, just tidy the ends → ‘I just want a trim.’&#10;2 A slightly shorter top → ‘Take a little off the top.’&#10;3 More movement and shape → ‘I want to get some layers.’&#10;4 The stylist suggests 4 cm, but you want just 2 cm → ‘Could you take off just two centimeters, please?’&#10;Accept equivalent polite wording that keeps the meaning (e.g. ‘Could I just have a trim, please?’). Correct after the speaking turn.">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">29–34 · Practice</span><span class="src-chip">Teacher-created</span><h2 class="t">Say the <em>request</em></h2></div>
+    <div class="s5-rows rv d2">
+      <button class="card srow tap lift" data-key="cues.0"><span class="disc">1</span><span class="cue">Same overall style, just tidy the ends</span><span class="a"></span></button>
+      <button class="card srow tap lift" data-key="cues.1"><span class="disc">2</span><span class="cue">A slightly shorter top</span><span class="a"></span></button>
+      <button class="card srow tap lift" data-key="cues.2"><span class="disc">3</span><span class="cue">More movement and shape</span><span class="a"></span></button>
+      <button class="card srow tap lift" data-key="cues.3"><span class="disc">4</span><span class="cue">The stylist suggests 4 cm, but you want just 2 cm</span><span class="a"></span></button>
+    </div>
+    <div class="pairs rv d3"><span class="pill">A reads the cue</span><span class="arr">›</span><span class="pill">B says the request</span><span class="arr">›</span><span class="pill">Swap</span></div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="ISE">
+</section>
+
+<!-- ===================== 06 · FIRST VISIT TO A SALON ===================== -->
+<section class="slide" id="s6" data-label="6 · First visit to a salon (34–45)" data-notes="34–45 min · Textbook p. 25, first role-play (Situation #1).&#10;Timing: 1 minute to prepare (press T), 3 minutes to perform, swap roles for 3 minutes, then 4 minutes for quick feedback and a replay of the clarification turn.&#10;Role A is the stylist, Role B is the new customer who is unsure at first. The help below is teacher-created.&#10;Extra step (teacher-created): ask the stylist to repeat the plan before the customer agrees (‘So, about ___ off ___?’ → ‘Yes, that’s right.’).&#10;A2: point and use a frame. B1: ask for advice and respond to an alternative (‘Actually, just ___, please.’).&#10;Solo class: you play the stylist (or the customer) and the learner takes the other role, then swap.&#10;If the page image does not show, open p. 25 and use the first role-play.">
+  <div class="fr" style="gap:20px">
+    <div class="rv d1"><span class="tag">34–45 · Role-play</span><span class="src-chip book">Textbook p. 25</span><h2 class="t">First visit to a <em>salon</em></h2></div>
+    <div class="s6-top rv d2">
+      <div class="card s6-img"><img src="@@assets/p25-role1.jpg@@" alt="Textbook p. 25, Situation #1: Role A is a stylist with a new client; Role B is visiting a new salon"></div>
+      <div class="s6-side">
+        <div class="tl">Prepare</div><span class="timer" data-sec="60"><i class="ic" style="--m:var(--i-timer)"></i><span>1:00</span></span>
+        <div class="plan"><div><span class="disc">1</span>Role-play 3 min</div><div><span class="disc">2</span>Swap roles 3 min</div><div><span class="disc">3</span>Feedback + replay 4 min</div></div>
+      </div>
+    </div>
+    <div class="s6-help rv d3">
+      <div class="card lane"><h4><span>Stylist</span>Teacher-created help</h4>
+        <span class="pill">What would you like today?</span><span class="pill">How much would you like me to take off?</span><span class="pill">So, about ___ off ___?</span></div>
+      <div class="card lane cust"><h4><span>Customer</span>Teacher-created help</h4>
+        <span class="pill">Yes, that’s right.</span><span class="pill">Actually, just ___, please.</span></div>
+    </div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="ISE">
+</section>
+
+<!-- ===================== 07 · CONFIRM BEFORE YOU CUT ===================== -->
+<section class="slide s-gap" id="s7" data-label="7 · Confirm before you cut (45–56)" data-notes="45–56 min · Teacher-created information gap.&#10;Give each CUSTOMER one private request card (not on screen; print request-cards.html). The STYLIST asks, writes down the intended cut and what stays, then reads the plan back. Give the stylist a private instruction to suggest one different amount or area BEFORE the read-back. The customer clarifies politely and confirms the corrected plan. Then compare the stylist’s notes with the customer card.&#10;Two pairs run in parallel, then switch roles and draw new cards. With three learners, rotate customer, stylist and observer every 2–3 minutes: the observer checks the two details and the confirmation. With one learner, you are the stylist and run two cards; the learner is the customer each time.&#10;Reserve the last 2 minutes for anonymous corrections and a short retry.&#10;REQUEST CARDS (private):&#10;A. Ends: take off 2 cm. Keep enough length for a ponytail.&#10;B. Top: take off about 1 cm. Keep the sides the same.&#10;C. Sides: make them shorter. Keep the top long.&#10;D. Bangs: trim them to just above the eyebrows. Keep the rest the same.&#10;Stylist’s private twist (suggest one before reading back): A 4 cm off · B 2 cm off the top · C shorter on top too · D shorter bangs, to the eyebrows.&#10;Correction cues: ‘cut off two centimeters’ for the amount removed; ‘keep the top long’ for what stays; ‘Actually, just two, please’ for a polite correction. Correct after the speaking turn unless meaning breaks down.&#10;Confident learners: press 1 to fade the language frames.">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">45–56 · Information gap</span><span class="src-chip">Teacher-created</span><h2 class="t">Confirm before you <em>cut</em></h2></div>
+    <div class="s7-grid">
+      <div class="s7-steps rv d2">
+        <div class="card step7"><span class="disc">1</span><span><b>Customer:</b> say what to cut and what to keep.</span></div>
+        <div class="card step7"><span class="disc">2</span><span><b>Stylist:</b> ask, write, and read the plan back.</span></div>
+        <div class="card step7"><span class="disc">3</span><span><b>Customer:</b> correct or confirm.</span></div>
+        <div class="card step7"><span class="disc">4</span><span>Switch roles.</span></div>
+      </div>
+      <div class="s7-right rv d3">
+        <div class="banner"><img src="@@assets/top-trim.jpg@@" alt="A barber cutting the top of a client’s hair with a comb and scissors"></div>
+        <div class="card paper">
+          <h4>Stylist’s paper</h4>
+          <p>CUT <i></i></p><p>KEEP <i></i></p>
+        </div>
+        <div class="card frames">
+          <h4>Language frames</h4>
+          <p>Could you take off about ___, please? Keep ___ the same.</p>
+          <p>So, about ___ off ___?</p>
+          <p>Actually, just ___, please. · Yes, that’s right.</p>
+        </div>
+        <div class="s7-actions"><span class="timer" data-sec="300"><i class="ic" style="--m:var(--i-timer)"></i><span>5:00</span></span><button class="btn sm tap fade-btn">Fade the frames</button></div>
+      </div>
+    </div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="ISE">
+</section>
+
+<!-- ===================== 08 · YOUR TURN ===================== -->
+<section class="slide" id="s8" data-label="8 · Your turn (56–60)" data-notes="56–60 min · Teacher-created exit check (individual, 30–40 seconds each).&#10;Scenario: ‘You want 1 cm off the ends. Keep your bangs as they are.’ Each learner gives a request. You check back with ‘Two centimeters off the ends?’&#10;Score 1 point each (4/4 = success): 1 polite request · 2 correct area and amount · 3 clear keep instruction · 4 correction followed by confirmation.&#10;Model answer, ONLY after assessment (press 1): ‘Could you take one centimeter off the ends, please? Keep my bangs the same.’ → ‘Actually, just one centimeter, please.’ → ‘Yes, that’s right.’&#10;Finally ask each learner to name one phrase they can use at a real salon.&#10;HOMEWORK: send a 30-second voice note with your own haircut request, what to keep, and how you would correct one misunderstanding.&#10;If time is short: drop the role-play replay and one matching check. Keep both information-gap turns and this exit check.">
+  <div class="fr">
+    <div class="rv d1"><span class="tag">56–60 · Exit check</span><span class="src-chip">Teacher-created</span><h2 class="t">Your <em>turn</em></h2></div>
+    <div class="s8-grid">
+      <div class="s8-left rv d2">
+        <div class="card scn">
+          <p><em>Take 1 cm</em> off the ends. <em>Keep</em> the bangs the same.</p>
+          <div class="ask">What do you tell your stylist?</div>
+        </div>
+        <div class="checks">
+          <span class="pill">Polite request</span><span class="pill">Area and amount</span><span class="pill">What to keep</span><span class="pill">Correct, then confirm</span>
+        </div>
+        <button class="band tap model"><span class="mq">“Could you take one centimeter off the ends, please? Keep my bangs the same.” · “Actually, just one centimeter, please.” · “Yes, that’s right.”</span></button>
+      </div>
+      <div class="card s8-head rv d3"><div class="headhost" data-head="s8" style="height:100%"></div></div>
+    </div>
+  </div>
+  <img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="ISE">
+</section>
+
+<!-- ise-feedback-slide --><section class="slide ise-fb-slide" data-label="Feedback" aria-label="Feedback" data-notes="FINAL STEP: show the QR code. Students scan it, give honest feedback and press SEND. It is optional, but it helps the class."><style>
+.ise-fb{position:absolute;inset:0;container-type:size;background:#FFFBEA;color:#1E201F;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;z-index:0;overflow:hidden;line-height:1.3}
+.ise-fb::before{content:"";position:absolute;right:-14cqw;top:-25cqh;width:60cqw;height:150cqh;background:#F6CC16;border-radius:50%;z-index:-1}
+.ise-fb *{margin:0;box-sizing:border-box}
+.ise-fb-in{height:100%;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5cqw;padding:7cqh 7cqw}
+.ise-fb .ise-fb-tag{display:inline-block;background:#1E201F;color:#F6CC16;font:700 2.2cqh/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;padding:1.2cqh 1.6cqh;text-transform:uppercase}
+.ise-fb h2{font-size:min(9cqh,5.4cqw);line-height:1.02;font-weight:800;letter-spacing:-.03em;margin:3cqh 0 4cqh;color:#1E201F;text-transform:none}
+.ise-fb ol{list-style:none;padding:0;display:grid;gap:2.2cqh}
+.ise-fb li{display:flex;align-items:center;gap:2.2cqh;font-size:min(3.9cqh,2.5cqw);font-weight:700;line-height:1.2;color:#1E201F}
+.ise-fb li::before{content:none}
+.ise-fb li b{flex:none;width:6.4cqh;height:6.4cqh;border-radius:50%;background:#F6CC16;border:.35cqh solid #1E201F;display:grid;place-items:center;font-size:3cqh}
+.ise-fb .ise-fb-note{margin-top:4cqh;font-size:min(2.5cqh,1.7cqw);line-height:1.45;color:#454847;max-width:34em;border-left:.6cqh solid #F6CC16;padding-left:2cqh}
+.ise-fb .ise-fb-qr{justify-self:center;display:grid;justify-items:center;gap:2.6cqh;text-decoration:none;color:#1E201F}
+.ise-fb .ise-fb-qr svg{width:min(56cqh,38cqw);height:auto;display:block;background:#fff;border:.4cqh solid #1E201F;box-shadow:2cqh 2cqh 0 #1E201F}
+.ise-fb .ise-fb-qr span{font-size:min(2.5cqh,1.8cqw);font-weight:700;background:#fff;border:.3cqh solid #1E201F;padding:1cqh 2cqh;border-radius:99px;white-space:nowrap}
+@container (max-aspect-ratio: 1/1){
+ .ise-fb::before{right:-40cqw;top:auto;bottom:-30cqh;width:180cqw;height:75cqh}
+ .ise-fb-in{grid-template-columns:1fr;align-content:center;gap:4cqh;padding:5cqh 7cqw}
+ .ise-fb h2{font-size:10cqw;margin:2cqh 0 2.5cqh}
+ .ise-fb li{font-size:5cqw}.ise-fb li b{width:8cqw;height:8cqw;font-size:4cqw}
+ .ise-fb .ise-fb-note{display:none}
+ .ise-fb .ise-fb-qr svg{width:min(62cqw,36cqh)}
+ .ise-fb .ise-fb-qr span{font-size:3.6cqw}
+}
+@media print{.ise-fb::before{display:none}}
+.ise-fb-slide .ise-fb-hide{display:none!important}
+</style><div class="n nt tnotes ise-fb-hide">FINAL STEP: show the QR code. Students scan it, give honest feedback and press SEND. It is optional, but it helps the class.</div><template class="notes"><p>FINAL STEP: show the QR code. Students scan it, give honest feedback and press SEND. It is optional, but it helps the class.</p></template><div class="ise-fb"><div class="ise-fb-in"><div><p class="ise-fb-tag">Final step</p><h2>One more step to go!</h2><ol><li><b>1</b>Scan the QR code</li><li><b>2</b>Give feedback. Be honest!</li><li><b>3</b>Press SEND</li></ol><p class="ise-fb-note">Việc đánh giá là không bắt buộc. Tuy nhiên, nếu bạn có thể đánh giá cho thầy, điều đó sẽ giúp lớp học cải thiện tốt hơn, phù hợp hơn với tâm tư nguyện vọng của mọi người!</p></div><a class="ise-fb-qr" href="https://forms.gle/emBwrXCsozvFK2Zi7" target="_blank" rel="noopener"><svg viewBox="-2 -2 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code for the feedback form"><path fill="#1E201F" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM32 9h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM26 11h1v1h-1zM29 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM22 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM1 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM31 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM4 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM3 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM17 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM15 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM27 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1z"/></svg><span>forms.gle/emBwrXCsozvFK2Zi7 ↗</span></a></div></div></section><!-- /ise-feedback-slide -->
+
+</div>
+</div>
+
+<!-- Presenter chrome -->
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 19</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="notesBtn" aria-label="Toggle teacher notes">NOTES</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle">Notes</b><div id="notesText"></div><div class="help">← → or Space: slides · 1–9: reveal · T: timer · R: reset slide · N: notes · F: full screen</div></div>
+
+<script>
+var KEY={};
+/* ===========================================
+   STAGE SCALING: fit 1920×1080 to the window
+   =========================================== */
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){
+    var s=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')';
+  }
+  addEventListener('resize',fit);fit();
+})();
+
+/* ===========================================
+   HELPERS
+   =========================================== */
+function $(sel,root){return (root||document).querySelector(sel)}
+function $$(sel,root){return [].slice.call((root||document).querySelectorAll(sel))}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function norm(s){return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\bit's\b/g,'it is').replace(/\bdon't\b/g,'do not').replace(/[.,!?;:"]/g,'').replace(/\s+/g,' ').trim()}
+function get(path){return path.split('.').reduce(function(o,k){return o&&o[k]},KEY)}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function onReset(s,fn){s.addEventListener('deck-reset',fn)}
+/* ===========================================
+   HEAD DIAGRAM: top / sides / ends (+ bangs)
+   =========================================== */
+var HAIR='M110 300 C100 190 180 95 300 95 C420 95 500 190 490 300 L505 535 L95 535Z';
+var LABS={
+  top:{x:740,y:70,from:[740,102],to:[565,128]},
+  sides:{x:740,y:330,from:[740,362],to:[662,380]},
+  ends:{x:10,y:470,from:[240,502],to:[328,498]},
+  bangs:{x:10,y:150,from:[240,182],to:[410,210]}
+};
+var HID=0;
+function headSVG(bangs){
+  var id='hdH'+(++HID),z=bangs?'bangs':'top',h='<svg class="hd" viewBox="0 0 980 700" role="img" aria-label="A head with the top, sides and ends of the hair marked">';
+  h+='<defs><clipPath id="'+id+'"><path d="'+HAIR+'"/></clipPath></defs><g transform="translate(200 0)">';
+  h+='<path d="M20 700 Q40 590 160 575 L440 575 Q560 590 580 700Z" fill="#454847"/>';
+  h+='<path class="z" data-z="sides" d="'+HAIR+'"/>';
+  h+='<rect class="z" data-z="ends" x="90" y="440" width="420" height="100" clip-path="url(#'+id+')"/>';
+  h+='<g class="layers"><path d="M122 330 C142 380 150 420 138 470M146 300 C166 360 172 410 162 450"/><path d="M478 330 C458 380 450 420 462 470M454 300 C434 360 428 410 438 450"/></g>';
+  h+='<rect x="258" y="465" width="84" height="125" rx="22" fill="#E3AE8A"/>';
+  h+='<ellipse cx="300" cy="335" rx="122" ry="150" fill="#E8B592"/>';
+  h+='<path d="M236 318 Q256 304 276 314M324 314 Q344 304 364 318" fill="none" stroke="#1E201F" stroke-width="6" stroke-linecap="round"/>';
+  h+='<circle cx="256" cy="345" r="10" fill="#1E201F"/><circle cx="344" cy="345" r="10" fill="#1E201F"/>';
+  h+='<path d="M300 360 q-10 30 5 40" fill="none" stroke="#C99573" stroke-width="5" stroke-linecap="round"/>';
+  h+='<path d="M258 415 Q300 450 342 415" fill="none" stroke="#1E201F" stroke-width="6" stroke-linecap="round"/>';
+  h+='<path class="z" data-z="top" d="M128 250 C126 150 200 97 300 97 C400 97 474 150 472 250 C440 205 372 168 300 168 C228 168 160 205 128 250Z"/>';
+  h+='<path class="z" data-z="'+z+'" d="M128 250 C160 205 228 168 300 168 C372 168 440 205 472 250 C444 272 372 264 300 264 C228 264 156 272 128 250Z"/>';
+  h+='</g>';
+  Object.keys(LABS).forEach(function(k){
+    var L=LABS[k];
+    h+='<g class="lab off" data-l="'+k+'"><line x1="'+L.from[0]+'" y1="'+L.from[1]+'" x2="'+L.to[0]+'" y2="'+L.to[1]+'"/><rect x="'+L.x+'" y="'+L.y+'" width="230" height="64" rx="32"/><text x="'+(L.x+115)+'" y="'+(L.y+43)+'"></text></g>';
+  });
+  return h+'</svg>';
+}
+function setHead(svg,st,mode){
+  svg.dataset.mode=mode||'';
+  ['top','sides','ends','bangs'].forEach(function(k){
+    var s=st[k];
+    [].forEach.call(svg.querySelectorAll('[data-z='+k+']'),function(p){p.dataset.s=s?s[0]:''});
+    var g=svg.querySelector('.lab[data-l='+k+']');
+    if(!g)return;
+    g.classList.toggle('off',!s||!s[1]);
+    g.classList.remove('cut','keep');
+    if(s&&s[0])g.classList.add(s[0]);
+    g.querySelector('text').textContent=s&&s[1]||'';
+  });
+}
+function mountHead(name,bangs){
+  var host=document.querySelector('[data-head='+name+']');host.innerHTML=headSVG(bangs);return host.firstChild;
+}
+
+/* 1 · labels only */
+(function(){
+  var h=mountHead('s1');
+  setHead(h,{top:['','TOP'],sides:['','SIDES'],ends:['','ENDS']},'');
+})();
+
+/* 4 · tap an expression, see cut / keep */
+(function(){
+  var s=document.getElementById('s4'),h=mountHead('s4');
+  var ST={
+    trim:{top:['keep','KEEP'],sides:['keep','KEEP'],ends:['cut','CUT: ends']},
+    top:{top:['cut','CUT: a little'],sides:['keep','KEEP']},
+    layers:{top:['cut','CUT: layers'],sides:['cut','CUT: layers'],ends:['keep','KEEP'],_layers:1},
+    twocm:{ends:['cut','CUT: 2 cm']},
+    keep:{top:['cut','CUT'],sides:['keep','KEEP: same']}
+  };
+  var btns=$$('.xb',s);
+  function pick(b){
+    var on=!b.classList.contains('open');
+    btns.forEach(function(x){x.classList.remove('open')});
+    if(on)b.classList.add('open');
+    var d=on?ST[b.dataset.x]:{};
+    if(d._layers)h.setAttribute('data-layers','');else h.removeAttribute('data-layers');
+    setHead(h,d,'state');
+  }
+  btns.forEach(function(b){b.onclick=function(){pick(b)}});
+  setHead(h,{},'state');
+  onReset(s,function(){btns.forEach(function(x){x.classList.remove('open')});h.removeAttribute('data-layers');setHead(h,{},'state')});
+  addEventListener('keydown',function(e){
+    if(!s.classList.contains('active')||e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
+    if(/^[1-5]$/.test(e.key))pick(btns[+e.key-1]);
+  });
+})();
+
+/* 8 · exit check picture */
+(function(){
+  var h=mountHead('s8',true);
+  setHead(h,{ends:['cut','CUT: 1 cm'],bangs:['keep','KEEP: same']},'state');
+})();
+
+/* 3 · listen + glosses */
+(function(){
+  var s=document.getElementById('s3');
+  $('[data-do=listen]',s).onclick=function(){
+    speak($$('.typed .bub',s).map(function(b){return b.textContent}).join(' '));
+  };
+  var SK='<ellipse cx="100" cy="115" rx="44" ry="55" fill="#E8B592"/><circle cx="85" cy="114" r="4.5" fill="#1E201F"/><circle cx="115" cy="114" r="4.5" fill="#1E201F"/><path d="M87 142 Q100 152 113 142" fill="none" stroke="#1E201F" stroke-width="3.5" stroke-linecap="round"/>';
+  var BASE='<path d="M30 220 Q40 188 100 182 Q160 188 170 220Z" fill="#454847"/>';
+  var FR='<path d="M56 100 C54 55 80 38 100 38 C120 38 146 55 144 100 C130 80 115 72 100 72 C85 72 70 80 56 100Z" fill="#3B2A20"/>';
+  var G={
+    chop:{w:'big chop',d:'cutting your hair very short',svg:'<svg viewBox="0 0 200 220">'+BASE+'<path d="M54 120 C46 55 76 34 100 34 C124 34 154 55 146 120Z" fill="#3B2A20"/>'+SK+FR+'</svg>'},
+    bob:{w:'chin-length bob',d:'a short cut: the hair ends at your chin',svg:'<svg viewBox="0 0 200 220">'+BASE+'<path d="M46 172 C38 62 70 30 100 30 C130 30 162 62 154 172Z" fill="#3B2A20"/>'+SK+FR+'</svg>'},
+    hl:{w:'highlights',d:'lighter stripes of colour in your hair',svg:'<svg viewBox="0 0 200 220">'+BASE+'<path d="M44 200 C34 62 70 30 100 30 C130 30 166 62 156 200Z" fill="#3B2A20"/>'+SK+FR+'<g fill="none" stroke="#F6CC16" stroke-width="8" stroke-linecap="round"><path d="M64 58 C52 110 54 160 58 194"/><path d="M82 44 C70 100 72 150 74 186" stroke-width="6"/><path d="M142 58 C150 110 148 160 144 194"/><path d="M122 44 C132 100 130 150 128 186" stroke-width="6"/></g></svg>'}
+  };
+  var box=$('[data-gbox]',s);
+  function show(k){
+    var g=G[k];box.innerHTML=g.svg;
+    var t=el('span');t.append(el('b',null,g.w),document.createTextNode(g.d));box.append(t);
+  }
+  $$('[data-g]',s).forEach(function(b){b.onclick=function(){show(b.dataset.g)}});
+  onReset(s,function(){box.innerHTML='<span style="color:var(--gray-500)">Tap a word. Teacher-created pictures.</span>'});
+})();
+
+KEY.cues=[
+  'I just want a trim.',
+  'Take a little off the top.',
+  'I want to get some layers.',
+  'Could you take off just two centimeters, please?'
+];
+
+/* ===========================================
+   DECK ENGINE: navigation, reveals, timers, notes
+   =========================================== */
+(function(){
+  var slides=$$('.slide'),cur=0;
+  var count=$('#count'),progress=$('#progress');
+  var notes=$('#notes'),notesText=$('#notesText'),notesTitle=$('#notesTitle');
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    slides[cur].classList.remove('active','visible');
+    cur=i;
+    var s=slides[cur];
+    s.classList.add('active');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){s.classList.add('visible')})});
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    notesTitle.textContent=(cur+1)+' · '+(s.dataset.label||'');
+    notesText.textContent=s.dataset.notes||'';
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+
+  /* Reveal toggles: any .tap; .tap[data-key] fills its answer from KEY */
+  function toggle(el,force){
+    var open=typeof force==='boolean'?force:!el.classList.contains('open');
+    el.classList.toggle('open',open);
+    el.setAttribute('aria-pressed',open);
+    if(el.dataset.key){var a=$('.a',el)||el;a.textContent=open?get(el.dataset.key):''}
+  }
+  $$('.tap').forEach(function(el){
+    el.setAttribute('aria-pressed','false');
+    el.addEventListener('click',function(){toggle(el)});
+  });
+
+  /* Timers */
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  $$('.timer').forEach(function(t){
+    t.label=t.querySelector('span');
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){
+        t.left--;t.label.textContent=fmt(t.left);
+        if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done')}
+      },1000);
+    };
+    t.reset();
+    t.addEventListener('click',t.toggle);
+  });
+
+  function resetSlide(s){
+    $$('.tap',s).forEach(function(el){toggle(el,false)});
+    $$('.timer',s).forEach(function(t){t.reset()});
+    s.dispatchEvent(new Event('deck-reset'));
+  }
+
+  /* Keyboard (ignored while typing in an answer box; Esc leaves the box) */
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){if(e.key==='Escape')e.target.blur();return}
+    var k=e.key,s=slides[cur];
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=$$('.tap',s)[+k-1];if(t)toggle(t)}
+    else if(k==='r'||k==='R')resetSlide(s);
+    else if(k==='t'||k==='T'){var tm=$('.timer',s);if(tm)tm.toggle()}
+    else if(k==='n'||k==='N')notes.hidden=!notes.hidden;
+    else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  });
+
+  $('#prev').onclick=function(){show(cur-1)};
+  $('#next').onclick=function(){show(cur+1)};
+  $('#notesBtn').onclick=function(){notes.hidden=!notes.hidden};
+
+  /* Swipe (ignored when the swipe starts on a control) */
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,input,a,.passage')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+
+  var controls=$('#controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);wake();
+
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(start>0?start-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>

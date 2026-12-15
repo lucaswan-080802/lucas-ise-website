@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opinion Paragraphs 3 — Free University for All</title>
+<!-- SOURCE FILE. Edit this, then run: perl _build/build.pl  (inlines the images in _build/assets into ../index.html) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   ISE TOKENS
+   =========================================== */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+  /* Icons: simple line drawings used as masks (no downloads, work offline) */
+  --i-timer:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l2.5 2M9 2.5h6'/></svg>");
+  --i-sound:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9v6h4l5 4V5L8 9z'/><path d='M16.5 9a4 4 0 0 1 0 6M19.5 6a8 8 0 0 1 0 12'/></svg>");
+  --i-eye:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/></svg>");
+  --i-shuffle:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3'/></svg>");
+  --i-check:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7'/></svg>");
+  --i-x:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'><path d='M6 6l12 12M18 6L6 18'/></svg>");
+  --i-mark:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 20h8M14.5 3.5l6 6-9 9H5.5v-6z'/></svg>");
+  --i-retry:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5'/></svg>");
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .deck-controls,.progress,.notes{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ===========================================
+   ISE CLASSROOM: SHARED COMPONENTS (1920×1080)
+   =========================================== */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.35)}
+.fr{position:absolute;inset:0;padding:60px 110px 64px;display:flex;flex-direction:column;gap:28px}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.t{font-size:84px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:16px}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:44px;line-height:1.35;color:var(--gray-700)}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:36px;box-shadow:var(--shadow-card)}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--ise-yellow);display:grid;place-items:center;font-size:44px;font-weight:800;flex:none}
+.disc.sm{width:60px;height:60px;font-size:30px}
+.band{background:var(--ise-yellow);border-radius:30px;font-size:44px;font-weight:600;padding:28px 44px;line-height:1.25}
+.pill{display:inline-block;font-size:36px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:12px 32px}
+.hl{background:var(--ise-yellow);padding:0 .2em;border-radius:.2em}
+.ic{display:inline-block;flex:none;width:44px;height:44px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none;right:70px;top:36px;height:170px}
+.logo-sm{position:absolute;right:70px;bottom:44px;height:70px}
+.grow{flex:1;min-height:0}
+
+/* Entrance: modest rise + stagger */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+
+.lift{transition:transform .12s var(--ease-out),box-shadow .2s var(--ease-out)}
+.lift:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(30,32,31,.16)}
+.lift:active{transform:scale(.98)}
+
+/* Buttons (teacher controls on the slide) */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:14px 32px;transition:background .2s,border-color .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn .ic{width:34px;height:34px}
+.btn.dark{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.yel,.btn.open{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.btn.sm{font-size:24px;padding:10px 22px}
+.note{font-size:24px;font-weight:600;color:var(--gray-500)}
+
+/* Flip card: front ↔ back, cross-fade */
+.flip{position:relative;border-radius:36px;box-shadow:0 14px 30px rgba(30,32,31,.12)}
+.flip .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 50px;text-align:center;transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.flip .back{opacity:0;transform:translateY(16px);pointer-events:none}
+.flip.open .front,.flip.peek .front{opacity:0;transform:translateY(-16px)}
+.flip.open .back,.flip.peek .back{opacity:1;transform:none}
+.num-hint{position:absolute;top:20px;right:26px;font-size:22px;font-weight:800;opacity:.35}
+
+/* Reveal blank: empty until tapped (answers live in KEY, in the script) */
+.gap{display:inline-block;min-width:180px;min-height:1.2em;padding:0 14px;border-bottom:6px solid var(--gray-900);text-align:center;color:var(--yellow-700);border-radius:6px 6px 0 0;line-height:1.15;vertical-align:bottom}
+.gap:hover{background:var(--yellow-100)}
+
+/* Timer pill: tap (or T) to start/pause; R resets */
+.timer{display:inline-flex;align-items:center;gap:16px;font-size:44px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:14px 36px 14px 28px;font-variant-numeric:tabular-nums;transition:background .2s}
+.timer .ic{width:44px;height:44px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+
+/* Choice chips: instant right / wrong */
+.ch{display:inline-flex;align-items:center;font-size:28px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:10px 26px;transition:background .2s,border-color .2s}
+.ch:hover{border-color:var(--gray-500)}
+.ch.ok{background:var(--green-50);border-color:var(--green);color:#1f6b3a}
+.ch.no{background:var(--red-50);border-color:var(--red);color:#9d2f25}
+.chs{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Typed answers (teacher or student types; Check compares with KEY) */
+.inp{font:inherit;font-weight:700;color:var(--gray-900);background:var(--yellow-50);border:0;border-bottom:5px solid var(--gray-900);border-radius:8px 8px 0 0;padding:2px 14px;width:260px;transition:background .2s,border-color .2s}
+.inp.ok{background:var(--green-50);border-color:var(--green)}
+.inp.no{background:var(--red-50);border-color:var(--red)}
+.inp:disabled{background:none;font-style:italic;color:var(--gray-600);border-color:var(--gray-200)}
+.fix{font-weight:700;color:var(--green)}
+
+/* Q + revealed answer card (tap, or keys 1–9) */
+.qa{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 24px;width:100%}
+.qa .q{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:700;line-height:1.25}
+.qa .a{font-size:26px;font-weight:600;color:var(--yellow-700);min-height:1.3em;padding-left:78px;line-height:1.3}
+.qa:not(.open) .a::before{content:"Tap to reveal";color:var(--gray-200);font-weight:600}
+
+
+/* ===========================================
+   OPINION PARAGRAPHS 3: THIS DECK ONLY
+   =========================================== */
+a{color:inherit;text-decoration-thickness:3px;text-underline-offset:5px}
+.t.sm{font-size:64px}
+.t.xs{font-size:58px}
+.cols{display:grid;gap:36px;flex:1;min-height:0}
+.small-cap{font-size:26px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.src{font-size:26px;font-weight:600;color:var(--gray-600)}
+
+/* Slide 1: sort */
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.pn-box{display:flex;align-items:center;justify-content:center;gap:28px;border-radius:30px;height:118px;border:4px solid}
+.pn-box b{font-size:64px;font-weight:800;letter-spacing:.04em}
+.pn-sym{font-size:100px;font-weight:800;line-height:1;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;color:#fff;padding-bottom:10px}
+.pn-box.pos{background:var(--green-50);border-color:var(--green);color:#1f6b3a}
+.pn-box.pos .pn-sym{background:var(--green)}
+.pn-box.neg{background:var(--red-50);border-color:var(--red);color:#9d2f25}
+.pn-box.neg .pn-sym{background:var(--red)}
+.rnd{font-size:38px;font-weight:600;line-height:1.3;color:var(--gray-700)}
+.rnd b{color:var(--gray-900);font-weight:800}
+.sorts{display:grid;gap:22px}
+.sorts.four{grid-template-columns:repeat(4,1fr)}
+.sorts.three{grid-template-columns:repeat(3,1fr)}
+.sc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px 20px;min-height:132px;font-size:40px;font-weight:700;line-height:1.15;transition:background .25s,border-color .25s,transform .12s}
+.sc:active{transform:scale(.98)}
+.sc .bd{font-size:30px;font-weight:800;border-radius:999px;padding:2px 22px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.sc .bd.p{background:var(--green);color:#fff}
+.sc .bd.n{background:var(--red);color:#fff}
+.sc.open .bd{opacity:1;transform:none}
+.sc.open.p{background:var(--green-50);border-color:var(--green)}
+.sc.open.n{background:var(--red-50);border-color:var(--red)}
+.sc.q{font-size:34px}
+.topic{display:flex;align-items:center;justify-content:center;gap:24px;width:100%;border-radius:30px;border:4px dashed var(--gray-200);padding:22px 40px;min-height:112px;font-size:54px;font-weight:800;letter-spacing:.02em;text-align:center;transition:background .25s,border-color .25s}
+.topic .hint{font-size:36px;font-weight:700;color:var(--gray-500);letter-spacing:0}
+.topic .a{display:none}
+.topic.open{background:var(--ise-yellow);border:4px solid var(--ise-yellow)}
+.topic.open .hint{display:none}
+.topic.open .a{display:block}
+
+/* Slide 2: school-to-university visual + reading */
+.ctx{display:grid;grid-template-columns:1fr 150px 1fr;align-items:stretch;gap:0}
+.ctx-box{padding:20px 34px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.ctx-lab{align-self:flex-start;font-size:26px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 20px}
+.ctx-box.school{border:4px solid var(--green);background:var(--green-50)}
+.school .ctx-lab{background:var(--green);color:#fff}
+.ctx-box.uni{border:4px dashed var(--gray-600);background:#fff}
+.uni .ctx-lab{background:var(--gray-900);color:#fff}
+.ladder{display:flex;align-items:center;gap:14px;font-size:38px;font-weight:800}
+.ladder i{flex:1;height:14px;border-radius:7px;background:var(--green);position:relative;min-width:80px}
+.ladder i::after{content:"";position:absolute;right:-6px;top:-8px;border-left:22px solid var(--green);border-top:15px solid transparent;border-bottom:15px solid transparent}
+.ctx-box p{font-size:32px;font-weight:700;line-height:1.25}
+.ctx-box .big{font-size:44px;font-weight:800;line-height:1.1}
+.ctx-arrow{display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--gray-600);text-align:center;line-height:1.2}
+.ctx-arrow b{font-size:80px;line-height:.8;color:var(--gray-900);display:block}
+.passage2{padding:30px 40px;display:flex;flex-direction:column;gap:14px}
+.passage2 p{font-size:36px;line-height:1.45;font-weight:500}
+.kq{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 26px;width:100%}
+.kq.row{padding:10px 26px}
+.kq .q{display:flex;align-items:flex-start;gap:18px;font-size:30px;font-weight:700;line-height:1.25}
+.kq .q .disc{margin-top:-4px}
+.kq .a{font-size:30px;font-weight:700;color:var(--yellow-700);padding-left:78px;line-height:1.3}
+.kq .hint{font-size:26px;font-weight:600;color:var(--gray-500);padding-left:78px}
+.kq .a{display:none}
+.kq.open .a{display:block}.kq.open .hint{display:none}
+.kq.row{flex-direction:row;align-items:center;gap:22px}
+.kq.row .a,.kq.row .hint{padding-left:0}
+.kq.row .a{flex:1}.kq.row .hint{flex:1}
+
+/* Slide 3: word associations */
+.assoc{display:flex;flex-direction:column;gap:12px}
+.arow{display:flex;align-items:center;gap:16px;padding:12px 24px;min-height:104px}
+.arow .n{font-size:34px;font-weight:700;color:var(--gray-600);width:40px;flex:none}
+.arow .w{font-size:44px;font-weight:800;width:255px;flex:none}
+.arow .ch{font-size:34px;padding:8px 24px}
+.arow .sl{font-size:34px;color:var(--gray-500);font-weight:600}
+.chs.big{gap:12px;flex-wrap:nowrap}
+.mm{display:grid;grid-template-columns:1fr 1fr;gap:20px 26px}
+.mm .pill{text-align:center;font-size:36px;padding:14px 20px}
+.mm .v{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.mm .o{background:var(--yellow-50);border-color:var(--yellow-100)}
+.model{display:none;flex-direction:column;gap:6px;font-size:36px;font-weight:700;line-height:1.3}
+.model b{background:var(--ise-yellow);border-radius:.2em;padding:0 .2em;font-weight:800}
+.s3:has(.rv-btn.open) .model{display:flex}
+.s3:has(.rv-btn.open) .mm{display:none}
+
+/* Slide 4: two states + handout */
+.seg{display:flex;gap:12px;margin-left:auto}
+.seg .btn{font-size:26px;padding:10px 24px}
+.seg .btn.on{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.view{display:none}
+.view.on{display:grid}
+.view[data-v="2"].on{display:flex}
+.v1{grid-template-columns:1fr 520px;gap:40px;flex:1;min-height:0}
+.instr{padding:22px 34px;display:flex;flex-direction:column;gap:10px}
+.instr h3{font-size:32px;font-weight:800;line-height:1.28}
+.instr p{font-size:32px;font-weight:600;line-height:1.35;color:var(--gray-700)}
+.lab{display:inline-block;font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--gray-900);color:#fff;border-radius:10px;padding:3px 14px;margin-right:10px;vertical-align:middle}
+.hand{position:relative;padding:12px;align-self:start;overflow:hidden;display:block;cursor:zoom-in;width:100%}
+.hand img{display:block;width:100%;height:auto;border-radius:20px}
+.hand .zhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gray-900);color:#fff;font-size:26px;font-weight:700;border-radius:999px;padding:8px 26px;white-space:nowrap}
+.zoom{position:absolute;inset:0;z-index:30;background:rgba(30,32,31,.94);display:none;place-items:center;cursor:zoom-out}
+.zoom.on{display:grid}
+.zwin{position:relative;width:844px;height:1002px;overflow:hidden;border-radius:26px;background:#fff}
+.zwin img{position:absolute;left:-95px;top:-95px;width:1077px;max-width:none;max-height:none}
+.zclose{position:absolute;right:60px;top:44px;font-size:30px;font-weight:700;color:#fff;border:3px solid #fff;border-radius:999px;padding:8px 28px}
+.t2rows{display:flex;flex-direction:column;gap:18px}
+.t2{display:flex;align-items:center;gap:30px;padding:22px 36px;width:100%}
+.t2 .s{font-size:42px;font-weight:600;line-height:1.3;flex:1}
+.t2 .s .gap{min-width:300px}
+.t2 .s .gap::before{content:""}
+.t2.open .gap::before{content:attr(data-a)}
+.t2 .why{font-size:30px;font-weight:700;color:var(--gray-500);width:330px;flex:none;line-height:1.25;opacity:0;transition:opacity .25s}
+.t2.open .why{opacity:1;color:var(--yellow-700)}
+.t2 .hintr{font-size:26px;font-weight:600;color:var(--gray-500);width:330px;flex:none}
+.t2.open .hintr{display:none}
+.t2 .s i{font-style:normal;font-weight:700;color:var(--gray-500)}
+
+/* Slide 5: plan */
+.plan{display:flex;flex-direction:column;gap:12px}
+.prow{display:flex;align-items:center;gap:24px;padding:8px 30px 8px 20px;min-height:84px;font-size:40px;font-weight:700}
+.prow.opt{border:4px dashed var(--gray-200);box-shadow:none;background:var(--yellow-50);font-size:36px}
+.posn{padding:22px 32px;display:flex;flex-direction:column;gap:12px}
+.posn .pill{font-size:34px;padding:8px 28px;text-align:center;transition:background .2s,border-color .2s}
+.posn .pill.on{background:var(--ise-yellow);border-color:var(--ise-yellow);font-weight:800}
+.panel{display:none;padding:18px 30px;flex-direction:column;gap:6px;font-size:32px;font-weight:600;line-height:1.35}
+.panel b{font-weight:800}
+.s5:has(.b-chunk.open) .p-chunk{display:flex}
+.s5:has(.b-model.open) .p-model{display:flex}
+.kw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:30px;font-weight:700}
+.kw span.pill{font-size:28px;padding:5px 18px;background:var(--yellow-50);border-color:var(--yellow-100)}
+.kw i{font-style:normal;font-weight:800;color:var(--gray-500)}
+
+/* Slide 6 + 7: writing and revision */
+.bul{display:flex;flex-direction:column;gap:8px;font-size:38px;font-weight:600;line-height:1.28}
+.bul li{list-style:none;display:flex;gap:22px;align-items:flex-start}
+.bul li::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--ise-yellow);border:3px solid var(--gray-900);flex:none;margin-top:16px}
+.bank{padding:14px 34px;display:flex;flex-direction:column;gap:10px}
+.bank .chs{gap:14px}
+.bank .pill{font-size:32px;padding:7px 24px;background:var(--yellow-50);border-color:var(--yellow-100)}
+.tbox{padding:24px 34px;display:flex;flex-direction:column;gap:20px;align-items:center}
+.tbox .timer{font-size:92px;padding:22px 52px 22px 40px}
+.tbox .timer .ic{width:76px;height:76px}
+.tbox .actions{justify-content:center}
+.tbox .btn.sm{font-size:26px}
+.bigcheck{display:flex;flex-direction:column;gap:14px}
+.bigcheck label{display:flex;align-items:center;gap:26px;padding:20px 34px;font-size:44px;font-weight:700;line-height:1.25;cursor:pointer}
+.bigcheck input{width:52px;height:52px;flex:none;accent-color:var(--green)}
+.step2{display:flex;align-items:center;gap:22px;font-size:42px;font-weight:600;line-height:1.3}
+.notes{max-width:780px}
+@media print{.view{display:grid!important}.view[data-v="2"]{display:flex!important}.zoom{display:none!important}}
+/* ===========================================
+   PRESENTER CHROME (outside the slide)
+   =========================================== */
+.deck-controls{display:flex;align-items:center;gap:10px;background:rgba(30,32,31,.88);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center}
+.deck-controls button:hover{background:rgba(255,255,255,.14)}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{width:auto;padding:0 14px;border-radius:999px;font-size:14px;letter-spacing:.06em}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.notes{position:fixed;left:20px;bottom:76px;max-width:600px;max-height:70vh;overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:17px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002}
+.notes b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);margin-bottom:6px}
+.help{font-size:13px;color:var(--gray-500);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<!-- ===================== 01 · POSITIVE OR NEGATIVE? ===================== -->
+<section class="slide" id="s1" data-label="Positive or Negative?" data-notes="0–7 min. Put + and − signs on opposite sides of the board. Model with “save money”: “Point to positive.” Read Round 1 cards in random order; all learners point, hold up +/− cards, or place slips while seated. Make up to five pairs and give each pair one set. One point per correct match; no elimination. Key: save money ↔ cost a lot of money; create more jobs ↔ lose jobs. Round 2 key: cost = negative; education level and jobs = positive in the textbook brainstorm. Check every learner with one simultaneous point, then elicit a reason from two pairs. Ask “What policy could these ideas be about?” Treat the jobs card as an argument to test. Source for Round 2: ISE, Developing Ideas for an Opinion Paragraph, screenshot 08.04.48. Round 1 is teacher-created. The sort supplies a benefit and a cost to look for in the reading. ON SLIDE: click a card (or keys 1–7) to show its sign; click the last bar (key 8) to reveal the topic.">
+  <div class="fr" style="gap:20px">
+    <div class="rv d1"><span class="tag">Warm-up</span><h2 class="t">Positive or <em>Negative?</em></h2></div>
+    <div class="pn rv d2">
+      <div class="pn-box pos"><span class="pn-sym">+</span><b>POSITIVE</b></div>
+      <div class="pn-box neg"><span class="pn-sym">−</span><b>NEGATIVE</b></div>
+    </div>
+    <p class="rnd rv d3"><b>Round 1 •</b> Point to positive or negative. Then match a positive card with a negative card.</p>
+    <div class="sorts four rv d3">
+      <button class="card sc tap p">save money<span class="bd p">+ positive</span></button>
+      <button class="card sc tap n">cost a lot of money<span class="bd n">− negative</span></button>
+      <button class="card sc tap p">create more jobs<span class="bd p">+ positive</span></button>
+      <button class="card sc tap n">lose jobs<span class="bd n">− negative</span></button>
+    </div>
+    <p class="rnd rv d4"><b>Round 2 •</b> Sort the textbook ideas. Then guess the topic.</p>
+    <div class="sorts three rv d4">
+      <button class="card sc q tap n">“costs a lot of money”<span class="bd n">− negative</span></button>
+      <button class="card sc q tap p">“raises the education level of all people”<span class="bd p">+ positive</span></button>
+      <button class="card sc q tap p">“creates more jobs”<span class="bd p">+ positive</span></button>
+    </div>
+    <button class="topic tap rv d5"><span class="hint">Guess the topic&nbsp;&nbsp;?</span><span class="a">FREE COLLEGE OR UNIVERSITY CLASSES</span></button>
+  </div>
+</section>
+
+<!-- ===================== 02 · VIETNAM’S SCHOOL POLICY ===================== -->
+<section class="slide" id="s2" data-label="Vietnam’s school policy and our university question" data-notes="7–16 min. Project the reading card with the source credit. Give 1 minute to underline the levels and circle who pays; 2 minutes to compare in pairs; then reveal: preschool through high school; families could pay less in tuition; the government funds the waiver. Ask “Does the school policy in this text include university?” (No.) “Would free tuition automatically cover rent?” (No.) Each student gives a 15-second first reaction to Q3, starting “I think … because …”. Accept any stance. Clarify that “for all” in this lesson means all admitted students at public universities. The policy example gives students a mechanism to apply to university: families pay less tuition and public funding covers the cost. ON SLIDE: the two labelled boxes show the real school policy (left) and our hypothetical university question (right). Click Q1 and Q2 (keys 1–2) to reveal the key; Q3 has no key. Source: VietNamNet, teacher-written summary (link on slide).">
+  <div class="fr" style="gap:20px">
+    <div class="rv d1"><span class="tag">Reading</span><h2 class="t xs">Vietnam’s school policy and our <em>university</em> question</h2></div>
+    <div class="ctx rv d2">
+      <div class="card ctx-box school">
+        <span class="ctx-lab">School · real policy</span>
+        <div class="ladder"><span>Preschool</span><i></i><span>High school</span></div>
+        <p>✔ Tuition waiver for public schools from 2025–2026</p>
+      </div>
+      <div class="ctx-arrow"><span><b>→</b>our next<br>question</span></div>
+      <div class="card ctx-box uni" style="box-shadow:none">
+        <span class="ctx-lab">University · our question</span>
+        <div class="big">Public universities</div>
+        <p>? Tuition-free for all admitted students — not a policy yet</p>
+      </div>
+    </div>
+    <div class="cols rv d3" style="grid-template-columns:1fr 690px;gap:32px">
+      <div class="card passage2">
+        <p class="lead" style="font-size:36px;font-weight:800;color:var(--gray-900)">Read for scope, benefit and cost.</p>
+        <p>In Vietnam, public-school students from preschool through high school became eligible for tuition waivers from the 2025–2026 school year. The policy aims to reduce families’ financial burden and improve access to education. The government needs to fund the waivers.</p>
+        <p class="src">Source: <a href="https://vietnamnet.vn/en/tuition-free-policy-a-turning-point-for-vietnam-s-education-system-2475010.html" target="_blank" rel="noopener">VietNamNet</a> • teacher-written summary</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <button class="card kq tap"><span class="q"><span class="disc sm">1</span>Which levels does the public-school waiver cover?</span><span class="hint">Tap to reveal</span><span class="a">Preschool through high school.</span></button>
+        <button class="card kq tap"><span class="q"><span class="disc sm">2</span>What could families gain? Who funds the waiver?</span><span class="hint">Tap to reveal</span><span class="a">Families could pay less in tuition. The government funds the waiver.</span></button>
+        <div class="band" style="font-size:34px;padding:20px 30px;border-radius:30px;flex:1;display:flex;align-items:center;gap:20px"><span class="disc sm" style="background:#fff">3</span><span>Should Vietnam make public university tuition-free for all admitted students?</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 · WORD ASSOCIATIONS ===================== -->
+<section class="slide s3" id="s3" data-label="Word associations and useful phrases" data-notes="16–25 min. Students work alone for 2 minutes, then compare and explain one match. Reveal owe, get, job, suggest. Drill the silent b in debt and stress in obTAIN and proPOSE. Ask “If I owe money, am I in debt?” (Yes.) “If I propose a policy, is it already in effect?” (No.) Reveal model matches: obtain a university degree, propose a policy, reduce student debt, increase public spending. Accept other meaningful combinations if explained. Model “Free tuition could reduce student debt.” Learners choose one chunk and say their own idea. Source: ISE screenshot 08.04.54, Activity 15 selected original items. Chunk use supplies ideas and language for forming accurate sentences. ON SLIDE: tap an Activity 15 option for instant ✔/✘; the button under the right-hand card (key 1) reveals the model matches.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Vocabulary</span><h2 class="t sm">Word associations and <em>useful phrases</em></h2></div>
+    <div class="cols rv d2" style="grid-template-columns:1fr 1fr">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <p class="rnd" style="font-size:34px"><b>ISE Activity 15 •</b> Circle the word or phrase that is more closely related to the bold word on the left.</p>
+        <div class="assoc">
+          <div class="card arow"><span class="n">3.</span><span class="w">debt</span><span class="chs big"><button class="ch" data-ok="1">owe</button><span class="sl">/</span><button class="ch">wish</button></span></div>
+          <div class="card arow"><span class="n">6.</span><span class="w">obtain</span><span class="chs big"><button class="ch" data-ok="1">get</button><span class="sl">/</span><button class="ch">not get</button></span></div>
+          <div class="card arow"><span class="n">7.</span><span class="w">occupation</span><span class="chs big"><button class="ch" data-ok="1">job</button><span class="sl">/</span><button class="ch">owner</button></span></div>
+          <div class="card arow"><span class="n">9.</span><span class="w">propose</span><span class="chs big"><button class="ch" data-ok="1">suggest</button><span class="sl">/</span><button class="ch">wonder</button></span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <p class="rnd" style="font-size:34px"><b><span class="lab">Teacher-created</span>Match and use.</b></p>
+        <div class="card" style="padding:26px 30px;display:flex;flex-direction:column;gap:20px">
+          <div class="mm">
+            <span class="pill v">obtain</span><span class="pill o">student debt</span>
+            <span class="pill v">propose</span><span class="pill o">a university degree</span>
+            <span class="pill v">reduce</span><span class="pill o">public spending</span>
+            <span class="pill v">increase</span><span class="pill o">a policy</span>
+          </div>
+          <div class="model"><span><b>obtain</b> a university degree</span><span><b>propose</b> a policy</span><span><b>reduce</b> student debt</span><span><b>increase</b> public spending</span></div>
+        </div>
+        <div class="actions"><button class="btn tap rv-btn"><i class="ic" style="--m:var(--i-eye)"></i>Model matches</button></div>
+      </div>
+    </div>
+    <div class="band rv d3">Tell your partner one possible benefit or one concern.</div>
+  </div>
+</section>
+
+<!-- ===================== 04 · WORD FORMS ===================== -->
+<section class="slide" id="s4" data-label="Choose the word form from its sentence job" data-notes="25–38 min. Use the original screenshot 08.04.43 as a student handout or insert the original image; retain its US context and verbatim wording. Give 4 minutes to scan and do selected gaps, then pairs underline a clue before revealing: 1 education (noun after university), 3 crowded (adjective after too), 6 requirement (singular noun after a), 9 proposal (noun after this in context). The model discusses the United States and opposes the proposal. Present its claims as the author’s arguments. Allow 3 minutes for the transfer items, then reveal benefit (verb after could), beneficial (adjective after could be), proposal (noun after this), financial (adjective before support). Note both benefit students and be beneficial to students. If several learners miss a form, box could, be, this and support and have them redo that item before planning. The transfer sentences give students accurate patterns for their own position. ON SLIDE: two states. Task 1 (buttons top right) shows the instructions and the original Activity 12 image, unaltered; click the image to zoom into the paragraph. Task 2 holds the teacher-created sentences: click a row to reveal the word and its clue.">
+  <div class="fr" style="gap:20px">
+    <div class="rv d1"><div style="display:flex;align-items:center;gap:30px"><span class="tag">Word forms</span><div class="seg"><button class="btn on" data-view="1">1 · ISE Activity 12</button><button class="btn" data-view="2">2 · Teacher-created</button></div></div><h2 class="t sm">Choose the word form from its <em>sentence job</em></h2></div>
+
+    <div class="view v1 on rv d2" data-v="1">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card instr">
+          <h3>1. ISE Activity 12 • Complete the paragraph with the correct form of the word in parentheses.</h3>
+          <p>Use the original handout, Paragraph 8.4 “Free University for All.” Do gaps 1, 3, 6 and 9. Next to each, write the part of speech. Whose policy is the paragraph discussing?</p>
+        </div>
+        <button class="card kq row tap"><span class="q"><span class="disc sm">1</span>Gap 1</span><span class="hint">Tap to reveal</span><span class="a">education · noun (after “university”)</span></button>
+        <button class="card kq row tap"><span class="q"><span class="disc sm">3</span>Gap 3</span><span class="hint">Tap to reveal</span><span class="a">crowded · adjective (after “too”)</span></button>
+        <button class="card kq row tap"><span class="q"><span class="disc sm">6</span>Gap 6</span><span class="hint">Tap to reveal</span><span class="a">requirement · noun (after “a”)</span></button>
+        <button class="card kq row tap"><span class="q"><span class="disc sm">9</span>Gap 9</span><span class="hint">Tap to reveal</span><span class="a">proposal · noun (after “this”)</span></button>
+        <button class="card kq row tap"><span class="q"><span class="disc sm" style="font-size:24px">?</span>Whose policy?</span><span class="hint">Tap to reveal</span><span class="a">The United States’ — the author opposes it</span></button>
+      </div>
+      <button class="card hand" id="handBtn" aria-label="Zoom into the original Activity 12 handout"><img src="@@assets/activity-12-original.png@@" alt="ISE Activity 12, Using correct word forms: Paragraph 8.4 Free University for All"><span class="zhint">Tap to zoom</span></button>
+    </div>
+
+    <div class="view rv d2" data-v="2" style="flex-direction:column;gap:18px">
+      <p class="rnd" style="font-size:40px"><b><span class="lab">Teacher-created</span>2. Complete the sentences.</b></p>
+      <div class="t2rows">
+        <button class="card t2 tap"><span class="disc sm">a</span><span class="s">The plan could <span class="gap" data-a="benefit"></span> students from low-income families. <i>(benefit)</i></span><span class="hintr">Tap to reveal</span><span class="why">verb · after “could”</span></button>
+        <button class="card t2 tap"><span class="disc sm">b</span><span class="s">Free tuition could be <span class="gap" data-a="beneficial"></span> to students from low-income families. <i>(benefit)</i></span><span class="hintr">Tap to reveal</span><span class="why">adjective · after “could be”</span></button>
+        <button class="card t2 tap"><span class="disc sm">c</span><span class="s">This <span class="gap" data-a="proposal"></span> could reduce student debt. <i>(propose)</i></span><span class="hintr">Tap to reveal</span><span class="why">noun · after “this”</span></button>
+        <button class="card t2 tap"><span class="disc sm">d</span><span class="s">Universities would need more <span class="gap" data-a="financial"></span> support. <i>(finance)</i></span><span class="hintr">Tap to reveal</span><span class="why">adjective · before “support”</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="zoom" id="zoom"><div class="zwin"><img src="@@assets/activity-12-original.png@@" alt="Close-up of ISE Activity 12 and Paragraph 8.4"></div><span class="zclose">Close ✕</span></div>
+</section>
+
+<!-- ===================== 05 · PLAN ===================== -->
+<section class="slide s5" id="s5" data-label="Plan your opinion paragraph" data-notes="38–44 min. Model keywords only: yes with conditions → access → student who might delay enrolling → funding → phase in. In pairs each learner rehearses their position and reason for 30 seconds. Partner asks “Why?” or “Who pays?” Check each learner has a position and one explanation. Support stems: “I think Vietnam should …”; “This could … because …”; “For example, …”; “However, …”; “Overall, …”. For a sixth sentence place the response to a concern before the final judgment. Show the chunk bank for support. Each learner now has a sequence for independent writing. ON SLIDE: click a position to highlight it; “Model keywords” (key 1) and “Chunk bank” (key 2) open panels on the right.">
+  <div class="fr" style="gap:20px">
+    <div class="rv d1"><span class="tag">Plan</span><h2 class="t">Plan your <em>opinion paragraph</em></h2></div>
+    <div class="band rv d2" style="font-size:38px;padding:20px 40px">Should Vietnam make public university tuition-free for all admitted students?</div>
+    <div class="cols rv d3" style="grid-template-columns:1fr 800px;gap:36px">
+      <div>
+        <p class="rnd" style="margin-bottom:14px"><b>Plan in keywords.</b></p>
+        <div class="plan">
+          <div class="card prow"><span class="disc sm">1</span>Position</div>
+          <div class="card prow"><span class="disc sm">2</span>Main reason</div>
+          <div class="card prow"><span class="disc sm">3</span>Example or explanation</div>
+          <div class="card prow"><span class="disc sm">4</span>Concern or second reason</div>
+          <div class="card prow"><span class="disc sm">5</span>Final judgment</div>
+          <div class="card prow opt"><span class="disc sm" style="background:#fff;border:3px dashed var(--gray-500)">6</span>Optional sixth sentence • Respond to a concern.</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card posn">
+          <p class="small-cap" style="font-size:28px">Choose your position •</p>
+          <button class="pill">Yes</button><button class="pill">No</button><button class="pill">Only under certain conditions</button>
+        </div>
+        <div class="actions"><button class="btn tap b-model"><i class="ic" style="--m:var(--i-eye)"></i>Model keywords</button><button class="btn tap b-chunk"><i class="ic" style="--m:var(--i-mark)"></i>Chunk bank</button></div>
+        <div class="card panel p-model"><span class="small-cap">Model keywords</span><div class="kw"><span class="pill">yes with conditions</span><i>→</i><span class="pill">access</span><i>→</i><span class="pill">student who might delay enrolling</span><i>→</i><span class="pill">funding</span><i>→</i><span class="pill">phase in</span></div></div>
+        <div class="card panel p-chunk"><span class="small-cap">Chunk bank</span><span>1 <b>I think Vietnam should …</b></span><span>2 <b>This could … because …</b></span><span>3 <b>For example, …</b></span><span>4 <b>However, …</b></span><span>5 <b>Overall, …</b></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 · WRITE ===================== -->
+<section class="slide" id="s6" data-label="Write 5–6 sentences" data-notes="44–55 min. Keep this slide on screen during writing. Give learners 9 minutes to write independently and 2 to reread. Circulate silently, marking one word-form slot per learner if needed (WF) and prompting self-correction. Encourage “could” or “might” for predicted effects. Higher stretch: answer a serious objection or compare universal tuition waivers with targeted financial support. Keep the model hidden until after writing. This is a teacher-created paragraph task inspired by ISE Activity 18, whose original asks for separate fact and opinion sentences. ON SLIDE: timer buttons set 9:00 (write) and 2:00 (reread); press T to start or pause.">
+  <div class="fr" style="gap:20px">
+    <div class="rv d1"><span class="tag">Write</span><h2 class="t">Write <em>5–6 sentences</em></h2></div>
+    <div class="band rv d2" style="font-size:38px;padding:20px 40px">Should Vietnam make public university tuition-free for all admitted students?</div>
+    <div class="cols rv d3" style="grid-template-columns:1fr 640px;gap:40px;flex:none">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <p class="rnd" style="font-size:42px"><b>Write one paragraph of 5–6 complete sentences.</b></p>
+        <ul class="bul">
+          <li>State your position.</li>
+          <li>Develop at least one reason with an example or explanation.</li>
+          <li>Use at least two lesson phrases or word-family forms accurately.</li>
+          <li>End with your judgment.</li>
+        </ul>
+      </div>
+      <div class="card tbox">
+        <button class="timer" data-sec="540"><i class="ic" style="--m:var(--i-timer)"></i><span>9:00</span></button>
+        <div class="actions" data-presets><button class="btn sm" data-sec="540">Write 9:00</button><button class="btn sm" data-sec="120">Reread 2:00</button></div>
+      </div>
+    </div>
+    <div class="card bank rv d4"><span class="small-cap">Word bank</span>
+      <div class="chs"><span class="pill">obtain a university degree</span><span class="pill">reduce student debt</span><span class="pill">increase public spending</span><span class="pill">propose a policy</span><span class="pill">benefit</span><span class="pill">beneficial</span><span class="pill">proposal</span><span class="pill">financial support</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 · CHECK, REVISE, SUBMIT ===================== -->
+<section class="slide" id="s7" data-label="Check, revise and submit" data-notes="55–60 min. Keep this slide on screen during revision. 2 minutes partner check; 1 minute whole-class feedback; 2 minutes to revise and submit. If useful put “The policy could beneficial students” on the board and elicit “could benefit students” or “could be beneficial to students.” Collect every paragraph and scan for sentence count, development and two accurate target uses. Ask students to star the revised sentence as their exit ticket. With one learner, act as their reader. Optional homework: revise the paragraph to present the opposite position and complete remaining original Activity 12 gaps. Key for remaining gaps: 2 suddenly, 4 add, 5 drivers, 7 certainly, 8 majority, 10 idea. MODEL for post-writing feedback (show only after learners have written): I think Vietnam should make public university tuition-free for all admitted students. This policy could benefit students from low-income families by reducing the amount they need to borrow. For example, a student who might otherwise delay enrolling could start a degree sooner. However, the proposal would increase public spending because the government would need to replace tuition revenue. Vietnam could introduce the policy gradually to give universities time to plan. Overall, I would support free tuition if universities received enough financial support to maintain teaching quality. ON SLIDE: timer buttons are 2:00 / 1:00 / 2:00 for the three stages.">
+  <div class="fr" style="gap:22px">
+    <div class="rv d1"><span class="tag">Revise</span><h2 class="t">Check, revise and <em>submit</em></h2></div>
+    <div class="cols rv d2" style="grid-template-columns:1fr 640px;gap:40px;flex:none">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <p class="rnd" style="font-size:50px"><b>Swap paragraphs. Check:</b></p>
+        <div class="bigcheck">
+          <label class="card"><input type="checkbox">5–6 complete sentences</label>
+          <label class="card"><input type="checkbox">A clear position and a reason with an example or explanation</label>
+          <label class="card"><input type="checkbox">Two accurate lesson phrases or forms</label>
+        </div>
+      </div>
+      <div class="card tbox" style="align-self:flex-start">
+        <button class="timer" data-sec="120"><i class="ic" style="--m:var(--i-timer)"></i><span>2:00</span></button>
+        <div class="actions" data-presets><button class="btn sm" data-sec="120">Partner check</button><button class="btn sm" data-sec="60">Feedback</button><button class="btn sm" data-sec="120">Revise</button></div>
+      </div>
+    </div>
+    <div class="band rv d3" style="font-size:42px">Underline two phrases. Circle one word-form slot to check.</div>
+    <div class="band rv d4" style="font-size:42px;background:var(--gray-900);color:#fff">Revise one sentence. Submit your paragraph.</div>
+  </div>
+</section>
+<!-- ise-feedback-slide --><section class="slide ise-fb-slide" data-label="Feedback" aria-label="Feedback" data-notes="FINAL STEP: show the QR code. Students scan it, give honest feedback and press SEND. It is optional, but it helps the class."><style>
+.ise-fb{position:absolute;inset:0;container-type:size;background:#FFFBEA;color:#1E201F;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;z-index:0;overflow:hidden;line-height:1.3}
+.ise-fb::before{content:"";position:absolute;right:-14cqw;top:-25cqh;width:60cqw;height:150cqh;background:#F6CC16;border-radius:50%;z-index:-1}
+.ise-fb *{margin:0;box-sizing:border-box}
+.ise-fb-in{height:100%;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:5cqw;padding:7cqh 7cqw}
+.ise-fb .ise-fb-tag{display:inline-block;background:#1E201F;color:#F6CC16;font:700 2.2cqh/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;padding:1.2cqh 1.6cqh;text-transform:uppercase}
+.ise-fb h2{font-size:min(9cqh,5.4cqw);line-height:1.02;font-weight:800;letter-spacing:-.03em;margin:3cqh 0 4cqh;color:#1E201F;text-transform:none}
+.ise-fb ol{list-style:none;padding:0;display:grid;gap:2.2cqh}
+.ise-fb li{display:flex;align-items:center;gap:2.2cqh;font-size:min(3.9cqh,2.5cqw);font-weight:700;line-height:1.2;color:#1E201F}
+.ise-fb li::before{content:none}
+.ise-fb li b{flex:none;width:6.4cqh;height:6.4cqh;border-radius:50%;background:#F6CC16;border:.35cqh solid #1E201F;display:grid;place-items:center;font-size:3cqh}
+.ise-fb .ise-fb-note{margin-top:4cqh;font-size:min(2.5cqh,1.7cqw);line-height:1.45;color:#454847;max-width:34em;border-left:.6cqh solid #F6CC16;padding-left:2cqh}
+.ise-fb .ise-fb-qr{justify-self:center;display:grid;justify-items:center;gap:2.6cqh;text-decoration:none;color:#1E201F}
+.ise-fb .ise-fb-qr svg{width:min(56cqh,38cqw);height:auto;display:block;background:#fff;border:.4cqh solid #1E201F;box-shadow:2cqh 2cqh 0 #1E201F}
+.ise-fb .ise-fb-qr span{font-size:min(2.5cqh,1.8cqw);font-weight:700;background:#fff;border:.3cqh solid #1E201F;padding:1cqh 2cqh;border-radius:99px;white-space:nowrap}
+@container (max-aspect-ratio: 1/1){
+ .ise-fb::before{right:-40cqw;top:auto;bottom:-30cqh;width:180cqw;height:75cqh}
+ .ise-fb-in{grid-template-columns:1fr;align-content:center;gap:4cqh;padding:5cqh 7cqw}
+ .ise-fb h2{font-size:10cqw;margin:2cqh 0 2.5cqh}
+ .ise-fb li{font-size:5cqw}.ise-fb li b{width:8cqw;height:8cqw;font-size:4cqw}
+ .ise-fb .ise-fb-note{display:none}
+ .ise-fb .ise-fb-qr svg{width:min(62cqw,36cqh)}
+ .ise-fb .ise-fb-qr span{font-size:3.6cqw}
+}
+@media print{.ise-fb::before{display:none}}
+.ise-fb-slide .ise-fb-hide{display:none!important}
+</style><div class="n nt tnotes ise-fb-hide">FINAL STEP: show the QR code. Students scan it, give honest feedback and press SEND. It is optional, but it helps the class.</div><template class="notes"><p>FINAL STEP: show the QR code. Students scan it, give honest feedback and press SEND. It is optional, but it helps the class.</p></template><div class="ise-fb"><div class="ise-fb-in"><div><p class="ise-fb-tag">Final step</p><h2>One more step to go!</h2><ol><li><b>1</b>Scan the QR code</li><li><b>2</b>Give feedback. Be honest!</li><li><b>3</b>Press SEND</li></ol><p class="ise-fb-note">Việc đánh giá là không bắt buộc. Tuy nhiên, nếu bạn có thể đánh giá cho thầy, điều đó sẽ giúp lớp học cải thiện tốt hơn, phù hợp hơn với tâm tư nguyện vọng của mọi người!</p></div><a class="ise-fb-qr" href="https://forms.gle/emBwrXCsozvFK2Zi7" target="_blank" rel="noopener"><svg viewBox="-2 -2 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code for the feedback form"><path fill="#1E201F" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM32 9h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM26 11h1v1h-1zM29 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM22 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM1 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM31 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM4 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM3 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM17 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM15 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM27 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1z"/></svg><span>forms.gle/emBwrXCsozvFK2Zi7 ↗</span></a></div></div></section><!-- /ise-feedback-slide -->
+
+</div>
+</div>
+
+<!-- Presenter chrome -->
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span class="count" id="count">1 / 7</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button class="nb" id="notesBtn" aria-label="Toggle teacher notes">NOTES</button>
+</div>
+<div class="notes" id="notes" hidden><b id="notesTitle">Notes</b><div id="notesText"></div><div class="help">← → or Space: slides · 1–9: reveal · T: timer · R: reset slide · N: notes · F: full screen</div></div>
+<script>
+/* ===========================================
+   STAGE SCALING: fit 1920×1080 to the window
+   =========================================== */
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){
+    var s=Math.min(innerWidth/1920,innerHeight/1080);
+    stage.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')';
+  }
+  addEventListener('resize',fit);fit();
+})();
+
+/* ===========================================
+   HELPERS
+   =========================================== */
+function $(sel,root){return (root||document).querySelector(sel)}
+function $$(sel,root){return [].slice.call((root||document).querySelectorAll(sel))}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function norm(s){return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\bit's\b/g,'it is').replace(/\bdon't\b/g,'do not').replace(/[.,!?;:"]/g,'').replace(/\s+/g,' ').trim()}
+function get(path){return path.split('.').reduce(function(o,k){return o&&o[k]},KEY)}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function onReset(s,fn){s.addEventListener('deck-reset',fn)}
+
+/* ===========================================
+
+/* ===========================================
+   SLIDE WIDGETS
+   =========================================== */
+
+/* Slide 3: Activity 15 chips give instant right / wrong */
+(function(){
+  var s=$('#s3');
+  $$('.ch',s).forEach(function(b){b.onclick=function(){b.classList.add(b.dataset.ok?'ok':'no')}});
+  onReset(s,function(){$$('.ch',s).forEach(function(b){b.classList.remove('ok','no')})});
+})();
+
+/* Slide 4: Task 1 / Task 2 states; zoom into the original handout */
+(function(){
+  var s=$('#s4'),zoom=$('#zoom');
+  function view(n){
+    $$('.view',s).forEach(function(v){v.classList.toggle('on',v.dataset.v===String(n))});
+    $$('.seg .btn',s).forEach(function(b){b.classList.toggle('on',b.dataset.view===String(n))});
+  }
+  $$('.seg .btn',s).forEach(function(b){b.onclick=function(){view(b.dataset.view)}});
+  $('#handBtn').onclick=function(){zoom.classList.add('on')};
+  zoom.onclick=function(){zoom.classList.remove('on')};
+  addEventListener('keydown',function(e){if(e.key==='Escape')zoom.classList.remove('on')});
+  onReset(s,function(){view(1);zoom.classList.remove('on')});
+})();
+
+/* Slide 5: choose a position */
+(function(){
+  var s=$('#s5');
+  $$('.b-model,.b-chunk',s).forEach(function(b){b.addEventListener('click',function(){$$('.b-model,.b-chunk',s).forEach(function(o){if(o!==b)o.classList.remove('open')})})});
+  $$('.posn .pill',s).forEach(function(p){p.onclick=function(){$$('.posn .pill',s).forEach(function(x){x.classList.toggle('on',x===p)})}});
+  onReset(s,function(){$$('.posn .pill',s).forEach(function(x){x.classList.remove('on')})});
+})();
+
+/* Timer presets (slides 6 and 7): run after the engine has built the timers */
+addEventListener('load',function(){
+  $$('[data-presets]').forEach(function(box){
+    var t=$('.timer',box.parentNode);
+    $$('.btn',box).forEach(function(b){b.onclick=function(){t.dataset.sec=b.dataset.sec;t.reset()}});
+  });
+});
+
+/* ===========================================
+   DECK ENGINE: navigation, reveals, timers, notes
+   =========================================== */
+(function(){
+  var slides=$$('.slide'),cur=0;
+  var count=$('#count'),progress=$('#progress');
+  var notes=$('#notes'),notesText=$('#notesText'),notesTitle=$('#notesTitle');
+
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    slides[cur].classList.remove('active','visible');
+    cur=i;
+    var s=slides[cur];
+    s.classList.add('active');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){s.classList.add('visible')})});
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    notesTitle.textContent=(cur+1)+' · '+(s.dataset.label||'');
+    notesText.textContent=s.dataset.notes||'';
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+
+  /* Reveal toggles: any .tap; .tap[data-key] fills its answer from KEY */
+  function toggle(el,force){
+    var open=typeof force==='boolean'?force:!el.classList.contains('open');
+    el.classList.toggle('open',open);
+    el.setAttribute('aria-pressed',open);
+    if(el.dataset.key){var a=$('.a',el)||el;a.textContent=open?get(el.dataset.key):''}
+  }
+  $$('.tap').forEach(function(el){
+    el.setAttribute('aria-pressed','false');
+    el.addEventListener('click',function(){toggle(el)});
+  });
+
+  /* Timers */
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  $$('.timer').forEach(function(t){
+    t.label=t.querySelector('span');
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){
+        t.left--;t.label.textContent=fmt(t.left);
+        if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done')}
+      },1000);
+    };
+    t.reset();
+    t.addEventListener('click',t.toggle);
+  });
+
+  function resetSlide(s){
+    $$('.tap',s).forEach(function(el){toggle(el,false)});
+    $$('.timer',s).forEach(function(t){t.reset()});
+    s.dispatchEvent(new Event('deck-reset'));
+  }
+
+  /* Keyboard (ignored while typing in an answer box; Esc leaves the box) */
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){if(e.key==='Escape')e.target.blur();return}
+    var k=e.key,s=slides[cur];
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);
+    else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=$$('.tap',s)[+k-1];if(t)toggle(t)}
+    else if(k==='r'||k==='R')resetSlide(s);
+    else if(k==='t'||k==='T'){var tm=$('.timer',s);if(tm)tm.toggle()}
+    else if(k==='n'||k==='N')notes.hidden=!notes.hidden;
+    else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  });
+
+  $('#prev').onclick=function(){show(cur-1)};
+  $('#next').onclick=function(){show(cur+1)};
+  $('#notesBtn').onclick=function(){notes.hidden=!notes.hidden};
+
+  /* Swipe (ignored when the swipe starts on a control) */
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,input,a,.passage')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+
+  var controls=$('#controls'),idle;
+  function wake(){controls.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle')},2500)}
+  addEventListener('mousemove',wake);wake();
+
+  var start=parseInt((location.hash||'').slice(1),10);
+  show(start>0?start-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+</script>
+</body>
+</html>
