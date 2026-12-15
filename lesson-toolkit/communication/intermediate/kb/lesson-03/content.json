@@ -1,0 +1,52 @@
+{
+  "lesson": {
+    "number": "03",
+    "title": "Getting a *haircut*",
+    "subtitle": "Ask politely, say what to cut and keep, confirm the plan",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "quiz", "complete", "unjumble", "speaking"],
+  "settings": {
+    "flashcards": { "mixed": true },
+    "speaking": { "seconds": 45, "record": true }
+  },
+
+  "vocab": [
+    { "word": "a trim", "meaning_vi": "cắt tỉa nhẹ", "definition_en": "A small cut that keeps your style the same.", "example": "I just want a trim, please." },
+    { "word": "take a little off", "meaning_vi": "cắt bớt một chút", "definition_en": "Cut a small amount of hair.", "example": "Could you take a little off the top?" },
+    { "word": "the ends", "meaning_vi": "phần đuôi tóc", "definition_en": "The bottom part of your hair.", "example": "Just take one centimeter off the ends." },
+    { "word": "bangs", "meaning_vi": "tóc mái", "definition_en": "Hair that falls over your forehead.", "example": "Please keep my bangs the same." },
+    { "word": "layers", "meaning_vi": "tóc tém lớp", "definition_en": "Hair cut in different lengths.", "example": "I want to get some layers." },
+    { "word": "highlights", "meaning_vi": "nhuộm highlight", "definition_en": "Lighter colour in some parts of your hair.", "example": "She got highlights last week." },
+    { "word": "the same", "meaning_vi": "giữ nguyên", "definition_en": "Not changed.", "example": "Keep the sides the same, please." }
+  ],
+
+  "questions": [
+    { "prompt": "You want a small, polite request. What do you say?", "options": ["I just want a trim.", "Cut it all off!", "Do what you want.", "Why is it short?"], "answer": 0 },
+    { "prompt": "You want to keep your bangs. What do you say?", "options": ["Keep my bangs the same, please.", "Cut my bangs off.", "My bangs are bad.", "I take bangs."], "answer": 0 },
+    { "prompt": "The stylist asks: \"Two centimeters off the ends?\" You want one centimeter. What do you say?", "options": ["Actually, just one centimeter, please.", "Yes, that's right.", "I don't know.", "Two is fine."], "answer": 0 },
+    { "prompt": "The stylist says the plan and it is correct. What do you say?", "options": ["Yes, that's right.", "Actually, no.", "Sorry?", "How much?"], "answer": 0 },
+    { "prompt": "\"Take a little off the top.\" Which part is cut?", "options": ["The top", "The sides", "The ends", "The bangs"], "answer": 0 },
+    { "prompt": "Which sentence is correct?", "options": ["Could you take two centimeters off, please?", "Could you taking two centimeters off, please?", "Could you takes two centimeters off, please?", "Could you to take two centimeters off, please?"], "answer": 0, "explanation": "Could you + base verb." }
+  ],
+
+  "sentences": [
+    { "full": "I just want a trim.", "gapWord": "trim" },
+    { "full": "Take a little off the top.", "gapWord": "top" },
+    { "full": "I want to get some layers.", "gapWord": "layers" },
+    { "full": "Could you take off just two centimeters, please?", "gapWord": "centimeters" },
+    { "full": "Keep my bangs the same, please.", "gapWord": "same" },
+    { "full": "Actually, just one centimeter, please.", "gapWord": "Actually" }
+  ],
+
+  "speakingPrompts": [
+    "You are at a salon. Ask for a *trim*. Say what to *cut* and what to *keep*.",
+    "You want *one centimeter* off the ends and your bangs the *same*. Say your request politely.",
+    "The stylist says: \"Two centimeters off the ends?\" You want *one*. *Correct* the plan politely.",
+    "Describe your last haircut. What did the stylist *cut*? What did you *keep*?"
+  ]
+}
