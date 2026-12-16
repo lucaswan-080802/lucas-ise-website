@@ -1,0 +1,184 @@
+{
+  "lesson": {
+    "number": "P&F",
+    "title": "Prediction & *future* questions",
+    "subtitle": "Part 3: money, shopping and urban life · evidence, certainty, drivers and alternatives",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "28 slides · arrows or keyboard · N for teacher notes · M for the lesson map · F for full screen",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "quiz",
+    "complete",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "speaking": {
+      "seconds": 60
+    }
+  },
+  "vocab": [
+    {
+      "word": "cashless payments",
+      "meaning_vi": "thanh toán không tiền mặt",
+      "definition_en": "Ways of paying without notes or coins.",
+      "example": "Cashless payments are becoming increasingly common."
+    },
+    {
+      "word": "purchasing power",
+      "meaning_vi": "sức mua",
+      "definition_en": "What your money can buy.",
+      "example": "Inflation could reduce consumers’ purchasing power."
+    },
+    {
+      "word": "upfront cost",
+      "meaning_vi": "chi phí ban đầu",
+      "definition_en": "Money you pay at the start.",
+      "example": "A high upfront cost may discourage buyers."
+    },
+    {
+      "word": "resale value",
+      "meaning_vi": "giá trị bán lại",
+      "definition_en": "The price you could get if you sold it later.",
+      "example": "Consumers may pay more attention to resale value."
+    },
+    {
+      "word": "buy in bulk",
+      "meaning_vi": "mua số lượng lớn",
+      "definition_en": "Buy a large quantity at one time.",
+      "example": "More households may choose to buy in bulk."
+    },
+    {
+      "word": "urban infrastructure",
+      "meaning_vi": "cơ sở hạ tầng đô thị",
+      "definition_en": "Roads, bridges, railways and other basic city systems.",
+      "example": "Cities will need to invest in urban infrastructure."
+    },
+    {
+      "word": "traffic congestion",
+      "meaning_vi": "tình trạng ùn tắc",
+      "definition_en": "Too many vehicles, so traffic moves slowly.",
+      "example": "Better public transport could ease traffic congestion."
+    },
+    {
+      "word": "pedestrian-friendly",
+      "meaning_vi": "thân thiện với người đi bộ",
+      "definition_en": "Designed so that walking is safe and easy.",
+      "example": "City centres may become more pedestrian-friendly."
+    },
+    {
+      "word": "restrict vehicle access",
+      "meaning_vi": "hạn chế phương tiện lưu thông",
+      "definition_en": "Limit which vehicles can enter a place.",
+      "example": "Local authorities may restrict vehicle access."
+    },
+    {
+      "word": "long-term maintenance",
+      "meaning_vi": "bảo trì dài hạn",
+      "definition_en": "Regular repairs and care for many years.",
+      "example": "Public parks require long-term maintenance."
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which sentence shows the *most careful* prediction?",
+      "options": [
+        "Everyone will shop online.",
+        "Online shopping is likely to become more widespread.",
+        "Online shopping will definitely replace all shops."
+      ],
+      "answer": "Online shopping is likely to become more widespread.",
+      "explanation": "It avoids ‘everyone’ and ‘definitely’."
+    },
+    {
+      "prompt": "Choose the correct sentence.",
+      "options": [
+        "If public transport will improve, people will drive less.",
+        "If public transport improves, people may drive less.",
+        "If public transport improving, people may drive less."
+      ],
+      "answer": "If public transport improves, people may drive less.",
+      "explanation": "Use the present simple after if."
+    },
+    {
+      "prompt": "People may own ___ cars.",
+      "options": [
+        "less",
+        "fewer"
+      ],
+      "answer": "fewer",
+      "explanation": "Cars are countable: fewer cars."
+    },
+    {
+      "prompt": "It depends ___ the government invests.",
+      "options": [
+        "on whether",
+        "on"
+      ],
+      "answer": "on whether",
+      "explanation": "depends on whether + clause."
+    },
+    {
+      "prompt": "Which sentence names a driving force and a behaviour change?",
+      "options": [
+        "Cities will become greener because there will be more green spaces.",
+        "If parking becomes more expensive, some commuters may switch to the train.",
+        "Cities will be better."
+      ],
+      "answer": "If parking becomes more expensive, some commuters may switch to the train.",
+      "explanation": "Force (parking cost) → behaviour (switch) → impact."
+    },
+    {
+      "prompt": "Which phrase introduces a condition that would *prevent* the change?",
+      "options": [
+        "Provided that",
+        "Unless",
+        "Mainly because"
+      ],
+      "answer": "Unless",
+      "explanation": "Unless = if not."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "Every day, more shops accept QR payments, so cash is used less.",
+      "gapWord": "accept"
+    },
+    {
+      "full": "It’s highly likely that more people will buy in bulk when prices rise.",
+      "gapWord": "likely"
+    },
+    {
+      "full": "That largely depends on whether cities invest in urban infrastructure.",
+      "gapWord": "depends"
+    },
+    {
+      "full": "Local authorities may restrict vehicle access to the old town.",
+      "gapWord": "restrict"
+    },
+    {
+      "full": "I doubt physical shops will disappear entirely.",
+      "gapWord": "doubt"
+    },
+    {
+      "full": "Provided that councils invest, cities may become greener.",
+      "gapWord": "Provided"
+    }
+  ],
+  "speakingPrompts": [
+    "Will people still use cash in ten years?",
+    "Will traffic congestion become less serious?",
+    "Will physical shops disappear?",
+    "Will cities become more pedestrian-friendly?",
+    "Will people own fewer cars in the future?",
+    "Will people buy more second-hand products?",
+    "Will consumers become more price-conscious?",
+    "Will all neighbourhoods benefit equally from urban development?"
+  ]
+}

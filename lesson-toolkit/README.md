@@ -58,6 +58,7 @@ Lessons today:
 `communication/elementary/kb/unit-07` (How was your trip to Florida?),
 `communication/intermediate/vocabulary-workshop/critical-thinking-01` (Generalist or specialist?),
 `communication/intermediate/vocabulary-workshop/critical-thinking-03` (Money as a tool, not a goal),
+`ielts/bloom/speaking/prediction-future-questions` (Prediction & future questions),
 `ielts/boost/reading/zone-06` (Writer's opinion & inference),
 `ielts/boost/reading/zone-07` (The Fragments Zone),
 `ielts/boost/listening/lab-06` (Micro-decoding & number accuracy),
