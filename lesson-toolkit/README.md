@@ -61,6 +61,7 @@ Lessons today:
 `ielts/bloom/speaking/prediction-future-questions` (Prediction & future questions),
 `ielts/boost/reading/zone-06` (Writer's opinion & inference),
 `ielts/boost/reading/zone-07` (The Fragments Zone),
+`ielts/boost/reading/zone-08` (The Time Route),
 `ielts/boost/listening/lab-06` (Micro-decoding & number accuracy),
 `ielts/boost/listening/lab-07` (Map listening),
 `ielts/basic/writing/lesson-02` (Word forms),

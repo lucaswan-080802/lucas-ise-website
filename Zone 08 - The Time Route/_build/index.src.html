@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Reading Zone 08: The Time Route</title>
+<!-- SOURCE FILE. Edit this, then run: perl _build/build.pl  (inlines the images in _build/assets into ../index.html) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   ISE TOKENS
+   =========================================== */
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 12px 30px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+  /* Icons: simple line drawings used as masks (no downloads, work offline) */
+  --i-timer:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l2.5 2M9 2.5h6'/></svg>");
+  --i-sound:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9v6h4l5 4V5L8 9z'/><path d='M16.5 9a4 4 0 0 1 0 6M19.5 6a8 8 0 0 1 0 12'/></svg>");
+  --i-eye:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/></svg>");
+  --i-shuffle:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3'/></svg>");
+  --i-check:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7'/></svg>");
+  --i-x:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'><path d='M6 6l12 12M18 6L6 18'/></svg>");
+  --i-mark:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 20h8M14.5 3.5l6 6-9 9H5.5v-6z'/></svg>");
+  --i-retry:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5'/></svg>");
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* ===========================================
+   FIXED 16:9 STAGE
+   =========================================== */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .deck-controls,.progress,.notes{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ===========================================
+   ISE CLASSROOM: SHARED COMPONENTS (1920×1080)
+   =========================================== */
+.slide{font-family:var(--font-core);color:var(--gray-900)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.35)}
+.fr{position:absolute;inset:0;padding:60px 110px 64px;display:flex;flex-direction:column;gap:28px}
+.tag{display:inline-block;font-size:28px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:8px 26px}
+.t{font-size:84px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:16px}
+.t em{font-style:normal;color:var(--yellow-700)}
+.lead{font-size:44px;line-height:1.35;color:var(--gray-700)}
+.card{background:#fff;border:2px solid var(--gray-100);border-radius:36px;box-shadow:var(--shadow-card)}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--ise-yellow);display:grid;place-items:center;font-size:44px;font-weight:800;flex:none}
+.disc.sm{width:60px;height:60px;font-size:30px}
+.band{background:var(--ise-yellow);border-radius:30px;font-size:44px;font-weight:600;padding:28px 44px;line-height:1.25}
+.pill{display:inline-block;font-size:36px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:12px 32px}
+.hl{background:var(--ise-yellow);padding:0 .2em;border-radius:.2em}
+.ic{display:inline-block;flex:none;width:44px;height:44px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.sticker{position:absolute;z-index:5;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none;right:70px;top:36px;height:170px}
+.logo-sm{position:absolute;right:70px;bottom:44px;height:70px}
+.grow{flex:1;min-height:0}
+
+/* Entrance: modest rise + stagger */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.12s}.d3{transition-delay:.19s}.d4{transition-delay:.26s}.d5{transition-delay:.33s}.d6{transition-delay:.4s}
+
+.lift{transition:transform .12s var(--ease-out),box-shadow .2s var(--ease-out)}
+.lift:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(30,32,31,.16)}
+.lift:active{transform:scale(.98)}
+
+/* Buttons (teacher controls on the slide) */
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.btn{display:inline-flex;align-items:center;gap:14px;font-size:30px;font-weight:700;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:14px 32px;transition:background .2s,border-color .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn .ic{width:34px;height:34px}
+.btn.dark{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.yel,.btn.open{background:var(--ise-yellow);border-color:var(--ise-yellow)}
+.btn.sm{font-size:24px;padding:10px 22px}
+.note{font-size:24px;font-weight:600;color:var(--gray-500)}
+
+/* Flip card: front ↔ back, cross-fade */
+.flip{position:relative;border-radius:36px;box-shadow:0 14px 30px rgba(30,32,31,.12)}
+.flip .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 50px;text-align:center;transition:opacity .32s var(--ease-out),transform .32s var(--ease-out)}
+.flip .back{opacity:0;transform:translateY(16px);pointer-events:none}
+.flip.open .front,.flip.peek .front{opacity:0;transform:translateY(-16px)}
+.flip.open .back,.flip.peek .back{opacity:1;transform:none}
+.num-hint{position:absolute;top:20px;right:26px;font-size:22px;font-weight:800;opacity:.35}
+
+/* Reveal blank: empty until tapped (answers live in KEY, in the script) */
+.gap{display:inline-block;min-width:180px;min-height:1.2em;padding:0 14px;border-bottom:6px solid var(--gray-900);text-align:center;color:var(--yellow-700);border-radius:6px 6px 0 0;line-height:1.15;vertical-align:bottom}
+.gap:hover{background:var(--yellow-100)}
+
+/* Timer pill: tap (or T) to start/pause; R resets */
+.timer{display:inline-flex;align-items:center;gap:16px;font-size:44px;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:14px 36px 14px 28px;font-variant-numeric:tabular-nums;transition:background .2s}
+.timer .ic{width:44px;height:44px}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.done{background:var(--red);color:#fff}
+
+/* Choice chips: instant right / wrong */
+.ch{display:inline-flex;align-items:center;font-size:28px;font-weight:600;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:10px 26px;transition:background .2s,border-color .2s}
+.ch:hover{border-color:var(--gray-500)}
+.ch.ok{background:var(--green-50);border-color:var(--green);color:#1f6b3a}
+.ch.no{background:var(--red-50);border-color:var(--red);color:#9d2f25}
+.chs{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Typed answers (teacher or student types; Check compares with KEY) */
+.inp{font:inherit;font-weight:700;color:var(--gray-900);background:var(--yellow-50);border:0;border-bottom:5px solid var(--gray-900);border-radius:8px 8px 0 0;padding:2px 14px;width:260px;transition:background .2s,border-color .2s}
+.inp.ok{background:var(--green-50);border-color:var(--green)}
+.inp.no{background:var(--red-50);border-color:var(--red)}
+.inp:disabled{background:none;font-style:italic;color:var(--gray-600);border-color:var(--gray-200)}
+.fix{font-weight:700;color:var(--green)}
+
+/* Q + revealed answer card (tap, or keys 1–9) */
+.qa{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 24px;width:100%}
+.qa .q{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:700;line-height:1.25}
+.qa .a{font-size:26px;font-weight:600;color:var(--yellow-700);min-height:1.3em;padding-left:78px;line-height:1.3}
+.qa:not(.open) .a::before{content:"Tap to reveal";color:var(--gray-200);font-weight:600}
+
+
+
+
+a{color:inherit;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--yellow-700)}
+.fr{padding:50px 110px 84px;gap:20px}
+.logo-sm{height:54px;right:56px;bottom:16px}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:30px}
+.hd .t{margin-top:10px;font-size:66px}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.hr .actions{justify-content:flex-end;gap:10px}
+.tmw{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.small-cap{font-size:24px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600)}
+.hint{font-size:24px;font-weight:600;color:var(--gray-500)}
+.tap:not(.open) .oo{display:none!important}
+.tap.open .oc{display:none!important}
+.body-m{font-size:32px;font-weight:600;line-height:1.35;color:var(--gray-700)}
+.body-s{font-size:27px;font-weight:600;line-height:1.35;color:var(--gray-700)}
+.row{display:flex;gap:26px}
+.grow{flex:1;min-height:0}
+.lab{display:inline-block;font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--gray-900);color:#fff;border-radius:10px;padding:3px 14px;white-space:nowrap}
+.lab.y{background:var(--ise-yellow);color:var(--gray-900)}
+.cd{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--ise-yellow);border:3px solid var(--gray-900);font-size:30px;font-weight:800;flex:none}
+.limit{display:inline-block;font-weight:800;background:var(--ise-yellow);border-radius:.25em;padding:0 .25em}
+.gp{display:inline-flex;align-items:center;gap:8px;vertical-align:middle;margin:0 4px}
+.gp b{display:inline-grid;place-items:center;width:1.15em;height:1.15em;border-radius:50%;background:var(--ise-yellow);font-size:.82em;font-weight:800}
+.gp i{display:inline-block;width:110px;height:1.1em;border-bottom:5px solid var(--gray-900)}
+.gp u{text-decoration:none;font-weight:800;color:#1f6b3a;border-bottom:5px solid var(--green);padding:0 6px}
+.gp.big i{width:150px}
+
+/* title */
+.s-title .fr{padding:0}
+.ti{position:absolute;inset:0;display:grid;grid-template-columns:1fr 700px;background:var(--yellow-50)}
+.ti-l{padding:70px 40px 80px 110px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.ti h1{font-size:128px;line-height:1.0;font-weight:800;letter-spacing:-.03em}
+.ti h1 em{font-style:normal;color:var(--yellow-700)}
+.ti .sub{font-size:44px;font-weight:700;color:var(--gray-700);line-height:1.25}
+.meta{display:flex;gap:14px;flex-wrap:wrap}
+.meta .pill{font-size:30px;padding:8px 26px}
+.oc3{display:flex;flex-direction:column;gap:14px}
+.oc3 .card{display:flex;gap:22px;align-items:center;padding:16px 26px;font-size:29px;font-weight:600;line-height:1.3}
+.ti-r{background:var(--ise-yellow);display:flex;flex-direction:column;justify-content:center;gap:26px;padding:60px 60px 100px}
+.chain5{background:#fff;border-radius:36px;padding:26px 30px;display:flex;flex-direction:column;gap:8px;border:3px solid var(--gray-900)}
+.chain5 .st{display:flex;align-items:center;gap:18px;font-size:32px;font-weight:800}
+.chain5 .ln{margin-left:22px;display:flex;align-items:center;gap:14px;height:44px}
+.chain5 .ln svg{height:44px;width:24px}
+.chain5 .clue{font-size:22px;font-weight:700;background:var(--yellow-100);border:2px solid var(--ise-yellow);border-radius:999px;padding:2px 14px}
+.stat{background:var(--gray-900);color:#fff;border-radius:36px;padding:24px 36px;display:flex;align-items:center;gap:26px}
+.stat b{font-size:120px;font-weight:800;color:var(--ise-yellow);line-height:1;letter-spacing:-.03em}
+.stat span{font-size:34px;font-weight:700;line-height:1.25}
+
+/* ordering */
+.ord{display:flex;flex-direction:column;gap:14px}
+.ordr{display:flex;align-items:center;gap:22px;padding:16px 28px;font-size:33px;font-weight:600;line-height:1.3}
+.ordr .bx{flex:none;width:76px;height:76px;border:4px solid var(--gray-900);border-radius:18px;background:var(--yellow-50)}
+.steps3{display:flex;flex-direction:column;gap:16px}
+.steps3 .card{display:flex;gap:18px;align-items:center;padding:16px 22px;font-size:30px;font-weight:700;line-height:1.25}
+
+/* flowchart (HTML) */
+.fl{display:flex;align-items:center}
+.nd{background:#fff;border:3px solid var(--gray-900);border-radius:24px;padding:12px 16px;font-size:30px;font-weight:700;line-height:1.25;text-align:center;display:flex;align-items:center;justify-content:center;min-height:100px}
+.fl .nd.sm{font-size:27px}
+.nd.g{background:var(--yellow-50)}
+.lk{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;flex:none}
+.lk span{font-size:23px;font-weight:700;color:var(--gray-700);text-align:center;line-height:1.15;min-height:28px}
+.lk svg{width:100%;height:30px}
+.fl .rt{flex:none;font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--gray-900);color:#fff;border-radius:10px;padding:6px 14px;margin-right:18px}
+.apath{fill:none;stroke:#1E201F;stroke-width:7;stroke-linecap:round;marker-end:url(#ah)}
+.row-lab{font-size:26px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-600)}
+
+/* diagnostic reveal */
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:start}
+.ac{padding:16px 24px;display:flex;flex-direction:column;gap:6px}
+.ac .top{display:flex;align-items:center;gap:16px}
+.ac .an{font-size:40px;font-weight:800;letter-spacing:-.01em}
+.ac .pc{margin-left:auto}
+.ac .ev{font-size:25px;font-weight:600;color:var(--gray-600);line-height:1.3}
+.codes{display:flex;flex-direction:column;gap:14px}
+.codes .card{display:flex;gap:18px;align-items:center;padding:14px 22px;font-size:29px;font-weight:700;line-height:1.25}
+
+/* signals */
+.chips{display:flex;flex-wrap:wrap;gap:14px}
+.chips .pill{font-size:42px;padding:10px 34px;font-weight:700}
+.grp{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.gc{padding:16px 18px;min-height:230px;display:flex;flex-direction:column;gap:10px}
+.gc h4{font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow-700)}
+.gc .pill{font-size:30px;padding:6px 18px;align-self:flex-start;background:var(--yellow-50);border-color:var(--ise-yellow)}
+.gc.ph{border:3px dashed var(--gray-200);box-shadow:none;align-items:center;justify-content:center;color:var(--gray-200);font-size:64px;font-weight:800}
+.gc.two{background:var(--ise-yellow);border-color:var(--gray-900)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cmp .card{padding:18px 26px;display:flex;flex-direction:column;gap:8px;font-size:30px;font-weight:600;line-height:1.35}
+.cmp b{font-weight:800}
+
+/* model */
+.mod{display:grid;grid-template-columns:760px 1fr;gap:28px;flex:1;min-height:0}
+.stp{padding:10px 20px;display:flex;gap:18px;align-items:flex-start;cursor:pointer;width:100%}
+.stp .tx{font-size:30px;font-weight:700;line-height:1.3}
+.stp .more{display:none;font-size:24px;font-weight:600;color:var(--gray-700);margin-top:4px}
+.stp.open .more{display:block}
+.stp.open{background:var(--yellow-50);border-color:var(--ise-yellow)}
+.ev-card{padding:26px 34px;font-size:38px;font-weight:600;line-height:1.5}
+.ev-card .src{font-size:22px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-600);margin-bottom:8px;display:block}
+.mk-clue,.mk-ans{border-radius:.2em;padding:0 .12em}
+#s6.st3 .mk-clue{background:var(--ise-yellow)}
+#s6.st4 .mk-ans{background:var(--green-50);border-bottom:.12em solid var(--green);font-weight:800;color:#1f6b3a}
+.tys{display:flex;gap:10px;flex-wrap:wrap}
+.tys .ch{font-size:26px}
+#s6.st2 .tys .ch.sub{background:var(--ise-yellow);border-color:var(--gray-900);font-weight:800}
+
+/* coal chain */
+.cf{display:flex;align-items:stretch}
+.cf .nd{flex:1;min-height:320px;font-size:30px;text-align:left;justify-content:flex-start;align-items:flex-start;padding:18px 18px;flex-direction:column;gap:10px}
+.cf .nd .ev2{margin-top:auto;font-size:23px;color:var(--gray-600);font-weight:600;line-height:1.25}
+.cf .ar{flex:none;width:52px;display:grid;place-items:center}
+.cf .ar svg{width:52px;height:30px}
+.pc2{display:inline-block;white-space:nowrap;font-size:22px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:2px 14px}
+.strip{font-size:27px;font-weight:700;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.strip .ch{font-size:27px}
+
+/* break */
+.brk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;flex:1;text-align:center}
+.brk .timer{font-size:200px;padding:20px 80px 20px 60px;gap:30px}
+.brk .timer .ic{width:150px;height:150px}
+
+/* diagram slides */
+.dgl{display:grid;gap:30px;flex:1;min-height:0}
+.keyb{display:flex;gap:30px;flex-wrap:wrap;align-items:center;font-size:25px;font-weight:700;background:var(--gray-50);border-radius:20px;padding:10px 24px}
+.keyb .k{display:flex;align-items:center;gap:10px}
+.keyb svg{width:78px;height:22px;overflow:visible}
+.pass{padding:20px 28px;font-size:32px;font-weight:600;line-height:1.45}
+.pass.sm{font-size:26px;line-height:1.38;padding:16px 24px}
+.pass p+p{margin-top:8px}
+.pass b.pl{display:inline-block;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;border-radius:50%;background:var(--ise-yellow);font-size:.8em;margin-right:6px}
+.mk{border-radius:.2em;padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#s9.c1 .mk1{background:var(--ise-yellow)}
+#s9.c1 .l1 .lead-l{stroke:#B08C06;stroke-width:9}
+#s9.c1 .a1{opacity:1}
+#s9b .ans{opacity:1}
+#s9.cmp .cmpbox{display:flex}
+.cmpbox{display:none;gap:24px;padding:14px 24px;font-size:27px;font-weight:600;line-height:1.3;align-items:center}
+
+/* correction */
+.cor{display:flex;flex-direction:column;gap:12px}
+.cr{display:grid;grid-template-columns:96px 1fr 360px 340px 1fr;gap:20px;align-items:center;padding:12px 22px}
+.cr .id{font-size:34px;font-weight:800}
+.cr .ctx{font-size:25px;font-weight:600;color:var(--gray-600);line-height:1.25}
+.cr .pp{font-size:38px;font-weight:800;color:#9d2f25;background:var(--red-50);border:3px solid var(--red);border-radius:18px;padding:6px 18px;text-align:center;line-height:1.15}
+.cr .cc{display:flex;gap:8px}
+.cr .cc button{width:64px;height:64px;border-radius:16px;border:3px solid var(--gray-200);font-size:30px;font-weight:800;text-align:center;background:#fff}
+.cr .cc button.sel{background:var(--ise-yellow);border-color:var(--gray-900)}
+.cr .rw{border:3px dashed var(--gray-200);border-radius:16px;height:70px;padding:6px 14px;font-size:22px;font-weight:700;color:var(--gray-500);line-height:1.2}
+.rc{display:grid;grid-template-columns:100px 1fr 1fr;gap:22px;align-items:start;padding:14px 22px}
+.rc .why{font-size:26px;font-weight:600;line-height:1.3}
+.rc .fixed{font-size:26px;font-weight:600;line-height:1.3}
+.rc .fixed b{display:block;font-size:40px;color:#1f6b3a;font-weight:800;letter-spacing:-.01em}
+.rc .id{font-size:34px;font-weight:800}
+
+/* trial */
+.tr{display:grid;grid-template-columns:790px 1fr;gap:26px;flex:1;min-height:0}
+.band2{background:var(--ise-yellow);border-radius:24px;padding:14px 24px;font-size:32px;font-weight:700;line-height:1.25}
+.foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:25px;font-weight:700}
+.tbl{display:flex;flex-direction:column;gap:10px}
+.tr6{display:grid;grid-template-columns:60px 250px 1fr;gap:14px;align-items:center;padding:8px 18px}
+.tr6 .a{font-size:30px;font-weight:800;line-height:1.1}
+.tr6 .a small{display:block;font-size:21px;font-weight:700;color:var(--yellow-700);margin-top:2px}
+.tr6 .e{font-size:22px;font-weight:600;line-height:1.28;color:var(--gray-700)}
+.tr6 .e b{color:var(--gray-900)}
+
+/* exit */
+.ex{display:grid;grid-template-columns:780px 1fr;gap:28px;flex:1;min-height:0}
+.frame{display:flex;flex-direction:column;gap:12px}
+.frame .card{padding:14px 24px;font-size:32px;font-weight:700;line-height:1.3}
+.frame .bl{display:inline-block;min-width:200px;border-bottom:5px solid var(--gray-900)}
+.hw .nd{min-height:0;font-size:27px;padding:10px 18px;text-align:left;justify-content:flex-start}
+.hw .down{display:grid;place-items:center;height:30px}
+.hw .down svg{height:30px;width:24px}
+@media print{.dg .ans{opacity:1}}
+.dgl>div,.tr>div{min-height:0}
+.dgl .dg,.tr .dg{height:100%;width:100%}
+.tr .pass.sm{font-size:24px;padding:14px 22px}
+.tr .band2{font-size:29px;padding:10px 22px}
+.tr .keyb{font-size:21px;gap:12px 18px;padding:8px 18px}
+.tr .keyb svg{width:56px}
+
+.dg{display:block;width:100%;height:auto;max-width:none;max-height:none;overflow:visible}
+.dg .pa{fill:none;stroke:#1E201F;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#ah)}
+.dg .lead-l{stroke:#1E201F;stroke-width:5;stroke-dasharray:.1 13;stroke-linecap:round}
+.dg .sup{stroke:#7A7C7B;stroke-width:12;stroke-linecap:butt}
+.dg text{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.dg .ans{opacity:0;transition:opacity .3s}
+.dg .ans.show{opacity:1}
+.dg .ld.hot .lead-l{stroke:#B08C06;stroke-width:8}
+/* ===========================================
+   PRESENTER CHROME (outside the slide)
+   =========================================== */
+.deck-controls{display:flex;align-items:center;gap:6px;background:rgba(30,32,31,.9);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls:hover,.deck-controls:focus-within{opacity:1}
+.deck-controls button{min-width:38px;height:38px;border-radius:999px;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center;padding:0 6px}
+.deck-controls button:hover{background:rgba(255,255,255,.16)}
+.deck-controls button:focus-visible{box-shadow:0 0 0 3px var(--ise-yellow)}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.deck-controls .nb{padding:0 14px;font-size:14px;letter-spacing:.06em;font-weight:800}
+.deck-controls .nb.on{background:var(--ise-yellow);color:var(--gray-900)}
+.progress{position:fixed;left:0;top:0;height:6px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.clock{position:fixed;right:16px;top:14px;z-index:1001;font-family:var(--font-core);font-size:14px;font-weight:800;background:rgba(30,32,31,.85);color:#fff;border-radius:999px;padding:6px 14px;letter-spacing:.04em;transition:opacity .3s}
+.clock.idle{opacity:0}
+.clock b{color:var(--ise-yellow)}
+.notes{position:fixed;left:16px;top:16px;bottom:78px;width:min(560px,38vw);overflow:auto;background:#fff;color:var(--gray-900);font-family:var(--font-core);font-size:15.5px;line-height:1.5;padding:18px 22px 20px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.45);z-index:1002;border-top:8px solid var(--ise-yellow)}
+.notes[hidden]{display:none}
+.notes h3{font-size:19px;line-height:1.25;margin-bottom:2px}
+.notes .stg1{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-500);font-weight:800;margin-bottom:8px}
+.notes h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow-700);margin:12px 0 3px}
+.notes ul{padding-left:18px}
+.notes li{margin:2px 0}
+.notes .lock{font-size:12px;color:var(--gray-500);margin-top:12px;border-top:1px solid var(--gray-100);padding-top:8px}
+.menu{position:fixed;inset:0;z-index:1003;background:rgba(30,32,31,.88);display:none;overflow:auto;padding:40px 5vw;font-family:var(--font-core)}
+.menu.on{display:block}
+.menu h2{color:#fff;font-size:26px;margin-bottom:18px}
+.menu .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.menu button{display:flex;gap:12px;align-items:flex-start;background:#fff;color:var(--gray-900);border-radius:14px;padding:10px 14px;font-size:15px;font-weight:700;line-height:1.3;text-align:left}
+.menu button:hover,.menu button:focus-visible{background:var(--ise-yellow)}
+.menu button b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ise-yellow);display:grid;place-items:center;font-size:13px}
+.menu button:hover b{background:#fff}
+.menu button small{display:block;font-size:12px;font-weight:600;color:var(--gray-600)}
+.menu .sg{grid-column:1/-1;color:var(--ise-yellow);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:13px;margin-top:10px}
+.menu .xm{position:fixed;right:24px;top:18px;color:#fff;font-size:34px;width:48px;height:48px;border-radius:50%;text-align:center}
+@media print{.clock,.menu{display:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 Z" fill="#1E201F"/></marker><pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0,0 L10,10 M10,0 L0,10" stroke="#1E201F" stroke-width="1.6"/></pattern><pattern id="conc" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M-2,14 L14,-2" stroke="#7A7C7B" stroke-width="2"/></pattern></defs></svg>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<section class="slide s-title" id="s1" data-label="Title and outcomes" data-time="00:00" data-stage="Welcome">
+<div class="fr"><div class="ti"><div class="ti-l">
+<div><span class="tag">IELTS Reading · Boost · Zone 08</span></div>
+<h1>The <em>Time</em> Route</h1>
+<div class="sub">Process flowcharts and diagram labelling</div>
+<div class="meta"><span class="pill">120 minutes</span><span class="pill">1–4 learners</span><span class="pill">Target 6.0+</span></div>
+<div class="oc3">
+<div class="card"><span class="disc sm">1</span><span>Reconstruct a five-stage process and support at least two links with a time, cause or condition clue.</span></div>
+<div class="card"><span class="disc sm">2</span><span>Predict whether a gap needs a substance, component, feature, process or condition, then locate the matching evidence.</span></div>
+<div class="card"><span class="disc sm">3</span><span>Score at least 5/6 in seven minutes on an unseen diagram. Then justify two labels with a passage phrase and a visual clue. Apply the printed word limit to all six answers.</span></div>
+</div></div>
+<div class="ti-r"><div class="chain5" role="img" aria-label="Goal: a five-stage process, stage 1 to stage 5, joined by arrows. Two links are supported by a time, cause or condition clue."><div class="st"><span class="disc sm">1</span>Stage 1</div><div class="ln"><svg viewBox="0 0 24 30" aria-hidden="true"><path class="apath" d="M12,2 V22"/></svg><span class="clue">time · cause · condition clue</span></div><div class="st"><span class="disc sm">2</span>Stage 2</div><div class="ln"><svg viewBox="0 0 24 30" aria-hidden="true"><path class="apath" d="M12,2 V22"/></svg></div><div class="st"><span class="disc sm">3</span>Stage 3</div><div class="ln"><svg viewBox="0 0 24 30" aria-hidden="true"><path class="apath" d="M12,2 V22"/></svg><span class="clue">time · cause · condition clue</span></div><div class="st"><span class="disc sm">4</span>Stage 4</div><div class="ln"><svg viewBox="0 0 24 30" aria-hidden="true"><path class="apath" d="M12,2 V22"/></svg></div><div class="st"><span class="disc sm">5</span>Stage 5</div></div>
+<div class="stat"><b>5/6</b><span>final trial target<br>in 7 minutes</span></div></div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<section class="slide " id="s2" data-label="Entry: scrambled process" data-time="00–08" data-stage="Entry · solo → pairs">
+<div class="fr"><div class="hd rv d1"><div><span class="tag">00–08 · Entry</span><h2 class="t">Put the <em>process</em> in order</h2></div><div class="tmw hr"><button class="timer" data-sec="120" aria-label="Timer: tap to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>2:00</span></button><span class="actions"><button class="btn sm preset" data-sec="120">2 min</button></span></div></div><div class="row grow"><div class="ord" style="flex:1" role="group" aria-label="Five scrambled sentences about how sedimentary rock forms"><div class="card ordr rv d2"><span class="bx" aria-label="Write the number here"></span><span>The cement that forms permanently binds the grains together, converting loose sediment into coherent rock.</span></div><div class="card ordr rv d3"><span class="bx" aria-label="Write the number here"></span><span>Pre-existing rock at the surface is broken down into fragments and dissolved minerals through weathering.</span></div><div class="card ordr rv d4"><span class="bx" aria-label="Write the number here"></span><span>As successive sediment layers accumulate, the weight of overlying material compresses the layers beneath.</span></div><div class="card ordr rv d5"><span class="bx" aria-label="Write the number here"></span><span>Dissolved minerals circulating in groundwater precipitate in the pore spaces between compacted grains.</span></div><div class="card ordr rv d6"><span class="bx" aria-label="Write the number here"></span><span>Weathered material is transported by rivers, wind, or ice and deposited when the transporting medium loses energy.</span></div></div><div class="steps3" style="width:500px"><div class="small-cap">Task 2 · Reading Atlas p. 5</div><div class="card"><span class="disc sm">1</span><span>Number the sentences 1–5 to show the correct sequence.</span></div><div class="card"><span class="disc sm">2</span><span>Compare with a partner.</span></div><div class="card"><span class="disc sm">3</span><span>Draw an arrow connecting the key cause-and-effect link between any two adjacent steps.</span></div><div class="band" style="font-size:30px;padding:18px 26px">Scrambled Process Reconstruction</div></div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<section class="slide " id="s3" data-label="Diagnostic: Handout A" data-time="08–21" data-stage="Diagnostic · solo → teacher check">
+<div class="fr"><div class="hd rv d1"><div><span class="tag">08–21 · Diagnostic · Handout A</span><h2 class="t">The Nitrogen <em>Cycle</em></h2></div><div class="tmw hr"><button class="timer" data-sec="420" aria-label="Timer: tap to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>7:00</span></button><span class="actions"><button class="btn sm preset" data-sec="60">1 min read</button><button class="btn sm preset" data-sec="420">7 min solo</button><button class="btn sm preset" data-sec="300">5 min mark + code</button></span></div></div><div class="card" style="padding:16px 28px;font-size:30px;font-weight:600;line-height:1.35">Read <b>The Nitrogen Cycle</b>, pp. 7–8. Write <span class="limit">NO MORE THAN TWO WORDS</span> from the passage for each answer. The chart shows linked transformations and two routes within the cycle.</div><div class="card grow" style="padding:22px 26px;display:flex;flex-direction:column;justify-content:space-around;gap:10px" role="group" aria-label="Flowchart with six gaps. The main chain runs from atmospheric nitrogen to uptake by plants. Route 1 returns ammonia to the soil. Route 2 returns a gas to the atmosphere."><div class="fl"><div style="width:200px" class="nd sm">Atmospheric nitrogen</div><div class="lk" style="width:175px"><span>fixation</span><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div style="width:200px" class="nd g"><span class="gp"><b>1</b><i></i></span></div><div class="lk" style="width:175px"><span>first stage of nitrification</span><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div style="width:200px" class="nd g"><span class="gp"><b>2</b><i></i></span></div><div class="lk" style="width:175px"><span>second stage of nitrification</span><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div style="width:200px" class="nd g"><span class="gp"><b>3</b><i></i></span></div><div class="lk" style="width:175px"><span></span><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div style="width:200px" class="nd ">uptake by plants</div></div><div class="fl"><span class="rt">Route 1</span><div class="nd ">Nitrogen in organisms</div><div class="lk" style="width:190px"><span>death or waste</span><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div class="nd g">process called <span class="gp"><b>4</b><i></i></span></div><div class="lk" style="width:150px"><span></span><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div class="nd ">ammonia returns to soil</div></div><div class="fl"><span class="rt">Route 2</span><div class="nd ">Nitrate</div><div class="lk" style="width:110px"><span></span><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div class="nd ">nitrite</div><div class="lk" style="width:110px"><span></span><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div class="nd g"><span class="gp"><b>5</b><i></i></span></div><div class="lk" style="width:110px"><span></span><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div class="nd g"><span class="gp"><b>6</b><i></i></span> returns to the atmosphere</div></div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<section class="slide " id="s4" data-label="Diagnostic answers" data-time="08–21" data-stage="Diagnostic · mark and code">
+<div class="fr"><div class="hd rv d1"><div><span class="tag">08–21 · Diagnostic · answers</span><h2 class="t">Handout A <em>answers</em></h2></div></div><div class="row grow"><div class="ag" style="flex:1"><div class="card ac rv d2"><div class="top"><span class="disc sm">1</span><span class="an">ammonia</span><span class="pc pc2">Para B</span></div><div class="ev">“…convert atmospheric nitrogen into ammonia…”</div></div><div class="card ac rv d3"><div class="top"><span class="disc sm">2</span><span class="an">nitrite</span><span class="pc pc2">Para C</span></div><div class="ev">“…convert ammonia into nitrite…”</div></div><div class="card ac rv d4"><div class="top"><span class="disc sm">3</span><span class="an">nitrate</span><span class="pc pc2">Para C</span></div><div class="ev">“…converts nitrite into nitrate…”</div></div><div class="card ac rv d5"><div class="top"><span class="disc sm">4</span><span class="an">ammonification</span><span class="pc pc2">Para D</span></div><div class="ev">“…a process called ammonification…”</div></div><div class="card ac rv d6"><div class="top"><span class="disc sm">5</span><span class="an">nitrous oxide</span><span class="pc pc2">Para E</span></div><div class="ev">“…then into nitrous oxide (N₂O)…”</div></div><div class="card ac rv d2"><div class="top"><span class="disc sm">6</span><span class="an">nitrogen gas</span><span class="pc pc2">Para E</span></div><div class="ev">“…finally into nitrogen gas (N₂)…”</div></div></div><div class="codes" style="width:560px"><div class="small-cap">Code your first error</div><div class="card"><span class="cd">S</span>wrong stage</div><div class="card"><span class="cd">L</span>wrong line or component</div><div class="card"><span class="cd">E</span>weak evidence or paraphrase</div><div class="card"><span class="cd">F</span>word limit, spelling or form</div><div class="band" style="font-size:28px;padding:16px 24px">Record: score out of 6 and your first error type.</div><div class="body-s">Ask: How many words per gap? Where must those words come from?</div></div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<section class="slide " id="s5" data-label="Signal sort" data-time="21–36" data-stage="Notice the signals · pairs">
+<div class="fr"><div class="hd rv d1"><div><span class="tag">21–36 · Notice the signals</span><h2 class="t">Sort the <em>signals</em></h2></div></div><div class="band" style="font-size:34px;padding:16px 30px">In pairs: sort the eight phrases into groups, then justify each choice.</div><div class="chips" role="group" aria-label="Eight signal phrases"><span class="pill">prior to</span><span class="pill">following this</span><span class="pill">eventually</span><span class="pill">as a result</span><span class="pill">this triggers</span><span class="pill">provided that</span><span class="pill">only after</span><span class="pill">simultaneously</span></div><div class="grp tap" style="cursor:pointer" id="grp5"><div class="gc ph oc" style="grid-column:1/-1;min-height:260px;flex-direction:row;gap:24px;font-size:36px;color:var(--gray-500)">Tap to reveal the groups</div><div class="gc oo"><h4>Order</h4><span class="pill">prior to</span><span class="pill">following this</span><span class="pill">eventually</span></div><div class="gc oo"><h4>Cause</h4><span class="pill">as a result</span><span class="pill">this triggers</span></div><div class="gc oo"><h4>Condition</h4><span class="pill">provided that</span></div><div class="gc oo two"><h4 style="color:var(--gray-900)">Time + prerequisite</h4><span class="pill">only after</span><span class="hint" style="color:var(--gray-900)">in context</span></div><div class="gc oo"><h4>Parallel</h4><span class="pill">simultaneously</span></div></div><div class="cmp"><div class="card tap" style="cursor:pointer"><span class="small-cap">Why can “only after” do two jobs?</span><span class="oc hint">Tap</span><span class="oo"><b>Time:</b> A comes first. <b>Prerequisite:</b> B cannot happen without A. The context shows which job it is doing.</span></div><div class="card tap" style="cursor:pointer"><span class="small-cap">Condition or cause?</span><span>“Once A occurs, B can begin” vs “A causes B”<br><b>Does A guarantee B in the first sentence?</b></span><span class="oc hint">Tap for the answer</span><span class="oo"><b>No.</b> A only makes B possible.</span></div></div><div class="body-s">Then: draw arrows for two diagnostic relationships and box the material before and after each.</div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<section class="slide m6" id="s6" data-label="Model item B3" data-time="36–50" data-stage="Model · teacher → pairs">
+<div class="fr"><div class="hd rv d1"><div><span class="tag">36–50 · Model · Handout B</span><h2 class="t">Model item <em>B3</em></h2></div></div><div class="fl" role="img" aria-label="Part of Handout B: peat, then an arrow labelled burial drives out water and gases, producing gap 3"><div class="nd" style="width:240px">peat</div><div class="lk" style="width:520px"><span style="font-size:28px">burial drives out water and gases, producing</span><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div class="nd g" style="width:260px;font-size:34px"><span class="gp big"><b>3</b><i></i></span></div></div><div class="mod grow"><div class="stack" style="display:flex;flex-direction:column;gap:12px"><div class="card stp tap rv d2" data-st="1"><span class="disc sm">1</span><div><div class="tx">Follow the arrow</div><div class="more">It starts at peat. The label on the arrow: burial drives out water and gases, producing (3).</div></div></div><div class="card stp tap rv d3" data-st="2"><span class="disc sm">2</span><div><div class="tx">Name the answer type</div><div class="more">A material, so a substance.</div></div></div><div class="card stp tap rv d4" data-st="3"><span class="disc sm">3</span><div><div class="tx">Locate the evidence</div><div class="more">Paragraph C: water and gases escape from the peat, and the peat changes.</div></div></div><div class="card stp tap rv d5" data-st="4"><span class="disc sm">4</span><div><div class="tx">Copy and read back</div><div class="more">Copy the exact word, then read the stage back: …producing lignite. One word, within the limit.</div></div></div><div class="tys" role="group" aria-label="Answer types"><span class="ch sub">substance</span><span class="ch">component</span><span class="ch">feature</span><span class="ch">process</span><span class="ch">condition</span></div></div><div class="card ev-card"><span class="src">Reading Atlas p. 13 · paragraph C</span>…Pressure and heat from the surrounding layers caused <span class="mk-clue">water and gases to escape from the peat</span>. As a result, its carbon content increased and it gradually <span class="mk-ans">changed into lignite</span>, also known as brown coal.…<div class="band" style="margin-top:22px;font-size:32px;padding:18px 28px">Your turn: find B4 and B5 in paragraph D. Which form appears immediately after lignite in this chart?</div></div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<section class="slide " id="s7" data-label="Guided flowchart: Handout B" data-time="50–62" data-stage="Guided flowchart · pairs">
+<div class="fr"><div class="hd rv d1"><div><span class="tag">50–62 · Guided flowchart · Handout B</span><h2 class="t">Coal <em>formation</em></h2></div><div class="tmw hr"><button class="timer" data-sec="240" aria-label="Timer: tap to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>4:00</span></button><span class="actions"><button class="btn sm preset" data-sec="240">4 solo</button><button class="btn sm preset" data-sec="240">4 compare</button><button class="btn sm preset" data-sec="240">4 debrief</button></span></div></div><div class="card" style="padding:16px 28px;font-size:30px;font-weight:600;line-height:1.35">Read <b>From Swamp to Seam</b>, pp. 12–13, paragraphs A–E. Write <span class="limit">NO MORE THAN TWO WORDS</span> from the passage for each answer.</div><div class="cf" role="group" aria-label="Coal formation flowchart, five stages joined by arrows"><div class="nd g">Dead vegetation accumulates because the swamps contain very little <span class="gp"><b>1</b><i></i></span></div><div class="ar"><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div class="nd g">partially decayed material forms <span class="gp"><b>2</b><i></i></span></div><div class="ar"><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div class="nd g">burial drives out water and gases, producing <span class="gp"><b>3</b><i></i></span></div><div class="ar"><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div class="nd g">deeper burial first produces <span class="gp"><b>4</b><i></i></span> coal, followed by <span class="gp"><b>5</b><i></i></span> coal</div><div class="ar"><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div class="nd g">extreme heat and pressure can produce <span class="gp"><b>6</b><i></i></span>.</div></div><div class="strip"><span class="small-cap">Each gap:</span><span class="ch">follow the arrow</span><span class="ch">tag the answer type</span><span class="ch">locate</span><span class="ch">copy exactly</span><span class="ch">read back</span></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<section class="slide " id="s7b" data-label="Handout B answers" data-time="50–62" data-stage="Guided flowchart · debrief">
+<div class="fr"><div class="hd rv d1"><div><span class="tag">50–62 · Handout B · answers</span><h2 class="t">Coal <em>answers</em></h2></div></div><div class="cf" role="group" aria-label="Coal formation flowchart, five stages joined by arrows"><div class="nd g">Dead vegetation accumulates because the swamps contain very little <span class="gp"><b>1</b><u>oxygen</u></span><div class="ev2"><span class="pc2">Para A</span> “very little oxygen in the water and soil”</div></div><div class="ar"><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div class="nd g">partially decayed material forms <span class="gp"><b>2</b><u>peat</u></span><div class="ev2"><span class="pc2">Para B</span> “the development of peat”</div></div><div class="ar"><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div class="nd g">burial drives out water and gases, producing <span class="gp"><b>3</b><u>lignite</u></span><div class="ev2"><span class="pc2">Para C</span> “gradually changed into lignite”</div></div><div class="ar"><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div class="nd g">deeper burial first produces <span class="gp"><b>4</b><u>sub-bituminous</u></span> coal, followed by <span class="gp"><b>5</b><u>bituminous</u></span> coal<div class="ev2"><span class="pc2">Para D</span> “lignite could develop into sub-bituminous coal and then bituminous coal”</div></div><div class="ar"><svg viewBox="0 0 100 30" aria-hidden="true"><path class="apath" d="M4,15 H90"/></svg></div><div class="nd g">extreme heat and pressure can produce <span class="gp"><b>6</b><u>anthracite</u></span>.<div class="ev2"><span class="pc2">Para E</span> “bituminous coal can gradually change into anthracite”</div></div></div><div class="band" style="font-size:34px;padding:18px 30px">Why is greater heat and pressure a condition, whereas anthracite is a product?</div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<section class="slide " id="s8" data-label="Break" data-time="62–67" data-stage="Break">
+<div class="fr"><div class="hd rv d1"><div><span class="tag">62–67 · Break</span><h2 class="t">Five-minute <em>break</em></h2></div></div><div class="brk"><button class="timer" data-sec="300" aria-label="Timer: tap to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>5:00</span></button><div class="lead">Next: diagram labelling. Follow the dotted leader line to the part.</div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<section class="slide " id="s9" data-label="Diagram labelling: tea brewer" data-time="67–82" data-stage="Diagram labelling · teacher → pairs">
+<div class="fr"><div class="hd rv d1"><div><span class="tag">67–82 · Diagram labelling · Handout C</span><h2 class="t">Tea brewer <em>mini-diagram</em></h2></div><div class="hr"><span class="actions"><button class="btn tap" id="c1btn" aria-pressed="false"><span class="oc">Reveal C1</span><span class="oo">C1 revealed</span></button><button class="btn tap" id="cmpbtn" aria-pressed="false">Arrow vs leader</button></span></div></div><div class="dgl" style="grid-template-columns:900px 1fr"><div><svg class="dg tea" viewBox="0 0 960 770" role="img" aria-labelledby="t529481 d529481" xmlns="http://www.w3.org/2000/svg"><title id="t529481">Tea brewer diagram</title><desc id="d529481">From top to bottom: a water reservoir, a narrow tube directly below it, a basket with a paper filter inside, a glass jug, and a plate below the jug. Solid arrows show water moving down. A plain line under the jug shows support. Dotted leader lines from numbers 1, 2 and 3 point to the tube below the reservoir, the filter inside the basket and the plate below the jug.</desc><rect x="210" y="10" width="300" height="120" rx="18" fill="#FFFBEA" stroke="#1E201F" stroke-width="6"/><text x="360" y="84" font-size="34" font-weight="800" text-anchor="middle" fill="#1E201F">Water reservoir</text><path class="pa" d="M360,134 V182" /><rect x="343" y="190" width="34" height="90" rx="6" fill="#DCDEDD" stroke="#1E201F" stroke-width="5"/><path class="pa" d="M360,284 V326" /><polygon points="240,330 480,330 430,450 290,450" fill="#fff" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/><polygon points="265,345 455,345 412,438 308,438" fill="#EAECEB" stroke="#1E201F" stroke-width="3" stroke-dasharray="10 6"/><path class="pa" d="M360,454 V494" /><rect x="250" y="500" width="220" height="170" rx="22" fill="#FFFBEA" stroke="#1E201F" stroke-width="6"/><text x="360" y="596" font-size="34" font-weight="800" text-anchor="middle" fill="#1E201F">Glass jug</text><line class="sup" x1="360" y1="672" x2="360" y2="704"/><rect x="220" y="706" width="280" height="36" rx="8" fill="#DCDEDD" stroke="#1E201F" stroke-width="5"/><g class="ld l1" data-n="1"><line class="lead-l" x1="615" y1="235" x2="380" y2="235"/><circle cx="380" cy="235" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="640" cy="235" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="640" y="245" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">1</text></g><g class="ld l2" data-n="2"><line class="lead-l" x1="615" y1="392" x2="420" y2="392"/><circle cx="420" cy="392" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="640" cy="392" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="640" y="402" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">2</text></g><g class="ld l3" data-n="3"><line class="lead-l" x1="615" y1="724" x2="504" y2="724"/><circle cx="504" cy="724" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="640" cy="724" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="640" y="734" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">3</text></g><g class="ans a1"><rect x="680" y="212" width="230" height="46" rx="23" fill="#F6CC16" stroke="#1E201F" stroke-width="3"/><text x="700" y="245" font-size="28" font-weight="800" fill="#1E201F">outlet tube</text></g><g class="ans a2"><rect x="680" y="369" width="240" height="46" rx="23" fill="#F6CC16" stroke="#1E201F" stroke-width="3"/><text x="700" y="402" font-size="28" font-weight="800" fill="#1E201F">paper filter</text></g><g class="ans a3"><rect x="680" y="701" width="262" height="46" rx="23" fill="#F6CC16" stroke="#1E201F" stroke-width="3"/><text x="700" y="734" font-size="28" font-weight="800" fill="#1E201F">warming plate</text></g></svg></div><div class="stack" style="display:flex;flex-direction:column;gap:16px"><div class="band" style="font-size:32px;padding:16px 26px">Write <span style="text-decoration:underline">NO MORE THAN TWO WORDS</span> from the passage for each label.</div><div class="card pass">The top chamber is a water reservoir. Hot water leaves it through a narrow <span class="mk mk1">outlet tube directly below the reservoir</span>. The tube delivers water to a basket, where a paper filter holds the tea leaves. The tea then drips into a glass jug. A warming plate below the jug keeps the tea hot.</div><div class="body-s">C1 together: trace the line to its endpoint. Then you solve C2 and C3 and explain how the neighbouring component differs.</div><div class="card cmpbox"><span><b>Arrow</b> = where the water goes next.<br><b>Leader</b> = which part the number labels.</span></div><div class="keyb" role="group" aria-label="Key to line styles"><span class="k"><svg viewBox="0 0 78 22" aria-hidden="true"><path class="apath" d="M4,11 H68" style="stroke-width:6"/></svg>Solid arrow: water moves</span><span class="k"><svg viewBox="0 0 78 22" aria-hidden="true"><line x1="4" y1="11" x2="68" y2="11" stroke="#7A7C7B" stroke-width="12"/></svg>Plain line: supports</span><span class="k"><svg viewBox="0 0 78 22" aria-hidden="true"><line x1="4" y1="11" x2="64" y2="11" stroke="#1E201F" stroke-width="5" stroke-dasharray=".1 13" stroke-linecap="round"/><circle cx="68" cy="11" r="7" fill="#1E201F"/></svg>Dotted leader: points to the part to label</span></div></div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<section class="slide " id="s9b" data-label="Tea brewer answers" data-time="67–82" data-stage="Diagram labelling · answers">
+<div class="fr"><div class="hd rv d1"><div><span class="tag">67–82 · Handout C · answers</span><h2 class="t">Tea brewer <em>answers</em></h2></div></div><div class="dgl" style="grid-template-columns:900px 1fr"><div><svg class="dg tea" viewBox="0 0 960 770" role="img" aria-labelledby="t529481 d529481" xmlns="http://www.w3.org/2000/svg"><title id="t529481">Tea brewer diagram</title><desc id="d529481">From top to bottom: a water reservoir, a narrow tube directly below it, a basket with a paper filter inside, a glass jug, and a plate below the jug. Solid arrows show water moving down. A plain line under the jug shows support. Dotted leader lines from numbers 1, 2 and 3 point to the tube below the reservoir, the filter inside the basket and the plate below the jug.</desc><rect x="210" y="10" width="300" height="120" rx="18" fill="#FFFBEA" stroke="#1E201F" stroke-width="6"/><text x="360" y="84" font-size="34" font-weight="800" text-anchor="middle" fill="#1E201F">Water reservoir</text><path class="pa" d="M360,134 V182" /><rect x="343" y="190" width="34" height="90" rx="6" fill="#DCDEDD" stroke="#1E201F" stroke-width="5"/><path class="pa" d="M360,284 V326" /><polygon points="240,330 480,330 430,450 290,450" fill="#fff" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/><polygon points="265,345 455,345 412,438 308,438" fill="#EAECEB" stroke="#1E201F" stroke-width="3" stroke-dasharray="10 6"/><path class="pa" d="M360,454 V494" /><rect x="250" y="500" width="220" height="170" rx="22" fill="#FFFBEA" stroke="#1E201F" stroke-width="6"/><text x="360" y="596" font-size="34" font-weight="800" text-anchor="middle" fill="#1E201F">Glass jug</text><line class="sup" x1="360" y1="672" x2="360" y2="704"/><rect x="220" y="706" width="280" height="36" rx="8" fill="#DCDEDD" stroke="#1E201F" stroke-width="5"/><g class="ld l1" data-n="1"><line class="lead-l" x1="615" y1="235" x2="380" y2="235"/><circle cx="380" cy="235" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="640" cy="235" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="640" y="245" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">1</text></g><g class="ld l2" data-n="2"><line class="lead-l" x1="615" y1="392" x2="420" y2="392"/><circle cx="420" cy="392" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="640" cy="392" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="640" y="402" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">2</text></g><g class="ld l3" data-n="3"><line class="lead-l" x1="615" y1="724" x2="504" y2="724"/><circle cx="504" cy="724" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="640" cy="724" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="640" y="734" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">3</text></g><g class="ans a1"><rect x="680" y="212" width="230" height="46" rx="23" fill="#F6CC16" stroke="#1E201F" stroke-width="3"/><text x="700" y="245" font-size="28" font-weight="800" fill="#1E201F">outlet tube</text></g><g class="ans a2"><rect x="680" y="369" width="240" height="46" rx="23" fill="#F6CC16" stroke="#1E201F" stroke-width="3"/><text x="700" y="402" font-size="28" font-weight="800" fill="#1E201F">paper filter</text></g><g class="ans a3"><rect x="680" y="701" width="262" height="46" rx="23" fill="#F6CC16" stroke="#1E201F" stroke-width="3"/><text x="700" y="734" font-size="28" font-weight="800" fill="#1E201F">warming plate</text></g></svg></div><div class="stack" style="display:flex;flex-direction:column;gap:14px"><div class="card rc" style="grid-template-columns:70px 1fr"><span class="disc sm">1</span><div class="why"><b style="font-size:34px">outlet tube</b><br>“a narrow outlet tube directly below the reservoir”</div></div><div class="card rc" style="grid-template-columns:70px 1fr"><span class="disc sm">2</span><div class="why"><b style="font-size:34px">paper filter</b><br>“a basket, where a paper filter holds the tea leaves”: the filter is inside the basket.</div></div><div class="card rc" style="grid-template-columns:70px 1fr"><span class="disc sm">3</span><div class="why"><b style="font-size:34px">warming plate</b><br>“A warming plate below the jug keeps the tea hot.” The jug collects liquid; the plate provides heat.</div></div><div class="band" style="font-size:30px;padding:16px 26px">If question 3 is on the left, must its evidence come before question 2? <b>No.</b> Layout is not passage order.</div></div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<section class="slide " id="s10" data-label="Targeted correction" data-time="82–95" data-stage="Targeted correction · pairs">
+<div class="fr"><div class="hd rv d1"><div><span class="tag">82–95 · Targeted correction</span><h2 class="t">Mark each <em>error</em></h2></div></div><div class="strip"><span class="lab y">S</span>wrong stage <span class="lab y">L</span>wrong line or component <span class="lab y">E</span>weak evidence or paraphrase <span class="lab y">F</span>word limit, spelling or form</div><div class="cor grow"><div class="card cr rv d2"><span class="id">A2</span><span class="ctx">first stage of nitrification → (2)</span><span class="pp">nitrate</span><span class="cc" role="group" aria-label="Error codes"><button>S</button><button>L</button><button>E</button><button>F</button></span><span class="rw">Rewrite with exact evidence</span></div><div class="card cr rv d3"><span class="id">A6</span><span class="ctx">(6) returns to the atmosphere</span><span class="pp">little or no oxygen</span><span class="cc" role="group" aria-label="Error codes"><button>S</button><button>L</button><button>E</button><button>F</button></span><span class="rw">Rewrite with exact evidence</span></div><div class="card cr rv d4"><span class="id">B5</span><span class="ctx">…followed by (5) ____ coal</span><span class="pp">lignite</span><span class="cc" role="group" aria-label="Error codes"><button>S</button><button>L</button><button>E</button><button>F</button></span><span class="rw">Rewrite with exact evidence</span></div><div class="card cr rv d5"><span class="id">C2</span><span class="ctx">leader 2 → inside the basket</span><span class="pp">filter</span><span class="cc" role="group" aria-label="Error codes"><button>S</button><button>L</button><button>E</button><button>F</button></span><span class="rw">Rewrite with exact evidence</span></div><div class="card cr rv d6"><span class="id">C3</span><span class="ctx">leader 3 → below the jug</span><span class="pp">storage</span><span class="cc" role="group" aria-label="Error codes"><button>S</button><button>L</button><button>E</button><button>F</button></span><span class="rw">Rewrite with exact evidence</span></div></div><div class="band" style="font-size:32px;padding:16px 28px">Point to the exact evidence, replace the answer, then write one personal check to use during the trial.</div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<section class="slide " id="s10b" data-label="Correction reasons" data-time="82–95" data-stage="Targeted correction · reveal">
+<div class="fr"><div class="hd rv d1"><div><span class="tag">82–95 · Targeted correction · reasons</span><h2 class="t">Why each answer <em>fails</em></h2></div></div><div class="cor grow"><div class="card rc rv d2"><span><span class="id">A2</span><br><span class="lab y">S</span></span><div class="why"><span class="bad" style="color:var(--red);text-decoration:line-through">nitrate</span><br>Nitrate is the second-stage product. Stage (2) is the first-stage product.</div><div class="fixed"><b>nitrite</b>“convert ammonia into nitrite” (C)</div></div><div class="card rc rv d3"><span><span class="id">A6</span><br><span class="lab y">S + F</span></span><div class="why"><span class="bad" style="color:var(--red);text-decoration:line-through">little or no oxygen</span><br>A valid condition for denitrification, but the gap asks for a product, and the phrase is four words.</div><div class="fixed"><b>nitrogen gas</b>“finally into nitrogen gas (N₂)” (E)</div></div><div class="card rc rv d4"><span><span class="id">B5</span><br><span class="lab y">S</span></span><div class="why"><span class="bad" style="color:var(--red);text-decoration:line-through">lignite</span><br>Lignite is stage 3. Stage 5 is the rank after sub-bituminous.</div><div class="fixed"><b>bituminous</b>“sub-bituminous coal and then bituminous coal” (D)</div></div><div class="card rc rv d5"><span><span class="id">C2</span><br><span class="lab y">F</span></span><div class="why"><span class="bad" style="color:var(--red);text-decoration:line-through">filter</span><br>The component is named in full in the passage. (Shorter labels are accepted on the trial only.)</div><div class="fixed"><b>paper filter</b>“a paper filter holds the tea leaves”</div></div><div class="card rc rv d6"><span><span class="id">C3</span><br><span class="lab y">L + E</span></span><div class="why"><span class="bad" style="color:var(--red);text-decoration:line-through">storage</span><br>Leader 3 points below the jug, not to a storage part. “Storage” is not in the passage.</div><div class="fixed"><b>warming plate</b>“A warming plate below the jug”</div></div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<section class="slide " id="s11" data-label="Final trial: rainwater collector" data-time="95–108" data-stage="Final trial · solo">
+<div class="fr"><div class="hd rv d1"><div><span class="tag">95–108 · Final trial · Handout D</span><h2 class="t">Rainwater <em>collector</em></h2></div><div class="tmw hr"><button class="timer" data-sec="420" aria-label="Timer: tap to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>7:00</span></button><span class="actions"><button class="btn sm preset" data-sec="60">1 min read</button><button class="btn sm preset" data-sec="420">7 min trial</button><button class="btn sm preset" data-sec="300">5 min annotate</button></span></div></div><div class="tr"><div style="display:flex;flex-direction:column;gap:14px"><div class="band2">Write <u>NO MORE THAN TWO WORDS</u> from the passage for each label.</div><div class="card pass sm"><p><b class="pl">A</b>Rain falling on a sloping roof is caught by a collection gutter fixed along its lower edge. A mesh screen at the end of the gutter stops leaves and twigs from entering the vertical pipe.</p><p><b class="pl">B</b>The first rainwater that enters the pipe often carries dust washed off the roof. It is directed sideways into a settling chamber. Once that side chamber fills, cleaner water continues down the vertical pipe and into a storage tank. The tank stands on a concrete base.</p><p><b class="pl">C</b>Two separate fittings are attached to the tank. An overflow hose near the top carries surplus water to a garden drain when the tank is full. A draw-off tap near the bottom lets residents fill a watering can.</p></div><div class="keyb" role="group" aria-label="Key to line styles"><span class="k"><svg viewBox="0 0 78 22" aria-hidden="true"><path class="apath" d="M4,11 H68" style="stroke-width:6"/></svg>Solid arrow: water moves</span><span class="k"><svg viewBox="0 0 78 22" aria-hidden="true"><line x1="4" y1="11" x2="68" y2="11" stroke="#7A7C7B" stroke-width="12"/></svg>Plain line: supports</span><span class="k"><svg viewBox="0 0 78 22" aria-hidden="true"><line x1="4" y1="11" x2="64" y2="11" stroke="#1E201F" stroke-width="5" stroke-dasharray=".1 13" stroke-linecap="round"/><circle cx="68" cy="11" r="7" fill="#1E201F"/></svg>Dotted leader: points to the part to label</span></div></div><div><svg class="dg rain" viewBox="0 0 860 840" role="img" aria-labelledby="t253379 d253379" xmlns="http://www.w3.org/2000/svg"><title id="t253379">Rainwater collector diagram</title><desc id="d253379">A sloping roof on the left drains into a gutter along its lower edge. A mesh screen sits at the entrance to a vertical pipe. A side branch from the pipe leads sideways into a small chamber. The pipe continues down into a storage tank that stands on a concrete base. Near the top of the tank a hose leaves from one fitting; near the bottom a tap leaves from another. Solid arrows show water movement, a plain line under the tank shows support, and dotted leader lines from numbers 1 to 6 point to the parts to label: 1 the lower roof edge, 2 the pipe entrance, 3 the side chamber, 4 the fitting near the bottom, 5 the fitting near the top, 6 the support under the tank.</desc><polygon points="30,70 420,215 420,245 30,100" fill="#DCDEDD" stroke="#1E201F" stroke-width="5" stroke-linejoin="round"/><text transform="translate(78,116) rotate(20.4)" font-size="22" font-weight="800" fill="#1E201F">Sloping roof</text><path class="pa" d="M100,36 V80" /><path class="pa" d="M180,66 V110" /><path class="pa" d="M260,96 V140" /><path class="pa" d="M312,150 L384,178" /><path d="M405,205 V262 H485 V205" fill="#FFFBEA" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/><path class="pa" d="M450,216 V252" /><rect x="415" y="266" width="70" height="18" fill="url(#mesh)" stroke="#1E201F" stroke-width="4"/><rect x="432" y="288" width="36" height="238" fill="#fff" stroke="#1E201F" stroke-width="5"/><path class="pa" d="M450,296 V334" /><path class="pa" d="M450,410 V470" /><text x="414" y="440" font-size="26" font-weight="700" text-anchor="end" fill="#1E201F">Vertical pipe</text><rect x="468" y="348" width="76" height="30" fill="#fff" stroke="#1E201F" stroke-width="5"/><path class="pa" d="M476,363 H534" /><rect x="544" y="318" width="136" height="100" rx="12" fill="#F4F5F5" stroke="#1E201F" stroke-width="5"/><rect x="320" y="520" width="260" height="220" rx="14" fill="#fff" stroke="#1E201F" stroke-width="6"/><text x="450" y="640" font-size="32" font-weight="800" text-anchor="middle" fill="#1E201F">Storage tank</text><rect x="580" y="552" width="46" height="24" fill="#fff" stroke="#1E201F" stroke-width="5"/><path d="M626,564 H664 Q700,564 700,600 V622" fill="none" stroke="#1E201F" stroke-width="16" stroke-linecap="round"/><path d="M626,564 H664 Q700,564 700,600 V622" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path class="pa" d="M700,634 V660" /><rect x="580" y="682" width="62" height="26" fill="#fff" stroke="#1E201F" stroke-width="5"/><path d="M642,695 H665 V718" fill="none" stroke="#1E201F" stroke-width="14" stroke-linecap="round"/><path class="pa" d="M665,730 V756" /><line class="sup" x1="450" y1="742" x2="450" y2="770"/><rect x="320" y="772" width="260" height="34" fill="url(#conc)" stroke="#1E201F" stroke-width="5"/><g class="ld " data-n="1"><line class="lead-l" x1="775" y1="220" x2="487" y2="220"/><circle cx="487" cy="220" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="800" cy="220" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="800" y="230" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">1</text></g><g class="ld " data-n="2"><line class="lead-l" x1="775" y1="278" x2="487" y2="278"/><circle cx="487" cy="278" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="800" cy="278" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="800" y="288" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">2</text></g><g class="ld " data-n="3"><line class="lead-l" x1="775" y1="385" x2="682" y2="385"/><circle cx="682" cy="385" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="800" cy="385" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="800" y="395" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">3</text></g><g class="ld " data-n="5"><line class="lead-l" x1="775" y1="590" x2="708" y2="590"/><circle cx="708" cy="590" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="800" cy="590" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="800" y="600" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">5</text></g><g class="ld " data-n="4"><line class="lead-l" x1="775" y1="706" x2="672" y2="706"/><circle cx="672" cy="706" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="800" cy="706" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="800" y="716" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">4</text></g><g class="ld " data-n="6"><line class="lead-l" x1="775" y1="788" x2="582" y2="788"/><circle cx="582" cy="788" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="800" cy="788" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="800" y="798" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">6</text></g></svg></div></div><div class="band" style="font-size:28px;padding:12px 26px;display:flex;align-items:center;gap:24px"><span style="flex:1">After submission: annotate evidence for any two labels on a separate copy. Write the passage phrase and the visual clue.</span><a class="btn sm" style="background:#fff;white-space:nowrap" href="trial-handout.html" target="_blank" rel="noopener">Printable one-page version</a></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<section class="slide " id="s12" data-label="Trial answers" data-time="108–120" data-stage="Feedback · trial reveal">
+<div class="fr"><div class="hd rv d1"><div><span class="tag">108–120 · Feedback · trial answers</span><h2 class="t">Rainwater collector <em>answers</em></h2></div></div><div class="dgl" style="grid-template-columns:900px 1fr"><div class="tbl"><div class="card tr6"><span class="disc sm">1</span><span class="a">collection gutter<small>also accept: gutter</small></span><span class="e"><span class="pc2">Para A</span> “a collection gutter fixed along its lower edge”<br><b>Visual:</b> dotted line to the trough on the lower roof edge</span></div><div class="card tr6"><span class="disc sm">2</span><span class="a">mesh screen<small>also accept: screen</small></span><span class="e"><span class="pc2">Para A</span> “A mesh screen at the end of the gutter”<br><b>Visual:</b> at the entrance to the vertical pipe</span></div><div class="card tr6"><span class="disc sm">3</span><span class="a">settling chamber<small>no shorter variant</small></span><span class="e"><span class="pc2">Para B</span> “directed sideways into a settling chamber”<br><b>Visual:</b> the side branch off the pipe</span></div><div class="card tr6"><span class="disc sm">4</span><span class="a">draw-off tap<small>also accept: tap</small></span><span class="e"><span class="pc2">Para C</span> “A draw-off tap near the bottom”<br><b>Visual:</b> the lower fitting on the tank</span></div><div class="card tr6"><span class="disc sm">5</span><span class="a">overflow hose<small>also accept: hose</small></span><span class="e"><span class="pc2">Para C</span> “An overflow hose near the top”<br><b>Visual:</b> the upper fitting on the tank</span></div><div class="card tr6"><span class="disc sm">6</span><span class="a">concrete base<small>also accept: base</small></span><span class="e"><span class="pc2">Para B</span> “The tank stands on a concrete base”<br><b>Visual:</b> the support under the tank</span></div></div><div><svg class="dg rain" viewBox="0 0 860 840" role="img" aria-labelledby="t253379 d253379" xmlns="http://www.w3.org/2000/svg"><title id="t253379">Rainwater collector diagram</title><desc id="d253379">A sloping roof on the left drains into a gutter along its lower edge. A mesh screen sits at the entrance to a vertical pipe. A side branch from the pipe leads sideways into a small chamber. The pipe continues down into a storage tank that stands on a concrete base. Near the top of the tank a hose leaves from one fitting; near the bottom a tap leaves from another. Solid arrows show water movement, a plain line under the tank shows support, and dotted leader lines from numbers 1 to 6 point to the parts to label: 1 the lower roof edge, 2 the pipe entrance, 3 the side chamber, 4 the fitting near the bottom, 5 the fitting near the top, 6 the support under the tank.</desc><polygon points="30,70 420,215 420,245 30,100" fill="#DCDEDD" stroke="#1E201F" stroke-width="5" stroke-linejoin="round"/><text transform="translate(78,116) rotate(20.4)" font-size="22" font-weight="800" fill="#1E201F">Sloping roof</text><path class="pa" d="M100,36 V80" /><path class="pa" d="M180,66 V110" /><path class="pa" d="M260,96 V140" /><path class="pa" d="M312,150 L384,178" /><path d="M405,205 V262 H485 V205" fill="#FFFBEA" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/><path class="pa" d="M450,216 V252" /><rect x="415" y="266" width="70" height="18" fill="url(#mesh)" stroke="#1E201F" stroke-width="4"/><rect x="432" y="288" width="36" height="238" fill="#fff" stroke="#1E201F" stroke-width="5"/><path class="pa" d="M450,296 V334" /><path class="pa" d="M450,410 V470" /><text x="414" y="440" font-size="26" font-weight="700" text-anchor="end" fill="#1E201F">Vertical pipe</text><rect x="468" y="348" width="76" height="30" fill="#fff" stroke="#1E201F" stroke-width="5"/><path class="pa" d="M476,363 H534" /><rect x="544" y="318" width="136" height="100" rx="12" fill="#F4F5F5" stroke="#1E201F" stroke-width="5"/><rect x="320" y="520" width="260" height="220" rx="14" fill="#fff" stroke="#1E201F" stroke-width="6"/><text x="450" y="640" font-size="32" font-weight="800" text-anchor="middle" fill="#1E201F">Storage tank</text><rect x="580" y="552" width="46" height="24" fill="#fff" stroke="#1E201F" stroke-width="5"/><path d="M626,564 H664 Q700,564 700,600 V622" fill="none" stroke="#1E201F" stroke-width="16" stroke-linecap="round"/><path d="M626,564 H664 Q700,564 700,600 V622" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path class="pa" d="M700,634 V660" /><rect x="580" y="682" width="62" height="26" fill="#fff" stroke="#1E201F" stroke-width="5"/><path d="M642,695 H665 V718" fill="none" stroke="#1E201F" stroke-width="14" stroke-linecap="round"/><path class="pa" d="M665,730 V756" /><line class="sup" x1="450" y1="742" x2="450" y2="770"/><rect x="320" y="772" width="260" height="34" fill="url(#conc)" stroke="#1E201F" stroke-width="5"/><g class="ld " data-n="1"><line class="lead-l" x1="775" y1="220" x2="487" y2="220"/><circle cx="487" cy="220" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="800" cy="220" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="800" y="230" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">1</text></g><g class="ld " data-n="2"><line class="lead-l" x1="775" y1="278" x2="487" y2="278"/><circle cx="487" cy="278" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="800" cy="278" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="800" y="288" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">2</text></g><g class="ld " data-n="3"><line class="lead-l" x1="775" y1="385" x2="682" y2="385"/><circle cx="682" cy="385" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="800" cy="385" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="800" y="395" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">3</text></g><g class="ld " data-n="5"><line class="lead-l" x1="775" y1="590" x2="708" y2="590"/><circle cx="708" cy="590" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="800" cy="590" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="800" y="600" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">5</text></g><g class="ld " data-n="4"><line class="lead-l" x1="775" y1="706" x2="672" y2="706"/><circle cx="672" cy="706" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="800" cy="706" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="800" y="716" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">4</text></g><g class="ld " data-n="6"><line class="lead-l" x1="775" y1="788" x2="582" y2="788"/><circle cx="582" cy="788" r="8" fill="#1E201F"/></g><g class="bub"><circle cx="800" cy="788" r="25" fill="#F6CC16" stroke="#1E201F" stroke-width="4"/><text x="800" y="798" text-anchor="middle" font-size="30" font-weight="800" fill="#1E201F">6</text></g></svg></div></div><div class="body-s">Compare trial errors with the diagnostic by error type (S, L, E, F). The formats differ, so compare types, not scores.</div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+<section class="slide " id="s13" data-label="Exit ticket and homework" data-time="108–120" data-stage="Exit ticket and homework">
+<div class="fr"><div class="hd rv d1"><div><span class="tag">108–120 · Exit ticket · Homework E</span><h2 class="t">Say it with <em>evidence</em></h2></div></div><div class="ex"><div style="display:flex;flex-direction:column;gap:16px"><div class="small-cap">Exit ticket · complete the four sentences</div><div class="frame"><div class="card">My answer was <span class="bl"></span>.</div><div class="card">The arrow/line points to <span class="bl"></span>.</div><div class="card">The passage says <span class="bl"></span>.</div><div class="card">Next time I will <span class="bl"></span>.</div></div><div class="band" style="font-size:30px;padding:16px 26px">Today: one correction and one retry item for each learner.</div></div><div class="card hw" style="padding:20px 26px;display:flex;flex-direction:column;gap:8px"><div class="small-cap">Homework E · Sedimentary rock · Reading Atlas pp. 19–20</div><div style="font-size:26px;font-weight:600;line-height:1.35">Use <b>The Formation of Sedimentary Rock</b>, pp. 19–20. Allow eight minutes. Write <span class="limit">NO MORE THAN TWO WORDS</span> from the passage for each gap. Underline the supporting phrases and mark one condition and its consequence.</div><div class="nd g">Pre-existing rock breaks down through <span class="gp"><b>1</b><i></i></span></div><div class="down"><svg viewBox="0 0 24 30" aria-hidden="true"><path class="apath" d="M12,2 V22"/></svg></div><div class="nd g">moving material settles when its transporting medium loses energy, a stage called <span class="gp"><b>2</b><i></i></span></div><div class="down"><svg viewBox="0 0 24 30" aria-hidden="true"><path class="apath" d="M12,2 V22"/></svg></div><div class="nd g">the weight of overlying sediment compresses the layers in <span class="gp"><b>3</b><i></i></span></div><div class="down"><svg viewBox="0 0 24 30" aria-hidden="true"><path class="apath" d="M12,2 V22"/></svg></div><div class="nd g">minerals form a <span class="gp"><b>4</b><i></i></span> that binds grains together</div><div class="down"><svg viewBox="0 0 24 30" aria-hidden="true"><path class="apath" d="M12,2 V22"/></svg></div><div class="nd g">compaction and cementation together are called <span class="gp"><b>5</b><i></i></span></div></div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt="">
+</section>
+
+</div>
+</div>
+<div class="progress" id="progress"></div>
+<div class="clock" id="clock"></div>
+<div class="deck-controls" id="controls" role="toolbar" aria-label="Presentation controls">
+  <button id="menuBtn" aria-label="Contents (M)" title="Contents (M)">☰</button>
+  <button id="prev" aria-label="Previous slide" title="Previous (←)">‹</button>
+  <span class="count" id="count" aria-live="polite">1 / 16</span>
+  <button id="next" aria-label="Next slide" title="Next (→)">›</button>
+  <button id="fsBtn" aria-label="Full screen (F)" title="Full screen (F)">⛶</button>
+</div>
+<div class="menu" id="menu" role="dialog" aria-label="Contents"><button class="xm" id="menuX" aria-label="Close contents">×</button><h2>Contents · Zone 08 · The Time Route</h2><div class="mg"></div></div>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')'}
+  addEventListener('resize',fit);fit();
+})();
+function $(sel,root){return (root||document).querySelector(sel)}
+function $$(sel,root){return [].slice.call((root||document).querySelectorAll(sel))}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function onToggle(e,fn){new MutationObserver(function(){fn(e.classList.contains('open'))}).observe(e,{attributes:true,attributeFilter:['class']})}
+function onReset(s,fn){s.addEventListener('deck-reset',fn)}
+
+/* Slide 6: model steps switch on highlights */
+(function(){
+  var s=$('#s6');if(!s)return;
+  $$('.stp',s).forEach(function(b){onToggle(b,function(o){s.classList.toggle('st'+b.dataset.st,o)})});
+})();
+/* Slide 9: C1 reveal + arrow-vs-leader */
+(function(){
+  var s=$('#s9');if(!s)return;
+  onToggle($('#c1btn'),function(o){s.classList.toggle('c1',o)});
+  onToggle($('#cmpbtn'),function(o){s.classList.toggle('cmp',o);$('.cmpbox',s).style.display=o?'flex':'none'});
+  onReset(s,function(){s.classList.remove('c1','cmp');$('.cmpbox',s).style.display='none'});
+})();
+/* Slide 10: error-code chips */
+(function(){
+  var s=$('#s10');if(!s)return;
+  $$('.cc button',s).forEach(function(b){b.onclick=function(){b.classList.toggle('sel')}});
+  onReset(s,function(){$$('.cc button',s).forEach(function(b){b.classList.remove('sel')})});
+})();
+
+(function(){
+  var slides=$$('.slide'),cur=0;
+  var count=$('#count'),progress=$('#progress'),clock=$('#clock'),menu=$('#menu');
+  function lab(s){return s.id.replace(/^s/,'')}
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    slides[cur].classList.remove('active','visible');
+    cur=i;var s=slides[cur];
+    s.classList.add('active');
+    setTimeout(function(){if(slides[cur]===s)s.classList.add('visible')},40);
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    clock.innerHTML='<b>'+s.dataset.time+'</b> · '+s.dataset.stage+' · slide '+lab(s);
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+  function toggle(e,force){
+    var open=typeof force==='boolean'?force:!e.classList.contains('open');
+    e.classList.toggle('open',open);e.setAttribute('aria-pressed',open);
+  }
+  $$('.tap').forEach(function(e){
+    if(!e.hasAttribute('aria-pressed'))e.setAttribute('aria-pressed','false');
+    if(e.tagName!=='BUTTON'&&!e.hasAttribute('tabindex')){e.setAttribute('tabindex','0');e.setAttribute('role','button')}
+    e.addEventListener('click',function(ev){if(ev.target.closest('a'))return;toggle(e)});
+    e.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&e.tagName!=='BUTTON'){ev.preventDefault();ev.stopPropagation();toggle(e)}});
+  });
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  var actx=null;
+  function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.5)}catch(e){}}
+  $$('.timer').forEach(function(t){
+    t.label=t.querySelector('span');
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.left=+t.dataset.sec;t.label.textContent=fmt(t.left);t.classList.remove('run','done')};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){t.left--;t.label.textContent=fmt(t.left);if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run');t.classList.add('done');beep()}},1000);
+    };
+    t.reset();t.addEventListener('click',t.toggle);
+  });
+  $$('.preset').forEach(function(b){b.addEventListener('click',function(){
+    var w=b.closest('.tmw'),t=$('.timer',w||b.closest('.slide'));if(!t)return;
+    t.dataset.sec=b.dataset.sec;t.reset();
+  })});
+  function resetSlide(s){
+    $$('.tap',s).forEach(function(e){toggle(e,false)});
+    $$('.timer',s).forEach(function(t){t.reset()});
+    s.dispatchEvent(new Event('deck-reset'));
+  }
+  var mg=$('.mg',menu),lastStage='';
+  slides.forEach(function(s,i){
+    var b=el('button','','<b>'+lab(s)+'</b><span>'+s.dataset.label+'<small>'+s.dataset.time+' min</small></span>');
+    b.onclick=function(){menu.classList.remove('on');show(i)};mg.appendChild(b);
+  });
+  function toggleMenu(){menu.classList.toggle('on')}
+  $('#menuBtn').onclick=toggleMenu;$('#menuX').onclick=toggleMenu;
+  function fullscreen(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(menu.classList.contains('on')){if(e.key==='Escape'||e.key==='m'||e.key==='M')toggleMenu();return}
+    var k=e.key,s=slides[cur];
+    if(e.target.tagName==='BUTTON'&&(k===' '||k==='Enter'))return;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=$$('.tap',s)[+k-1];if(t)toggle(t)}
+    else if(k==='r'||k==='R')resetSlide(s);
+    else if(k==='t'||k==='T'){var tm=$('.timer',s);if(tm)tm.toggle()}
+    else if(k==='m'||k==='M')toggleMenu();
+    else if(k==='f'||k==='F')fullscreen();
+  });
+  $('#prev').onclick=function(){show(cur-1)};$('#next').onclick=function(){show(cur+1)};$('#fsBtn').onclick=fullscreen;
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,a,.menu')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+  var controls=$('#controls'),idle;
+  function wake(){controls.classList.remove('idle');clock.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle');clock.classList.add('idle')},3000)}
+  addEventListener('mousemove',wake);addEventListener('keydown',wake);wake();
+  var start=parseInt((location.hash||'').slice(1),10);show(start>0?start-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+
+</script>
+</body>
+</html>

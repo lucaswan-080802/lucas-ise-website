@@ -1,0 +1,36 @@
+{
+  "lesson": {
+    "number": "Z8",
+    "title": "The Time *Route*",
+    "subtitle": "Process flowcharts and diagram labelling: follow arrows and leader lines",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "links": [
+    {
+      "href": "trial-handout.html",
+      "title": "Rainwater collector trial",
+      "note": "Printable one-page Handout D · 6 labels · 7 minutes"
+    }
+  ],
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "complete"],
+  "settings": { "flashcards": { "mixed": true }, "complete": { "extraWords": ["trigger", "settle"] } },
+  "vocab": [
+    { "word": "accumulate", "meaning_vi": "tích tụ, chất đống", "definition_en": "To gradually collect or build up in one place.", "example": "Dead vegetation accumulates in waterlogged swamps." },
+    { "word": "escape", "meaning_vi": "thoát ra", "definition_en": "To get out of a place or container.", "example": "Water and gases escape from the peat under pressure." },
+    { "word": "convert into", "meaning_vi": "chuyển đổi thành", "definition_en": "To change something into a different form.", "example": "Bacteria convert ammonia into nitrite." },
+    { "word": "be buried beneath", "meaning_vi": "bị chôn vùi bên dưới", "definition_en": "To be covered by layers of material above.", "example": "Old plant remains were buried beneath thick layers of sediment." },
+    { "word": "pass through", "meaning_vi": "đi qua", "definition_en": "To move from one side of something to the other.", "example": "Rainwater passes through a mesh screen before it enters the pipe." },
+    { "word": "drain away", "meaning_vi": "chảy đi, thoát đi", "definition_en": "To flow out slowly from a place.", "example": "Surplus water drains away through an overflow hose." }
+  ],
+  "sentences": [
+    { "full": "Dead plants accumulate in waterlogged swamps.", "gapWord": "accumulate" },
+    { "full": "Bacteria convert ammonia into nitrite.", "gapWord": "convert" },
+    { "full": "Gases escape from the peat as it is compressed.", "gapWord": "escape" },
+    { "full": "Rainwater passes through a mesh screen first.", "gapWord": "passes" },
+    { "full": "Surplus water can drain away through a hose.", "gapWord": "drain" }
+  ]
+}
