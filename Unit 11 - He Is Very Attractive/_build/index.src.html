@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 11: He’s Very Attractive! · ISE Knowledge Basic</title>
+<!-- ISE Knowledge Basic · Essential English: Begin Again, Unit 11, p. 69–73 · CEFR A1 adults · 60 min · up to 4 students.
+     Edit this file (_build/index.src.html), then run: python3 "Unit 11 - He Is Very Attractive/_build/build.py"
+     Labels: yellow "Textbook p. X" = wording copied exactly from the book. "Teacher-created" = added for this class. -->
+<style>
+/* === FONTS (embedded by the build, so the deck works offline) === */
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;src:url(assets/BeVietnamPro-Medium.ttf)}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;src:url(assets/BeVietnamPro-Bold.ttf)}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;src:url(assets/BeVietnamPro-ExtraBold.ttf)}
+
+/* === ISE TOKENS (no blue or teal: ink + ISE yellow only) === */
+:root{
+  --y:#F6CC16;--y50:#FFFBEA;--y100:#FEF6DA;--y700:#B08C06;--gold-text:#7D6300;
+  --g50:#F4F5F5;--g100:#EAECEB;--g200:#DCDEDD;--g500:#747675;--g600:#5E6160;--g700:#454847;--g800:#2C2E2D;--ink:#1E201F;
+  --red:#D2483B;--red50:#FBEDEB;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.16,.84,.44,1);
+  --stage-bg:#1E201F;--slide-bg:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* === FIXED 16:9 STAGE === */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck-controls,.progress,.notes{display:none!important}
+  .r{visibility:visible!important}
+  .hint{visibility:hidden}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* === SHARED COMPONENTS (1920×1080) === */
+body{font-family:var(--font);color:var(--ink);font-weight:500}
+b,strong{font-weight:800}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:5px solid var(--y700);outline-offset:3px}
+.fr{position:absolute;inset:0;padding:40px 90px 56px;display:flex;flex-direction:column;gap:24px}
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-top:6px solid var(--ink);border-bottom:2px solid var(--ink);padding:10px 2px;font-size:24px;font-weight:700;flex:none}
+.mast b{font-size:26px}
+.mast span:last-child{text-align:right}
+.ink{--slide-bg:var(--ink);color:#fff}
+.ink .mast{border-color:#fff}
+.head{display:flex;align-items:center;justify-content:space-between;gap:40px;flex:none}
+.t{font-size:62px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.t em{font-style:normal;color:var(--y700)}
+.ink .t em{color:var(--y)}
+.src{display:inline-block;font-size:26px;font-weight:700;color:var(--g700);background:var(--g50);border-radius:999px;padding:8px 24px;line-height:1.3;white-space:nowrap}
+.src.book{background:var(--y);color:var(--ink)}
+.src.tc{background:#fff;border:3px solid var(--g200);color:var(--ink)}
+.card{background:#fff;color:var(--ink);border:2px solid var(--g100);border-radius:30px;box-shadow:0 10px 26px rgba(30,32,31,.07)}
+.grow{flex:1;min-height:0}
+.disc{width:64px;height:64px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center;font-size:32px;font-weight:800;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:28px;font-weight:700;background:#fff;color:var(--ink);border:3px solid var(--g200);border-radius:999px;padding:10px 28px;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.yel,.btn[aria-pressed=true]{background:var(--y);border-color:var(--y)}
+.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hl{background:var(--y);color:var(--ink);padding:0 .18em;border-radius:.18em}
+.blank{display:inline-block;width:260px;border-bottom:5px solid currentColor;vertical-align:-6px;margin:0 8px}
+.sticker{position:absolute;filter:drop-shadow(0 8px 14px rgba(30,32,31,.16));pointer-events:none}
+.tl{font-size:28px;font-weight:700}
+.lead{font-size:38px;font-weight:700;line-height:1.35;color:var(--ink);flex:none}
+.ans{display:block;font-size:38px;font-weight:800;color:var(--gold-text);line-height:1.3}
+.ink .ans{color:var(--y)}
+.stack{display:flex;flex-direction:column;gap:18px;min-height:0}
+.band{background:var(--y);color:var(--ink);border-radius:26px;padding:18px 34px;font-size:38px;font-weight:700;line-height:1.35}
+.note{font-size:26px;font-weight:500;color:var(--g700);line-height:1.35}
+/* Reveals keep their space, so nothing jumps */
+.r{visibility:hidden}
+.r.on{visibility:visible;animation:rise .28s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+/* Pictures: text fallback sits under the image */
+.pic{position:relative;overflow:hidden;background:var(--y100);display:grid;place-items:center;min-width:0;min-height:0;margin:0}
+.pic .fb{font-size:30px;font-weight:700;text-align:center;padding:24px;color:var(--ink)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Timer */
+.timer{font-size:40px;font-weight:800;background:var(--ink);color:#fff;border-radius:999px;padding:6px 32px;font-variant-numeric:tabular-nums;min-width:180px;text-align:center;flex:none}
+.ink .timer{background:#fff;color:var(--ink)}
+.timer.run,.ink .timer.run{background:var(--y);color:var(--ink)}
+.timer.done,.ink .timer.done{background:var(--red);color:#fff}
+/* Stress: plain first, highlighted on → */
+.st{padding:0 .08em;border-radius:.16em}
+.st.on{text-transform:uppercase;font-weight:800;border-bottom:8px solid var(--y)}
+.st.nuc.on{background:var(--y);border-bottom:0;color:var(--ink)}
+.bar{font-style:normal;color:var(--y700);font-weight:800;margin:0 .25em}
+@media print{.st{text-transform:uppercase;font-weight:800;background:var(--y)}}
+/* Gap with hidden answer */
+.gap{display:inline-grid;min-width:150px;text-align:center;border-bottom:5px solid currentColor;line-height:1.15;padding:0 10px;font-weight:800}
+.gap>*{grid-area:1/1}
+.gap .r{color:var(--gold-text)}
+
+/* === COVER === */
+.cover{--slide-bg:var(--y50)}
+.cover .logo{position:absolute;left:90px;top:60px;height:92px}
+.cover .ct{position:absolute;left:90px;top:196px;width:1000px}
+.cover .lv{font-size:30px;font-weight:700;margin-bottom:20px}
+.cover h1{font-size:112px;line-height:1.04;font-weight:800;letter-spacing:-.03em}
+.cover h1 em{font-style:normal;color:var(--y700)}
+.cover .by{font-size:32px;font-weight:700;margin:40px 0 14px;color:var(--g700)}
+.cover ol{list-style:none;display:grid;gap:12px}
+.cover li{display:flex;align-items:center;gap:20px;font-size:36px;font-weight:700}
+.cover li .disc{width:54px;height:54px;font-size:28px}
+.cpanel{position:absolute;right:0;top:0;width:760px;height:1080px;background:var(--y);padding:40px;display:grid}
+.cpanel .pic{border-radius:30px}
+
+/* === REACTION GAME === */
+.inv4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.inv4 button{display:flex;flex-direction:column;overflow:hidden;width:100%;padding:0;border:8px solid var(--g100);border-radius:30px;background:#fff;transition:opacity .2s}
+.inv4 .pic{flex:1;width:100%}
+.inv4 p{font-size:33px;font-weight:800;line-height:1.25;padding:14px 20px;height:130px;display:grid;place-items:center;text-align:center}
+.inv4 button[aria-pressed=true]{border-color:var(--y);background:var(--y)}
+.inv4.spot button[aria-pressed=false]{opacity:.35}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:none}
+.yn>div{display:flex;align-items:center;gap:26px;border-radius:30px;padding:18px 32px}
+.yn .yes{background:var(--y)}
+.yn .no{background:var(--ink);color:#fff}
+.yn b{font-size:52px;min-width:120px}
+.yn small{display:block;font-size:26px;font-weight:700;opacity:.8}
+.yn span.r{font-size:44px;font-weight:800}
+.say{display:flex;align-items:center;justify-content:space-between;gap:30px;flex:none}
+
+/* === DIALOGUE === */
+.dl{display:grid;grid-template-columns:360px 1fr;gap:44px}
+.faces{display:flex;flex-direction:column;gap:22px;min-height:0}
+.faces .pic{flex:1;border-radius:28px}
+.faces .pic b{position:absolute;left:0;bottom:0;z-index:2;background:var(--ink);color:#fff;font-size:30px;padding:6px 22px;border-radius:0 18px 0 0}
+.faces .pic.y b{background:var(--y);color:var(--ink)}
+.chat{display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.ln{display:flex;align-items:center;gap:18px;align-self:flex-start}
+.ln .who{font-size:27px;font-weight:800;width:120px;text-align:right;flex:none}
+.ln p{font-size:34px;font-weight:700;line-height:1.28;border-radius:34px 34px 34px 6px;padding:8px 30px;background:var(--y);max-width:1180px}
+.ln.s{align-self:flex-end;flex-direction:row-reverse}
+.ln.s .who{text-align:left}
+.ln.s p{background:var(--ink);color:#fff;border-radius:34px 34px 6px 34px}
+.ln.cont .who{visibility:hidden}
+/* Fill-in dialogue (Speaking some more) */
+.fill .ln p{font-size:38px;padding:10px 32px}
+.fill .ln .who{width:200px;font-size:26px}
+.fill .ln p .gap{min-width:300px;border-bottom-width:4px}
+.fill .ln.s p .gap .r{color:var(--y)}
+.fill .ln p .gap .hint{color:var(--g600);font-weight:700;font-size:30px}
+.fill .ln.s p .gap .hint{color:#B9BBBA}
+.fill .ln p .gap:has(.r.on) .hint{visibility:hidden}
+
+/* === QUESTIONS === */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.qa{display:flex;align-items:center;gap:28px;padding:18px 34px;width:100%;flex:1}
+.qa p{font-size:40px;font-weight:700;line-height:1.25}
+.qa .ans{font-size:36px;margin-top:6px}
+.colh{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:34px;font-weight:800;flex:none}
+.qline{display:block;font-size:30px;font-weight:700;margin-top:6px;background:var(--y100);border-radius:14px;padding:4px 16px;color:var(--ink)}
+
+/* === EXPRESSIONS (classify) === */
+.ex8{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:18px;grid-auto-flow:row dense}
+.ex8 button{border-radius:26px;border:3px solid var(--g100);background:var(--y50);padding:16px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;width:100%}
+.ex8 button span{font-size:36px;font-weight:800;line-height:1.22}
+.ex8 .fn{display:grid;height:54px;border-radius:16px;background:var(--g50);place-items:center;font-size:28px;font-weight:800}
+.ex8 .fn>*{grid-area:1/1}
+.ex8 .fn .q{color:var(--g600)}
+.ex8 .fn .r{display:grid;place-items:center;width:100%;height:100%;border-radius:16px}
+.ex8 [data-c=i] .fn .r{background:var(--y)}
+.ex8 [data-c=a] .fn .r{background:var(--ink);color:#fff}
+.ex8 .hd{display:none;font-size:34px;font-weight:800;align-self:end;padding:0 8px;border-bottom:5px solid var(--ink)}
+.ex8.sorted{grid-template-columns:1fr 1fr;grid-template-rows:auto;grid-auto-rows:1fr;gap:12px 30px}
+.ex8.sorted .hd{display:block;order:-1}
+.ex8.sorted [data-c=i]{grid-column:1}
+.ex8.sorted [data-c=a]{grid-column:2}
+.ex8.sorted button{flex-direction:row;align-items:center;padding:8px 22px}
+.ex8.sorted button span{font-size:34px}
+.ex8.sorted .fn{display:none}
+
+/* === FORM === */
+.formula{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:46px;font-weight:800}
+.formula span{background:var(--y);border-radius:20px;padding:8px 24px}
+.formula span.k{background:var(--ink);color:#fff}
+.formula i{font-style:normal;color:var(--g600)}
+.exl{font-size:36px;font-weight:700;line-height:1.5}
+.exl u{text-decoration:none;border-bottom:6px solid var(--y)}
+.ccq{display:flex;flex-direction:column;gap:6px;padding:16px 30px;width:100%}
+.ccq p{font-size:34px;font-weight:700;line-height:1.3}
+.ccq .ans{font-size:34px}
+.gaps{display:flex;flex-direction:column;gap:14px}
+.gaps button{display:flex;align-items:center;gap:24px;padding:14px 28px;font-size:40px;font-weight:700;width:100%}
+.gaps .disc{width:56px;height:56px;font-size:28px}
+
+/* === PRONUNCIATION === */
+.pr{display:flex;flex-direction:column;gap:18px}
+.pr button{display:flex;align-items:center;gap:28px;padding:20px 36px;width:100%;flex:1}
+.pr p{font-size:52px;font-weight:700;line-height:1.3}
+.chain{display:flex;align-items:center;gap:20px;flex-wrap:nowrap}
+.chain span.r{background:var(--y100);border-radius:22px;padding:12px 26px;font-size:38px;font-weight:800;white-space:nowrap}
+.chain span.r:last-child{background:var(--y)}
+.chain i{font-style:normal;font-size:40px;font-weight:800;color:var(--y700)}
+.tone{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:none}
+.tone button{display:flex;align-items:center;gap:24px;padding:18px 30px;border-radius:30px;border:6px solid var(--g100);background:#fff;width:100%}
+.tone b{font-size:44px}
+.tone span{font-size:30px;font-weight:700;color:var(--g700);line-height:1.3}
+.tone button[aria-pressed=true]{background:var(--y);border-color:var(--y)}
+.tone button[aria-pressed=true] span{color:var(--ink)}
+.face{width:84px;height:84px;flex:none}
+
+/* === PICTURE PROMPTS === */
+.pp{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;flex:none;height:300px}
+.pp button{display:grid;grid-template-columns:270px 1fr;overflow:hidden;width:100%;padding:0;border:6px solid var(--g100);border-radius:28px;background:#fff}
+.pp .pic{height:100%}
+.pp .tx{padding:14px 20px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.pp .tx .disc{width:52px;height:52px;font-size:28px;background:var(--g100)}
+.pp .tx b{font-size:32px;line-height:1.2}
+.pp .tx small{font-size:27px;font-weight:700;color:var(--g700);line-height:1.25}
+.pp button[aria-pressed=true]{border-color:var(--y);background:var(--y50)}
+.pp button[aria-pressed=true] .disc{background:var(--y)}
+.mdl{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.mdl>div{padding:18px 30px;display:flex;flex-direction:column;gap:6px;min-height:0}
+.mdl h3{font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.mdl p{font-size:30px;font-weight:700;line-height:1.32;display:flex;gap:16px}
+.mdl p>b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--g100);display:grid;place-items:center;font-size:22px;margin-top:3px}
+.mdl p.bb>b{background:var(--ink);color:#fff}
+.mdl u{text-decoration:none;border-bottom:5px solid var(--y700)}
+.mdl .you{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mdl .you p>b{background:#fff;color:var(--ink)}
+.mdl .you p.bb>b{background:var(--y)}
+.mdl .you mark{background:var(--y);color:var(--ink);border-radius:.18em;padding:0 .15em}
+
+/* === REFUSALS === */
+.ref3{display:flex;flex-direction:column;gap:14px}
+.ref3 div{background:var(--y50);border-radius:22px;padding:12px 26px;font-size:34px;font-weight:700;line-height:1.3}
+.k1{border-bottom:6px solid var(--ink)}
+.k2{background:var(--y);border-radius:.16em;padding:0 .12em}
+.k3{border-bottom:6px dashed var(--y700)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:30px;font-weight:800}
+.legend span{border-radius:999px;padding:6px 22px;background:var(--g50)}
+.yn3{display:flex;flex-direction:column;gap:10px}
+.yn3 button{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 28px;font-size:34px;font-weight:700;width:100%}
+.yn3 .ans{font-size:34px}
+
+/* === WEEKEND PLANS === */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.plans .card{overflow:hidden;display:flex;flex-direction:column;padding:0}
+.plans .pic{flex:1}
+.plans h3{font-size:38px;font-weight:800;padding:12px 24px 0}
+.plans p{font-size:32px;font-weight:700;color:var(--g700);padding:0 24px 14px}
+.how{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;flex:none}
+.how div{background:var(--g50);border-radius:22px;padding:12px 18px;font-size:27px;font-weight:700;line-height:1.28;display:flex;gap:12px}
+.how b{color:var(--gold-text);font-size:30px}
+.strip{display:flex;gap:12px;flex:none}
+.strip span{flex:1;text-align:center;background:var(--y);border-radius:999px;padding:10px 8px;font-size:27px;font-weight:800;white-space:nowrap}
+.rounds{display:flex;gap:16px;align-items:center}
+.rounds .tl{font-size:24px;white-space:nowrap}
+.rounds .timer{min-width:140px;font-size:34px;padding:6px 22px}
+
+/* === EXIT === */
+.sit{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:20px}
+.sit .card{display:flex;align-items:center;gap:26px;padding:16px 32px;position:relative}
+.sit p{font-size:40px;font-weight:800;line-height:1.25}
+.sit .who{position:absolute;right:18px;top:14px;font-size:24px;font-weight:800;background:var(--ink);color:#fff;border-radius:999px;padding:4px 16px}
+.chk{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;flex:none}
+.chk button{display:flex;align-items:center;gap:14px;background:var(--g50);border-radius:20px;padding:12px 18px;font-size:27px;font-weight:700;line-height:1.22;min-height:96px}
+.chk i{width:34px;height:34px;border:4px solid var(--ink);border-radius:10px;flex:none}
+.chk button[aria-pressed=true]{background:var(--y)}
+.chk button[aria-pressed=true] i{background:var(--ink)}
+.hw{display:flex;align-items:center;gap:24px;flex:none;position:relative;padding-right:150px}
+
+/* === PRESENTER CHROME === */
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--y);z-index:900}
+.deck-controls{display:flex;align-items:center;gap:4px;background:rgba(30,32,31,.94);color:#fff;font-size:15px;font-weight:700;padding:6px 10px;border-radius:999px;transition:opacity .25s;white-space:nowrap}
+.deck-controls.idle{opacity:0;pointer-events:none}
+.deck-controls:focus-within{opacity:1;pointer-events:auto}
+.deck-controls button{min-height:40px;padding:0 13px;border-radius:999px}
+.deck-controls button:hover{background:rgba(255,255,255,.16)}
+.deck-controls output{min-width:66px;text-align:center}
+.notes{position:fixed;left:20px;bottom:84px;width:min(620px,calc(100vw - 40px));max-height:70vh;overflow:auto;background:#fff;color:var(--ink);font-size:17px;line-height:1.5;padding:18px 22px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);z-index:1002;white-space:pre-line}
+.notes b{display:block;margin-bottom:6px}
+[hidden]{display:none!important}
+
+/* ===================== UNIT 11 ADDITIONS ===================== */
+.pic.top img{object-position:50% 18%}
+.ring{position:absolute;z-index:2;border:10px solid var(--y);border-radius:44px;box-shadow:0 0 0 4px var(--ink),inset 0 0 0 4px var(--ink)}
+.cap{position:absolute;left:0;bottom:0;z-index:2;background:var(--ink);color:#fff;font-size:28px;font-weight:800;padding:6px 22px;border-radius:0 18px 0 0}
+.cap.y{background:var(--y);color:var(--ink)}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:16px;min-height:0}
+.mosaic .pic{border-radius:26px}
+.mosaic .pic img{object-position:50% 20%}
+.cover .sub{font-size:38px;font-weight:700;color:var(--g700);margin-top:22px;line-height:1.3}
+.cover h1{font-size:118px}
+.cover .ct{top:170px}
+.cover .by{margin:34px 0 14px}
+
+/* TPR */
+.tpr{display:grid;grid-template-columns:790px 1fr;gap:40px}
+.tpr .left{display:flex;flex-direction:column;gap:16px;min-height:0}
+.tpr .left .big{height:560px;border-radius:30px;flex:none}
+.tpr .left .big img{object-position:50% 30%}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:1;min-height:0}
+.four .pic{border-radius:20px;background:#fff;border:2px solid var(--g100)}
+.four .pic img{object-fit:contain;background:#fff}
+.cmds{display:flex;flex-direction:column;gap:8px}
+.cmd{display:flex;align-items:center;gap:16px;width:100%;padding:3px 22px;border:4px solid var(--g100);border-radius:24px;background:#fff;transition:background .15s}
+.cmd b{font-size:32px;line-height:1.15;flex:1}
+.cmd small{font-size:22px;font-weight:700;color:var(--g600)}
+.cmd .disc{width:44px;height:44px;font-size:24px}
+.cmd[aria-pressed=true]{background:var(--y);border-color:var(--ink)}
+.cmd[aria-pressed=true] small{color:var(--ink)}
+.qs2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.qs2 .card{padding:12px 24px;width:100%}
+.qs2 p{font-size:32px;font-weight:800}
+.qs2 .ans{font-size:32px}
+
+/* word slides */
+.wd{display:grid;grid-template-columns:690px 1fr;gap:46px}
+.wd>.pic{border-radius:38px}
+.wd .rt{display:flex;flex-direction:column;gap:18px;min-height:0}
+.wtag{display:flex;align-items:center;gap:14px;flex-wrap:wrap;flex:none}
+.wtag .cnt{font-size:26px;font-weight:800;color:var(--g600);margin-left:auto}
+.wword{font-size:128px;line-height:1.02;font-weight:800;letter-spacing:-.03em}
+.wword.m{font-size:104px}
+.wword.l{font-size:88px}
+.wipa{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.wipa .ipa{font-size:50px;font-weight:700;color:var(--g700)}
+.wipa .vi{font-size:46px;font-weight:800;color:var(--gold-text);background:var(--y100);border-radius:18px;padding:2px 22px}
+.wex{font-size:50px;font-weight:700;line-height:1.22}
+.wex u{text-decoration:none;background:var(--y);border-radius:.16em;padding:0 .14em}
+.wex small{display:block;font-size:26px;font-weight:700;color:var(--g600);margin-top:4px}
+.wd .ccq{padding:14px 28px}
+.wd .ccq p{font-size:35px}
+.wd .ccq .ans{font-size:35px}
+.tip{background:var(--ink);color:#fff;border-radius:24px;padding:14px 28px;font-size:31px;font-weight:700;line-height:1.3}
+.tip b{color:var(--y)}
+
+/* retrieval grid */
+.rg{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr;gap:18px}
+.rg button{display:flex;flex-direction:column;overflow:hidden;padding:0;border:4px solid var(--g100);border-radius:26px;background:#fff;width:100%;min-height:0}
+.rg .pic{flex:1;border-radius:0}
+.rg .pic img{object-position:50% 22%}
+.rg .wl{height:74px;display:grid;place-items:center;font-size:34px;font-weight:800;background:var(--y);text-align:center;line-height:1.1;padding:0 10px}
+.rg .wl>*{grid-area:1/1}
+.rg .wl .q{color:var(--g600);font-size:44px}
+.rg .wl .r{display:grid;place-items:center;width:100%;height:100%;background:var(--y)}
+.rg button:has(.r.on) .q{visibility:hidden}
+
+/* attraction slide */
+.att{display:grid;grid-template-columns:1.1fr 1fr;gap:34px}
+.chips6{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:14px}
+.chips6 button{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:12px 22px;border:3px solid var(--g100);border-radius:24px;background:var(--y50);width:100%;position:relative}
+.chips6 b{font-size:44px}
+.chips6 .ipa{font-size:28px;font-weight:700;color:var(--g600)}
+.chips6 em{font-style:normal;font-size:29px;font-weight:700}
+.chips6 .sup{position:absolute;right:14px;top:12px;font-size:20px;font-weight:800;background:var(--ink);color:#fff;border-radius:999px;padding:2px 12px}
+.scale{display:flex;align-items:stretch;gap:0}
+.scale>div{flex:1;text-align:center;padding:16px 8px;font-size:35px;font-weight:800;background:var(--y100);position:relative;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%,28px 50%);margin-left:-14px}
+.scale>div:first-child{clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%);margin-left:0}
+.scale>div:nth-child(2){background:#FBE48A}
+.scale>div:nth-child(3){background:var(--y)}
+.eq{display:flex;align-items:center;gap:16px;font-size:36px;font-weight:700;line-height:1.25}
+.eq i{font-style:normal;font-size:44px;font-weight:800;color:var(--y700)}
+
+/* grammar */
+.gram{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.gcol{display:flex;flex-direction:column;gap:12px;min-height:0}
+.gcol h3{font-size:50px;font-weight:800;border-radius:24px;padding:10px 30px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:132px;line-height:1.1}
+.gcol.be h3{background:var(--y)}
+.gcol.have h3{background:var(--ink);color:#fff}
+.gcol h3 small{font-size:26px;font-weight:700;opacity:.8}
+.gcol .ln2{font-size:52px;font-weight:700;padding:12px 30px;border-radius:22px;background:var(--g50);line-height:1.2;flex:1;display:flex;align-items:center;text-align:left}
+.gcol.be .ln2 b{background:var(--y);border-radius:.2em;padding:0 .2em}
+.gcol.have .ln2 b{background:var(--ink);color:#fff;border-radius:.2em;padding:0 .2em}
+.ccq2{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:none}
+.ccq2 .ccq p{font-size:32px}
+
+/* sorting */
+.srt{display:grid;grid-template-columns:1fr 1.05fr;gap:30px}
+.bank{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(0,1fr);gap:12px;align-content:stretch;padding:14px;background:var(--g50);border-radius:30px;min-height:0}
+.bank:empty::after{content:"All sorted!";grid-column:1/-1;display:grid;place-items:center;font-size:54px;font-weight:800;color:var(--gold-text)}
+.wc{border:3px solid var(--g200);background:#fff;border-radius:20px;font-size:36px;font-weight:800;text-align:center;padding:6px 10px;line-height:1.15;cursor:grab;display:grid;place-items:center}
+.wc.sel{background:var(--y);border-color:var(--ink)}
+.wc.bad{animation:shake .45s;background:var(--red50);border-color:var(--red);color:var(--red)}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.buckets{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:0}
+.bk{border:5px dashed var(--g200);border-radius:30px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-height:0;cursor:pointer;background:#fff;width:100%}
+.bk h3{font-size:56px;font-weight:800;line-height:1;padding-bottom:6px}
+.bk.is h3{color:var(--ink)}
+.bk.is{border-color:var(--y700)}
+.bk.has{border-color:var(--ink)}
+.bk.over,.bk:hover{background:var(--y50)}
+.bk .got{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.bk .got span{font-size:31px;font-weight:800;border-radius:14px;padding:2px 14px}
+.bk.is .got span{background:var(--y)}
+.bk.has .got span{background:var(--ink);color:#fff}
+.sc{display:flex;align-items:center;gap:20px;flex:none;flex-wrap:wrap}
+.sc .score{font-size:44px;font-weight:800;background:var(--ink);color:#fff;border-radius:999px;padding:4px 30px;font-variant-numeric:tabular-nums}
+.sc .msg{font-size:40px;font-weight:800;flex:1;min-width:300px;line-height:1.2}
+.msg.ok{color:#2E7D32}.msg.no{color:var(--red)}
+
+/* error detective */
+.ed{display:flex;flex-direction:column;gap:14px}
+.ed button{display:grid;grid-template-columns:70px 1fr 1fr;align-items:center;gap:24px;padding:12px 30px;width:100%;flex:1}
+.ed .wrong{font-size:46px;font-weight:700;color:var(--red);text-decoration:line-through;text-decoration-thickness:4px}
+.ed .fix{display:flex;flex-direction:column}
+.ed .fix b{font-size:44px;color:var(--gold-text);font-weight:800}
+.ed .fix small{font-size:27px;font-weight:700;color:var(--g700)}
+
+/* pronunciation 1 */
+.mouth{display:flex;flex-direction:column;gap:6px;padding:14px 22px 16px;min-height:0}
+.mouth h3{font-size:44px;font-weight:800;display:flex;align-items:baseline;gap:14px}
+.mouth h3 small{font-size:28px;color:var(--g600)}
+.mouth svg{width:100%;height:auto;flex:1;min-height:0}
+.mouth p{font-size:30px;font-weight:700;line-height:1.25}
+.m3{display:grid;grid-template-columns:1fr 1fr 0.9fr;gap:22px}
+.pair2{display:flex;flex-direction:column;gap:14px;padding:18px 26px}
+.pair2 .big2{display:flex;justify-content:space-around;gap:16px}
+.pair2 .big2 button{flex:1;display:flex;flex-direction:column;align-items:center;border:4px solid var(--g100);border-radius:22px;padding:6px;background:var(--y50)}
+.pair2 .big2 b{font-size:62px}.pair2 .big2 span{font-size:30px;font-weight:700;color:var(--g700)}
+.pair2 .fing{font-size:31px;font-weight:700;line-height:1.3}
+.rnd{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.rnd .chip{font-size:44px;font-weight:800;background:var(--ink);color:#fff;border-radius:18px;padding:0 24px;min-width:150px;text-align:center}
+.strs{display:flex;gap:22px}
+.strs button{flex:1;display:flex;flex-direction:column;align-items:center;padding:12px 10px;gap:2px;width:100%}
+.strs p{font-size:60px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.strs small{font-size:24px;font-weight:700;color:var(--g600)}
+.strs .st.on{padding:0 .1em}
+.prs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prs button{padding:14px 24px;width:100%;font-size:38px;font-weight:700;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center}
+
+/* guess who */
+.gw3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;flex:none}
+.gw3 button{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:18px;padding:10px 20px 10px 12px;border:5px solid var(--g100);border-radius:30px;background:#fff;width:100%}
+.gw3 .cir{width:200px;height:200px;border-radius:50%;overflow:hidden;position:relative;background:var(--y100)}
+.gw3 .cir img{position:absolute;left:50%;top:50%;width:112%;height:112%;transform:translate(-50%,-50%);object-fit:cover}
+.gw3 .tx{display:flex;flex-direction:column;gap:6px}
+.gw3 .tx .disc{width:48px;height:48px;font-size:26px}
+.gw3 b{font-size:38px;line-height:1.15}
+.gw3 small{font-size:29px;font-weight:700;color:var(--g700)}
+.gw3 button[aria-pressed=true]{background:var(--y);border-color:var(--ink)}
+.gw3 button[aria-pressed=true] small{color:var(--ink)}
+.gw3 button[aria-pressed=true] .disc{background:var(--ink);color:#fff}
+.gwb{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:20px}
+.gwb>.card{padding:14px 26px;display:flex;flex-direction:column;gap:7px;min-height:0}
+.gwb h3{font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gwb .mdl2 p{font-size:28px;font-weight:700;line-height:1.28;display:flex;gap:12px}
+.gwb .mdl2 p>b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--g100);display:grid;place-items:center;font-size:21px;margin-top:2px}
+.gwb .mdl2 p.bb>b{background:var(--ink);color:#fff}
+.gwb .mdl2 u{text-decoration:none;border-bottom:5px solid var(--y700)}
+.qbank{display:flex;flex-direction:column;gap:8px}
+.qbank button{font-size:30px;font-weight:700;background:var(--y50);border-radius:18px;padding:6px 18px;width:100%;line-height:1.25}
+.qbank button:hover{background:var(--y)}
+.steps4{display:flex;flex-direction:column;gap:8px}
+.steps4 div{display:flex;gap:14px;align-items:center;font-size:30px;font-weight:700}
+.steps4 .disc{width:42px;height:42px;font-size:24px}
+.secret{display:flex;align-items:center;gap:14px;margin-top:auto;flex-wrap:wrap}
+.secret .chip{font-size:34px;font-weight:800;background:var(--ink);color:#fff;border-radius:16px;padding:2px 22px;min-width:130px;text-align:center}
+
+/* dialogue extras */
+.sit1{display:flex;gap:22px;align-items:stretch;flex:none}
+.sit1 .band{flex:1;font-size:33px;padding:12px 28px}
+.sit1 .gist{flex:1;background:var(--g50);border-radius:26px;padding:12px 28px;font-size:33px;font-weight:700;line-height:1.3}
+.sit1 .gist .ans{font-size:33px;display:inline}
+.dl .ln p{font-size:36px}
+.isw,.haw{border-radius:.18em;padding:0 .14em;transition:background .2s}
+.chat.mark .isw{background:#fff;color:var(--ink);box-shadow:inset 0 -.52em 0 var(--y)}
+.chat.mark .ln.s .isw{background:var(--y);color:var(--ink);box-shadow:none}
+.chat.mark .haw{background:var(--ink);color:#fff;outline:3px solid #fff}
+.chat.mark .ln.s .haw{background:#fff;color:var(--ink);outline:3px solid var(--ink)}
+.chat.mark .ln:not(.s) .isw{background:var(--ink);color:var(--y);box-shadow:none}
+.chat.mark .ln:not(.s) .haw{background:#fff;color:var(--ink);outline:3px solid var(--ink)}
+.legend2{display:flex;gap:12px;align-items:center;font-size:26px;font-weight:800}
+.legend2 span{border-radius:999px;padding:2px 20px}
+.legend2 .a{background:var(--y)}.legend2 .b{background:var(--ink);color:#fff}
+.faces .sm{flex:none;height:auto}
+.situ{background:var(--y50);border:3px solid var(--g100);border-radius:26px;padding:16px 22px;font-size:29px;font-weight:700;line-height:1.35}
+.situ b{display:block;font-size:24px;color:var(--gold-text);letter-spacing:.04em;text-transform:uppercase}
+
+/* what / who */
+.ww{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ww .card{display:flex;flex-direction:column;overflow:hidden;padding:0;width:100%}
+.ww .pic{flex:1;border-radius:0}
+.ww .pic img{object-position:50% 25%}
+.ww .tx{padding:14px 26px 16px;display:flex;flex-direction:column;gap:8px}
+.ww .q{font-size:42px;font-weight:800;line-height:1.15}
+.ww .q mark{background:var(--y);border-radius:.16em;padding:0 .12em;color:var(--ink)}
+.ww .ans{font-size:36px}
+
+/* speaking with pictures 73 */
+.sp3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sp3 .card{padding:14px 20px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.sp3 .cir{width:250px;height:250px;border-radius:50%;overflow:hidden;position:relative;background:var(--y100);flex:none}
+.sp3 .cir img{position:absolute;left:50%;top:50%;width:114%;height:114%;transform:translate(-50%,-50%);object-fit:cover}
+.sp3 h3{font-size:36px;font-weight:800;display:flex;align-items:center;gap:14px}
+.sp3 h3 .disc{width:48px;height:48px;font-size:26px}
+.sp3 .kw{font-size:30px;font-weight:700;color:var(--g700)}
+.sp3 .a1{font-size:32px;font-weight:800;line-height:1.28;text-align:center}
+.sp3 .a1 .r{display:block;color:var(--gold-text)}
+.mdl3{display:grid;grid-template-columns:230px 1fr;gap:26px;padding:14px 26px;align-items:center}
+.mdl3 p{font-size:29px;font-weight:700;line-height:1.28;display:flex;gap:14px}
+.mdl3 p>b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--g100);display:grid;place-items:center;font-size:21px;margin-top:2px}
+.mdl3 p.bb>b{background:var(--ink);color:#fff}
+.mdl3 u{text-decoration:none;border-bottom:5px solid var(--y700)}
+.mdl3 .col{display:grid;grid-template-columns:1fr 1fr;gap:4px 34px}
+
+/* intonation */
+.into{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.into .card{padding:14px 24px 18px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.into h3{font-size:30px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.into svg{width:100%;height:auto}
+.into .cv{fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.into .on .cv,.into .r.on .cv{animation:draw 2.2s ease forwards}
+.into .dot{fill:var(--y);stroke:var(--ink);stroke-width:5;opacity:0}
+.into .on .dot{animation:pop .3s forwards 2s}
+.into text{font-family:var(--font);font-size:38px;font-weight:700;fill:var(--ink)}
+.into text.k{font-weight:800}
+.into .ax{stroke:var(--g200);stroke-width:2;stroke-dasharray:8 8}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+@media print{.into .cv{stroke-dashoffset:0}.into .dot{opacity:1}}
+.fin{display:flex;gap:14px;flex-wrap:wrap;font-size:28px;font-weight:700}
+.fin span{background:var(--y100);border-radius:999px;padding:4px 22px}
+.fin b{background:var(--y);border-radius:.2em;padding:0 .12em}
+
+/* celebs */
+.cel{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cel button{display:flex;flex-direction:column;overflow:hidden;padding:0;border:6px solid var(--g100);border-radius:28px;background:#fff;width:100%;min-height:0}
+.cel .pic{flex:1;border-radius:0}
+.cel .pic img{object-position:50% 18%}
+.cel b{display:block;font-size:30px;font-weight:800;padding:10px 8px;text-align:center;line-height:1.15}
+.cel button[aria-pressed=true]{border-color:var(--ink);background:var(--y)}
+.cel .no{position:absolute;left:12px;top:12px;z-index:2;width:48px;height:48px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:26px;font-weight:800;color:var(--ink)}
+.cb{display:grid;grid-template-columns:1fr 1.1fr;gap:24px}
+.cb>.card{padding:14px 28px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.cb h3{font-size:30px;font-weight:800}
+.cb .steps4 div{font-size:31px}
+.smp{display:flex;flex-direction:column;gap:6px}
+.smp p{font-size:36px;font-weight:800}
+
+/* survey */
+.sv2{display:grid;grid-template-columns:1.25fr 1fr;gap:30px}
+.svr{display:flex;flex-direction:column;gap:10px}
+.svr .row2{display:grid;grid-template-columns:330px 1fr 1fr 1fr;gap:10px;align-items:stretch}
+.svr .lb{display:flex;align-items:center;font-size:36px;font-weight:800;padding-left:10px}
+.svr .o{font-size:27px;font-weight:800;text-align:center;border:3px solid var(--g200);border-radius:18px;padding:8px 6px;background:#fff;line-height:1.15;display:grid;place-items:center}
+.svr .o[aria-pressed=true]{background:var(--y);border-color:var(--ink)}
+.svr .o.n[aria-pressed=true]{background:var(--ink);color:#fff}
+.svr .o.m[aria-pressed=true]{background:var(--g100);border-color:var(--g600)}
+.svh{display:grid;grid-template-columns:330px 1fr 1fr 1fr;gap:10px;font-size:25px;font-weight:800;color:var(--g600);text-align:center}
+.sout{padding:18px 28px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.sout h3{font-size:32px;font-weight:800}
+.sout ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.sout li{font-size:36px;font-weight:700;line-height:1.25;background:var(--y);border-radius:16px;padding:4px 18px}
+.sout .empty{font-size:30px;font-weight:700;color:var(--g500)}
+.sq{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sq button{font-size:28px;font-weight:700;background:var(--y50);border-radius:18px;padding:8px 16px;line-height:1.25;width:100%}
+.sq button:hover{background:var(--y)}
+
+/* ideal person */
+.ip{display:grid;grid-template-columns:1.1fr 1fr;gap:30px}
+.frames{padding:24px 38px;display:flex;flex-direction:column;justify-content:space-around;gap:14px;transition:opacity .3s}
+.frames p{font-size:42px;font-weight:700;line-height:1.3}
+.frames .bl{display:inline-block;width:260px;border-bottom:5px solid var(--ink);vertical-align:-6px;margin:0 6px}
+.ip.nofr .frames{opacity:.06}
+.ip.nofr .frames .ghost{opacity:1}
+.sample{padding:22px 34px;display:flex;flex-direction:column;gap:10px}
+.sample h3{font-size:30px;font-weight:800;color:var(--g600)}
+.sample p{font-size:36px;font-weight:700;line-height:1.35}
+.sample p span{display:inline}
+
+/* exit */
+.ex3{display:grid;grid-template-columns:560px 1fr;gap:34px}
+.ex3>.pic{border-radius:34px}
+.ex3 .pic img{object-position:50% 20%}
+.hw3{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.hw3 .card{padding:20px 34px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.hw3 h3{font-size:38px;font-weight:800;color:var(--g600)}
+.hw3 li{font-size:54px;font-weight:700;line-height:1.3;margin-left:44px}
+.hw3 li::marker{color:var(--y700);font-weight:800}
+
+.hide-frames .frames .ph{filter:blur(14px);opacity:.25}
+@media print{.rg .wl .r{visibility:visible!important}}
+.mdl3 .col2{column-count:2;column-gap:44px}
+.mdl3 .col2 p{break-inside:avoid;margin-bottom:6px}
+.tpr .left .big img{object-position:50% 25%}
+</style>
+</head>
+<body>
+<div class="deck-viewport"><main class="deck-stage" id="stage"></main></div>
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls">
+  <button data-k="prev">Back</button><output id="count"></output>
+  <button data-k="next">Next</button><button data-k="skip">Skip slide</button><button data-k="all">Show all</button>
+  <button data-k="notes">Notes</button><button data-k="presenter">Notes window</button><button data-k="full">Full screen</button>
+</div>
+<aside class="notes" id="notes" hidden></aside>
+
+<script>
+var EMBED={};
+/* === HELPERS === */
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function pic(f,alt,css,extra,cls){return '<figure class="pic'+(cls?' '+cls:'')+'"><span class="fb">'+esc(alt)+'</span><img src="'+(EMBED[f]||'img/'+f)+'" alt="'+esc(alt)+'"'+(css?' style="'+css+'"':'')+' onerror="this.remove()">'+(extra||'')+'</figure>'}
+function mast(stage,time){return '<div class="mast"><span>'+stage+'</span><b>He’s Very Attractive!</b><span>'+time+'</span></div>'}
+function timer(id,sec,label){return (label?'<span class="tl">'+label+'</span>':'')+'<button class="timer" data-timer="'+id+'" data-sec="'+sec+'" aria-label="Start or pause the timer"></button>'}
+function book(p){return '<span class="src book">Textbook p. '+p+'</span>'}
+var TC='<span class="src tc">Teacher-created</span>';
+function head(t,right){return '<div class="head"><h2 class="t">'+t+'</h2><div class="row" style="flex-wrap:nowrap">'+(right||'')+'</div></div>'}
+function gp(ans,hint){return '<span class="gap">'+(hint?'<span class="hint">'+hint+'</span>':'')+'<span class="r">'+ans+'</span></span>'}
+/* Teacher notes: the same parts on every slide */
+function N(o){return 'TIME: '+o.time+'\nSOURCE: '+o.src+'\n\nTEACHER: '+o.t+'\n\nSTUDENTS: '+o.s+(o.ccq?'\n\nCCQs: '+o.ccq:'')+'\n\nANSWERS: '+o.a+(o.m?'\n\nANTICIPATED MISTAKES: '+o.m:'')+'\n\nFEEDBACK / SUPPORT: '+o.f+'\n\nNEXT: '+o.n}
+
+/* === SLIDES === */
+var SL=[];
+function S(label,cls,html,notes){SL.push('<section class="slide '+cls+'" data-label="'+esc(label)+'" data-notes="'+esc(notes)+'">'+html+'</section>')}
+function F(label,cls,html,notes){S(label,cls,'<div class="fr">'+html+'</div>',notes)}
+
+/* 1 · COVER (brief slide 1) */
+S('He’s Very Attractive!','cover','<img class="logo" src="assets/logo-ise-lockup.png" alt="I Study English"><div class="ct"><p class="lv">Knowledge Basic · Unit 11 · CEFR A1</p><h1>He’s Very <em>Attractive!</em></h1><p class="sub">Describing physical appearance, preferences and attraction</p><p class="by">Today I can:</p><ol>'+['Describe a person.','Ask about appearance.','Talk about what I like.'].map(function(x,i){return '<li><span class="disc">'+(i+1)+'</span>'+x+'</li>'}).join('')+'</ol></div><div class="cpanel"><div class="mosaic">'+[['curly.jpg','A young man with curly brown hair'],['ponytail.jpg','A woman with a ponytail'],['bald.jpg','A bald man with glasses'],['blond.jpg','A woman with long blond hair'],['heavy.jpg','A smiling man with crossed arms'],['athletic.jpg','A smiling athletic woman on a running track']].map(function(x){return pic(x[0],x[1])}).join('')+'</div></div><img class="sticker" src="assets/khang-01-go-khang.png" alt="" style="left:1060px;bottom:44px;height:170px">',
+ N({time:'0:00–1:00 (slides 1–2 together: 5 min)',src:'Textbook: Unit 11, “He’s very attractive”, pp. 69–73. Objectives and photo collage: teacher-created (illustrative Pexels portraits, see CREDITS.md).',t:'Point at the collage: “Who is tall? Who has curly hair?” Then read the three “I can” lines once, fast. Do not explain grammar yet. Optional Getting Started question (p. 69): “Who do you think is attractive?” — allow “I don’t know”.',s:'Listen, look and answer one quick question each.',a:'Open answers.',f:'Keep it under one minute. Never ask students to judge each other’s looks. Collage = a diverse set of adults, no ranking.',n:'“Let’s move! Show me tall.”'})+
+ '\n\nKEYS: → or Space shows the next item, then moves on. Shift + → skips the rest of a slide. ← goes back. A shows everything. N notes. P notes in a separate window, so students do not see them. F full screen.\n\nLESSON MAP (60 min): Title 1 · TPR 4 · Dialogue 1: 5 · Questions 3 · Vocabulary words 3 · Retrieval 1 · Attraction 1 · Grammar 1 · Sorting 1.5 · Error detective 0.5 · Pronunciation 1: 4 · Guess who 6 · Dialogue 2: 3 · Questions 2 · What or who 2 · Speaking with pictures 3 · Pronunciation 2: 4 · Celebrities 5 · Preferences 4 · My ideal person 3 · Exit ticket 3. Homework (slide 33) is after class.\n\nRUNNING LATE? Drop error-detective items 4–5, the p. 73 textbook model on slide 27, and one round of the celebrity game. Never cut “My ideal person” or the exit ticket.\n\nCLASSROOM (max 4): two pairs (A+B, C+D). One student: you are the partner. Three students: rotate speaker, questioner, observer. Each student needs a pen and the paper cards for the IS/HAS sort.');
+
+/* 2 · TPR: FIND THE PERSON (brief slide 2) */
+var CMD=[['Show me tall.','Hands high above your head'],['Show me short.','Hands low near the desk'],['Show me long hair.','Hands past your shoulders'],['Show me short hair.','Hands near your ears'],['Point to the person playing volleyball.','Point at the big photo'],['Point to the person with long hair.','Point at the photo of the woman with long hair']];
+F('TPR: Find the Person','s-tpr',mast('Warm-up · TPR','4 min')+head('Find the <em>Person</em>',book('69')+TC+'<button class="btn yel" data-do="cmd">Random command</button>')+'<div class="tpr grow"><div class="left">'+pic('tb-peter.jpg','Peter playing volleyball (Unit 11 opening photo)','','<b class="cap">Peter</b>','big')+'<div class="four">'+[['tb-ann.jpg','Ann (textbook picture)'],['tb-sally.jpg','Sally (textbook picture)'],['tb-gary.jpg','Gary (textbook picture)'],['tb-joanna.jpg','A woman with long blond hair (textbook p. 70)']].map(function(x){return pic(x[0],x[1])}).join('')+'</div></div><div class="stack"><p class="lead" style="font-size:32px">Listen. Do the action. <span class="hl">Point</span> to the picture.</p><div class="cmds">'+CMD.map(function(x,i){return '<button class="cmd" aria-pressed="false" data-say="'+x[0]+'"><span class="disc">'+(i+1)+'</span><b>'+x[0]+'<br><small>'+x[1]+'</small></b></button>'}).join('')+'</div><div class="qs2">'+[['Who is tall?','Peter is tall.'],['Who has long hair?','She has long hair.']].map(function(x){return '<button class="card" data-tap><p>'+x[0]+'</p><span class="ans r">'+x[1]+'</span></button>'}).join('')+'</div></div></div>',
+ N({time:'1:00–5:00 (model 1 · whole class 2 · individual check 1)',src:'Opening photo, Peter, Ann, Sally, Gary: textbook p. 69 (Unit 11 opening page). The woman with long blond hair: textbook p. 70. Commands and “Random command” button: teacher-created TPR.',t:'1 MODEL (1 min): do each gesture slowly and say the command: “Show me tall.” Students copy. Press → to see the gesture hint if you need it.\n2 WHOLE CLASS (2 min): press “Random command”. Everyone responds at the same time. Seated is fine. Speed up. Mix gesture commands (1–4) with pointing commands (5–6).\n3 INDIVIDUAL CHECK (1 min): point at one student and give one command. Then press → to show “Who is tall?” and “Who has long hair?” Students answer with a name or a short sentence.\nNote: nobody in the four Unit 11 pictures has long hair (Ann’s hair is tied up), so the slide adds the long-haired woman from p. 70 for command 6.',s:'Copy the gesture, point to the right picture, answer two questions.',ccq:'“Is Sally tall or short?” → Short (she is a child). “Who is playing volleyball?” → Peter.',a:'Who is tall? → Peter (Ann is tall too: accept both). Who has long hair? → the woman with long blond hair (p. 70). Short hair: Peter, Sally, Gary.',m:'Students may say “tall hair”. Model “long hair” again with the hand gesture.',f:'CHECK: can all four show tall / short / long hair / short hair without hesitating? Praise quick movement. Weaker: point first, speak later. Stronger: answer in a full sentence (“Peter is tall.”).',n:'“Imagine you are at a party. Your friend wants to find someone. How can you describe that person?”'}));
+
+/* 3 · DIALOGUE 1 (brief slide 3) */
+var D1=[['Aaron','So, is your new roommate here?'],['Joanna','Yeah, she is right over there.'],['Aaron','Does she have short hair?'],['Joanna','No, she has long blond hair.'],['Aaron','Is she thin and tall?'],['Joanna','She is not thin, but she is pretty tall.'],['Aaron','Oh, I see. She’s the woman with the yellow pants? She’s pretty.'],['Joanna','Yes, she is kind of cute.']];
+function mk(t){return t.replace(/\b(is|Is)\b/g,'<span class="isw">$1</span>').replace(/\b(has|have)\b/g,'<span class="haw">$1</span>')}
+function dlg(D,a){return D.map(function(x,i){return '<div class="r ln '+(x[0]===a?'m':'s')+(i&&D[i-1][0]===x[0]?' cont':'')+'"><span class="who">'+x[0]+'</span><p>'+mk(x[1])+'</p></div>'}).join('')}
+F('Dialogue 1: She is kind of cute','s-d1',mast('Let’s Talk I','5 min')+head('She is <em>kind of cute.</em>','<button class="btn" data-do="mark" aria-pressed="false">Highlight IS / HAS</button><button class="btn" data-k2="all">Show all</button>'+book('70'))+'<div class="sit1"><div class="band"><b>Situation:</b> Aaron wants to identify Joanna’s new roommate.</div><button class="gist" data-tap><b>Gist:</b> Who is Aaron looking for? <span class="ans r">Joanna’s new roommate.</span></button></div><div class="dl grow"><div class="faces">'+pic('tb-aaron.jpg','Aaron (textbook p. 70 picture)','object-position:50% 20%','<b>Aaron</b>').replace('class="pic"','class="pic y"')+pic('tb-joanna.jpg','Joanna (textbook p. 70 picture)','object-position:50% 12%','<b>Joanna</b>')+'</div><div class="stack"><div class="chat grow" id="chat1">'+dlg(D1,'Joanna')+'</div><div class="legend2"><span class="a">is</span><span class="b">has / have</span><small style="font-size:24px;font-weight:700;color:var(--g600)">Show these only after the first reading.</small></div></div></div>',
+ N({time:'5:00–10:00 (gist 1 · first reading 1 · second reading and highlight 1.5 · pairs 1.5)',src:'ORIGINAL TEXTBOOK, Let’s Talk I, p. 70, word for word (checked against the supplied page). Speaker pictures are the textbook’s p. 70 photographs; the names Aaron/Joanna are the book’s speakers.',t:'1 SET-UP: read the situation. Ask the gist question; do NOT show the answer yet.\n2 FIRST READING: read the whole dialogue aloud once (there is no audio file). Students only listen. Press → to show one line at a time, or A to show all.\n3 GIST: students answer. Tap the grey box to confirm: “Joanna’s new roommate.”\n4 SECOND READING + HIGHLIGHT: press “Highlight IS / HAS” only now. Ask: “What do you notice?” (is + tall/thin/pretty; has + hair).\n5 PAIRS: A reads Aaron, B reads Joanna, then switch. Teacher partner if there is an odd number.',s:'Listen for gist, read in pairs, switch roles, notice is and has.',ccq:'“Is Aaron asking about hair or about a job?” → Hair / how she looks. “Is the roommate thin?” → No, she is not thin.',a:'Gist: Joanna’s new roommate. Noticing: “she is right over there”, “Is she thin and tall?”, “she is pretty tall”, “she is kind of cute” = BE; “Does she have short hair?”, “she has long blond hair” = HAVE/HAS.',m:'“She is long hair” (should be “she has long hair”); students may think “pretty” always means beautiful here (“pretty tall” = quite tall).',f:'CHECK: can students read with natural rhythm and switch roles? Stronger: close the book and say the Joanna lines from the picture. Weaker: choral reading first.',n:'“Let’s check the details.”'}));
+
+/* 4 · COMPREHENSION CHECK 1 (brief slide 4) */
+F('Comprehension Check 1','',mast('Let’s Talk I','3 min')+head('Comprehension <em>Questions!</em>',book('70'))+'<div class="two grow" style="grid-template-columns:1.2fr 1fr"><div class="stack">'+[['What color is Joanna’s roommate’s hair?','Blond.'],['Is she tall?','Yes, she is.'],['What color are her pants?','Yellow.']].map(function(x,i){return '<button class="card qa" data-tap><span class="disc">'+(i+1)+'</span><p>'+x[0]+'<span class="ans r">'+x[1]+'</span></p></button>'}).join('')+'</div><div class="stack"><div class="colh"><span>Say it in a sentence</span>'+TC+'</div>'+[['She has long blond hair.','Hair'],['She is pretty tall.','Height'],['She’s the woman with the yellow pants.','Clothes']].map(function(x){return '<button class="card ccq" data-tap><p><b>'+x[1]+'</b></p><span class="ans r" style="font-size:36px">“'+x[0]+'”</span></button>'}).join('')+'</div></div>',
+ N({time:'10:00–13:00 (ask 1.5 · full sentences 1.5)',src:'Three questions: ORIGINAL TEXTBOOK, Comprehension Questions!, p. 70. The “Say it in a sentence” panel: teacher-created, using the dialogue’s own words.',t:'Students answer each question BEFORE you press →. Tap a card to reveal the answer. Then ask for a full sentence: “Tell me about her hair.” Use the right-hand panel as models.',s:'Answer aloud first, then check; say one full sentence each.',ccq:'“Is she thin?” → No, she is not thin. “Does the dialogue say she is very tall?” → No: pretty tall.',a:'1 Blond. 2 Yes, she is. 3 Yellow. Full sentences: She has long blond hair. / She is pretty tall. / She’s the woman with the yellow pants.',m:'“Is she tall?” → “Yes, she tall.” (missing is). “What color…?” → answering with a sentence about length.',f:'CHECK: short answers correct (Yes, she is.)? Full sentence with is/has? If four students are quick, ask “Is she thin?” → “No, she isn’t. She’s not thin, but she’s pretty tall.”',n:'“Now we need the words. Let’s learn how to describe height and build.”'}));
+
+/* 5–16 · VOCABULARY: ONE SLIDE PER WORD (brief slides 5–6) */
+var RING_M='<i class="ring" style="left:46%;top:2%;width:45%;height:96%"></i>',RING_W='<i class="ring" style="left:9%;top:21%;width:43%;height:77%"></i>';
+var WORDS=[
+ {set:'Height and build',w:'tall',ipa:'/tɔːl/',vi:'cao',ex:'He <u>is</u> tall.',pat:'BE + adjective',pic:'pair-crop.jpg',alt:'A tall man standing next to a shorter woman',ring:RING_M,ccq:[['Look at the man. Is he tall or short?','Tall.'],['“He has tall” or “He is tall”?','“He is tall.”']],m:'“He has tall.”',tn:'Peter in the opening photo is tall. Point to the man, not the woman.'},
+ {set:'Height and build',w:'short',ipa:'/ʃɔːt/',vi:'thấp (tóc: ngắn)',ex:'She <u>is</u> short.',pat:'BE + adjective',pic:'pair-crop.jpg',alt:'A shorter woman standing next to a tall man',ring:RING_W,ccq:[['Look at the woman next to the man. Is she tall or short?','Short.'],['Can we use “short” for hair too?','Yes: “She has short hair.”']],m:'Mixing up “short” and “small”; “She has short” (without hair).',tn:'Same picture as “tall”: compare the two people. Hair length comes back on slide 13.'},
+ {set:'Height and build',w:'thin',ipa:'/θɪn/',vi:'gầy, mảnh mai',ex:'He is kind of <u>thin</u>.',pat:'BE + adjective · textbook p. 71',pic:'thin.jpg',alt:'A slim man in a white T-shirt',pos:'50% 30%',ccq:[['Is “thin” OK to say, or is it rude?','OK: it is a neutral word.'],['“Thin” or “tin”: which one starts with /θ/?','Thin.']],m:'Pronouncing /θɪn/ as “tin” or “sin”. Slide 22 drills this.',tn:'“Thin” is the polite choice in the book. “Skinny” comes on slide 27.'},
+ {set:'Height and build',w:'muscular',ipa:'/ˈmʌs.kjə.lər/',vi:'cơ bắp, vạm vỡ',ex:'He <u>is</u> muscular.',pat:'BE + adjective · textbook p. 71',pic:'muscular.jpg',alt:'A muscular man',pos:'50% 18%',cls:'m',ccq:[['Does a muscular person usually exercise a lot?','Yes, often.'],['“He is a muscular” — correct?','No: “He is muscular.”']],m:'“He is a muscular.” Stress on the wrong syllable (MUS-cu-lar).',tn:'Stress: MUS-cu-lar. Slide 22 practises it.'},
+ {set:'Height and build',w:'athletic',ipa:'/æθˈlet.ɪk/',vi:'dáng thể thao',ex:'She <u>is</u> athletic.',pat:'BE + adjective · textbook p. 73',pic:'athletic.jpg',alt:'A smiling athletic woman on a running track',pos:'50% 15%',ccq:[['Does an athletic person usually like sport?','Yes, usually.'],['Which syllable is strong in ath-LET-ic?','“LET”.']],m:'“She is athlete.” (athlete = the person; athletic = the adjective).',tn:'The “th” in athletic is /θ/ again, like thin.'},
+ {set:'Height and build',w:'heavy',ipa:'/ˈhev.i/',vi:'nặng (cân)',ex:'This bag is <u>heavy</u>.',pat:'BE + adjective · textbook p. 70',pic:'heavy.jpg',alt:'A smiling man with crossed arms',pos:'50% 15%',tip:'<b>Polite tip:</b> do not say “heavy” or “skinny” about a person to their face. Ask “What does he look like?” and talk about hair, height and clothes.',ccq:[['Can a bag be heavy?','Yes.'],['Is it polite to say “You are heavy” to a person?','No. Choose another topic.']],m:'Saying “heavy” about a real person. The book has “Are you heavy?” (p. 70) as a grammar example only.',tn:'Be careful: “heavy” and “skinny” can hurt feelings. Use the neutral words (tall, short, thin, athletic) in class and never ask students to describe each other’s bodies.'},
+ {set:'Hair and features',w:'long blond hair',ipa:'/lɒŋ blɒnd heə/',vi:'tóc dài màu vàng',ex:'She <u>has</u> long blond hair.',pat:'HAVE/HAS + noun phrase · textbook p. 70',pic:'blond.jpg',alt:'A woman with long blond hair',pos:'50% 25%',cls:'l',ccq:[['Is her hair long or short?','Long.'],['“She is long hair” or “She has long hair”?','“She has long hair.”']],m:'“She is long hair.” “blond” vs “blonde”: both exist; the book writes “blond”.',tn:'Order: length → colour → hair (long blond hair).'},
+ {set:'Hair and features',w:'short dark hair',ipa:'/ʃɔːt dɑːk heə/',vi:'tóc ngắn, màu tối',ex:'He <u>has</u> short dark hair.',pat:'HAVE/HAS + noun phrase · textbook p. 70',pic:'shortdark.jpg',alt:'A man with short dark hair',pos:'50% 15%',cls:'l',ccq:[['Is his hair short or long?','Short.'],['Dark hair: black or yellow?','Black or dark brown.']],m:'“He has a short dark hair.” (hair has no “a”).',tn:'The book says “They have dark hair” (p. 70).'},
+ {set:'Hair and features',w:'curly brown hair',ipa:'/ˈkɜː.li braʊn heə/',vi:'tóc xoăn màu nâu',ex:'He <u>has</u> curly brown hair.',pat:'HAVE/HAS + noun phrase · textbook p. 72',pic:'curly.jpg',alt:'A young man with curly brown hair',pos:'50% 15%',cls:'l',ccq:[['Is curly hair straight?','No.'],['“He has curly brown hair.” BE or HAVE?','HAVE.']],m:'“He have curly hair.” “curly” pronounced /kʊrli/.',tn:'Mr Kim in Dialogue 2 has curly brown hair.'},
+ {set:'Hair and features',w:'a ponytail',ipa:'/ə ˈpəʊ.ni.teɪl/',vi:'tóc buộc đuôi ngựa',ex:'She <u>has</u> a ponytail.',pat:'HAVE/HAS + noun phrase · textbook p. 71',pic:'ponytail.jpg',alt:'A woman with a ponytail',pos:'50% 25%',cls:'m',ccq:[['In a ponytail, is the hair up or down?','Up (tied).'],['“She is a ponytail”?','No: “She has a ponytail.”']],m:'“She is a ponytail.” Forgetting “a”.',tn:'Picture A on p. 71 has a ponytail (slide 23).'},
+ {set:'Hair and features',w:'bald',ipa:'/bɔːld/',vi:'hói đầu',ex:'He <u>is</u> bald.',pat:'BE + adjective · textbook p. 71',pic:'bald.jpg',alt:'A smiling bald man with glasses',pos:'50% 20%',ccq:[['Does a bald man have a lot of hair?','No.'],['“Bald” works like “tall”: He ___ bald.','is.']],m:'“He has bald.” “bald” sounds like “bold”.',tn:'Odd one out: it is about hair, but it is an adjective. “He is bald.” (p. 71).'},
+ {set:'Hair and features',w:'a beard',ipa:'/ə bɪəd/',vi:'râu (cằm, má)',ex:'He <u>has</u> a beard.',pat:'HAVE/HAS + noun phrase · textbook p. 71',pic:'beard.jpg',alt:'A smiling man with a beard',pos:'50% 35%',ccq:[['Where is a beard?','On the face: chin and cheeks.'],['“Does he have a beard?” What sound ends “beard”?','/d/.']],m:'“He is a beard.” Dropping the final /d/ in “beard”.',tn:'“Does he have a beard?” returns in Guess Who (slide 23).'}
+];
+WORDS.forEach(function(o,i){
+ var inSet=WORDS.filter(function(x){return x.set===o.set}),idx=inSet.indexOf(o)+1;
+ F(o.w,'s-word',mast(o.set,'0:15')+'<div class="wd grow">'+pic(o.pic,o.alt,o.pos?'object-position:'+o.pos:'',o.ring||'')+'<div class="rt"><div class="wtag"><span class="src book">Unit 11 word</span><span class="src tc">'+o.pat+'</span><span class="cnt">'+o.set+' · '+idx+' / '+inSet.length+'</span></div><div class="r"><h2 class="wword'+(o.cls?' '+o.cls:'')+'">'+o.w+'</h2></div><div class="wipa r"><span class="ipa">'+o.ipa+'</span><button class="btn" data-say="'+o.w+'">Listen</button><span class="vi">'+o.vi+'</span></div><p class="wex r">'+o.ex+'</p>'+(o.tip?'<div class="tip r">'+o.tip+'</div>':'')+'<div class="stack" style="gap:12px;margin-top:auto">'+o.ccq.map(function(c){return '<button class="card ccq" data-tap><p>'+c[0]+'</p><span class="ans r">'+c[1]+'</span></button>'}).join('')+'</div></div></div>',
+ N({time:'About 15 seconds. Word slides 5–16 together: 3 min (13:00–16:00).',src:'Word, example sentence and picture use: Unit 11, pp. 69–73. IPA and the Vietnamese gloss: teacher-created. Photo: Pexels (see CREDITS.md).',t:'1 Show the picture first. Ask “What is this?” and wait (let students guess the word).\n2 Press → : the word. Students repeat twice (choral), then one student alone.\n3 Press → : IPA, Listen button (computer voice), Vietnamese. 4 Press → : the example sentence. Students say it.\n5 Ask the two CCQs; tap a card for the answer.\nThis is a retrieval stage: keep explanation to ten words. '+o.tn,s:'Guess the word, repeat it, say the example sentence, answer two CCQs.',ccq:o.ccq.map(function(c){return c[0]+' → '+c[1]}).join(' | '),a:'Word: '+o.w+' '+o.ipa+' = '+o.vi+'. Pattern: '+o.pat+'. Example: '+o.ex.replace(/<[^>]+>/g,''),m:o.m,f:'CHECK: can students say the word and choose IS or HAS? Weaker: repeat chorally again. Stronger: “Tell me about another person in the room’s clothes or hair.” (never their body).',n:i<11?'Next word.':'“Now let’s test your memory.”'}))
+});
+
+/* 17 · RETRIEVAL GRID (brief slide 6: click-to-hide words) */
+F('Retrieval: What is it?','s-ret',mast('Vocabulary retrieval','1 min')+head('What is <em>it?</em>',TC+'<button class="btn yel" data-k2="all">Show / hide the words</button>')+'<p class="lead">Look at the picture. Say the word. Then <span class="hl">tap</span> to check.</p><div class="rg grow">'+WORDS.map(function(o){return '<button data-tap>'+pic(o.pic,o.alt,o.pos?'object-position:'+o.pos:'',o.ring||'')+'<span class="wl"><span class="q">?</span><span class="r">'+o.w+'</span></span></button>'}).join('')+'</div>',
+ N({time:'16:00–17:00',src:'Teacher-created retrieval game using the twelve pictures from slides 5–16.',t:'Words start hidden. Point at a tile: a student says the word AND a sentence (“He is bald.” / “She has a ponytail.”). Then tap the tile to check. Use “Show / hide the words” to reset or to show all. Move fast: this is memory, not teaching.',s:'Say the word and a full sentence before the check.',ccq:'“Is it IS or HAS?” for any tile.',a:'Top row: tall, short, thin, muscular, athletic, heavy. Bottom row: long blond hair, short dark hair, curly brown hair, a ponytail, bald, a beard. (The tall and short tiles use the same photo: the man is tall, the woman is short.)',m:'“She is a ponytail”, “He has bald”.',f:'CHECK: can each student retrieve at least 8 of 12 words? Note the missing ones for the exit ticket. Weaker: give the first sound. Stronger: add colour or a second adjective.',n:'“Now some words for opinions: what do you think about how people look?”'}));
+
+/* 18 · ATTRACTION VOCABULARY (brief slide 7) */
+var ATT=[['Attractive','/əˈtræk.tɪv/','He’s very attractive.'],['Good-looking','/ˌɡʊdˈlʊk.ɪŋ/','He’s good-looking.'],['Pretty','/ˈprɪt.i/','She’s pretty.'],['Cute','/kjuːt/','She’s kind of cute.'],['Handsome','/ˈhæn.səm/','He’s handsome.',1],['Beautiful','/ˈbjuː.tɪ.fəl/','She’s beautiful.',1]];
+F('Vocabulary: Attraction','s-att',mast('Vocabulary','1 min')+head('Words for <em>Attraction</em>',book('69–72')+TC)+'<div class="att grow"><div class="stack"><div class="colh"><span>Tap a word to hear it</span></div><div class="chips6 grow">'+ATT.map(function(x){return '<button data-say="'+x[2]+'">'+(x[3]?'<span class="sup">Teacher-added</span>':'')+'<b>'+x[0]+'</b><span class="ipa">'+x[1]+'</span><em>“'+x[2]+'”</em></button>'}).join('')+'</div></div><div class="stack"><div class="colh"><span>How strong?</span></div><div class="scale"><div>Kind of tall</div><div>Pretty tall</div><div>Very tall</div></div><button class="card" data-tap style="padding:18px 28px;display:flex;flex-direction:column;gap:10px;width:100%"><p class="eq"><span>She’s <b>pretty</b>.</span><i>=</i><span class="r">She’s attractive.</span></p><p class="eq"><span>She’s <b>pretty</b> tall.</span><i>=</i><span class="r">She’s quite tall.</span></p></button><div class="band" style="font-size:33px"><b>Remember:</b> attraction is a personal opinion. We describe people. We do not rank them.</div></div></div>',
+ N({time:'17:00–18:00',src:'Attractive, good-looking, pretty, cute: ORIGINAL TEXTBOOK, Unit 11 (pp. 69–72: “He’s very attractive”, “She’s pretty”, “She is kind of cute”). Handsome and beautiful: TEACHER-ADDED supplementary words. Intensity scale and the two “=” sentences: teacher-created.',t:'Say each word and the example once; students repeat. Show the scale: “kind of tall” (a little) → “pretty tall” (quite) → “very tall” (a lot). Tap the grey box to reveal both equals: pretty + person = attractive; pretty + adjective = quite.',s:'Repeat, then say one sentence about a famous person or a fictional character.',ccq:'“In ‘She’s pretty tall’, is she very tall or quite tall?” → Quite tall. “Does ‘pretty’ mean the same in ‘She’s pretty’ and ‘She’s pretty tall’?” → No.',a:'She’s pretty. = She’s attractive. She’s pretty tall. = She’s quite tall. Handsome is usually for men, beautiful for women, but good-looking and attractive are fine for everyone.',m:'“She is pretty tall” understood as “She is pretty and tall”. “He is very handsome man” (missing “a”).',f:'IMPORTANT: attraction is subjective. Do not rank people. Do not ask “Who is the most attractive in the class?”. Examples should use famous or fictional people.',n:'“Now let’s see why some words use IS and others use HAS.”'}));
+
+/* 19 · GRAMMAR DISCOVERY (brief slide 8) */
+F('Grammar Discovery','s-gram',mast('Grammatical Expressions','1 min')+head('<em>Be</em> or <em>Have?</em>',book('70')+TC)+'<div class="gram grow"><div class="gcol be"><h3>BE + adjective <small>He / She is… · They are…</small></h3>'+['He <b>is</b> tall.','She <b>is</b> pretty.','He <b>is</b> bald.','They <b>are</b> athletic.'].map(function(x){return '<button class="ln2" data-say="'+x.replace(/<[^>]+>/g,'')+'"><span>'+x+'</span></button>'}).join('')+'</div><div class="gcol have"><h3>HAVE/HAS + noun phrase <small>He / She has… · They have…</small></h3>'+['He <b>has</b> a beard.','She <b>has</b> long hair.','He <b>has</b> curly brown hair.','They <b>have</b> dark hair.'].map(function(x){return '<button class="ln2" data-say="'+x.replace(/<[^>]+>/g,'')+'"><span>'+x+'</span></button>'}).join('')+'</div></div><div class="ccq2">'+[['Can we say “He is a beard”?','No.'],['Can we say “She has long hair”?','Yes.']].map(function(x){return '<button class="card ccq" data-tap><p>'+x[0]+'</p><span class="ans r">'+x[1]+'</span></button>'}).join('')+'</div>',
+ N({time:'18:00–19:00',src:'Example sentences: ORIGINAL TEXTBOOK, Grammatical Expressions, p. 70 (“I am short”, “She has long hair”, “They have dark hair”) plus the dialogue lines. The two-column “BE or HAVE?” layout and CCQs: teacher-created.',t:'Ask first: “Look at the left column. What comes after is?” (an adjective: tall, pretty, bald, athletic). “What comes after has?” (a thing: a beard, hair). Tap a sentence to hear it. Ask the two CCQs. One-sentence rule: IS = what he is like; HAS = what he has.',s:'Discover the rule, say two more sentences each.',ccq:'“Can we say ‘He is a beard’?” → No. “Can we say ‘She has long hair’?” → Yes.',a:'BE + adjective: is tall, is pretty, is bald, are athletic. HAVE/HAS + noun phrase: has a beard, has long hair, has curly brown hair, have dark hair. Bald is the “odd one out”: it is about hair but it is an adjective (He is bald).',m:'“He has tall”, “She is long hair”, “She have brown hair”. They / she agreement: He HAS, They HAVE.',f:'CHECK: can students give the rule in their own words (“is + adjective, has + hair / beard”)? Weaker: point at the highlighted verbs only.',n:'“Let’s test the rule with a sorting game.”'}));
+
+/* 20 · INTERACTIVE WORD SORTING (brief slide 9) */
+var SORT=[['tall','i'],['a beard','h'],['curly brown hair','h'],['athletic','i'],['bald','i'],['a ponytail','h'],['cute','i'],['long blond hair','h'],['muscular','i'],['short','i'],['good-looking','i'],['dark hair','h']];
+F('Word Sorting: He IS / He HAS','s-sort',mast('Vocabulary + grammar','1.5 min')+head('He <em>IS</em> or He <em>HAS</em>?',TC+timer('srt',90))+'<div class="sc"><span class="score" id="srtScore">0 / 12</span><span class="msg" id="srtMsg">Pick a card. Then tap IS or HAS. Say the sentence!</span><button class="btn" data-do="srtreset">Reset</button></div><div class="srt grow"><div class="bank" id="bank"></div><div class="buckets"><button class="bk is" data-b="i"><h3>He IS…</h3><span class="got"></span></button><button class="bk has" data-b="h"><h3>He HAS…</h3><span class="got"></span></button></div></div>',
+ N({time:'19:00–20:30',src:'Teacher-created sorting game. Words come from Unit 11, pp. 69–73.',t:'Students take turns. A student taps a card (or drags it) and then taps “He IS…” or “He HAS…”. A right answer moves into the column and the screen shows the full sentence: the student says it aloud. A wrong answer shakes and goes back to the bank. Use the timer for the group (90 s). Press Reset to play again with a new order. Optional: students first sort paper cards on the table, then check on screen.',s:'Choose the card, choose the column, say the whole sentence (“He is tall.” / “He has a beard.”).',ccq:'“Is ‘cute’ a thing he has or what he is?” → What he is: He is cute.',a:'IS: tall, athletic, bald, cute, muscular, short, good-looking. HAS: a beard, curly brown hair, a ponytail, long blond hair, dark hair.',m:'Putting “bald” under HAS; “short” under HAS (confusion with short hair).',f:'CHECK: score 10+ without help = secure. Do not replace speaking with clicking: every card gets a spoken sentence. For three students, the third student is the “judge” and reads the sentence from the key.',n:'“Now let’s find the mistakes.”'}));
+
+/* 21 · ERROR DETECTIVE (brief slide 10) */
+var ERR=[['She is long hair.','She has long hair.','long hair = a noun phrase → has'],['He has tall.','He is tall.','tall = adjective → is'],['She have curly hair.','She has curly hair.','she → has'],['Does he has a beard?','Does he have a beard?','does + base verb (have)'],['He is a muscular.','He is muscular.','adjective, no “a”']];
+F('Error Detective','s-err',mast('Accuracy','0.5 min')+head('Error <em>Detective</em>',TC)+'<p class="lead">Find the mistake. Say the <span class="hl">correct</span> sentence. Then tap.</p><div class="ed grow">'+ERR.map(function(x,i){return '<button class="card" data-tap><span class="disc">'+(i+1)+'</span><span class="wrong">'+x[0]+'</span><span class="fix r"><b>'+x[1]+'</b><small>'+x[2]+'</small></span></button>'}).join('')+'</div>',
+ N({time:'20:30–21:00 (stage 5–21 total: 8 min)',src:'Teacher-created error-correction. The target errors are the ones in the “anticipated difficulties” list.',t:'Read each wrong sentence. Students say the correct sentence BEFORE you tap. Tap to confirm and read the tiny reason. If time is short, do items 1–3 only.',s:'Find the mistake, correct it, say the full sentence.',ccq:'“Is ‘tall’ an adjective or a thing he has?” → Adjective.',a:'1 She has long hair. 2 He is tall. 3 She has curly hair. 4 Does he have a beard? 5 He is muscular.',m:'These ARE the mistakes. Watch for the same errors later in Guess Who and Dialogue 2.',f:'CHECK: do students correct before the answer shows? Keep a tally of errors for the exit ticket. Weaker: tell them which word is wrong. Stronger: ask them to invent a wrong sentence for a partner.',n:'“Great. Now let’s make the sounds clear: thin and tin.”'}));
+
+/* 22 · PRONUNCIATION STATION 1 (brief slide 11) */
+function mouth(k){
+ var tongue=k==='th'?'M90,184 C112,176 160,196 230,208 C300,220 360,214 420,236 C455,250 470,272 470,288 C380,296 260,292 170,266 C130,252 96,216 90,184 Z':'M142,114 C170,126 200,172 260,196 C320,222 380,214 420,240 C455,254 470,272 470,288 C380,296 260,292 170,266 C140,250 128,170 142,114 Z';
+ var air=k==='th'?'<path d="M410,214 C320,184 220,178 130,178 L52,178" fill="none" stroke="#B08C06" stroke-width="9" stroke-dasharray="4 14" stroke-linecap="round" marker-end="url(#ah)"/>':'<path d="M420,170 C340,128 260,112 196,106" fill="none" stroke="#B08C06" stroke-width="9" stroke-dasharray="4 14" stroke-linecap="round"/><path d="M146,92 L146,128" stroke="#D2483B" stroke-width="10" stroke-linecap="round"/><path d="M128,82 L60,60" fill="none" stroke="#B08C06" stroke-width="9" stroke-linecap="round" marker-end="url(#ah)"/>';
+ return '<svg viewBox="0 0 520 330" role="img" aria-label="Side view of the mouth for the sound '+(k==='th'?'th':'t')+'"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B08C06"/></marker></defs><path d="M112,160 L112,104 C125,90 152,90 170,100 C205,70 300,48 380,66 C440,80 474,124 478,170 L478,300" fill="none" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/><path d="M114,252 C200,284 330,296 478,292" fill="none" stroke="#1E201F" stroke-width="6"/><path d="'+tongue+'" fill="#F6CC16" stroke="#1E201F" stroke-width="6" stroke-linejoin="round"/><rect x="80" y="94" width="32" height="66" rx="11" fill="#fff" stroke="#1E201F" stroke-width="6"/><rect x="82" y="204" width="32" height="52" rx="11" fill="#fff" stroke="#1E201F" stroke-width="6"/>'+air+'<text x="250" y="318" font-size="24" font-weight="700" fill="#5E6160" text-anchor="middle">teeth on the left · throat on the right</text></svg>'}
+function stw(syl,i){return syl.map(function(s,j){return j===i?'<span class="st nuc" data-g="s'+syl.join('')+'">'+s+'</span>':s}).join('<i class="bar" style="margin:0 .08em">-</i>')}
+F('Pronunciation Station 1','s-p1',mast('Pronunciation','4 min')+head('Pronunciation <em>Station 1</em>',TC+timer('p1',240))+'<div class="m3" style="flex:1;min-height:0"><div class="card mouth"><h3>/θ/ <small>thin</small></h3>'+mouth('th')+'<p>Tongue <b>lightly between the teeth</b>. Air keeps flowing.</p></div><div class="card mouth"><h3>/t/ <small>tin</small></h3>'+mouth('t')+'<p>Tongue <b>touches the ridge</b> behind the top teeth. Short stop, then release.</p></div><div class="card pair2"><div class="big2"><button data-say="thin"><b>thin</b><span>/θɪn/</span></button><button data-say="tin"><b>tin</b><span>/tɪn/</span></button></div><p class="fing"><span class="hl">1 finger</span> = thin /θ/<br><span class="hl">2 fingers</span> = tin /t/</p><div class="rnd"><button class="btn yel" data-do="rnd">Computer says a word</button><span class="chip" id="rndChip">?</span><button class="btn" data-do="rndshow">Show</button></div></div></div><div class="strs">'+[['at',['at','trac','tive'],1,'attractive'],['ath',['ath','let','ic'],1,'athletic'],['mus',['mus','cu','lar'],0,'muscular']].map(function(x){return '<button class="card" data-say="'+x[3]+'"><p>'+stw(x[1],x[2])+'</p><small>'+x[3]+'</small></button>'}).join('')+'</div><div class="prs">'+['He is kind of thin.','He is very attractive.','She is tall and athletic.'].map(function(x){return '<button class="card" data-say="'+x+'">'+x+'</button>'}).join('')+'</div>',
+ N({time:'21:00–25:00 (sounds 2 · stress 1 · sentences 1)',src:'Target words and sentences: Unit 11 (kind of thin p. 71; very attractive p. 69). Diagrams, minimal pair and stress practice: teacher-created.',t:'1 SOUNDS (2 min): show the two diagrams. Model /θ/: tongue tip lightly between the teeth, push air, feel the air on your hand. Then /t/: tongue touches the ridge, stop and release (no air flow). Say “thin, tin, tin, thin” in a random order WITHOUT showing your mouth; students hold up 1 finger for /θ/ and 2 fingers for /t/. Use “Computer says a word” + “Show” for extra rounds.\n2 STRESS (1 min): press → to make the strong syllable big: at-TRAC-tive, ath-LET-ic, MUS-cu-lar. Clap the stress. Students repeat.\n3 SENTENCES (1 min): tap each sentence to hear it, then choral repeat, then one student alone.',s:'Hold up fingers, repeat, clap the stress, say the sentences.',ccq:'“Is your tongue between your teeth for /θ/ or for /t/?” → For /θ/. “Which syllable is strong in attractive?” → TRAC.',a:'thin = /θɪn/ (1 finger), tin = /tɪn/ (2 fingers). Stress: at-TRAC-tive, ath-LET-ic, MUS-cu-lar.',m:'/θ/ → /t/, /s/ or /f/ (thin → tin / sin / fin). Vietnamese speakers often drop final consonants. Stress on the first syllable of attractive or athletic.',f:'CHECK: can students hear the difference (fingers) and make /θ/ with the tongue visible? Weaker: use a mirror or finger in front of the mouth. Stronger: make their own minimal pair (three/tree, thank/tank).',n:'“Now use your new words to solve a puzzle: Guess who?”'}));
+
+/* 23 · GUESS WHO? (brief slide 12) */
+var GW=[['p71-a.jpg','girlfriend','a ponytail, short','Woman A: a ponytail, short'],['p71-b.jpg','boyfriend','curly hair, thin','Man B: curly hair, thin'],['p71-c.jpg','fiancée','pierced ears, tall','Woman C: pierced ears, tall']];
+F('Guess Who?','s-gw',mast('Check it Out · adapted','6 min')+head('Guess <em>Who?</em>',book('71')+TC+timer('gw',360))+'<div class="gw3">'+GW.map(function(x,i){return '<button data-pp="'+i+'" aria-pressed="false"><span class="cir"><img src="'+(EMBED[x[0]]||'img/'+x[0])+'" alt="'+esc(x[3])+'" onerror="this.remove()"></span><span class="tx"><span class="disc">'+'ABC'[i]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></button>'}).join('')+'</div><div class="gwb grow"><div class="card"><h3><span>Textbook model</span>'+book('71')+'</h3><div class="mdl2"><p><b>A</b><span>Is your <u>brother</u> here?</span></p><p class="bb"><b>B</b><span>Yeah, he is right over there.</span></p><p><b>A</b><span>Does <u>he have a beard</u>?</span></p><p class="bb"><b>B</b><span>No, he doesn’t. <u>He is bald.</u></span></p><p><b>A</b><span>Hmm, is he <u>muscular</u>?</span></p><p class="bb"><b>B</b><span>No, he is not. He is kind of <u>thin</u>.</span></p></div></div><div class="card"><h3><span>Question bank</span></h3><div class="qbank">'+['Is your friend a man or a woman?','Is he/she tall?','Does he/she have curly hair?','Does she have a ponytail?','Does he/she have dark hair?'].map(function(q){return '<button data-say="'+q+'">'+q+'</button>'}).join('')+'</div></div><div class="card"><h3><span>How to play</span></h3><div class="steps4">'+['Choose a person secretly.','Ask questions.','Guess the person.','Switch roles.'].map(function(x,i){return '<div><span class="disc">'+(i+1)+'</span>'+x+'</div>'}).join('')+'</div><div class="secret"><button class="btn" data-do="secret">Teacher: pick a person</button><span class="chip" id="secChip">?</span></div></div></div>',
+ N({time:'25:00–31:00 (model 1 · pairs round 1 → 2.5 · switch → 2.5)',src:'Picture prompts A–C and the model conversation: ORIGINAL TEXTBOOK, Check it Out 1, p. 71 (the model is shown here word for word). The question bank, rules and teacher selector: teacher-created.',t:'1 MODEL (1 min): read the textbook model. Then play one round with a strong student: you secretly pick one of A/B/C and the student asks.\n2 PAIRS (5 min): pair A+B and C+D (or you partner one student). Student 1 secretly chooses A, B or C and writes it down. Student 2 asks yes/no questions from the bank until they can guess (“Is it picture B?”). Switch roles after each round. Everybody asks AND answers at least three questions.\n3 TEACHER PARTNER: press “Teacher: pick a person”: the letter flashes for 3 seconds, so you remember who you are. Rotate partners if there are four students.',s:'Ask yes/no questions, answer in short answers (Yes, she is. / No, he doesn’t.), guess the person.',ccq:'“Is ‘Does she have a ponytail?’ a question about IS or HAS?” → HAS. “What do we say with ‘Is she tall?’ → ‘Yes, she is.’ / ‘No, she isn’t.’”',a:'A: woman with a ponytail, short. B: man with curly hair, thin. C: woman with pierced ears, tall. Sample exchange (teacher-created): Is your friend a woman? Yes, she is. / Does she have a ponytail? Yes, she does. / Is she short? Yes, she is. / Is it picture A? Yes!',m:'“Does he has a beard?”, “Is she have a ponytail?”, “Yes, she has.” (should be “Yes, she does.”).',f:'CHECK: every student asks 3+ questions with correct do/does + have. Praise correct short answers. Weaker: let them read the question bank. Stronger: no bank, ask only about colour and clothes too.',n:'“Yes/no questions are great for guessing, but what do you ask if you know nothing?”'}));
+
+/* 24 · DIALOGUE 2 (brief slide 13) */
+var D2=[['Alex','Hi, this just arrived for Mr. Kim. Would you please give this package to him?'],['Bianca','I’m sorry, but I’m new here. What does he look like?'],['Alex','He is tall and kind of thin.'],['Bianca','What color is his hair?'],['Alex','He has curly brown hair.'],['Bianca','Oh, I know him. I will give it to him.'],['Alex','Thanks a lot.']];
+F('Dialogue 2: He has curly brown hair','s-d2',mast('Let’s Talk II','3 min')+head('He has <em>curly brown hair.</em>','<button class="btn" data-do="mark" aria-pressed="false">Highlight IS / HAS</button><button class="btn" data-k2="all">Show all</button>'+book('72'))+'<div class="sit1"><div class="band"><b>Situation:</b> Bianca needs to deliver a package to Mr. Kim.</div><button class="gist" data-tap><b>Gist:</b> What does Bianca need to do? <span class="ans r">Give the package to Mr. Kim.</span></button></div><div class="dl grow"><div class="faces">'+pic('tb-box.jpg','A woman holding a package (textbook p. 72 picture)','object-position:50% 25%','<b>A package for Mr. Kim</b>')+'<div class="situ"><b>Who?</b>Alex and Bianca<br><b style="margin-top:8px">Where?</b>At work</div></div><div class="stack"><div class="chat grow" id="chat2">'+dlg(D2,'Bianca')+'</div></div></div>',
+ N({time:'31:00–34:00 (gist and first reading 1 · second reading + highlight 1 · pairs 1)',src:'ORIGINAL TEXTBOOK, Let’s Talk II, p. 72, word for word (checked against the supplied page). Photo: textbook p. 72.',t:'Same routine as Dialogue 1: set the situation, read once while students listen (no audio file: teacher reads), check the gist, read again, then pairs and switch roles. Press “Highlight IS / HAS” on the second reading: “He is tall…” (BE) / “He has curly brown hair.” (HAVE). Point out the NEW question: “What does he look like?”',s:'Listen for gist, read in pairs, switch roles, notice the two question forms.',ccq:'“Does Bianca know Mr. Kim?” → Not at first (she is new). “Does she know him at the end?” → Yes: “Oh, I know him.”',a:'Gist: Give the package to Mr. Kim. Notice: What does he look like? = asks about appearance.',m:'“What does he looks like?”, “He have curly hair”.',f:'CHECK: stress on LOOK and LIKE; final consonants (look, thanks). Stronger: swap in “Ms. Lee / long straight black hair”. Weaker: choral first.',n:'“Let’s check you understood.”'}));
+
+/* 25 · COMPREHENSION CHECK 2 (brief slide 14) */
+F('Comprehension Check 2','',mast('Let’s Talk II','2 min')+head('Comprehension <em>Questions!</em>',book('72'))+'<div class="two grow" style="grid-template-columns:1.2fr 1fr"><div class="stack">'+[['Whose package just arrived?','Mr. Kim’s package.'],['What does he look like?','He is tall and kind of thin. He has curly brown hair.'],['Does he have black hair?','No, he doesn’t. He has brown hair.']].map(function(x,i){return '<button class="card qa" data-tap><span class="disc">'+(i+1)+'</span><p>'+x[0]+'<span class="ans r">'+x[1]+'</span></p></button>'}).join('')+'</div><div class="stack"><div class="colh"><span>Ask and answer</span>'+TC+'</div>'+[['What color is his hair?','It’s brown.'],['Is he short?','No, he isn’t. He is tall.'],['Does he have a beard?','We don’t know!']].map(function(x){return '<button class="card ccq" data-tap><p>'+x[0]+'</p><span class="ans r" style="font-size:36px">“'+x[1]+'”</span></button>'}).join('')+'</div></div>',
+ N({time:'34:00–36:00',src:'Three questions: ORIGINAL TEXTBOOK, Comprehension Questions!, p. 72 (answers written by the teacher from the dialogue). “Ask and answer” panel: teacher-created.',t:'Students answer before you press →. Tap the card to confirm. Question 3 is a Yes/No question with “does”: elicit “No, he doesn’t.” first. In the right panel, pairs ask and answer; the last question has no answer in the dialogue (good for “We don’t know”).',s:'Answer aloud, then pair-ask the right-hand questions.',ccq:'“Is Mr. Kim’s hair straight or curly?” → Curly.',a:'1 Mr. Kim’s package. 2 He is tall and kind of thin. He has curly brown hair. 3 No, he doesn’t. He has brown hair. Right panel: It’s brown. / No, he isn’t. He is tall. / We don’t know.',m:'“Yes, he has.”, “No, he don’t.”, “Mr. Kim package”.',f:'CHECK: do/does short answers (No, he doesn’t.). Weaker: give the first word. Stronger: add “kind of thin.”',n:'“There are three different question words today. Let’s compare them.”'}));
+
+/* 26 · WHAT OR WHO? (brief slide 15) */
+F('What or Who?','s-ww',mast('Grammatical Expressions','2 min')+head('<em>What</em> or <em>Who</em>?',book('72–73')+TC)+'<div class="ww grow">'+[['tallthin.jpg','A tall, thin man with curly hair','What does he <mark>look like</mark>?','He is tall and thin. He has curly hair.','50% 20%','Appearance'],['mother.jpg','Two women hugging and smiling','Who does she <mark>look like</mark>?','She looks like her mother.','50% 25%','Resemblance'],['p73-man.jpg','A man in a suit reading a newspaper (textbook p. 73)','How <mark>tall</mark> is he?','He is about 177 centimeters.','50% 30%','Height']].map(function(x){return '<button class="card" data-tap>'+pic(x[0],x[1],'object-position:'+x[4],'<b class="cap y">'+x[5]+'</b>')+'<span class="tx"><span class="q">'+x[2]+'</span><span class="ans r">'+x[3]+'</span></span></button>'}).join('')+'</div><div class="band" style="font-size:36px"><b>WHAT</b> asks about appearance. <b>WHO</b> asks about resemblance. <b>HOW TALL</b> asks about height.</div>',
+ N({time:'36:00–38:00',src:'Question–answer pairs: ORIGINAL TEXTBOOK, Grammatical Expressions, p. 72 (What does he look like? / Who does she look like? / How tall is she? — answers He is tall and good looking, She looks like her mother, 177 centimeters on p. 73). The three photographs are illustrative: Pexels, and the textbook’s p. 73 photo.',t:'Cover the answers. Show a picture, read the question, students answer. Tap to check. Then ask: “What is the difference?” (WHAT = what is he like? / WHO = which person is similar?). Drill: “How tall is he?” → “He is about 177 centimeters.” Ask each student “How tall are you?”: allow “about 160 centimeters”.',s:'Answer, compare the question words, say each answer aloud.',ccq:'“If I ask ‘Who does she look like?’ do I want her hair colour?” → No: a person she is similar to.',a:'What does he look like? → He is tall and thin. He has curly hair. Who does she look like? → She looks like her mother. How tall is he? → He is about 177 centimeters.',m:'“What does he looks like?”; “How tall he is?”; confusing “look like” with “like” (to enjoy).',f:'CHECK: the “look like” chunk. Do NOT ask students about each other’s weight. Height is fine if students are comfortable; allow “I don’t know”.',n:'“Let’s use the question words with the textbook pictures.”'}));
+
+/* 27 · SPEAKING WITH PICTURES p. 73 (brief slide 16) */
+F('Speaking with Pictures (p. 73)','s-p73',mast('Check it Out · 1','3 min')+head('Speaking with <em>Pictures</em>',book('73')+timer('p73',180))+'<p class="lead" style="font-size:34px">Take turns. Ask: <span class="hl">What does he/she look like?</span> <span class="hl">Who does he/she look like?</span></p><div class="sp3">'+[['p73-a.jpg','Picture A (textbook p. 73)','skinny, model','She is skinny.','She looks like a model.'],['p73-b.jpg','Picture B (textbook p. 73)','athletic, sports star','He is athletic.','He looks like a sports star.'],['p73-c.jpg','Picture C (textbook p. 73)','cute, pop star','She is cute.','She looks like a pop star.']].map(function(x,i){return '<button class="card" data-tap><span class="cir"><img src="'+(EMBED[x[0]]||'img/'+x[0])+'" alt="'+esc(x[1])+'" onerror="this.remove()"></span><h3><span class="disc">'+'ABC'[i]+'</span>'+x[2]+'</h3><p class="a1"><span class="r">'+x[3]+'</span><span class="r">'+x[4]+'</span></p></button>'}).join('')+'</div><div class="card mdl3 grow"><div>'+pic('p73-man.jpg','A man reading a newspaper (textbook p. 73)','object-position:50% 25%','','top').replace('class="pic top"','class="pic top" style="height:210px;border-radius:22px"')+'</div><div><div class="colh" style="margin-bottom:6px"><span>Textbook model</span>'+book('73')+'</div><div class="col2"><p><b>A</b><span>What does your friend look like?</span></p><p class="bb"><b>B</b><span>He <u>is kind of</u> good looking.</span></p><p><b>A</b><span>Oh, yeah? How <u>tall is he?</u></span></p><p class="bb"><b>B</b><span><u>He</u> is not short. He is about 177 centimeters.</span></p><p><b>A</b><span>Who does he look like?</span></p><p class="bb"><b>B</b><span><u>He looks like an actor.</u></span></p></div></div></div>',
+ N({time:'38:00–41:00 (model 1 · pairs 2)',src:'Picture prompts A–C (skinny/model, athletic/sports star, cute/pop star) and the model conversation: ORIGINAL TEXTBOOK, Check it Out 1, p. 73, word for word. Answers: teacher-created from the prompts.',t:'1 Read the textbook model (bottom card) with a strong student.\n2 PAIRS: for each picture A, B, C, partner 1 asks “What does he/she look like?” and partner 2 answers using the keywords; then partner 1 asks “Who does he/she look like?”. Tap a card to check the model answers. Switch roles.\n3 Language note: “thin” is generally more neutral than “skinny”. Offer “thin” first; say “skinny” is in the book but can sound negative when you say it to someone.',s:'Ask both questions about each picture; answer with the keywords; switch roles.',ccq:'“Do we say ‘She looks like a model’ if she is a model?” → No: she is similar to / looks like one.',a:'A: She is skinny. She looks like a model. B: He is athletic. He looks like a sports star. C: She is cute. She looks like a pop star.',m:'“She looks a model”, “She look like a model”, “She is look like…”.',f:'CHECK: look like + noun. If short on time, do pictures A and B only. Remind: we describe the photograph, we do not judge the people.',n:'“Now let’s practise how these questions sound.”'}));
+
+/* 28 · PRONUNCIATION STATION 2 (brief slide 17) */
+function curve(label,words,path,dots,end,tag){return '<div class="card"><h3><span>'+label+'</span><span class="src tc" style="font-size:22px;padding:3px 16px">'+tag+'</span></h3><svg viewBox="0 0 760 320" role="img" aria-label="Intonation curve for: '+esc(label)+'"><line class="ax" x1="20" y1="70" x2="740" y2="70"/><line class="ax" x1="20" y1="150" x2="740" y2="150"/><line class="ax" x1="20" y1="230" x2="740" y2="230"/><g class="cvg r"><path class="cv" pathLength="1" d="'+path+'"/>'+dots.map(function(d){return '<circle class="dot" cx="'+d[0]+'" cy="'+d[1]+'" r="13"/>'}).join('')+'</g>'+words.map(function(w){return '<text x="'+w[1]+'" y="292" class="'+(w[2]?'k':'')+'">'+w[0]+'</text>'}).join('')+'</svg></div>'}
+F('Pronunciation Station 2','s-p2',mast('Pronunciation','4 min')+head('Pronunciation <em>Station 2</em>',TC+timer('p2',240)+'<button class="btn" data-do="replay">Replay curves</button>')+'<div class="into">'+curve('What does he look like?',[['What',20],['does',150],['he',275],['look',355,1],['like?',500,1]],'M28,190 L330,190 C385,188 400,170 435,168 C478,166 490,92 535,88 C585,85 602,160 680,252',[[535,88]],'','Falling ↘')+curve('Does he have a beard?',[['Does',20],['he',150],['have',240,1],['a',385],['beard?',460,1]],'M28,225 L400,225 C450,224 470,212 500,185 C540,148 585,108 665,70',[[665,70]],'','Rising ↗')+'</div><div class="fin"><span>Final sounds: loo<b>k</b></span><span>bear<b>d</b></span><span>Say the last consonant!</span></div><div class="row" style="flex-wrap:nowrap;justify-content:space-between"><span class="tl" style="font-size:30px;white-space:nowrap">Backchaining:</span><div class="chain">'+['like?','look like?','he look like?','What does he look like?'].map(function(x,i){return (i?'<i>→</i>':'')+'<span class="r">'+x+'</span>'}).join('')+'</div></div><div class="prs" style="margin-top:auto">'+['What does he look like?','Does he have a beard?','What does she look like?'].map(function(x,i){return '<button class="card" data-say="'+x+'">'+x+'<span class="src tc" style="font-size:22px;margin-left:16px">'+(i%2?'↗':'↘')+'</span></button>'}).join('')+'</div>',
+ N({time:'41:00–45:00 (curves 1 · backchaining 1.5 · pairs 1.5)',src:'Questions: ORIGINAL TEXTBOOK (What does he look like? p. 72; Does he have a beard? p. 71). Animated intonation curves and backchaining: teacher-created.',t:'1 CURVES: press → to draw the first curve while you say “What does he look LIKE?” (rise to the strong word, fall at the end). Draw the second: “Does he have a BEARD?” (rise at the end). Students trace the curve with a finger in the air.\n2 BACKCHAINING: press → four times: “like?” → “look like?” → “he look like?” → “What does he look like?”. Choral, then pairs.\n3 PAIRS: ask and answer: “Does he have a beard?” (rising) and “What does he look like?” (falling).',s:'Trace the line, repeat the chain, ask the two questions with the right melody.',ccq:'“Does the voice go up or down at the end of ‘What does he look like?’” → Down. “And ‘Does he have a beard?’” → Up.',a:'WH-question: typically falling. Yes/no question: typically rising. Check the final consonants: look /k/, beard /d/.',m:'Dropping final /k/ and /d/ (“loo”, “bear”); “looks like”. Raising the voice on every question.',f:'CHECK: Is the question intelligible? Natural rhythm is more important than perfect melody at A1. Weaker: choral backchain twice. Stronger: add “What does she look like?”, “Does she have long hair?”',n:'“Now you are ready to describe famous people.”'}));
+
+/* 29 · CELEBRITY GUESSING GAME (brief slide 18) */
+var CEL=[['Chris Hemsworth','hemsworth.jpg','short brown hair, short beard, blue jacket'],['Taylor Swift','swift.jpg','long blond hair, sparkly dress'],['Sơn Tùng M-TP','sontung.jpg','short dark hair, purple hoodie'],['Mỹ Tâm','mytam.jpg','wavy light-brown hair, white jacket'],['Dwayne Johnson','johnson.jpg','bald, big smile, short dark beard'],['Zendaya','zendaya.jpg','long red-brown hair, red top']];
+F('Celebrity Guessing Game','s-cel',mast('Final speaking · Round 1','5 min')+head('Celebrity <em>Guessing Game</em>',TC+timer('cel',300))+'<div class="cel grow">'+CEL.map(function(x,i){return '<button data-press aria-pressed="false">'+pic(x[1],x[0]+' (photograph)','','<span class="no">'+(i+1)+'</span>')+'<b>'+x[0]+'</b></button>'}).join('')+'</div><div class="cb"><div class="card"><h3>How to play</h3><div class="steps4">'+['Choose a celebrity secretly.','Describe the person in three sentences.','Let your partner guess.'].map(function(x,i){return '<div><span class="disc">'+(i+1)+'</span>'+x+'</div>'}).join('')+'</div></div><button class="card" data-do="celans" style="padding:14px 28px;display:flex;flex-direction:column;gap:6px;width:100%"><h3>Sample <small style="font-size:24px;color:var(--g600)">(tap for the answer)</small></h3><div class="smp"><p>He is bald.</p><p>He is very muscular.</p><p>I think he is good-looking.</p></div><span class="ans r" id="celAns">Answer: Dwayne Johnson.</span></button></div>',
+ N({time:'45:00–50:00 (model 1 · round 1 → 2 · switch 2)',src:'Celebrity game: teacher-created. Photographs: Wikimedia Commons (Chris Hemsworth, Taylor Swift, Sơn Tùng M-TP, Mỹ Tâm, Dwayne Johnson, Zendaya), licences in CREDITS.md.',t:'Model with the sample (tap to reveal Dwayne Johnson). Then students play in pairs: A secretly chooses a number or name, describes in three sentences; B guesses. Switch. Remind students: describe the photograph on the screen (hair as it is in THIS photo), not the celebrity’s other looks.\nWHAT EACH PHOTO SHOWS: 1 Chris Hemsworth: short brown hair, a short beard, blue jacket. 2 Taylor Swift: long blond hair, sparkly dress. 3 Sơn Tùng M-TP: short dark hair, purple hoodie. 4 Mỹ Tâm: wavy light-brown hair, white jacket. 5 Dwayne Johnson: bald, big smile, short dark beard, strong shoulders. 6 Zendaya: long red-brown hair, red top.',s:'Describe three sentences (IS / HAS / opinion), guess, switch.',ccq:'“Can you say the name?” → No. “Are the three sentences about IS, HAS, or both?” → Both is best.',a:'Sample: He is bald. He is very muscular. I think he is good-looking. → Dwayne Johnson.',m:'“He is a beard”, “She has long” (missing noun), “She have blond hair”.',f:'CHECK: one IS sentence, one HAS sentence and one opinion. Kind language only: if a student says something negative about a body, stop and reframe (“Describe, don’t judge”). Weaker: allow one sentence frame. Stronger: five sentences.',n:'“You described someone’s looks. What kind of people do you like?”'}));
+
+/* 30 · WHAT DO YOU LIKE? (brief slide 19) */
+var PREF=[['Long hair','long hair'],['Short hair','short hair'],['Curly hair','curly hair'],['Straight hair','straight hair'],['A beard','a beard'],['An athletic appearance','an athletic appearance'],['A nice smile','a nice smile']];
+F('What Do You Like?','s-pref',mast('Final speaking · Round 2','4 min')+head('What do you <em>like?</em>',TC+timer('pref',240)+'<button class="btn" data-do="prefreset">Reset</button>')+'<div class="sv2 grow"><div class="svr"><div class="svh"><span></span><span>I like it</span><span>Not really</span><span>No preference</span></div>'+PREF.map(function(x,i){return '<div class="row2" data-pref="'+i+'"><span class="lb">'+x[0]+'</span><button class="o" data-v="y" aria-pressed="false">I like it</button><button class="o n" data-v="n" aria-pressed="false">Not really</button><button class="o m" data-v="m" aria-pressed="false">No preference</button></div>'}).join('')+'<p class="note" style="font-size:27px;margin-top:6px">No right or wrong answers. Use a celebrity, a character or an imaginary person if you like.</p></div><div class="stack"><div class="card sout"><h3>My sentences</h3><ul id="prefOut"></ul><p class="empty" id="prefEmpty">Tap “I like it” to build your sentences.</p></div><div class="card sout" style="padding-top:12px;padding-bottom:14px"><h3>Interview your partner</h3><div class="sq">'+['Do you like people with long hair?','Do you like people with a beard?','Who do you think is attractive?','Why do you think he/she is attractive?'].map(function(q){return '<button data-say="'+q+'">'+q+'</button>'}).join('')+'</div></div></div></div>',
+ N({time:'50:00–54:00 (survey 1 · interviews 3)',src:'Teacher-created preference survey (the textbook has no preference practice, so this is deliberately added). Sentence frames: “I like people with…”, “I think he/she is…”.',t:'1 Each student taps their own choices (or you tap while they say them): the sentences on the right build automatically from “I like it”.\n2 INTERVIEW: pairs ask the question bank. Answers: “Yes, I do. / No, I don’t. / I don’t mind.” and for the last two questions: any celebrity, fictional or imaginary person.\n3 Students must SPEAK: the screen only supplies sentences.',s:'Choose, read their sentences aloud, interview a partner, give a simple reason (“I like him because he’s cute.”).',ccq:'“Is there a right or wrong answer?” → No. “Do you have to talk about your real love life?” → No.',a:'Generated sentences, e.g. I like people with curly hair. I like people with a beard. I like people with a nice smile. Interview answers vary.',m:'“I like people long hair” (missing with); “I like curly” (missing noun); “Yes, I like.” (should be “Yes, I do.”).',f:'PRIVACY: never require romantic preferences. Allow imaginary or fictional examples and “I don’t know”. Stop any comment about a classmate. CHECK: I like people with + noun phrase. Weaker: read their screen sentences. Stronger: add “because…”.',n:'“Now put everything together: describe your ideal celebrity.”'}));
+
+/* 31 · MY IDEAL PERSON (brief slide 20) */
+F('My Ideal Person','s-ip',mast('Final speaking · Round 3','3 min')+head('My Ideal <em>Person</em>',TC+timer('ip',45,'30–45 s')+'<button class="btn" data-do="frames" aria-pressed="false">Hide sentence frames</button>')+'<div class="ip grow"><div class="card frames"><p class="ph">My favorite celebrity is <span class="bl"></span>.</p><p class="ph">He/She is <span class="bl" style="width:200px"></span> and <span class="bl" style="width:200px"></span>.</p><p class="ph">He/She has <span class="bl"></span>.</p><p class="ph">I think he/she is <span class="bl"></span>.</p><p class="ph">I like people with <span class="bl"></span>.</p></div><div class="stack"><div class="card sample"><h3>Sample answer</h3><p>My favorite celebrity is <b>Chris Hemsworth</b>. He is <span class="hl">tall</span> and <span class="hl">muscular</span>. He has <span class="hl">short hair</span> and <span class="hl">a beard</span>. I think he is <span class="hl">very attractive</span>. I like people with <span class="hl">a nice smile</span>.</p></div><div class="band" style="font-size:34px"><b>Speak for 30–45 seconds.</b> Look at your partner. Do not read the sentences!</div><div class="row" style="gap:12px"><span class="src tc" style="font-size:24px">Listener: tick</span><span class="src" style="font-size:24px">1 is</span><span class="src" style="font-size:24px">1 has</span><span class="src" style="font-size:24px">1 opinion</span></div></div></div>',
+ N({time:'54:00–57:00 (preparation 0.5 · four turns of 30–45 s with partner listening)',src:'Teacher-created speaking challenge. The sample answer is the teacher’s model.',t:'1 Read the sample answer aloud. Students may choose ANY celebrity or fictional person.\n2 Each student speaks 30–45 s to a partner or the group (timer 0:45). The listener ticks: one IS, one HAS, one opinion.\n3 STRONGER students: press “Hide sentence frames” and speak without the scaffold; weaker keep the five lines.\n4 If time is short, 30 s each and give feedback at the exit ticket.',s:'Speak without reading. Listener ticks is / has / opinion.',ccq:'“Which line uses HAS?” → He/She has ___. “Which line is your opinion?” → I think he/she is ___.',a:'Model: My favorite celebrity is Chris Hemsworth. He is tall and muscular. He has short hair and a beard. I think he is very attractive. I like people with a nice smile.',m:'“He is a short hair”, “He has muscular”, “I like people have a beard”.',f:'CHECK against the rubric on slide 32: vocabulary 8+ words, IS/HAS accuracy, intelligibility. Give ONE positive note and ONE correction. Do not rank classmates.',n:'“Last thing: a quick exit ticket.”'}));
+
+/* 32 · EXIT TICKET (brief slide 21) */
+F('Exit Ticket','s-exit',mast('Exit ticket','3 min')+head('Exit <em>Ticket</em>',TC+timer('exit',120))+'<div class="ex3 grow">'+pic('exit.jpg','A man with short curly brown hair and a beard (new portrait)','object-position:50% 20%','<b class="cap">New person</b>')+'<div class="stack">'+[['What does he look like?','He has short curly brown hair.'],['Does he have a beard?','Yes, he does.'],['Do you think he is attractive?','Yes, I think he’s attractive. / Not really.']].map(function(x,i){return '<button class="card qa" data-tap><span class="disc">'+(i+1)+'</span><p>'+x[0]+'<span class="ans r" style="font-size:34px">'+x[1]+'</span></p></button>'}).join('')+'<div class="colh" style="font-size:30px"><span>Tick when you can:</span><button class="btn" data-do="chkreset" style="font-size:24px;padding:4px 18px">Reset</button></div><div class="chk" style="grid-template-columns:repeat(3,1fr)">'+['I can describe a person.','I can ask appearance questions.','I can talk about my preferences.'].map(function(x){return '<button data-press aria-pressed="false"><i></i><span>'+x+'</span></button>'}).join('')+'</div></div></div>',
+ N({time:'57:00–60:00 (about 40 seconds per student)',src:'Teacher-created exit ticket with a previously unseen portrait (Pexels, adult man).',t:'Each student answers the three questions alone, without help. Ask one student at a time; others write. Then students tick the self-assessment, and say “I can describe a person.” or “I need more practice.” Give EACH student one positive observation and one correction. Optional: ask the three questions about the textbook p. 71 or p. 73 man if there is spare time.',s:'Answer the three questions alone, tick the I-can list.',ccq:'—',a:'1 He has short curly brown hair. (He is …) 2 Yes, he does. 3 Yes, I think he’s attractive. / Not really.',m:'“He is short curly hair”, “Yes, he has.”, “I think he attractive.”',f:'ASSESSMENT TRACKER (tick when shown independently, 4 of 5 = secure): uses 8+ appearance words · distinguishes IS from HAS · asks appearance questions correctly · expresses a preference · speaks intelligibly with limited support. WRITE A NOTE for each student to give next lesson.',n:'“Homework: describe your favorite celebrity.”'}));
+
+/* 33 · HOMEWORK (brief slide 22) */
+F('Homework','s-hw',mast('After class','Not part of the 60 minutes')+head('Homework',TC+'<span class="src">Post-class task</span>')+'<p class="lead">Describe your <span class="hl">favorite celebrity</span> in 5–6 sentences.</p><div class="hw3 grow"><div class="card"><h3>Include:</h3><ul><li>Two sentences using <span class="hl">IS</span>.</li><li>Two sentences using <span class="hl">HAS</span>.</li><li>One personal opinion.</li></ul></div><div class="card"><h3>Then:</h3><ul style="list-style:none"><li style="margin-left:0;font-size:46px">Record a <span class="hl">30–45-second</span> voice message.</li><li style="margin-left:0;font-size:36px;color:var(--g700)">Do not read the paragraph. Look at the photo and speak.</li></ul></div></div><div class="band hw"><span><b>Optional:</b> finish the “Speaking some more” boxes on textbook pp. 71 and 73.</span><img class="sticker" src="assets/khang-16-heart.png" alt="" style="right:24px;top:50%;margin-top:-58px;height:116px"></div>',
+ N({time:'After class. This is not included in the 60-minute lesson.',src:'Homework: teacher-created. Optional consolidation: textbook p. 71 and p. 73, “Speaking some more”.',t:'Show the three requirements and the voice message. Give a model: “My favorite celebrity is… He is… He has… I think…”. Students send the voice message to the teacher (Zalo / WhatsApp, as agreed).',s:'Write 5–6 sentences and record a 30–45-second voice message.',ccq:'“How many sentences with IS?” → Two. “With HAS?” → Two. “Opinion?” → One.',a:'Model: My favorite celebrity is Chris Hemsworth. He is tall. He is very muscular. He has short hair. He has a beard. I think he is very attractive.',m:'“He is have…”, “She has tall”.',f:'Feedback next lesson: one positive observation and one correction per student; listen for IS/HAS accuracy and clear final consonants.',n:'End of lesson.'}));
+$('#stage').innerHTML=SL.join('');
+
+/* === STAGE SCALING === */
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')'}
+addEventListener('resize',fit);fit();
+
+/* === TIMERS === */
+var T={};
+$$('[data-timer]').forEach(function(b){
+ var id=b.dataset.timer,t=T[id]||(T[id]={sec:+b.dataset.sec,left:+b.dataset.sec,els:[]});t.els.push(b);
+ b.onclick=function(){if(t.iv){stop(t)}else{if(t.left<=0)t.left=t.sec;var end=Date.now()+t.left*1000;t.iv=setInterval(function(){t.left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!t.left)stop(t);draw(t)},250)}draw(t)};draw(t)});
+function stop(t){clearInterval(t.iv);t.iv=null}
+function draw(t){t.els.forEach(function(b){b.textContent=Math.floor(t.left/60)+':'+('0'+t.left%60).slice(-2);b.classList.toggle('run',!!t.iv);b.classList.toggle('done',!t.left)})}
+
+/* === INTERACTIONS === */
+function press(b,v){b.setAttribute('aria-pressed',!!v)}
+function isOn(b){return b.getAttribute('aria-pressed')==='true'}
+$$('[data-press]').forEach(function(b){b.onclick=function(){press(b,!isOn(b))}});
+$$('[data-tap]').forEach(function(b){b.addEventListener('click',function(){var r=$$('.r',b),on=r.every(function(x){return x.classList.contains('on')});r.forEach(function(x){x.classList.toggle('on',!on)})})});
+$$('[data-say]').forEach(function(b){b.addEventListener('click',function(){speak(b.dataset.say)})});
+$$('[data-k2]').forEach(function(b){b.onclick=function(){all()}});
+
+/* TPR: random command, never the same twice in a row */
+(function(){var s=$('.s-tpr'),B=$$('.cmd',s),q=[],last=-1;
+ $('[data-do=cmd]',s).onclick=function(){if(!q.length){do{q=shuffle([0,1,2,3,4,5])}while(q[0]===last)}last=q.shift();B.forEach(function(b,i){press(b,i===last)})}})();
+/* Dialogues: highlight IS / HAS only after the first reading */
+$$('[data-do=mark]').forEach(function(b){b.onclick=function(){var c=$('.chat',b.closest('.slide')),on=c.classList.toggle('mark');press(b,on)}});
+/* Word sorting: select a card, tap or drop on IS / HAS; wrong cards go back to the bank */
+(function(){var s=$('.s-sort'),bank=$('#bank'),sc=$('#srtScore'),msg=$('#srtMsg'),sel=null,done=0,miss=0,B=$$('.bk',s);
+ function say(t,c){msg.textContent=t;msg.className='msg '+(c||'')}
+ function score(){sc.textContent=done+' / '+SORT.length}
+ function sentence(w,c){return 'He '+(c==='i'?'is ':'has ')+w+'.'}
+ function pick(b){if(sel)sel.classList.remove('sel');sel=(sel===b)?null:b;if(sel)sel.classList.add('sel')}
+ function place(c){
+  if(!sel){say('Pick a card first.');return}
+  var b=sel;sel=null;
+  if(b.dataset.c===c){
+   var chip=document.createElement('span');chip.textContent=b.dataset.w;var t=sentence(b.dataset.w,c);chip.title=t;chip.onclick=function(e){e.stopPropagation();speak(t)};
+   $('[data-b='+c+'] .got',s).appendChild(chip);b.remove();done++;score();
+   say(done===SORT.length?'Well done! '+(miss?miss+' mistake'+(miss>1?'s':'')+'. Try again?':'No mistakes!'):'✓ '+t+'  Say it!','ok');speak(t)
+  }else{
+   b.classList.remove('sel');b.classList.add('bad');miss++;setTimeout(function(){b.classList.remove('bad')},500);
+   say('✗ Not yet. Is it what he IS, or what he HAS? Try again.','no')
+  }}
+ function build(){bank.innerHTML='';sel=null;done=0;miss=0;$$('.got',s).forEach(function(g){g.innerHTML=''});
+  shuffle(SORT).forEach(function(x){var b=document.createElement('button');b.className='wc';b.textContent=x[0];b.draggable=true;b.dataset.w=x[0];b.dataset.c=x[1];
+   b.onclick=function(){pick(b)};
+   b.ondragstart=function(e){if(sel&&sel!==b)sel.classList.remove('sel');sel=b;b.classList.add('sel');try{e.dataTransfer.setData('text/plain',x[0])}catch(_){}};
+   bank.appendChild(b)});
+  score();say('Pick a card. Then tap IS or HAS. Say the sentence!')}
+ B.forEach(function(k){k.onclick=function(){place(k.dataset.b)};
+  k.ondragover=function(e){e.preventDefault();k.classList.add('over')};k.ondragleave=function(){k.classList.remove('over')};
+  k.ondrop=function(e){e.preventDefault();k.classList.remove('over');place(k.dataset.b)}});
+ $('[data-do=srtreset]',s).onclick=build;build()})();
+/* Pronunciation 1: random word said by the computer, shown only on request */
+(function(){var last='',chip=$('#rndChip');$('[data-do=rnd]').onclick=function(){last=Math.random()<.5?'thin':'tin';speak(last);chip.textContent='?'};$('[data-do=rndshow]').onclick=function(){chip.textContent=last||'?'}})();
+/* Pronunciation 2: replay the drawn curves */
+$('[data-do=replay]').onclick=function(){var g=$$('.cvg',$('.s-p2'));g.forEach(function(x){x.classList.remove('on')});void document.body.offsetWidth;setTimeout(function(){g.forEach(function(x){x.classList.add('on')})},40)};
+/* Guess who: pick one picture; teacher’s random person flashes for 3 seconds */
+(function(){var s=$('.s-gw'),B=$$('[data-pp]',s);B.forEach(function(b){b.onclick=function(){var on=!isOn(b);B.forEach(function(x){press(x,false)});press(b,on)}});
+ var chip=$('#secChip');$('[data-do=secret]',s).onclick=function(){chip.textContent='ABC'[Math.floor(Math.random()*3)];clearTimeout(chip.t);chip.t=setTimeout(function(){chip.textContent='?'},3000)}})();
+/* Celebrities: sample answer lights up Dwayne Johnson */
+$('[data-do=celans]').onclick=function(){var on=$('#celAns').classList.toggle('on');press($$('.s-cel .cel button')[4],on)};
+/* Preference survey: sentences build from “I like it” */
+(function(){var s=$('.s-pref'),out=$('#prefOut'),em=$('#prefEmpty');
+ function upd(){var li=$$('.row2',s).filter(function(r){return isOn($('[data-v=y]',r))}).map(function(r){return '<li>I like people with '+PREF[+r.dataset.pref][1]+'.</li>'});out.innerHTML=li.join('');em.hidden=!!li.length}
+ $$('.row2 .o',s).forEach(function(b){b.onclick=function(){$$('.o',b.parentNode).forEach(function(x){press(x,x===b&&!isOn(b))});upd()}});
+ $('[data-do=prefreset]',s).onclick=function(){$$('.row2 .o',s).forEach(function(x){press(x,false)});upd()};upd()})();
+/* My ideal person: hide the sentence frames */
+$('[data-do=frames]').onclick=function(){var b=this,on=$('.s-ip .ip').classList.toggle('hide-frames');press(b,on);b.textContent=on?'Show sentence frames':'Hide sentence frames'};
+/* Exit ticket: reset the self-assessment */
+$('[data-do=chkreset]').onclick=function(){$$('.s-exit .chk button').forEach(function(x){press(x,false)})};
+
+/* === NAVIGATION, NOTES, NOTES WINDOW === */
+var slides=$$('.slide'),cur=0,win=null;
+function go(i){
+ i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('active','visible');cur=i;slides[cur].classList.add('active','visible');
+ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+ $('#count').textContent=(cur+1)+' / '+slides.length;$('#progress').style.width=(cur+1)/slides.length*100+'%';
+ var s=slides[cur],h='<b>'+(cur+1)+' · '+esc(s.dataset.label)+'</b>'+esc(s.dataset.notes);$('#notes').innerHTML=h;$('#notes').scrollTop=0;
+ if(win&&!win.closed)paintWin(h);
+ try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+}
+function steps(s){return $$('.r,.st',s)}
+function next(){
+ var s=slides[cur];
+ var r=steps(s).filter(function(x){return !x.classList.contains('on')})[0];
+ if(!r)return go(cur+1);
+ if(r.dataset.g)steps(s).forEach(function(x){if(x.dataset.g===r.dataset.g)x.classList.add('on')});else r.classList.add('on');
+}
+function prev(){go(cur-1)}
+function all(){var r=steps(slides[cur]),open=r.length&&r.every(function(x){return x.classList.contains('on')});r.forEach(function(x){x.classList.toggle('on',!open)})}
+function paintWin(h){var nx=slides[cur+1];win.document.body.innerHTML='<div style="font:20px/1.5 system-ui;white-space:pre-line;padding:20px;max-width:760px">'+h.replace('</b>','</b>\n\n')+'\n\n<b>Next slide:</b> '+(nx?esc(nx.dataset.label):'End of lesson')+'</div>'}
+var K={prev:prev,next:next,skip:function(){go(cur+1)},all:all,
+ notes:function(){$('#notes').hidden=!$('#notes').hidden},
+ presenter:function(){win=window.open('','isenotes','width=720,height=760');if(win){win.document.title='Teacher notes';win.onkeydown=keys;paintWin($('#notes').innerHTML)}else $('#notes').hidden=false},
+ full:function(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}};
+$$('[data-k]').forEach(function(b){b.onclick=function(){K[b.dataset.k]()}});
+function keys(e){
+ if(e.metaKey||e.ctrlKey||e.altKey||(e.target&&e.target.tagName==='INPUT'))return;
+ var k=e.key,onBtn=e.target&&e.target.closest&&e.target.closest('button');
+ if((k===' '||k==='Enter')&&onBtn)return;
+ var f=k==='ArrowRight'&&e.shiftKey?'skip':{ArrowRight:'next',ArrowDown:'next',PageDown:'next',' ':'next',Enter:'next',ArrowLeft:'prev',ArrowUp:'prev',PageUp:'prev',a:'all',n:'notes',p:'presenter',f:'full'}[k.length===1?k.toLowerCase():k];
+ if(k==='Home')go(0);else if(k==='End')go(slides.length-1);else if(f)K[f]();else return;
+ e.preventDefault();
+}
+addEventListener('keydown',keys);
+var tx=0,ty=0;
+$('.deck-viewport').addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('.deck-viewport').addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60&&Math.abs(d)>2*Math.abs(e.changedTouches[0].clientY-ty)){d<0?next():prev()}});
+var idle;function wake(){$('#controls').classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){$('#controls').classList.add('idle')},2500)}
+['mousemove','touchstart'].forEach(function(e){addEventListener(e,wake,{passive:true})});wake();
+go((+location.hash.slice(1)||1)-1);
+</script>
+</body>
+</html>

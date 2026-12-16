@@ -1,0 +1,62 @@
+{
+  "lesson": {
+    "number": "U11",
+    "title": "He's very *attractive!*",
+    "subtitle": "Describe people, ask what they look like and talk about preferences",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "matchup", "quiz", "unjumble", "complete", "speaking"],
+  "settings": {
+    "flashcards": { "mixed": true },
+    "matchup": { "meaning": "definition_en" },
+    "speaking": { "seconds": 60, "record": true }
+  },
+
+  "vocab": [
+    { "word": "tall", "meaning_vi": "cao", "definition_en": "Having a lot of height.", "example": "He is tall." },
+    { "word": "short", "meaning_vi": "thấp, lùn", "definition_en": "Not tall.", "example": "She is short." },
+    { "word": "thin", "meaning_vi": "gầy, mảnh mai", "definition_en": "Having a slim body.", "example": "He is thin." },
+    { "word": "muscular", "meaning_vi": "vạm vỡ, nhiều cơ bắp", "definition_en": "Having big, strong muscles.", "example": "He is muscular." },
+    { "word": "athletic", "meaning_vi": "khỏe khoắn, thể thao", "definition_en": "Strong and fit, like someone who plays sports.", "example": "They are athletic." },
+    { "word": "long hair", "meaning_vi": "tóc dài", "definition_en": "Hair that is far below the ears.", "example": "She has long hair." },
+    { "word": "short hair", "meaning_vi": "tóc ngắn", "definition_en": "Hair that is not long.", "example": "He has short dark hair." },
+    { "word": "curly hair", "meaning_vi": "tóc xoăn", "definition_en": "Hair with many curls.", "example": "She has curly brown hair." },
+    { "word": "a ponytail", "meaning_vi": "tóc buộc đuôi ngựa", "definition_en": "Hair tied together at the back.", "example": "She has a ponytail." },
+    { "word": "bald", "meaning_vi": "hói", "definition_en": "With no hair on the head.", "example": "He is bald." },
+    { "word": "a beard", "meaning_vi": "râu", "definition_en": "Hair on a man's chin and cheeks.", "example": "He has a beard." },
+    { "word": "attractive", "meaning_vi": "hấp dẫn, thu hút", "definition_en": "Nice to look at.", "example": "I think he is very attractive." }
+  ],
+
+  "questions": [
+    { "prompt": "Which sentence is correct?", "options": ["He has tall.", "He is tall.", "He have tall.", "He tall is."], "answer": 1, "explanation": "be + adjective: He is tall." },
+    { "prompt": "Which sentence is correct?", "options": ["She is long hair.", "She have long hair.", "She has long hair.", "She has a long hair."], "answer": 2, "explanation": "have/has + noun phrase: She has long hair." },
+    { "prompt": "Which sentence is correct?", "options": ["He is a beard.", "He has a beard.", "He have a beard.", "He is beard."], "answer": 1, "explanation": "A beard is a noun: He has a beard." },
+    { "prompt": "Choose the correct question.", "options": ["What he looks like?", "What does he look like?", "What does he looks like?", "How does he look like?"], "answer": 1, "explanation": "What does he/she look like?" },
+    { "prompt": "You want to know someone's height. What do you ask?", "options": ["How tall is he?", "How tall he is?", "What tall is he?", "How is tall he?"], "answer": 0, "explanation": "How tall is he?" },
+    { "prompt": "Which sentence is correct?", "options": ["They has dark hair.", "They are dark hair.", "They have dark hair.", "They is dark hair."], "answer": 2, "explanation": "They + have." },
+    { "prompt": "Which word means 'having no hair on the head'?", "options": ["curly", "bald", "athletic", "thin"], "answer": 1 },
+    { "prompt": "Which sentence gives an opinion?", "options": ["He is tall.", "He has a beard.", "I think he is very attractive.", "He is muscular."], "answer": 2, "explanation": "I think... shows your opinion." }
+  ],
+
+  "sentences": [
+    { "full": "He is tall and thin.", "gapWord": "is" },
+    { "full": "She has long blond hair.", "gapWord": "has" },
+    { "full": "They have dark hair.", "gapWord": "have" },
+    { "full": "What does he look like?", "gapWord": "does" },
+    { "full": "How tall is he?", "gapWord": "tall" },
+    { "full": "He is not short.", "gapWord": "not" },
+    { "full": "I think he is very attractive.", "gapWord": "think" }
+  ],
+
+  "speakingPrompts": [
+    "Describe your *favorite celebrity*. Use *is* and *has*, and give one *opinion*.",
+    "A friend asks, *What does your teacher look like?* Answer in three sentences.",
+    "Describe a *family member* without saying their name. Can I guess who it is?",
+    "Tell me about the kind of *people you like*. Use *I like people with…*",
+    "Ask me *How tall is he?* about a famous person, then answer your own question."
+  ]
+}
