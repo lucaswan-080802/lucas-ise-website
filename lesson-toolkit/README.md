@@ -55,6 +55,7 @@ Lessons today:
 `communication/intermediate/grammar-workshop/process-paragraphs-04` (Process paragraphs),
 `communication/intermediate/grammar-workshop/opinion-paragraphs-01` (Opinion paragraphs: Have your say!),
 `communication/intermediate/grammar-workshop/opinion-paragraphs-02` (Opinion paragraphs 2: Fact or opinion?),
+`communication/intermediate/grammar-workshop/opinion-paragraphs-03` (Opinion paragraphs 3: Free university for all?),
 `communication/elementary/kb/unit-01` (Spell it right!),
 `communication/elementary/kb/unit-07` (How was your trip to Florida?),
 `communication/intermediate/vocabulary-workshop/critical-thinking-01` (Generalist or specialist?),

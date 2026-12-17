@@ -281,6 +281,27 @@ a{color:inherit;text-decoration-thickness:3px;text-underline-offset:5px}
 .bigcheck input{width:52px;height:52px;flex:none;accent-color:var(--green)}
 .step2{display:flex;align-items:center;gap:22px;font-size:42px;font-weight:600;line-height:1.3}
 .notes{max-width:780px}
+
+/* Added: Read more, topic word forms, sentences */
+.rd3{padding:26px 36px;display:flex;flex-direction:column;gap:12px}
+.rd3 p{font-size:29px;line-height:1.42;font-weight:500}
+.rd3 p b.k{display:inline-block;font-size:22px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--gray-900);color:#fff;border-radius:10px;padding:2px 12px;margin-right:10px;vertical-align:middle}
+.kq.sm .q{font-size:27px}.kq.sm .a{font-size:27px}.kq.sm{padding:11px 24px}
+.s6 .t2{padding:10px 26px;gap:18px}
+.s6 .t2 .s{font-size:32px;line-height:1.25}
+.s6 .t2 .s .gap{min-width:230px}
+.s6 .t2 .why,.s6 .t2 .hintr{width:250px;font-size:26px}
+.fam{display:none;padding:22px 26px}
+.fam table{border-collapse:collapse;width:100%;font-size:28px;font-weight:600}
+.fam th{font-size:22px;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--gray-600);padding:6px 8px;border-bottom:3px solid var(--gray-200)}
+.fam td{padding:9px 8px;border-bottom:2px solid var(--gray-100)}
+.s6:has(.fam-btn.open) .fam{display:block}
+.mini{font-size:26px;font-weight:700;color:var(--gray-600)}
+.wb{display:flex;flex-wrap:wrap;gap:10px}
+.wb .pill{font-size:28px;padding:7px 22px;background:var(--yellow-50);border-color:var(--yellow-100)}
+.wline{border-bottom:4px solid var(--gray-900);height:56px}
+.s7:has(.mod-btn.open) .modelbox{display:flex}
+.modelbox{display:none;flex-direction:column;gap:8px;font-size:30px;font-weight:700;line-height:1.3;background:var(--yellow-50);border-radius:24px;padding:16px 24px}
 @media print{.view{display:grid!important}.view[data-v="2"]{display:flex!important}.zoom{display:none!important}}
 /* ===========================================
    PRESENTER CHROME (outside the slide)
@@ -302,7 +323,7 @@ a{color:inherit;text-decoration-thickness:3px;text-underline-offset:5px}
 <div class="deck-stage" id="stage">
 
 <!-- ===================== 01 · POSITIVE OR NEGATIVE? ===================== -->
-<section class="slide" id="s1" data-label="Positive or Negative?" data-notes="0–7 min. Put + and − signs on opposite sides of the board. Model with “save money”: “Point to positive.” Read Round 1 cards in random order; all learners point, hold up +/− cards, or place slips while seated. Make up to five pairs and give each pair one set. One point per correct match; no elimination. Key: save money ↔ cost a lot of money; create more jobs ↔ lose jobs. Round 2 key: cost = negative; education level and jobs = positive in the textbook brainstorm. Check every learner with one simultaneous point, then elicit a reason from two pairs. Ask “What policy could these ideas be about?” Treat the jobs card as an argument to test. Source for Round 2: ISE, Developing Ideas for an Opinion Paragraph, screenshot 08.04.48. Round 1 is teacher-created. The sort supplies a benefit and a cost to look for in the reading. ON SLIDE: click a card (or keys 1–7) to show its sign; click the last bar (key 8) to reveal the topic.">
+<section class="slide" id="s1" data-label="Positive or Negative?" data-notes="0–6 min. Put + and − signs on opposite sides of the board. Model with “save money”: “Point to positive.” Read Round 1 cards in random order; all learners point, hold up +/− cards, or place slips while seated. Make up to five pairs and give each pair one set. One point per correct match; no elimination. Key: save money ↔ cost a lot of money; create more jobs ↔ lose jobs. Round 2 key: cost = negative; education level and jobs = positive in the textbook brainstorm. Check every learner with one simultaneous point, then elicit a reason from two pairs. Ask “What policy could these ideas be about?” Treat the jobs card as an argument to test. Source for Round 2: ISE, Developing Ideas for an Opinion Paragraph, screenshot 08.04.48. Round 1 is teacher-created. The sort supplies a benefit and a cost to look for in the reading. ON SLIDE: click a card (or keys 1–7) to show its sign; click the last bar (key 8) to reveal the topic.">
   <div class="fr" style="gap:20px">
     <div class="rv d1"><span class="tag">Warm-up</span><h2 class="t">Positive or <em>Negative?</em></h2></div>
     <div class="pn rv d2">
@@ -327,7 +348,7 @@ a{color:inherit;text-decoration-thickness:3px;text-underline-offset:5px}
 </section>
 
 <!-- ===================== 02 · VIETNAM’S SCHOOL POLICY ===================== -->
-<section class="slide" id="s2" data-label="Vietnam’s school policy and our university question" data-notes="7–16 min. Project the reading card with the source credit. Give 1 minute to underline the levels and circle who pays; 2 minutes to compare in pairs; then reveal: preschool through high school; families could pay less in tuition; the government funds the waiver. Ask “Does the school policy in this text include university?” (No.) “Would free tuition automatically cover rent?” (No.) Each student gives a 15-second first reaction to Q3, starting “I think … because …”. Accept any stance. Clarify that “for all” in this lesson means all admitted students at public universities. The policy example gives students a mechanism to apply to university: families pay less tuition and public funding covers the cost. ON SLIDE: the two labelled boxes show the real school policy (left) and our hypothetical university question (right). Click Q1 and Q2 (keys 1–2) to reveal the key; Q3 has no key. Source: VietNamNet, teacher-written summary (link on slide).">
+<section class="slide" id="s2" data-label="Vietnam’s school policy and our university question" data-notes="6–11 min. The next slide (Read more) continues the reading. Project the reading card with the source credit. Give 1 minute to underline the levels and circle who pays; 2 minutes to compare in pairs; then reveal: preschool through high school; families could pay less in tuition; the government funds the waiver. Ask “Does the school policy in this text include university?” (No.) “Would free tuition automatically cover rent?” (No.) Each student gives a short first reaction to Q3, starting “I think … because …” (take five voices if time is short). Accept any stance. Clarify that “for all” in this lesson means all admitted students at public universities. The policy example gives students a mechanism to apply to university: families pay less tuition and public funding covers the cost. ON SLIDE: the two labelled boxes show the real school policy (left) and our hypothetical university question (right). Click Q1 and Q2 (keys 1–2) to reveal the key; Q3 has no key. Source: VietNamNet, teacher-written summary (link on slide).">
   <div class="fr" style="gap:20px">
     <div class="rv d1"><span class="tag">Reading</span><h2 class="t xs">Vietnam’s school policy and our <em>university</em> question</h2></div>
     <div class="ctx rv d2">
@@ -358,8 +379,30 @@ a{color:inherit;text-decoration-thickness:3px;text-underline-offset:5px}
   </div>
 </section>
 
+<!-- ===================== 02b · READ MORE ===================== -->
+<section class="slide" id="s2b" data-label="Read more: who gains, who pays?" data-notes="11–17 min. Teacher-written summary of the VietNamNet article (facts from the article, wording ours). Students read alone for 3 minutes and underline one fact and one opinion, then compare in pairs for 1 minute, then reveal the keys with the class. Keys: 1 The National Assembly passed a resolution on tuition exemption and financial support. 2 Partial financial support from the government. 3 Any one: fewer dropouts, more focus on learning, less financial pressure on families. 4 About USD 1.23 billion every year. 5 Opinion: it is an expert’s judgment (Dr. Nguyen Tung Lam), not something we can verify. Highlighted words (benefit, access, reduce, financial) are the lesson’s target words in context: ask which are nouns, verbs or adjectives here. Link back: this is a real cost the writing paragraph must deal with. ON SLIDE: click a question (keys 1–5) to reveal its key.">
+  <div class="fr" style="gap:18px">
+    <div class="rv d1"><span class="tag">Read more</span><h2 class="t sm">Who gains? Who <em>pays?</em></h2></div>
+    <div class="cols rv d2" style="grid-template-columns:1fr 690px;gap:30px">
+      <div class="card rd3">
+        <p><b class="k">What happened</b>In February 2025, Vietnam’s Politburo decided to waive tuition for public-school students from preschool through high school. In June 2025, the National Assembly passed a resolution on it. Private-school students do not get a full waiver; the government gives them partial financial support instead.</p>
+        <p><b class="k">Who gains</b>Supporters say the policy will <mark class="hl">benefit</mark> all children by giving them equal <mark class="hl">access</mark> to education. It could <mark class="hl">reduce</mark> the <mark class="hl">financial</mark> burden on low- and middle-income families. Two education experts also expect fewer students to leave school because of money problems. One calls it “a humanitarian and timely policy.”</p>
+        <p><b class="k">Who pays</b>The policy is expensive, too. About 23.2 million students are covered, and the Ministry of Education and Training estimates that the state budget must provide about USD 1.23 billion every year. Fewer than 10% of students attend non-public schools, mostly in big cities.</p>
+        <p class="src">Source: <a href="https://vietnamnet.vn/en/tuition-free-policy-a-turning-point-for-vietnam-s-education-system-2475010.html" target="_blank" rel="noopener">VietNamNet</a> • teacher-written summary</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="card kq sm tap"><span class="q"><span class="disc sm">1</span>What happened in June 2025?</span><span class="hint">Tap to reveal</span><span class="a">The National Assembly passed a resolution on tuition exemption.</span></button>
+        <button class="card kq sm tap"><span class="q"><span class="disc sm">2</span>What do private-school students get?</span><span class="hint">Tap to reveal</span><span class="a">Partial financial support from the government.</span></button>
+        <button class="card kq sm tap"><span class="q"><span class="disc sm">3</span>Name one benefit the experts expect.</span><span class="hint">Tap to reveal</span><span class="a">Fewer dropouts · more focus on learning · less money stress.</span></button>
+        <button class="card kq sm tap"><span class="q"><span class="disc sm">4</span>How much will it cost each year?</span><span class="hint">Tap to reveal</span><span class="a">About USD 1.23 billion.</span></button>
+        <button class="card kq sm tap"><span class="q"><span class="disc sm">5</span>“A humanitarian and timely policy.” Fact or opinion?</span><span class="hint">Tap to reveal</span><span class="a">Opinion: an expert’s judgment.</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== 03 · WORD ASSOCIATIONS ===================== -->
-<section class="slide s3" id="s3" data-label="Word associations and useful phrases" data-notes="16–25 min. Students work alone for 2 minutes, then compare and explain one match. Reveal owe, get, job, suggest. Drill the silent b in debt and stress in obTAIN and proPOSE. Ask “If I owe money, am I in debt?” (Yes.) “If I propose a policy, is it already in effect?” (No.) Reveal model matches: obtain a university degree, propose a policy, reduce student debt, increase public spending. Accept other meaningful combinations if explained. Model “Free tuition could reduce student debt.” Learners choose one chunk and say their own idea. Source: ISE screenshot 08.04.54, Activity 15 selected original items. Chunk use supplies ideas and language for forming accurate sentences. ON SLIDE: tap an Activity 15 option for instant ✔/✘; the button under the right-hand card (key 1) reveals the model matches.">
+<section class="slide s3" id="s3" data-label="Word associations and useful phrases" data-notes="17–22 min. Students work alone for 2 minutes, then compare and explain one match. Reveal owe, get, job, suggest. Drill the silent b in debt and stress in obTAIN and proPOSE. Ask “If I owe money, am I in debt?” (Yes.) “If I propose a policy, is it already in effect?” (No.) Reveal model matches: obtain a university degree, propose a policy, reduce student debt, increase public spending. Accept other meaningful combinations if explained. Model “Free tuition could reduce student debt.” Learners choose one chunk and say their own idea. Source: ISE screenshot 08.04.54, Activity 15 selected original items. Chunk use supplies ideas and language for forming accurate sentences. ON SLIDE: tap an Activity 15 option for instant ✔/✘; the button under the right-hand card (key 1) reveals the model matches.">
   <div class="fr" style="gap:22px">
     <div class="rv d1"><span class="tag">Vocabulary</span><h2 class="t sm">Word associations and <em>useful phrases</em></h2></div>
     <div class="cols rv d2" style="grid-template-columns:1fr 1fr">
@@ -391,7 +434,7 @@ a{color:inherit;text-decoration-thickness:3px;text-underline-offset:5px}
 </section>
 
 <!-- ===================== 04 · WORD FORMS ===================== -->
-<section class="slide" id="s4" data-label="Choose the word form from its sentence job" data-notes="25–38 min. Use the original screenshot 08.04.43 as a student handout or insert the original image; retain its US context and verbatim wording. Give 4 minutes to scan and do selected gaps, then pairs underline a clue before revealing: 1 education (noun after university), 3 crowded (adjective after too), 6 requirement (singular noun after a), 9 proposal (noun after this in context). The model discusses the United States and opposes the proposal. Present its claims as the author’s arguments. Allow 3 minutes for the transfer items, then reveal benefit (verb after could), beneficial (adjective after could be), proposal (noun after this), financial (adjective before support). Note both benefit students and be beneficial to students. If several learners miss a form, box could, be, this and support and have them redo that item before planning. The transfer sentences give students accurate patterns for their own position. ON SLIDE: two states. Task 1 (buttons top right) shows the instructions and the original Activity 12 image, unaltered; click the image to zoom into the paragraph. Task 2 holds the teacher-created sentences: click a row to reveal the word and its clue.">
+<section class="slide" id="s4" data-label="Choose the word form from its sentence job" data-notes="22–31 min. Use the original screenshot 08.04.43 as a student handout or insert the original image; retain its US context and verbatim wording. Give 4 minutes to scan and do selected gaps, then pairs underline a clue before revealing: 1 education (noun after university), 3 crowded (adjective after too), 6 requirement (singular noun after a), 9 proposal (noun after this in context). The model discusses the United States and opposes the proposal. Present its claims as the author’s arguments. Allow 3 minutes for the transfer items, then reveal benefit (verb after could), beneficial (adjective after could be), proposal (noun after this), financial (adjective before support). Note both benefit students and be beneficial to students. If several learners miss a form, box could, be, this and support and have them redo that item before planning. The transfer sentences give students accurate patterns for their own position. ON SLIDE: two states. Task 1 (buttons top right) shows the instructions and the original Activity 12 image, unaltered; click the image to zoom into the paragraph. Task 2 holds the teacher-created sentences: click a row to reveal the word and its clue.">
   <div class="fr" style="gap:20px">
     <div class="rv d1"><div style="display:flex;align-items:center;gap:30px"><span class="tag">Word forms</span><div class="seg"><button class="btn on" data-view="1">1 · ISE Activity 12</button><button class="btn" data-view="2">2 · Teacher-created</button></div></div><h2 class="t sm">Choose the word form from its <em>sentence job</em></h2></div>
 
@@ -423,8 +466,62 @@ a{color:inherit;text-decoration-thickness:3px;text-underline-offset:5px}
   <div class="zoom" id="zoom"><div class="zwin"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-same="activity-12-original.png" alt="Close-up of ISE Activity 12 and Paragraph 8.4"></div><span class="zclose">Close ✕</span></div>
 </section>
 
+<!-- ===================== 04b · WORD FAMILIES: TOPIC WORDS ===================== -->
+<section class="slide s6" id="s4b" data-label="Word families: topic words" data-notes="31–36 min. Teacher-created exercise in the style of ISE Activity 17. Learners complete the five sentences alone for 3 minutes, underlining the clue word before each gap, then compare. Reveal each row for the answer and its clue: a accessible (adjective after “more”); b cost (noun after “the”; the noun and verb are the same word); c education (noun after “a good”); d economic (adjective before “growth”; not economical); e affordable (adjective after “not”). The Word families button shows the noun / verb / adjective table: use it only as a hint after the first attempt. If several learners miss a form, box the word before the gap and ask “noun, verb or adjective?” ON SLIDE: click a row (keys 1–5) to reveal; Word families (key 6) shows the table.">
+  <div class="fr" style="gap:14px">
+    <div class="rv d1"><span class="tag">Word forms</span><h2 class="t sm">Word families: <em>topic words</em></h2></div>
+    <p class="rnd rv d2" style="font-size:34px"><b><span class="lab">Teacher-created</span>Complete each sentence with the correct form of the word in brackets.</b></p>
+    <div class="cols rv d3" style="grid-template-columns:1fr 600px;gap:30px;flex:none">
+      <div class="t2rows" style="gap:10px">
+        <button class="card t2 tap"><span class="disc sm">a</span><span class="s">Free tuition could make university more <span class="gap" data-a="accessible"></span> to students in rural areas. <i>(access)</i></span><span class="hintr">Tap to reveal</span><span class="why">adjective · after “more”</span></button>
+        <button class="card t2 tap"><span class="disc sm">b</span><span class="s">Many families worry about the <span class="gap" data-a="cost"></span> of university. <i>(cost)</i></span><span class="hintr">Tap to reveal</span><span class="why">noun · after “the”</span></button>
+        <button class="card t2 tap"><span class="disc sm">c</span><span class="s">Everyone should have the chance to get a good <span class="gap" data-a="education"></span>. <i>(educate)</i></span><span class="hintr">Tap to reveal</span><span class="why">noun · after “a good”</span></button>
+        <button class="card t2 tap"><span class="disc sm">d</span><span class="s">Free university could also improve the country’s <span class="gap" data-a="economic"></span> growth. <i>(economy)</i></span><span class="hintr">Tap to reveal</span><span class="why">adjective · before “growth”</span></button>
+        <button class="card t2 tap"><span class="disc sm">e</span><span class="s">University fees are not <span class="gap" data-a="affordable"></span> for every family. <i>(afford)</i></span><span class="hintr">Tap to reveal</span><span class="why">adjective · after “not”</span></button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="actions"><button class="btn tap fam-btn"><i class="ic" style="--m:var(--i-eye)"></i>Word families</button></div>
+        <div class="card fam"><table>
+          <tr><th>Noun</th><th>Verb</th><th>Adjective</th></tr>
+          <tr><td>access</td><td>access</td><td>accessible</td></tr>
+          <tr><td>cost</td><td>cost</td><td>costly</td></tr>
+          <tr><td>education</td><td>educate</td><td>educational</td></tr>
+          <tr><td>economy</td><td>—</td><td>economic</td></tr>
+          <tr><td>affordability</td><td>afford</td><td>affordable</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04c · SENTENCES ===================== -->
+<section class="slide s7" id="s4c" data-label="Complete and write sentences" data-notes="36–40 min. Teacher-created. Part A (sentence completion): learners finish each starter orally with a partner for 1 minute, then write their favourite ending. Possible endings are on the cards (keys 1–4): accept any logical ending with accurate grammar and ask “Why?” Part B (write sentences): each learner writes two sentences about free university, using one word from the bank in each, in 2 minutes. Circulate and check the word form (WF) slot. Model sentences (button, key 5) only after learners have written. Connection: these sentences become sentences 2–5 of the paragraph in the next stage. ON SLIDE: click a starter to see a possible ending.">
+  <div class="fr" style="gap:18px">
+    <div class="rv d1"><span class="tag">Sentences</span><h2 class="t sm">Complete and write: <em>topic sentences</em></h2></div>
+    <div class="cols rv d2" style="grid-template-columns:1fr 760px;gap:30px;flex:none">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <p class="rnd" style="font-size:34px"><b><span class="lab">Teacher-created</span>A. Complete the sentence.</b></p>
+        <button class="card kq tap"><span class="q"><span class="disc sm">1</span>Free tuition could reduce …</span><span class="hint">Tap for a possible ending</span><span class="a">student debt. / the financial burden on families.</span></button>
+        <button class="card kq tap"><span class="q"><span class="disc sm">2</span>The government would need to … because …</span><span class="hint">Tap for a possible ending</span><span class="a">find more money because students would not pay tuition.</span></button>
+        <button class="card kq tap"><span class="q"><span class="disc sm">3</span>One concern is that …</span><span class="hint">Tap for a possible ending</span><span class="a">free tuition would not cover rent or food.</span></button>
+        <button class="card kq tap"><span class="q"><span class="disc sm">4</span>If university were free, more students could …</span><span class="hint">Tap for a possible ending</span><span class="a">obtain a degree without borrowing money.</span></button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <p class="rnd" style="font-size:34px"><b><span class="lab">Teacher-created</span>B. Write two sentences.</b></p>
+        <div class="card" style="padding:20px 28px;display:flex;flex-direction:column;gap:12px">
+          <p class="mini">Use a different word from this bank in each sentence about free university.</p>
+          <div class="wb"><span class="pill">obtain</span><span class="pill">propose</span><span class="pill">reduce</span><span class="pill">increase</span><span class="pill">benefit</span><span class="pill">beneficial</span><span class="pill">proposal</span><span class="pill">financial</span><span class="pill">accessible</span><span class="pill">affordable</span><span class="pill">cost</span><span class="pill">education</span></div>
+          <div class="wline"></div><div class="wline"></div>
+        </div>
+        <div class="actions"><button class="btn tap mod-btn"><i class="ic" style="--m:var(--i-eye)"></i>Model sentences</button></div>
+        <div class="modelbox"><span>Free tuition could <b class="hl">reduce</b> student debt.</span><span>The <b class="hl">proposal</b> could be <b class="hl">beneficial</b> to students from low-income families.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== 05 · PLAN ===================== -->
-<section class="slide s5" id="s5" data-label="Plan your opinion paragraph" data-notes="38–44 min. Model keywords only: yes with conditions → access → student who might delay enrolling → funding → phase in. In pairs each learner rehearses their position and reason for 30 seconds. Partner asks “Why?” or “Who pays?” Check each learner has a position and one explanation. Support stems: “I think Vietnam should …”; “This could … because …”; “For example, …”; “However, …”; “Overall, …”. For a sixth sentence place the response to a concern before the final judgment. Show the chunk bank for support. Each learner now has a sequence for independent writing. ON SLIDE: click a position to highlight it; “Model keywords” (key 1) and “Chunk bank” (key 2) open panels on the right.">
+<section class="slide s5" id="s5" data-label="Plan your opinion paragraph" data-notes="40–44 min. Model keywords only: yes with conditions → access → student who might delay enrolling → funding → phase in. In pairs each learner rehearses their position and reason for 30 seconds. Partner asks “Why?” or “Who pays?” Check each learner has a position and one explanation. Support stems: “I think Vietnam should …”; “This could … because …”; “For example, …”; “However, …”; “Overall, …”. For a sixth sentence place the response to a concern before the final judgment. Show the chunk bank for support. Each learner now has a sequence for independent writing. ON SLIDE: click a position to highlight it; “Model keywords” (key 1) and “Chunk bank” (key 2) open panels on the right.">
   <div class="fr" style="gap:20px">
     <div class="rv d1"><span class="tag">Plan</span><h2 class="t">Plan your <em>opinion paragraph</em></h2></div>
     <div class="band rv d2" style="font-size:38px;padding:20px 40px">Should Vietnam make public university tuition-free for all admitted students?</div>
