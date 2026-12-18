@@ -369,6 +369,14 @@
         "subtitle": "Part 3: money, shopping and urban life · evidence, certainty, drivers and alternatives"
       }
     ],
+    "ielts/boost/writing": [
+      {
+        "folder": "static-pie-charts",
+        "number": "T1",
+        "title": "Static pie charts",
+        "subtitle": "Task 1: read the slices, write the comparisons"
+      }
+    ],
     "ielts/bloom/writing": [
       {
         "folder": "maps-and-processes",

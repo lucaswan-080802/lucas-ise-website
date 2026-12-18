@@ -69,7 +69,8 @@ Lessons today:
 `ielts/boost/listening/lab-07` (Map listening),
 `ielts/basic/writing/lesson-02` (Word forms),
 `ielts/basic/writing/lesson-03` (Subject–verb agreement),
-`ielts/basic/writing/lesson-06` (What should come first?) and
+`ielts/basic/writing/lesson-06` (What should come first?),
+`ielts/boost/writing/static-pie-charts` (Static pie charts) and
 `ielts/basic/reading/lesson-05` (Summary completion).
 
 ## Make a new lesson

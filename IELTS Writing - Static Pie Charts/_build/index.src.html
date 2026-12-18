@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Writing Task 1: Reading the slices, writing the comparisons</title>
+<!-- SOURCE FILE (generated). No external requests: fonts and logo are inlined at build time. -->
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;src:url("@@assets/BeVietnamPro-Medium.ttf@@") format("truetype");font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;src:url("@@assets/BeVietnamPro-Bold.ttf@@") format("truetype");font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;src:url("@@assets/BeVietnamPro-ExtraBold.ttf@@") format("truetype");font-display:swap}
+:root{
+  --yellow:#F6CC16;--y50:#FFFBEA;--y100:#FEF6DA;--gold:#7A5B00;--gold-line:#B08C06;
+  --g50:#F4F5F5;--g100:#EAECEB;--g200:#DCDEDD;--g600:#5E6160;--g700:#454847;--ink:#1E201F;
+  --green:#1B6B3A;--green50:#E4F3E8;--red:#B93A2E;--red50:#FBEDEB;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --bar:76px;--notesw:min(640px,44vw);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--ink);font-family:var(--font)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:4px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 7px var(--ink)}
+.slide :focus-visible{outline-color:var(--ink);box-shadow:0 0 0 7px var(--yellow)}
+.vp{position:fixed;left:0;top:0;right:0;bottom:var(--bar);overflow:hidden;background:var(--ink)}
+body.notes-open .vp{right:var(--notesw)}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#fff;overflow:hidden}
+
+/* ---------- slide base (stage px; nothing below 30px) ---------- */
+.slide{position:absolute;inset:0;background:#fff;color:var(--ink);font-size:34px;line-height:1.3;font-weight:500;visibility:hidden;opacity:0;pointer-events:none}
+.slide.on{visibility:visible;opacity:1;pointer-events:auto;z-index:1;animation:in .28s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+.slide.key::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:var(--ink)}
+.fr{position:absolute;inset:0;padding:40px 100px 70px;display:flex;flex-direction:column;gap:20px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex:none}
+.tag{display:inline-block;font-size:30px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--yellow);border-radius:999px;padding:2px 24px;line-height:1.3}
+.tag.k{background:var(--ink);color:#fff}
+.t{font-size:64px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:12px}
+.t em{font-style:normal;color:var(--gold)}
+.time{font-size:30px;font-weight:700;border:3px solid var(--g200);border-radius:999px;padding:2px 22px;white-space:nowrap;color:var(--g700);flex:none}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:20px}
+.lead{font-size:38px;font-weight:700;color:var(--g700);line-height:1.25}
+.logo{position:absolute;right:60px;bottom:14px;height:46px}
+b,strong{font-weight:800}
+.mut{color:var(--g700)}
+.fic{font-size:30px;font-weight:700;color:var(--g700);display:inline-flex;gap:12px;align-items:center}
+.fic::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--gold-line);flex:none}
+
+/* starter vs delayed content: colour AND underline style */
+.st{color:var(--gold);font-weight:800;text-decoration:underline solid currentColor;text-decoration-thickness:5px;text-underline-offset:8px}
+.dl{color:var(--green);font-weight:700;text-decoration:underline dashed currentColor;text-decoration-thickness:4px;text-underline-offset:8px}
+.lg{display:flex;gap:34px;align-items:center;font-size:30px;flex:none}
+.lg span:first-child{font-size:30px}
+.hl{background:var(--yellow);padding:0 .18em;border-radius:.2em}
+.tgt{background:var(--yellow);font-weight:800;padding:0 .2em;border-radius:.2em}
+.ul{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+
+/* components */
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:12px}
+.chip{font-size:30px;font-weight:700;border:3px solid var(--g200);background:#fff;border-radius:999px;padding:2px 24px}
+.qs{list-style:none;display:flex;flex-direction:column;gap:16px}
+.qs li{display:flex;gap:26px;align-items:center;border:3px solid var(--g200);border-radius:30px;padding:16px 30px;box-shadow:0 10px 26px rgba(30,32,31,.07)}
+.qs.big li{padding:22px 34px}
+.qs.big p{font-size:46px;line-height:1.25}
+.qs p{font-size:40px;line-height:1.25;flex:1}
+.disc{width:62px;height:62px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:34px;font-weight:800;flex:none;line-height:1}
+.card{background:#fff;border:3px solid var(--g200);border-radius:30px;box-shadow:0 10px 26px rgba(30,32,31,.07);padding:20px 30px}
+.card.y{background:var(--y50);border-color:var(--yellow)}
+.card h3{font-size:34px;font-weight:800;margin-bottom:6px}
+.lab{display:inline-block;font-size:30px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:12px;padding:0 14px;line-height:1.35}
+.lab.y{background:var(--yellow);color:var(--ink)}
+.band{background:var(--yellow);border-radius:28px;font-weight:700;padding:14px 30px;line-height:1.28;flex:none}
+.band.soft{background:var(--y50);border:3px solid var(--yellow)}
+.band.dark{background:var(--ink);color:#fff}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;min-height:0}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;min-height:0}
+.row{display:flex;gap:22px;align-items:stretch}
+.grow{flex:1;min-height:0}
+.steps{display:flex;gap:14px;flex:none}
+.steps span{font-size:30px;font-weight:700;border:3px solid var(--g200);border-radius:999px;padding:0 20px;background:#fff}
+.steps span.go{background:var(--yellow);border-color:var(--ink)}
+.big{font-size:44px;line-height:1.28}
+
+/* tables */
+.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:34px;border:3px solid var(--g200);border-radius:26px;overflow:hidden;background:#fff}
+.tb th{font-size:30px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;text-align:left;background:var(--g100);padding:10px 22px}
+.tb td,.tb tbody th{padding:17px 24px;font-size:37px;vertical-align:top;border-top:2px solid var(--g200);line-height:1.28}
+.tb tbody th{font-size:36px;text-transform:none;letter-spacing:0;background:var(--y50);width:15%}
+.tb td.num,.tb th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tb.data{width:auto;min-width:720px}
+.tb.data td,.tb.data th{font-size:42px}
+.tb.data th{font-size:30px}
+.tb.data tbody th{font-size:42px;width:auto}
+.tb caption{caption-side:top;text-align:left;font-size:30px;font-weight:700;padding:0 0 10px;color:var(--g700)}
+
+/* answer rows */
+.ans{list-style:none;display:flex;flex-direction:column;gap:12px}
+.ans li{display:grid;grid-template-columns:62px 330px 1fr;gap:24px;align-items:center;background:#fff;border:3px solid var(--g200);border-radius:26px;padding:12px 26px}
+.ans li.two{grid-template-columns:62px 1fr}
+.ans .role{font-size:32px;font-weight:800;background:var(--yellow);border-radius:16px;padding:2px 14px;text-align:center;line-height:1.2}
+.ans .why{font-size:34px;line-height:1.25}
+.ans .why small{display:block;font-size:30px;color:var(--g700);font-weight:500;margin-top:2px}
+.ans li.rl{grid-template-columns:170px 1fr}
+.blank{display:inline-block;min-width:150px;border-bottom:5px solid var(--ink);height:1em;vertical-align:bottom}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cmp .card{justify-content:center}
+
+/* chain diagram */
+.chain{display:flex;align-items:center;gap:14px}
+.node{flex:1;min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;border:3px solid var(--ink);border-radius:26px;padding:10px 20px;font-size:40px;font-weight:700;background:#fff;line-height:1.2}
+.node.gap{border-style:dashed;background:var(--y50);color:var(--gold)}
+.node.end{background:var(--g100)}
+.arr{flex:none;width:80px;height:40px}
+
+.sheet{display:grid;gap:14px}
+.mark{display:inline-grid;place-items:center;width:46px;height:46px;border:4px solid var(--ink);border-radius:12px;flex:none}
+
+/* title slide */
+.ti{position:absolute;inset:0;display:grid;grid-template-columns:1fr 760px;background:var(--y50)}
+.ti-l{padding:70px 50px 90px 100px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.ti h1{font-size:112px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.ti h1 em{font-style:normal;color:var(--gold)}
+.ti .sub{font-size:46px;font-weight:700;color:var(--g700);line-height:1.2}
+.ti-r{background:var(--yellow);padding:70px 56px 90px;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.ti-r h2{font-size:44px;font-weight:800}
+.ti-r ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+.ti-r li{background:#fff;border:3px solid var(--ink);border-radius:26px;padding:12px 24px;font-size:34px;font-weight:700;line-height:1.22}
+
+/* ---------- control bar ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;z-index:50;font-size:22px;font-weight:700;border-top:3px solid #3a3d3c}
+.bar button{background:#2c2f2e;border:2px solid #6a6d6c;border-radius:14px;padding:6px 14px;line-height:1.2;white-space:nowrap}
+.bar button:hover{background:#3a3d3c}
+.bar button[aria-pressed="true"]{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.bar :focus-visible{outline:4px solid var(--yellow);outline-offset:2px;box-shadow:none}
+.bar .count{min-width:96px;text-align:center;font-variant-numeric:tabular-nums}
+.bar .sp{flex:1}
+.clock{font-size:38px;font-weight:800;font-variant-numeric:tabular-nums;min-width:112px;text-align:center;border-radius:14px;padding:0 14px;background:#2c2f2e;border:2px solid #6a6d6c;line-height:1.35}
+.clock.run{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.clock.done{background:var(--red);color:#fff;border-color:var(--red)}
+.bar .go{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.pre{display:flex;gap:8px}
+
+/* ---------- notes panel ---------- */
+.notes-panel{position:fixed;top:0;right:0;bottom:var(--bar);width:var(--notesw);background:var(--y50);color:var(--ink);border-left:6px solid var(--yellow);overflow:auto;padding:22px 26px 40px;z-index:40;font-size:20px;line-height:1.45;font-weight:500}
+.notes-panel[hidden]{display:none}
+.notes-panel h2{font-size:26px;font-weight:800;margin-bottom:2px}
+.notes-panel .nt{font-size:18px;font-weight:700;color:var(--g700);margin-bottom:12px}
+.notes-panel h3{font-size:18px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin:16px 0 4px;color:var(--gold)}
+.notes-panel p,.notes-panel li{margin-bottom:6px}
+.notes-panel ul{padding-left:22px}
+.notes-panel a{color:var(--ink);font-weight:700;text-decoration:underline}
+.notes-panel .ans-k{background:#fff;border:2px dashed var(--gold-line);border-radius:12px;padding:8px 12px;margin-top:6px}
+.slide .notes{display:none}
+
+@media (max-width:1100px){
+  :root{--bar:64px}
+  .bar{font-size:18px;gap:8px;padding:0 10px}
+  .bar button{padding:4px 10px}
+  .clock{font-size:30px;min-width:96px}
+  .bar .count{min-width:70px}
+  .bar .sp{flex:0 0 2px}
+}
+@media print{
+  html,body{overflow:visible;height:auto;background:#fff}
+  .vp{position:static}
+  .stage{position:static;transform:none!important;width:1920px;height:auto}
+  .slide{position:relative;visibility:visible!important;opacity:1!important;width:1920px;height:1080px;break-after:page}
+  .bar,.notes-panel{display:none!important}
+}
+
+/* ---------- Static Pies additions ---------- */
+.pl{font:800 32px var(--font);fill:#1E201F}
+.pt{font:800 44px var(--font);fill:#1E201F}
+.pn{font:700 30px var(--font);fill:#454847}
+.nofig .pct{visibility:hidden}
+.pie{display:block;width:100%;height:auto}
+.pies{display:flex;gap:20px;justify-content:center;align-items:flex-start}
+.pies>*{flex:1;min-width:0}
+.lgd{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;font-size:32px;font-weight:700;flex:none}
+.lgd span{display:inline-flex;align-items:center;gap:12px}
+.lgd svg{width:46px;height:46px;flex:none}
+.circ{border:4px solid var(--ink);border-radius:999px;padding:0 .35em}
+.bx{border:4px solid var(--ink);border-radius:10px;padding:0 .2em}
+.rvb{font-size:32px;font-weight:800;background:var(--ink);color:#fff;border-radius:999px;padding:6px 30px;align-self:flex-start}
+.rvb[aria-expanded="true"]{background:var(--yellow);color:var(--ink)}
+.rvp{background:var(--y50);border:3px solid var(--yellow);border-radius:28px;padding:14px 30px;font-size:38px;font-weight:700;line-height:1.28}
+.rvp[hidden]{display:none}
+.tgl{font-size:30px;font-weight:800;border:3px solid var(--ink);border-radius:999px;padding:2px 24px;background:#fff;align-self:flex-start}
+.tgl[aria-pressed="true"]{background:var(--ink);color:#fff}
+.bigclock{font-size:110px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;border:5px solid var(--ink);border-radius:30px;padding:6px 30px;background:var(--y50)}
+.bigclock.run{background:var(--yellow)}
+.bigclock.done{background:var(--red);color:#fff;border-color:var(--red)}
+.vote{display:flex;gap:14px;flex:none}
+.vote span{font-size:34px;font-weight:800;border:4px solid var(--ink);border-radius:999px;padding:2px 28px;background:#fff}
+.mini{display:flex;align-items:center;gap:20px;background:#fff;border:3px solid var(--g200);border-radius:26px;padding:10px 22px;flex:1}
+.mini svg.pie{width:200px;flex:none}
+.mini .ml{display:flex;flex-direction:column;gap:2px;font-size:32px;font-weight:700;line-height:1.2}
+.mini .ml b{font-size:34px}
+.mini .ml span{display:flex;align-items:center;gap:10px}
+.mini .ml i{display:inline-block;width:30px;height:30px;flex:none}
+.mod p{font-size:36px;line-height:1.3;margin-bottom:14px;font-weight:500}
+.mod{display:flex;flex-direction:column;justify-content:flex-start}
+.dropz{border:5px dashed var(--gold-line);border-radius:30px;background:var(--y50);padding:30px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;font-size:36px;font-weight:700;flex:1;min-height:0}
+.dropz img{max-width:100%;max-height:100%;object-fit:contain}
+.dropz input{font-size:30px}
+[contenteditable]{outline-offset:4px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tb.data{overflow:visible}.tb.data thead th:first-child{border-top-left-radius:23px}.tb.data thead th:last-child{border-top-right-radius:23px}.tb.data tbody tr:last-child>*:first-child{border-bottom-left-radius:23px}.tb.data tbody tr:last-child>*:last-child{border-bottom-right-radius:23px}
+.opt{display:flex;flex-direction:column;gap:10px}
+.opt h3{font-size:38px}
+.opt p{font-size:34px;line-height:1.25}
+
+</style>
+</head>
+<body>
+<a class="sr" href="#s1">Skip to slides</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<pattern id="p-yel" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#F6CC16"/></pattern>
+<pattern id="p-str" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#FFFBEA"/><rect width="7" height="16" fill="#1E201F"/></pattern>
+<pattern id="p-dot" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#FEF6DA"/><circle cx="9" cy="9" r="4" fill="#1E201F"/></pattern>
+<pattern id="p-ink" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#1E201F"/></pattern>
+<pattern id="p-hor" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#DCDEDD"/><rect width="14" height="5" fill="#5E6160"/></pattern>
+</defs></svg>
+<div class="vp" id="vp"><div class="stage" id="stage">
+
+<section class="slide" id="s1" data-time="00–08" data-timers="2,3,8" data-group="A" aria-label="Goal and finish line">
+  <div class="ti" style="position:absolute;inset:0">
+    <div class="ti-l">
+      <span class="tag" style="align-self:flex-start">IELTS Writing Task 1 · Pie charts</span>
+      <h1>Reading the slices, <em>writing the comparisons</em></h1>
+      <p class="sub">Boost &amp; Advanced · Band 5.5–6.5 · 120 minutes</p>
+      <p class="lead">Finish line: you write 150+ words, alone, in 20 minutes.</p>
+    </div>
+    <div class="ti-r">
+      <h2>Your report will have</h2>
+      <ul>
+        <li>A paraphrase with the right scope</li>
+        <li>An overview with two patterns</li>
+        <li>Two detail groups that make sense</li>
+        <li>At least three accurate comparisons</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s2" data-time="00–08" data-timers="3,5" data-group="A" aria-label="Spending vote">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Can the chart prove it?</span><h2 class="t">Vote on all <em>four claims</em></h2></div><span class="time">00–08 min</span></header>
+    <div class="body">
+      <div class="row" style="align-items:flex-start;gap:34px">
+        <table class="tb data" style="min-width:0;width:640px;flex:none">
+          <caption>Household spending, 2010 (share of budget)</caption>
+          <thead><tr><th scope="col">Category</th><th scope="col" class="num">Malaysia</th><th scope="col" class="num">Japan</th></tr></thead>
+          <tbody><tr><th scope="row">Housing</th><td class="num">34%</td><td class="num">21%</td></tr>
+          <tr><th scope="row">Transport</th><td class="num">10%</td><td class="num">20%</td></tr></tbody>
+        </table>
+        <ol class="qs big" style="flex:1">
+          <li><span class="disc">1</span><p>Housing took a larger share in Malaysia.</p></li>
+          <li><span class="disc">2</span><p>Japan spent twice as much money on transport as Malaysia.</p></li>
+          <li><span class="disc">3</span><p>Transport rose from 10% to 20%.</p></li>
+          <li><span class="disc">4</span><p>Housing occupied a majority of the Malaysian budget.</p></li>
+        </ol>
+      </div>
+      <div class="vote" role="group" aria-label="Vote options"><span>True</span><span>False</span><span>Impossible to tell</span></div>
+      <p class="band soft">Point to evidence <b>before</b> you defend your vote.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s4" data-time="08–20" data-timers="2,4,3,3" data-group="B" aria-label="Japan and Malaysia charts">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Read before writing</span><h2 class="t">Rank each <em>pie</em></h2></div><span class="time">08–20 min</span></header>
+    <div class="body">
+      <p class="lead" style="font-size:34px">The pie charts below show the average household expenditures in Japan and Malaysia in the year 2010.</p>
+      <div class="pies"><svg class="pie" viewBox="0 0 840 430" role="img" aria-labelledby="pt-Japan"><title id="pt-Japan">Japan pie chart</title><desc>Japan: Housing 21%, Transport 20%, Food 24%, Health care 6%, Other goods and services 29%.</desc><text class="pt" x="420" y="44" text-anchor="middle" aria-hidden="true">Japan</text><path d="M420.0 232.0 L420.0 90.0 A142 142 0 0 1 557.5 196.7 Z" fill="url(#p-yel)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="516.8" y="105.2" text-anchor="start">21%</text><path d="M420.0 232.0 L557.5 196.7 A142 142 0 0 1 496.1 351.9 Z" fill="url(#p-str)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="566.9" y="318.2" text-anchor="start">20%</text><path d="M420.0 232.0 L496.1 351.9 A142 142 0 0 1 305.1 315.5 Z" fill="url(#p-dot)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="390.4" y="415.2" text-anchor="middle">24%</text><path d="M420.0 232.0 L305.1 315.5 A142 142 0 0 1 282.5 267.3 Z" fill="url(#p-ink)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="277.0" y="327.3" text-anchor="end">6%</text><path d="M420.0 232.0 L282.5 267.3 A142 142 0 0 1 420.0 90.0 Z" fill="url(#p-hor)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="295.2" y="133.2" text-anchor="end">29%</text></svg><svg class="pie" viewBox="0 0 840 430" role="img" aria-labelledby="pt-Malaysia"><title id="pt-Malaysia">Malaysia pie chart</title><desc>Malaysia: Housing 34%, Transport 10%, Food 27%, Health care 3%, Other goods and services 26%.</desc><text class="pt" x="420" y="44" text-anchor="middle" aria-hidden="true">Malaysia</text><path d="M420.0 232.0 L420.0 90.0 A142 142 0 0 1 539.9 308.1 Z" fill="url(#p-yel)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="558.5" y="153.9" text-anchor="start">34%</text><path d="M420.0 232.0 L539.9 308.1 A142 142 0 0 1 472.3 364.0 Z" fill="url(#p-str)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="520.7" y="381.7" text-anchor="start">10%</text><path d="M420.0 232.0 L472.3 364.0 A142 142 0 0 1 282.5 267.3 Z" fill="url(#p-dot)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="348.3" y="400.8" text-anchor="end">27%</text><path d="M420.0 232.0 L282.5 267.3 A142 142 0 0 1 278.3 240.9 Z" fill="url(#p-ink)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="263.9" y="262.7" text-anchor="end">3%</text><path d="M420.0 232.0 L278.3 240.9 A142 142 0 0 1 420.0 90.0 Z" fill="url(#p-hor)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="304.8" y="121.8" text-anchor="end">26%</text></svg></div>
+      <div class="lgd" role="list" aria-label="Legend"><span role="listitem"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="8" fill="url(#p-yel)" stroke="#1E201F" stroke-width="3"/></svg>Housing</span><span role="listitem"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="8" fill="url(#p-str)" stroke="#1E201F" stroke-width="3"/></svg>Transport</span><span role="listitem"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="8" fill="url(#p-dot)" stroke="#1E201F" stroke-width="3"/></svg>Food</span><span role="listitem"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="8" fill="url(#p-ink)" stroke="#1E201F" stroke-width="3"/></svg>Health care</span><span role="listitem"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="8" fill="url(#p-hor)" stroke="#1E201F" stroke-width="3"/></svg>Other goods and services</span></div>
+      <div class="row" style="gap:20px;align-items:center"><div class="steps"><span>2 label the whole, year, groups</span><span class="go">4 rank each pie</span><span>3 share a feature</span><span>3 report back</span></div>
+        <button type="button" class="tgl" data-cover="s4" aria-pressed="false">Cover figures</button></div>
+      <p class="band soft">Which category comes <b>first</b> in each country? Which comes <b>last</b> in both? Do the same patterns mean the same category in both pies?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s6" data-time="20–35" data-timers="3" data-group="C" aria-label="Model the 13-point gap">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Make a comparison earn its place</span><h2 class="t">Model the <em>13-point gap</em></h2></div><span class="time">20–35 min</span></header>
+    <div class="body">
+      <div class="card y" style="padding:30px 40px"><span class="lab y">Model</span>
+        <p style="font-size:62px;font-weight:700;line-height:1.5;margin-top:14px"><span class="ul">Housing</span> accounted for 34% of <span class="circ">household spending</span> in Malaysia, <span class="bx">compared with 21% in Japan</span>.</p></div>
+      <ul class="chips"><li class="chip"><span class="ul">Underline</span> = category</li><li class="chip"><span class="circ">Circle</span> = the whole</li><li class="chip"><span class="bx">Box</span> = the comparison</li></ul>
+      <p style="font-size:52px;line-height:1.3"><b>How far apart?</b> Is that a relative percentage?</p>
+      
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s7" data-time="20–35" data-timers="5,4" data-group="C" aria-label="Repair all three sentences">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Repair</span><h2 class="t">Repair all <em>three</em> sentences</h2></div><span class="time">20–35 min</span></header>
+    <div class="body">
+      <ol class="qs big">
+        <li><span class="disc">1</span><p>Malaysia accounted for 34% of housing.</p></li>
+        <li><span class="disc">2</span><p>Japan’s share for transport was twice higher than Malaysia’s.</p></li>
+        <li><span class="disc">3</span><p>Housing was 13% higher in Malaysia than in Japan.</p></li>
+      </ol>
+      <div class="steps"><span class="go">5 repair all three</span><span>4 exchange and explain</span></div>
+      <p class="band soft">Check each sentence: <b>category</b> · <b>whole</b> · <b>comparison</b>. Why does the noun after “of” matter?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s9" data-time="35–48" data-timers="5,4,4" data-group="D" aria-label="Opening challenge">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Write the opening</span><h2 class="t">Topic, places, year. Then <em>two patterns.</em></h2></div><span class="time">35–48 min</span></header>
+    <div class="body">
+      <div class="row" style="gap:36px;align-items:flex-start">
+        <ol class="qs" style="flex:1">
+          <li><span class="disc">1</span><p>One sentence: <b>topic, places, year</b>. Paraphrase the prompt.</p></li>
+          <li><span class="disc">2</span><p>Then name the <b>two most useful patterns</b>. No details yet.</p></li>
+          <li><span class="disc">3</span><p>Partner: underline the two patterns in the overview.</p></li>
+        </ol>
+        <div style="width:760px;flex:none"><div class="pies"><svg class="pie" viewBox="0 0 420 380" role="img" aria-labelledby="pt-o9j"><title id="pt-o9j">Japan pie chart</title><desc>Japan: Housing 21%, Transport 20%, Food 24%, Health care 6%, Other goods and services 29%.</desc><text class="pt" x="210" y="44" text-anchor="middle" aria-hidden="true">Japan</text><path d="M210.0 215.0 L210.0 95.0 A120 120 0 0 1 326.2 185.2 Z" fill="url(#p-yel)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="293.4" y="105.5" text-anchor="start">21%</text><path d="M210.0 215.0 L326.2 185.2 A120 120 0 0 1 274.3 316.3 Z" fill="url(#p-str)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="336.4" y="293.1" text-anchor="start">20%</text><path d="M210.0 215.0 L274.3 316.3 A120 120 0 0 1 112.9 285.5 Z" fill="url(#p-dot)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="184.5" y="376.6" text-anchor="middle">24%</text><path d="M210.0 215.0 L112.9 285.5 A120 120 0 0 1 93.8 244.8 Z" fill="url(#p-ink)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="86.9" y="300.9" text-anchor="end">6%</text><path d="M210.0 215.0 L93.8 244.8 A120 120 0 0 1 210.0 95.0 Z" fill="url(#p-hor)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="102.5" y="129.6" text-anchor="end">29%</text></svg><svg class="pie" viewBox="0 0 420 380" role="img" aria-labelledby="pt-o9m"><title id="pt-o9m">Malaysia pie chart</title><desc>Malaysia: Housing 34%, Transport 10%, Food 27%, Health care 3%, Other goods and services 26%.</desc><text class="pt" x="210" y="44" text-anchor="middle" aria-hidden="true">Malaysia</text><path d="M210.0 215.0 L210.0 95.0 A120 120 0 0 1 311.3 279.3 Z" fill="url(#p-yel)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="329.2" y="147.5" text-anchor="start">34%</text><path d="M210.0 215.0 L311.3 279.3 A120 120 0 0 1 254.2 326.6 Z" fill="url(#p-str)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="296.7" y="347.8" text-anchor="start">10%</text><path d="M210.0 215.0 L254.2 326.6 A120 120 0 0 1 93.8 244.8 Z" fill="url(#p-dot)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="148.3" y="364.2" text-anchor="end">27%</text><path d="M210.0 215.0 L93.8 244.8 A120 120 0 0 1 90.2 222.5 Z" fill="url(#p-ink)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="75.7" y="242.3" text-anchor="end">3%</text><path d="M210.0 215.0 L90.2 222.5 A120 120 0 0 1 210.0 95.0 Z" fill="url(#p-hor)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="110.9" y="119.9" text-anchor="end">26%</text></svg></div></div>
+      </div>
+      <div class="lgd" role="list" aria-label="Legend"><span role="listitem"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="8" fill="url(#p-yel)" stroke="#1E201F" stroke-width="3"/></svg>Housing</span><span role="listitem"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="8" fill="url(#p-str)" stroke="#1E201F" stroke-width="3"/></svg>Transport</span><span role="listitem"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="8" fill="url(#p-dot)" stroke="#1E201F" stroke-width="3"/></svg>Food</span><span role="listitem"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="8" fill="url(#p-ink)" stroke="#1E201F" stroke-width="3"/></svg>Health care</span><span role="listitem"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="8" fill="url(#p-hor)" stroke="#1E201F" stroke-width="3"/></svg>Other goods and services</span></div>
+      <div class="steps"><span class="go">5 draft</span><span>4 underline a partner’s patterns</span><span>4 revise</span></div>
+      <p class="band soft">Could your overview describe <b>almost any chart</b>? If yes, make it specific.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s11" data-time="48–63" data-timers="3" data-group="E" aria-label="Four electricity pies">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Four pies</span><h2 class="t">Four countries, <em>one distribution each</em></h2></div><span class="time">48–63 min</span></header>
+    <div class="body">
+      <p class="lead" style="font-size:34px">Sources of electricity generation in four countries, 2003–2008. Each country has one distribution.</p>
+      <div class="pies" style="gap:10px"><svg class="pie" viewBox="0 0 480 500" role="img" aria-labelledby="pt-eIndia"><title id="pt-eIndia">India pie chart</title><desc>India: Fossil fuels 82%, Hydropower 14%, Nuclear 4%.</desc><text class="pt" x="240" y="44" text-anchor="middle" aria-hidden="true">India</text><path d="M240.0 255.0 L240.0 125.0 A130 130 0 1 1 122.4 199.6 Z" fill="url(#p-ink)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="318.2" y="406.3" text-anchor="start">82%</text><path d="M240.0 255.0 L122.4 199.6 A130 130 0 0 1 207.7 129.1 Z" fill="url(#p-yel)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="146.9" y="140.5" text-anchor="end">14%</text><path d="M240.0 255.0 L207.7 129.1 A130 130 0 0 1 240.0 125.0 Z" fill="url(#p-str)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="221.7" y="108.2" text-anchor="middle">4%</text></svg><svg class="pie" viewBox="0 0 480 500" role="img" aria-labelledby="pt-eVietnam"><title id="pt-eVietnam">Vietnam pie chart</title><desc>Vietnam: Fossil fuels 56%, Hydropower 44%, Nuclear 0%.</desc><text class="pt" x="240" y="44" text-anchor="middle" aria-hidden="true">Vietnam</text><path d="M240.0 255.0 L240.0 125.0 A130 130 0 1 1 192.1 375.9 Z" fill="url(#p-ink)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="383.4" y="288.4" text-anchor="start">56%</text><path d="M240.0 255.0 L192.1 375.9 A130 130 0 0 1 240.0 125.0 Z" fill="url(#p-yel)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="96.6" y="233.6" text-anchor="end">44%</text><text class="pn" x="240" y="492" text-anchor="middle">Nuclear 0%</text></svg><svg class="pie" viewBox="0 0 480 500" role="img" aria-labelledby="pt-eSweden"><title id="pt-eSweden">Sweden pie chart</title><desc>Sweden: Fossil fuels 4%, Hydropower 52%, Nuclear 44%.</desc><text class="pt" x="240" y="44" text-anchor="middle" aria-hidden="true">Sweden</text><path d="M240.0 255.0 L240.0 125.0 A130 130 0 0 1 272.3 129.1 Z" fill="url(#p-ink)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="258.3" y="108.2" text-anchor="middle">4%</text><path d="M240.0 255.0 L272.3 129.1 A130 130 0 1 1 192.1 375.9 Z" fill="url(#p-yel)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="378.9" y="306.1" text-anchor="start">52%</text><path d="M240.0 255.0 L192.1 375.9 A130 130 0 0 1 240.0 125.0 Z" fill="url(#p-str)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="96.6" y="233.6" text-anchor="end">44%</text></svg><svg class="pie" viewBox="0 0 480 500" role="img" aria-labelledby="pt-eMorocco"><title id="pt-eMorocco">Morocco pie chart</title><desc>Morocco: Fossil fuels 5%, Hydropower 95%, Nuclear 0%.</desc><text class="pt" x="240" y="44" text-anchor="middle" aria-hidden="true">Morocco</text><path d="M240.0 255.0 L240.0 125.0 A130 130 0 0 1 280.2 131.4 Z" fill="url(#p-ink)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="262.8" y="108.8" text-anchor="middle">5%</text><path d="M240.0 255.0 L280.2 131.4 A130 130 0 1 1 240.0 125.0 Z" fill="url(#p-yel)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="217.2" y="427.2" text-anchor="middle">95%</text><text class="pn" x="240" y="492" text-anchor="middle">Nuclear 0%</text></svg></div>
+      <div class="lgd" role="list" aria-label="Legend"><span role="listitem"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="8" fill="url(#p-ink)" stroke="#1E201F" stroke-width="3"/></svg>Fossil fuels</span><span role="listitem"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="8" fill="url(#p-yel)" stroke="#1E201F" stroke-width="3"/></svg>Hydropower</span><span role="listitem"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="8" fill="url(#p-str)" stroke="#1E201F" stroke-width="3"/></svg>Nuclear</span></div>
+      <p class="band soft"><b>3 minutes:</b> find the <b>main source</b> in each country. A date range gives no starting and ending values.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s12" data-time="48–63" data-timers="4,4" data-group="E" aria-label="Competing paragraph plans">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Grouping</span><h2 class="t">Two plans, <em>one data set</em></h2></div><span class="time">48–63 min</span></header>
+    <div class="body">
+      <div class="row" style="gap:34px;align-items:flex-start">
+        <table class="tb data" style="min-width:0;width:820px;flex:none">
+          <caption>Electricity generation by source, 2003–2008</caption>
+          <thead><tr><th scope="col">Country</th><th scope="col" class="num">Fossil fuels</th><th scope="col" class="num">Hydropower</th><th scope="col" class="num">Nuclear</th></tr></thead>
+          <tbody><tr><th scope="row">India</th><td class="num">82%</td><td class="num">14%</td><td class="num">4%</td></tr><tr><th scope="row">Vietnam</th><td class="num">56%</td><td class="num">44%</td><td class="num">0%</td></tr><tr><th scope="row">Sweden</th><td class="num">4%</td><td class="num">52%</td><td class="num">44%</td></tr><tr><th scope="row">Morocco</th><td class="num">5%</td><td class="num">95%</td><td class="num">0%</td></tr></tbody>
+        </table>
+        <div style="display:flex;flex-direction:column;gap:18px;flex:1">
+          <div class="card y"><span class="lab y">Pair A</span><p class="big" style="margin-top:8px">Outline <b>by source</b>.</p></div>
+          <div class="card y"><span class="lab y">Pair B</span><p class="big" style="margin-top:8px">Outline <b>by country</b>.</p></div>
+        </div>
+      </div>
+      <div class="steps"><span class="go">4 outline</span><span>4 swap plans and challenge</span></div>
+      <p class="band soft">Plan = overview + body 1 + body 2. Give each body a <b>three-word heading</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s14" data-time="63–68" data-timers="5" data-group="F" aria-label="Break">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Break</span><h2 class="t">Five-minute <em>break</em></h2></div><span class="time">63–68 min</span></header>
+    <div class="body">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px">
+        <div class="bigclock" id="bk" role="presentation">5:00</div>
+        <p class="lead" style="font-size:46px">Back in five minutes. Stretch, water, no phones on the desk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s15" data-time="68–80" data-timers="6,3,3" data-group="G" aria-label="Sweden and Morocco paragraph">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Build one paragraph</span><h2 class="t">Sweden and Morocco: <em>three sentences</em></h2></div><span class="time">68–80 min</span></header>
+    <div class="body">
+      <table class="tb data" style="min-width:0;width:1000px">
+        <caption>Electricity generation by source, 2003–2008</caption>
+        <thead><tr><th scope="col">Country</th><th scope="col" class="num">Fossil fuels</th><th scope="col" class="num">Hydropower</th><th scope="col" class="num">Nuclear</th></tr></thead>
+        <tbody><tr><th scope="row">Sweden</th><td class="num">4%</td><td class="num">52%</td><td class="num">44%</td></tr><tr><th scope="row">Morocco</th><td class="num">5%</td><td class="num">95%</td><td class="num">0%</td></tr></tbody>
+      </table>
+      <p class="big"><b>Compare Sweden and Morocco in three sentences.</b></p>
+      <ol class="qs">
+        <li><span class="disc">1</span><p>Begin with their <b>shared feature</b>.</p></li>
+        <li><span class="disc">2</span><p>Use one <b>gap</b>.</p></li>
+        <li><span class="disc">3</span><p>Use one <b>exception</b>.</p></li>
+      </ol>
+      <div class="steps"><span class="go">6 write</span><span>3 check against the table</span><span>3 improve one sentence</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s17" data-time="80–85" data-timers="5" data-group="H" aria-label="Rehearse the routine">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Rehearse</span><h2 class="t">Recall the <em>timing routine</em></h2></div><span class="time">80–85 min</span></header>
+    <div class="body">
+      <div class="cols">
+        <div class="card y"><h3>Recall one step each</h3><p class="big">What do you do <b>before</b>, <b>during</b> and <b>after</b> writing?</p></div>
+        <div class="card"><h3>Our routine</h3><p class="big"><span class="blank" style="min-width:90px">&nbsp;</span> min plan · <span class="blank" style="min-width:90px">&nbsp;</span> min draft · <span class="blank" style="min-width:90px">&nbsp;</span> min check</p></div>
+      </div>
+      <ol class="qs">
+        <li><span class="disc">1</span><p>What will you check before using <b>“rose”</b>?</p></li>
+        <li><span class="disc">2</span><p>Can you see the sample during the test?</p></li>
+      </ol>
+      
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s18" data-time="85–105" data-timers="20" data-group="I" aria-label="Water charts timed task">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Independent report</span><h2 class="t">Write your <em>report</em></h2></div><div class="bigclock" id="bigc" role="presentation">20:00</div><span class="time">85–105 min</span></header>
+    <div class="body">
+      <p class="lead" style="font-size:34px;color:var(--ink)">The pie charts below compare water usage in San Diego, California and the rest of the world. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.</p>
+      <div class="pies" style="gap:10px"><svg class="pie" viewBox="0 0 560 470" role="img" aria-labelledby="pt-wSanDiegoCounty"><title id="pt-wSanDiegoCounty">San Diego County pie chart</title><desc>San Diego County: Residential 60%, Industrial 23%, Agricultural 17%.</desc><text class="pt" x="280" y="44" text-anchor="middle" aria-hidden="true">San Diego County</text><path d="M280.0 265.0 L280.0 120.0 A145 145 0 1 1 194.8 382.3 Z" fill="url(#p-yel)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="433.1" y="320.8" text-anchor="start">60%</text><path d="M280.0 265.0 L194.8 382.3 A145 145 0 0 1 152.9 195.1 Z" fill="url(#p-str)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="122.9" y="306.1" text-anchor="end">23%</text><path d="M280.0 265.0 L152.9 195.1 A145 145 0 0 1 280.0 120.0 Z" fill="url(#p-hor)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="198.0" y="124.4" text-anchor="end">17%</text></svg><svg class="pie" viewBox="0 0 560 470" role="img" aria-labelledby="pt-wCalifornia"><title id="pt-wCalifornia">California pie chart</title><desc>California: Residential 39%, Industrial 33%, Agricultural 28%.</desc><text class="pt" x="280" y="44" text-anchor="middle" aria-hidden="true">California</text><path d="M280.0 265.0 L280.0 120.0 A145 145 0 0 1 372.4 376.7 Z" fill="url(#p-yel)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="431.5" y="216.5" text-anchor="start">39%</text><path d="M280.0 265.0 L372.4 376.7 A145 145 0 0 1 137.6 292.2 Z" fill="url(#p-str)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="225.5" y="444.5" text-anchor="end">33%</text><path d="M280.0 265.0 L137.6 292.2 A145 145 0 0 1 280.0 120.0 Z" fill="url(#p-hor)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="155.9" y="160.4" text-anchor="end">28%</text></svg><svg class="pie" viewBox="0 0 560 470" role="img" aria-labelledby="pt-wWorldwide"><title id="pt-wWorldwide">Worldwide pie chart</title><desc>Worldwide: Residential 8%, Industrial 23%, Agricultural 69%.</desc><text class="pt" x="280" y="44" text-anchor="middle" aria-hidden="true">Worldwide</text><path d="M280.0 265.0 L280.0 120.0 A145 145 0 0 1 349.9 137.9 Z" fill="url(#p-yel)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="320.0" y="107.1" text-anchor="middle">8%</text><path d="M280.0 265.0 L349.9 137.9 A145 145 0 0 1 414.8 318.4 Z" fill="url(#p-str)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="431.5" y="216.5" text-anchor="start">23%</text><path d="M280.0 265.0 L414.8 318.4 A145 145 0 1 1 280.0 120.0 Z" fill="url(#p-hor)" stroke="#1E201F" stroke-width="3" stroke-linejoin="round"/><text class="pl pct" x="146.8" y="383.5" text-anchor="end">69%</text></svg></div>
+      <div class="lgd" role="list" aria-label="Legend"><span role="listitem"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="8" fill="url(#p-yel)" stroke="#1E201F" stroke-width="3"/></svg>Residential</span><span role="listitem"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="8" fill="url(#p-str)" stroke="#1E201F" stroke-width="3"/></svg>Industrial</span><span role="listitem"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="2" y="2" width="42" height="42" rx="8" fill="url(#p-hor)" stroke="#1E201F" stroke-width="3"/></svg>Agricultural</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s19" data-time="105–115" data-timers="4,3,3" data-group="J" aria-label="Partner checklist and rewrite">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Evidence check</span><h2 class="t">Check the evidence, <em>then rewrite</em></h2></div><span class="time">105–115 min</span></header>
+    <div class="body">
+      <table class="tb">
+        <caption class="sr">Partner checklist</caption>
+        <thead><tr><th scope="col">Check</th><th scope="col">Look for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="width:24%">Task achievement</th><td>Scope, clear overview, accurate support</td></tr>
+          <tr><th scope="row">Coherence</th><td>Each paragraph has a reason for grouping</td></tr>
+          <tr><th scope="row">Vocabulary</th><td>Precise shares and comparisons</td></tr>
+          <tr><th scope="row">Grammar</th><td>Agreement and parallel comparisons</td></tr>
+        </tbody>
+      </table>
+      <ol class="qs">
+        <li><span class="disc">4</span><p><b>Underline</b> the two overview features. <b>Join</b> each comparison to its figures. <b>Circle</b> any unsupported trend.</p></li>
+        <li><span class="disc">3</span><p>Give your partner <b>one priority correction</b>.</p></li>
+        <li><span class="disc">3</span><p><b>Rewrite</b> one sentence. Explain the change.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s22" data-time="115–120" data-timers="2" data-group="K" aria-label="Exit ticket">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Exit ticket</span><h2 class="t">Fix it in <em>two minutes</em></h2></div><span class="time">115–120 min</span></header>
+    <div class="body">
+      <div class="card y" style="padding:34px 44px"><span class="lab y">Fix this sentence</span>
+        <p style="font-size:56px;font-weight:700;line-height:1.3;margin-top:14px">Residential water use <b>decreased</b> from 60% to 8%.</p></div>
+      <p class="big">Look at the charts. What is the <b>real</b> relationship between 60% and 8%?</p>
+      
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s23" data-time="115–120" data-timers="3" data-group="K" aria-label="Homework DOL task">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Homework</span><h2 class="t">Two charts, <em>one report</em></h2></div><span class="time">115–120 min</span></header>
+    <div class="body">
+      <div class="row" style="gap:34px;align-items:stretch;flex:1;min-height:0">
+        <div style="width:640px;flex:none;display:flex;flex-direction:column;gap:18px">
+          <div class="card y" style="font-size:34px"><span class="lab y">Task</span><p contenteditable="true" spellcheck="false" style="margin-top:8px;font-weight:700">Original DOL prompt: add the wording from the screenshot here. Write at least 150 words.</p></div>
+          <p class="big"><b>Two separate charts.</b> Report both.</p>
+          <p class="band soft"><b>Careful:</b> the second chart prints “No charge” at 15%. Its meaning is unclear. You may leave it out. Do not guess “no change”.</p>
+          <p class="band"><b>Next lesson:</b> Who answered? What does the second question measure?</p>
+        </div>
+        <div class="dropz" id="dz"><p>Screenshot not supplied yet.</p><p style="font-size:30px;font-weight:500">Add the DOL screenshot as dol-homework.png and rebuild, or choose it here for this session only.</p><input type="file" accept="image/*" id="dolf" aria-label="Choose the DOL screenshot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<img class="logo" src="@@assets/logo-ise-lockup.png@@" alt="ISE" style="z-index:5">
+</div></div>
+<div class="bar" role="toolbar" aria-label="Deck controls">
+  <button type="button" id="prev" aria-label="Previous slide">◀ Back</button>
+  <span class="count" id="count" aria-hidden="true">1 / 15</span>
+  <button type="button" id="next" aria-label="Next slide">Next ▶</button>
+  <span class="sp"></span>
+  <span class="pre" id="pre" role="group" aria-label="Timer presets"></span>
+  <span class="clock" id="clock" role="timer" aria-label="Countdown timer">0:00</span>
+  <button type="button" class="go" id="tgo" aria-label="Start or pause timer (T)">Start</button>
+  <button type="button" id="trs" aria-label="Reset timer">Reset</button>
+</div>
+<div class="sr" id="live" aria-live="polite"></div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),N=slides.length,cur=0;
+  var stage=document.getElementById('stage'),vp=document.getElementById('vp');
+  var count=document.getElementById('count'),live=document.getElementById('live');
+  var notes=document.getElementById('notes'),ntg=document.getElementById('ntg');
+  var big=[].slice.call(document.querySelectorAll('.bigclock'));
+  function fit(){var w=vp.clientWidth,h=vp.clientHeight,s=Math.min(w/1920,h/1080);
+    stage.style.transform='translate('+((w-1920*s)/2)+'px,'+((h-1080*s)/2)+'px) scale('+s+')';}
+  function title(s){var t=s.querySelector('h1,h2.t');return t?t.textContent.replace(/\s+/g,' ').trim():s.getAttribute('aria-label')}
+  function show(i,silent){
+    i=Math.max(0,Math.min(N-1,i));
+    slides.forEach(function(s,k){var on=k===i;s.classList.toggle('on',on);
+      if(on){s.removeAttribute('inert');s.removeAttribute('aria-hidden')}else{s.setAttribute('inert','');s.setAttribute('aria-hidden','true')}});
+    var prevGroup=slides[cur]&&slides[cur].dataset.group;cur=i;var s=slides[i];
+    count.textContent=(i+1)+' / '+N;
+    document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===N-1;
+    if(!silent)live.textContent='Slide '+(i+1)+' of '+N+': '+title(s);
+    if(notes){var src=s.querySelector('.notes');notes.innerHTML='<div class="nbody">'+(src?src.innerHTML:'<p>No notes for this slide.</p>')+'</div>';notes.scrollTop=0}
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+    presets(s,prevGroup===s.dataset.group&&(T.run||T.rem!==T.set));
+    document.title='Static pies · '+(i+1)+'/'+N+' · '+title(s);
+  }
+  var T={set:0,rem:0,run:false,end:0,iv:null};
+  var clock=document.getElementById('clock'),tgo=document.getElementById('tgo'),pre=document.getElementById('pre');
+  function fmt(sec){sec=Math.max(0,Math.ceil(sec));return Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)}
+  function paint(){var f=fmt(T.rem);clock.textContent=f;clock.classList.toggle('run',T.run);clock.classList.toggle('done',!T.run&&T.set>0&&T.rem<=0);
+    big.forEach(function(b){b.textContent=f;b.classList.toggle('run',T.run);b.classList.toggle('done',!T.run&&T.set>0&&T.rem<=0)});
+    tgo.textContent=T.run?'Pause':(T.rem>0&&T.rem<T.set?'Resume':'Start');}
+  function tick(){var r=(T.end-Date.now())/1000;T.rem=r;if(r<=0){T.rem=0;stop();live.textContent='Time is up';}paint()}
+  function stop(){T.run=false;clearInterval(T.iv);paint()}
+  function startT(){if(T.rem<=0)return;T.run=true;T.end=Date.now()+T.rem*1000;clearInterval(T.iv);T.iv=setInterval(tick,250);paint()}
+  function setT(min,go){stop();T.set=T.rem=min*60;paint();if(go)startT()}
+  function presets(s,keep){
+    var list=(s.dataset.timers||'3').split(',').map(Number);
+    pre.innerHTML='';
+    list.forEach(function(m){var b=document.createElement('button');b.type='button';b.textContent=m+' min';b.setAttribute('aria-label','Set timer to '+m+' minutes and start');
+      b.addEventListener('click',function(){setT(m,true)});pre.appendChild(b)});
+    if(!keep){setT(list[0],false)}
+  }
+  tgo.addEventListener('click',function(){T.run?stop():startT()});
+  document.getElementById('trs').addEventListener('click',function(){var l=(slides[cur].dataset.timers||'3').split(',').map(Number);setT(l[0],false)});
+  document.getElementById('prev').addEventListener('click',function(){show(cur-1)});
+  document.getElementById('next').addEventListener('click',function(){show(cur+1)});
+  function toggleNotes(){if(!notes)return;var o=notes.hidden;notes.hidden=!o;ntg.setAttribute('aria-pressed',String(o));document.body.classList.toggle('notes-open',o);fit()}
+  if(ntg)ntg.addEventListener('click',toggleNotes);
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.target&&(e.target.isContentEditable||e.target.tagName==='INPUT'))return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home'){e.preventDefault();show(0)}
+    else if(k==='End'){e.preventDefault();show(N-1)}
+    else if(k==='t'||k==='T'){T.run?stop():startT()}
+    else if(k==='n'||k==='N'){toggleNotes()}
+  });
+  /* reveal buttons, toggles, optional screenshot */
+  [].forEach.call(document.querySelectorAll('.rvb'),function(b){b.addEventListener('click',function(){
+    var p=document.getElementById(b.getAttribute('aria-controls')),o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o))})});
+  [].forEach.call(document.querySelectorAll('[data-cover]'),function(b){b.addEventListener('click',function(){
+    var s=document.getElementById(b.dataset.cover),o=!s.classList.contains('nofig');s.classList.toggle('nofig',o);b.setAttribute('aria-pressed',String(o));b.textContent=o?'Show figures':'Cover figures'})});
+  [].forEach.call(document.querySelectorAll('[data-hide]'),function(b){b.addEventListener('click',function(){
+    var e=document.getElementById(b.dataset.hide),o=!e.hidden;e.hidden=o;b.setAttribute('aria-pressed',String(o));b.textContent=o?'Show repairs':'Hide repairs'})});
+  var f=document.getElementById('dolf');
+  if(f)f.addEventListener('change',function(){var r=f.files&&f.files[0];if(!r)return;var u=URL.createObjectURL(r);
+    var dz=document.getElementById('dz');dz.innerHTML='';var im=new Image();im.src=u;im.alt='Two pie charts of teachers’ responses (DOL screenshot, as supplied)';dz.appendChild(im)});
+  window.addEventListener('resize',fit);
+  window.addEventListener('hashchange',function(){var n=parseInt((location.hash||'').slice(1),10);if(!isNaN(n)&&n-1!==cur)show(n-1)});
+  var h=parseInt((location.hash||'').slice(1),10);
+  fit();show(isNaN(h)?0:Math.min(N,Math.max(1,h))-1,true);
+})();
+</script>
+</body>
+</html>
