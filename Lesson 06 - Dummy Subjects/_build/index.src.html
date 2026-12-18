@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Writing Lesson 6: What should come first? (it and there)</title>
+<!-- SOURCE FILE. Edit this, then run: perl _build/build.pl  (inlines fonts and logo into ../index.html). No external requests. -->
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;src:url("@@assets/BeVietnamPro-Medium.ttf@@") format("truetype");font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;src:url("@@assets/BeVietnamPro-Bold.ttf@@") format("truetype");font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;src:url("@@assets/BeVietnamPro-ExtraBold.ttf@@") format("truetype");font-display:swap}
+:root{
+  --yellow:#F6CC16;--y50:#FFFBEA;--y100:#FEF6DA;--gold:#7A5B00;--gold-line:#B08C06;
+  --g50:#F4F5F5;--g100:#EAECEB;--g200:#DCDEDD;--g600:#5E6160;--g700:#454847;--ink:#1E201F;
+  --green:#1B6B3A;--green50:#E4F3E8;--red:#B93A2E;--red50:#FBEDEB;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --bar:76px;--notesw:min(640px,44vw);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--ink);font-family:var(--font)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:4px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 7px var(--ink)}
+.slide :focus-visible{outline-color:var(--ink);box-shadow:0 0 0 7px var(--yellow)}
+.vp{position:fixed;left:0;top:0;right:0;bottom:var(--bar);overflow:hidden;background:var(--ink)}
+body.notes-open .vp{right:var(--notesw)}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#fff;overflow:hidden}
+
+/* ---------- slide base (stage px; nothing below 30px) ---------- */
+.slide{position:absolute;inset:0;background:#fff;color:var(--ink);font-size:34px;line-height:1.3;font-weight:500;visibility:hidden;opacity:0;pointer-events:none}
+.slide.on{visibility:visible;opacity:1;pointer-events:auto;z-index:1;animation:in .28s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+.slide.key::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:var(--ink)}
+.fr{position:absolute;inset:0;padding:40px 100px 70px;display:flex;flex-direction:column;gap:20px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex:none}
+.tag{display:inline-block;font-size:30px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--yellow);border-radius:999px;padding:2px 24px;line-height:1.3}
+.tag.k{background:var(--ink);color:#fff}
+.t{font-size:64px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:12px}
+.t em{font-style:normal;color:var(--gold)}
+.time{font-size:30px;font-weight:700;border:3px solid var(--g200);border-radius:999px;padding:2px 22px;white-space:nowrap;color:var(--g700);flex:none}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:20px}
+.lead{font-size:38px;font-weight:700;color:var(--g700);line-height:1.25}
+.logo{position:absolute;right:60px;bottom:14px;height:46px}
+b,strong{font-weight:800}
+.mut{color:var(--g700)}
+.fic{font-size:30px;font-weight:700;color:var(--g700);display:inline-flex;gap:12px;align-items:center}
+.fic::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--gold-line);flex:none}
+
+/* starter vs delayed content: colour AND underline style */
+.st{color:var(--gold);font-weight:800;text-decoration:underline solid currentColor;text-decoration-thickness:5px;text-underline-offset:8px}
+.dl{color:var(--green);font-weight:700;text-decoration:underline dashed currentColor;text-decoration-thickness:4px;text-underline-offset:8px}
+.lg{display:flex;gap:34px;align-items:center;font-size:30px;flex:none}
+.lg span:first-child{font-size:30px}
+.hl{background:var(--yellow);padding:0 .18em;border-radius:.2em}
+.tgt{background:var(--yellow);font-weight:800;padding:0 .2em;border-radius:.2em}
+.ul{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+
+/* components */
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:12px}
+.chip{font-size:30px;font-weight:700;border:3px solid var(--g200);background:#fff;border-radius:999px;padding:2px 24px}
+.qs{list-style:none;display:flex;flex-direction:column;gap:16px}
+.qs li{display:flex;gap:26px;align-items:center;border:3px solid var(--g200);border-radius:30px;padding:16px 30px;box-shadow:0 10px 26px rgba(30,32,31,.07)}
+.qs.big li{padding:22px 34px}
+.qs.big p{font-size:46px;line-height:1.25}
+.qs p{font-size:40px;line-height:1.25;flex:1}
+.disc{width:62px;height:62px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-size:34px;font-weight:800;flex:none;line-height:1}
+.card{background:#fff;border:3px solid var(--g200);border-radius:30px;box-shadow:0 10px 26px rgba(30,32,31,.07);padding:20px 30px}
+.card.y{background:var(--y50);border-color:var(--yellow)}
+.card h3{font-size:34px;font-weight:800;margin-bottom:6px}
+.lab{display:inline-block;font-size:30px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:12px;padding:0 14px;line-height:1.35}
+.lab.y{background:var(--yellow);color:var(--ink)}
+.band{background:var(--yellow);border-radius:28px;font-weight:700;padding:14px 30px;line-height:1.28;flex:none}
+.band.soft{background:var(--y50);border:3px solid var(--yellow)}
+.band.dark{background:var(--ink);color:#fff}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;min-height:0}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;min-height:0}
+.row{display:flex;gap:22px;align-items:stretch}
+.grow{flex:1;min-height:0}
+.steps{display:flex;gap:14px;flex:none}
+.steps span{font-size:30px;font-weight:700;border:3px solid var(--g200);border-radius:999px;padding:0 20px;background:#fff}
+.steps span.go{background:var(--yellow);border-color:var(--ink)}
+.big{font-size:44px;line-height:1.28}
+
+/* tables */
+.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:34px;border:3px solid var(--g200);border-radius:26px;overflow:hidden;background:#fff}
+.tb th{font-size:30px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;text-align:left;background:var(--g100);padding:10px 22px}
+.tb td,.tb tbody th{padding:17px 24px;font-size:37px;vertical-align:top;border-top:2px solid var(--g200);line-height:1.28}
+.tb tbody th{font-size:36px;text-transform:none;letter-spacing:0;background:var(--y50);width:15%}
+.tb td.num,.tb th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tb.data{width:auto;min-width:720px}
+.tb.data td,.tb.data th{font-size:42px}
+.tb.data th{font-size:30px}
+.tb.data tbody th{font-size:42px;width:auto}
+.tb caption{caption-side:top;text-align:left;font-size:30px;font-weight:700;padding:0 0 10px;color:var(--g700)}
+
+/* answer rows */
+.ans{list-style:none;display:flex;flex-direction:column;gap:12px}
+.ans li{display:grid;grid-template-columns:62px 330px 1fr;gap:24px;align-items:center;background:#fff;border:3px solid var(--g200);border-radius:26px;padding:12px 26px}
+.ans li.two{grid-template-columns:62px 1fr}
+.ans .role{font-size:32px;font-weight:800;background:var(--yellow);border-radius:16px;padding:2px 14px;text-align:center;line-height:1.2}
+.ans .why{font-size:34px;line-height:1.25}
+.ans .why small{display:block;font-size:30px;color:var(--g700);font-weight:500;margin-top:2px}
+.ans li.rl{grid-template-columns:170px 1fr}
+.blank{display:inline-block;min-width:150px;border-bottom:5px solid var(--ink);height:1em;vertical-align:bottom}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cmp .card{justify-content:center}
+
+/* chain diagram */
+.chain{display:flex;align-items:center;gap:14px}
+.node{flex:1;min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;border:3px solid var(--ink);border-radius:26px;padding:10px 20px;font-size:40px;font-weight:700;background:#fff;line-height:1.2}
+.node.gap{border-style:dashed;background:var(--y50);color:var(--gold)}
+.node.end{background:var(--g100)}
+.arr{flex:none;width:80px;height:40px}
+
+.sheet{display:grid;gap:14px}
+.mark{display:inline-grid;place-items:center;width:46px;height:46px;border:4px solid var(--ink);border-radius:12px;flex:none}
+
+/* title slide */
+.ti{position:absolute;inset:0;display:grid;grid-template-columns:1fr 760px;background:var(--y50)}
+.ti-l{padding:70px 50px 90px 100px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.ti h1{font-size:112px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.ti h1 em{font-style:normal;color:var(--gold)}
+.ti .sub{font-size:46px;font-weight:700;color:var(--g700);line-height:1.2}
+.ti-r{background:var(--yellow);padding:70px 56px 90px;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.ti-r h2{font-size:44px;font-weight:800}
+.ti-r ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+.ti-r li{background:#fff;border:3px solid var(--ink);border-radius:26px;padding:12px 24px;font-size:34px;font-weight:700;line-height:1.22}
+
+/* ---------- control bar ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;height:var(--bar);background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;z-index:50;font-size:22px;font-weight:700;border-top:3px solid #3a3d3c}
+.bar button{background:#2c2f2e;border:2px solid #6a6d6c;border-radius:14px;padding:6px 14px;line-height:1.2;white-space:nowrap}
+.bar button:hover{background:#3a3d3c}
+.bar button[aria-pressed="true"]{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.bar :focus-visible{outline:4px solid var(--yellow);outline-offset:2px;box-shadow:none}
+.bar .count{min-width:96px;text-align:center;font-variant-numeric:tabular-nums}
+.bar .sp{flex:1}
+.clock{font-size:38px;font-weight:800;font-variant-numeric:tabular-nums;min-width:112px;text-align:center;border-radius:14px;padding:0 14px;background:#2c2f2e;border:2px solid #6a6d6c;line-height:1.35}
+.clock.run{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.clock.done{background:var(--red);color:#fff;border-color:var(--red)}
+.bar .go{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.pre{display:flex;gap:8px}
+
+/* ---------- notes panel ---------- */
+.notes-panel{position:fixed;top:0;right:0;bottom:var(--bar);width:var(--notesw);background:var(--y50);color:var(--ink);border-left:6px solid var(--yellow);overflow:auto;padding:22px 26px 40px;z-index:40;font-size:20px;line-height:1.45;font-weight:500}
+.notes-panel[hidden]{display:none}
+.notes-panel h2{font-size:26px;font-weight:800;margin-bottom:2px}
+.notes-panel .nt{font-size:18px;font-weight:700;color:var(--g700);margin-bottom:12px}
+.notes-panel h3{font-size:18px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin:16px 0 4px;color:var(--gold)}
+.notes-panel p,.notes-panel li{margin-bottom:6px}
+.notes-panel ul{padding-left:22px}
+.notes-panel a{color:var(--ink);font-weight:700;text-decoration:underline}
+.notes-panel .ans-k{background:#fff;border:2px dashed var(--gold-line);border-radius:12px;padding:8px 12px;margin-top:6px}
+.slide .notes{display:none}
+
+@media (max-width:1100px){
+  :root{--bar:64px}
+  .bar{font-size:18px;gap:8px;padding:0 10px}
+  .bar button{padding:4px 10px}
+  .clock{font-size:30px;min-width:96px}
+  .bar .count{min-width:70px}
+  .bar .sp{flex:0 0 2px}
+}
+@media print{
+  html,body{overflow:visible;height:auto;background:#fff}
+  .vp{position:static}
+  .stage{position:static;transform:none!important;width:1920px;height:auto}
+  .slide{position:relative;visibility:visible!important;opacity:1!important;width:1920px;height:1080px;break-after:page}
+  .bar,.notes-panel{display:none!important}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#s1">Skip to slides</a>
+<div class="vp" id="vp"><div class="stage" id="stage">
+
+<!-- ===================== 1 GOAL ===================== -->
+<section class="slide" id="s1" data-time="00–08" data-timers="3,2,3" data-group="A" aria-label="Lesson goal">
+  <div class="ti">
+    <div class="ti-l">
+      <span class="tag" style="align-self:flex-start">IELTS Academic Writing · Lesson 6</span>
+      <h1 id="h1">What should <em>come first?</em></h1>
+      <p class="sub">Dummy subjects: <span class="st">it</span> and <span class="st">there</span> at the start, <span class="dl">the real content</span> later.</p>
+      <p class="lead">120 minutes · B2 · practice extracts, not complete test responses</p>
+      <p class="fic">All figures on these slides are fictional practice data.</p>
+    </div>
+    <div class="ti-r">
+      <h2>By the end you can</h2>
+      <ul>
+        <li>Name the job of <i>it</i> and <i>there</i>: 5 of 6 roles correct after correction.</li>
+        <li>Write 3 Task 1 sentences: overview, quantified change, comparison.</li>
+        <li>Write a 4–5 sentence Task 2 paragraph: problem → measure, with an explanation.</li>
+        <li>Explain one revision in terms of meaning.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 2 A1-3 ===================== -->
+<section class="slide" id="s2" data-time="00–08" data-timers="3,2,3" data-group="A" aria-label="A1 to A3">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">A · Six roles</span><h2 class="t">What job does the <em>bold word</em> do?</h2></div><span class="time">00–08 min</span></header>
+    <div class="body">
+      <p class="lead">Classify the bold word. Use each role once.</p>
+      <ul class="chips" aria-label="Six roles">
+        <li class="chip">reference</li><li class="chip">anticipatory subject</li><li class="chip">existential subject</li>
+        <li class="chip">location</li><li class="chip">dummy object</li><li class="chip">cleft emphasis</li>
+      </ul>
+      <ol class="qs big grow" style="justify-content:space-around">
+        <li><span class="disc">1</span><p>The bus was late. <b class="tgt">It</b> arrived at nine.</p></li>
+        <li><span class="disc">2</span><p><b class="tgt">It</b> is clear that demand rose.</p></li>
+        <li><span class="disc">3</span><p><b class="tgt">There</b> were two stops outside the school.</p></li>
+      </ol>
+      <div class="steps"><span class="go">Alone · 3 min</span><span>Pairs compare · 2 min</span><span>Hear reasons · 3 min</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3 A4-6 ===================== -->
+<section class="slide" id="s3" data-time="00–08" data-timers="3,2,3" data-group="A" aria-label="A4 to A6">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">A · Six roles</span><h2 class="t">Same task, <em>sentences 4–6</em></h2></div><span class="time">00–08 min</span></header>
+    <div class="body">
+      <p class="lead">Classify the bold word. Use each role once across A1–6.</p>
+      <ul class="chips" aria-label="Six roles">
+        <li class="chip">reference</li><li class="chip">anticipatory subject</li><li class="chip">existential subject</li>
+        <li class="chip">location</li><li class="chip">dummy object</li><li class="chip">cleft emphasis</li>
+      </ul>
+      <ol class="qs big grow" style="justify-content:space-around" start="4">
+        <li><span class="disc">4</span><p>We waited <b class="tgt">there</b> for an hour.</p></li>
+        <li><span class="disc">5</span><p>Commuters find <b class="tgt">it</b> difficult to park.</p></li>
+        <li><span class="disc">6</span><p><b class="tgt">It</b> was the evening service that lost passengers.</p></li>
+      </ol>
+      <div class="steps"><span>Alone · 3 min</span><span class="go">Pairs compare · 2 min</span><span class="go">Hear reasons · 3 min</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 4 A REVEAL ===================== -->
+
+<!-- ===================== 5 MOVE THE THAT-CLAUSE ===================== -->
+<section class="slide" id="s5" data-time="08–20" data-timers="2,3" data-group="A2" aria-label="Move the that-clause">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">A1 vs A2</span><h2 class="t">Which <em>it</em> can be replaced?</h2></div><span class="time">08–20 min</span></header>
+    <div class="body">
+      <div class="cmp grow">
+        <div class="card" style="display:flex;flex-direction:column;gap:14px">
+          <span class="lab" style="align-self:flex-start">A1 · reference</span>
+          <p class="big">The bus was late. <b>It</b> arrived at nine.</p>
+          <p class="big">→ The bus arrived at nine.</p>
+          <p class="mut">A specific thing is clear. A noun can replace <i>it</i>.</p>
+        </div>
+        <div class="card y" style="display:flex;flex-direction:column;gap:14px">
+          <span class="lab y" style="align-self:flex-start">A2 · anticipatory subject</span>
+          <p class="big"><span class="st">It</span> is clear <span class="dl">that demand rose</span>.</p>
+          <p class="big">→ <span class="dl">That demand rose</span> is clear.</p>
+          <p class="mut">Nothing specific is named. <i>It</i> holds the place while the clause waits.</p>
+        </div>
+      </div>
+      <p class="lg"><span class="st">Starter</span><span class="dl">Delayed content</span></p>
+      <p class="band">What is clear? Move the clause to the front. Which version is easier to read?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6 THERE: LOCATION VS EXISTENCE ===================== -->
+<section class="slide" id="s6" data-time="08–20" data-timers="2,3" data-group="A2" aria-label="Location versus existence">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">A3 vs A4</span><h2 class="t">Which <em>there</em> answers “where?”</h2></div><span class="time">08–20 min</span></header>
+    <div class="body">
+      <div class="cmp grow">
+        <div class="card y" style="display:flex;flex-direction:column;gap:14px">
+          <span class="lab y" style="align-self:flex-start">A3 · existence</span>
+          <p class="big"><span class="st">There</span> were <span class="dl">two stops</span> outside the school.</p>
+          <p class="mut">Introduces something that exists. <i>Were</i> agrees with the noun after it: <i>stops</i>.</p>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:14px">
+          <span class="lab" style="align-self:flex-start">A4 · location</span>
+          <p class="big">We waited <b>there</b> for an hour.</p>
+          <p class="mut"><i>There</i> = in that place. It could be replaced by <i>at the stops</i>.</p>
+        </div>
+      </div>
+      <p class="lg"><span class="st">Starter</span><span class="dl">Delayed content</span></p>
+      <p class="band">Pairs: sort A1–A6 again and explain one change each.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7 QUICK TEST ===================== -->
+<section class="slide" id="s7" data-time="08–20" data-timers="2,3" data-group="A2" aria-label="Quick test">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Quick test</span><h2 class="t">Choose the job <em>before</em> the starter</h2></div><span class="time">08–20 min</span></header>
+    <div class="body">
+      <div class="cols grow" style="align-content:stretch">
+        <div class="card" style="display:flex;flex-direction:column;justify-content:center"><h3>Can you point to a specific thing?</h3><p class="big">Then <b>it</b> may refer back.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:center"><h3>Does <i>there</i> mean “in that place”?</h3><p class="big">Then it marks <b>location</b>.</p></div>
+        <div class="card y" style="display:flex;flex-direction:column;justify-content:center"><h3>Introducing something that exists?</h3><p class="big">Use <span class="st">there</span> + <i>be</i> + <span class="dl">noun</span>.</p></div>
+        <div class="card y" style="display:flex;flex-direction:column;justify-content:center"><h3>Putting a long idea later?</h3><p class="big">Use <span class="st">it</span> + evaluation or reporting verb + <span class="dl">clause</span>.</p></div>
+      </div>
+      <p class="band">A specific subject often makes the next sentence clearer. Retest aloud: sort A1–A6 using these four questions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 8 WHAT FOLLOWS ===================== -->
+<section class="slide" id="s8" data-time="08–20" data-timers="2" data-group="A2" aria-label="What follows each starter">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">From labels to patterns</span><h2 class="t">What follows <em>each starter?</em></h2></div><span class="time">08–20 min</span></header>
+    <div class="body">
+      <table class="tb">
+        <caption class="sr">Starter and what follows it</caption>
+        <thead><tr><th scope="col">Starter</th><th scope="col">What follows</th><th scope="col">From A</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">it (reference)</th><td>a verb: the thing already named does something</td><td>It arrived at nine.</td></tr>
+          <tr><th scope="row"><span class="st">It</span> is …</th><td>an adjective, then <span class="dl">that + clause</span></td><td><span class="st">It</span> is clear <span class="dl">that demand rose</span>.</td></tr>
+          <tr><th scope="row"><span class="st">There</span> + be</th><td>a <span class="dl">noun phrase</span> that controls <i>was / were</i></td><td><span class="st">There</span> were <span class="dl">two stops</span> outside the school.</td></tr>
+          <tr><th scope="row">there (place)</th><td>a time or action: no new noun</td><td>We waited there for an hour.</td></tr>
+        </tbody>
+      </table>
+      <p class="lg"><span class="st">Starter</span><span class="dl">Delayed content</span></p>
+      <p class="band">Do not name the label first. Look at what follows the starter, then choose.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 9 B REPAIR ===================== -->
+<section class="slide" id="s9" data-time="20–33" data-timers="6" data-group="B" aria-label="B repair">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">B · Repair</span><h2 class="t">Fix the sentence. <em>Keep the meaning.</em></h2></div><span class="time">20–33 min</span></header>
+    <div class="body">
+      <p class="lead">One line is already correct. Swap the pen after every line.</p>
+      <ol class="qs big grow" style="justify-content:space-around">
+        <li><span class="disc" style="background:var(--ink);color:#fff">1</span><p>There were a fall in sales. <span class="lab y" style="font-size:30px">model together</span></p></li>
+        <li><span class="disc">2</span><p>It is two main reasons for the delay.</p></li>
+        <li><span class="disc">3</span><p>It is essential for cities reduce emissions.</p></li>
+        <li><span class="disc">4</span><p>There was an increase by 20 in the number of buses.</p></li>
+        <li><span class="disc">5</span><p>There has been little progress since May.</p></li>
+      </ol>
+      <p class="band">Ask each time: are we changing the meaning?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10 B REVEAL ===================== -->
+
+<!-- ===================== 11 TRANSLATION SPRINT ===================== -->
+<section class="slide" id="s11" data-time="20–33" data-timers="4" data-group="B2" aria-label="Translation sprint">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">B · Translate</span><h2 class="t">Translate using <em>it</em> or <em>there</em></h2></div><span class="time">20–33 min</span></header>
+    <div class="body">
+      <p class="lead">Work alone. 4 minutes. Keep the meaning.</p>
+      <ol class="qs grow" style="justify-content:space-around;list-style:none" lang="vi">
+        <li><span class="disc">a</span><p>Có hai quan điểm trái ngược về vấn đề này.</p></li>
+        <li><span class="disc">b</span><p>Cần giảm số lượng xe máy ở TP.HCM.</p></li>
+        <li><span class="disc">c</span><p>Điều quan trọng là thanh thiếu niên có cơ hội tích lũy kinh nghiệm làm việc.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 12 TRANSLATION REVEAL ===================== -->
+
+<!-- ===================== 13 TASK 1 BANK 1 ===================== -->
+<section class="slide" id="s13" data-time="33–48" data-timers="3" data-group="C" aria-label="Task 1 bank, part 1">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Task 1 bank · 1 of 2</span><h2 class="t">Describe what the <em>visual supports</em></h2></div><span class="time">33–48 min</span></header>
+    <div class="body">
+      <table class="tb">
+        <caption class="sr">Task 1 structures, part 1</caption>
+        <thead><tr><th scope="col">Job</th><th scope="col">Go-to structure</th><th scope="col">Example</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Overview</th><td><span class="dl">Overall, <span class="st">it is clear that</span> + clause</span></td><td>Overall, <span class="st">it is clear that</span> <span class="dl">both routes gained passengers</span>.</td></tr>
+          <tr><th scope="row">Size of change</th><td><span class="st">There was</span> a rise/drop of + amount + in + measure</td><td><span class="st">There was</span> <span class="dl">a rise of 80 in daily passenger numbers</span>.</td></tr>
+          <tr><th scope="row">Endpoints</th><td><span class="st">There was</span> a change in + measure + from X to Y</td><td><span class="st">There was</span> <span class="dl">a fall in daily ridership from 500 to 420</span>.</td></tr>
+        </tbody>
+      </table>
+      <p class="lg"><span class="st">Starter</span><span class="dl">Delayed content</span><span class="fic">Examples use fictional data</span></p>
+      <p class="band">Group 1 of 2: read the three rows. Which feature does each row show?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 14 TASK 1 BANK 2 ===================== -->
+<section class="slide" id="s14" data-time="33–48" data-timers="3" data-group="C" aria-label="Task 1 bank, part 2">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Task 1 bank · 2 of 2</span><h2 class="t">Compare, forecast, <em>map and process</em></h2></div><span class="time">33–48 min</span></header>
+    <div class="body">
+      <table class="tb">
+        <caption class="sr">Task 1 structures, part 2</caption>
+        <thead><tr><th scope="col">Job</th><th scope="col">Go-to structure</th><th scope="col">Example</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Comparison</th><td><span class="st">There was</span> a gap of + amount + between A and B</td><td><span class="st">There was</span> <span class="dl">a gap of 12 percentage points between the two rates</span>.</td></tr>
+          <tr><th scope="row">Forecast only</th><td><span class="st">It is projected that</span> + subject + will + verb</td><td><span class="st">It is projected that</span> <span class="dl">daily ridership will reach 600 by 2030</span>.</td></tr>
+          <tr><th scope="row">Map or process</th><td><span class="st">There were</span> + plural features / <span class="st">There are</span> + stages</td><td><span class="st">There were</span> <span class="dl">two gates on the west side</span>. / <span class="st">There are</span> <span class="dl">five stages in the process</span>.</td></tr>
+        </tbody>
+      </table>
+      <ul class="chips" aria-label="Wording for changes"><li class="chip">rose by 80</li><li class="chip">a rise of 80</li><li class="chip">rose to 420</li><li class="chip">20% to 30% = 10 percentage points</li></ul>
+      <p class="band">Name a real pattern in the overview. Only describe stages, forecasts and locations shown.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 15 C1 WORKED ===================== -->
+<section class="slide" id="s15" data-time="33–48" data-timers="4" data-group="C" aria-label="C1 worked transformation">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">C1 · Worked example</span><h2 class="t">Same figures, <em>different focus</em></h2></div><span class="time">33–48 min</span></header>
+    <div class="body">
+      <p class="card y big">1. New science students numbered 350 last year and 270 this year. Use “fell”, then “a drop”.</p>
+      <div class="cmp grow">
+        <div class="card" style="display:flex;flex-direction:column;gap:14px">
+          <span class="lab" style="align-self:flex-start">Version 1 · verb</span>
+          <p class="big">New enrolments in science <b>fell</b> by <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, from <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> to <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>.</p>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:14px">
+          <span class="lab y" style="align-self:flex-start">Version 2 · noun</span>
+          <p class="big"><span class="st">There was</span> <span class="dl">a drop of <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> in new science enrolments</span>.</p>
+        </div>
+      </div>
+      <p class="band">Did we lose 270 or 80? Say the amount, then say the endpoints.</p>
+      <p class="fic">Fictional practice data</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 16 C2-3 ===================== -->
+<section class="slide" id="s16" data-time="33–48" data-timers="5" data-group="C" aria-label="C2 and C3 pair challenge">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">C2–C3 · Pairs</span><h2 class="t">Write both. <em>Underline the units.</em></h2></div><span class="time">33–48 min</span></header>
+    <div class="body">
+      <div class="card big" style="display:flex;gap:24px;align-items:flex-start"><span class="disc">2</span><p>Gold cost VND 60 million per bar last year and VND 100 million this year. Show both endpoints and the increase.</p></div>
+      <div class="card big y" style="display:flex;gap:24px;align-items:flex-start"><span class="disc">3</span><p>Practice scenario only. The fertility rate was 1.9 births per woman in 2025. The projection for 2030 is 1.7. Make the uncertainty visible.</p></div>
+      <p class="band">Why does the forecast need a reporting verb? Compare the two possible openings.</p>
+      <p class="fic">Fictional practice data. C3 is not a national forecast.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 17 C REVEAL ===================== -->
+
+<!-- ===================== 18 D TASK ===================== -->
+<section class="slide" id="s18" data-time="48–60" data-timers="2,6" data-group="D" aria-label="D table and solo task">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">D · Write</span><h2 class="t">An overview and <em>two details</em></h2></div><span class="time">48–60 min</span></header>
+    <div class="body">
+      <div class="row" style="gap:40px;align-items:center">
+        <table class="tb data">
+          <caption>Percentage of students cycling to school</caption>
+          <thead><tr><th scope="col">School</th><th scope="col" class="num">2015</th><th scope="col" class="num">2025</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">North</th><td class="num">20%</td><td class="num">35%</td></tr>
+            <tr><th scope="row">South</th><td class="num">30%</td><td class="num">35%</td></tr>
+          </tbody>
+        </table>
+        <ul class="steps" style="flex-direction:column;align-items:flex-start;list-style:none;gap:12px">
+          <li><span class="go">Select · 2 min</span></li>
+          <li><span class="go">Write · 6 min</span></li>
+          <li><span>Audit · 4 min (next slide)</span></li>
+        </ul>
+      </div>
+      <p class="fic">Fictional practice data</p>
+      <div class="card y big">
+        <p>Which feature covers both rows? Which school gained more? What happened to the gap?</p>
+        <p style="margin-top:8px"><b>Use one noun of change. Do not invent a cause.</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 19 D MODEL ===================== -->
+
+<!-- ===================== 20 BREAK ===================== -->
+<section class="slide" id="s20" data-time="60–65" data-timers="5" data-group="BRK" aria-label="Break and chart question">
+  <div class="fr" style="align-items:center;justify-content:center;text-align:center;gap:34px">
+    <span class="tag">Break · 5 minutes</span>
+    <h2 class="t" style="font-size:96px;margin:0">Can a chart tell us <em>why?</em></h2>
+    <p class="lead">Think about it. We come back to D after the break.</p>
+  </div>
+</section>
+
+<!-- ===================== 21 E PROMPT ===================== -->
+<section class="slide" id="s21" data-time="65–78" data-timers="3" data-group="E" aria-label="E prompt">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">E · Task 2</span><h2 class="t">Now the question asks <em>why</em></h2></div><span class="time">65–78 min</span></header>
+    <div class="body">
+      <p class="band soft big">Back to D: the table shows <b>what</b> changed. It does not show <b>why</b>. Do not invent a cause.</p>
+      <div class="card y" style="padding:28px 40px"><span class="lab">Task 2 question</span><p style="font-size:50px;font-weight:800;line-height:1.2;margin-top:10px">What causes air pollution in cities, and what can governments do to reduce it?</p></div>
+      <div class="cols">
+        <div class="card"><h3>Causes you may choose</h3><p class="big">heavy car use<br>industrial emissions</p></div>
+        <div class="card"><h3>Measures you may choose</h3><p class="big">more frequent buses<br>stricter factory inspections</p></div>
+      </div>
+      <p class="lead">What makes a driver switch?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 22 TASK 2 BANK 1 ===================== -->
+<section class="slide" id="s22" data-time="65–78" data-timers="3" data-group="E" aria-label="Task 2 bank, part 1">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Task 2 bank · 1 of 2</span><h2 class="t">Make a claim and <em>earn it</em></h2></div><span class="time">65–78 min</span></header>
+    <div class="body">
+      <table class="tb">
+        <caption class="sr">Task 2 structures, part 1</caption>
+        <thead><tr><th scope="col">Job</th><th scope="col">Go-to structure</th><th scope="col">Example</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Introduce a barrier</th><td><span class="st">There is</span> a shortage of + noun</td><td><span class="st">There is</span> <span class="dl">a shortage of evening buses in some areas</span>.</td></tr>
+          <tr><th scope="row">Suggest an option</th><td><span class="st">There could be</span> + noun phrase</td><td><span class="st">There could be</span> <span class="dl">a discount for regular passengers</span>.</td></tr>
+          <tr><th scope="row">Evaluate an action</th><td><span class="st">It is</span> + adjective + for + actor + to + verb</td><td><span class="st">It is</span> difficult <span class="dl">for shift workers to rely on daytime services</span>.</td></tr>
+        </tbody>
+      </table>
+      <p class="lg"><span class="st">Starter</span><span class="dl">Delayed content</span></p>
+      <p class="band">Follow with a reason, example or consequence. If asked for your opinion, state it explicitly: “I support later buses because …”</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 23 TASK 2 BANK 2 ===================== -->
+<section class="slide" id="s23" data-time="65–78" data-timers="3" data-group="E" aria-label="Task 2 bank, part 2">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Task 2 bank · 2 of 2</span><h2 class="t">Priority, qualification, <em>risk</em></h2></div><span class="time">65–78 min</span></header>
+    <div class="body">
+      <table class="tb">
+        <caption class="sr">Task 2 structures, part 2</caption>
+        <thead><tr><th scope="col">Job</th><th scope="col">Go-to structure</th><th scope="col">Example</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">State a priority</th><td><span class="st">It is</span> essential <span class="dl">that</span> + subject + base verb</td><td><span class="st">It is</span> essential <span class="dl">that the council extend evening services</span>.</td></tr>
+          <tr><th scope="row">Qualify a claim</th><td><span class="st">It is</span> unlikely <span class="dl">that</span> + clause</td><td><span class="st">It is</span> unlikely <span class="dl">that lower fares alone will change travel habits</span>.</td></tr>
+          <tr><th scope="row">Identify a risk</th><td><span class="st">It is</span> a concern <span class="dl">that</span> + clause</td><td><span class="st">It is</span> a concern <span class="dl">that some workers have no safe way home</span>.</td></tr>
+        </tbody>
+      </table>
+      <p class="lg"><span class="st">Starter</span><span class="dl">Delayed content</span></p>
+      <div class="cols">
+        <div class="card"><p>Avoid “It is reported that …” unless you can identify the report.</p></div>
+        <div class="card"><p>“There are several reasons” adds little until you name one.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 24 CHAINS ===================== -->
+<section class="slide" id="s24" data-time="65–78" data-timers="4" data-group="E" aria-label="Cause and action chains with one missing link">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">E · Link the logic</span><h2 class="t">From cause to <em>measure</em></h2></div><span class="time">65–78 min</span></header>
+    <div class="body" style="gap:26px">
+      <div>
+        <p class="lead" style="margin-bottom:10px">Problem chain</p>
+        <div class="chain">
+          <div class="node">heavy car use</div>
+          <svg class="arr" viewBox="0 0 80 40" aria-label="leads to" role="img"><path d="M4 20h64M52 6l16 14-16 14" fill="none" stroke="#1E201F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="node">exhaust fumes</div>
+          <svg class="arr" viewBox="0 0 80 40" aria-label="leads to" role="img"><path d="M4 20h64M52 6l16 14-16 14" fill="none" stroke="#1E201F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="node end">exposure on busy roads</div>
+        </div>
+      </div>
+      <div>
+        <p class="lead" style="margin-bottom:10px">Action chain · pairs add the missing link</p>
+        <div class="chain">
+          <div class="node">more frequent buses</div>
+          <svg class="arr" viewBox="0 0 80 40" aria-label="leads to" role="img"><path d="M4 20h64M52 6l16 14-16 14" fill="none" stroke="#1E201F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="node gap">? what changes for the driver</div>
+          <svg class="arr" viewBox="0 0 80 40" aria-label="leads to" role="img"><path d="M4 20h64M52 6l16 14-16 14" fill="none" stroke="#1E201F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="node end">less exhaust</div>
+        </div>
+      </div>
+      <p class="band">Add a measure and explain <b>how it works</b>. Use the same logic for a factory operator if you choose that route.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 25 E DRAFT ===================== -->
+<section class="slide" id="s25" data-time="78–93" data-timers="7" data-group="E2" aria-label="E drafting instructions">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">E · Draft together</span><h2 class="t">Four linked <em>sentences</em></h2></div><span class="time">78–93 min</span></header>
+    <div class="body">
+      <ol class="qs grow" style="justify-content:space-around">
+        <li><span class="disc">1</span><p>Choose <b>one cause</b> and <b>one matching measure</b>.</p></li>
+        <li><span class="disc">2</span><p>Write four linked sentences using <b>both</b> starters: <span class="st">there</span> and <span class="st">it</span>.</p></li>
+        <li><span class="disc">3</span><p>Explain what changes for a <b>driver</b> or <b>factory operator</b>.</p></li>
+        <li><span class="disc">4</span><p>Keep the logic: problem → <span class="dl">action</span> → effect.</p></li>
+      </ol>
+      <p class="lg"><span class="st">Starter</span><span class="dl">Delayed content</span></p>
+      <p class="band">Draft together · 7 min. One pen, swap after every sentence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 26 PEER QUESTIONS ===================== -->
+<section class="slide" id="s26" data-time="78–93" data-timers="3,5" data-group="E2" aria-label="Peer questions and solo rewrite">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">E · Swap and question</span><h2 class="t">Find the <em>weakest link</em></h2></div><span class="time">78–93 min</span></header>
+    <div class="body">
+      <div class="cols grow">
+        <div class="card y" style="display:flex;flex-direction:column;gap:14px"><span class="lab y" style="align-self:flex-start">Swap · 3 min</span>
+          <p class="big"><span class="ul">Underline</span> the action.</p>
+          <p class="big"><span style="border:4px solid var(--ink);padding:0 10px;border-radius:8px">Box</span> the sentence that explains its effect.</p>
+          <p class="mut">Swap with the other pair or the teacher.</p>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:14px"><span class="lab" style="align-self:flex-start">Solo · 5 min</span>
+          <p class="big">Rewrite the <b>weakest link</b> alone.</p>
+          <p class="mut">Ask: What can someone now do that they could not do before?</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 27 E MODEL ===================== -->
+
+<!-- ===================== 28 F1 ===================== -->
+<section class="slide" id="s28" data-time="93–111" data-timers="7,9,2" data-group="F" aria-label="F1 independent task">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">F1 · Independent</span><h2 class="t">Write the <em>report</em></h2></div><span class="time">93–111 min</span></header>
+    <div class="body">
+      <div class="card y big"><p>1. Write an overview and two supporting sentences about daily library visits. Use a quantified noun of change and compare the branches.</p></div>
+      <div class="row" style="align-items:center;gap:40px">
+        <table class="tb data">
+          <caption>Daily library visits</caption>
+          <thead><tr><th scope="col">Branch</th><th scope="col" class="num">2020</th><th scope="col" class="num">2025</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">East</th><td class="num">400</td><td class="num">550</td></tr>
+            <tr><th scope="row">West</th><td class="num">600</td><td class="num">500</td></tr>
+          </tbody>
+        </table>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <p class="band">No hints. 7 min for the report, 9 for the argument, 2 to check.</p>
+          <p class="mut">Two extracts, not a complete essay. You may switch back and forth.</p>
+        </div>
+      </div>
+      <p class="fic">Fictional practice data</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 29 F2 ===================== -->
+<section class="slide" id="s29" data-time="93–111" data-timers="7,9,2" data-group="F" aria-label="F2 independent task">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">F2 · Independent</span><h2 class="t">Write the <em>argument</em></h2></div><span class="time">93–111 min</span></header>
+    <div class="body">
+      <div class="card y big"><p>2. Some people think public libraries should stay open later on weekdays. To what extent do you agree or disagree? Write one body paragraph of 4–5 sentences. State a position, identify a barrier, propose an action and explain its effect. Use anticipatory it. Use existential there at least once across the two tasks.</p></div>
+      <div class="steps"><span>9 min writing</span><span class="go">2 min proofreading</span><span>Switch back to F1 any time</span></div>
+      <p class="mut">Proofread for: there + be agreement · it + clause · units · what changes for someone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 30 SIX-POINT CHECK ===================== -->
+<section class="slide" id="s30" data-time="111–120" data-timers="4" data-group="G" aria-label="Six-point peer check">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Peer check</span><h2 class="t">Score F out of <em>six</em></h2></div><span class="time">111–120 min</span></header>
+    <div class="body">
+      <table class="tb">
+        <caption class="sr">Six points to award</caption>
+        <thead><tr><th scope="col">Point</th><th scope="col">Where to look</th><th scope="col">Score</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>The crossover is stated (East overtook West)</td><td>F1 · __ / 1</td></tr>
+          <tr><th scope="row">2</th><td>Accurate changes and units</td><td>F1 · __ / 1</td></tr>
+          <tr><th scope="row">3</th><td>Correct agreement after existential <i>there</i></td><td>F1 or F2 · __ / 1</td></tr>
+          <tr><th scope="row">4</th><td>A clear position</td><td>F2 · __ / 1</td></tr>
+          <tr><th scope="row">5</th><td>Accurate anticipatory <i>it</i></td><td>F2 · __ / 1</td></tr>
+          <tr><th scope="row">6</th><td>A plausible action-to-effect link</td><td>F2 · __ / 1</td></tr>
+        </tbody>
+      </table>
+      <p class="band">Aim for 5/6 with both grammar points (point 3 and point 5). This is a classroom check, not a band conversion.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 31 F1 REVEAL ===================== -->
+
+<!-- ===================== 32 F2 REVEAL ===================== -->
+
+<!-- ===================== 33 EXIT ===================== -->
+<section class="slide" id="s33" data-time="111–120" data-timers="1,4" data-group="G" aria-label="Exit reflection">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Exit reflection</span><h2 class="t">Read one revision. <em>Explain why.</em></h2></div><span class="time">111–120 min</span></header>
+    <div class="body">
+      <div class="card y big"><p><b>1 minute each.</b> Read one revision aloud. Explain why it changed in terms of <b>meaning</b>.</p></div>
+      <div class="card" style="padding:30px 40px">
+        <span class="lab">Last minute · complete</span>
+        <p style="font-size:52px;font-weight:800;line-height:1.35;margin-top:12px">I use <span class="st">there</span> when <span class="blank" style="min-width:420px">&nbsp;</span> but <span class="st">it</span> when <span class="blank" style="min-width:420px">&nbsp;</span>.</p>
+      </div>
+      <p class="mut">Spare time? Read another revision.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 34 HOMEWORK ===================== -->
+<section class="slide" id="s34" data-time="111–120" data-timers="1" data-group="G" aria-label="Homework">
+  <div class="fr">
+    <header class="hd"><div><span class="tag">Homework</span><h2 class="t">One challenge, <em>one response</em></h2></div><span class="time">After class</span></header>
+    <div class="body">
+      <div class="card y big"><p>Write <b>90–110 words</b> on one challenge of longer life expectancy and a response. Consider growing demand for care and staff training.</p></div>
+      <ol class="qs" style="gap:12px">
+        <li><span class="disc">1</span><p>Underline the two target subjects and explain each job.</p></li>
+        <li><span class="disc">2</span><p>Rewrite one sentence with a concrete subject.</p></li>
+      </ol>
+      <p class="band soft">Example opening — “There may be greater demand for home care as people live longer.”</p>
+      <p class="mut"><b>Optional extension</b> — expand F2 into a complete opinion essay of at least 250 words. Check that the conclusion matches the opening position.</p>
+    </div>
+  </div>
+</section>
+
+<img class="logo" src="@@assets/logo-ise-lockup.png@@" alt="ISE" style="z-index:5">
+</div></div>
+<div class="bar" role="toolbar" aria-label="Deck controls">
+  <button type="button" id="prev" aria-label="Previous slide">◀ Back</button>
+  <span class="count" id="count" aria-hidden="true">1 / 34</span>
+  <button type="button" id="next" aria-label="Next slide">Next ▶</button>
+  <span class="sp"></span>
+  <span class="pre" id="pre" role="group" aria-label="Timer presets"></span>
+  <span class="clock" id="clock" role="timer" aria-label="Countdown timer">0:00</span>
+  <button type="button" class="go" id="tgo" aria-label="Start or pause timer (T)">Start</button>
+  <button type="button" id="trs" aria-label="Reset timer">Reset</button>
+</div>
+<div class="sr" id="live" aria-live="polite"></div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),N=slides.length,cur=0;
+  var stage=document.getElementById('stage'),vp=document.getElementById('vp');
+  
+  var count=document.getElementById('count'),live=document.getElementById('live');
+  function fit(){var w=vp.clientWidth,h=vp.clientHeight,s=Math.min(w/1920,h/1080);
+    stage.style.transform='translate('+((w-1920*s)/2)+'px,'+((h-1080*s)/2)+'px) scale('+s+')';}
+  function title(s){var t=s.querySelector('h1,h2.t');return t?t.textContent.replace(/\s+/g,' ').trim():s.getAttribute('aria-label')}
+  function show(i,silent){
+    i=Math.max(0,Math.min(N-1,i));
+    slides.forEach(function(s,k){var on=k===i;s.classList.toggle('on',on);
+      if(on){s.removeAttribute('inert');s.removeAttribute('aria-hidden')}else{s.setAttribute('inert','');s.setAttribute('aria-hidden','true')}});
+    var prevGroup=slides[cur]&&slides[cur].dataset.group;cur=i;var s=slides[i];
+    count.textContent=(i+1)+' / '+N;
+    document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===N-1;
+    if(!silent)live.textContent='Slide '+(i+1)+' of '+N+': '+title(s);
+    try{history.replaceState(null,'','#'+(i+1))}catch(e){}
+    presets(s,prevGroup===s.dataset.group&&(T.run||T.rem!==T.set));
+    document.title='Lesson 6 · '+(i+1)+'/'+N+' · '+title(s);
+  }
+  /* ---- timer ---- */
+  var T={set:0,rem:0,run:false,end:0,iv:null};
+  var clock=document.getElementById('clock'),tgo=document.getElementById('tgo'),pre=document.getElementById('pre');
+  function fmt(sec){sec=Math.max(0,Math.ceil(sec));return Math.floor(sec/60)+':'+('0'+sec%60).slice(-2)}
+  function paint(){clock.textContent=fmt(T.rem);clock.classList.toggle('run',T.run);clock.classList.toggle('done',!T.run&&T.set>0&&T.rem<=0);
+    tgo.textContent=T.run?'Pause':(T.rem>0&&T.rem<T.set?'Resume':'Start');}
+  function tick(){var r=(T.end-Date.now())/1000;T.rem=r;if(r<=0){T.rem=0;stop();live.textContent='Time is up';}paint()}
+  function stop(){T.run=false;clearInterval(T.iv);paint()}
+  function startT(){if(T.rem<=0)return;T.run=true;T.end=Date.now()+T.rem*1000;clearInterval(T.iv);T.iv=setInterval(tick,250);paint()}
+  function setT(min,go){stop();T.set=T.rem=min*60;paint();if(go)startT()}
+  function presets(s,keep){
+    var list=(s.dataset.timers||'1,3,5').split(',').map(Number);
+    pre.innerHTML='';
+    list.forEach(function(m){var b=document.createElement('button');b.type='button';b.textContent=m+' min';b.setAttribute('aria-label','Set timer to '+m+' minutes and start');
+      b.addEventListener('click',function(){setT(m,true)});pre.appendChild(b)});
+    if(!keep){setT(list[0],false)}
+  }
+  tgo.addEventListener('click',function(){T.run?stop():startT()});
+  document.getElementById('trs').addEventListener('click',function(){var l=(slides[cur].dataset.timers||'3').split(',').map(Number);setT(l[0],false)});
+  /* ---- nav ---- */
+  document.getElementById('prev').addEventListener('click',function(){show(cur-1)});
+  document.getElementById('next').addEventListener('click',function(){show(cur+1)});
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home'){e.preventDefault();show(0)}
+    else if(k==='End'){e.preventDefault();show(N-1)}
+    else if(k==='t'||k==='T'){T.run?stop():startT()}
+  });
+  window.addEventListener('resize',fit);
+  window.addEventListener('hashchange',function(){var n=parseInt((location.hash||'').slice(1),10);if(!isNaN(n)&&n-1!==cur)show(n-1)});
+  var h=parseInt((location.hash||'').slice(1),10);
+  fit();show(isNaN(h)?0:h-1,true);
+})();
+</script>
+</body>
+</html>

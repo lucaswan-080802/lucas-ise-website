@@ -1,0 +1,29 @@
+{
+  "lesson": {
+    "number": "Z1",
+    "title": "The Entrance *Gate*",
+    "subtitle": "Skimming, predicting and matching headings: can you explain a passage after one quick read?",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "complete"],
+  "settings": { "flashcards": { "mixed": true }, "complete": { "extraWords": ["settle", "trigger"] } },
+  "vocab": [
+    { "word": "a rise in", "meaning_vi": "sự tăng lên của", "definition_en": "An increase in the amount or level of something.", "example": "A rise in rents can be a barrier to opening a shop." },
+    { "word": "a decline in", "meaning_vi": "sự suy giảm của", "definition_en": "A gradual fall in the amount or level of something.", "example": "A decline in reading habits worries many teachers." },
+    { "word": "a barrier to", "meaning_vi": "rào cản đối với", "definition_en": "Something that makes it difficult to do or achieve something.", "example": "A rise in rents can be a barrier to opening a shop." },
+    { "word": "outweigh", "meaning_vi": "vượt trội hơn, nặng hơn", "definition_en": "To be greater or more important than something else.", "example": "Cities are investing in greenery because its benefits outweigh upkeep costs in planners’ eyes." },
+    { "word": "adopt", "meaning_vi": "áp dụng, thông qua", "definition_en": "To start to use a new plan, method or policy.", "example": "Governments have adopted new measures to cut carbon emissions." },
+    { "word": "gist", "meaning_vi": "ý chính", "definition_en": "The main idea of a text, without the details.", "example": "Skim each paragraph first to find its gist." }
+  ],
+  "sentences": [
+    { "full": "A rise in rents can be a barrier to opening a shop.", "gapWord": "barrier" },
+    { "full": "Governments have adopted new measures to cut carbon emissions.", "gapWord": "adopted" },
+    { "full": "Cities are investing in greenery because its benefits outweigh upkeep costs.", "gapWord": "outweigh" },
+    { "full": "Demand for electric vehicles has risen sharply.", "gapWord": "risen" },
+    { "full": "Skim each paragraph first to find its gist.", "gapWord": "gist" }
+  ]
+}

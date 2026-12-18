@@ -61,13 +61,15 @@ Lessons today:
 `communication/intermediate/vocabulary-workshop/critical-thinking-01` (Generalist or specialist?),
 `communication/intermediate/vocabulary-workshop/critical-thinking-03` (Money as a tool, not a goal),
 `ielts/bloom/speaking/prediction-future-questions` (Prediction & future questions),
+`ielts/boost/reading/zone-01` (The Entrance Gate),
 `ielts/boost/reading/zone-06` (Writer's opinion & inference),
 `ielts/boost/reading/zone-07` (The Fragments Zone),
 `ielts/boost/reading/zone-08` (The Time Route),
 `ielts/boost/listening/lab-06` (Micro-decoding & number accuracy),
 `ielts/boost/listening/lab-07` (Map listening),
 `ielts/basic/writing/lesson-02` (Word forms),
-`ielts/basic/writing/lesson-03` (Subject–verb agreement) and
+`ielts/basic/writing/lesson-03` (Subject–verb agreement),
+`ielts/basic/writing/lesson-06` (What should come first?) and
 `ielts/basic/reading/lesson-05` (Summary completion).
 
 ## Make a new lesson

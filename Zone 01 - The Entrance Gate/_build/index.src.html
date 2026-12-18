@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Reading Zone 01: The Entrance Gate</title>
+<!-- SOURCE FILE. Edit this, then run: perl _build/build.pl  (inlines the images in _build/assets into ../index.html) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --ise-yellow:#F6CC16; --yellow-50:#FFFBEA; --yellow-100:#FEF6DA; --yellow-700:#B08C06;
+  --gray-50:#F4F5F5; --gray-100:#EAECEB; --gray-200:#DCDEDD; --gray-500:#7A7C7B; --gray-600:#5E6160; --gray-700:#454847; --gray-900:#1E201F;
+  --green:#3E9C5E; --green-50:#E4F3E8; --red:#D2483B; --red-50:#FBEDEB;
+  --font-core:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.16,.84,.44,1);
+  --shadow-card:0 10px 26px rgba(30,32,31,.08);
+  --stage-bg:#1E201F; --slide-bg:#fff;
+  --i-timer:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l2.5 2M9 2.5h6'/></svg>");
+  --i-sound:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9v6h4l5 4V5L8 9z'/><path d='M16.5 9a4 4 0 0 1 0 6M19.5 6a8 8 0 0 1 0 12'/></svg>");
+  --i-eye:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/><circle cx='12' cy='12' r='3'/></svg>");
+  --i-shuffle:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3'/></svg>");
+  --i-check:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7'/></svg>");
+  --i-x:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'><path d='M6 6l12 12M18 6L6 18'/></svg>");
+  --i-mark:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 20h8M14.5 3.5l6 6-9 9H5.5v-6z'/></svg>");
+  --i-retry:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5'/></svg>");
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:#fff}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none;background:#fff;
+  font-family:var(--font-core);color:var(--gray-900);font-size:38px;line-height:1.28}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:none;box-shadow:0 0 0 6px rgba(30,32,31,.4)}
+i{font-style:normal}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important}
+  .slide{position:relative;visibility:visible!important;opacity:1!important;width:1920px;height:1080px;break-after:page}
+  .deck-controls,.progress,.clock,.menu{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ---------- frame ---------- */
+.fr{position:absolute;inset:0;padding:32px 90px 68px;display:flex;flex-direction:column;gap:14px}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;flex:none}
+.hd.in{align-items:center}
+.hd.in .lt{display:flex;align-items:center;gap:26px}
+.hd.in .t{margin-top:0}
+.tag{display:inline-block;font-size:38px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--ise-yellow);border-radius:999px;padding:2px 26px;white-space:nowrap}
+.t{font-size:60px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-top:10px}
+.t em{font-style:normal;color:var(--yellow-700)}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:none}
+.hr .row{display:flex;gap:10px;align-items:center}
+.logo-sm{position:absolute;right:50px;bottom:14px;height:50px}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;min-height:0}
+.stack{display:flex;flex-direction:column;gap:18px;min-height:0}
+.row{display:flex;gap:22px}
+.grow{flex:1;min-height:0}
+.card{background:#fff;border:3px solid var(--gray-200);border-radius:30px;box-shadow:var(--shadow-card);padding:16px 28px}
+.card.y{background:var(--yellow-50);border-color:var(--ise-yellow)}
+.band{background:var(--ise-yellow);border-radius:28px;font-weight:700;padding:14px 30px;line-height:1.25}
+.lab{display:inline-block;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--gray-900);color:#fff;border-radius:12px;padding:0 16px}
+.lab.y{background:var(--ise-yellow);color:var(--gray-900)}
+.disc{width:68px;height:68px;border-radius:50%;background:var(--ise-yellow);display:grid;place-items:center;font-size:38px;font-weight:800;flex:none;line-height:1}
+.disc.sm{width:60px;height:60px}
+.pill{display:inline-block;font-weight:700;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:2px 26px}
+.pill.y{background:var(--yellow-50);border-color:var(--ise-yellow)}
+.ic{display:inline-block;flex:none;width:44px;height:44px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.blank{display:inline-block;min-width:180px;border-bottom:5px solid var(--gray-900);height:1.1em;vertical-align:bottom}
+.blank.w{min-width:300px}.blank.s{min-width:110px}
+.line{border-bottom:4px solid var(--gray-900);height:60px}
+.mut{color:var(--gray-700);font-weight:600}
+.ital{font-style:italic}
+.hl{background:var(--ise-yellow);padding:0 .2em;border-radius:.2em}
+.k{font-weight:800}
+
+/* entrance */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+.slide.visible .rv{opacity:1;transform:none}
+.d1{transition-delay:.04s}.d2{transition-delay:.1s}.d3{transition-delay:.16s}.d4{transition-delay:.22s}.d5{transition-delay:.28s}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;font-weight:700;background:#fff;border:3px solid var(--gray-200);border-radius:999px;padding:4px 26px;transition:background .2s,border-color .2s,transform .12s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.dark{background:var(--gray-900);border-color:var(--gray-900);color:#fff}
+.btn.on,.btn.open{background:var(--ise-yellow);border-color:var(--gray-900);color:var(--gray-900)}
+.btn .ic{width:36px;height:36px}
+kbd{font:inherit;font-weight:800;border:3px solid currentColor;border-radius:10px;padding:0 10px;margin-left:4px;opacity:.9}
+
+/* timer */
+.timer{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:14px;font-size:56px;line-height:1.1;font-weight:800;background:var(--gray-900);color:#fff;border-radius:999px;padding:8px 38px 14px 26px;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.timer .ic{width:50px;height:50px}
+.timer::after{content:"";position:absolute;left:0;bottom:0;height:10px;width:var(--p,0%);background:var(--ise-yellow);transition:width 1s linear}
+.timer.run{background:var(--ise-yellow);color:var(--gray-900)}
+.timer.run::after{background:var(--gray-900)}
+.timer.warn{background:var(--red);color:#fff;animation:pulse 1s infinite}
+.timer.warn::after{background:#fff}
+.timer.done{background:var(--red);color:#fff}
+@keyframes pulse{50%{transform:scale(1.06)}}
+
+/* reveal row/card */
+.tap:not(.open) .oo{display:none!important}
+.tap.open .oc{display:none!important}
+.rc{display:flex;gap:18px;align-items:center;width:100%;padding:16px 28px;background:#fff;border:3px solid var(--gray-200);border-radius:28px;box-shadow:var(--shadow-card);text-align:left;transition:background .2s,border-color .2s}
+.rc .rb{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.rc .rq{font-weight:700}
+.rc .ra{display:block;min-height:58px}
+.rc.open{background:var(--yellow-50);border-color:var(--ise-yellow)}
+.row>.rc{width:auto;flex:1;align-items:flex-start}
+.rc.top{align-items:flex-start}
+.eye{display:inline-flex;align-items:center;gap:12px;font-weight:700;border:3px dashed var(--yellow-700);background:var(--yellow-50);border-radius:999px;padding:0 22px;line-height:1.3}
+.eye .ic{width:36px;height:36px}
+.oo{font-weight:600}
+.oo .ev{display:block;color:var(--gray-700);font-weight:500}
+.oo.two{grid-template-columns:600px 1fr;gap:26px;align-items:start}
+.rc.open .oo.two{display:grid}
+.oo b{font-weight:800}
+.chk{width:54px;height:54px;border:4px solid var(--gray-900);border-radius:14px;flex:none;background:#fff;display:grid;place-items:center}
+.tap.open .chk{background:var(--ise-yellow)}
+.tap.open .chk::after{content:"";width:30px;height:30px;background:var(--gray-900);-webkit-mask:var(--i-check) center/contain no-repeat;mask:var(--i-check) center/contain no-repeat}
+
+/* heading list + answer boxes */
+.hlist{display:flex;flex-direction:column;gap:11px}
+.hlist.tight{gap:4px}
+.hrow{display:flex;align-items:center;gap:18px;line-height:1.2}
+.hrow b{flex:none;min-width:92px;text-align:center;background:var(--ise-yellow);border-radius:14px;font-weight:800;padding:1px 0}
+.hrow span{flex:1}
+.abx{display:grid;gap:12px}
+.ab{display:flex;align-items:center;gap:14px;background:var(--yellow-50);border:3px solid var(--ise-yellow);border-radius:24px;padding:8px 18px}
+.ab b{font-size:44px;font-weight:800;width:52px}
+.ab i{flex:1;height:64px;border:4px solid var(--gray-900);border-radius:14px;background:#fff;min-width:110px}
+
+/* strips */
+.strip{display:inline-flex;gap:6px;flex:none}
+.sg{width:60px;height:60px;border:3px solid var(--gray-900);border-radius:14px;display:grid;place-items:center;font-weight:800;background:#fff;transition:background .25s}
+.rc.cs{flex-direction:column;align-items:flex-start;gap:8px}
+.rc.cs .rb{width:100%}
+.rc.open .sg.on,.sg.on.always{background:var(--ise-yellow)}
+.sg.x{border-style:dashed}
+.rc.open .sg.no{background:var(--red-50);border-color:var(--red)}
+.noB .sg.b{background:var(--gray-100)!important;color:var(--gray-600);border-style:dashed;text-decoration:line-through}
+.after{display:none;font-weight:800}
+.noB .after{display:block}
+
+/* title slide */
+.ti{position:absolute;inset:0;display:grid;grid-template-columns:1fr 720px;background:var(--yellow-50)}
+.ti-l{padding:46px 40px 60px 90px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.ti h1{font-size:104px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.ti h1 em{font-style:normal;color:var(--yellow-700)}
+.ti .sub{font-size:44px;font-weight:700;color:var(--gray-700);line-height:1.2}
+.ti .oc3{display:flex;flex-direction:column;gap:12px}
+.ti .oc3 .card{display:flex;gap:20px;align-items:center;padding:10px 24px;font-weight:600;line-height:1.2}
+.ti-r{background:var(--ise-yellow);display:flex;flex-direction:column;gap:14px;padding:46px 50px 80px}
+.ti-r h3{font-size:44px;font-weight:800;line-height:1.1}
+.ti-r .meta{display:flex;flex-wrap:wrap;gap:10px}
+.sr{background:#fff;border:3px solid var(--gray-900);border-radius:28px;padding:10px 24px;display:flex;align-items:center;gap:20px;line-height:1.15;font-weight:700}
+.sr b{font-size:64px;font-weight:800;letter-spacing:-.03em;min-width:130px;line-height:1}
+.ti-r .fine{font-weight:700;line-height:1.2}
+
+/* flash */
+.fstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:36px;background:var(--gray-50);position:relative;overflow:hidden}
+.fstage>div{display:none;text-align:center;padding:0 60px}
+.f0 .fready,.f1 .fshow,.f2 .fcover{display:flex;flex-direction:column;align-items:center;gap:22px}
+.fready{font-size:70px;font-weight:800;color:var(--gray-900)}
+.fready small{font-size:44px;font-weight:600;color:var(--gray-700)}
+.ftitle{font-size:104px;line-height:1.08;font-weight:800;letter-spacing:-.02em;max-width:1500px}
+.fcount{display:flex;align-items:center;gap:22px;width:1100px}
+.fnum{display:grid;place-items:center;width:100px;height:100px;border-radius:50%;background:var(--gray-900);color:#fff;font-size:64px;font-weight:800;flex:none}
+.fbar{flex:1;height:26px;border-radius:999px;background:var(--gray-200);overflow:hidden}
+.fbar i{display:block;height:100%;width:100%;background:var(--ise-yellow);transform-origin:left;transform:scaleX(1)}
+.f1 .fbar i{animation:drain 5s linear forwards}
+@keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.fcover{font-size:60px;font-weight:800}
+.fcover .pill{font-size:44px}
+
+/* phases / blank writing states */
+.po{display:none}
+.p0 .po0,.p1 .po1,.p2 .po2{display:flex}
+.phs{display:flex;gap:8px}
+.phb{font-weight:700;border:3px solid var(--gray-200);border-radius:999px;padding:0 20px;background:#fff;white-space:nowrap}
+.phb.on{background:var(--ise-yellow);border-color:var(--gray-900)}
+.blankmsg{display:none;position:absolute;left:0;right:0;top:57%;text-align:center;font-size:64px;font-weight:800;z-index:3}
+.blankmode .blankmsg{display:block}
+.blankmode .t,.blankmode .body{visibility:hidden}
+.blankmode .hd .tag{visibility:visible}
+.blankmode .timer{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(2.6);z-index:3}
+.blankmode .timer.warn{animation:none}
+
+/* segment bar */
+.segbar{display:flex;gap:8px;position:relative;flex:none}
+.sgm{height:78px;border-radius:20px;background:var(--gray-100);border:3px solid var(--gray-200);display:flex;align-items:center;justify-content:center;font-weight:800;white-space:nowrap;transition:background .3s}
+.sgm.cur{background:var(--ise-yellow);border-color:var(--gray-900)}
+.sgm.past{background:var(--gray-200);color:var(--gray-700)}
+.sigmsg{display:none;position:absolute;left:0;right:0;top:0;height:78px;border-radius:20px;background:var(--gray-900);color:#fff;font-weight:800;align-items:center;justify-content:center;z-index:2}
+.segbar.sig .sigmsg{display:flex;animation:pulse 1s 3}
+
+/* tree */
+.tree{display:flex;flex-direction:column;gap:0}
+.root{align-self:center;background:var(--gray-900);color:#fff;border-radius:999px;padding:4px 36px;font-weight:700}
+.br3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.arrows{height:44px;width:100%}
+.arrows path{fill:none;stroke:#1E201F;stroke-width:6;stroke-linecap:round;marker-end:url(#ah)}
+.stp{display:flex;gap:18px;align-items:center;width:100%;padding:10px 22px;border:3px solid var(--gray-200);border-radius:26px;background:#fff;font-weight:700;box-shadow:var(--shadow-card)}
+.stp.open{background:var(--ise-yellow);border-color:var(--gray-900)}
+.stlist{display:flex;flex-direction:column;gap:10px}
+.stlist .dn{display:grid;place-items:center;height:26px}
+.stlist .dn svg{height:26px;width:24px}
+.dn path{fill:none;stroke:#1E201F;stroke-width:6;stroke-linecap:round;marker-end:url(#ah)}
+.fx{display:grid;gap:12px}
+
+/* Task tables */
+.tbl{width:100%;border-collapse:separate;border-spacing:0 8px}
+.tbl th{font-weight:800;text-align:left;padding:0 18px;line-height:1.1}
+.tbl .line{display:block}
+.tbl td{background:#fff;border-top:3px solid var(--gray-200);border-bottom:3px solid var(--gray-200);padding:12px 18px;vertical-align:middle}
+.tbl td:first-child{border-left:3px solid var(--gray-200);border-radius:22px 0 0 22px}
+.tbl td:last-child{border-right:3px solid var(--gray-200);border-radius:0 22px 22px 0}
+.tbl .rc{box-shadow:none;border-radius:20px;padding:4px 18px}
+
+/* presenter chrome */
+.deck-controls{display:flex;align-items:center;gap:6px;background:rgba(30,32,31,.9);color:#fff;font-family:var(--font-core);font-size:15px;font-weight:600;padding:8px 10px;border-radius:999px;transition:opacity .3s}
+.deck-controls.idle{opacity:0}
+.deck-controls:hover,.deck-controls:focus-within{opacity:1}
+.deck-controls button{min-width:38px;height:38px;border-radius:999px;display:grid;place-items:center;color:#fff;font-size:20px;line-height:1;text-align:center;padding:0 6px}
+.deck-controls button:hover{background:rgba(255,255,255,.16)}
+.deck-controls button:focus-visible{box-shadow:0 0 0 3px var(--ise-yellow)}
+.deck-controls .count{min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.progress{position:fixed;left:0;top:0;height:6px;background:var(--ise-yellow);z-index:1001;transition:width .3s var(--ease-out)}
+.clock{position:fixed;right:16px;bottom:22px;z-index:1001;font-family:var(--font-core);font-size:14px;font-weight:800;background:rgba(30,32,31,.85);color:#fff;border-radius:999px;padding:6px 14px;letter-spacing:.04em;transition:opacity .3s}
+.clock.idle{opacity:0}
+.clock b{color:var(--ise-yellow)}
+.menu{position:fixed;inset:0;z-index:1003;background:rgba(30,32,31,.88);display:none;overflow:auto;padding:40px 5vw;font-family:var(--font-core)}
+.menu.on{display:block}
+.menu h2{color:#fff;font-size:26px;margin-bottom:18px}
+.menu .mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.menu button{display:flex;gap:12px;align-items:flex-start;background:#fff;color:var(--gray-900);border-radius:14px;padding:10px 14px;font-size:15px;font-weight:700;line-height:1.3;text-align:left}
+.menu button:hover,.menu button:focus-visible{background:var(--ise-yellow)}
+.menu button b{flex:none;min-width:30px;height:30px;border-radius:50%;background:var(--ise-yellow);display:grid;place-items:center;font-size:13px}
+.menu button small{display:block;font-size:12px;font-weight:600;color:var(--gray-600)}
+.menu .xm{position:fixed;right:24px;top:18px;color:#fff;font-size:34px;width:48px;height:48px;border-radius:50%;text-align:center}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 Z" fill="#1E201F"/></marker></defs></svg>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<section class="slide s-title" id="s1" data-label="Goal and quick reading challenge" data-time="00:00" data-stage="Welcome · goal and challenge">
+<div class="ti"><div class="ti-l">
+<div><span class="tag">IELTS Reading · Boost · Zone 01</span></div>
+<h1>The <em>Entrance</em> Gate</h1>
+<div class="sub">Can you explain the passage after one quick read?</div>
+<div class="oc3">
+<div class="card y"><span class="disc sm">1</span><span>Read a passage quickly to capture the main idea without reading every word.</span></div>
+<div class="card y"><span class="disc sm">2</span><span>Predict the topic and structure from titles, headings, and layout.</span></div>
+<div class="card y"><span class="disc sm">3</span><span>Write a one-sentence summary of a paragraph in your own words.</span></div>
+<div class="card y"><span class="disc sm">4</span><span>Apply skimming to Matching Headings and Choosing Title questions.</span></div>
+</div></div>
+<div class="ti-r"><h3>Quick reading challenge</h3>
+<div class="meta"><span class="pill">120 minutes</span><span class="pill">One learner</span><span class="pill">Target 6.0+</span></div>
+<div class="sr"><b>6/8</b><span>gist notes in 180 seconds</span></div>
+<div class="sr"><b>6/8</b><span>headings in 12 minutes</span></div>
+<div class="sr"><b>3/3</b><span>one-sentence summary</span></div>
+<div class="sr"><b>1</b><span>title backed by two distant paragraphs</span></div>
+<div class="fine">Classroom goals, not a test of your level.</div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide f0" id="s2" data-label="Flash title 1" data-time="00–08" data-stage="Predict · teacher → learner" data-flash="The Rise of Urban Farming"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">00–08 · Predict</span><h2 class="t">Title <em>1</em> of 3</h2></div><div class="hr"><button class="btn dark goflash">Flash 5 seconds <kbd>N</kbd></button></div></div>
+<div class="fstage rv d2">
+<div class="fready"><span>Title 1 is covered</span><small>Press N to show it for 5 seconds</small></div>
+<div class="fshow"><div class="ftitle"></div><div class="fcount"><b class="fnum">5</b><span class="fbar"><i></i></span></div></div>
+<div class="fcover"><span>Covered. Write your prediction.</span><span class="pill y">subject · clue word · two ideas in order</span></div>
+</div>
+<div class="card y rv d3"><span class="k">What is the subject?</span> Which word suggests how the writer might organise the text?</div>
+</div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide f0" id="s3" data-label="Flash title 2" data-time="00–08" data-stage="Predict · teacher → learner" data-flash="Rewilding the Scottish Highlands"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">00–08 · Predict</span><h2 class="t">Title <em>2</em> of 3</h2></div><div class="hr"><button class="btn dark goflash">Flash 5 seconds <kbd>N</kbd></button></div></div>
+<div class="fstage rv d2">
+<div class="fready"><span>Title 2 is covered</span><small>Press N to show it for 5 seconds</small></div>
+<div class="fshow"><div class="ftitle"></div><div class="fcount"><b class="fnum">5</b><span class="fbar"><i></i></span></div></div>
+<div class="fcover"><span>Covered. Write your prediction.</span><span class="pill y">subject · clue word · two ideas in order</span></div>
+</div>
+<div class="card y rv d3"><span class="k">What is the subject?</span> Which word suggests how the writer might organise the text?</div>
+</div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide f0" id="s4" data-label="Flash title 3" data-time="00–08" data-stage="Predict · teacher → learner" data-flash="Sleep and Academic Performance"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">00–08 · Predict</span><h2 class="t">Title <em>3</em> of 3</h2></div><div class="hr"><button class="btn dark goflash">Flash 5 seconds <kbd>N</kbd></button></div></div>
+<div class="fstage rv d2">
+<div class="fready"><span>Title 3 is covered</span><small>Press N to show it for 5 seconds</small></div>
+<div class="fshow"><div class="ftitle"></div><div class="fcount"><b class="fnum">5</b><span class="fbar"><i></i></span></div></div>
+<div class="fcover"><span>Covered. Write your prediction.</span><span class="pill y">subject · clue word · two ideas in order</span></div>
+</div>
+<div class="card y rv d3"><span class="k">What is the subject?</span> Which word suggests how the writer might organise the text?</div>
+</div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s5" data-label="Collect predictions" data-time="00–08" data-stage="Predict · learner → teacher"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">00–08 · Predict</span><h2 class="t">Collect your <em>predictions</em></h2></div><div class="hr"></div></div>
+<div class="body">
+<table class="tbl rv d2" style="table-layout:fixed"><colgroup><col style="width:190px"><col><col><col></colgroup><tr><th></th><th>Topic</th><th>Clue word</th><th>Two ideas in order</th></tr>
+<tr><td class="k">Title 1</td><td><span class="line"></span></td><td><span class="line"></span></td><td><span class="line"></span></td></tr>
+<tr><td class="k">Title 2</td><td><span class="line"></span></td><td><span class="line"></span></td><td><span class="line"></span></td></tr>
+<tr><td class="k">Title 3</td><td><span class="line"></span></td><td><span class="line"></span></td><td><span class="line"></span></td></tr></table>
+<div class="row rv d3" style="align-items:stretch">
+<button class="rc tap g1"><span class="rb"><span class="rq">Title 1 · clue to check</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">“Rise” signals change. Growth of food production in cities, possible causes then effects.</span></span></span></button>
+<button class="rc tap g1"><span class="rb"><span class="rq">Title 2 · clue to check</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">The place limits scope. Restoring nature in a region, possible method then obstacles.</span></span></span></button>
+<button class="rc tap g1"><span class="rb"><span class="rq">Title 3 · clue to check</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">“And” leaves the direction open. Possible connection between rest and results, then evidence.</span></span></span></button>
+</div>
+<div class="rv d4"><button class="rc tap wide"><span class="rb"><span class="rq">Do we know the author’s conclusion yet?</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">No. Move from predicting to checking.</span></span></span></button></div>
+</div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s6" data-label="Baseline: plastic Task 3" data-time="08–12" data-stage="Baseline · learner alone"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">08–12 · Baseline</span><h2 class="t">Match the <em>plastic</em> paragraphs</h2></div><div class="hr"><button class="timer" data-sec="240" aria-label="Timer 4:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>4:00</span></button></div></div>
+<div class="body"><div class="cols" style="grid-template-columns:1fr 560px">
+<div class="rv d2"><div class="card "><div class="lab y" style="margin-bottom:8px">List of headings</div><div class="hlist"><div class="hrow"><b>i</b><span>A solution with unexpected side effects</span></div><div class="hrow"><b>ii</b><span>The scale of the problem worldwide</span></div><div class="hrow"><b>iii</b><span>Early attempts to address the issue</span></div><div class="hrow"><b>iv</b><span>How technology is changing the approach</span></div><div class="hrow"><b>v</b><span>Why traditional methods still matter</span></div></div></div></div>
+<div class="rv d3"><div class="abx" style="grid-template-columns:repeat(1,1fr)"><div class="ab"><b>A</b><i></i></div><div class="ab"><b>B</b><i></i></div><div class="ab"><b>C</b><i></i></div><div class="ab"><b>D</b><i></i></div><div class="ab"><b>E</b><i></i></div></div></div></div>
+<div class="band rv d4">Write a numeral beside each letter. Star a guess.</div>
+<div class="mut rv d5">Handout · First Survey · Task 3 · Skimming only. Do not read for detail yet.</div>
+</div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s7" data-label="Self-diagnosis" data-time="12–18" data-stage="Baseline · learner → interview"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">12–18 · Baseline</span><h2 class="t">What caused your <em>errors</em>?</h2></div><div class="hr"><button class="timer" data-sec="360" aria-label="Timer 6:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>6:00</span></button></div></div>
+<div class="body"><div class="cols" style="grid-template-columns:1.1fr 1fr">
+<div class="stack rv d2">
+<div class="k">Quick Self-Diagnosis</div>
+<button class="rc tap"><span class="chk"></span><span class="rb"><span class="rq">Read too much of the paragraph.</span></span></button>
+<button class="rc tap"><span class="chk"></span><span class="rb"><span class="rq">Matched a detail, not the main idea.</span></span></button>
+<button class="rc tap"><span class="chk"></span><span class="rb"><span class="rq">Got confused by similar headings.</span></span></button>
+<button class="rc tap"><span class="chk"></span><span class="rb"><span class="rq">Ran out of time.</span></span></button>
+</div>
+<div class="stack rv d3">
+<div class="card "><div class="lab y">Record</div><div style="display:flex;flex-direction:column;gap:12px;margin-top:10px"><div>Finish time <span class="blank w"></span></div><div>Unanswered <span class="blank w"></span></div><div>Score <span class="blank s"></span> / 5</div></div></div>
+<div class="band">Where did you slow down? Which phrase made you change your mind?</div>
+<div class="mut">Reconstruct one decision before the answers.</div>
+</div></div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s8" data-label="Baseline reveal with evidence" data-time="08–18" data-stage="Baseline · reveal and discuss"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">Baseline check</span><h2 class="t">Check each match with <em>evidence</em></h2></div><div class="hr"></div></div>
+<div class="body">
+<div class="stack rv d2" style="gap:12px">
+<button class="rc tap "><span class="disc sm">A</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><b>ii</b> · The scale of the problem worldwide<span class="ev">“fastest-growing environmental problems”</span></span></span></span></button>
+<button class="rc tap "><span class="disc sm">B</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><b>iii</b> · Early attempts to address the issue<span class="ev">“Long before modern recycling systems existed”</span></span></span></span></button>
+<button class="rc tap "><span class="disc sm">C</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><b>iv</b> · How technology is changing the approach<span class="ev">“advanced sorting machines equipped with artificial intelligence”</span></span></span></span></button>
+<button class="rc tap "><span class="disc sm">D</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><b>i</b> · A solution with unexpected side effects<span class="ev">“only break down under specialised industrial conditions”</span></span></span></span></button>
+<button class="rc tap "><span class="disc sm">E</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><b>v</b> · Why traditional methods still matter<span class="ev">“reducing plastic consumption remains one of the most effective ways”</span></span></span></span></button>
+</div>
+<div class="row rv d3" style="align-items:stretch;gap:14px">
+<button class="rc tap half"><span class="rb"><span class="rq">Why D fits its heading</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">D describes a limitation more precisely than a side effect.</span></span></span></button>
+<button class="rc tap half"><span class="rb"><span class="rq">B’s time marker vs E</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">B points to the past. E gives a present recommendation.</span></span></span></button>
+</div>
+<div class="band rv d4">Pick one habit to watch during the trial.</div>
+</div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s9" data-label="Model tree: Task 2 paragraph 1" data-time="18–32" data-stage="Model selective reading · teacher models"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">18–32 · Model</span><h2 class="t">Read, cover, <em>note</em></h2></div><div class="hr"></div></div>
+<div class="body"><div class="tree">
+<div class="root rv d2">Task 2 · Paragraph 1 · “I see cities planting trees.”</div>
+<div class="br3 rv d2" style="margin-top:12px">
+<button class="rc tap top"><span class="rb"><span class="rq">Skip</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">I’ll pass over the list of places.</span></span></span></button>
+<button class="rc tap top"><span class="rb"><span class="rq">Signal</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">“As a result” connects benefits to investment.</span></span></span></button>
+<button class="rc tap top"><span class="rb"><span class="rq">Signal</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">“Despite” tells me money is a concern.</span></span></span></button>
+</div>
+<svg class="arrows" viewBox="0 0 1740 44" preserveAspectRatio="none" aria-hidden="true"><path d="M282,3 C282,28 870,16 870,38"/><path d="M870,3 V38"/><path d="M1458,3 C1458,28 870,16 870,38"/></svg>
+<div class="rv d3"><button class="rc tap "><span class="rb"><span class="rq">Cover the paragraph. Write:</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><b>cities → benefits justify spending</b></span></span></span></button></div>
+</div>
+<div class="row rv d4" style="align-items:stretch;gap:16px">
+<button class="rc tap half"><span class="rb"><span class="rq">Expand it into a sentence</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Cities are investing in greenery because its benefits outweigh upkeep costs in planners’ eyes.</span></span></span></button>
+<button class="rc tap half"><span class="rb"><span class="rq">Compare “Cities plant roadside trees.” Is it true? Would it explain the parks and the spending too?</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Yes, then no. It is true, but it does not explain the parks and the spending.</span></span></span></button>
+</div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s10" data-label="Cover and reconstruct: plastic D" data-time="18–32" data-stage="Model selective reading · learner teaches back"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">18–32 · Teach back</span><h2 class="t">Your turn: <em>plastic D</em></h2></div><div class="hr"></div></div>
+<div class="body"><div class="cols" style="grid-template-columns:1.15fr 1fr">
+<div class="stlist rv d2">
+<button class="stp tap"><span class="disc sm">1</span><span>Preview the opening</span></button>
+<div class="dn"><svg viewBox="0 0 24 26"><path d="M12,2 V20"/></svg></div>
+<button class="stp tap"><span class="disc sm">2</span><span>Look for a change of direction</span></button>
+<div class="dn"><svg viewBox="0 0 24 26"><path d="M12,2 V20"/></svg></div>
+<button class="stp tap"><span class="disc sm">3</span><span>Check the closing line</span></button>
+<div class="dn"><svg viewBox="0 0 24 26"><path d="M12,2 V20"/></svg></div>
+<button class="stp tap"><span class="disc sm">4</span><span>Sample a middle sentence if the idea still feels incomplete</span></button>
+</div>
+<div class="stack rv d3">
+<div class="band">You hold the pen. Show the routine on plastic D.</div>
+<div class="card y grow"><div class="k">Cover paragraph D. Say its idea in one line.</div><div class="line" style="margin-top:18px"></div><div class="line" style="margin-top:14px"></div></div>
+</div></div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s11" data-label="Contrast in plastic D and Task 4 fragments" data-time="18–32" data-stage="Model selective reading · oral practice"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">18–32 · Where to look</span><h2 class="t">Contrast and <em>fragments</em></h2></div><div class="hr"></div></div>
+<div class="body">
+<div class="row rv d2" style="align-items:stretch;gap:14px">
+<button class="rc tap half"><span class="rb"><span class="rq">Plastic D: which clause changes the promise?</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><b>The condition for breaking down.</b><span class='ev'>“introduced to reduce pollution” → but → “only break down under specialised industrial conditions”</span></span></span></span></button>
+<button class="rc tap half"><span class="rb"><span class="rq">What could you skip?</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">The precise disposal setting once the limitation is clear.</span></span></span></button>
+</div>
+<table class="tbl rv d3" style="table-layout:fixed;margin-top:-4px"><colgroup><col style="width:330px"><col><col><col></colgroup><tr><td class="k">Task 4 · say it aloud</td><td class="ital">Despite their small size, bees…</td><td class="ital">The discovery was not, however, entirely new…</td><td class="ital">Researchers have long debated the cause…</td></tr><tr><td class="k">Topic area</td><td><span class="line" style="height:46px;display:block"></span></td><td><span class="line" style="height:46px;display:block"></span></td><td><span class="line" style="height:46px;display:block"></span></td></tr><tr><td class="k">Main idea sentence</td><td class="k" style="white-space:nowrap">First / Last / Middle</td><td class="k" style="white-space:nowrap">First / Last / Middle</td><td class="k" style="white-space:nowrap">First / Last / Middle</td></tr><tr><td class="k">Where to look</td><td style="padding:4px 8px"><button class="rc tap "><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Check what follows <b>despite</b>.</span></span></span></button></td><td style="padding:4px 8px"><button class="rc tap "><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Check what <b>however</b> qualifies.</span></span></span></button></td><td style="padding:4px 8px"><button class="rc tap "><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Look ahead for a resolution.</span></span></span></button></td></tr></table>
+<div class="rv d4"><button class="rc tap "><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">A fragment suggests where to look. It cannot establish the position of a main idea.</span></span></span></button></div>
+</div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide p0" id="s12" data-label="Timed one sentence: paragraph 2" data-time="32–37" data-stage="One sentence from memory · learner writes → teacher probes" data-phases="1"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">32–37 · Round 1</span><h2 class="t">One sentence from <em>memory</em></h2></div><div class="hr"><button class="timer" data-sec="30" aria-label="Timer 0:30: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>0:30</span></button><div class="phs"><button class="phb on" data-sec="30">1 · Skim</button><button class="phb" data-sec="60" data-blank="1">2 · Write</button><button class="phb" data-sec="">3 · Check</button></div></div></div>
+<div class="body">
+<div class="po po0 rv d2" style="flex-direction:column;gap:18px">
+<div class="card y"><div class="lab y">Handout</div><div style="font-size:64px;font-weight:800;line-height:1.1;margin-top:8px">Task 2 · Paragraph 2</div></div>
+<div class="band">Skim for 30 seconds. Then cover the page.</div>
+<div class="row" style="gap:16px">
+<div class="card " style="flex:1"><div class="disc sm" style="margin-bottom:8px">1</div><div class="k">Skim</div><div>30 seconds</div></div>
+<div class="card " style="flex:1"><div class="disc sm" style="margin-bottom:8px">2</div><div class="k">Cover and write</div><div>60 seconds</div></div>
+<div class="card " style="flex:1"><div class="disc sm" style="margin-bottom:8px">3</div><div class="k">Reopen and check</div><div>coverage</div></div>
+</div>
+</div>
+<div class="po po2" style="flex-direction:column;gap:14px">
+<div class="k">Reopen the paragraph. Check what your sentence covers.</div>
+<div class="card y"><span class="k">What is the topic?</span></div>
+<div class="card y"><span class="k">What is the writer saying about it?</span></div>
+<div class="card y"><span class="k">Which example can disappear?</span></div>
+</div>
+</div>
+<div class="blankmsg">Text covered. Write one sentence.</div>
+</div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide p0" id="s13" data-label="Timed one sentence: paragraph 3" data-time="37–42" data-stage="One sentence from memory · learner writes → teacher probes" data-phases="1"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">37–42 · Round 2</span><h2 class="t">One sentence from <em>memory</em></h2></div><div class="hr"><button class="timer" data-sec="30" aria-label="Timer 0:30: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>0:30</span></button><div class="phs"><button class="phb on" data-sec="30">1 · Skim</button><button class="phb" data-sec="60" data-blank="1">2 · Write</button><button class="phb" data-sec="">3 · Check</button></div></div></div>
+<div class="body">
+<div class="po po0 rv d2" style="flex-direction:column;gap:18px">
+<div class="card y"><div class="lab y">Handout</div><div style="font-size:64px;font-weight:800;line-height:1.1;margin-top:8px">Task 2 · Paragraph 3</div></div>
+<div class="band">Skim for 30 seconds. Then cover the page.</div>
+<div class="row" style="gap:16px">
+<div class="card " style="flex:1"><div class="disc sm" style="margin-bottom:8px">1</div><div class="k">Skim</div><div>30 seconds</div></div>
+<div class="card " style="flex:1"><div class="disc sm" style="margin-bottom:8px">2</div><div class="k">Cover and write</div><div>60 seconds</div></div>
+<div class="card " style="flex:1"><div class="disc sm" style="margin-bottom:8px">3</div><div class="k">Reopen and check</div><div>coverage</div></div>
+</div>
+</div>
+<div class="po po2" style="flex-direction:column;gap:14px">
+<div class="k">Reopen the paragraph. Check what your sentence covers.</div>
+<div class="card y"><span class="k">What is the topic?</span></div>
+<div class="card y"><span class="k">What is the writer saying about it?</span></div>
+<div class="card y"><span class="k">Which example can disappear?</span></div>
+</div>
+</div>
+<div class="blankmsg">Text covered. Write one sentence.</div>
+</div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s14" data-label="Revise, then reveal models and rubric" data-time="42–46" data-stage="One sentence from memory · revise and reveal"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">42–46 · Revise</span><h2 class="t">Revise the weaker <em>sentence</em></h2></div><div class="hr"><button class="timer" data-sec="240" aria-label="Timer 4:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>4:00</span></button></div></div>
+<div class="body">
+<div class="row rv d2" style="align-items:stretch;gap:14px">
+<button class="rc tap half"><span class="rb"><span class="rq">Model · paragraph 2</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">AI can ease teachers’ workload and support learning if students use it responsibly.</span></span></span></button>
+<button class="rc tap half"><span class="rb"><span class="rq">Model · paragraph 3</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Regular walking offers health benefits to people with widely differing fitness levels.</span></span></span></button>
+</div>
+<div class="rv d3"><button class="rc tap wide"><span class="rb"><span class="rq">Rubric · aim for 3/3</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><b>1 point</b> accurate topic<br><b>1 point</b> central claim with any essential qualification<br><b>1 point</b> one complete sentence in your own wording</span></span></span></button></div>
+<div class="row rv d4" style="align-items:stretch;gap:14px">
+<button class="rc tap half"><span class="rb"><span class="rq">Own wording</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Keep necessary terms.</span></span></span></button>
+<button class="rc tap half"><span class="rb"><span class="rq">If you list examples</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Name the category they belong to.</span></span></span></button>
+</div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s15" data-label="Task 5: paraphrase hunt" data-time="46–50" data-stage="Match meanings · shared practice"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">46–50 · Task 5</span><h2 class="t">Paraphrase <em>Hunt</em></h2></div><div class="hr"><button class="timer" data-sec="240" aria-label="Timer 4:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>4:00</span></button></div></div>
+<div class="body">
+<div class="mut rv d2">Each box contains a paragraph’s main idea and four possible headings. Circle only the heading that best matches the meaning.</div>
+<div class="cols rv d3" style="align-items:start">
+<div class="card "><div class="k">1. Main idea:</div><div class="k" style="margin:4px 0 10px;background:var(--yellow-50);border-radius:16px;padding:6px 14px">“Cities are getting hotter because of buildings and traffic.”</div><div class="hlist"><div class="hrow" style="align-items:flex-start"><b style="min-width:56px">A</b><span>Urban temperatures rise due to infrastructure</span></div><div class="hrow" style="align-items:flex-start"><b style="min-width:56px">B</b><span>How roads are built</span></div><div class="hrow" style="align-items:flex-start"><b style="min-width:56px">C</b><span>A global heat crisis</span></div><div class="hrow" style="align-items:flex-start"><b style="min-width:56px">D</b><span>Solving urban pollution</span></div></div></div>
+<div class="card "><div class="k">2. Main idea:</div><div class="k" style="margin:4px 0 10px;background:var(--yellow-50);border-radius:16px;padding:6px 14px">“Young people are reading fewer books than before.”</div><div class="hlist"><div class="hrow" style="align-items:flex-start"><b style="min-width:56px">A</b><span>The future of publishing</span></div><div class="hrow" style="align-items:flex-start"><b style="min-width:56px">B</b><span>A decline in reading habits among the young</span></div><div class="hrow" style="align-items:flex-start"><b style="min-width:56px">C</b><span>Digital media benefits</span></div><div class="hrow" style="align-items:flex-start"><b style="min-width:56px">D</b><span>School libraries</span></div></div></div>
+</div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s16" data-label="Task 5 reveal" data-time="46–50" data-stage="Match meanings · reveal and discuss"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">Task 5 check</span><h2 class="t">What changes, where, and in which <em>direction</em>?</h2></div><div class="hr"></div></div>
+<div class="body"><div class="cols rv d2" style="align-items:start">
+<div class="stack">
+<div class="k">1 · “Cities are getting hotter because of buildings and traffic.”</div>
+<button class="rc tap "><span class="rb"><span class="rq">Best match</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><b>A</b> Urban temperatures rise due to infrastructure</span></span></span></button>
+<button class="rc tap "><span class="rb"><span class="rq">Why not C: A global heat crisis</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Global broadens urban.</span></span></span></button>
+</div>
+<div class="stack">
+<div class="k">2 · “Young people are reading fewer books than before.”</div>
+<button class="rc tap "><span class="rb"><span class="rq">Best match</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><b>B</b> A decline in reading habits among the young</span></span></span></button>
+<button class="rc tap "><span class="rb"><span class="rq">Why not C: Digital media benefits</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Digital media introduces a cause the sentence never gives.</span></span></span></button>
+</div></div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s17" data-label="Task 6 and spoken reuse" data-time="50–57" data-stage="Match meanings · shared practice"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">50–57 · Task 6</span><h2 class="t">Same idea, <em>different words</em></h2></div><div class="hr"><button class="timer" data-sec="240" aria-label="Timer 4:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>4:00</span></button><div class="row"><button class="btn preset on" data-sec="240">4 min · Task 6</button><button class="btn preset" data-sec="180">3 min · Speak</button></div></div></div>
+<div class="body">
+<div class="cols rv d2" style="grid-template-columns:1.2fr 1fr;align-items:start">
+<div class="card "><div class="mut ital" style="line-height:1.2">Rewrite each sentence so that it has the same meaning using completely different vocabulary.</div><div style="margin-top:8px">1. “The demand for electric vehicles has increased significantly.”</div><div class="line" style="margin:2px 0 8px"></div><div>2. “Governments have introduced new policies to reduce carbon emissions.”</div><div class="line" style="margin-top:2px"></div></div>
+<div class="stack">
+<div class="k">Speak · two sentences about a city</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><span class="pill y">a rise in</span><span class="pill y">a decline in</span><span class="pill y">a barrier to</span></div>
+<button class="rc tap "><span class="rb"><span class="rq">Example</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">A rise in rents can be a barrier to opening a shop.</span></span></span></button>
+<div class="band">Turn one sentence into a heading.</div>
+</div></div>
+<div class="band rv d3" style="background:var(--yellow-50);border:3px solid var(--ise-yellow)">Keep the actor and the purpose.</div>
+<div class="row rv d4" style="align-items:stretch;gap:14px">
+<button class="rc tap half"><span class="rb"><span class="rq">Model 1</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Demand for electric vehicles has risen sharply.</span></span></span></button>
+<button class="rc tap half"><span class="rb"><span class="rq">Model 2</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Governments have adopted new measures to cut carbon emissions.</span></span></span></button>
+</div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s18" data-label="Break" data-time="57–60" data-stage="Reset · water and eye break"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">57–60 · Reset</span><h2 class="t">Three-minute <em>break</em></h2></div><div class="hr"></div></div>
+<div class="body" style="align-items:center;justify-content:center;gap:34px">
+<div class="timer" style="font-size:190px;padding:20px 80px 34px 60px;gap:30px" data-sec="180" id="brk"><i class="ic" style="--m:var(--i-timer);width:150px;height:150px"></i><span>3:00</span></div>
+<div style="display:flex;gap:20px;flex-wrap:wrap;justify-content:center"><span class="pill y">Water</span><span class="pill y">Eye break</span><span class="pill y">Next passage covered</span></div>
+<div class="mut">Keep your predictions where you can see them.</div>
+</div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s19" data-label="Urban prediction and heading bank" data-time="60–62" data-stage="Guided headings · learner leads"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">60–62 · Urban Farming</span><h2 class="t">Revisit, then <em>compare</em> six options</h2></div><div class="hr"><button class="timer" data-sec="120" aria-label="Timer 2:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>2:00</span></button></div></div>
+<div class="body">
+<div class="band rv d2">Look at your prediction. Which options fit it?</div>
+<div class="rv d3"><div class="card "><div class="lab y" style="margin-bottom:10px">List of headings · The Rise of Urban Farming</div><div class="hlist"><div class="hrow"><b>i</b><span>Financial hurdles and space constraints</span></div><div class="hrow"><b>ii</b><span>The historical origins of agricultural tools</span></div><div class="hrow"><b>iii</b><span>A technological revolution in crop cultivation</span></div><div class="hrow"><b>iv</b><span>The environmental advantages of inner-city growing</span></div><div class="hrow"><b>v</b><span>A global shift toward urban food production</span></div><div class="hrow"><b>vi</b><span>Consumer preferences for exotic fruits</span></div></div></div></div>
+</div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s20" data-label="Four gist notes and matching" data-time="62–69" data-stage="Guided headings · learner leads"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">62–69 · Urban Farming</span><h2 class="t">Gist notes, then <em>match</em></h2></div><div class="hr"><button class="timer" data-sec="240" aria-label="Timer 4:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>4:00</span></button><div class="row"><button class="btn preset on" data-sec="240">4 min · Skim</button><button class="btn preset" data-sec="180">3 min · Match</button></div></div></div>
+<div class="body"><div class="cols" style="grid-template-columns:1.15fr 1fr">
+<div class="stack rv d2">
+<div class="k">Skim A–D. Jot one short phrase per paragraph.</div>
+<div class="ab" style="padding:8px 18px"><b>A</b><i style="height:70px"></i><span class="k" style="font-size:38px">→</span><i style="max-width:120px;flex:none;width:120px"></i></div><div class="ab" style="padding:8px 18px"><b>B</b><i style="height:70px"></i><span class="k" style="font-size:38px">→</span><i style="max-width:120px;flex:none;width:120px"></i></div><div class="ab" style="padding:8px 18px"><b>C</b><i style="height:70px"></i><span class="k" style="font-size:38px">→</span><i style="max-width:120px;flex:none;width:120px"></i></div><div class="ab" style="padding:8px 18px"><b>D</b><i style="height:70px"></i><span class="k" style="font-size:38px">→</span><i style="max-width:120px;flex:none;width:120px"></i></div>
+<div class="mut">Gist note · then the heading numeral</div>
+</div>
+<div class="rv d3"><div class="card "><div class="lab y" style="margin-bottom:10px">List of headings</div><div class="hlist"><div class="hrow"><b>i</b><span>Financial hurdles and space constraints</span></div><div class="hrow"><b>ii</b><span>The historical origins of agricultural tools</span></div><div class="hrow"><b>iii</b><span>A technological revolution in crop cultivation</span></div><div class="hrow"><b>iv</b><span>The environmental advantages of inner-city growing</span></div><div class="hrow"><b>v</b><span>A global shift toward urban food production</span></div><div class="hrow"><b>vi</b><span>Consumer preferences for exotic fruits</span></div></div></div></div>
+</div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide p0" id="s21" data-label="Summary of paragraph B" data-time="69–72" data-stage="Guided headings · learner writes" data-phases="1"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">69–72 · Summary</span><h2 class="t">One sentence for <em>B</em></h2></div><div class="hr"><button class="timer" data-sec="180" aria-label="Timer 3:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>3:00</span></button><div class="phs"><button class="phb on" data-sec="">1 · Read</button><button class="phb" data-sec="180" data-blank="1">2 · Write</button><button class="phb" data-sec="">3 · Score</button></div></div></div>
+<div class="body">
+<div class="po po0 rv d2" style="flex-direction:column;gap:18px">
+<div class="card y"><div class="lab y">Handout · Urban Farming · Paragraph B</div><div style="margin-top:10px">Read Paragraph B again. Write a one-sentence summary of the paragraph in your own words (do not copy directly from the text).</div></div>
+<div class="band">Cover the text before you write.</div>
+</div>
+<div class="po po2" style="flex-direction:column;gap:12px">
+<div class="k">Score your sentence</div>
+<button class="rc tap"><span class="chk"></span><span class="rb"><span class="rq">Accurate topic</span></span></button>
+<button class="rc tap"><span class="chk"></span><span class="rb"><span class="rq">Central claim with any essential qualification</span></span></button>
+<button class="rc tap"><span class="chk"></span><span class="rb"><span class="rq">One complete sentence in my own words</span></span></button>
+<div class="k" style="margin-top:6px">Summary <span class="blank s"></span> / 3</div>
+</div></div>
+<div class="blankmsg">Text covered. Write one sentence.</div>
+</div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s22" data-label="Reveal and compare C and D" data-time="72–75" data-stage="Guided headings · reveal and defend"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">72–75 · Check</span><h2 class="t">Check the match, then <em>defend</em> C</h2></div><div class="hr"><button class="timer" data-sec="180" aria-label="Timer 3:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>3:00</span></button></div></div>
+<div class="body"><div class="cols rv d2" style="grid-template-columns:1fr 1fr;align-items:start">
+<div class="stack" style="gap:10px">
+<button class="rc tap "><span class="disc sm">A</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><b>v</b> · A global shift toward urban food production</span></span></span></button>
+<button class="rc tap "><span class="disc sm">B</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><b>iv</b> · The environmental advantages of inner-city growing</span></span></span></button>
+<button class="rc tap "><span class="disc sm">C</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><b>i</b> · Financial hurdles and space constraints</span></span></span></button>
+<button class="rc tap "><span class="disc sm">D</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><b>iii</b> · A technological revolution in crop cultivation</span></span></span></button>
+</div>
+<div class="stack" style="gap:10px">
+<button class="rc tap "><span class="rb"><span class="rq">Both C and D mention technology. In which is it a cost? In which is it a response?</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">C: a cost, with costly equipment. D: a response, with automation improving output.</span></span></span></button>
+<button class="rc tap "><span class="rb"><span class="rq">Why not ii or vi?</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><b>ii</b> The history concerns farming, not tools. <b>vi</b> Demand for organic food does not establish exotic fruit preferences.</span></span></span></button>
+<button class="rc tap "><span class="rb"><span class="rq">Model summary for B</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">“Growing food in cities can reduce transport emissions and help keep urban areas cooler.”</span></span></span></button>
+</div></div>
+<div class="band rv d3">State the paragraph sequence before we widen the focus to a title.</div>
+</div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s23" data-label="Card 1: choose a title" data-time="75–80" data-stage="Choose a title · guided"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">75–80 · Card 1</span><h2 class="t">Urban <em>Farming</em></h2></div><div class="hr"><button class="timer" data-sec="300" aria-label="Timer 5:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>5:00</span></button></div></div>
+<div class="body"><div class="cols" style="grid-template-columns:1fr 1.1fr;align-items:start">
+<div class="stack rv d2">
+<div class="mut">Choose the best title for the whole passage. Write the letter, two paragraph letters and one reason to reject another option.</div>
+<div class="card y"><div class="lab y">Draft your own title first</div><div class="line" style="margin-top:20px"></div><div class="line" style="margin-top:14px"></div></div>
+</div>
+<div class="rv d3"><button class="card tap" style="width:100%;text-align:left" aria-label="Show the options">
+<div class="lab y" style="margin-bottom:10px">1 · Urban Farming</div>
+<span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Show the options</span>
+<span class="oo"><div class="hlist" style="gap:12px">
+<div class="hrow" style="align-items:flex-start"><b style="min-width:56px">A</b><span>How rooftop gardens cool city buildings</span></div>
+<div class="hrow" style="align-items:flex-start"><b style="min-width:56px">B</b><span>Why farming is returning to cities and what shapes its success</span></div>
+<div class="hrow" style="align-items:flex-start"><b style="min-width:56px">C</b><span>The end of conventional agriculture worldwide</span></div>
+<div class="hrow" style="align-items:flex-start"><b style="min-width:56px">D</b><span>Why city farms cannot survive without public funding</span></div></div></span>
+</button></div>
+</div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s24" data-label="Card 1 reveal: coverage" data-time="75–80" data-stage="Choose a title · reveal coverage"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">Card 1 check</span><h2 class="t">Local or whole-text <em>coverage</em>?</h2></div><div class="hr"></div></div>
+<div class="body">
+<div class="row rv d2" style="align-items:center"><span class="k">Which option would still fit if we removed B?</span><button class="btn tap" data-sc="noB" style="margin-left:auto">Take out paragraph B</button></div>
+<div class="stack rv d3" style="gap:10px">
+<button class="rc tap "><span class="rb"><span class="rq">A · How rooftop gardens cool city buildings</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Fits part of B only.<span class='after'>Without B: nothing left to cover.</span></span></span></span><span class="strip "><i class="sg">A</i><i class="sg on b">B</i><i class="sg">C</i><i class="sg">D</i></span></button>
+<button class="rc tap "><span class="rb"><span class="rq">B · Why farming is returning to cities and what shapes its success</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Covers the revival, benefits, costs and technological response.<span class='after'>Without B it still covers A, C and D.</span></span></span></span><span class="strip "><i class="sg on">A</i><i class="sg on b">B</i><i class="sg on">C</i><i class="sg on">D</i></span></button>
+<button class="rc tap "><span class="rb"><span class="rq">C · The end of conventional agriculture worldwide</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Overstates the conclusion.</span></span></span></button>
+<button class="rc tap "><span class="rb"><span class="rq">D · Why city farms cannot survive without public funding</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Overstates the conclusion.</span></span></span></button>
+</div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s25" data-label="Sleep A–D map" data-time="80–85" data-stage="Choose a title · solo"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">80–85 · Sleep</span><h2 class="t">Map the four <em>paragraphs</em></h2></div><div class="hr"><button class="timer" data-sec="300" aria-label="Timer 5:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>5:00</span></button></div></div>
+<div class="body">
+<div class="band rv d2">Revisit your earlier prediction. Note the job of each paragraph.</div>
+<div class="row rv d3" style="gap:16px;flex:1;align-items:stretch">
+<div class="card y" style="flex:1;display:flex;flex-direction:column;gap:12px"><div class="disc">A</div><div class="mut">Job of this paragraph</div><div class="line"></div><div class="line"></div><div class="line"></div></div><div class="card y" style="flex:1;display:flex;flex-direction:column;gap:12px"><div class="disc">B</div><div class="mut">Job of this paragraph</div><div class="line"></div><div class="line"></div><div class="line"></div></div><div class="card y" style="flex:1;display:flex;flex-direction:column;gap:12px"><div class="disc">C</div><div class="mut">Job of this paragraph</div><div class="line"></div><div class="line"></div><div class="line"></div></div><div class="card y" style="flex:1;display:flex;flex-direction:column;gap:12px"><div class="disc">D</div><div class="mut">Job of this paragraph</div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+</div>
+<div class="mut rv d4">Then answer Card 2 on your own. It is on the next slide.</div>
+</div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s26" data-label="Card 2: choose a title" data-time="85–88" data-stage="Choose a title · solo"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">85–88 · Card 2</span><h2 class="t"><em>Sleep</em></h2></div><div class="hr"><button class="timer" data-sec="180" aria-label="Timer 3:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>3:00</span></button></div></div>
+<div class="body">
+<div class="mut rv d2">Choose the best title for the whole passage. Write the letter, two paragraph letters and one reason to reject another option.</div>
+<div class="rv d3"><div class="card "><div class="lab y" style="margin-bottom:10px">2 · Sleep</div><div class="hlist"><div class="hrow"><b>A</b><span>A comparison of two ways to record sleep</span></div><div class="hrow"><b>B</b><span>How a single school reform solved student fatigue</span></div><div class="hrow"><b>C</b><span>Why students lose sleep, how learning suffers and what schools can do</span></div><div class="hrow"><b>D</b><span>The history of research into memory</span></div></div></div></div>
+<div class="band rv d4">Justify your answer. Then say which other option you reject.</div>
+</div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s27" data-label="Card 2 reveal" data-time="85–88" data-stage="Choose a title · reveal coverage"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">Card 2 check</span><h2 class="t">Which answer would suit only <em>D</em>?</h2></div><div class="hr"></div></div>
+<div class="body"><div class="stack rv d2" style="gap:10px">
+<button class="rc tap "><span class="rb"><span class="rq">A · A comparison of two ways to record sleep</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Fits D only.</span></span></span><span class="strip "><i class="sg">A</i><i class="sg b">B</i><i class="sg">C</i><i class="sg on">D</i></span></button>
+<button class="rc tap "><span class="rb"><span class="rq">B · How a single school reform solved student fatigue</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Turns a local improvement into a complete solution.</span></span></span></button>
+<button class="rc tap "><span class="rb"><span class="rq">C · Why students lose sleep, how learning suffers and what schools can do</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Links A’s study pressure to B’s learning difficulties and C–D’s responses.</span></span></span><span class="strip "><i class="sg on">A</i><i class="sg on b">B</i><i class="sg on">C</i><i class="sg on">D</i></span></button>
+<button class="rc tap "><span class="rb"><span class="rq">D · The history of research into memory</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Misses the school response.</span></span></span></button>
+</div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s28" data-label="Work after 2020 preview" data-time="88–90" data-stage="Independent performance · silent"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">88–90 · Preview</span><h2 class="t">Work <em>after 2020</em></h2></div><div class="hr"><button class="timer" data-sec="120" aria-label="Timer 2:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>2:00</span></button></div></div>
+<div class="body"><div class="cols" style="grid-template-columns:1190px 1fr;align-items:start">
+<div class="rv d2"><div class="card "><div class="lab y" style="margin-bottom:8px">List of headings</div><div class="hlist tight"><div class="hrow"><b>i</b><span>A dramatic shift in working habits</span></div><div class="hrow"><b>ii</b><span>The unequal impact on different types of workers</span></div><div class="hrow"><b>iii</b><span>A balanced model gains widespread acceptance</span></div><div class="hrow"><b>iv</b><span>Geographic and economic knock-on effects</span></div><div class="hrow"><b>v</b><span>Business decisions driven by new opportunities</span></div><div class="hrow"><b>vi</b><span>Mixed results for individual performance</span></div><div class="hrow"><b>vii</b><span>The social costs of working alone</span></div><div class="hrow"><b>viii</b><span>An uncertain but transformed future</span></div><div class="hrow"><b>ix</b><span>A new approach to measuring office needs</span></div><div class="hrow"><b>x</b><span>Historical parallels in workplace transformation</span></div><div class="hrow"><b>xi</b><span>Government policy responses to labour changes</span></div></div></div></div>
+<div class="stack rv d3">
+<div class="card y"><div class="k">Stage 1 · Pre-Reading</div><ul style="padding-left:34px;margin-top:6px;display:flex;flex-direction:column;gap:6px"><li>Read the label and the layout.</li><li>Predict the main topic and the writer’s overall argument.</li><li>Read all the headings first.</li><li>Look for unusual or distinctive words in the headings.</li></ul></div>
+<div class="band">Predict an angle. Write it down.</div>
+</div></div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s29" data-label="Silent timed match" data-time="90–100" data-stage="Independent performance · silent · no coaching"><div class="fr" style="gap:10px">
+<div class="hd in rv d1"><div class="lt"><span class="tag">90–100 · Silent</span><h2 class="t">Skim, then <em>match</em></h2></div><div class="hr"><button class="timer" data-sec="600" data-seg="180,360,60" aria-label="Timer 10:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>10:00</span></button></div></div>
+<div class="segbar rv d2"><div class="sgm" style="flex:3" data-sig="Signal: note the last paragraph reached">Skim · 3 min</div><div class="sgm" style="flex:6" data-sig="Signal: one minute to revisit your stars">Match · 6 min</div><div class="sgm" style="flex:1.3">Stars · 1</div><div class="sigmsg"></div></div>
+<div class="body"><div class="cols" style="grid-template-columns:1170px 1fr;gap:20px">
+<div class="rv d3"><div class="card " style="padding:12px 22px"><div class="hlist tight"><div class="hrow"><b>i</b><span>A dramatic shift in working habits</span></div><div class="hrow"><b>ii</b><span>The unequal impact on different types of workers</span></div><div class="hrow"><b>iii</b><span>A balanced model gains widespread acceptance</span></div><div class="hrow"><b>iv</b><span>Geographic and economic knock-on effects</span></div><div class="hrow"><b>v</b><span>Business decisions driven by new opportunities</span></div><div class="hrow"><b>vi</b><span>Mixed results for individual performance</span></div><div class="hrow"><b>vii</b><span>The social costs of working alone</span></div><div class="hrow"><b>viii</b><span>An uncertain but transformed future</span></div><div class="hrow"><b>ix</b><span>A new approach to measuring office needs</span></div><div class="hrow"><b>x</b><span>Historical parallels in workplace transformation</span></div><div class="hrow"><b>xi</b><span>Government policy responses to labour changes</span></div></div></div></div>
+<div class="stack rv d4" style="gap:8px"><div class="abx" style="grid-template-columns:repeat(2,1fr);gap:8px"><div class="ab"><b>A</b><i></i></div><div class="ab"><b>B</b><i></i></div><div class="ab"><b>C</b><i></i></div><div class="ab"><b>D</b><i></i></div><div class="ab"><b>E</b><i></i></div><div class="ab"><b>F</b><i></i></div><div class="ab"><b>G</b><i></i></div><div class="ab"><b>H</b><i></i></div></div>
+<div class="mut" style="line-height:1.2">Stuck? Mark two candidates and move on.</div></div>
+</div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s30" data-label="Card 3: choose a title" data-time="100–105" data-stage="Independent title · silent"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">100–105 · Card 3</span><h2 class="t">Work <em>after 2020</em></h2></div><div class="hr"><button class="timer" data-sec="120" aria-label="Timer 2:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>2:00</span></button><div class="row"><button class="btn preset on" data-sec="120">2 min · Choose</button><button class="btn preset" data-sec="180">3 min · Justify</button></div></div></div>
+<div class="body">
+<div class="mut rv d2">Choose the best title for the whole passage. Write the letter, two paragraph letters and one reason to reject another option.</div>
+<div class="rv d3"><div class="card "><div class="lab y" style="margin-bottom:10px">3 · Work after 2020</div><div class="hlist"><div class="hrow"><b>A</b><span>How changing workplaces reshaped jobs, businesses and communities</span></div><div class="hrow"><b>B</b><span>Why working from home improves everyone’s output</span></div><div class="hrow"><b>C</b><span>The decline of city-centre cafés after 2020</span></div><div class="hrow"><b>D</b><span>Why employers have abandoned offices permanently</span></div></div></div></div>
+<div class="band rv d4">Use two paragraphs that are not next to each other. Reject the closest rival.</div>
+</div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide p0" id="s31" data-label="B summary and self-check" data-time="105–110" data-stage="Independent summary · silent" data-phases="1"><div class="fr">
+<div class="hd rv d1"><div><span class="tag">105–110 · Summary</span><h2 class="t">One sentence for <em>B</em></h2></div><div class="hr"><button class="timer" data-sec="30" aria-label="Timer 0:30: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>0:30</span></button><div class="phs"><button class="phb on" data-sec="30">1 · Skim B</button><button class="phb" data-sec="90" data-blank="1">2 · Write</button><button class="phb" data-sec="180">3 · Check</button></div></div></div>
+<div class="body">
+<div class="po po0 rv d2" style="flex-direction:column;gap:18px">
+<div class="card y"><div class="lab y">Handout · Work after 2020 · Paragraph B</div><div style="font-size:60px;font-weight:800;line-height:1.1;margin-top:8px">Skim B again for 30 seconds.</div></div>
+<div class="band">Then cover it and write one sentence.</div>
+</div>
+<div class="po po2" style="flex-direction:column;gap:12px">
+<div class="band">Check your prediction from the preview.</div>
+<div class="k">Score your sentence</div>
+<button class="rc tap"><span class="chk"></span><span class="rb"><span class="rq">Accurate topic</span></span></button>
+<button class="rc tap"><span class="chk"></span><span class="rb"><span class="rq">Central claim with any essential qualification</span></span></button>
+<button class="rc tap"><span class="chk"></span><span class="rb"><span class="rq">One complete sentence in my own words</span></span></button>
+<div class="k" style="margin-top:4px">Summary <span class="blank s"></span> / 3</div>
+</div></div>
+<div class="blankmsg">Text covered. Write one sentence.</div>
+</div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s32" data-label="Student defence" data-time="110–114" data-stage="Feedback · learner → teacher"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">110–114 · Defend</span><h2 class="t">Defend two uncertain <em>matches</em></h2></div><div class="hr"><button class="timer" data-sec="240" aria-label="Timer 4:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>4:00</span></button></div></div>
+<div class="body"><div class="cols rv d2" style="align-items:start"><div class="card y"><div class="lab y">Match 1</div>
+<div style="margin-top:8px;display:flex;flex-direction:column;gap:12px">
+<div>Paragraph <span class="blank s"></span> · heading <span class="blank s"></span></div>
+<div>Evidence in the paragraph</div><div class="line" style="height:50px"></div>
+<div>Why the closest rival fails</div><div class="line" style="height:50px"></div></div></div><div class="card y"><div class="lab y">Match 2</div>
+<div style="margin-top:8px;display:flex;flex-direction:column;gap:12px">
+<div>Paragraph <span class="blank s"></span> · heading <span class="blank s"></span></div>
+<div>Evidence in the paragraph</div><div class="line" style="height:50px"></div>
+<div>Why the closest rival fails</div><div class="line" style="height:50px"></div></div></div></div>
+<div class="band rv d3">The key stays covered until you have defended both.</div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s33" data-label="Reveal A–D with reasons" data-time="114–117" data-stage="Feedback · reveal and redo"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">114–117 · Key</span><h2 class="t">Check paragraphs <em>A–D</em></h2></div><div class="hr"></div></div>
+<div class="body"><div class="stack rv d2" style="gap:10px">
+<button class="rc tap "><span class="disc sm">A</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><span class="k">i</span> · A dramatic shift in working habits<span class="ev">An emergency accelerated a long-term shift.</span></span></span></span></button>
+<button class="rc tap "><span class="disc sm">B</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><span class="k">vi</span> · Mixed results for individual performance<span class="ev">Productivity gains varied. The figure alone hides the contrast.</span></span></span></span></button>
+<button class="rc tap "><span class="disc sm">C</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><span class="k">vii</span> · The social costs of working alone<span class="ev">Isolation and weaker collaboration dominate after the concession.</span></span></span></span></button>
+<button class="rc tap "><span class="disc sm">D</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><span class="k">v</span> · Business decisions driven by new opportunities<span class="ev">Wider recruitment and lower costs motivated firms. No measurement method is proposed.</span></span></span></span></button>
+</div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s34" data-label="Reveal E–H with reasons" data-time="114–117" data-stage="Feedback · reveal and redo"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">114–117 · Key</span><h2 class="t">Check paragraphs <em>E–H</em></h2></div><div class="hr"></div></div>
+<div class="body"><div class="stack rv d2" style="gap:10px">
+<button class="rc tap "><span class="disc sm">E</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><span class="k">ii</span> · The unequal impact on different types of workers<span class="ev">Access differed by occupation. B concerns results among people already working remotely.</span></span></span></span></button>
+<button class="rc tap "><span class="disc sm">F</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><span class="k">iii</span> · A balanced model gains widespread acceptance<span class="ev">A compromise spread widely.</span></span></span></span></button>
+<button class="rc tap "><span class="disc sm">G</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><span class="k">iv</span> · Geographic and economic knock-on effects<span class="ev">City losses and movement to other areas outweigh the final policy example.</span></span></span></span></button>
+<button class="rc tap "><span class="disc sm">H</span><span class="rb"><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><span class="k">viii</span> · An uncertain but transformed future<span class="ev">Future arrangements are uncertain but expectations have changed.</span></span></span></span></button>
+<button class="rc tap "><span class="rb"><span class="rq">Unused headings</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><span class="k">ix</span> · A new approach to measuring office needs<br><span class="k">x</span> · Historical parallels in workplace transformation<br><span class="k">xi</span> · Government policy responses to labour changes</span></span></span></button>
+</div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s35" data-label="Reveal title and model summary" data-time="117–119" data-stage="Feedback · reveal title"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">117–119 · Card 3</span><h2 class="t">Check the <em>title</em> and summary</h2></div><div class="hr"></div></div>
+<div class="body"><div class="cols rv d2" style="grid-template-columns:1.1fr 1fr;align-items:start">
+<div class="stack" style="gap:10px">
+<button class="rc tap cs"><span class="rb"><span class="rq">Best title</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo"><b>A</b> · How changing workplaces reshaped jobs, businesses and communities<span class='ev'>Links A’s abrupt shift to D’s business decisions and G’s regional consequences.</span></span></span></span><span class="strip "><i class="sg on">A</i><i class="sg b">B</i><i class="sg">C</i><i class="sg on">D</i><i class="sg">E</i><i class="sg">F</i><i class="sg on">G</i><i class="sg">H</i></span></button>
+<button class="rc tap "><span class="rb"><span class="rq">Model summary for B</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">“Working remotely helped some employees achieve more, while others struggled without office routines.”</span></span></span></button>
+</div>
+<div class="stack" style="gap:10px">
+<button class="rc tap "><span class="rb"><span class="rq">Why not B</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">It contradicts the mixed findings.</span></span></span></button>
+<button class="rc tap cs"><span class="rb"><span class="rq">Why not C</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">It is one example in G.</span></span></span><span class="strip "><i class="sg">A</i><i class="sg b">B</i><i class="sg">C</i><i class="sg">D</i><i class="sg">E</i><i class="sg">F</i><i class="sg on">G</i><i class="sg">H</i></span></button>
+<button class="rc tap cs"><span class="rb"><span class="rq">Why not D</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">It ignores hybrid work in F.</span></span></span><span class="strip "><i class="sg">A</i><i class="sg b">B</i><i class="sg">C</i><i class="sg">D</i><i class="sg">E</i><i class="sg no">F</i><i class="sg">G</i><i class="sg">H</i></span></button>
+</div></div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+<section class="slide " id="s36" data-label="Exit log and homework" data-time="119–120" data-stage="Exit and homework · learner → teacher"><div class="fr">
+<div class="hd in rv d1"><div class="lt"><span class="tag">110–120 · Exit</span><h2 class="t">Exit log and <em>homework</em></h2></div><div class="hr"><button class="timer" data-sec="120" aria-label="Timer 2:00: click or press T to start or pause"><i class="ic" style="--m:var(--i-timer)"></i><span>2:00</span></button><div class="row"><button class="btn preset on" data-sec="120">2 min · Habits</button><button class="btn preset" data-sec="60">1 min · Complete</button></div></div></div>
+<div class="body"><div class="cols rv d2" style="align-items:start">
+<div class="stack">
+<div class="card "><div class="lab y">Compare habits</div><div style="margin-top:8px">Baseline: plastic<br>Trial: Work after 2020</div><div class="mut" style="margin-top:6px">Compare habits, not raw scores.</div></div>
+<div class="card y"><div class="k">I skipped <span class="blank s"></span> because <span class="blank s"></span>.</div><div class="k" style="margin-top:10px">When two headings look alike, I will <span class="blank w"></span>.</div></div>
+<button class="rc tap "><span class="rb"><span class="rq">If every match was correct</span><span class="ra"><span class="oc eye"><i class="ic" style="--m:var(--i-eye)"></i>Reveal</span><span class="oo">Write a tempting wrong heading for G and explain its appeal.</span></span></span></button>
+</div>
+<div class="stack">
+<div class="card "><div class="lab y">After class · 12 minutes</div><div style="margin-top:8px">Complete the separate HTML practice once. Record the first score. Revise a summary and retry.</div></div>
+<div class="card "><div class="lab y">Optional transfer · 6 minutes</div><div style="margin-top:8px">Rewilding A–D. Check the original prediction. Match headings. Write a title covering both restoration and opposition.</div></div>
+</div></div></div></div><img class="logo-sm" src="@@assets/logo-ise-lockup.png@@" alt=""></section>
+
+</div>
+</div>
+<div class="progress" id="progress"></div>
+<div class="clock" id="clock"></div>
+<div class="deck-controls" id="controls" role="toolbar" aria-label="Presentation controls">
+  <button id="menuBtn" aria-label="Contents (M)" title="Contents (M)">☰</button>
+  <button id="prev" aria-label="Previous slide" title="Previous (←)">‹</button>
+  <span class="count" id="count" aria-live="polite">1 / 36</span>
+  <button id="next" aria-label="Next slide" title="Next (→)">›</button>
+  <button id="fsBtn" aria-label="Full screen (F)" title="Full screen (F)">⛶</button>
+</div>
+<div class="menu" id="menu" role="dialog" aria-label="Contents"><button class="xm" id="menuX" aria-label="Close contents">×</button><h2>Contents · Zone 01 · The Entrance Gate</h2><div class="mg"></div></div>
+<script>
+
+(function(){
+  var stage=document.getElementById('stage');
+  function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')'}
+  addEventListener('resize',fit);fit();
+})();
+function $(sel,root){return (root||document).querySelector(sel)}
+function $$(sel,root){return [].slice.call((root||document).querySelectorAll(sel))}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+(function(){
+  var slides=$$('.slide'),cur=0;
+  var count=$('#count'),progress=$('#progress'),clock=$('#clock'),menu=$('#menu');
+  function lab(s){return s.id.replace(/^s/,'')}
+  function show(i){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    slides[cur].classList.remove('active','visible');
+    cur=i;var s=slides[cur];
+    s.classList.add('active');
+    setTimeout(function(){if(slides[cur]===s)s.classList.add('visible')},40);
+    count.textContent=(cur+1)+' / '+slides.length;
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    clock.innerHTML='<b>'+s.dataset.time+'</b> · '+s.dataset.stage+' · slide '+lab(s);
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+  /* reveals: every .tap is its own click (keys 1-9 = Nth reveal on the slide) */
+  function toggle(e,force){
+    var open=typeof force==='boolean'?force:!e.classList.contains('open');
+    e.classList.toggle('open',open);e.setAttribute('aria-pressed',open);
+    if(e.dataset.sc){var sl=e.closest('.slide');if(sl)sl.classList.toggle(e.dataset.sc,open)}
+  }
+  $$('.tap').forEach(function(e){
+    e.setAttribute('aria-pressed','false');
+    if(e.tagName!=='BUTTON'){e.setAttribute('tabindex','0');e.setAttribute('role','button')}
+    e.addEventListener('click',function(){toggle(e)});
+    e.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&e.tagName!=='BUTTON'){ev.preventDefault();ev.stopPropagation();toggle(e)}});
+  });
+  /* timers */
+  function fmt(n){return Math.floor(n/60)+':'+('0'+n%60).slice(-2)}
+  var actx=null;
+  function beep(n){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();for(var k=0;k<(n||1);k++){(function(k){var o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+k*.35);o.stop(actx.currentTime+k*.35+.25)})(k)}}catch(e){}}
+  $$('.timer').forEach(function(t){
+    var s=t.closest('.slide');
+    t.label=t.querySelector('span');
+    t.seg=t.dataset.seg?t.dataset.seg.split(',').map(Number):null;
+    t.bar=t.seg?$('.segbar',s):null;
+    function segs(){
+      if(!t.bar)return;
+      var e=t.total-t.left,acc=0,idx=t.seg.length-1,k;
+      for(k=0;k<t.seg.length;k++){if(e<acc+t.seg[k]){idx=k;break}acc+=t.seg[k]}
+      $$('.sgm',t.bar).forEach(function(g,j){g.classList.toggle('cur',j===idx&&t.left>0);g.classList.toggle('past',j<idx||t.left<=0)});
+    }
+    t.reset=function(){clearInterval(t.iv);t.iv=null;t.total=+t.dataset.sec;t.left=t.total;t.label.textContent=fmt(t.left);t.classList.remove('run','done','warn');t.style.setProperty('--p','0%');if(t.bar){t.bar.classList.remove('sig');segs()}};
+    t.toggle=function(){
+      if(t.iv){clearInterval(t.iv);t.iv=null;t.classList.remove('run','warn');return}
+      if(t.left<=0)t.reset();
+      t.classList.add('run');
+      t.iv=setInterval(function(){
+        t.left--;t.label.textContent=fmt(t.left);
+        t.style.setProperty('--p',((t.total-t.left)/t.total*100)+'%');
+        t.classList.toggle('warn',t.left>0&&t.left<=10&&!t.seg);
+        if(t.seg){
+          var e=t.total-t.left,acc=0,k;
+          for(k=0;k<t.seg.length-1;k++){acc+=t.seg[k];if(e===acc){var g=$$('.sgm',t.bar)[k];$('.sigmsg',t.bar).textContent=g.dataset.sig;t.bar.classList.add('sig');beep(2);setTimeout(function(){t.bar.classList.remove('sig')},4200)}}
+          segs();
+        }
+        if(t.left<=0){clearInterval(t.iv);t.iv=null;t.classList.remove('run','warn');t.classList.add('done');beep(3)}
+      },1000);
+    };
+    t.reset();t.addEventListener('click',t.toggle);
+  });
+  $$('.preset').forEach(function(b){b.addEventListener('click',function(){
+    var s=b.closest('.slide'),t=$('.timer',s);if(!t)return;
+    $$('.preset',s).forEach(function(x){x.classList.toggle('on',x===b)});
+    t.dataset.sec=b.dataset.sec;t.reset();
+  })});
+  /* phases: skim -> covered (blank writing state) -> check */
+  $$('.slide[data-phases]').forEach(function(s){
+    var btns=$$('.phb',s),t=$('.timer',s);
+    s.setPhase=function(p){
+      s.dataset.ph=p;
+      [0,1,2].forEach(function(i){s.classList.toggle('p'+i,i===p)});
+      btns.forEach(function(b,i){b.classList.toggle('on',i===p)});
+      var b=btns[p];
+      s.classList.toggle('blankmode',b.dataset.blank==='1');
+      if(t){if(b.dataset.sec){t.dataset.sec=b.dataset.sec;t.reset();t.style.display=''}else{t.reset();t.style.display='none'}}
+    };
+    s.next=function(){s.setPhase(Math.min(btns.length-1,(+s.dataset.ph||0)+1))};
+    btns.forEach(function(b,i){b.addEventListener('click',function(){s.setPhase(i)})});
+    s.addEventListener('deck-reset',function(){s.setPhase(0)});
+    s.setPhase(0);
+  });
+  /* five-second title flash */
+  $$('.slide[data-flash]').forEach(function(s){
+    var box=$('.ftitle',s),num=$('.fnum',s),iv=null;
+    s.setFlash=function(st){s.classList.remove('f0','f1','f2');s.classList.add('f'+st)};
+    s.next=function(){
+      if(!s.classList.contains('f0'))return;
+      s.setFlash(1);box.textContent=s.dataset.flash;var n=5;num.textContent=n;
+      iv=setInterval(function(){n--;num.textContent=n;if(n<=0){clearInterval(iv);iv=null;box.textContent='';s.setFlash(2);beep(1)}},1000);
+    };
+    var go=$('.goflash',s);if(go)go.addEventListener('click',s.next);
+    s.addEventListener('deck-reset',function(){clearInterval(iv);iv=null;box.textContent='';s.setFlash(0)});
+  });
+  function resetSlide(s){
+    $$('.tap',s).forEach(function(e){toggle(e,false)});
+    $$('.timer',s).forEach(function(t){t.reset()});
+    $$('.preset',s).forEach(function(b,i){b.classList.toggle('on',i===0)});
+    s.dispatchEvent(new Event('deck-reset'));
+  }
+  var mg=$('.mg',menu);
+  slides.forEach(function(s,i){
+    var b=el('button','','<b>'+lab(s)+'</b><span>'+s.dataset.label+'<small>'+s.dataset.time+' min</small></span>');
+    b.onclick=function(){menu.classList.remove('on');show(i)};mg.appendChild(b);
+  });
+  function toggleMenu(){menu.classList.toggle('on')}
+  $('#menuBtn').onclick=toggleMenu;$('#menuX').onclick=toggleMenu;
+  function fullscreen(){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(menu.classList.contains('on')){if(e.key==='Escape'||e.key==='m'||e.key==='M')toggleMenu();return}
+    var k=e.key,s=slides[cur];
+    if(e.target.tagName==='BUTTON'&&(k===' '||k==='Enter'))return;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}
+    else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
+    else if(/^[1-9]$/.test(k)){var t=$$('.tap',s)[+k-1];if(t)toggle(t)}
+    else if(k==='r'||k==='R')resetSlide(s);
+    else if(k==='t'||k==='T'){var tm=$('.timer',s);if(tm)tm.toggle()}
+    else if(k==='n'||k==='N'){if(s.next)s.next()}
+    else if(k==='m'||k==='M')toggleMenu();
+    else if(k==='f'||k==='F')fullscreen();
+  });
+  $('#prev').onclick=function(){show(cur-1)};$('#next').onclick=function(){show(cur+1)};$('#fsBtn').onclick=fullscreen;
+  var sx=null;
+  addEventListener('touchstart',function(e){sx=e.target.closest('button,a,.menu')?null:e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));sx=null});
+  var controls=$('#controls'),idle;
+  function wake(){controls.classList.remove('idle');clock.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){controls.classList.add('idle');clock.classList.add('idle')},3000)}
+  addEventListener('mousemove',wake);addEventListener('keydown',wake);wake();
+  var start=parseInt((location.hash||'').slice(1),10);show(start>0?start-1:0);
+  addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(1),10);if(n>0&&n-1!==cur)show(n-1)});
+})();
+
+</script>
+</body>
+</html>

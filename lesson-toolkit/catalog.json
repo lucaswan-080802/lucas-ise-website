@@ -323,6 +323,12 @@
     ],
     "ielts/boost/reading": [
       {
+        "folder": "zone-01",
+        "number": "Z1",
+        "title": "The Entrance Gate",
+        "subtitle": "Skimming, predicting and matching headings after one quick read"
+      },
+      {
         "folder": "zone-06",
         "number": "Z6",
         "title": "Writer's opinion & inference",
@@ -389,6 +395,12 @@
         "number": "05",
         "title": "Prepositions & phrasal verbs",
         "subtitle": "Small words, big differences in Task 1 and Task 2"
+      },
+      {
+        "folder": "lesson-06",
+        "number": "06",
+        "title": "What should come first?",
+        "subtitle": "Dummy subjects it and there in Task 1 and Task 2"
       }
     ],
     "ielts/basic/reading": [
