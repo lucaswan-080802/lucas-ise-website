@@ -1,0 +1,150 @@
+{
+  "lesson": {
+    "number": "16",
+    "title": "Shall we have some *dessert*?",
+    "subtitle": "Order more food, use quantities correctly and ask for the bill",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "complete",
+    "unjumble",
+    "quiz",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "speaking": {
+      "seconds": 60
+    }
+  },
+  "vocab": [
+    {
+      "word": "to go",
+      "meaning_vi": "mang đi",
+      "definition_en": "Food you take away to eat later.",
+      "example": "I'd like to order a piece of cake to go."
+    },
+    {
+      "word": "the bill",
+      "meaning_vi": "hóa đơn",
+      "definition_en": "The paper that shows how much you must pay.",
+      "example": "Please bring me the bill."
+    },
+    {
+      "word": "dessert menu",
+      "meaning_vi": "thực đơn tráng miệng",
+      "definition_en": "A list of sweet food you can order after dinner.",
+      "example": "We're ready for the dessert menu."
+    },
+    {
+      "word": "a piece of cake",
+      "meaning_vi": "một miếng bánh",
+      "definition_en": "One part of a cake.",
+      "example": "I'd like to order a piece of cake to go."
+    },
+    {
+      "word": "a bowl of soup",
+      "meaning_vi": "một bát súp",
+      "definition_en": "One serving of soup in a bowl.",
+      "example": "We need three bowls of soup."
+    },
+    {
+      "word": "a glass of water",
+      "meaning_vi": "một ly nước",
+      "definition_en": "One serving of water in a glass.",
+      "example": "He wants a glass of water."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "We're ready for the dessert menu.",
+      "gapWord": "ready"
+    },
+    {
+      "full": "I'm a little full, but the chocolate cake looks so good.",
+      "gapWord": "full"
+    },
+    {
+      "full": "Do you want to get it to go?",
+      "gapWord": "go"
+    },
+    {
+      "full": "Please bring me the bill.",
+      "gapWord": "bring"
+    },
+    {
+      "full": "We'd like two glasses of coffee.",
+      "gapWord": "glasses"
+    },
+    {
+      "full": "Could I get some bread?",
+      "gapWord": "some"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "I want ___ chicken sandwich.",
+      "options": [
+        "a",
+        "some",
+        "two"
+      ],
+      "answer": "a",
+      "explanation": "A sandwich is one single item: a."
+    },
+    {
+      "prompt": "Could I have ___ soup?",
+      "options": [
+        "a",
+        "some",
+        "two"
+      ],
+      "answer": "some",
+      "explanation": "Soup is uncountable here, so use some."
+    },
+    {
+      "prompt": "We need three ___ of soup.",
+      "options": [
+        "bowl",
+        "bowls",
+        "a bowl"
+      ],
+      "answer": "bowls",
+      "explanation": "Three bowls: the measure word takes the s, but soup does not."
+    },
+    {
+      "prompt": "Please give me ___ bagels.",
+      "options": [
+        "a",
+        "two",
+        "much"
+      ],
+      "answer": "two",
+      "explanation": "Bagels are countable, so use a number."
+    },
+    {
+      "prompt": "Could you get us three ___ of coffee?",
+      "options": [
+        "cups",
+        "cup",
+        "some"
+      ],
+      "answer": "cups",
+      "explanation": "Three cups of coffee: the measure word takes the s."
+    }
+  ],
+  "speakingPrompts": [
+    "You've finished dinner. Order something for later and ask to pay.",
+    "Order a coffee to go. Use I'd like … please.",
+    "You are full, but your friend wants something sweet. Agree on one order.",
+    "Order two things from a café menu and check the total.",
+    "Ask for the bill politely in two different ways."
+  ]
+}
