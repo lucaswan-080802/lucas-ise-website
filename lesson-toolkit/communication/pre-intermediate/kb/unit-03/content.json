@@ -1,0 +1,180 @@
+{
+ "lesson": {
+  "number": "03",
+  "title": "My New *Wardrobe*: shopping + streetwear",
+  "subtitle": "Buy new clothes at a store, ask about stock, deals and fit, and describe a streetwear look",
+  "teacher": "Lucas Nguyen"
+ },
+ "slides": "slides.html",
+ "slidesTitle": "Classroom lesson",
+ "slidesNote": "The slides from class · use the arrows or keyboard",
+ "practiceTitle": "Practice at home",
+ "activities": [
+  "flashcards",
+  "complete",
+  "unjumble",
+  "quiz",
+  "speaking"
+ ],
+ "settings": {
+  "flashcards": {
+   "mixed": true
+  },
+  "speaking": {
+   "seconds": 60
+  }
+ },
+ "vocab": [
+  {
+   "word": "new arrivals",
+   "meaning_vi": "hàng mới về",
+   "definition_en": "Clothes that just came into the store.",
+   "example": "Can you point me to the new arrivals?"
+  },
+  {
+   "word": "out of my price range",
+   "meaning_vi": "ngoài khả năng chi trả",
+   "definition_en": "Too expensive for you.",
+   "example": "They’re gorgeous! But a little out of my price range."
+  },
+  {
+   "word": "on sale",
+   "meaning_vi": "đang giảm giá",
+   "definition_en": "Sold for a lower price than usual.",
+   "example": "We have a lot of items on sale today."
+  },
+  {
+   "word": "a size up",
+   "meaning_vi": "lớn hơn một cỡ",
+   "definition_en": "The next bigger size.",
+   "example": "I think I need a size up."
+  },
+  {
+   "word": "fitting room",
+   "meaning_vi": "phòng thử đồ",
+   "definition_en": "A small room where you try on clothes.",
+   "example": "It’s room 6 when you’re ready."
+  },
+  {
+   "word": "buy-one-get-one-free",
+   "meaning_vi": "mua một tặng một",
+   "definition_en": "You pay for one item and get a second one free.",
+   "example": "Today they are buy-one-get-one-free."
+  },
+  {
+   "word": "oversized",
+   "meaning_vi": "rộng, quá khổ",
+   "definition_en": "Cut loose and big on purpose.",
+   "example": "An oversized graphic tee."
+  },
+  {
+   "word": "cargo pants",
+   "meaning_vi": "quần túi hộp",
+   "definition_en": "Pants with large side pockets.",
+   "example": "I’d pair cargo pants with sneakers."
+  },
+  {
+   "word": "hoodie",
+   "meaning_vi": "áo hoodie",
+   "definition_en": "A sweatshirt with a hood.",
+   "example": "I’d take a hoodie for the cinema."
+  },
+  {
+   "word": "baggy jeans",
+   "meaning_vi": "quần jeans ống rộng",
+   "definition_en": "Loose denim pants.",
+   "example": "Baggy jeans feel comfortable."
+  },
+  {
+   "word": "sneakers",
+   "meaning_vi": "giày thể thao",
+   "definition_en": "Casual sports shoes.",
+   "example": "You already own sneakers."
+  },
+  {
+   "word": "layer",
+   "meaning_vi": "mặc nhiều lớp",
+   "definition_en": "Wear one piece of clothing on top of another.",
+   "example": "Layer a hoodie over a tee."
+  }
+ ],
+ "sentences": [
+  {
+   "full": "Excuse me. Can you point me to the new arrivals?",
+   "gapWord": "arrivals"
+  },
+  {
+   "full": "They’re gorgeous! But a little out of my price range.",
+   "gapWord": "range"
+  },
+  {
+   "full": "We have a lot of items on sale today for our seasonal clearance.",
+   "gapWord": "sale"
+  },
+  {
+   "full": "I think I need a size up.",
+   "gapWord": "size"
+  },
+  {
+   "full": "Would you like me to open a fitting room for you?",
+   "gapWord": "fitting"
+  },
+  {
+   "full": "Today they are buy-one-get-one-free.",
+   "gapWord": "free"
+  },
+  {
+   "full": "I’d pair a graphic tee with cargo pants and sneakers.",
+   "gapWord": "pair"
+  },
+  {
+   "full": "Could you bring me the black cargo pants in M?",
+   "gapWord": "bring"
+  }
+ ],
+ "questions": [
+  {
+   "prompt": "Madison says “a little out of my price range.” What does she mean?",
+   "options": [
+    "The dresses are too expensive for her.",
+    "She does not like the dresses.",
+    "The dresses are too big."
+   ],
+   "answer": "The dresses are too expensive for her.",
+   "explanation": "Out of my price range = too expensive for me."
+  },
+  {
+   "prompt": "What does “a size up” mean?",
+   "options": [
+    "A smaller size",
+    "The next bigger size",
+    "A sale price"
+   ],
+   "answer": "The next bigger size",
+   "explanation": "If M feels tight, the next size is L."
+  },
+  {
+   "prompt": "Which pants have large side pockets?",
+   "options": [
+    "Baggy jeans",
+    "Cargo pants",
+    "Straight jeans"
+   ],
+   "answer": "Cargo pants",
+   "explanation": "Cargo pants have large side pockets."
+  },
+  {
+   "prompt": "Can a new arrival be full price?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "answer": "Yes",
+   "explanation": "New stock is often not on sale."
+  }
+ ],
+ "speakingPrompts": [
+  "You like a hoodie, but it’s expensive and the sleeves feel tight. What do you say?",
+  "Describe a streetwear outfit, what it costs and one thing you’d change about the fit."
+ ]
+}

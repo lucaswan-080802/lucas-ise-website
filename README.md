@@ -85,6 +85,7 @@ How to add lessons, the `content.json` format, keyboard keys and settings are in
 | T1 · Maps and processes | IELTS › Bloom › Writing |
 | S1 · Gifts and living spaces | IELTS › Bloom › Speaking |
 
+| [`Unit 03 - My New Wardrobe/`](<Unit 03 - My New Wardrobe/>) | Class deck for Pre-intermediate · KB Unit 03 (My New Wardrobe pp. 22–27; one learner, 60 min, 29 slides): Madison's p. 23 dialogue word for word, phrase practice, a streetwear style lab with outfit drawings, fitting-room role play and a 800,000₫ pop-up shop. Edit `_build/deck.html`, then rebuild. Notes: N. Sources: `CREDITS.md`. |
 ## Put it online
 
 **GitHub Pages** (free, updates on every push):

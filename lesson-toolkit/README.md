@@ -44,6 +44,7 @@ Lessons today:
 `communication/pre-intermediate/kb/lesson-05` (You look tired),
 `communication/pre-intermediate/kb/lesson-15` (Holiday plans),
 `communication/pre-intermediate/kb/lesson-16` (Shall we have some dessert?),
+`communication/pre-intermediate/kb/unit-03` (My New Wardrobe: shopping for clothes + streetwear),
 `communication/intermediate/kb/lesson-01` (Introducing people),
 `communication/intermediate/kb/lesson-02` (What should we do?),
 `communication/intermediate/kb/lesson-12` (Calling in sick),

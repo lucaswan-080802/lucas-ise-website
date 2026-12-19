@@ -241,6 +241,12 @@
         "number": "16",
         "title": "Shall we have some dessert?",
         "subtitle": "Order more food, use quantities and ask for the bill"
+      },
+      {
+        "folder": "unit-03",
+        "number": "03",
+        "title": "My New Wardrobe: shopping for clothes + streetwear",
+        "subtitle": "Buy new clothes at a store, ask about stock, deals and fit, and describe a streetwear look"
       }
     ],
     "communication/elementary/kb": [
