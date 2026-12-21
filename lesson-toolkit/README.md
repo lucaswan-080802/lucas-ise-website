@@ -33,6 +33,7 @@ counts come from `catalog.json`. To change the colour around the page, edit `--s
 Lessons today:
 `communication/elementary/pronunciation/sheep-or-ship` (Sheep or ship?),
 `communication/elementary/pronunciation/p-and-b` (Pen or Ben?),
+`communication/elementary/pronunciation/r-and-l` (Right or Light?),
 `communication/elementary/vocabulary-workshop/lesson-08` (Taking public transport),
 `communication/elementary/vocabulary-workshop/lesson-17` (Family & friends),
 `communication/pre-intermediate/vocabulary-workshop/lesson-09` (Special events),

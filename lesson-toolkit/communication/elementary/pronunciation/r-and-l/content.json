@@ -1,0 +1,185 @@
+{
+  "lesson": {
+    "number": "U5",
+    "title": "*Right* or Light?",
+    "subtitle": "/r/ and /l/: hear and say the two sounds",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or swipe",
+  "practiceTitle": "Practise at home",
+  "activities": [
+    "flashcards",
+    "quiz",
+    "unjumble",
+    "complete"
+  ],
+  "vocab": [
+    {
+      "word": "right",
+      "meaning_vi": "bên phải",
+      "definition_en": "The side of your right hand.",
+      "example": "Turn right."
+    },
+    {
+      "word": "left",
+      "meaning_vi": "bên trái",
+      "definition_en": "The other side from right.",
+      "example": "Turn left at the lobby."
+    },
+    {
+      "word": "light",
+      "meaning_vi": "đèn",
+      "definition_en": "A thing that helps you see.",
+      "example": "Turn on the light."
+    },
+    {
+      "word": "road",
+      "meaning_vi": "con đường",
+      "definition_en": "Cars drive on it.",
+      "example": "The road is long."
+    },
+    {
+      "word": "lock",
+      "meaning_vi": "khoá",
+      "definition_en": "To close with a key.",
+      "example": "Lock the door, please."
+    },
+    {
+      "word": "glass",
+      "meaning_vi": "cái ly",
+      "definition_en": "You drink from it.",
+      "example": "A glass of water, please."
+    },
+    {
+      "word": "grass",
+      "meaning_vi": "cỏ",
+      "definition_en": "Green plants on the ground.",
+      "example": "Sit on the grass."
+    },
+    {
+      "word": "lobby",
+      "meaning_vi": "sảnh",
+      "definition_en": "The room at the front of a building.",
+      "example": "Turn left at the lobby."
+    },
+    {
+      "word": "lift",
+      "meaning_vi": "thang máy",
+      "definition_en": "It takes you up and down.",
+      "example": "Where’s the lift?"
+    },
+    {
+      "word": "lake",
+      "meaning_vi": "hồ",
+      "definition_en": "A big area of water.",
+      "example": "Let’s meet at the lake."
+    },
+    {
+      "word": "bridge",
+      "meaning_vi": "cây cầu",
+      "definition_en": "You walk over water on it.",
+      "example": "The bridge is red."
+    },
+    {
+      "word": "gate",
+      "meaning_vi": "cổng",
+      "definition_en": "A door in a fence.",
+      "example": "Turn right at the gate."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "Turn left at the lobby.",
+      "gapWord": "left"
+    },
+    {
+      "full": "The room is on the right.",
+      "gapWord": "right"
+    },
+    {
+      "full": "I like rock music.",
+      "gapWord": "rock"
+    },
+    {
+      "full": "Lock the door, please.",
+      "gapWord": "Lock"
+    },
+    {
+      "full": "Sit on the grass.",
+      "gapWord": "grass"
+    },
+    {
+      "full": "Let’s meet at the lake.",
+      "gapWord": "lake"
+    },
+    {
+      "full": "Turn right at the gate.",
+      "gapWord": "gate"
+    },
+    {
+      "full": "A glass of water, please.",
+      "gapWord": "glass"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "For /l/, what does your tongue tip do?",
+      "options": [
+        "It touches behind your top teeth.",
+        "It does not touch.",
+        "It goes between your teeth."
+      ],
+      "answer": 0,
+      "explanation": "/l/: touch the tongue tip just behind your top teeth."
+    },
+    {
+      "prompt": "For /r/, does your tongue touch the top of your mouth?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": 1,
+      "explanation": "/r/: pull the tongue back a little. Do not touch."
+    },
+    {
+      "prompt": "Which word starts with /r/?",
+      "options": [
+        "lake",
+        "lobby",
+        "room"
+      ],
+      "answer": 2,
+      "explanation": "room starts with /r/."
+    },
+    {
+      "prompt": "Which word starts with /l/?",
+      "options": [
+        "road",
+        "left",
+        "right"
+      ],
+      "answer": 1,
+      "explanation": "left starts with /l/."
+    },
+    {
+      "prompt": "Sit on the ___.",
+      "options": [
+        "glass",
+        "grass"
+      ],
+      "answer": 1,
+      "explanation": "Sit on the grass."
+    },
+    {
+      "prompt": "Turn on the ___.",
+      "options": [
+        "right",
+        "light"
+      ],
+      "answer": 1,
+      "explanation": "Turn on the light."
+    }
+  ]
+}
