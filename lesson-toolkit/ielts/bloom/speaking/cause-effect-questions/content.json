@@ -1,0 +1,201 @@
+{
+  "lesson": {
+    "number": "U13–14",
+    "title": "Cause–*effect* questions",
+    "subtitle": "Part 3: explain what happens between a cause and its effect · food and volunteering",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "72 slides · arrow keys · F for full screen",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "quiz",
+    "complete",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "speaking": {
+      "seconds": 50
+    }
+  },
+  "vocab": [
+    {
+      "word": "fall back on a familiar recipe",
+      "meaning_vi": "quay về món quen thuộc",
+      "definition_en": "Cook something you already know well when you need an easy option.",
+      "example": "On busy days I fall back on a familiar recipe."
+    },
+    {
+      "word": "judge by texture",
+      "meaning_vi": "đánh giá bằng độ mềm, độ dẻo",
+      "definition_en": "Decide if something is ready by how it feels.",
+      "example": "Experienced cooks judge dough by texture."
+    },
+    {
+      "word": "perishable ingredients",
+      "meaning_vi": "nguyên liệu dễ hỏng",
+      "definition_en": "Foods that go bad quickly.",
+      "example": "Perishable ingredients need to be used first."
+    },
+    {
+      "word": "use up leftovers",
+      "meaning_vi": "tận dụng đồ ăn còn thừa",
+      "definition_en": "Cook with food left from an earlier meal so none is wasted.",
+      "example": "Fried rice is a good way to use up leftovers."
+    },
+    {
+      "word": "a distinctive flavour",
+      "meaning_vi": "hương vị đặc trưng",
+      "definition_en": "A taste that is easy to recognise and different from others.",
+      "example": "The sauce gives the dish a distinctive flavour."
+    },
+    {
+      "word": "know what to expect",
+      "meaning_vi": "biết trước sẽ làm gì",
+      "definition_en": "Understand what will happen before you start.",
+      "example": "A clear role helps volunteers know what to expect."
+    },
+    {
+      "word": "make a short-term commitment",
+      "meaning_vi": "cam kết ngắn hạn",
+      "definition_en": "Promise to help for a limited time.",
+      "example": "A one-hour shift makes it easier to make a short-term commitment."
+    },
+    {
+      "word": "take ownership of a project",
+      "meaning_vi": "coi dự án là việc của mình",
+      "definition_en": "Feel that the project is yours and look after it.",
+      "example": "Giving people a voice helps them take ownership of a project."
+    },
+    {
+      "word": "agree on priorities",
+      "meaning_vi": "thống nhất việc nào làm trước",
+      "definition_en": "Decide together what matters most and comes first.",
+      "example": "The team needs to agree on priorities."
+    },
+    {
+      "word": "behind-the-scenes work",
+      "meaning_vi": "công việc hậu trường",
+      "definition_en": "Necessary work that the public does not see.",
+      "example": "Behind-the-scenes work often receives little recognition."
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which is a real explanation of why people cook less?",
+      "options": [
+        "They cook less because they don’t cook as much.",
+        "The last person gets home at nine, so there is less reason to cook one meal from scratch.",
+        "People cook less because people cook less."
+      ],
+      "answer": "The last person gets home at nine, so there is less reason to cook one meal from scratch.",
+      "explanation": "It says what actually changes at dinner time."
+    },
+    {
+      "prompt": "A stir-fry is not good two hours later. What is this in the chain?",
+      "options": [
+        "The immediate problem",
+        "A long-term effect",
+        "A limit on the claim"
+      ],
+      "answer": "The immediate problem",
+      "explanation": "It is the first practical difficulty."
+    },
+    {
+      "prompt": "After a while the family keeps reheating recipes for weekdays. What is this?",
+      "options": [
+        "The first cause",
+        "A later effect",
+        "A new question"
+      ],
+      "answer": "A later effect",
+      "explanation": "It happens over time."
+    },
+    {
+      "prompt": "Would shorter shifts help someone who never heard about the event?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": "No",
+      "explanation": "The invitation solves awareness; the short shift solves time."
+    },
+    {
+      "prompt": "Some volunteers knew the times a month early and still missed the event. What should you do?",
+      "options": [
+        "Keep the same explanation for everyone",
+        "Qualify it and ask another question",
+        "Say nobody was interested"
+      ],
+      "answer": "Qualify it and ask another question",
+      "explanation": "Part of the first explanation can still fit some people."
+    },
+    {
+      "prompt": "Which phrase limits a claim?",
+      "options": [
+        "This tends to happen when …",
+        "Taken together, …",
+        "Once this happens, …"
+      ],
+      "answer": "This tends to happen when …",
+      "explanation": "It shows the effect is not certain."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "When I get home late, I fall back on a familiar recipe.",
+      "gapWord": "fall back on a familiar recipe"
+    },
+    {
+      "full": "My aunt taught me to judge by texture by letting me feel the dough.",
+      "gapWord": "judge by texture"
+    },
+    {
+      "full": "We plan the first two dinners around perishable ingredients, such as fresh fish.",
+      "gapWord": "perishable ingredients"
+    },
+    {
+      "full": "I turn yesterday’s rice and vegetables into fried rice to use up leftovers.",
+      "gapWord": "use up leftovers"
+    },
+    {
+      "full": "The smoked chillies give the soup a distinctive flavour.",
+      "gapWord": "a distinctive flavour"
+    },
+    {
+      "full": "A friend describes a typical shift, so I know what to expect.",
+      "gapWord": "expect"
+    },
+    {
+      "full": "I can make a short-term commitment even if I cannot help every week.",
+      "gapWord": "commitment"
+    },
+    {
+      "full": "Volunteers who design the garden tend to take ownership of the project.",
+      "gapWord": "ownership"
+    },
+    {
+      "full": "The helpers need to agree on priorities.",
+      "gapWord": "priorities"
+    },
+    {
+      "full": "Few people noticed the behind-the-scenes work of booking vans.",
+      "gapWord": "scenes"
+    }
+  ],
+  "speakingPrompts": [
+    "Why do some people cook the same few meals every week?",
+    "How can planning meals in advance affect the amount of food people waste?",
+    "What makes people more willing to try an unfamiliar food?",
+    "Why might a dish remain popular even when its original ingredients are hard to find?",
+    "Why do some volunteers return regularly after their first event?",
+    "Why can adding more volunteers sometimes slow a project down?",
+    "Why can a small, clearly defined task attract more helpers than an open invitation?",
+    "How can a community project keep going after its original organiser leaves?"
+  ]
+}

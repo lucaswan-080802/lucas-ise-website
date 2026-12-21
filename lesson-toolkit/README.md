@@ -63,6 +63,7 @@ Lessons today:
 `communication/intermediate/vocabulary-workshop/critical-thinking-01` (Generalist or specialist?),
 `communication/intermediate/vocabulary-workshop/critical-thinking-03` (Money as a tool, not a goal),
 `ielts/bloom/speaking/prediction-future-questions` (Prediction & future questions),
+`ielts/bloom/speaking/cause-effect-questions` (Cause–effect questions),
 `ielts/boost/reading/zone-01` (The Entrance Gate),
 `ielts/boost/reading/zone-06` (Writer's opinion & inference),
 `ielts/boost/reading/zone-07` (The Fragments Zone),
