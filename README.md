@@ -89,6 +89,7 @@ How to add lessons, the `content.json` format, keyboard keys and settings are in
 | S1 · Gifts and living spaces | IELTS › Bloom › Speaking |
 
 | [`Unit 03 - My New Wardrobe/`](<Unit 03 - My New Wardrobe/>) | Class deck for Intermediate · KB Unit 03 (My New Wardrobe pp. 22–27; one learner, 60 min, 29 slides): Madison's p. 23 dialogue word for word, phrase practice, a streetwear style lab with outfit drawings, fitting-room role play and a 800,000₫ pop-up shop. Edit `_build/deck.html`, then rebuild. Notes: N. Sources: `CREDITS.md`. |
+| [`Lesson 18 - Work and Study/`](<Lesson 18 - Work and Study/>) | IELTS Speaking deck for Lesson 18 (ISE pp.103–108, B1–B2, target 5.5–6.5, 120 min, 56 slides): ten work and study phrases, sound lab, work + prepositions, Part 1–3 teacher-written models behind reveals. Hub copy: `lesson-toolkit/ielts/build/speaking/lesson-18/`. Source `_build/deck.html`. |
 ## Put it online
 
 **GitHub Pages** (free, updates on every push):
