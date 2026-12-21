@@ -1,0 +1,233 @@
+{
+  "lesson": {
+    "number": "PH",
+    "title": "Phone *conversations*",
+    "subtitle": "Start a call, handle a problem, agree the next step",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "complete",
+    "unjumble",
+    "quiz"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    }
+  },
+  "vocab": [
+    {
+      "word": "is that …?",
+      "meaning_vi": "Có phải là… không?",
+      "definition_en": "Check who is on the line.",
+      "example": "Is that Joe?"
+    },
+    {
+      "word": "it’s …",
+      "meaning_vi": "Mình là…",
+      "definition_en": "Say who you are.",
+      "example": "It’s Lily."
+    },
+    {
+      "word": "could I speak to …, please?",
+      "meaning_vi": "Cho tôi gặp… được không?",
+      "definition_en": "Politely ask for a person.",
+      "example": "Could I speak to Ms Lee, please?"
+    },
+    {
+      "word": "who’s calling, please?",
+      "meaning_vi": "Xin hỏi ai gọi?",
+      "definition_en": "Ask for the caller’s name.",
+      "example": "Who’s calling, please?"
+    },
+    {
+      "word": "put someone through",
+      "meaning_vi": "chuyển máy cho ai",
+      "definition_en": "Connect a caller to another person.",
+      "example": "I’m putting you through."
+    },
+    {
+      "word": "speaking",
+      "meaning_vi": "tôi đây",
+      "definition_en": "Yes, that’s me.",
+      "example": "“Ms Lee?” “Speaking.”"
+    },
+    {
+      "word": "hold the line",
+      "meaning_vi": "giữ máy",
+      "definition_en": "Stay connected and wait.",
+      "example": "Please hold the line."
+    },
+    {
+      "word": "hang up",
+      "meaning_vi": "cúp máy",
+      "definition_en": "End the call.",
+      "example": "Don’t hang up yet."
+    },
+    {
+      "word": "give someone a ring",
+      "meaning_vi": "gọi điện cho ai",
+      "definition_en": "Phone someone.",
+      "example": "I’ll give you a ring tonight."
+    },
+    {
+      "word": "be on the phone",
+      "meaning_vi": "đang nói chuyện điện thoại",
+      "definition_en": "Be using the phone now.",
+      "example": "She’s on the phone."
+    },
+    {
+      "word": "get through to someone",
+      "meaning_vi": "kết nối được với ai",
+      "definition_en": "Manage to speak to someone by phone.",
+      "example": "I couldn’t get through to Ben."
+    },
+    {
+      "word": "the line is engaged",
+      "meaning_vi": "đường dây đang bận",
+      "definition_en": "Someone is already using that phone line.",
+      "example": "The line was engaged."
+    },
+    {
+      "word": "dial the wrong number",
+      "meaning_vi": "gọi nhầm số",
+      "definition_en": "Phone a number you did not want.",
+      "example": "Sorry, I dialled the wrong number."
+    },
+    {
+      "word": "leave a message",
+      "meaning_vi": "để lại lời nhắn",
+      "definition_en": "Give information for someone who is not available.",
+      "example": "Could I leave a message?"
+    },
+    {
+      "word": "phone someone back",
+      "meaning_vi": "gọi lại cho ai",
+      "definition_en": "Return a phone call.",
+      "example": "Could you phone me back?"
+    },
+    {
+      "word": "miss a call",
+      "meaning_vi": "bỏ lỡ cuộc gọi",
+      "definition_en": "Not answer a call in time.",
+      "example": "Sorry, I missed your call."
+    },
+    {
+      "word": "get cut off",
+      "meaning_vi": "bị ngắt kết nối",
+      "definition_en": "Lose the call suddenly.",
+      "example": "We got cut off earlier."
+    },
+    {
+      "word": "have a poor signal",
+      "meaning_vi": "tín hiệu yếu",
+      "definition_en": "The phone connection is weak.",
+      "example": "I have a poor signal here."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "Could I speak to Ms Lee, please?",
+      "gapWord": "speak"
+    },
+    {
+      "full": "I’m putting you through.",
+      "gapWord": "through"
+    },
+    {
+      "full": "Please hold the line.",
+      "gapWord": "line"
+    },
+    {
+      "full": "Could I leave a message?",
+      "gapWord": "message"
+    },
+    {
+      "full": "Sorry, I dialled the wrong number.",
+      "gapWord": "wrong"
+    },
+    {
+      "full": "Could you phone me back?",
+      "gapWord": "back"
+    },
+    {
+      "full": "We got cut off earlier.",
+      "gapWord": "cut"
+    },
+    {
+      "full": "I have a poor signal here.",
+      "gapWord": "signal"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Hello, ___ Ben?",
+      "options": [
+        "is that",
+        "are you",
+        "is it"
+      ],
+      "answer": "is that",
+      "explanation": "On the phone we say *Is that …?*"
+    },
+    {
+      "prompt": "“Ms Lee?” “___”",
+      "options": [
+        "Speaking.",
+        "Talking.",
+        "I am."
+      ],
+      "answer": "Speaking.",
+      "explanation": "*Speaking* means “Yes, that’s me.”"
+    },
+    {
+      "prompt": "Please ___; I’ll connect you.",
+      "options": [
+        "hold the line",
+        "hang up",
+        "miss a call"
+      ],
+      "answer": "hold the line",
+      "explanation": "*Hold the line* = stay connected."
+    },
+    {
+      "prompt": "I called three times, but I couldn’t ___.",
+      "options": [
+        "get through",
+        "hang up",
+        "cut off"
+      ],
+      "answer": "get through",
+      "explanation": "*Get through* = make contact."
+    },
+    {
+      "prompt": "Could you phone ___ later?",
+      "options": [
+        "me back",
+        "back me",
+        "to me back"
+      ],
+      "answer": "me back",
+      "explanation": "phone + person + *back*"
+    },
+    {
+      "prompt": "I was ___ the phone.",
+      "options": [
+        "on",
+        "in",
+        "at"
+      ],
+      "answer": "on",
+      "explanation": "Be *on* the phone."
+    }
+  ],
+  "speakingPrompts": [
+    "Call a friend. They missed your call. Agree a new time.",
+    "Ask to speak to Ms Linh. She is on the phone. Leave a message."
+  ]
+}

@@ -159,6 +159,12 @@
         "number": "PC",
         "title": "The computer",
         "subtitle": "Computer parts, actions and problems"
+      },
+      {
+        "folder": "phone-conversations",
+        "number": "PH",
+        "title": "Phone conversations",
+        "subtitle": "Start a call, handle a problem, agree the next step"
       }
     ],
     "communication/intermediate/kb": [

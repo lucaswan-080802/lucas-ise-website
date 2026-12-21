@@ -39,6 +39,7 @@ Lessons today:
 `communication/pre-intermediate/vocabulary-workshop/lesson-24` (Books & films),
 `communication/pre-intermediate/vocabulary-workshop/music` (What's your music taste?),
 `communication/pre-intermediate/vocabulary-workshop/newspaper-television` (Newspaper & television),
+`communication/pre-intermediate/vocabulary-workshop/phone-conversations` (Phone conversations),
 `communication/pre-intermediate/kb/lesson-03` (It's a housewarming party!),
 `communication/pre-intermediate/kb/lesson-04` (This is my favorite song!),
 `communication/pre-intermediate/kb/lesson-05` (You look tired),
