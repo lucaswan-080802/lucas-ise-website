@@ -1,0 +1,99 @@
+{
+ "lesson": {
+  "number": "CT",
+  "title": "Is keeping a journal *worth it*?",
+  "subtitle": "Think with Experience → Reflection → Action",
+  "teacher": "Lucas Nguyen"
+ },
+ "slides": "slides.html",
+ "slidesTitle": "Classroom lesson",
+ "slidesNote": "The slides from class · use the arrows or keyboard",
+ "practiceTitle": "Practice at home",
+ "activities": [
+  "flashcards",
+  "matchup",
+  "complete",
+  "speaking"
+ ],
+ "settings": {
+  "flashcards": {
+   "mixed": true
+  },
+  "matchup": {
+   "meaning": "definition_en"
+  },
+  "speaking": {
+   "seconds": 60
+  }
+ },
+ "vocab": [
+  {
+   "word": "journal",
+   "meaning_vi": "nhật ký",
+   "definition_en": "A book where you write about your day and thoughts.",
+   "example": "I write in my journal every night."
+  },
+  {
+   "word": "reflect",
+   "meaning_vi": "suy ngẫm",
+   "definition_en": "To think carefully about something.",
+   "example": "I reflect on my week every Sunday."
+  },
+  {
+   "word": "self-aware",
+   "meaning_vi": "tự nhận thức",
+   "definition_en": "Understanding your own feelings and behaviour.",
+   "example": "Being self-aware helps me control my anger."
+  },
+  {
+   "word": "insight",
+   "meaning_vi": "sự thấu hiểu",
+   "definition_en": "A clear new understanding.",
+   "example": "The book gave me an insight into leadership."
+  },
+  {
+   "word": "progress",
+   "meaning_vi": "sự tiến bộ",
+   "definition_en": "Moving forward and getting better.",
+   "example": "My journal shows my progress in English."
+  },
+  {
+   "word": "mentor",
+   "meaning_vi": "người cố vấn",
+   "definition_en": "An experienced person who advises you.",
+   "example": "My mentor helped me plan my career."
+  }
+ ],
+ "sentences": [
+  {
+   "full": "My mentor is a senior manager in another company.",
+   "gapWord": "mentor"
+  },
+  {
+   "full": "Writing every day helps me see my progress.",
+   "gapWord": "progress"
+  },
+  {
+   "full": "I reflect on what went well every evening.",
+   "gapWord": "reflect"
+  },
+  {
+   "full": "The training gave me an insight into my habits.",
+   "gapWord": "insight"
+  },
+  {
+   "full": "She writes in her journal before bed.",
+   "gapWord": "journal"
+  },
+  {
+   "full": "Being self-aware helps me control my anger.",
+   "gapWord": "self-aware"
+  }
+ ],
+ "speakingPrompts": [
+  "Tell three good things that happened this week, and why they happened.",
+  "Does journaling work for everyone?",
+  "What makes reflection useful, not just a diary?",
+  "How often should people reflect?"
+ ]
+}

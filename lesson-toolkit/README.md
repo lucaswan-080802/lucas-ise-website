@@ -64,6 +64,7 @@ Lessons today:
 `communication/elementary/kb/unit-07` (How was your trip to Florida?),
 `communication/intermediate/vocabulary-workshop/critical-thinking-01` (Generalist or specialist?),
 `communication/intermediate/vocabulary-workshop/critical-thinking-03` (Money as a tool, not a goal),
+`communication/intermediate/vocabulary-workshop/critical-thinking-05` (Is keeping a journal worth it?),
 `ielts/build/speaking/lesson-18` (Work and study),
 `ielts/bloom/speaking/prediction-future-questions` (Prediction & future questions),
 `ielts/bloom/speaking/cause-effect-questions` (Cause–effect questions),
