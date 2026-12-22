@@ -1,0 +1,205 @@
+{
+  "lesson": {
+    "number": "Likes",
+    "title": "Likes, wishes & *weekend* plans",
+    "subtitle": "like doing, would like to do, feel like, go / worth / busy + -ing",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "unjumble",
+    "quiz",
+    "complete",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "speaking": {
+      "seconds": 60,
+      "record": true
+    }
+  },
+  "vocab": [
+    {
+      "word": "love",
+      "meaning_vi": "rất thích",
+      "definition_en": "like very much",
+      "example": "I love walking in the park."
+    },
+    {
+      "word": "hate",
+      "meaning_vi": "ghét",
+      "definition_en": "not like at all",
+      "example": "He hates getting up early."
+    },
+    {
+      "word": "dislike",
+      "meaning_vi": "không thích",
+      "definition_en": "not like",
+      "example": "I dislike waiting."
+    },
+    {
+      "word": "can’t stand",
+      "meaning_vi": "không chịu nổi",
+      "definition_en": "hate",
+      "example": "I can’t stand waiting in queues."
+    },
+    {
+      "word": "queue",
+      "meaning_vi": "hàng người chờ",
+      "definition_en": "a line of waiting people",
+      "example": "I can’t stand waiting in queues."
+    },
+    {
+      "word": "tidy",
+      "meaning_vi": "dọn dẹp",
+      "definition_en": "make a place clean and neat",
+      "example": "She doesn’t like tidying her room."
+    },
+    {
+      "word": "relax",
+      "meaning_vi": "thư giãn",
+      "definition_en": "rest and feel calm",
+      "example": "I want to relax."
+    },
+    {
+      "word": "be keen on",
+      "meaning_vi": "rất thích",
+      "definition_en": "like very much",
+      "example": "I am keen on cycling."
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "I’d like ___ Japan one day.",
+      "options": [
+        "visiting",
+        "to visit",
+        "visit",
+        "visited"
+      ],
+      "answer": 1,
+      "explanation": "would like + to + verb"
+    },
+    {
+      "prompt": "I can’t stand ___ in queues.",
+      "options": [
+        "waiting",
+        "to waiting",
+        "wait",
+        "waited"
+      ],
+      "answer": 0,
+      "explanation": "can’t stand + -ing"
+    },
+    {
+      "prompt": "I feel like ___ a movie.",
+      "options": [
+        "to watch",
+        "watch",
+        "watching",
+        "watched"
+      ],
+      "answer": 2,
+      "explanation": "feel like + -ing"
+    },
+    {
+      "prompt": "The museum is worth ___.",
+      "options": [
+        "to visit",
+        "visiting",
+        "visit",
+        "visits"
+      ],
+      "answer": 1,
+      "explanation": "be worth + -ing"
+    },
+    {
+      "prompt": "I’m busy ___ dinner.",
+      "options": [
+        "prepare",
+        "to prepare",
+        "preparing",
+        "prepared"
+      ],
+      "answer": 2,
+      "explanation": "be busy + -ing"
+    },
+    {
+      "prompt": "Which sentence is correct?",
+      "options": [
+        "I’m knowing the answer.",
+        "I know the answer.",
+        "I knows the answer.",
+        "I am know the answer."
+      ],
+      "answer": 1,
+      "explanation": "know is a state verb here."
+    },
+    {
+      "prompt": "Which sentence talks about now?",
+      "options": [
+        "I like drinking tea.",
+        "I’d like to drink some tea, please.",
+        "He hates getting up early.",
+        "I enjoy cooking."
+      ],
+      "answer": 1,
+      "explanation": "I’d like = I want it now or in the future."
+    },
+    {
+      "prompt": "We go ___ every Sunday.",
+      "options": [
+        "to swim",
+        "swim",
+        "swimming",
+        "swam"
+      ],
+      "answer": 2,
+      "explanation": "go + -ing"
+    }
+  ],
+  "sentences": [
+    {
+      "full": "I love walking in the park.",
+      "gapWord": "walking"
+    },
+    {
+      "full": "Would you like to come to dinner on Friday?",
+      "gapWord": "to"
+    },
+    {
+      "full": "I’d like to drink some tea, please.",
+      "gapWord": "drink"
+    },
+    {
+      "full": "We go swimming every Sunday.",
+      "gapWord": "swimming"
+    },
+    {
+      "full": "This film is worth watching.",
+      "gapWord": "watching"
+    },
+    {
+      "full": "She is busy preparing for the meeting.",
+      "gapWord": "preparing"
+    },
+    {
+      "full": "I feel like watching a movie.",
+      "gapWord": "like"
+    }
+  ],
+  "speakingPrompts": [
+    "What do you *love doing* at the weekend? Give a reason.",
+    "What do you *hate doing* at home? Give a reason.",
+    "Where *would you like to go* on your next holiday?",
+    "What *would you like to learn* in the future?",
+    "Invite a friend: *Would you like to…?* Then say how you feel."
+  ]
+}
