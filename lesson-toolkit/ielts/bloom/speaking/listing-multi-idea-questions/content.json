@@ -1,0 +1,170 @@
+{
+  "lesson": {
+    "number": "U15–16",
+    "title": "Listing & multi-idea *questions*",
+    "subtitle": "Part 3: group ideas by purpose, then move from the big picture to details · team sports and museums",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "54 slides · arrow keys · F for full screen",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "quiz",
+    "complete",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "speaking": {
+      "seconds": 60
+    }
+  },
+  "vocab": [
+    {
+      "word": "take responsibility",
+      "meaning_vi": "nhận trách nhiệm",
+      "definition_en": "Accept ownership of a mistake.",
+      "example": "A captain takes responsibility for a poor decision."
+    },
+    {
+      "word": "a clear role",
+      "meaning_vi": "một vai trò rõ ràng",
+      "definition_en": "A job that is easy to understand.",
+      "example": "A newcomer needs a clear role."
+    },
+    {
+      "word": "time on the ball",
+      "meaning_vi": "thời gian được chạm bóng",
+      "definition_en": "Chances to handle or play the ball.",
+      "example": "Small-sided games give everyone more time on the ball."
+    },
+    {
+      "word": "match conditions",
+      "meaning_vi": "điều kiện giống thi đấu thật",
+      "definition_en": "Situations that are like a real game.",
+      "example": "Practise under match conditions."
+    },
+    {
+      "word": "targeted feedback",
+      "meaning_vi": "nhận xét đúng trọng tâm",
+      "definition_en": "Advice on one specific improvement.",
+      "example": "The coach gives targeted feedback on passing."
+    },
+    {
+      "word": "put an object in context",
+      "meaning_vi": "đặt hiện vật vào bối cảnh",
+      "definition_en": "Explain who used it and why.",
+      "example": "A photo can put a tool in context."
+    },
+    {
+      "word": "document a technique",
+      "meaning_vi": "ghi lại một kỹ thuật",
+      "definition_en": "Record how something was made.",
+      "example": "Film helps to document a technique."
+    },
+    {
+      "word": "condition report",
+      "meaning_vi": "biên bản tình trạng hiện vật",
+      "definition_en": "A record of damage before an object is moved.",
+      "example": "Staff write a condition report before a loan."
+    },
+    {
+      "word": "handling requirements",
+      "meaning_vi": "yêu cầu khi di chuyển hiện vật",
+      "definition_en": "Rules for moving something safely.",
+      "example": "Check the handling requirements first."
+    },
+    {
+      "word": "plain language",
+      "meaning_vi": "ngôn ngữ dễ hiểu",
+      "definition_en": "Wording that is easy to understand.",
+      "example": "Labels should use plain language."
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Why do we give each group a name?",
+      "options": [
+        "To show listeners how the ideas connect.",
+        "To make the answer as long as possible.",
+        "To avoid giving an example."
+      ],
+      "answer": "To show listeners how the ideas connect.",
+      "explanation": "A group name tells the listener what the ideas have in common."
+    },
+    {
+      "prompt": "Which answer develops an idea instead of only listing it?",
+      "options": [
+        "A coach should be patient and friendly.",
+        "A coach can design a drill for a defender who is often out of position.",
+        "A coach needs many good qualities."
+      ],
+      "answer": "A coach can design a drill for a defender who is often out of position.",
+      "explanation": "It says what the person does and why."
+    },
+    {
+      "prompt": "What comes first in a big picture to details answer?",
+      "options": [
+        "A small detail",
+        "The overall aim",
+        "A second example"
+      ],
+      "answer": "The overall aim",
+      "explanation": "Start with the purpose, then the two branches and their details."
+    },
+    {
+      "prompt": "Visitors can get in easily but cannot follow the labels. What should change?",
+      "options": [
+        "Add a ramp",
+        "Use clearer captions and examples",
+        "Open later in the evening"
+      ],
+      "answer": "Use clearer captions and examples",
+      "explanation": "Answer the barrier the follow-up gives you."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "A captain takes responsibility for a poor decision.",
+      "gapWord": "responsibility"
+    },
+    {
+      "full": "A newcomer needs a clear role.",
+      "gapWord": "role"
+    },
+    {
+      "full": "Practise under match conditions.",
+      "gapWord": "conditions"
+    },
+    {
+      "full": "The coach gives targeted feedback on passing.",
+      "gapWord": "feedback"
+    },
+    {
+      "full": "A photo can put a tool in context.",
+      "gapWord": "context"
+    },
+    {
+      "full": "Film helps to document a technique.",
+      "gapWord": "technique"
+    },
+    {
+      "full": "Staff write a condition report before a loan.",
+      "gapWord": "report"
+    },
+    {
+      "full": "Labels should use plain language.",
+      "gapWord": "language"
+    }
+  ],
+  "speakingPrompts": [
+    "What makes a team successful?",
+    "What makes a good school leader?",
+    "What can a city do to preserve its local identity?",
+    "What should a city do to make public libraries more useful?"
+  ]
+}

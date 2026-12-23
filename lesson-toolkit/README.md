@@ -69,6 +69,7 @@ Lessons today:
 `ielts/build/speaking/lesson-18` (Work and study),
 `ielts/bloom/speaking/prediction-future-questions` (Prediction & future questions),
 `ielts/bloom/speaking/cause-effect-questions` (Cause–effect questions),
+`ielts/bloom/speaking/listing-multi-idea-questions` (Listing & multi-idea questions),
 `ielts/boost/reading/zone-01` (The Entrance Gate),
 `ielts/boost/reading/zone-06` (Writer's opinion & inference),
 `ielts/boost/reading/zone-07` (The Fragments Zone),
