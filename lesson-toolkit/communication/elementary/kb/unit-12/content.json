@@ -1,0 +1,187 @@
+{
+ "lesson": {
+  "number": "U12",
+  "title": "It is *fantastic.*",
+  "subtitle": "Describe personalities and talk about your feelings",
+  "teacher": "Lucas Nguyen"
+ },
+ "slides": "slides.html",
+ "slidesTitle": "Classroom lesson",
+ "slidesNote": "The slides from class · use the arrows or keyboard",
+ "practiceTitle": "Practice at home",
+ "activities": [
+  "flashcards",
+  "matchup",
+  "quiz",
+  "unjumble",
+  "complete",
+  "speaking"
+ ],
+ "settings": {
+  "flashcards": {
+   "mixed": true
+  },
+  "matchup": {
+   "meaning": "definition_en"
+  },
+  "speaking": {
+   "seconds": 45,
+   "record": true
+  }
+ },
+ "vocab": [
+  {
+   "word": "friendly",
+   "meaning_vi": "thân thiện",
+   "definition_en": "kind and welcoming",
+   "example": "My teammate is friendly."
+  },
+  {
+   "word": "shy",
+   "meaning_vi": "nhút nhát",
+   "definition_en": "nervous with new people",
+   "example": "She is shy."
+  },
+  {
+   "word": "quiet",
+   "meaning_vi": "ít nói",
+   "definition_en": "doesn't talk much",
+   "example": "He is quiet."
+  },
+  {
+   "word": "outgoing",
+   "meaning_vi": "cởi mở",
+   "definition_en": "enjoys meeting people",
+   "example": "My friend is outgoing."
+  },
+  {
+   "word": "talkative",
+   "meaning_vi": "hay nói",
+   "definition_en": "talks a lot",
+   "example": "They are talkative."
+  },
+  {
+   "word": "patient",
+   "meaning_vi": "kiên nhẫn",
+   "definition_en": "can wait calmly",
+   "example": "My teacher is patient."
+  },
+  {
+   "word": "easygoing",
+   "meaning_vi": "dễ tính",
+   "definition_en": "relaxed; not easily upset",
+   "example": "I am easygoing."
+  },
+  {
+   "word": "strict",
+   "meaning_vi": "nghiêm khắc",
+   "definition_en": "expects rules to be followed",
+   "example": "Our teacher is strict."
+  }
+ ],
+ "questions": [
+  {
+   "prompt": "The movie is ___.",
+   "options": [
+    "bored",
+    "boring"
+   ],
+   "answer": 1,
+   "explanation": "The movie causes the feeling."
+  },
+  {
+   "prompt": "I am ___ about my first day.",
+   "options": [
+    "excited",
+    "exciting"
+   ],
+   "answer": 0,
+   "explanation": "This is how I feel."
+  },
+  {
+   "prompt": "The game is ___.",
+   "options": [
+    "excited",
+    "exciting"
+   ],
+   "answer": 1
+  },
+  {
+   "prompt": "She is ___ after yoga.",
+   "options": [
+    "relaxed",
+    "relaxing"
+   ],
+   "answer": 0
+  },
+  {
+   "prompt": "My new job is ___.",
+   "options": [
+    "tired",
+    "tiring"
+   ],
+   "answer": 1
+  },
+  {
+   "prompt": "I am ___ in English.",
+   "options": [
+    "interested",
+    "interesting"
+   ],
+   "answer": 0
+  },
+  {
+   "prompt": "Alex waits calmly for a late bus. Alex is ___.",
+   "options": [
+    "patient",
+    "talkative",
+    "shy",
+    "strict"
+   ],
+   "answer": 0
+  },
+  {
+   "prompt": "You want to know about your friend's personality. You ask:",
+   "options": [
+    "What does your friend like?",
+    "What is your friend like?",
+    "How is your friend?",
+    "Who is your friend?"
+   ],
+   "answer": 1,
+   "explanation": "What is … like? asks for a description."
+  }
+ ],
+ "sentences": [
+  {
+   "full": "What is your friend like?",
+   "gapWord": "like"
+  },
+  {
+   "full": "He is very friendly.",
+   "gapWord": "friendly"
+  },
+  {
+   "full": "My job is tiring.",
+   "gapWord": "tiring"
+  },
+  {
+   "full": "The lesson is interesting.",
+   "gapWord": "interesting"
+  },
+  {
+   "full": "They are interested.",
+   "gapWord": "interested"
+  },
+  {
+   "full": "Classical music is relaxing.",
+   "gapWord": "relaxing"
+  }
+ ],
+ "speakingPrompts": [
+  "How is your new *English class*? What is it like?",
+  "What about your *classmates*? Are they friendly?",
+  "What kind of person are you? Are you *outgoing* or *shy*?",
+  "Who is your *best friend*? What is he or she like?"
+ ]
+}

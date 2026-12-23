@@ -63,6 +63,8 @@ Lessons today:
 `communication/intermediate/grammar-workshop/opinion-paragraphs-03` (Opinion paragraphs 3: Free university for all?),
 `communication/elementary/kb/unit-01` (Spell it right!),
 `communication/elementary/kb/unit-07` (How was your trip to Florida?),
+`communication/elementary/kb/unit-12` (It is fantastic.),
+`communication/elementary/kb/lesson-06` (I'm running late),
 `communication/intermediate/vocabulary-workshop/critical-thinking-01` (Generalist or specialist?),
 `communication/intermediate/vocabulary-workshop/critical-thinking-03` (Money as a tool, not a goal),
 `communication/intermediate/vocabulary-workshop/critical-thinking-05` (Is keeping a journal worth it?),

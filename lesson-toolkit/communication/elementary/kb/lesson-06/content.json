@@ -1,0 +1,44 @@
+{
+  "lesson": { "number": "L06", "title": "I'm running *late*", "subtitle": "Tell the time and make a plan to be on time", "teacher": "Lucas Nguyen" },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "matchup", "quiz", "unjumble", "complete", "speaking"],
+  "settings": { "flashcards": { "mixed": true }, "matchup": { "meaning": "definition_en" }, "speaking": { "seconds": 60, "record": true } },
+  "vocab": [
+    { "word": "early", "meaning_vi": "sớm", "definition_en": "Before the planned time.", "example": "I set my alarm extra early." },
+    { "word": "late", "meaning_vi": "trễ, muộn", "definition_en": "After the planned time.", "example": "I'm worried I'll be late for work." },
+    { "word": "on time", "meaning_vi": "đúng giờ", "definition_en": "At the planned time.", "example": "The class starts on time." },
+    { "word": "quickly", "meaning_vi": "nhanh chóng", "definition_en": "In a short time; not slowly.", "example": "Let's walk quickly." },
+    { "word": "punctual", "meaning_vi": "đúng giờ (tính cách)", "definition_en": "Usually on time.", "example": "Anna is a punctual person." },
+    { "word": "run late", "meaning_vi": "bị trễ", "definition_en": "To be behind schedule.", "example": "Sorry, I'm running late." },
+    { "word": "set an alarm", "meaning_vi": "đặt báo thức", "definition_en": "To make a clock ring at a time.", "example": "I think you should set your alarm extra early." },
+    { "word": "appointment", "meaning_vi": "cuộc hẹn", "definition_en": "A planned meeting at a time.", "example": "What time is your dentist appointment?" },
+    { "word": "around", "meaning_vi": "khoảng", "definition_en": "About; not exactly.", "example": "I'll arrive around 6:50." },
+    { "word": "a quarter", "meaning_vi": "15 phút (một phần tư giờ)", "definition_en": "Fifteen minutes.", "example": "It's a quarter past seven." }
+  ],
+  "questions": [
+    { "prompt": "7:45 is...", "options": ["a quarter to seven", "a quarter to eight", "a quarter past seven", "half past seven"], "answer": 1, "explanation": "15 minutes before the next hour: eight." },
+    { "prompt": "7:05 is...", "options": ["five to seven", "seven fifty", "five past seven", "half past seven"], "answer": 2, "explanation": "Five minutes after seven." },
+    { "prompt": "Choose the correct sentence.", "options": ["I wake up at the morning.", "I wake up in the morning.", "I wake up on the morning.", "I wake up in the night morning."], "answer": 1, "explanation": "in the morning" },
+    { "prompt": "The class starts at 7. You need to arrive no later than 7. You say:", "options": ["I need to arrive by 7.", "I need to arrive around 7.", "I need to arrive for 7 minutes.", "I need to arrive in 7."], "answer": 0, "explanation": "by = no later than" },
+    { "prompt": "Appointment at 9:00. You arrive at 9:15. You are...", "options": ["early", "on time", "late", "punctual"], "answer": 2 },
+    { "prompt": "Appointment 3 p.m., travel 20 minutes, arrive 10 minutes early. Leave at...", "options": ["2:30 p.m.", "2:50 p.m.", "2:40 p.m.", "3:30 p.m."], "answer": 0, "explanation": "3:00 minus 10 minutes minus 20 minutes." }
+  ],
+  "sentences": [
+    { "full": "What time is the appointment?", "gapWord": "time" },
+    { "full": "I think it will take 30 minutes.", "gapWord": "take" },
+    { "full": "I'm worried I'll be late for work.", "gapWord": "for" },
+    { "full": "You should set your alarm early.", "gapWord": "set" },
+    { "full": "Let's leave at a quarter to nine.", "gapWord": "leave" },
+    { "full": "What time should we leave?", "gapWord": "should" }
+  ],
+  "speakingPrompts": [
+    "*What time* do you wake up, eat lunch and go to sleep?",
+    "Are you good at being *on time*? What do you do to stay on time?",
+    "Your appointment is at *8:00 a.m.* and travel takes 30 minutes. When will you leave?",
+    "You are *running late*. Send a short message to your friend.",
+    "Ask about a friend's *appointment*: the time and how long it will take."
+  ]
+}
