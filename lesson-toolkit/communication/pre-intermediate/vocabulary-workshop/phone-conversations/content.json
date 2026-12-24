@@ -1,8 +1,8 @@
 {
   "lesson": {
     "number": "PH",
-    "title": "Phone *conversations*",
-    "subtitle": "Start a call, handle a problem, agree the next step",
+    "title": "Calls and *email*",
+    "subtitle": "Phone calls, abbreviations and work email",
     "teacher": "Lucas Nguyen"
   },
   "slides": "slides.html",
@@ -22,82 +22,16 @@
   },
   "vocab": [
     {
-      "word": "is that …?",
-      "meaning_vi": "Có phải là… không?",
-      "definition_en": "Check who is on the line.",
-      "example": "Is that Joe?"
-    },
-    {
-      "word": "it’s …",
-      "meaning_vi": "Mình là…",
-      "definition_en": "Say who you are.",
-      "example": "It’s Lily."
-    },
-    {
       "word": "could I speak to …, please?",
       "meaning_vi": "Cho tôi gặp… được không?",
       "definition_en": "Politely ask for a person.",
       "example": "Could I speak to Ms Lee, please?"
     },
     {
-      "word": "who’s calling, please?",
-      "meaning_vi": "Xin hỏi ai gọi?",
-      "definition_en": "Ask for the caller’s name.",
-      "example": "Who’s calling, please?"
-    },
-    {
-      "word": "put someone through",
-      "meaning_vi": "chuyển máy cho ai",
-      "definition_en": "Connect a caller to another person.",
-      "example": "I’m putting you through."
-    },
-    {
-      "word": "speaking",
-      "meaning_vi": "tôi đây",
-      "definition_en": "Yes, that’s me.",
-      "example": "“Ms Lee?” “Speaking.”"
-    },
-    {
-      "word": "hold the line",
-      "meaning_vi": "giữ máy",
-      "definition_en": "Stay connected and wait.",
-      "example": "Please hold the line."
-    },
-    {
-      "word": "hang up",
-      "meaning_vi": "cúp máy",
-      "definition_en": "End the call.",
-      "example": "Don’t hang up yet."
-    },
-    {
-      "word": "give someone a ring",
-      "meaning_vi": "gọi điện cho ai",
-      "definition_en": "Phone someone.",
-      "example": "I’ll give you a ring tonight."
-    },
-    {
-      "word": "be on the phone",
-      "meaning_vi": "đang nói chuyện điện thoại",
-      "definition_en": "Be using the phone now.",
-      "example": "She’s on the phone."
-    },
-    {
       "word": "get through to someone",
       "meaning_vi": "kết nối được với ai",
       "definition_en": "Manage to speak to someone by phone.",
       "example": "I couldn’t get through to Ben."
-    },
-    {
-      "word": "the line is engaged",
-      "meaning_vi": "đường dây đang bận",
-      "definition_en": "Someone is already using that phone line.",
-      "example": "The line was engaged."
-    },
-    {
-      "word": "dial the wrong number",
-      "meaning_vi": "gọi nhầm số",
-      "definition_en": "Phone a number you did not want.",
-      "example": "Sorry, I dialled the wrong number."
     },
     {
       "word": "leave a message",
@@ -124,10 +58,82 @@
       "example": "We got cut off earlier."
     },
     {
-      "word": "have a poor signal",
-      "meaning_vi": "tín hiệu yếu",
-      "definition_en": "The phone connection is weak.",
-      "example": "I have a poor signal here."
+      "word": "inbox",
+      "meaning_vi": "hộp thư đến",
+      "definition_en": "Where new emails arrive.",
+      "example": "I have 50 emails in my inbox."
+    },
+    {
+      "word": "subject line",
+      "meaning_vi": "dòng tiêu đề",
+      "definition_en": "The short title of an email.",
+      "example": "Write a clear subject line."
+    },
+    {
+      "word": "attachment",
+      "meaning_vi": "tệp đính kèm",
+      "definition_en": "A file you send with an email.",
+      "example": "Did you get the attachment?"
+    },
+    {
+      "word": "cc",
+      "meaning_vi": "đồng gửi",
+      "definition_en": "Send a copy that everyone can see.",
+      "example": "I’ve cc’d my manager."
+    },
+    {
+      "word": "bcc",
+      "meaning_vi": "đồng gửi ẩn danh",
+      "definition_en": "Send a hidden copy.",
+      "example": "Use bcc for a long list of customers."
+    },
+    {
+      "word": "reply all",
+      "meaning_vi": "trả lời tất cả",
+      "definition_en": "Answer the sender and everyone else.",
+      "example": "Don’t reply all just to say thanks."
+    },
+    {
+      "word": "forward",
+      "meaning_vi": "chuyển tiếp",
+      "definition_en": "Send an email you received to another person.",
+      "example": "Can you forward me that email?"
+    },
+    {
+      "word": "draft",
+      "meaning_vi": "bản nháp",
+      "definition_en": "An email you have not sent yet.",
+      "example": "It’s still in my drafts."
+    },
+    {
+      "word": "spam",
+      "meaning_vi": "thư rác",
+      "definition_en": "Email you don’t want, usually adverts.",
+      "example": "Check your spam folder."
+    },
+    {
+      "word": "trash",
+      "meaning_vi": "thùng rác",
+      "definition_en": "The folder for emails you threw away.",
+      "example": "I found it in the trash."
+    },
+    {
+      "word": "ASAP",
+      "meaning_vi": "càng sớm càng tốt",
+      "definition_en": "as soon as possible",
+      "example": "Please reply ASAP."
+    },
+    {
+      "word": "FYI",
+      "meaning_vi": "để bạn biết",
+      "definition_en": "for your information",
+      "example": "FYI, the meeting is at 4."
+    },
+    {
+      "word": "EOD",
+      "meaning_vi": "cuối ngày làm việc",
+      "definition_en": "end of day",
+      "example": "Please send it by EOD."
     }
   ],
   "sentences": [
@@ -136,32 +142,32 @@
       "gapWord": "speak"
     },
     {
-      "full": "I’m putting you through.",
-      "gapWord": "through"
-    },
-    {
-      "full": "Please hold the line.",
-      "gapWord": "line"
-    },
-    {
       "full": "Could I leave a message?",
       "gapWord": "message"
-    },
-    {
-      "full": "Sorry, I dialled the wrong number.",
-      "gapWord": "wrong"
     },
     {
       "full": "Could you phone me back?",
       "gapWord": "back"
     },
     {
-      "full": "We got cut off earlier.",
-      "gapWord": "cut"
+      "full": "Please find attached the report.",
+      "gapWord": "attached"
     },
     {
-      "full": "I have a poor signal here.",
-      "gapWord": "signal"
+      "full": "I’ve cc’d my manager.",
+      "gapWord": "cc’d"
+    },
+    {
+      "full": "Can you forward me that email?",
+      "gapWord": "forward"
+    },
+    {
+      "full": "Check your spam folder.",
+      "gapWord": "spam"
+    },
+    {
+      "full": "I look forward to hearing from you.",
+      "gapWord": "hearing"
     }
   ],
   "questions": [
@@ -186,16 +192,6 @@
       "explanation": "*Speaking* means “Yes, that’s me.”"
     },
     {
-      "prompt": "Please ___; I’ll connect you.",
-      "options": [
-        "hold the line",
-        "hang up",
-        "miss a call"
-      ],
-      "answer": "hold the line",
-      "explanation": "*Hold the line* = stay connected."
-    },
-    {
       "prompt": "I called three times, but I couldn’t ___.",
       "options": [
         "get through",
@@ -216,18 +212,49 @@
       "explanation": "phone + person + *back*"
     },
     {
-      "prompt": "I was ___ the phone.",
+      "prompt": "Your manager should see the email but doesn’t need to act. Use ___.",
       "options": [
-        "on",
-        "in",
-        "at"
+        "cc",
+        "bcc",
+        "To"
       ],
-      "answer": "on",
-      "explanation": "Be *on* the phone."
+      "answer": "cc",
+      "explanation": "*cc* = a copy for information."
+    },
+    {
+      "prompt": "Customers must not see each other’s addresses. Use ___.",
+      "options": [
+        "bcc",
+        "cc",
+        "reply all"
+      ],
+      "answer": "bcc",
+      "explanation": "*bcc* hides the names."
+    },
+    {
+      "prompt": "Which is OK in a work email?",
+      "options": [
+        "FYI",
+        "LOL",
+        "U"
+      ],
+      "answer": "FYI",
+      "explanation": "*FYI* = for your information."
+    },
+    {
+      "prompt": "Please find ___ the schedule.",
+      "options": [
+        "attached",
+        "attach",
+        "attachment"
+      ],
+      "answer": "attached",
+      "explanation": "*Please find attached …*"
     }
   ],
   "speakingPrompts": [
     "Call a friend. They missed your call. Agree a new time.",
-    "Ask to speak to Ms Linh. She is on the phone. Leave a message."
+    "Ask to speak to Ms Linh. She is on the phone. Leave a message.",
+    "How often do you check your email? Do you get much spam?"
   ]
 }
