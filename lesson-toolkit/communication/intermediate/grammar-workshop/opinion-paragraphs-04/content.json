@@ -1,0 +1,165 @@
+{
+  "lesson": {
+    "number": "O4",
+    "title": "Opinion *paragraphs 4*",
+    "subtitle": "Connect ideas, vary sentences, make an argument",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "complete",
+    "unjumble",
+    "quiz",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "speaking": {
+      "seconds": 60
+    }
+  },
+  "vocab": [
+    {
+      "word": "benefit",
+      "meaning_vi": "lợi ích",
+      "definition_en": "A good result or advantage.",
+      "example": "One benefit of a phone is contact with parents."
+    },
+    {
+      "word": "beneficial",
+      "meaning_vi": "có lợi",
+      "definition_en": "Helpful or good.",
+      "example": "Living abroad can be beneficial."
+    },
+    {
+      "word": "boundaries",
+      "meaning_vi": "giới hạn",
+      "definition_en": "Limits or rules.",
+      "example": "Parents can set clear boundaries."
+    },
+    {
+      "word": "distracted",
+      "meaning_vi": "bị phân tâm",
+      "definition_en": "Not able to concentrate.",
+      "example": "Children may become easily distracted."
+    },
+    {
+      "word": "independence",
+      "meaning_vi": "sự tự lập",
+      "definition_en": "The ability to do things without help.",
+      "example": "Students can gain independence abroad."
+    },
+    {
+      "word": "adapt",
+      "meaning_vi": "thích nghi",
+      "definition_en": "To change in order to fit a new situation.",
+      "example": "It takes time to adapt to a new culture."
+    },
+    {
+      "word": "homesickness",
+      "meaning_vi": "nỗi nhớ nhà",
+      "definition_en": "Sadness because you are away from home.",
+      "example": "Some students experience homesickness."
+    },
+    {
+      "word": "perspective",
+      "meaning_vi": "góc nhìn",
+      "definition_en": "A way of thinking about something.",
+      "example": "Travel can broaden your perspective."
+    },
+    {
+      "word": "language barrier",
+      "meaning_vi": "rào cản ngôn ngữ",
+      "definition_en": "A problem caused by not speaking the same language.",
+      "example": "Newcomers may face a language barrier."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "Phones can be useful, but they can also distract children.",
+      "gapWord": "but"
+    },
+    {
+      "full": "Although phones can be useful, children need guidance.",
+      "gapWord": "Although"
+    },
+    {
+      "full": "Children need guidance because phones can distract them.",
+      "gapWord": "because"
+    },
+    {
+      "full": "Phones are convenient. However, they can distract children.",
+      "gapWord": "However"
+    },
+    {
+      "full": "Children may need to reach their parents, so a basic phone may be enough.",
+      "gapWord": "so"
+    },
+    {
+      "full": "For example, a family might share a tablet.",
+      "gapWord": "example"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Phones may be useful. ___, they can be distracting.",
+      "options": [
+        "However",
+        "Because",
+        "For example"
+      ],
+      "answer": "However",
+      "explanation": "Contrast between two sentences: However + comma."
+    },
+    {
+      "prompt": "___ a phone can be helpful, not every child needs one.",
+      "options": [
+        "Although",
+        "So",
+        "In addition"
+      ],
+      "answer": "Although",
+      "explanation": "Concession inside one sentence."
+    },
+    {
+      "prompt": "Which sentence is correct?",
+      "options": [
+        "Although phones are useful, but they distract.",
+        "Although phones are useful, they distract.",
+        "Phones are useful, however, they distract."
+      ],
+      "answer": "Although phones are useful, they distract.",
+      "explanation": "Use although or but, not both. A comma alone with however is a comma splice."
+    },
+    {
+      "prompt": "Which sentence is compound?",
+      "options": [
+        "Phones can help children.",
+        "Phones can help, but they can also distract.",
+        "Because children use phones, parents set rules."
+      ],
+      "answer": "Phones can help, but they can also distract.",
+      "explanation": "Two independent clauses joined with a coordinating conjunction."
+    },
+    {
+      "prompt": "A device can support learning. ___, it can help children stay in touch.",
+      "options": [
+        "In addition",
+        "However",
+        "Therefore"
+      ],
+      "answer": "In addition",
+      "explanation": "The second idea adds to the first."
+    }
+  ],
+  "speakingPrompts": [
+    "Do young children need their own cell phones? Why?",
+    "Is living abroad beneficial? Give two reasons."
+  ]
+}
