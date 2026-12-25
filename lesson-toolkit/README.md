@@ -47,6 +47,7 @@ Lessons today:
 `communication/pre-intermediate/kb/lesson-06` (I'm running late),
 `communication/pre-intermediate/kb/lesson-15` (Holiday plans),
 `communication/pre-intermediate/kb/lesson-16` (Shall we have some dessert?),
+`communication/pre-intermediate/kb/long-time-no-see` (Long time no see!),
 `communication/intermediate/kb/lesson-01` (Introducing people),
 `communication/intermediate/kb/lesson-02` (What should we do?),
 `communication/intermediate/kb/unit-03` (My New Wardrobe: shopping for clothes + streetwear),

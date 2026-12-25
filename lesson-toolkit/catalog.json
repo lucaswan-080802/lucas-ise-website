@@ -265,6 +265,12 @@
         "number": "16",
         "title": "Shall we have some dessert?",
         "subtitle": "Order more food, use quantities and ask for the bill"
+      },
+      {
+        "folder": "long-time-no-see",
+        "number": "01",
+        "title": "Long time no see!",
+        "subtitle": "Greet old friends and say what you're doing these days"
       }
     ],
     "communication/elementary/kb": [

@@ -1,0 +1,27 @@
+{
+  "lesson": { "number": "01", "title": "Long time *no see!*", "subtitle": "Greet old friends and say what you're doing these days", "teacher": "Lucas Nguyen" },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · swipe or use the arrows",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "complete", "unjumble"],
+  "settings": {},
+  "vocab": [
+    { "word": "Long time no see!", "meaning_vi": "Lâu rồi không gặp!", "definition_en": "A casual greeting after a long gap.", "example": "Hey! Long time no see!" },
+    { "word": "I haven't seen you since graduation!", "meaning_vi": "Từ hồi tốt nghiệp đến giờ mới gặp lại bạn!", "definition_en": "The last meeting was graduation.", "example": "Hey, Jenny! I haven't seen you since graduation!" },
+    { "word": "How is work going?", "meaning_vi": "Công việc dạo này thế nào?", "definition_en": "Asking about recent experience.", "example": "How is work going?" },
+    { "word": "be busy with", "meaning_vi": "bận rộn với", "definition_en": "Have lots to do.", "example": "I've been busy with graduate school." },
+    { "word": "We should catch up.", "meaning_vi": "Mình nên gặp nhau hàn huyên đi.", "definition_en": "Talk about life after a long gap.", "example": "Do you have time for coffee? We should catch up." },
+    { "word": "It's nice to see you again.", "meaning_vi": "Rất vui được gặp lại bạn.", "definition_en": "A friendly, neutral greeting.", "example": "Hi, Sam! It's nice to see you again." }
+  ],
+  "sentences": [
+    { "full": "I'm working at a bank these days.", "gapWord": "working" },
+    { "full": "She is attending graduate school now.", "gapWord": "is" },
+    { "full": "I'm learning French now.", "gapWord": "learning" },
+    { "full": "Are you still working at the bookstore?", "gapWord": "Are" },
+    { "full": "What are you doing these days?", "gapWord": "doing" },
+    { "full": "I'm looking for a new apartment.", "gapWord": "looking" },
+    { "full": "I'm taking an evening English class.", "gapWord": "taking" },
+    { "full": "Let's exchange numbers.", "gapWord": "exchange" }
+  ]
+}
