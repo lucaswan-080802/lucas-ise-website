@@ -1,0 +1,99 @@
+{
+ "lesson": {
+  "number": "CT",
+  "title": "The importance of *mental health*",
+  "subtitle": "Talking about stress, supporting others, defining success",
+  "teacher": "Lucas Nguyen"
+ },
+ "slides": "slides.html",
+ "slidesTitle": "Classroom lesson",
+ "slidesNote": "The slides from class · use the arrows or keyboard",
+ "practiceTitle": "Practice at home",
+ "activities": [
+  "flashcards",
+  "matchup",
+  "complete",
+  "speaking"
+ ],
+ "settings": {
+  "flashcards": {
+   "mixed": true
+  },
+  "matchup": {
+   "meaning": "definition_en"
+  },
+  "speaking": {
+   "seconds": 60
+  }
+ },
+ "vocab": [
+  {
+   "word": "be under a lot of pressure",
+   "meaning_vi": "chịu nhiều áp lực",
+   "definition_en": "To face demanding conditions.",
+   "example": "I'm under a lot of pressure at work."
+  },
+  {
+   "word": "feel overwhelmed",
+   "meaning_vi": "cảm thấy quá tải",
+   "definition_en": "To feel unable to manage too much.",
+   "example": "I feel overwhelmed when deadlines pile up."
+  },
+  {
+   "word": "suffer from burnout",
+   "meaning_vi": "bị kiệt sức",
+   "definition_en": "To experience exhaustion associated with long-term stress.",
+   "example": "He suffered from burnout after months of overwork."
+  },
+  {
+   "word": "cope with pressure",
+   "meaning_vi": "đối phó với áp lực",
+   "definition_en": "To manage pressure.",
+   "example": "How do you cope with pressure?"
+  },
+  {
+   "word": "set clear boundaries",
+   "meaning_vi": "đặt ra giới hạn rõ ràng",
+   "definition_en": "To establish limits.",
+   "example": "I try to set clear boundaries around my work hours."
+  },
+  {
+   "word": "reach out for support",
+   "meaning_vi": "tìm kiếm sự hỗ trợ",
+   "definition_en": "To ask someone for help.",
+   "example": "She reached out for support."
+  }
+ ],
+ "sentences": [
+  {
+   "full": "I'm under a lot of pressure at work.",
+   "gapWord": "pressure"
+  },
+  {
+   "full": "I feel overwhelmed when deadlines pile up.",
+   "gapWord": "overwhelmed"
+  },
+  {
+   "full": "He suffered from burnout after months of overwork.",
+   "gapWord": "burnout"
+  },
+  {
+   "full": "How do you cope with pressure?",
+   "gapWord": "cope"
+  },
+  {
+   "full": "I try to set clear boundaries around my work hours.",
+   "gapWord": "boundaries"
+  },
+  {
+   "full": "She reached out for support.",
+   "gapWord": "support"
+  }
+ ],
+ "speakingPrompts": [
+  "A fictional friend has three deadlines. Describe the situation and reply with empathy.",
+  "What does success mean to you? Is it only about money and status?",
+  "Success is not worth it if it costs you your mental health. Do you agree or disagree? Give two reasons and an example.",
+  "Is it possible to be very successful and mentally healthy at the same time? How?"
+ ]
+}
