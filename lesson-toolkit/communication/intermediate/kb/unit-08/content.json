@@ -1,0 +1,158 @@
+{
+  "lesson": {
+    "number": "08",
+    "title": "Making Dinner *Reservations*",
+    "subtitle": "Book a table, negotiate a time, confirm the details",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · swipe or use the arrows",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "typeanswer",
+    "magnets",
+    "complete",
+    "quiz",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "complete": {
+      "extraWords": [
+        "booked up",
+        "full booked"
+      ]
+    },
+    "speaking": {
+      "seconds": 90,
+      "record": true
+    }
+  },
+  "vocab": [
+    {
+      "word": "make a reservation",
+      "meaning_vi": "đặt chỗ trước",
+      "definition_en": "Arrange a table in advance.",
+      "example": "Could I make a reservation for Friday?"
+    },
+    {
+      "word": "tables available",
+      "meaning_vi": "bàn còn trống",
+      "definition_en": "Tables that are free to book.",
+      "example": "Do you have any tables available at seven?"
+    },
+    {
+      "word": "fully booked",
+      "meaning_vi": "đã kín chỗ",
+      "definition_en": "There is no availability.",
+      "example": "We're fully booked at seven."
+    },
+    {
+      "word": "reserve a table",
+      "meaning_vi": "đặt bàn",
+      "definition_en": "Book a table.",
+      "example": "I'd like to reserve a table for six."
+    },
+    {
+      "word": "set one aside",
+      "meaning_vi": "để dành một cái",
+      "definition_en": "Keep an item for someone.",
+      "example": "I'll set one aside for you."
+    },
+    {
+      "word": "double-check",
+      "meaning_vi": "kiểm tra lại",
+      "definition_en": "Check the details again.",
+      "example": "Let me double-check your reservation."
+    },
+    {
+      "word": "pencil someone in",
+      "meaning_vi": "ghi tạm tên vào lịch",
+      "definition_en": "Write a name down for a time slot (it can be provisional).",
+      "example": "I've penciled you in for 7:00 pm on the 20th."
+    },
+    {
+      "word": "party",
+      "meaning_vi": "nhóm khách",
+      "definition_en": "The group of people who are eating together.",
+      "example": "How many are in your party?"
+    }
+  ],
+  "sentences": [
+    {
+      "full": "Could I make a reservation for Saturday?",
+      "gapWord": "reservation"
+    },
+    {
+      "full": "Do you have any tables available at 8?",
+      "gapWord": "available"
+    },
+    {
+      "full": "Sorry, we're fully booked tonight.",
+      "gapWord": "fully booked"
+    },
+    {
+      "full": "I'd like to reserve a table for six.",
+      "gapWord": "reserve"
+    },
+    {
+      "full": "I'll set one aside for you.",
+      "gapWord": "aside"
+    },
+    {
+      "full": "Let me double-check your reservation.",
+      "gapWord": "double-check"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Did the caller get a table this Friday?",
+      "options": [
+        "No. The restaurant was all booked up.",
+        "Yes, at 7:00 pm.",
+        "Yes, at 8:00 pm."
+      ],
+      "answer": 0,
+      "explanation": "Maitre d': \"I'm sorry; we're all booked up.\""
+    },
+    {
+      "prompt": "How many people is the reservation for?",
+      "options": [
+        "Five",
+        "Three",
+        "Two"
+      ],
+      "answer": 0,
+      "explanation": "Patron: \"Five. Two adults and three kids.\""
+    },
+    {
+      "prompt": "What does the caller ask for?",
+      "options": [
+        "High chairs",
+        "A private room",
+        "A birthday dessert"
+      ],
+      "answer": 0,
+      "explanation": "Patron: \"Do you have any high chairs?\""
+    },
+    {
+      "prompt": "\"I'll set one aside for you\" means:",
+      "options": [
+        "I'll save one for you.",
+        "I'll cancel one.",
+        "I'll sell you one."
+      ],
+      "answer": 0,
+      "explanation": "Textbook p.53."
+    }
+  ],
+  "speakingPrompts": [
+    "Call a restaurant. Book a table for four on Saturday. The time you want is not free. Agree on another time.",
+    "Record a 60–90-second call with one unavailable time, one special request and a confirmation. Use invented details.",
+    "Should a restaurant use AI, people or both to answer the phone? Give one benefit and one risk."
+  ]
+}

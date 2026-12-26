@@ -52,6 +52,7 @@ Lessons today:
 `communication/intermediate/kb/lesson-02` (What should we do?),
 `communication/intermediate/kb/unit-03` (My New Wardrobe: shopping for clothes + streetwear),
 `communication/intermediate/kb/lesson-12` (Calling in sick),
+`communication/intermediate/kb/unit-08` (Making dinner reservations),
 `communication/intermediate/kb/extra-02` (The price of success),
 `communication/intermediate/kb/extra-04` (Communicating with caution & impact),
 `communication/intermediate/vocabulary-workshop/lesson-17` (The impact of social media),
