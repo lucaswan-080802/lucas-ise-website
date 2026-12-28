@@ -1,0 +1,99 @@
+{
+ "lesson": {
+  "number": "CT",
+  "title": "Why do *soft skills* matter at work?",
+  "subtitle": "Workplace skills, job fit and a promotion decision",
+  "teacher": "Lucas Nguyen"
+ },
+ "slides": "slides.html",
+ "slidesTitle": "Classroom lesson",
+ "slidesNote": "The slides from class · use the arrows or keyboard",
+ "practiceTitle": "Practice at home",
+ "activities": [
+  "flashcards",
+  "matchup",
+  "complete",
+  "speaking"
+ ],
+ "settings": {
+  "flashcards": {
+   "mixed": true
+  },
+  "matchup": {
+   "meaning": "definition_en"
+  },
+  "speaking": {
+   "seconds": 60
+  }
+ },
+ "vocab": [
+  {
+   "word": "soft skills",
+   "meaning_vi": "kỹ năng mềm",
+   "definition_en": "people skills, like communication and teamwork",
+   "example": "Soft skills helped her become a manager."
+  },
+  {
+   "word": "hard skills",
+   "meaning_vi": "kỹ năng cứng",
+   "definition_en": "technical skills you can test, like coding",
+   "example": "Excel and accounting are hard skills."
+  },
+  {
+   "word": "teamwork",
+   "meaning_vi": "làm việc nhóm",
+   "definition_en": "working well with others",
+   "example": "Good teamwork made the project a success."
+  },
+  {
+   "word": "emotional intelligence",
+   "meaning_vi": "trí tuệ cảm xúc",
+   "definition_en": "understanding and managing feelings",
+   "example": "Leaders need emotional intelligence."
+  },
+  {
+   "word": "adaptable",
+   "meaning_vi": "dễ thích nghi",
+   "definition_en": "able to change easily",
+   "example": "She’s adaptable and learns new tools fast."
+  },
+  {
+   "word": "persuade",
+   "meaning_vi": "thuyết phục",
+   "definition_en": "to make someone agree or do something",
+   "example": "He persuaded the client to sign."
+  }
+ ],
+ "sentences": [
+  {
+   "full": "Soft skills helped her become a manager.",
+   "gapWord": "Soft skills"
+  },
+  {
+   "full": "Excel and accounting are hard skills.",
+   "gapWord": "hard skills"
+  },
+  {
+   "full": "Good teamwork made the project a success.",
+   "gapWord": "teamwork"
+  },
+  {
+   "full": "Leaders need emotional intelligence.",
+   "gapWord": "intelligence"
+  },
+  {
+   "full": "She’s adaptable and learns new tools fast.",
+   "gapWord": "adaptable"
+  },
+  {
+   "full": "He persuaded the client to sign.",
+   "gapWord": "persuaded"
+  }
+ ],
+ "speakingPrompts": [
+  "My strongest soft skill is … Give an example.",
+  "A project team has communication problems. Which soft skill is missing, and how could the team improve it?",
+  "Two employees want the same management position. Who should be promoted? Give two reasons and one risk.",
+  "Which soft skill do you want to improve this year, and how will you do it?"
+ ]
+}

@@ -72,6 +72,7 @@ Lessons today:
 `communication/intermediate/vocabulary-workshop/critical-thinking-03` (Money as a tool, not a goal),
 `communication/intermediate/vocabulary-workshop/critical-thinking-05` (Is keeping a journal worth it?),
 `communication/intermediate/vocabulary-workshop/critical-thinking-06` (The importance of mental health),
+`communication/intermediate/vocabulary-workshop/critical-thinking-07` (Why do soft skills matter at work?),
 `ielts/build/speaking/lesson-18` (Work and study),
 `ielts/bloom/speaking/prediction-future-questions` (Prediction & future questions),
 `ielts/bloom/speaking/cause-effect-questions` (Cause–effect questions),
