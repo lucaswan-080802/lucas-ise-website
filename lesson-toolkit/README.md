@@ -60,6 +60,7 @@ Lessons today:
 `communication/pre-intermediate/grammar-workshop/verb-ing` (Verb + V-ing),
 `communication/pre-intermediate/grammar-workshop/verb-object-to` (Verb + object + to),
 `communication/pre-intermediate/grammar-workshop/likes-wishes` (Likes, wishes & weekend plans),
+`communication/pre-intermediate/grammar-workshop/ing-or-to` (Verb + -ing or to-infinitive),
 `communication/intermediate/grammar-workshop/process-paragraphs-04` (Process paragraphs),
 `communication/intermediate/grammar-workshop/opinion-paragraphs-01` (Opinion paragraphs: Have your say!),
 `communication/intermediate/grammar-workshop/opinion-paragraphs-02` (Opinion paragraphs 2: Fact or opinion?),

@@ -1,0 +1,181 @@
+{
+  "lesson": {
+    "number": "-ing / to",
+    "title": "Verb + *-ing* or to-infinitive",
+    "subtitle": "remember, forget, stop, begin, start and regret",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "complete",
+    "unjumble",
+    "quiz",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "speaking": {
+      "seconds": 60,
+      "record": true
+    }
+  },
+  "vocab": [
+    {
+      "word": "remember",
+      "meaning_vi": "nhớ",
+      "definition_en": "keep something in your mind",
+      "example": "Please remember to lock the door."
+    },
+    {
+      "word": "forget",
+      "meaning_vi": "quên",
+      "definition_en": "not remember",
+      "example": "I forgot to post the letter."
+    },
+    {
+      "word": "stop",
+      "meaning_vi": "dừng, ngừng",
+      "definition_en": "not continue",
+      "example": "He stopped smoking two years ago."
+    },
+    {
+      "word": "begin",
+      "meaning_vi": "bắt đầu",
+      "definition_en": "start",
+      "example": "It began to rain."
+    },
+    {
+      "word": "continue",
+      "meaning_vi": "tiếp tục",
+      "definition_en": "not stop",
+      "example": "He continued working."
+    },
+    {
+      "word": "lock",
+      "meaning_vi": "khóa",
+      "definition_en": "close with a key",
+      "example": "I remember locking the door."
+    },
+    {
+      "word": "post",
+      "meaning_vi": "gửi thư",
+      "definition_en": "send a letter",
+      "example": "I forgot to post the letter."
+    },
+    {
+      "word": "turn off",
+      "meaning_vi": "tắt",
+      "definition_en": "stop a machine or a light",
+      "example": "Don't forget to turn off the lights."
+    },
+    {
+      "word": "regret",
+      "meaning_vi": "hối tiếc",
+      "definition_en": "feel sorry about the past",
+      "example": "I regret saying that."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "Please remember to lock the door.",
+      "gapWord": "to lock"
+    },
+    {
+      "full": "I remember locking the door.",
+      "gapWord": "locking"
+    },
+    {
+      "full": "I forgot to post the letter.",
+      "gapWord": "to post"
+    },
+    {
+      "full": "He stopped smoking two years ago.",
+      "gapWord": "smoking"
+    },
+    {
+      "full": "We stopped to have a coffee.",
+      "gapWord": "to have"
+    },
+    {
+      "full": "It started raining.",
+      "gapWord": "raining"
+    },
+    {
+      "full": "I regret saying that.",
+      "gapWord": "saying"
+    },
+    {
+      "full": "Please stop talking.",
+      "gapWord": "talking"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Remember ___ your mother tonight.",
+      "options": [
+        "to call",
+        "calling"
+      ],
+      "answer": "to call",
+      "explanation": "Something you need to do: remember + to + verb."
+    },
+    {
+      "prompt": "I remember ___ him at a party last year.",
+      "options": [
+        "to meet",
+        "meeting"
+      ],
+      "answer": "meeting",
+      "explanation": "A memory: remember + verb-ing."
+    },
+    {
+      "prompt": "She stopped ___ meat in 2020. Now she is a vegetarian.",
+      "options": [
+        "to eat",
+        "eating"
+      ],
+      "answer": "eating",
+      "explanation": "Not do it any more: stop + verb-ing."
+    },
+    {
+      "prompt": "We were tired, so we stopped ___ for ten minutes.",
+      "options": [
+        "to rest",
+        "resting"
+      ],
+      "answer": "to rest",
+      "explanation": "Stop because you want to do something: stop + to."
+    },
+    {
+      "prompt": "Oh no! I forgot ___ my wallet.",
+      "options": [
+        "to bring",
+        "bringing"
+      ],
+      "answer": "to bring",
+      "explanation": "You did not do it: forget + to."
+    },
+    {
+      "prompt": "Which verb is followed by -ing?",
+      "options": [
+        "decide",
+        "promise",
+        "avoid",
+        "plan"
+      ],
+      "answer": "avoid",
+      "explanation": "avoid + verb-ing."
+    }
+  ],
+  "speakingPrompts": [
+    "What do you remember doing on your first day at school or work?",
+    "What bad habit have you stopped?",
+    "What must you remember to do tomorrow?"
+  ]
+}
