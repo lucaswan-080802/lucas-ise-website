@@ -1,0 +1,156 @@
+{
+ "lesson": {
+  "number": "W",
+  "title": "From listing to *weighing*",
+  "subtitle": "IELTS Writing Task 2 outweigh essays",
+  "teacher": "Lucas Nguyen"
+ },
+ "slides": "slides.html",
+ "slidesTitle": "Classroom lesson",
+ "slidesNote": "The slides from class · use the arrows or keyboard",
+ "practiceTitle": "Practice at home",
+ "activities": [
+  "flashcards",
+  "complete",
+  "quiz",
+  "speaking"
+ ],
+ "settings": {
+  "flashcards": {
+   "mixed": true
+  },
+  "speaking": {
+   "seconds": 60
+  }
+ },
+ "vocab": [
+  {
+   "word": "outweigh",
+   "meaning_vi": "nặng hơn, quan trọng hơn",
+   "definition_en": "to be more important than",
+   "example": "The benefits outweigh the drawbacks."
+  },
+  {
+   "word": "drawback",
+   "meaning_vi": "hạn chế",
+   "definition_en": "a disadvantage or problem",
+   "example": "A major drawback of online courses is limited interaction."
+  },
+  {
+   "word": "benefit",
+   "meaning_vi": "lợi ích",
+   "definition_en": "a good or helpful effect",
+   "example": "One benefit of online learning is flexibility."
+  },
+  {
+   "word": "broaden access",
+   "meaning_vi": "mở rộng cơ hội tiếp cận",
+   "definition_en": "to let more people use or get something",
+   "example": "Online courses can broaden access to education."
+  },
+  {
+   "word": "face-to-face interaction",
+   "meaning_vi": "tương tác trực tiếp",
+   "definition_en": "communication with people in the same place",
+   "example": "Online classes offer less face-to-face interaction."
+  },
+  {
+   "word": "commuting time",
+   "meaning_vi": "thời gian đi lại",
+   "definition_en": "time spent travelling to work or study",
+   "example": "Studying from home reduces commuting time."
+  },
+  {
+   "word": "be distracted by",
+   "meaning_vi": "bị xao nhãng bởi",
+   "definition_en": "to lose attention because of something",
+   "example": "Students can be distracted by other apps."
+  },
+  {
+   "word": "accessible",
+   "meaning_vi": "dễ tiếp cận",
+   "definition_en": "possible for people to use or join",
+   "example": "This makes education more accessible."
+  }
+ ],
+ "sentences": [
+  {
+   "full": "The benefits outweigh the drawbacks.",
+   "gapWord": "outweigh"
+  },
+  {
+   "full": "A major drawback of online courses is limited interaction.",
+   "gapWord": "drawback"
+  },
+  {
+   "full": "One benefit of online learning is flexibility.",
+   "gapWord": "benefit"
+  },
+  {
+   "full": "Online courses can broaden access to education.",
+   "gapWord": "broaden access"
+  },
+  {
+   "full": "Online classes offer less face-to-face interaction.",
+   "gapWord": "face-to-face interaction"
+  },
+  {
+   "full": "Studying from home reduces commuting time.",
+   "gapWord": "commuting time"
+  },
+  {
+   "full": "Students can be distracted by other apps.",
+   "gapWord": "be distracted by"
+  },
+  {
+   "full": "This makes education more accessible.",
+   "gapWord": "accessible"
+  }
+ ],
+ "questions": [
+  {
+   "question": "“Do the advantages outweigh the disadvantages?” What must you do?",
+   "options": [
+    "Describe both sides with no opinion",
+    "Compare both sides and judge which matters more",
+    "Only write about advantages"
+   ],
+   "answer": "Compare both sides and judge which matters more",
+   "explanation": "An outweigh task needs a clear comparison and judgement."
+  },
+  {
+   "question": "Which one develops an idea?",
+   "options": [
+    "It is convenient. It saves time.",
+    "Students study at home, so they spend less time travelling.",
+    "It is good and useful."
+   ],
+   "answer": "Students study at home, so they spend less time travelling.",
+   "explanation": "It explains how the benefit happens."
+  },
+  {
+   "question": "Choose the correct sentence.",
+   "options": [
+    "The disadvantages are outweigh the advantages.",
+    "The disadvantages outweigh the advantages.",
+    "The disadvantages outweighs the advantages."
+   ],
+   "answer": "The disadvantages outweigh the advantages.",
+   "explanation": "A plural subject takes outweigh, with no are."
+  },
+  {
+   "question": "Does the number of arguments decide the winner?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "answer": "No",
+   "explanation": "Importance matters, not the number of points."
+  }
+ ],
+ "speakingPrompts": [
+  "Name one benefit of online learning. How does it happen?",
+  "Which matters more for working adults: flexibility or interaction? Why?",
+  "Do the benefits of studying abroad outweigh the drawbacks?"
+ ]
+}
