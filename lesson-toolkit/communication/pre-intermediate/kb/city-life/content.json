@@ -1,0 +1,173 @@
+{
+  "lesson": {
+    "number": "",
+    "title": "*City* life: living in Saigon",
+    "subtitle": "Advantages, disadvantages and your opinion about city life",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "complete",
+    "unjumble",
+    "quiz",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "speaking": {
+      "seconds": 60
+    }
+  },
+  "vocab": [
+    {
+      "word": "get stuck in traffic jams",
+      "meaning_vi": "bị kẹt xe",
+      "definition_en": "To be unable to move because of long lines of cars.",
+      "example": "I get stuck in traffic jams during rush hour."
+    },
+    {
+      "word": "rush hour",
+      "meaning_vi": "giờ cao điểm",
+      "definition_en": "The time when people travel to and from work.",
+      "example": "For me, the rush hour is the worst time of day."
+    },
+    {
+      "word": "a wide variety of",
+      "meaning_vi": "rất nhiều loại",
+      "definition_en": "Many different things.",
+      "example": "There is a wide variety of restaurants."
+    },
+    {
+      "word": "cultural activities",
+      "meaning_vi": "hoạt động văn hoá",
+      "definition_en": "Cinema, theatre, concerts, art galleries, etc.",
+      "example": "Is it good for cultural activities?"
+    },
+    {
+      "word": "good value for money",
+      "meaning_vi": "đáng đồng tiền",
+      "definition_en": "You are happy with what you receive for the money you pay.",
+      "example": "This meal is good value for money."
+    },
+    {
+      "word": "lively",
+      "meaning_vi": "sôi động, nhộn nhịp",
+      "definition_en": "Full of activity.",
+      "example": "The town centre is always lively in the evening."
+    },
+    {
+      "word": "crowded",
+      "meaning_vi": "đông đúc",
+      "definition_en": "Full of people.",
+      "example": "Cities always seem crowded."
+    },
+    {
+      "word": "something going on",
+      "meaning_vi": "có điều gì đó đang diễn ra",
+      "definition_en": "Something happening.",
+      "example": "There's always something going on."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "Yes, I often get stuck in traffic jams.",
+      "gapWord": "stuck"
+    },
+    {
+      "full": "There is a wide variety of restaurants.",
+      "gapWord": "variety"
+    },
+    {
+      "full": "It's not cheap but it's quite good value for money.",
+      "gapWord": "value"
+    },
+    {
+      "full": "Yes, it can be dangerous at night.",
+      "gapWord": "night"
+    },
+    {
+      "full": "There are lots of cultural activities in the town.",
+      "gapWord": "cultural"
+    },
+    {
+      "full": "The town centre is always lively in the evening.",
+      "gapWord": "lively"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "The opposite of \"crowded\" is ___.",
+      "options": [
+        "quiet",
+        "dirty",
+        "dull"
+      ],
+      "answer": "quiet",
+      "explanation": "Crowded means full of people."
+    },
+    {
+      "prompt": "The journey is very ___.",
+      "options": [
+        "stressed",
+        "stressful",
+        "stressing"
+      ],
+      "answer": "stressful",
+      "explanation": "A situation is stressful; a person is stressed."
+    },
+    {
+      "prompt": "I couldn't find a ___.",
+      "options": [
+        "parking",
+        "parking space",
+        "park space"
+      ],
+      "answer": "parking space",
+      "explanation": "Say a parking space or a car park."
+    },
+    {
+      "prompt": "Everyone seems to be in a ___.",
+      "options": [
+        "hurry",
+        "rush hour",
+        "jam"
+      ],
+      "answer": "hurry",
+      "explanation": "in a hurry = wanting to do something quickly."
+    },
+    {
+      "prompt": "\"Dull\" means ___.",
+      "options": [
+        "boring",
+        "lively",
+        "safe"
+      ],
+      "answer": "boring",
+      "explanation": "The opposite is exciting."
+    },
+    {
+      "prompt": "There's always something ___ in a big city.",
+      "options": [
+        "going on",
+        "going in",
+        "getting on"
+      ],
+      "answer": "going on",
+      "explanation": "going on = happening."
+    }
+  ],
+  "speakingPrompts": [
+    "What's the rush hour like where you live?",
+    "What's the nightlife like in your town?",
+    "Is it good for cultural activities?",
+    "Is there much pollution?",
+    "Is the crime rate bad?",
+    "What are the advantages/disadvantages of where you live?"
+  ]
+}

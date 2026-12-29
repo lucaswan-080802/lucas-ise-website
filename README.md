@@ -102,6 +102,7 @@ How to add lessons, the `content.json` format, keyboard keys and settings are in
 | [`Lesson 06 - I'm Running Late/`](<Lesson 06 - I'm Running Late/>) | Class deck for Pre-intermediate · KB Lesson 06 (Pre Get Up To Speed 1 p. 37–40; 1–4 learners, 60 min, 27 slides): times of day, telling the time with accurate clock diagrams, at / around / by, the dentist dialogue word for word, story board, and a punctuality challenge. Teacher notes are not in the repo. Hub copy in `lesson-toolkit/communication/pre-intermediate/kb/lesson-06/`. Source `_build/deck.html`. |
 | [`Lesson 01 - Long Time No See/`](<Lesson 01 - Long Time No See/>) | Class deck for Pre-intermediate · KB, Long time no see! (Pre Get Up To Speed 2 Lesson 01 pp. 10–13; 1–4 learners, 60 min, 34 slides): reunion dialogue word for word, a teacher-created coworker dialogue, present continuous for activities these days, two pronunciation stations and two role-play rounds. Teacher notes are not in the repo. Hub copy in `lesson-toolkit/communication/pre-intermediate/kb/long-time-no-see/`. Source `_build/deck.html`. |
 | [`Unit 08 - Making Dinner Reservations/`](<Unit 08 - Making Dinner Reservations/>) | Class deck for Unit 08 (B1–B2, 60 min): phone reservations. Works offline; role cards are not in the repo. |
+| [`City Life - Living in Saigon/`](<City Life - Living in Saigon/>) | 60-minute General English class deck (31 slides) on city life in Saigon; hub copy at `lesson-toolkit/communication/pre-intermediate/kb/city-life`. |
 ## Put it online
 
 **GitHub Pages** (free, updates on every push):

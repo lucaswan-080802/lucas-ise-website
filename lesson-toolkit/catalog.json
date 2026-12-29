@@ -277,6 +277,12 @@
         "number": "01",
         "title": "Long time no see!",
         "subtitle": "Greet old friends and say what you're doing these days"
+      },
+      {
+        "folder": "city-life",
+        "number": "SG",
+        "title": "City life: living in Saigon",
+        "subtitle": "Advantages, disadvantages and your opinion about city life"
       }
     ],
     "communication/elementary/kb": [
