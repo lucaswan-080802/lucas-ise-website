@@ -1,0 +1,123 @@
+{
+  "lesson": {
+    "number": "Z9",
+    "title": "The Detail *Minefield*",
+    "subtitle": "Selective reading and time management: anchor, predict, scan, extract, skip",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "complete"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "complete": {
+      "extraWords": [
+        "group",
+        "guess"
+      ]
+    }
+  },
+  "vocab": [
+    {
+      "word": "anchor",
+      "meaning_vi": "từ khóa neo",
+      "definition_en": "The most specific, searchable word or number in a question.",
+      "example": "Phase I is a better anchor than trials."
+    },
+    {
+      "word": "predict",
+      "meaning_vi": "dự đoán",
+      "definition_en": "To decide what kind of answer you expect before you look.",
+      "example": "Predict a number, a name, a date or a percentage."
+    },
+    {
+      "word": "scan",
+      "meaning_vi": "đọc quét",
+      "definition_en": "To move your eyes quickly, looking only for one thing.",
+      "example": "Scan the passage for your anchor or a synonym."
+    },
+    {
+      "word": "extract",
+      "meaning_vi": "trích ra",
+      "definition_en": "To take the exact detail you need from a sentence.",
+      "example": "Read the local sentence and extract the answer."
+    },
+    {
+      "word": "skip",
+      "meaning_vi": "bỏ qua",
+      "definition_en": "To leave a question for now and go to the next one.",
+      "example": "At 60 seconds, write SKIP and move on."
+    },
+    {
+      "word": "triage",
+      "meaning_vi": "phân loại, sắp xếp ưu tiên",
+      "definition_en": "To look at all the questions first and plan the order of work.",
+      "example": "Spend 90 seconds on triage before you read."
+    },
+    {
+      "word": "qualifier",
+      "meaning_vi": "từ giới hạn",
+      "definition_en": "A word that changes how big or how certain a figure is.",
+      "example": "At least is a qualifier."
+    },
+    {
+      "word": "at least",
+      "meaning_vi": "ít nhất",
+      "definition_en": "This number or more.",
+      "example": "Emissions must fall by at least 50 per cent."
+    },
+    {
+      "word": "fewer than",
+      "meaning_vi": "ít hơn",
+      "definition_en": "Below this number, not equal to it.",
+      "example": "Fewer than ten compounds are selected."
+    },
+    {
+      "word": "approximately",
+      "meaning_vi": "xấp xỉ",
+      "definition_en": "Close to this number, but not exact.",
+      "example": "The sector contributes approximately 2.9 per cent."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "Choose the most specific term as your anchor.",
+      "gapWord": "anchor"
+    },
+    {
+      "full": "Before you look, predict the type of answer.",
+      "gapWord": "predict"
+    },
+    {
+      "full": "Scan the passage only for your anchor or a synonym.",
+      "gapWord": "Scan"
+    },
+    {
+      "full": "Read the local sentence and extract the exact detail.",
+      "gapWord": "extract"
+    },
+    {
+      "full": "If 60 seconds pass, skip the question and return later.",
+      "gapWord": "skip"
+    },
+    {
+      "full": "Do your triage of all the questions before you read.",
+      "gapWord": "triage"
+    },
+    {
+      "full": "\"Around\" is a qualifier that makes a number an estimate.",
+      "gapWord": "qualifier"
+    },
+    {
+      "full": "\"Fewer than ten\" means the number cannot be ten.",
+      "gapWord": "Fewer than"
+    }
+  ]
+}
