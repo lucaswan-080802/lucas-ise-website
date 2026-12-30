@@ -1,0 +1,188 @@
+{
+ "lesson": {
+  "number": "U19–20",
+  "title": "Outer space & decision *making*",
+  "subtitle": "Think in real time: start clearly, develop one reason, and respond when the question changes",
+  "teacher": "Lucas Nguyen"
+ },
+ "slides": "slides.html",
+ "slidesTitle": "Classroom lesson",
+ "slidesNote": "60 slides · arrow keys · F for full screen",
+ "practiceTitle": "Practice at home",
+ "activities": [
+  "flashcards",
+  "quiz",
+  "complete",
+  "speaking"
+ ],
+ "settings": {
+  "flashcards": {
+   "mixed": true
+  },
+  "speaking": {
+   "seconds": 45
+  }
+ },
+ "vocab": [
+  {
+   "word": "see Earth from above",
+   "meaning_vi": "ngắm Trái Đất từ trên cao",
+   "definition_en": "View our planet from a higher position.",
+   "example": "I’d love to see Earth from above."
+  },
+  {
+   "word": "collect samples",
+   "meaning_vi": "thu thập mẫu vật",
+   "definition_en": "Gather small pieces for research.",
+   "example": "A rover can collect samples of rock."
+  },
+  {
+   "word": "first-hand observation",
+   "meaning_vi": "quan sát tận mắt",
+   "definition_en": "Information you get by seeing something yourself.",
+   "example": "First-hand observation may reveal details."
+  },
+  {
+   "word": "an extended absence",
+   "meaning_vi": "sự vắng mặt dài ngày",
+   "definition_en": "Being away for a long time.",
+   "example": "An extended absence would be difficult to arrange."
+  },
+  {
+   "word": "a familiar comparison",
+   "meaning_vi": "phép so sánh quen thuộc",
+   "definition_en": "Explaining a new thing with a known example.",
+   "example": "The presenter used a familiar comparison."
+  },
+  {
+   "word": "take responsibility for a decision",
+   "meaning_vi": "chịu trách nhiệm cho một quyết định",
+   "definition_en": "Be accountable for a choice.",
+   "example": "Someone must take responsibility for a decision."
+  },
+  {
+   "word": "weigh the options",
+   "meaning_vi": "cân nhắc các lựa chọn",
+   "definition_en": "Compare possible choices carefully.",
+   "example": "Let’s weigh the options before booking."
+  },
+  {
+   "word": "rule out an alternative",
+   "meaning_vi": "loại bỏ một phương án",
+   "definition_en": "Decide that an option is not suitable.",
+   "example": "We can rule out an alternative that costs too much."
+  },
+  {
+   "word": "have a way out",
+   "meaning_vi": "có đường rút lui",
+   "definition_en": "Be able to leave or withdraw.",
+   "example": "I’d accept if I had a way out."
+  },
+  {
+   "word": "bear the consequences",
+   "meaning_vi": "gánh chịu hậu quả",
+   "definition_en": "Experience the results of a decision, often bad ones.",
+   "example": "The person affected will bear the consequences."
+  }
+ ],
+ "questions": [
+  {
+   "question": "You know what you mean, but you cannot remember the word. What kind of gap is this?",
+   "options": [
+    "Idea gap",
+    "Word gap",
+    "Grammar gap"
+   ],
+   "answer": 1,
+   "explanation": "Describe the thing and finish your sentence."
+  },
+  {
+   "question": "Which opening is a first reaction?",
+   "options": [
+    "My first reaction would be …",
+    "In my case, …",
+    "One thing I’ve noticed is …"
+   ],
+   "answer": 0,
+   "explanation": "“In my case” is a personal lens; “One thing I’ve noticed” is a general observation."
+  },
+  {
+   "question": "If you rule out an option, is it still on your shortlist?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "answer": 1,
+   "explanation": "To rule out means to decide it is not suitable."
+  },
+  {
+   "question": "If you have a way out, must you continue?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "answer": 1,
+   "explanation": "A way out lets you leave or withdraw."
+  },
+  {
+   "question": "A follow-up adds a new condition. What should you do first?",
+   "options": [
+    "Start a completely new topic",
+    "Respond directly to the new condition",
+    "Repeat your first answer"
+   ],
+   "answer": 1,
+   "explanation": "Then keep, narrow or change your view."
+  },
+  {
+   "question": "Which is one good way to build a Part 3 answer?",
+   "options": [
+    "List every possible reason",
+    "Choose one reason, show a situation, explain the result",
+    "Wait for the perfect idea"
+   ],
+   "answer": 1,
+   "explanation": "One developed reason is enough."
+  }
+ ],
+ "sentences": [
+  {
+   "full": "Even a five-minute flight would give me a chance to see Earth from above.",
+   "gapWord": "above"
+  },
+  {
+   "full": "A rover can collect samples of rock.",
+   "gapWord": "samples"
+  },
+  {
+   "full": "The astronaut’s first-hand observation adds something new.",
+   "gapWord": "observation"
+  },
+  {
+   "full": "Someone has to take responsibility for the decision.",
+   "gapWord": "responsibility"
+  },
+  {
+   "full": "Before we book, let’s weigh the options.",
+   "gapWord": "options"
+  },
+  {
+   "full": "We can rule out that route home.",
+   "gapWord": "rule"
+  },
+  {
+   "full": "I’d join the long walk if I had a way out.",
+   "gapWord": "out"
+  },
+  {
+   "full": "My friend will bear the consequences.",
+   "gapWord": "consequences"
+  }
+ ],
+ "speakingPrompts": [
+  "Why are people interested in space?",
+  "Would you accept a place on a month-long mission away from Earth?",
+  "Why do many people avoid making difficult decisions?",
+  "Why might people accept a risk for themselves but hesitate to recommend it to a friend?"
+ ]
+}
