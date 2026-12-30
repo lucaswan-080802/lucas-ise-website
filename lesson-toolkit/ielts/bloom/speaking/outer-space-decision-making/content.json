@@ -2,12 +2,12 @@
  "lesson": {
   "number": "U19–20",
   "title": "Outer space & decision *making*",
-  "subtitle": "Think in real time: start clearly, develop one reason, and respond when the question changes",
+  "subtitle": "One reason, a real example, and ready to adapt when the question changes",
   "teacher": "Lucas Nguyen"
  },
  "slides": "slides.html",
  "slidesTitle": "Classroom lesson",
- "slidesNote": "60 slides · arrow keys · F for full screen",
+ "slidesNote": "23 slides · arrow keys · F for full screen",
  "practiceTitle": "Practice at home",
  "activities": [
   "flashcards",
@@ -87,62 +87,62 @@
  ],
  "questions": [
   {
-   "question": "You know what you mean, but you cannot remember the word. What kind of gap is this?",
    "options": [
-    "Idea gap",
-    "Word gap",
-    "Grammar gap"
+    "One reason, a specific example, why it matters",
+    "Three reasons in a list",
+    "A question, a joke, a summary"
    ],
-   "answer": 1,
-   "explanation": "Describe the thing and finish your sentence."
+   "answer": "One reason, a specific example, why it matters",
+   "explanation": "Develop one reason instead of listing several.",
+   "prompt": "What are the three moves in Strategy 1?"
   },
   {
-   "question": "Which opening is a first reaction?",
    "options": [
-    "My first reaction would be …",
-    "In my case, …",
-    "One thing I’ve noticed is …"
+    "Restart the whole answer",
+    "Keep, narrow or change your view, and say why",
+    "Ignore the new detail"
    ],
-   "answer": 0,
-   "explanation": "“In my case” is a personal lens; “One thing I’ve noticed” is a general observation."
+   "answer": "Keep, narrow or change your view, and say why",
+   "explanation": "Listen for what changed, then adjust and justify.",
+   "prompt": "A follow-up changes a condition. What do you do?"
   },
   {
-   "question": "If you rule out an option, is it still on your shortlist?",
-   "options": [
-    "Yes",
-    "No"
-   ],
-   "answer": 1,
-   "explanation": "To rule out means to decide it is not suitable."
-  },
-  {
-   "question": "If you have a way out, must you continue?",
    "options": [
     "Yes",
     "No"
    ],
-   "answer": 1,
-   "explanation": "A way out lets you leave or withdraw."
+   "answer": "No",
+   "explanation": "To rule out means to decide it is not suitable.",
+   "prompt": "If you rule out an option, is it still on your shortlist?"
   },
   {
-   "question": "A follow-up adds a new condition. What should you do first?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "answer": "No",
+   "explanation": "A way out lets you leave or withdraw.",
+   "prompt": "If you have a way out, must you continue?"
+  },
+  {
    "options": [
     "Start a completely new topic",
     "Respond directly to the new condition",
     "Repeat your first answer"
    ],
-   "answer": 1,
-   "explanation": "Then keep, narrow or change your view."
+   "answer": "Respond directly to the new condition",
+   "explanation": "Then keep, narrow or change your view.",
+   "prompt": "A follow-up adds a new condition. What should you do first?"
   },
   {
-   "question": "Which is one good way to build a Part 3 answer?",
    "options": [
     "List every possible reason",
     "Choose one reason, show a situation, explain the result",
     "Wait for the perfect idea"
    ],
-   "answer": 1,
-   "explanation": "One developed reason is enough."
+   "answer": "Choose one reason, show a situation, explain the result",
+   "explanation": "One developed reason is enough.",
+   "prompt": "Which is one good way to build a Part 3 answer?"
   }
  ],
  "sentences": [
@@ -181,8 +181,8 @@
  ],
  "speakingPrompts": [
   "Why are people interested in space?",
-  "Would you accept a place on a month-long mission away from Earth?",
   "Why do many people avoid making difficult decisions?",
+  "Does changing your mind suggest that the first decision was poor?",
   "Why might people accept a risk for themselves but hesitate to recommend it to a friend?"
  ]
 }
