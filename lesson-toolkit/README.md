@@ -93,7 +93,8 @@ Lessons today:
 `ielts/basic/writing/lesson-03` (Subject–verb agreement),
 `ielts/basic/writing/lesson-06` (What should come first?),
 `ielts/boost/writing/static-pie-charts` (Static pie charts),
-`ielts/boost/writing/advantage-outweigh` (From listing to weighing) and
+`ielts/boost/writing/advantage-outweigh` (From listing to weighing),
+`ielts/boost/writing/evidence-specificity` (Evidence, examples and specificity) and
 `ielts/basic/reading/lesson-05` (Summary completion).
 
 ## Make a new lesson

@@ -1,0 +1,174 @@
+{
+ "lesson": {
+  "number": "W",
+  "title": "Evidence & *Specificity*",
+  "subtitle": "IELTS Writing Task 2 examples that a reader can believe",
+  "teacher": "Lucas Nguyen"
+ },
+ "slides": "slides.html",
+ "slidesTitle": "Classroom lesson",
+ "slidesNote": "The slides from class · use the arrows or keyboard",
+ "practiceTitle": "Practice at home",
+ "activities": [
+  "flashcards",
+  "complete",
+  "quiz",
+  "speaking"
+ ],
+ "settings": {
+  "flashcards": {
+   "mixed": true
+  },
+  "speaking": {
+   "seconds": 60
+  }
+ },
+ "vocab": [
+  {
+   "word": "abolish fares",
+   "meaning_vi": "bãi bỏ giá vé",
+   "definition_en": "to stop charging for travel",
+   "example": "Abolishing fares removes a daily cost for students who travel across the city."
+  },
+  {
+   "word": "ease traffic congestion",
+   "meaning_vi": "giảm ùn tắc giao thông",
+   "definition_en": "to make traffic jams less serious",
+   "example": "Free buses could ease traffic congestion only if they run often enough to replace short car trips."
+  },
+  {
+   "word": "reduce car dependency",
+   "meaning_vi": "giảm sự phụ thuộc vào xe cá nhân",
+   "definition_en": "to make people need their cars less",
+   "example": "Reliable night services can reduce car dependency among shift workers."
+  },
+  {
+   "word": "a viable alternative to driving",
+   "meaning_vi": "lựa chọn thay thế khả thi cho việc lái xe",
+   "definition_en": "a realistic option instead of a car",
+   "example": "A bus that stops far from home is not a viable alternative to driving, even when it is free."
+  },
+  {
+   "word": "lose fare revenue",
+   "meaning_vi": "mất nguồn thu từ vé",
+   "definition_en": "to stop receiving ticket money",
+   "example": "Operators that lose fare revenue may cut quieter routes."
+  },
+  {
+   "word": "fund the service through taxation",
+   "meaning_vi": "chi trả cho dịch vụ bằng tiền thuế",
+   "definition_en": "to pay for it with tax money",
+   "example": "If the city funds the service through taxation, residents who never travel by bus also pay."
+  },
+  {
+   "word": "overcrowded at peak times",
+   "meaning_vi": "quá tải vào giờ cao điểm",
+   "definition_en": "too full when demand is highest",
+   "example": "Free trains may become overcrowded at peak times unless more carriages are added."
+  },
+  {
+   "word": "low-income households",
+   "meaning_vi": "hộ gia đình thu nhập thấp",
+   "definition_en": "families that earn little",
+   "example": "Fares take a larger share of spending in low-income households."
+  }
+ ],
+ "sentences": [
+  {
+   "sentence": "Abolishing fares removes a daily cost for students who travel across the city.",
+   "gapWord": "fares",
+   "meaning_vi": "bãi bỏ giá vé"
+  },
+  {
+   "sentence": "Free buses could ease traffic congestion only if they run often enough to replace short car trips.",
+   "gapWord": "congestion",
+   "meaning_vi": "giảm ùn tắc giao thông"
+  },
+  {
+   "sentence": "Reliable night services can reduce car dependency among shift workers.",
+   "gapWord": "dependency",
+   "meaning_vi": "giảm sự phụ thuộc vào xe cá nhân"
+  },
+  {
+   "sentence": "A bus that stops far from home is not a viable alternative to driving, even when it is free.",
+   "gapWord": "viable",
+   "meaning_vi": "lựa chọn thay thế khả thi cho việc lái xe"
+  },
+  {
+   "sentence": "Operators that lose fare revenue may cut quieter routes.",
+   "gapWord": "revenue",
+   "meaning_vi": "mất nguồn thu từ vé"
+  },
+  {
+   "sentence": "If the city funds the service through taxation, residents who never travel by bus also pay.",
+   "gapWord": "taxation",
+   "meaning_vi": "chi trả cho dịch vụ bằng tiền thuế"
+  },
+  {
+   "sentence": "Free trains may become overcrowded at peak times unless more carriages are added.",
+   "gapWord": "overcrowded",
+   "meaning_vi": "quá tải vào giờ cao điểm"
+  },
+  {
+   "sentence": "Fares take a larger share of spending in low-income households.",
+   "gapWord": "households",
+   "meaning_vi": "hộ gia đình thu nhập thấp"
+  }
+ ],
+ "questions": [
+  {
+   "question": "What should come before an example?",
+   "options": [
+    "The explanation of why or how",
+    "A statistic",
+    "The conclusion"
+   ],
+   "answer": 0,
+   "explanation": "Explain first, then show."
+  },
+  {
+   "question": "Which example is safest to use in the exam?",
+   "options": [
+    "A study you half remember with an exact figure",
+    "A familiar type of person in a believable situation",
+    "A long story about a friend"
+   ],
+   "answer": 1,
+   "explanation": "Do not assert a study or figure you cannot check."
+  },
+  {
+   "question": "Cover the example. The paragraph becomes empty. What do you need?",
+   "options": [
+    "A second example",
+    "More explanation",
+    "A longer introduction"
+   ],
+   "answer": 1,
+   "explanation": "The example does not replace reasoning."
+  },
+  {
+   "question": "Which claim is the most precise?",
+   "options": [
+    "Free transport is good.",
+    "Public transport helps people.",
+    "Frequent buses on direct routes make commuting easier for workers who cannot drive."
+   ],
+   "answer": 2,
+   "explanation": "It names a condition, a group and a result."
+  },
+  {
+   "question": "Must every body paragraph have an example?",
+   "options": [
+    "Yes",
+    "No"
+   ],
+   "answer": 1,
+   "explanation": "A clear explanation can be enough."
+  }
+ ],
+ "speakingPrompts": [
+  "Who would benefit most from free buses, and why?",
+  "Give one condition under which free buses would not reduce traffic.",
+  "Would better roads or better public transport help delivery workers more? Why?"
+ ]
+}
