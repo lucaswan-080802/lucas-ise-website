@@ -1,0 +1,37 @@
+{
+  "lesson": { "number": "09", "title": "Sports and *Games*", "subtitle": "Predict a result, follow the score, report the outcome", "teacher": "Lucas Nguyen" },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · swipe or use the arrows",
+  "practiceTitle": "Practice at home",
+  "activities": ["flashcards", "unjumble", "complete", "quiz", "speaking"],
+  "settings": { "speaking": { "seconds": 75, "record": true } },
+  "vocab": [
+    { "word": "a close match", "meaning_vi": "trận đấu cân sức", "definition_en": "A game with only a small difference.", "example": "It should be a close match." },
+    { "word": "a stronger lineup", "meaning_vi": "đội hình mạnh hơn", "definition_en": "A stronger group of players.", "example": "They have a stronger lineup." },
+    { "word": "get off to a rocky start", "meaning_vi": "khởi đầu không suôn sẻ", "definition_en": "Start badly.", "example": "The away team got off to a rocky start." },
+    { "word": "score a goal", "meaning_vi": "ghi bàn", "definition_en": "Put the ball in the goal.", "example": "They scored a goal." },
+    { "word": "take the lead", "meaning_vi": "vươn lên dẫn trước", "definition_en": "Move ahead.", "example": "They took the lead in the second half." },
+    { "word": "narrowly defeat", "meaning_vi": "thắng sát nút", "definition_en": "Beat by a small margin.", "example": "City narrowly defeated United 2–1." }
+  ],
+  "sentences": [
+    { "full": "It should be a close match.", "gapWord": "close match" },
+    { "full": "They have a stronger lineup.", "gapWord": "lineup" },
+    { "full": "The away team got off to a rocky start.", "gapWord": "rocky start" },
+    { "full": "They took the lead in the second half.", "gapWord": "lead" },
+    { "full": "City narrowly defeated United.", "gapWord": "narrowly" },
+    { "full": "I see your point, but it might be a tight game.", "gapWord": "tight" }
+  ],
+  "questions": [
+    { "prompt": "Home 1–0 Away. Home ___ the lead.", "options": ["has taken", "has won", "has drawn", "has lost"], "answer": 0, "explanation": "*Take the lead* = move ahead. The game is not finished." },
+    { "prompt": "Full-time: 1–1. The teams ___.", "options": ["drew", "won", "beat", "led"], "answer": 0, "explanation": "Equal score at the end = a draw." },
+    { "prompt": "Full-time: Home 2–1 Away. Home ___ Away.", "options": ["beat", "won", "lost to", "drew"], "answer": 0, "explanation": "*Beat* takes the opponent. *Win* does not." },
+    { "prompt": "How do we usually say 1–0 in football?", "options": ["one-nil", "one-none", "one-empty", "one-love"], "answer": 0, "explanation": "*One-nil* (or *one-zero*)." },
+    { "prompt": "A player finishes after the winner. She ___.", "options": ["came in second", "took first place", "drew", "scored a goal"], "answer": 0, "explanation": "*Come in second* = finish behind the winner." }
+  ],
+  "speakingPrompts": [
+    "Which do you prefer: individual or team sports? Explain.",
+    "Pick a winner for your next favourite match. Say *why*.",
+    "Report a match: your prediction, two turning points, the result and your reaction."
+  ]
+}

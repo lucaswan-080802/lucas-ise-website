@@ -56,6 +56,7 @@ Lessons today:
 `communication/intermediate/kb/unit-08` (Making dinner reservations),
 `communication/intermediate/kb/extra-02` (The price of success),
 `communication/intermediate/kb/extra-04` (Communicating with caution & impact),
+`communication/intermediate/kb/lesson-09` (Sports and Games),
 `communication/intermediate/vocabulary-workshop/lesson-17` (The impact of social media),
 `communication/pre-intermediate/grammar-workshop/lesson-39` (Relative clauses 3),
 `communication/pre-intermediate/grammar-workshop/verb-ing` (Verb + V-ing),
