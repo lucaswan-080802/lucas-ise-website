@@ -1,0 +1,173 @@
+{
+  "lesson": {
+    "number": "N1",
+    "title": "Narrative *paragraph*",
+    "subtitle": "Tell a story that makes the reader feel something",
+    "teacher": "Lucas Nguyen"
+  },
+  "slides": "slides.html",
+  "slidesTitle": "Classroom lesson",
+  "slidesNote": "The slides from class · use the arrows or keyboard",
+  "practiceTitle": "Practice at home",
+  "activities": [
+    "flashcards",
+    "complete",
+    "unjumble",
+    "quiz",
+    "speaking"
+  ],
+  "settings": {
+    "flashcards": {
+      "mixed": true
+    },
+    "speaking": {
+      "seconds": 45
+    }
+  },
+  "vocab": [
+    {
+      "word": "get over",
+      "meaning_vi": "vượt qua",
+      "definition_en": "to recover from",
+      "example": "I finally got over my fear of public speaking."
+    },
+    {
+      "word": "realize",
+      "meaning_vi": "nhận ra",
+      "definition_en": "to understand; to start to believe something is true",
+      "example": "At that moment, I realized that I had the wrong information."
+    },
+    {
+      "word": "take a deep breath",
+      "meaning_vi": "hít một hơi thật sâu",
+      "definition_en": "to relax for a moment",
+      "example": "I closed my eyes and took a deep breath."
+    },
+    {
+      "word": "task",
+      "meaning_vi": "nhiệm vụ",
+      "definition_en": "a job or assignment",
+      "example": "My teacher assigned us a difficult task."
+    },
+    {
+      "word": "strategy",
+      "meaning_vi": "chiến lược",
+      "definition_en": "a plan to achieve a goal",
+      "example": "I followed all of the strategies."
+    },
+    {
+      "word": "come up to",
+      "meaning_vi": "tiến đến gần",
+      "definition_en": "to approach, get near",
+      "example": "A salesclerk came up to me."
+    },
+    {
+      "word": "remind",
+      "meaning_vi": "gợi nhớ",
+      "definition_en": "to cause a person to remember",
+      "example": "It reminds me of that day."
+    },
+    {
+      "word": "suddenly",
+      "meaning_vi": "đột nhiên",
+      "definition_en": "quickly and unexpectedly",
+      "example": "Suddenly, I realized my bag was missing."
+    },
+    {
+      "word": "eventually",
+      "meaning_vi": "cuối cùng thì",
+      "definition_en": "in the end, after some time",
+      "example": "Eventually, I found my bag in the classroom."
+    },
+    {
+      "word": "to my surprise",
+      "meaning_vi": "thật bất ngờ",
+      "definition_en": "used to say something surprised you",
+      "example": "To my surprise, I spoke without stopping."
+    }
+  ],
+  "sentences": [
+    {
+      "full": "While I was waiting for the bus, I heard a loud noise.",
+      "gapWord": "heard"
+    },
+    {
+      "full": "Suddenly, I realized I had left my bag at school.",
+      "gapWord": "Suddenly"
+    },
+    {
+      "full": "Eventually, I found my bag in the classroom.",
+      "gapWord": "Eventually"
+    },
+    {
+      "full": "I was traveling with my parents during winter vacation.",
+      "gapWord": "traveling"
+    },
+    {
+      "full": "Two minutes later, my mom and dad came running toward me.",
+      "gapWord": "later"
+    },
+    {
+      "full": "My hands were shaking as I searched the empty corridor.",
+      "gapWord": "shaking"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which sentence starts a narrative?",
+      "options": [
+        "Last Monday, I gave my first speech.",
+        "I believe public speaking should be taught in schools.",
+        "In my view, learning a language is essential."
+      ],
+      "answer": "Last Monday, I gave my first speech.",
+      "explanation": "A narrative tells an event."
+    },
+    {
+      "prompt": "Which part tells who, where, when and how people felt?",
+      "options": [
+        "Topic sentence",
+        "Beginning",
+        "End"
+      ],
+      "answer": "Beginning",
+      "explanation": "The beginning sets the scene."
+    },
+    {
+      "prompt": "Where does the main problem usually happen?",
+      "options": [
+        "Beginning",
+        "Middle",
+        "End"
+      ],
+      "answer": "Middle",
+      "explanation": "The middle has the main action or problem."
+    },
+    {
+      "prompt": "While I ___ for the bus, I heard a loud noise.",
+      "options": [
+        "wait",
+        "was waiting",
+        "have waited"
+      ],
+      "answer": "was waiting",
+      "explanation": "Past continuous shows the background action."
+    },
+    {
+      "prompt": "Which title is best for a narrative paragraph?",
+      "options": [
+        "Natural Disasters",
+        "How to Become a Doctor",
+        "The Graduation Party"
+      ],
+      "answer": "The Graduation Party",
+      "explanation": "It suggests one particular event."
+    }
+  ],
+  "speakingPrompts": [
+    "Tell a story about a day when something went wrong but turned out well.",
+    "Tell a story about a time you overcame a fear.",
+    "Tell a story about an unexpected encounter that taught you something.",
+    "Tell a story about a memorable day with a friend."
+  ]
+}

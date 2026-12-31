@@ -609,6 +609,12 @@
         "number": "O4",
         "title": "Opinion paragraphs 4",
         "subtitle": "Connect ideas, vary sentences, make an argument"
+      },
+      {
+        "folder": "narrative-paragraphs-01",
+        "number": "N1",
+        "title": "Narrative paragraph",
+        "subtitle": "Tell a story that makes the reader feel something"
       }
     ]
   }

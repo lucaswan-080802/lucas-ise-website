@@ -68,6 +68,7 @@ Lessons today:
 `communication/intermediate/grammar-workshop/opinion-paragraphs-02` (Opinion paragraphs 2: Fact or opinion?),
 `communication/intermediate/grammar-workshop/opinion-paragraphs-03` (Opinion paragraphs 3: Free university for all?),
 `communication/intermediate/grammar-workshop/opinion-paragraphs-04` (Opinion paragraphs 4),
+`communication/intermediate/grammar-workshop/narrative-paragraphs-01` (Narrative paragraph),
 `communication/elementary/kb/unit-01` (Spell it right!),
 `communication/elementary/kb/unit-07` (How was your trip to Florida?),
 `communication/elementary/kb/unit-12` (It is fantastic.),
